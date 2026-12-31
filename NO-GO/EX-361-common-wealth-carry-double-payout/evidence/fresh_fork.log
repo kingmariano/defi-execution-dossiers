@@ -1,0 +1,58 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 520.86ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/FreshCW.t.sol:92:10:
+   |
+92 |         (bool ok1,) = address(STAKING).call(abi.encodeWithSelector(IStaking.unstake.selector, address(FUND)));
+   |          ^^^^^^^^
+
+
+Ran 4 tests for test/FreshCW.t.sol:FreshCWTest
+[PASS] test_attacker_buys_nft_does_not_help() (gas: 590131)
+Logs:
+  holder_nft_count: 4
+  holder_token_id: 559
+  nft_value: 1012000000
+  attacker_nft_value_now: 256000000
+  attacker_nft_past_70000000: 0
+  attacker_avail_after_nft: 0
+
+[PASS] test_attacker_own_address_fails() (gas: 623208)
+Logs:
+  attacker_avail_before: 0
+  attacker_past_inv_70000000: 0
+  attacker_past_inv_76000000: 0
+  attacker_unstake_success: 0
+  attacker_withdraw_success: 0
+
+[PASS] test_holder_exploit_still_live() (gas: 1117272)
+Logs:
+  block_timestamp: 1798602781
+  holder_nft_value: 1012000000
+  stake_amount: 69950924000000000000000
+  stake_value: 456849484
+  stake_start: 1759390805
+  stake_duration: 36288000
+  fund_usdc_before: 140030123129
+  avail_before: 1262376219
+  global_next_unlock: 8
+  user_next_payout: 6
+  carry4: 1
+  carry7: 1
+  discount_before: 633
+  discount_after: 1995
+  avail_after: 1461537160
+  holder_draw_delta: 1461537160
+  extra_vs_pre: 199160941
+  fund_usdc_after: 138568585969
+
+[PASS] test_holder_smart_account_blocks_attacker() (gas: 49256)
+Logs:
+  holder_codehash: 0xb54b283224fa9e6edd8b932c4dc3474a625f0a3f5866265d43f38d0a4c0e10cf
+  attacker_calls_holder_execute: 0
+  holder_execute_ret: 0xcf7b49f6b61d27f600000000000000000000000000000000000000000000000000000000
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 9.98s (19.97s CPU time)
+
+Ran 1 test suite in 9.98s (9.98s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

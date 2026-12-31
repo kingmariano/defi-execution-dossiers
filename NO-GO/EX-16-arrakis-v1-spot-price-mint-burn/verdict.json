@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-16",
+  "protocol": "Arrakis V1 (G-UNI)",
+  "chain": "Ethereum / Optimism / Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682458,
+  "state_checked_at": "2026-12-22T00:50:11Z",
+  "min_capital_usd": 81208.8,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Historical ETH: Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb 1800 WETH float (fee 0, fork-proven); live OP: Morpho Blue WETH/USDC balance 0, Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 only 18.080516 WETH / 4,642.99 USDC.e, Aave V3/Uniswap V3 0.05% fee > gross profit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 5.3,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet target needs no bridge (gas=ETH); Optimism: canonical OptimismPortal deposit (~10 min, ~$0.5-2) or Across/Stargate (~1-5 min, ~0.05-0.2%); Polygon: canonical PoS bridge (~30-60 min) or Across/Stargate (~minutes, ~0.05-0.2%); gas token ETH/POL via bridge/CEX; live quotes UNVERIFIED",
+  "bridge_route_chain_to_eth": "Ethereum target: unwrap WETH->ETH or swap WETH->USDC on mainnet; Optimism: canonical withdrawal (7-day challenge + L1 gas) or Across/Stargate fast bridge (~minutes, 0.05-0.2%) or swap WETH->USDC + CEX withdraw (~$1, 5-30 min); Polygon: canonical PoS withdraw (~30-60 min) or fast bridge/CEX; live quotes UNVERIFIED",
+  "private_mempool": "Ethereum: Flashbots Protect RPC REDACTED or MEV Blocker https://rpc.mevblocker.io (private bundle, no public mempool); Optimism: no public mempool/Flashbots, direct-to-sequencer FCFS (https://mainnet.optimism.io), atomic single tx required; Polygon: use private RPC/atomic tx",
+  "siblings": [
+    "Historical Ethereum ENS/WETH vault 0x7c687f775A3b73BBAb0E15832F24caaB5D53bDDe: historical 2.9413503529 WETH at block 25817965; live negative (loss 0.559-0.626 WETH)",
+    "Optimism WETH/USDC.e vault 0x38b26d26e575b70ae37f7390a22711500773a00e: gross max $5.30 one-shot at k=50M bps, need 2731.7 WETH capital; repeat loses $19; NO-GO",
+    "Ethereum DAI/USDC vault 0x50379f632ca68d36e50cfbc8f78fe16bd1499d1e (TVL ~$453k): live loss 44.87-48.24 DAI",
+    "Ethereum DAI/USDC vault 0xabddafb225e10b90d798bb8a886238fb835e2053 (TVL ~$307k): live loss 163.08-178.02 DAI",
+    "Optimism wstETH/USDT vault 0x7f832cf4c91d6a1d6f991faf4282f596fe517389: max gross 0.000944 wstETH ~$1.75 (dust)",
+    "Polygon dust positives 0xc1df4e2fd282e39346422e40c403139cd633aacd ($0.002), 0xb709ea61e30735d7fafe2f6fd5c3f4c4cf9fce4e ($0.026), 0xc2cd88d822a6d63eb20a5a448f6f26caf15828a9 (dust)",
+    "Exit-only impl vaults (0xaf4edbd5 ETH, 0x2d82c249 OP, 0x5fac83c6 Polygon; 28 pools, 26 active): no public mint(), not exploitable via this path"
+  ],
+  "blockers": [
+    "No live vault state yields economically viable net profit: historical ENS/WETH vault now loses 0.559-0.626 WETH; large DAI/USDC vaults lose 44-178 DAI; only gross-positive live OP vault 0x38b2 grosses $5.30 one-shot before costs.",
+    "Live OP candidate requires 54.63-2731.7 WETH capital (minimum sampled positive $81,208.80 > $500); no zero-fee flash liquidity at required depth (Morpho OP 0 WETH, Balancer 18.08 WETH, Aave/Uni 0.05% fee = $40.60 > $5 profit); repeat attack loses $19.",
+    "Bug remains live/immutable (historical exploit reproduces 2.9413503529 WETH at block 25817965), so a new large wide-range/high-fee vault state or deep zero-fee flash source would flip toward GO; 10 Polygon dust vaults and post-recon new pools UNVERIFIED.",
+    "Cross-chain return fees/time (Any nonzero flash/bridge fee exceeds $5 gross; canonical OP exit 7 days) and six-figure capital risk dominate $5 theoretical upside."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: mint/burn spot-price bug fixed or hidden guard added in live implementation",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live code sha256/hash verified unchanged, immutable proxy admin slot 0, factory manager 0, historical replay succeeds"
+    },
+    {
+      "risk": "Smart contract: boundary/fee-growth valuation behaves differently at live state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Deployed-bytecode fork probes at pinned blocks for all directions/k grids; historical positive control exact"
+    },
+    {
+      "risk": "Market: live vault TVL/range/fee state not favorable for extraction",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live scan of 37 ETH + 36 OP + 30/40 Polygon active vulnerable vaults; verdict NO-GO; re-scan if new state emerges"
+    },
+    {
+      "risk": "Market: thin exit liquidity/slippage erases small gross profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Exit via same UniV3 pool; cap by real reserves; OP gross $5.30 one-shot; ETB/OP historical/large pools unprofitable"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce/key handling or fork state mismatch",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Chain-id preflight, dry-run default, confirmation env gate, atomic tx, no keys in files, pinned block reads"
+    },
+    {
+      "risk": "MEV/front-running: copycat/sandwich/searcher replicates of public tx",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Ethereum Flashbots Protect/MEV Blocker; Optimism direct sequencer/atomic tx; no public mempool on OP"
+    },
+    {
+      "risk": "Flashloan: no zero-fee provider at required size; fee exceeds profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Quantified Morpho OP 0, Balancer 18.08 WETH, Aave/Uni 0.05%; verdict NO-GO; do not broadcast live"
+    },
+    {
+      "risk": "Bridge: Optimism 7-day canonical withdrawal or bridge/CEX fee/delay/counterparty risk",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fast bridge/CEX fallback; Ethereum target needs no bridge; small trade size; live quotes UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction, sanctions/KYC on off-ramp, DeFi vault classification",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No protocol allowlist; on-chain spot swap; use compliant venues for fiat; no securities offering"
+    },
+    {
+      "risk": "Counterparty/admin: manager/Arakis treasury controls or fee skimming/pause",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Vaults immutable, manager cannot patch impl; no admin role needed for mint/burn; historical replay proves path"
+    },
+    {
+      "risk": "Scan gap: 10 Polygon dust vaults and post-recon new pools untested",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dust TVL <=$1.24 cannot clear $5; new pools unlikely but status UNVERIFIED in evidence"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/ArrakisAttack.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.md",
+    "evidence/calculations.md",
+    "evidence/current_state_negative_controls.md",
+    "evidence/extra_eth_tiny_vaults.json",
+    "evidence/fork_scan_results_eth.json",
+    "evidence/fork_scan_results_op.json",
+    "evidence/historical_replay.log",
+    "evidence/live_code_verify.json",
+    "evidence/live_state_raw.json",
+    "evidence/polygon_scan_summary.json",
+    "evidence/script_historical_replay.log",
+    "verdict.json"
+  ]
+}

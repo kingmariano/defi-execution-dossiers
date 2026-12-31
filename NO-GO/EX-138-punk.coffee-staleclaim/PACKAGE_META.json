@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-138",
+  "protocol": "Punk.Coffee (PredictionMarket)",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 5.58,
+  "min_capital_usd": 0.0069,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO access/counterparty: duplicate payout requires stale pre-upgrade holder 0x8eA73656A890F600d1116028B29CfA9ba2AC169f (EOA, 0 bytes code, no attacker-controlled approval) to sign safeTransferFrom or claimWinnings; attacker safeTransferFrom reverts and claimWinningsFor(address) is ACLManager-restricted. Permissionless expected profit=$0.",
+    "Conditional single-market gross only 5,575,880,281,690,140,845 wei USDT (5.575880281690140845 USDT) against market balance 18,247,816,901,408,450,705 wei; requires holder cooperation/payment, BSC gas and cross-chain repatriation; market already undercollateralized for all remaining legitimate claims; below $5 after realistic holder/bridge costs and not permissionless.",
+    "Dossier nuance: current implementation claimWinnings() does not enforce hasUserClaimed, so STALE can reclaim directly as well as transfer to fresh address; both routes require STALE holder signature (fork-proven).",
+    "Sibling market 845 (0x4465D78a8098474D185348d029876dd5925c5A8B, 2000 USDT aborted) is NOT legacy-vulnerable: code absent at upgrade block 71685205 and present at 80,000,000 (332-byte proxy), deployed post-upgrade; aggregate stale exposure across other pre-upgrade markets UNVERIFIED and holder-gated.",
+    "Cross-chain ETH<->BSC bridge/CEX quotes UNVERIFIED (Relay HTTP 429 no key, Across HTTP 404); BSC gas at pin 50,000,000 wei (0.05 gwei), ~300k gas=$0.00686; bridge/CEX fees and holder payment erode the single-market conditional payout further."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

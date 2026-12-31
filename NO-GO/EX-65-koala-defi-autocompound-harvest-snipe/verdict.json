@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-65",
+  "protocol": "Koala Defi (NALISAutoCompound)",
+  "chain": "BNB Smart Chain (chain id 56)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 140741893,
+  "state_checked_at": "2026-12-22T01:25:35Z",
+  "min_capital_usd": 6.23,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: $6.2 own capital; atomic contract flashloans blocked by notContract EOA-only guard)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.1543,
+  "max_profit_usd": 0.2135,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->BSC via Across V3 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x4e8E101924eDE233C13e2D8622DC8aED2872d505; live quote 0.005 ETH fee 2,221,427,205,652 wei (~$0.0033), fill ~2s, output pegged WETH 0x2170Ed0880ac9A755fd29B2688956BD959F933F8; 0.00001 ETH AMOUNT_TOO_LOW. Gas token BNB: swap WETH->WBNB on PancakeSwap 0x10ED43C718714eb63d5aA57B78B54704E256024E then WBNB.withdraw(); fallback CEX Binance BNB/BUSD withdrawal or Stargate/LayerZero.",
+  "bridge_route_chain_to_eth": "BSC->Ethereum via Across V3 SpokePool 0x4e8E101924eDE233C13e2D8622DC8aED2872d505 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: swap BUSD->pegged WETH 0x2170Ed0880ac9A755fd29B2688956BD959F933F8, live quote 0.01 WETH fee 10,715,167,433,786 wei (~0.107%), fill ~8s; single-run net $0.15 is below bridge minimum (0.0002 WETH HTTP 400 AMOUNT_TOO_LOW). Fallbacks: accumulate to >=0.01 WETH and bridge once, CEX deposit/withdraw to ETH, or hold BSC BUSD/BNB. No economic repatriation of single run.",
+  "private_mempool": "BSC bloXroute Protect https://bsc.rpc.blxrbdn.com (default PRIVATE_RPC_URL); alternatives 48Club https://privacy.bsc-rpc.com or personal https://{prefix}.rpc.48.club, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance. Submit via ./submit.sh --send (dry-run default); never public mempool. notContract forces EOA txs; another EOA can front-run stale deposit.",
+  "siblings": [
+    "BSC second NALISAutoCompound 0xe48b8FB0cDDA4e42346e5e4B402bF538c1Cad5CA: totalShares=0, balanceOf=0, pendingNalis=0 ($0)",
+    "BSC MasterChef 0x7b3cA828e189739660310B47fC89B3a3e8A0E564: poolLength=12, nalisPerBlock=0, totalLockedUpRewards=565.152258 NALIS; audited round-trip fuzz delta<=0",
+    "Polygon NALIS MasterChef 0xf6948f00FC2BA4cDa934C931628B063ed9091019 + TheBush V1_5 0xcC16657fE40c03586F08720852B6e96ed55c3e4d: nalisPerBlock=0, no NALISAutoCompound deploy, fuzz delta<=0",
+    "Legacy NALISLockerDistribution 0xABCe974eF3385A07bBa8298E9bE55fA05e207471: NALIS balance 3.588197 and totalLock 143.106876 NALIS (underfunded); old-locker beneficiary only, fresh EOA transferLock yields 0; excluded (~$0.00061)",
+    "Other Koala families (TheBush V1/V1_5/Reverted, NALISReferral, Wheel, BingoStacking, IKO presales, KoalaMarket, Bridge): wave_13 audit+fuzz no unprivileged extraction",
+    "Duplicate/overlap: no other EX dossier or execution-campaign report targets Koala Defi; pocs/INDEX.csv only EX-65; EX-66 is Aperture LM"
+  ],
+  "blockers": [
+    "Economic NO-GO: verified expected net now $0.1543 (gross $0.18182 BUSD at 6.2 BUSD minus $0.0275 gas); absolute live-liquidity pending-reward cap net ~$0.2135; both far below the $5 minimum-profit threshold",
+    "One-shot / not loopable: pending reward fixed at 1,382.1102025752 NALIS and MasterChef nalisPerBlock=0; first deposit/harvest sets pendingNalis=0 with no new accrual",
+    "Cross-chain repatriation of single-run $0.15 profit from BSC to Ethereum treasury is uneconomic (Across 0.0002 WETH quote AMOUNT_TOO_LOW)",
+    "notContract restricts deposit/withdrawAll to plain EOA transactions (no atomic contract wrapper or contract flashloan)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: deposit/withdraw logic, pause, or rounding differs on live state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven at fresh pin on deployed bytecode; run.sh checks vault code hash, pending>0, shares/balance; 3 negative controls included"
+    },
+    {
+      "risk": "Smart contract: notContract blocks contract wallets/multisigs; admin pause/fee/emission change",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Require plain EOA sender; no proxy/upgrade; code-hash and state preflight; submit immediately"
+    },
+    {
+      "risk": "Market: NALIS/BUSD reserve or price move; slippage; BUSD depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live reserves, realized router quote and MIN_BUSD_OUT_WEI=6.36 BUSD; exit 37.4k NALIS vs 7.17M reserve; BUSD=$1 assumption disclosed"
+    },
+    {
+      "risk": "Execution: 7 sequential EOA txs; nonce/order/RPC/key handling failure; simulation-inclusion drift",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Guarded run.sh/submit.sh preflight; withdrawAll on-chain; private relay; abort on code/state/minOut; EOA-only; retry sell if needed"
+    },
+    {
+      "risk": "MEV/front-running: competing EOA snipes stale deposit or keeper harvests first; public mempool copycat",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Mandatory BSC private relay (bloXroute Protect / 48Club / Pancake MEV Guard); never public mempool; small prize limits incentive; notContract blocks contract atomic front-run"
+    },
+    {
+      "risk": "Bridge: ETH->BSC funding or BSC->ETH repatriation minimum/fee/delay/counterparty",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "If pre-funded on BSC no bridge; Across live quotes for routes; CEX/Stargate fallbacks; single-run $0.15 below bridge minimum so do not bridge dust"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV, sanctions, CEX KYC/off-ramp, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody EOA; no on-chain KYC; user responsible for jurisdiction/legal review; profit native BSC assets"
+    },
+    {
+      "risk": "Counterparty: Koala admin harvest/pause or owner fee/emission changes before inclusion",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No privileged role needed; monitor state; submit promptly; code-hash preflight detects changes; one-shot race only"
+    },
+    {
+      "risk": "Sibling/unverified: hidden larger NALIS pending pool or exhaustive staker scan not repeated",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "MasterChef nalisPerBlock=0; second vault empty; Polygon MC nalisPerBlock=0; audited families no other extraction; documented residual UNVERIFIED"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Exploit.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/blocks.json",
+    "evidence/bridge_quotes_across.json",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/deployed_code.json",
+    "evidence/dry_run.log",
+    "evidence/dry_run_trace.log",
+    "evidence/fork_tests.log",
+    "evidence/live_rpc_reads_latest.json",
+    "evidence/live_rpc_reads_pin.json",
+    "evidence/negative_controls.json",
+    "evidence/sibling_scan.json",
+    "evidence/source_excerpts.txt",
+    "evidence/source_excerpts_masterchef.txt",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

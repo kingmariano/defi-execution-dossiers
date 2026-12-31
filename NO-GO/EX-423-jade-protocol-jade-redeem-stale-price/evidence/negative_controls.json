@@ -1,0 +1,29 @@
+{
+ "negative_controls": [
+  {
+   "test": "redeemJade over-max (jadeNeed+1) with JADE approved",
+   "result": "revert",
+   "evidence": "fork_test_fresh.log [PASS] testNegativeOverMaxReverts (ok=0)"
+  },
+  {
+   "test": "redeemJade without JADE allowance",
+   "result": "revert",
+   "evidence": "fork_test_fresh.log [PASS] testNegativeNoApprovalReverts (ok=0)"
+  },
+  {
+   "test": "second redemption with residual 1,184,412,537 wei BUSD",
+   "result": "revert (minimum payout per 1 raw JADE = 8,350,000,000 wei > residual)",
+   "evidence": "calculations.json redeem_math"
+  },
+  {
+   "test": "JadeRedeem implementation/owner unchanged",
+   "result": "proxy keccak 2a8ff252... size 3132; impl f250ffc2... size 4067; implementation slot 0x06f43796... unchanged at pin and fresh",
+   "evidence": "raw_state_pin.json / raw_state_fresh.json"
+  },
+  {
+   "test": "contract balance drained elsewhere",
+   "result": "BUSD 32,011,997,384,412,537 wei identical at dossier pin 142435000 and fresh 142463548; JADE balance 0",
+   "evidence": "raw_state_pin.json / raw_state_fresh.json"
+  }
+ ]
+}

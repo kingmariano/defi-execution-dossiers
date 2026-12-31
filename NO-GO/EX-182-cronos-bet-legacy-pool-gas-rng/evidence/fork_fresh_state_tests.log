@@ -1,0 +1,103 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 3.36s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/FreshCronos.t.sol:57:19:
+   |
+57 |         (bool ok, bytes memory ret) = P1.call{value: msg.value, gas: gasG}(
+   |                   ^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/FreshCronos.t.sol:166:19:
+    |
+166 |         (bool ok, bytes memory ret) = P2.call{value:1 ether}(cd);
+    |                   ^^^^^^^^^^^^^^^^
+
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  snapshot(): replaced by `snapshotState`
+  revertTo(uint256): replaced by `revertToState`
+Ran 6 tests for test/FreshCronos.t.sol:FreshCronosTest
+[PASS] test_five_wins_and_cap_state() (gas: 1265637)
+Logs:
+  five_wins: 5
+  five_attempts: 5
+  five_scan_gas: 872575
+  five_pool_delta_signed: 4750000000000000000
+  pool_after_5wins: 107355000000000000000
+
+[PASS] test_fresh_retry_attack_and_gas() (gas: 649977)
+Logs:
+  attempts: 1
+  wins: 1
+  lastWinGas: 120000
+  scanUsedGas: 181738
+  outerGasApprox: 233157
+  exploiter_balance_after: 3950000000000000000
+  pool_delta_signed: 950000000000000000
+  net_profit_wei: 950000000000000000
+
+[PASS] test_fresh_state_snapshot() (gas: 158937)
+Logs:
+  block: 113835014
+  timestamp: 1798142743
+  P1_balance: 112105000000000000000
+  P2_balance: 60448305132938069652
+  NEW_POOL_balance: 54360529000000000000
+  P1_paused: 0
+  P2_paused: 1
+  P1_gameCounter: 33
+  P1_totalWagered: 20400000000000000000
+  P1_totalPaidOut: 15795000000000000000
+  P1_totalGamesPlayed: 24
+  P1_registeredGames: 1
+  P1_game0: 1449470211832018644361330137191465726494758169438
+  game_minBet: 10000000000000000
+  game_maxBet: 1000000000000000000
+  game_houseEdge: 500
+  game_enabled: 1
+  game_winRate: 5000
+  game_payoutMultiplier: 19500
+  new_minPoolBalance: 18000000000000000000000
+  new_maxPayoutRatio: 1000
+  new_getPoolBalance: 54360529000000000000
+
+[PASS] test_gas_matrix() (gas: 4760623)
+Logs:
+  win_gas: 120000
+  win_gas: 150000
+  win_gas: 180000
+  win_gas: 210000
+  win_gas: 220000
+  win_gas: 230000
+  win_gas: 240000
+  win_gas: 260000
+  win_gas: 280000
+  win_gas: 300000
+  win_gas: 310000
+  win_gas: 330000
+  win_gas: 350000
+  win_gas: 360000
+  win_gas: 370000
+  win_gas: 390000
+  win_gas: 400000
+  matrix_calls: 29
+  matrix_wins: 17
+
+[PASS] test_new_pool_no_payout() (gas: 450554)
+Logs:
+  new_gid: 547
+  new_win: 0
+  new_payout: 0
+  new_wager: 10000000000000000000
+  new_pool_before: 54360529000000000000
+  new_pool_after: 64360529000000000000
+
+[PASS] test_p2_paused_blocks() (gas: 60780)
+Logs:
+  p2_call_ok: 0
+  p2_paused: 1
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 326.83ms (142.89ms CPU time)
+
+Ran 1 test suite in 330.36ms (326.83ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

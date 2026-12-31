@@ -1,0 +1,140 @@
+{
+  "ex_id": "EX-349",
+  "protocol": "Fibo",
+  "chain": "Base (chain ID 8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77061601,
+  "state_checked_at": "2026-12-30T03:51:35Z",
+  "min_capital_usd": 1.11,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 multi-block lock/close (20s) + separate claim; Uniswap V3 Base USDC/WETH 0.05% pool 0xd0b53D9277642d899DF5C87A3966A349A798F224 had 1,051,374.579163 USDC at pin (5 bps fee) but atomic repayment is impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across v3 native ETH: Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; 0.01 ETH quote fee 0.000002865356908913 ETH (~$0.00442), output 0.009997135 ETH, fill 2s, minDeposit 0.00032393 ETH. Fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~minutes, L1 gas).",
+  "bridge_route_chain_to_eth": "Across v3 USDC: Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; 1 USDC quote fee 0.014142 USDC (1.41%), output 0.985858 USDC, fill 7s, minDeposit 0.500147 USDC. Fallback canonical withdrawal via L2StandardBridge/OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (~7-day challenge), CCTP, or CEX.",
+  "private_mempool": "Base OP Stack L2 has a centralized sequencer and no public mempool; no documented Flashbots Protect/MEV Blocker Base endpoint. Submit directly to sequencer https://mainnet.base.org or own/private node. Copycat could race executeRoundTransition with an opposing same-timestamp Pyth update; mitigation direct sequencer private submission, single atomic transition tx, monitor lockPrice, small size.",
+  "siblings": [
+    {
+      "target": "Fibo ETH-USD market (primary)",
+      "chain": "Base",
+      "address": "0x2ddFbB97f2fb00E3BFf66CE42863d831861BB57B",
+      "tvl_or_balance": "13.983172 USDC custody; 4.573828 treasuryAccrued (onlyOwner); 9.409344 original-bettor claims/refunds",
+      "estimated_extractable_usd": 0,
+      "status": "dormant 184.65 days since block 47929754 (2026-06-28T12:14:15Z); rounds 6144/6145 Cancelled(NoBets); no victim pool",
+      "evidence": "fibo_state_77061601.json + fibo_activity_last_logs_summary.json"
+    },
+    {
+      "target": "Other markets in Fibo factory",
+      "chain": "Base",
+      "address": "0xD6c2509b8bD73BcDda35D784Ad7a8B65685c3b22",
+      "tvl_or_balance": "marketCount=1",
+      "estimated_extractable_usd": 0,
+      "status": "none exist",
+      "evidence": "fibo_state_77061601.json"
+    },
+    {
+      "target": "Other proxies using implementation 0xaa00...",
+      "chain": "multi-chain",
+      "address": "0xaA00CD3e6456FB500781a87705Dd67F48B72be39",
+      "tvl_or_balance": "unknown",
+      "estimated_extractable_usd": 0,
+      "status": "UNVERIFIED \u2014 no chain-wide proxy index; not this target",
+      "evidence": "UNVERIFIED.md"
+    }
+  ],
+  "blockers": [
+    "Decisive: at fresh pin block 77061601 there is no live victim pool; currentEpoch=6144 and latestCreatedEpoch=6145 are both Cancelled(NoBets) with totalUp=0 and totalDown=0; settlementEpoch=6146 points to non-existent round status=0, so executeRoundTransition reverts NoProgress (live fork verified).",
+    "Market round state frozen 184.65 days since last round-cancellation event block 47929754 (2026-06-28T12:14:15Z); factory marketCount=1, only market 0x2ddF...; no other markets.",
+    "Permissionless executeRoundLockAndAdvance only creates empty rounds 6146/6147 (live fork verified: after 2 calls currentEpoch=6146, totalUp=0, totalDown=0); attacker cannot manufacture a counterparty; self-betting both sides loses 5% fee.",
+    "Market USDC balance 13.983172 is not attacker-extractable: 4.573828 USDC treasuryAccrued onlyOwner (withdrawTreasury revert verified); 9.409344 USDC belongs to original bettors' claims/refunds (claim keyed to msg.sender; claimable(attacker,1)=0); no transferable position token.",
+    "To reach >=$5 net in a hypothetical round with 1 USDC attacker stake requires losing-side victim pool >=$5.35 (5% fee + gas); no such pool exists; dossier example with 3 USDC pool yielded only +0.485 USDC historical / +0.425 USDC at 5% fee.",
+    "What would flip verdict: a live open round with two-sided victim liquidity >=$5.35 and a same-second Pyth straddle/selectable update; none at pin."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: dormant market with zero victim pool; no opposing side",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight checks round pools; run.sh aborts step 3 if totalUp==0 or totalDown==0; NO-GO"
+    },
+    {
+      "risk": "Smart contract: owner UUPS upgrade/pause or setPyth/setFeeBps changes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify proxy/impl codehash in run.sh; owner is EOA 0x15dE...; re-check before any action"
+    },
+    {
+      "risk": "Market: claim/non-transferable BetInfo; original bettor only; USDC collateral depeg",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "claimable keyed to msg.sender; attacker claimable=0; USDC $1 peg; no exit market"
+    },
+    {
+      "risk": "Execution: 20s lock/close window and exact timestamp Pyth update requirement",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permissionless transition but needs blob files; Pyth fee 0 at pin; preflight abort conditions"
+    },
+    {
+      "risk": "MEV/front-run: copycat selects opposing same-timestamp Pyth update",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private sequencer submission/direct RPC, single atomic transition tx, small size"
+    },
+    {
+      "risk": "Bridge: ETH<->Base bridge fee/delay on funding/repatriation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across quote 2s/7s; canonical fallback 7-day; min capital $1.11 under $500"
+    },
+    {
+      "risk": "Regulatory/legal: oracle manipulation / market manipulation exposure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only/fork audit only; no broadcast; market abandoned"
+    },
+    {
+      "risk": "Counterparty: Pyth upgrade to unique parsing or market owner switch",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Check live Pyth impl selectors 0x4716e9c5/0xaccca7f9 and market codehash in run.sh"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX349Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/BinaryPredictionMarketUSDC.verified.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/base_block_77061601.json",
+    "evidence/fibo_activity_last_logs_summary.json",
+    "evidence/fibo_bridge_quotes.json",
+    "evidence/fibo_economics_calc.json",
+    "evidence/fibo_flash_and_price_reads_raw.json",
+    "evidence/fibo_historical_test.log",
+    "evidence/fibo_live_test.log",
+    "evidence/fibo_live_test_source.sol",
+    "evidence/fibo_negative_controls.json",
+    "evidence/fibo_pyth_duplicate_tx_evidence.json",
+    "evidence/fibo_pyth_reads_raw.json",
+    "evidence/fibo_pyth_selectors.json",
+    "evidence/fibo_rpc_raw_77061601.json",
+    "evidence/fibo_siblings_overlap.json",
+    "evidence/fibo_state_77061601.json",
+    "evidence/fibo_verified_source_hash.json",
+    "verdict.json"
+  ]
+}

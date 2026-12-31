@@ -1,0 +1,9 @@
+== EX-334 Helio P1 fee-bypass (NO-GO; dry-run default) ==
+DRY-RUN mode (default): read-only simulateTransaction, sigVerify=false; no signing/broadcast.
+To test the guarded path (expected to abort for non-recipient): CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX334_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Preflight OK: P1=ENicYBBNZQ91toN7ggmTxnDGZW14uv9UkumN7XBGeYJ4 ELF_sha256=702a610fd556c87e1815ac8c7147e26ecff65581448d18a6a806b952903d3863 slot=487663512
+Payment EwHKf84aPb7xQzgLPq4ZXyZG8JjmBgup6yJ1MzQ5ocB3: amount_raw=4500000000 withdrawal_raw=0 expired=True
+Payment token balance raw=4500000000 recipient=DyhwMPB6pi1br7XAoio5xJS56DPLXG5BfE8G8n3aw6w5
+DRY_RUN simulate withdraw(baseFee=0) recipient signer: err=None logs=['Program log: Amount to withdraw 4500000000, fee 0, total: 4500000000']
+CONTROL simulate withdraw(baseFee=35) recipient signer: err=None logs=['Program log: Amount to withdraw 4484250000, fee 15750000, total: 4500000000']
+NEGATIVE_CONTROL non-recipient signer: err={'InstructionError': [0, {'Custom': 6015}]} logs=['Program log: AnchorError thrown in programs/helio-protocol/src/instructions/withdraw.rs:15. Error Code: UnauthorizedSigner. Error Number: 6015. Error Message: Signer not authorized to perform operation..']

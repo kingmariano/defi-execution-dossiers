@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-354",
+  "protocol": "bow.fun",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 66.05,
+  "min_capital_usd": 49.45,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim dependency unobservable/absent: Hub.launchCount()=204 unchanged from dossier pin 148486000; last launch block 136400885 at 2026-12-12T15:01:58Z = 17.53 days with 0 launches. Exploit requires an external launcher tx with buyEth>0 and ineffective devBuyMinTokens.",
+    "Private sequencer mempool: Robinhood Chain orders by PGA tip with private waiting list; no public pending-tx feed and no Flashbots/MEV relay; feeds publish after ordering/execution. Cannot observe a pending victim tx to buy before/sell after it.",
+    "Self-trigger is value-negative: fresh fork self-launch only loses 0.003904425710156 ETH; full self-sandwich loses 0.004809563747201 ETH ($7.42); no-victim NVDA roundtrip loses 0.001076569495580756 ETH. No permissionless trigger exists.",
+    "Dossier PM address typo: 0x8366a39C670B4001A1121B8F6A443A643e40951 has 41 hex digits (invalid); correct deployed PoolManager from Hub slot3 config is 0x8366a39CC670B4001A1121B8F6A443A643e40951.",
+    "Dossier block-148486000 'launch trace' is the PoC's own simulated fork launch, not a historical user transaction (launchCount 204 already reached at block 136400885).",
+    "Conditional economics (if a victim existed): documented 0.1 ETH victim/0.05 ETH front = $8.24 gross/$7.75 all-in net; optimized budget 0.30 front = $36.22 net on ~$463; unconstrained max 1.50 front = $66.05 net on ~$2,314. Expected now $0.",
+    "What would flip: public/orderable mempool or guaranteed observable victim launch flow with buyEth>0 and no effective minOut."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

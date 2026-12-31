@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-90",
+  "protocol": "Silent Protocol",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26702718,
+  "state_checked_at": "2026-12-24T20:48:59Z",
+  "min_capital_usd": 1.07,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (zero principal required; GHOST has no Aave/Balancer/Uniswap V2/V3/Sushi liquidity; Aave WETH 372880 WETH and Balancer WETH 1230.73 WETH are irrelevant)",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 65,
+  "expected_profit_now_usd": 19.17,
+  "max_profit_usd": 593.18,
+  "maturity_days": 7,
+  "maturity_date": "2026-12-31T20:48:59Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the target chain and ETH treasury; native ETH is gas, no bridge needed. Minimum funding is gas only ($0.883 setup / $1.073 full 7-day cycle).",
+  "bridge_route_chain_to_eth": "Already Ethereum: SHHH -> WETH via Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D on pair 0x54b866bA55deB44eF7549B245234d01Df632c837 (0.30% fee; 6467.208687 SHHH -> 0.013133804712131811 WETH), then WETH.withdraw() -> native ETH. No alternate SHHH market; if pair drained, exit value $0.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (or MEV Blocker https://rpc.mevblocker.io). Export PRIVATE_RPC_URL, PRIVATE_KEY, CONFIRM_BROADCAST=YES, CONFIRM_MAINNET=YES, ACTION=claim SELL=1, then ./submit.sh --broadcast route (submit.sh runs forge script --broadcast against PRIVATE_RPC_URL). Never submit claim/swap to public mempool; set MIN_WETH_OUT.",
+  "siblings": [
+    {
+      "target": "Silent RewardDistributor target",
+      "chain": "Ethereum",
+      "address": "0xEc9d072e09641FB70Ac8B7B5Cda6217D0c517398",
+      "liquidity_or_cap": "SHHH/WETH V2 pair 0.4168077 WETH ($642.45) / 198,176.52 SHHH",
+      "estimated_extractable": "$19.17 first 7d; $392.79 1yr weekly; $593.18 theoretical 10yr net",
+      "status": "LIVE fork-proven block 26702718",
+      "evidence": "evidence/live_state.json; evidence/fork_verify.log"
+    },
+    {
+      "target": "Old RewardDistributor v1",
+      "chain": "Ethereum",
+      "address": "0x5FE657e51564ABb0083A30BB749C89DF8D60aC2f",
+      "liquidity_or_cap": "1,434.064 GHOST staked; totalCurrentStaked 1,434,064,000 fragments",
+      "estimated_extractable": "$0",
+      "status": "isInitialized=false; unprivileged stakeGhost reverts 0x87138d5c",
+      "evidence": "evidence/old_sibling_rd.json"
+    },
+    {
+      "target": "Silent Arbitrum deployments",
+      "chain": "Arbitrum",
+      "address": "14 deployments in addresses/silent-protocol.json",
+      "liquidity_or_cap": "no GHOST/SHHH/RewardDistributor deployment",
+      "estimated_extractable": "$0",
+      "status": "no same bug sibling",
+      "evidence": "research/campaigns/remaining-defi-categories/addresses/silent-protocol.json"
+    },
+    {
+      "target": "Existing live same-bug exploiter",
+      "chain": "Ethereum",
+      "address": "0x89b7554A6447846817cE1739A84cFCe352841330",
+      "liquidity_or_cap": "pending 163,440.106 SHHH (beneficiary 0xb7Afc1585CE1Af2f228b42328733410c87E3433e)",
+      "estimated_extractable": "$0 to attacker",
+      "status": "not attacker-controlled; confirms bug live; its claim could dump pool",
+      "evidence": "evidence/live_state.json"
+    },
+    {
+      "target": "Other SHHH/GHOST pools",
+      "chain": "Ethereum",
+      "address": "Uniswap V2/V3/Sushi factories",
+      "liquidity_or_cap": "only V2 SHHH/WETH pair exists; no V3/Sushi/GHOST pools",
+      "estimated_extractable": "$0 additional",
+      "status": "no alternate exit or flash source",
+      "evidence": "evidence/flashloan_liquidity.json"
+    },
+    {
+      "target": "Duplicate/overlap scan",
+      "chain": "all",
+      "address": "pocs/INDEX.csv; extractables/; EX-01..EX-83 reports",
+      "liquidity_or_cap": "only EX-90 references Silent Protocol RewardDistributor; EX-34 Delta ghost-position unrelated",
+      "estimated_extractable": "$0",
+      "status": "no duplicate",
+      "evidence": "pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: RewardDistributor paused or emergency action by recoveryAddress/owner",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight paused/isInitialized; claim promptly after accrual; monitor state; no principal locked"
+    },
+    {
+      "risk": "Smart contract: RewardDistributor/SHHH/GHOST/pair codehash or upgrade changes",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Exact live codehash checks in run.sh/submit.sh preflight; abort on change"
+    },
+    {
+      "risk": "Smart contract: keeper distributeRewards changes rate or SHHH owner pauses inflation",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read ghostRewardState.rewardRate and inflationPaused before each claim; harvest first cycle early; do not rely on 10yr model"
+    },
+    {
+      "risk": "Market: SHHH sale slippage/depletion of shallow V2 pool (0.4168 WETH cap)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Sell in small claims every 7-56 days; set MIN_WETH_OUT; stop when marginal revenue below gas; model uses exact constant product impact"
+    },
+    {
+      "risk": "Market: existing live exploiter or copycats claim/sell 163,440 SHHH draining WETH",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Claim/sell private early; do not count existing pending; monitor pair reserves and stop if WETH reserve collapses"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong chain/nonce, gas spike, tx revert",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight chainid/codehash/state; fork tests 6/6; dry-run ephemeral signer; private RPC; capped gas limits"
+    },
+    {
+      "risk": "MEV/front-running: sandwich of claim+swap or copycat claim in public mempool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Submit through Flashbots Protect/MEV Blocker, set MIN_WETH_OUT, separate stakes from claim/swap; stakes have no value to copy"
+    },
+    {
+      "risk": "Bridge: not applicable (Ethereum native, no bridge)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "None required; treasury and exit are native ETH/WETH on Ethereum"
+    },
+    {
+      "risk": "Regulatory/legal: token/emission characterization, sanctions, tax reporting",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain call, no KYC/allowlist; small size; user handles local reporting/legal review"
+    },
+    {
+      "risk": "Counterparty/admin: owner/keeper key control or malicious rate/pause; SHHH/WETH LP holders",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No admin action needed for exploit; preflight state; never lock principal; worst-case loss capped at gas"
+    },
+    {
+      "risk": "Worst-case loss: gas only if paused/reverted/drained before sale; no principal at risk",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Cap spending; total setup+claim gas ~$1.07; stop if stream ends; recovered value may be $0 if pool drained"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/SilentExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/SilentLive.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_header.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run.log",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_verify.log",
+    "evidence/fork_verify.t.sol",
+    "evidence/live_state.json",
+    "evidence/old_sibling_rd.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "evidence/swap_quotes.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-46",
+  "protocol": "Token Mill",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.639968,
+  "max_profit_usd": 0.639968,
+  "min_capital_usd": 1.7833,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Total net across all 25 positive markets 11,018,739 lamports = $0.63997 < $5; top market 1,152,906 lamports = $0.06696",
+    "Even gross pending staking fees across all 127 fresh capturable markets = 71,839,618 lamports = $4.1724 < $5; after unavoidable 515,000/618,000 rent only 25 markets positive",
+    "One-shot per market: claim zeroes pending_staking_fees; duplicate claim returns 0 extra (gross identical 2,290,906); no loop; 102 other fresh markets net-negative",
+    "Race-sensitive first-staker capture with no private mempool; loser loses 1,138,000 lamports ($0.066) per new market; public state mutable",
+    "Design ambiguity: dossier-cited EVM TMStaking.sol comment says first deposit/vesting gets accumulated fees intended; exact source not present in workspace (UNVERIFIED)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

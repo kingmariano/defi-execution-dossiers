@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-347",
+  "protocol": "Ether Share (LaunchpadRewardsDistributor stale snapshot)",
+  "chain": "Robinhood Chain (4663)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.78,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Expected net now = $0: all five old distributors hold 0 fee-token balance and ETH balance == lastAccountedBalance (CARDIP 0.000209519960339142, GTI 0.004097637083816286, GRINCH 0.000761871191494852, V1 0.001636633681467705, FREEZE 0); eth_call harvest(0) returns 0 on all; sync() sets userRewardPerTokenPaid=rewardPerTokenStored so historical accounted ETH is not claimable. Dossier's 'existing unharvested fees can also be harvested' claim is false. Attack costs ~0.000014 ETH ($0.022) gas with zero revenue.",
+    "Future fee stream is speculative, intermittent, non-accruing third-party volume: 24h holder fees across old pools $0.1735 (GTI only; CARDIP/GRINCH/V1 0; FREEZE holderFeeBps=0). Attacker pace $0.152/day at 24h (33d to $5 if repeated), $0.0787/day on trailing 7d (63.5d); 3/5 pools zero 7-47 days; 7 of last 14 days zero trades. Not a lock/epoch/emission stream; no profitable way to manufacture volume (wash trading loses creator+platform slices ~1-2.5% plus price impact vs captured holder slice <=1.5%*share).",
+    "Min capital $0.78 all-in via Relay/LiFi (0.0005 ETH + L1 gas; $0.022 on-L2-only) fits $500, but fixed repatriation/funding costs (~$0.03 Relay fee, ~$0.008 bridge) consume any micro-fee; no profit exists to bridge now.",
+    "Dossier economics stale/wrong: 0.1 ETH victim trade yields 984,601,666,357,963 wei = 0.000984602 ETH = $1.5158 gross at live ETH $1,539.52, not $2.95 (which assumed $3,000/ETH); and no such trade exists now. Dossier's $0 profit-now framing should be $0 realized; bug itself confirmed live/fork.",
+    "What would flip verdict: verified real ongoing third-party volume yielding >=$5 net captured holder fees within a defined window (e.g., >=0.00325 ETH/day to attacker / >=0.0037 ETH/day GTI holder fees at 87.6% share) or any unaccounted token/ETH fee delta >=$5 harvestable at pin."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

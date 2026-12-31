@@ -1,0 +1,171 @@
+{
+  "ex_id": "EX-419",
+  "protocol": "Zero1 Labs (DEAI DailyVesting staking vaults)",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26746630,
+  "state_checked_at": "2026-12-31T00:16:11Z",
+  "min_capital_usd": 499.22,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none usable \u2014 atomic impossible: DAILY3 linear 273.93-day vesting with same-block claim=0 (Uniswap V3 DEAI pool fee 0.3% but cannot repay; Aave V3 DEAI reserve absent; Balancer/Morpho/Euler DEAI balance 0); capital $499.22 within $500 budget so flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1,
+  "expected_profit_now_usd": 71.3,
+  "max_profit_usd": 268.89,
+  "maturity_days": 273.93,
+  "maturity_date": "2027-09-30T22:37:38Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Not applicable \u2014 target is Ethereum mainnet where ETH treasury resides; wrap 0.3115 ETH to WETH (0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2), swap WETH->DEAI on Uniswap V3 pool 0x1385Fc1Fe0418ea0B4Fcf7Adc61FC7535AB7F80d fee 3000 via SwapRouter 0xE592427A0AEce92De3Edee1F18E0157C05861564; no bridge.",
+  "bridge_route_chain_to_eth": "Same-chain exit: claim DEAI from DAILY3 0x8DBA1f564458dd46283ca3a4CDf6CA019963aB42, approve SwapRouter, swap DEAI->WETH on Uniswap V3 pool 0x1385Fc1Fe0418ea0B4Fcf7Adc61FC7535AB7F80d fee 3000 (live 21,298,462.52 DEAI / 1.495853 WETH), WETH.withdraw(); fork-proven 0.3115 ETH -> 0.356490637 ETH gross, net $71.30 after 1.2M gas; no bridge.",
+  "private_mempool": "Ethereum mainnet: use Flashbots Protect RPC REDACTED or MEV Blocker https://rpc.mevblocker.io as BROADCAST_RPC_URL; do not use public mempool. Stake tx is time-locked (no atomic steal); claim+exit reveals ~$572 swap, use private RPC/bundle; copycat/other stakers could drain vault balance -> monitor and partial-claim early.",
+  "siblings": [
+    {
+      "target": "DailyVesting v3 (primary, 25% APY, 273.93d lock)",
+      "chain": "Ethereum",
+      "address": "0x8DBA1f564458dd46283ca3a4CDf6CA019963aB42",
+      "tvl_or_liquidity": "5,422,482.72 DEAI vault balance ($1,879) + Uniswap V3 DEAI/WETH 21.30M DEAI/1.4959 WETH",
+      "estimated_extractable_usd": 71.3,
+      "status": "LIVE/open, fork-proven, best yield; recommended $499.22 all-in -> $71.30 net at maturity 2027-09-30",
+      "evidence": "evidence/fork_test.log; evidence/calculations.json"
+    },
+    {
+      "target": "DailyVesting v2 (20% APY, 182.62d lock)",
+      "chain": "Ethereum",
+      "address": "0x88062FE2751f3D5cEC18F6113A532A611632ae79",
+      "tvl_or_liquidity": "963,297.53 DEAI ($334)",
+      "estimated_extractable_usd": 37.36,
+      "status": "LIVE/open, lower return than v3",
+      "evidence": "evidence/fork_test.log"
+    },
+    {
+      "target": "DailyVesting v1 (15% APY, 91.31d lock)",
+      "chain": "Ethereum",
+      "address": "0x7AabE771aCcAa3F54a1B7c05d65c6E55d0Cd0Af6",
+      "tvl_or_liquidity": "1,180,676.68 DEAI ($409)",
+      "estimated_extractable_usd": 12.19,
+      "status": "LIVE/open, lower return than v3",
+      "evidence": "evidence/fork_test.log"
+    },
+    {
+      "target": "Staking Vault v4 (10% APR, 10d announce)",
+      "chain": "Ethereum",
+      "address": "0x68605AA964F25aC8c7C159331F9dF050321FDcc6",
+      "tvl_or_liquidity": "6,751,785.11 DEAI ($2,340)",
+      "estimated_extractable_usd": 36.65,
+      "status": "LIVE/open, 365d test net $36.65; impl source unverified; claims active",
+      "evidence": "evidence/fork_test.log; evidence/live_state_eth_26746630.json"
+    },
+    {
+      "target": "7 lineage vesting proxies (no APR)",
+      "chain": "Ethereum",
+      "address": "0xfF86b561cf16B74D565b658b36dBC8e8f839fDcf, 0x274C375273d8CADb69F0a584FB8f4614B7A2fe28, 0x09D206c0eB5984d48d5BBEd3167B90A316987971, 0x358F3830BEc02E22D3b5755b54762B687FE95cA0, 0x47369f68166aAeEC7B6A1b55f875a22e780Eb488, 0xE7BC7685dc329D1e5F7bE9f1Baf46c520BB5272E, 0xacDEF58482F397Df552A4Eec05b88B5cA5352269",
+      "tvl_or_liquidity": "~13.1M DEAI total (P9653794 9,653,793.98; P2939094 2,939,094.74; etc.)",
+      "estimated_extractable_usd": 0.0,
+      "status": "no unprivileged yield/claim gain; excluded",
+      "evidence": "evidence/siblings_overlap.json"
+    },
+    {
+      "target": "Other chains / deployers",
+      "chain": "none",
+      "address": "none",
+      "tvl_or_liquidity": "0",
+      "estimated_extractable_usd": 0.0,
+      "status": "Zero1/DEAI deployments only Ethereum; no cross-chain siblings",
+      "evidence": "evidence/siblings_overlap.json"
+    }
+  ],
+  "blockers": [
+    "Maturity gate: DAILY3 lockPeriod=23,667,687s (273.9316 days); full profit from pin T0 2026-12-31T00:16:11Z matures 2027-09-30T22:37:38Z; stake later shifts maturity; claim is linear so partial early unwinds pay pro-rata (same-block claim=0), but full interest requires full lock and cannot be shortened/bypassed.",
+    "Capital fits $500: recommended 0.3115 ETH principal ($498.51) + conservative 1.2M gas ($0.70) = $499.22 all-in -> $71.30 net; absolute $5 threshold ~0.02 ETH ($32.01) + gas = $32.71 -> $5.06 net. Unconstrained optimum 8 ETH ($12,803) -> $268.89 net is capital-gated beyond budget.",
+    "Owner/ProxyAdmin risk: owner EOA 0xFA330... can rescueERC20Token / setVestingStop / setLockPeriod / setApy with no timelock; last owner tx 2026-08-07 (dormant) but worst-case loss up to $499.22 principal+gas; `isVestingStop` blocks claim too.",
+    "Vault insolvency / competition: DAILY3 balance 5.42M DEAI vs our ~1.39M full claim; other claims active (115k DEAI 2026-12-14, 55.7k 2026-12-23, 365 2026-12-27) and vault4 has been drained 12,789.86 DEAI since dossier pin; claim can revert if vault insufficient; monitor and partial-claim early.",
+    "Market risk over 273.93d: DEAI is an unhedged low-liquidity token (only V3 WETH pool ~1.496 WETH/$9.8k); pile ~14% expected return can be erased by DEAI price/liquidity decline or pool removal; exit via private RPC/bundle with MIN_WETH_OUT guard.",
+    "UNVERIFIED forward items: 2027 gas/base fee, 2027 DEAI price/pool liquidity, future owner action and other stakers' claims, Vault4 implementation source (not in primary path); raw Vault4 slot 0x6b56ee02 differs from balance-implied withdrawn by constant 935,896.09134 DEAI."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner/ProxyAdmin calls rescueERC20Token, setVestingStop, setLockPeriod or setApy during 273.93d lock (no timelock)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Owner dormant since 2026-08-07; preflight codehash/impl slot/state before stake/claim; monitor; linear early partial claims reduce exposure; worst-case unclaimed principal ~$498.51"
+    },
+    {
+      "risk": "Smart contract: vault drained by other stakers before claim; claim reverts due insufficient DEAI balance",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Vault holds 5.42M DEAI vs ~1.39M claim; script checks vault balance >= due before claim; monitor and partial-claim early; abort if stopped/balance misses"
+    },
+    {
+      "risk": "Market: DEAI price or Uniswap V3 liquidity falls / pool removed during 273.93d lock; ETH price moves",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Exit immediately at maturity; split/sell via aggregator; MIN_WETH_OUT=0.33 ETH; worst-case principal ~$498.51 at risk; expected net only ~14% margin"
+    },
+    {
+      "risk": "Execution: gas spike, RPC/archive failure, nonce ordering, wrong chain or failed approval",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "run.sh chain-id/codehash/state preflight; 1.2M gas budget (10x spike still nets ~$64); private RPC; dry-run first; env-only keys"
+    },
+    {
+      "risk": "MEV/front-running: exit swap sandwiched or copycat drains vault balance first; private relay limits",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "BROADCAST_RPC_URL=Flashbots Protect/MEV Blocker; MIN_WETH_OUT; time-locked stake cannot be stolen atomically; split exit / bundle"
+    },
+    {
+      "risk": "Bridge: none (Ethereum mainnet same-chain treasury and exit); no wrapped-asset or bridge delay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge used; ETH/WETH native; retry router swap or aggregator if pool changes"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting an insolvent yield scheme; securities/tax/sanctions or KYC constraints",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless public contracts, no allowlist/KYC; comply with applicable law; document basis; avoid sanctioned addresses"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA owns ProxyAdmin and can upgrade implementation; off-chain dependence",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight pins EIP-1967 impl slot 0x35aa... and codehash; monitor owner/impl; dormant 4.5 months; partial early claims"
+    },
+    {
+      "risk": "Token behavior: DEAI is fixed-supply 18-dec ERC20; possible fee-on-transfer/blacklist/pause not observed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified exact balance transfers in fork; fixed supply 1e27; codehash pinned; no unusual token hooks observed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/EX419Cycle.s.sol",
+    "broadcast/test/EX419Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_and_exit.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dryrun_3115.log",
+    "evidence/flashloan_analysis.json",
+    "evidence/fork_more.log",
+    "evidence/fork_rec.log",
+    "evidence/fork_test.log",
+    "evidence/live_state_eth_26746630.json",
+    "evidence/owner_activity.json",
+    "evidence/pin_block.json",
+    "evidence/raw_rpc_eth_26746630.json",
+    "evidence/run_dryrun.log",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

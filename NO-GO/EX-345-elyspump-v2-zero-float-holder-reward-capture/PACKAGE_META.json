@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-345",
+  "protocol": "ElysPump V2",
+  "chain": "Elysium",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.114,
+  "min_capital_usd": 1.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "On-chain net after mandatory deployment gas is 0.001734193 HYPE = $0.114 at live HYPE $65.75 (fork-measured 5,309,418 total deploy-tx gas at pinned 500,050,000 wei; claimed 4,389,535,047,855,818 minus buy 367,254,051,628 minus gas 2,654,974,470,900,000), >40x below the $5 GO threshold; at base fee >=1 gwei net is negative (-$0.060).",
+    "Realizable value after mandatory exit is $0: net 0.001734 HYPE is 5.8x below Synthra ElysiumExitGateway instant-exit minimum 0.01 HYPE (2% fee) and below fixed HyperEVM->Ethereum bridge/gas (~$0.3-0.6); regular Orbit withdrawal has ~5.6-day challenge and still costs more than proceeds.",
+    "No time-accruing/repeatable stream: 35.8h after dossier pin all 326 token states and launchCount=326 are byte-identical (no new launches/fees); all zero-eligible native pending totals only 0.0045004 HYPE + 0.0004172 undistributed = $0.323 gross < $5; 13th-best token has 0.000083 HYPE pending < ~0.00019 HYPE per-token gas.",
+    "Self-trading cannot manufacture rewards: currentBuyFeeBps=200 (2%) plus sell fee, split into platform/receiver/holder/buyback buckets; buybackPending (e.g. 138,320,000,000,000 wei on Miko) is not captured by this path, so self-trading loses more than it captures; V3 dust and KNTQ are negligible.",
+    "Dossier overstated net by omitting Attacker/Runner deployment gas and mandatory exit minimum/bridge costs and using HYPE $68.965 (net $0.1582 claimed vs $0.114 live on-chain and $0 realizable)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

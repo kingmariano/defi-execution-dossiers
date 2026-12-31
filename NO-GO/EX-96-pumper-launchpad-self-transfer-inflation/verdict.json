@@ -1,0 +1,108 @@
+{
+  "ex_id": "EX-96",
+  "protocol": "Pumper Launchpad (legacy PumperProtocolToken self-transfer balance inflation)",
+  "chain": "Stable",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 51825229,
+  "state_checked_at": "2026-12-24T20:45:37Z",
+  "min_capital_usd": 2.29,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary — required capital is dust (47 x 1e13 wei WgUSDT = $0.00047 + gas ~$0.08); canonical Aave V3/Balancer V2/Morpho Blue/Euler/Uniswap V3 factory-router have zero code on Stable at pin; Uniswap V3-style target pool 0xa036... exposes flash() at fee 10000 (1%) but would add fee with no benefit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.09,
+  "max_profit_usd": 2.09,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDT 0xdAC17F958D2ee523a2206206994597C13D831ec7 -> USDT0 Legacy Mesh/OFT adapter 0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee (LayerZero EID 30101) -> USDT0 OApp 0xedaba024be4d87974d5aB11C6Dd586963CcCB027 on Stable; burn/mint native USDT0, fee 0.03% + Ethereum source gas, time ~minutes, 3/3 DVNs, min bridge dust; fallback Stable Hub/LI.FI Diamond 0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37 or CEX USDT0 deposit; estimated funding gas+swap ~$0.62",
+  "bridge_route_chain_to_eth": "Stable native USDT0 -> USDT0 OApp 0xedaba024be4d87974d5aB11C6Dd586963CcCB027 quoteSend to EID 30101 (Ethereum), live nativeFee 1.594217324596406049 USDT0 + 0 lzTokenFee at block 51825312, burn on Stable/unlock native USDT on Ethereum, ~minutes; failure modes DVN/executor delay or OApp pause; fallbacks Stable Hub, CEX withdraw USDT to Ethereum, or retain USDT0 on Stable (not ETH)",
+  "private_mempool": "Stable has public mempool, deterministic single-slot finality (~0.7s) and base-fee-only pricing; no public Flashbots/MEV Blocker/bloXroute relay documented. Use dedicated/own RPC or Stable Enterprise Guaranteed Blockspace if available; pool drain is atomic single contract tx; never rely on public shared RPC. Exact guarded command: PRIVATE_RPC_URL=<dedicated-988-rpc> CONFIRM_BROADCAST=YES ./submit.sh --broadcast (NO-GO; do not run).",
+  "siblings": [
+    "47 legacy PumperProtocolToken pools (54 total legacy tokens, 6 code variants) at Stable: live material pool custody 4.090726753466746389 WgUSDT; all code sizes/hashes match dossier; fork-verified TATER pool 0xa0364141418527E606e2C4DCD3405B2044A73C84 drained 1.023331365563160605 WgUSDT",
+    "3 legacy reward pots: V8 0x665594A054f702332AF7BD8f4243b75199A7e115 (0.119 WgUSDT; fork-verified claim 118219490218475520 wei), 0x4158c3850b96330c7ac58610bae10a1002060c8c (0.09630001217999815), 0x38cbd4b0e154d4b34ecec94dd7a1c2cae0a037ab (0.07684013360408602); total material reward 0.29214014578408415 WgUSDT",
+    "Dust legacy tokens (4 rows, 0.000003928031917793 WgUSDT total) below gas threshold; no value",
+    "Later Pumper families (PumperLaunchpad 5/28 tokens, V4 3/11, V4Multi 1/1, V4Multi4 1/3, LockLaunchpad 3/4, registry 0x7Cd190e5Ba34C1Ec8FE07F78EddB026719940492) use fixed standard PumperToken and are not affected by self-transfer write; no other-chain siblings",
+    "Duplicate/overlap check: pocs/INDEX.csv has only EX-96 for Pumper/Stable; no EX-01..EX-83 report or other EX dossier overlaps this finding"
+  ],
+  "blockers": [
+    "Verified live cap: at fresh pin 51825229 total legacy custody is 4.382870827282748332 WgUSDT (~$4.38 at $1.00/WgUSDT), below the $5 GO floor before any cost; dossier pinned 51657011 totals match exactly",
+    "Verified mandatory cost: LayerZero USDT0 quoteSend Stable->Ethereum (EID 30101) nativeFee = 1.594217324596406049 USDT0 at block 51825312 (plus ~$0.08 Stable gas and ~$0.62 Ethereum funding) leaves max net ~$2.09; gross cap can never reach $5 from this bug family",
+    "Dossier omitted outbound bridge/funding costs; its 'net positive' PoC 1.1415 WgUSDT is gross of gas and ~$1.59 fixed repatriation fee",
+    "No provider/size/loop can exceed the fixed 4.38 WgUSDT live custody; only a future increase in legacy pool/reward balances above ~$7.5-8.0 gross (or elimination of outbound fees) would flip verdict"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: six legacy token variants differ (7787 lacks eligibleSupply; reward logic differences) and launchpad launch may be non-live for a target",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight live flag and code size/hash per token; target only live legacy tokens; fork simulation; abort target on revert"
+    },
+    {
+      "risk": "Market: WgUSDT/USDT0 depeg or thin Uniswap V3 liquidity; 1% pool fee and tick dust",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Peg verified at $1.00; dust left <$0.01; atomic execution; quote live balances at pin"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/key handling, sequential reward-path txs",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dedicated RPC, fixed gas estimate with cap, key only from env, dry-run preflight, single atomic pool-path contract tx"
+    },
+    {
+      "risk": "MEV/front-running: copycat sees self-transfer/buy and races pool drain or reward claim; Stable has no documented public private relay",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic contract pool drain; dedicated/direct RPC or Enterprise Guaranteed Blockspace; reward path small value; worst-case loss gas only"
+    },
+    {
+      "risk": "Bridge: LayerZero OFT DVN/executor failure or delay, USDT0 OApp pause, Ethereum gas spike; fixed 1.5942 USDT0 outbound fee",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "quoteSend preflight and amount check; fallback Stable Hub/CEX; do not rely on $4.38 gross to cover fee; worst-case loss round-trip ~$2.3"
+    },
+    {
+      "risk": "Regulatory/legal: stablecoin/launchpad jurisdiction, sanctions, tax reporting",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody unprivileged EOA, no allowlist/KYC in contracts; avoid sanctioned addresses; record tx basis"
+    },
+    {
+      "risk": "Counterparty/admin: registry/launchpad owner 0xa79f9370160864D00b6e050D621f9181797CE27B can retire/control metadata or launch states",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Check launches(token).live and balances at execution; atomic transaction; owner cannot mint/burn legacy tokens other than launchpad path observed"
+    },
+    {
+      "risk": "Token behavior: EOA reward path depends on eligibleSupply and deposit rounding; contract holder ineligible",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use contract holder for pool path; exact deposit formula for reward path; fork negative control with fixed PumperToken unchanged"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PumperDrain.s.sol",
+    "broadcast/script/PumperRewardDrain.s.sol",
+    "broadcast/src/PumperDrainer.sol",
+    "broadcast/src/PumperTargets.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/PumperSim.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/fork_test_pinned_51822901.log",
+    "evidence/layerzero_bridge_quote_51825312.json",
+    "evidence/live_state_51825229.json",
+    "verdict.json"
+  ]
+}

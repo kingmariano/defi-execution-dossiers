@@ -1,0 +1,112 @@
+{
+  "ex_id": "EX-248",
+  "protocol": "Aevo Options (legacy Ribbon/Aevo Gamma)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26740814,
+  "state_checked_at": "2026-12-30T04:44:11Z",
+  "min_capital_usd": 0.202708,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed: margin 1 micro-USDC ($0.000001) + ETH gas $0.202707; Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2 has 221.507772 USDC liquidity and 5 bps premium (fee on 1 micro-USDC = 5e-11 USDC), but ETH gas cannot be flashloaned and expiry wait/1-block dispute is non-atomic; flashloan adds only overhead",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.645058,
+  "max_profit_usd": 0.645058,
+  "maturity_days": 0.13598,
+  "maturity_date": "2026-12-30T08:00:00Z (next 08:00 UTC expiry 1798617600; +1 block dispute finality)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "N/A - target chain is Ethereum mainnet (treasury chain); no bridge. Attacker needs 1 micro-USDC margin and ~0.000132 ETH gas on Ethereum (ETH/USD $1539.05 via Chainlink 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419)",
+  "bridge_route_chain_to_eth": "N/A - profit is canonical USDC already on Ethereum; no bridge or swap required. Optional Uniswap V3 USDC/WETH pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 holds 9,037,357.721384 USDC and 31,376.02439 WETH at pin, but gas exceeds 0.85 USDC swap value; hold USDC.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io private RPC; submit via forge script --broadcast --rpc-url $PRIVATE_RPC_URL or cast send --private-key; never public mempool. Competitor 0xFA4e... already holds oToken 0x462C... for expiry 1798617600; copycats can copy setup/redeem; loss limited to gas (~$0.20) + 1 micro-USDC.",
+  "siblings": [
+    "MarginPool USDC 0x3c212A...10bE: 847,765 stored units (847,865 actual), $0.847765 gross / $0.645058 net live path; fork PASS; NO-GO <$5; competitor 0xFA4e... active setup blocks 26740087-26740094",
+    "MarginPool WETH 1,841,620 wei and APE 138,208,633,789 wei: permissionless expiry setter exists but dust <$0.00000001 each",
+    "MarginPool WBTC 232,316 sats ($214.75 nominal): gated by ManualPricer 0xFC988789fC586B8f1d5E03825a9F3614309FB0B7 bot EOA 0x482b8c...; setAssetPricer/getPrice/setExpiry reverts fork-confirmed",
+    "MarginPool wstETH 7,351,799,290,237,699 wei ($29.19 nominal): gated by ManualPricer 0x00E81211cE0Fa2A46A2838d6B4861b5Bdb5cc87F same bot",
+    "MarginPool SAMB1 2000 ($50.52 at $0.02526; dossier $5,052 is 100x error) and SAMB2 300 ($2.5227 at $0.008409; dossier $252.27 100x error): gated by ManualPricers 0xa1b7.../0x32bC... bot Safe 0x7fE588...",
+    "Legacy Ribbon vaults (0x2575... etc): bricked/insolvent against MarginPool shortfall (closeRound reverts); not extractable via this bug",
+    "Aevo L2 core chain 2999 (~10.87M USDC etc): separate closed-source UUPS proxies, keeper/owner gated per dossier; UNVERIFIED in this pass, no path claimed",
+    "Duplicate check: pocs/INDEX.csv 416 rows and prior EX-01..EX-223 reports contain only EX-248 for Aevo/Ribbon/Gamma; no duplicate"
+  ],
+  "blockers": [
+    "Maximum gross extractable at fresh pin is 0.847765 USDC ($0.8478), below the $5 threshold even at zero gas; one-shot shared balance drain, non-loopable (after payout stored USDC=0).",
+    "Net after live gas is $0.645058: 2,256,932 gas x 0.058357531 gwei = 0.0001317 ETH = $0.202707 at ETH $1,539.05. Breakeven gas 0.2441 gwei; above that net-negative.",
+    "Latent WBTC/wstETH/SAMB residual is only ~$297.0 nominal (WBTC $214.75 + wstETH $29.19 + SAMB $53.04; dossier $5,548 is a 100x SAMB scaling error) and is gated: ManualPricers are bot-only (EOA 0x482b... / 2-of-4 Safe 0x7fE588...); whitelisted ChainlinkPricer/UniswapPricer cannot price WBTC/wstETH (getPrice reverts); setAssetPricer and ManualPricer.setExpiryPriceInOracle revert for attacker (fork-verified); canSettleAssets(WBTC collateral)=false.",
+    "Competitor 0xFA4e1215C3a2D87c7B7A4846917edB724a634E2e already registered rETH pricer 0xefbb... and created oToken 0x462C21260a1e68A333fc10164C35c8B6Dd381E4b for expiry 1798617600, depositing 1 micro-USDC and minting 1e8 oTokens (blocks 26740087-26740094), and can redeem the shared balance first.",
+    "Dossier errors corrected: SAMB latent values 100x overstated; MarginPool code_size 3541 vs live 5689 bytes (bytecode unchanged oldpin vs freshpin); stored USDC 847764 -> 847765 due competitor deposit; live ETH price $1539.05 and gas 0.05836 gwei vs dossier $1576.365 / 0.04628 gwei."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (owner Safe pauses/blacklists oToken/upgrades Controller or Oracle)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight checks paused flags/code hashes/pricer state; fork proof at fresh pin; NO-GO guard"
+    },
+    {
+      "risk": "Market/oracle (gas spike above 0.244 gwei, ETH price move, USDC freeze/depeg)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live gas read; breakeven 0.244 gwei; net $0.645 at pin; no execution required"
+    },
+    {
+      "risk": "Execution (two-phase expiry/setExpiry/redeem tx failure, competitor race)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Dry-run default, preflight, atomic per-phase helper, retry redeem; competitor already set up"
+    },
+    {
+      "risk": "MEV/front-running (permissionless copycats, public mempool, competitor 0xFA4e...)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker private tx; never public mempool; loss capped at gas + 1 micro-USDC"
+    },
+    {
+      "risk": "Bridge (none; same-chain Ethereum, L1 congestion/gas)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No bridge; hold USDC; L1 gas budget"
+    },
+    {
+      "risk": "Regulatory/legal (permissionless drain of shared pool collateral)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only NO-GO package; do not execute; legal review"
+    },
+    {
+      "risk": "Counterparty/admin (Safe owners, ManualPricer bot/Safe, don't unlock latent)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Only gates latent; monitor bot/owner events; re-evaluate if prices published"
+    },
+    {
+      "risk": "Token behavior (USDC blacklist/freeze, leftover dust, unaccounted 100 units capped)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live canonical USDC balances; payout capped by stored assetBalance; dust ignored"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/AevoDrainScript.s.sol",
+    "broadcast/src/AevoUsdcDrain.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/eth_live_state.json",
+    "evidence/eth_logs_since_pin.json",
+    "evidence/eth_support_reads.json",
+    "evidence/fork_AevoFresh.t.sol",
+    "evidence/fork_aevo_fresh_26740814.log",
+    "evidence/reconciliation.json",
+    "evidence/source_excerpts.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,7 @@
+# UNVERIFIED items — EX-207 (fresh state 2026-12-24T21:56:18Z)
+
+- **Third-party fast-bridge quotes** (Relay/deBridge/Across/Orbiter): no live quote captured. Relay quote API requires a key (HTTP 429), Across does not support Taiko/Mantle routes, deBridge endpoint returned 404 in prior attempts. Canonical bridge routes and on-chain gas are verified instead; any fast-bridge fee is numeric estimate only and would exceed gross.
+- **Mantle L1 data fee exact signed-tx serialization**: `GasPriceOracle.getL1Fee(bytes)` was read live with a signed-shape EIP-1559 dummy RLP (116 bytes, no signature broadcast) returning 23,680,912,699 wei. Exact fee depends on final calldata length/signature; immaterial (<$0.00004 even at conservative ETH-wei conversion) to the NO-GO.
+- **Other-chain siblings (~25/40 chains)**: not all re-read fresh; only Ethereum, Optimism, Arbitrum, Polygon were live-verified (total ~$0.002 dust). Other-chain balances rely on dossier wave_29 scan evidence and are labelled UNVERIFIED fresh.
+- **M-BTC true executable sale price**: iZiSwap pool `0x79a9ea667437e457d3b1deee2bce272a3263f910` has $827.89 reserve and $0 24h volume; GeckoTerminal pool price $29,185.02 vs DefiLlama mark $66,112.81. No multi-hop router quote was executed; both prices are used and total gross remains <$5 either way (and $0.4527 excluding M-BTC).
+- **Private relay on Taiko/Mantle**: no official general private mempool/relay verified; using direct sequencer RPC and single atomic tx as mitigation. Any custom RPC privacy endpoint is UNVERIFIED.

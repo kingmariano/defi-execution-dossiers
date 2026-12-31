@@ -1,0 +1,92 @@
+{
+ "target": "Aperture LM V3/V4 instant-liquidity helper 0xD83d960deBEC397fB149b51F8F37DD3B5CFA8913 on Polygon",
+ "polygon_D83d_live_approval_scan": {
+  "source": "Etherscan V2 logs (topic0=Approval, topic2=D83d) + live eth_call at blocks 99464028/99464814",
+  "total_logs": 546,
+  "erc20_logs": 405,
+  "erc721_logs": 141,
+  "erc20_unique_token_owner_pairs": 59,
+  "approval_for_all_logs": 0,
+  "erc721_summary": "128 unique Uniswap V3 NPM tokenIds; 84 currently approved to D83d; all 84 have liquidity=0 and tokensOwed=0 -> $0",
+  "positive_drainable_erc20": [
+   {
+    "token": "SHIB",
+    "address": "0x6f8a06447Ff6FcF75d803135a7de15CE88C1d4ec",
+    "holder": "0x8470138B6B0C8125853564ece64be21b738819FB",
+    "balance": "807849.86269988 SHIB",
+    "allowance": "115792...955211 (effectively max)",
+    "estimated_gross_usd": 2.2483,
+    "status": "target; fork-proven"
+   },
+   {
+    "token": "SUSHI",
+    "address": "0x0b3F868E0BE5597D5DB7fEB59E1CADBb0fdDa50a",
+    "holder": "0xdb3b3510f2e81f826feb8ae63346b798734f015e",
+    "balance": "0.454367535670007115 SUSHI",
+    "allowance": "max uint256",
+    "estimated_gross_usd": 0.0466,
+    "status": "live; fork-proven drain; <$0.05"
+   },
+   {
+    "token": "WBTC",
+    "address": "0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6",
+    "holder": "0xea95F7235F049a7cCAEee801b16c46aefE2591f7",
+    "balance": "76 sat (0.00000076 WBTC)",
+    "allowance": "819130 sat",
+    "estimated_gross_usd": 0.0341,
+    "status": "live; fork-proven drain; dust"
+   },
+   {
+    "token": "USDC",
+    "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5C3359",
+    "holder": "0x02b6709e8d92743d51a4d99f33b322716a255cf6",
+    "balance": "100 raw",
+    "allowance": "100 raw",
+    "estimated_gross_usd": 0.0001,
+    "status": "dust"
+   },
+   {
+    "token": "USDC",
+    "address": "0x3c499c542cEF5E3811e1192ce70d8cC03d5C3359",
+    "holder": "0x3d2855e5e1040f62dc4e8691a2bea32e619d2c9d",
+    "balance": "100000 raw",
+    "allowance": "100 raw",
+    "estimated_gross_usd": 0.0001,
+    "status": "dust"
+   },
+   {
+    "token": "FANS",
+    "address": "0x1A16aFdF84b3De52A43B49D4a9666c84f53cdbD2",
+    "holder": "0xdc9ab9d7ca191b7bd9c40530b73281aa497be55e",
+    "balance": "2861578510 raw (2.86e-9 FANS)",
+    "allowance": "max",
+    "estimated_gross_usd": 0.0,
+    "status": "dust; no DEX pair"
+   }
+  ],
+  "non_drainable_examples": "Many holders have large allowances but zero live balance (e.g., WMATIC/WETH/USDT0/LINK/WBTC/AAVE), or positive balance with zero allowance (e.g., USDT0 0x4d1c... 2543 raw, allowance 0).",
+  "aggregate_estimated_gross_usd": 2.3291,
+  "aggregate_estimated_net_usd": 2.3087
+ },
+ "other_polygon_aperture_contract_0x8B85229E40B7ECe4161d640D29760128B524eFF6": {
+  "code_keccak": "0x1c587586d6477ea8cdbb28cd08245399a01a1032a547770a3edf5a231a870f1a",
+  "runtime_size_bytes": 22768,
+  "approval_logs": 25,
+  "token_owner_pairs": 11,
+  "live_check": "All token-owner pairs with balance>0 have allowance 0 (e.g., 0xc1f4... holds 7,987.0755 token 0xc3c7... and 0.7144 WETH with allowance 0); zero drainable value."
+ },
+ "cross_chain_official_26_contracts": {
+  "source": "dossier evidence v3v4_residual_scan.json and v3v4_affected_contracts.json",
+  "ethereum_D83d_spot_check": "code hash 0xefc84c5b1d6be0359381d8700907c9373ac7417486f2038676c552668d818ecf, size 19443; victim 0x530a... holds 3,477,020.1059 TRU with allowance to D83d, but TRU.paused()=true -> transferFrom reverts ERC20Pausable; not drainable",
+  "ethereum_other": "e008901/7d0047: zero value / no live transferable allowances per dossier",
+  "arbitrum/base/avalanche/scroll": "no valuable live allowances; NFT approvals empty positions; Scroll dust WETH 0.00000199 below gas per dossier",
+  "optimism_bsc_unichain_manta": "dossier could not exhaustively enumerate historical approvals due explorer log API limits; official addresses had zero native/common-token balances. UNVERIFIED cross-chain allowance scan."
+ },
+ "duplicate_overlap_check": "No other EX dossier or execution-campaign report targets Aperture LM or these addresses. EX-38 report references EX-66 as distinct. pocs/INDEX.csv has only EX-66 for Aperture LM.",
+ "files": [
+  "evidence/poly_d83_approval_logs_raw.json",
+  "evidence/poly_d83_live_allowances_raw.json",
+  "evidence/approval_scan_summary.json",
+  "evidence/poly_d83_nft_positions_live.json"
+ ]
+}

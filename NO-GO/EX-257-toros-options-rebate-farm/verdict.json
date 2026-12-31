@@ -1,0 +1,140 @@
+{
+  "ex_id": "EX-257",
+  "protocol": "Toros Options",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77032820,
+  "state_checked_at": "2026-12-30T02:15:39Z",
+  "min_capital_usd": 102.09,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Atomic repayment impossible; verified lender liquidity: Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (21,896,903.92 USDC aToken, 5 bps), Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (52,215.05 USDC, 0 fee), Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb (180,770,353.11 USDC, 0 fee), Uni V3 USDC/WETH 0xd0b53D9277642d899DF5C87A3966A349A798F224 (1,054,377.96 USDC, 5 bps)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 19791.2,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDC/ETH -> Base via Circle CCTP V2 standard Ethereum TokenMessengerV2 0x28B5a0e9C621a5BAAdA536219b3a228C8168cf5d (domain 0) -> Base domain 6 MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64, or canonical OP Stack Standard Bridge deposit (~10-20 min, gas only), or Across/Stargate/LiFi; gas token swap on Base; fallback CEX withdrawal.",
+  "bridge_route_chain_to_eth": "Base USDC -> Circle CCTP V2 standard Base domain 6 burn -> Ethereum domain 0 mint via MessageTransmitterV2 0x81D40F21... (~15-30 min, gas ~$0.10) or Across/Stargate; canonical bridge withdrawal has ~7-day delay; fallback aggregator/CEX. Profit now $0 (no fill), nothing to repatriate.",
+  "private_mempool": "Base OP-Stack centralized sequencer; no Ethereum-style public mempool. Use direct Base RPC/sequencer or private relay if available (Flashbots Protect Base / bloXroute Base); setup txs are atomic and cannot be monetized without the permissioned executor fill.",
+  "siblings": [
+    "OpenIncentive 0x4cF72acaAfA954DCAB42d3d71FA1E5184CB1dc3F: 20,195.105999 USDC budget; blocked by onlyExecutor fill + stale oracle mark + zero fills",
+    "Toros MarketProxy 0xcC3f04C5AF8dFa03a829C5648d05AC3713A7c9b8: 140,015.693129 USDC (37,348.649089 settlementReserved + 102,667.044040 buffer); no user path",
+    "Owner Safe 0x4A83129Ce9C8865EF3f91Fc87130dA25b64F9100: 13.605821 USDC dust (3/5 Safe)",
+    "Legacy Toros dust proxy 0x2d69EF8E5162a1F2eBb5B446D5f5c7574fb021c9: 0.017779 USDC only",
+    "ChamberFactory 0x49Afe3abCf66CF09Fab86cb1139D8811C8afe56F: 0 USDC; no other value-holding Toros/OpenIncentive cluster from 399 code creations",
+    "Legacy Arbitrum Toros Perpetual Options vaults: discontinued Nov 2026; not live market; no rebate budget",
+    "EX-07 Chamber Vaults: same dHEDGE Chamber PoolFactory family but distinct zero-supply first-deposit bug; not a duplicate; EX-400/401 and EX-371/EX-150 unrelated confirmed"
+  ],
+  "blockers": [
+    "No permissionless trigger: executeRfq/executeBook are onlyExecutor (0xadf50D7486cE33d7352e5af283B06807cf4cAAA3) and require order-signer 0xe41e89BAD9bdae863393C79d9e3a0020d15177c1 attestation; OpenIncentive.onOpen reverts unless msg.sender==market.",
+    "Zero fills live: intents 402-444 (43 consecutive intents) all Refunded(3) at pin 77032820; last executed id 401 at 2026-12-24T15:42:15Z; last onOpen currentDay 20810 (2026-12-23), spentToday6=1,969,151 (1.969151 USDC) unchanged through 2026-12-30.",
+    "Chamber execTransaction(MARKET,submitIntent) reverts 'no oracle mark' at pin 77032820 (mark updatedAt 1798588500, age 8439s > assetMaxPriceAge(MARKET)=90s); Toros ETH surface pushes occur every 14400s (7 observed, next projected 2026-12-30T03:55:10Z), leaving only a <=90s window, and intentTtl=60s.",
+    "Even if filled, $500 budget max gross rebate is $24.99 and net $24.49 before option spread; option exit requires a second permissioned fill or holding to expiry (nearest BTC expiry 2027-01-01T08:00Z; ETH 2027-03-26T08:00Z) plus 86,400s Chamber cooldown. Full $19,791.20 theoretical capture needs ~$100k/day and >=4.04 days of fills.",
+    "Admin kill switch: 3/5 Owner Safe can withdraw the 20,195.106 USDC budget or change rates; keeper 0xe65f8ebc... or any Safe signer can lower vaultBps to 0 without threshold."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/authorization: permissioned executor + order-signer gate cannot be forced by unprivileged caller",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None on-chain; only proceed with a confirmed live fill channel or executor cooperation; remains decisive blocker"
+    },
+    {
+      "risk": "Market: Toros market dormant; 43/43 recent intents refunded, last fill 2026-12-24",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor IntentExecuted/Rebated events and require observed fills before committing capital"
+    },
+    {
+      "risk": "Oracle/freshness: Chamber guard reverts no oracle mark except <=90s after 4-hourly surface push; intent TTL 60s",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Automate monitoring of SurfaceUpdated; attempt only in window, but fill still permissioned"
+    },
+    {
+      "risk": "Market: option spread/price risk and no permissionless exit; exit needs second fill or expiry settlement",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Avoid holding unhedged; size tiny; accept only if spread < rebate and fill confirmed"
+    },
+    {
+      "risk": "Liquidity/lock: 86,400s Chamber exit cooldown plus option expiry/settlement delays",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use only capital lockable 1-4+ days; smaller slice; wait cooldown"
+    },
+    {
+      "risk": "Counterparty/admin: 3/5 Safe can withdraw 20,195.106 USDC budget; keeper/signer can cut vaultBps to 0",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No timelock; monitor events; execute only with fast confirmed fill and remaining budget"
+    },
+    {
+      "risk": "Smart contract: UUPS proxy upgrade/admin module risk; stale recon source artifact",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verified live bytecode hashes and Etherscan source; recheck before any action"
+    },
+    {
+      "risk": "Token/caps: shared 25,000 USDC daily rebate cap, 100,000 USDC daily volume cap, hourly caps",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Budget/caps not binding at $500 size; monitor spentToday6/dailyVolumeUsed"
+    },
+    {
+      "risk": "Bridge: CCTP/Base bridge attestation delay or Ethereum gas spike",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use CCTP standard + Across/CEX fallback; small exposure; no profit to repatriate now"
+    },
+    {
+      "risk": "Regulatory/legal: incentive rebate farming/ToS or tax treatment",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain code; no KYC/allowlist; obtain legal advice; small size"
+    },
+    {
+      "risk": "Execution/MEV: Base sequencer ordering, copycat pools consuming shared caps",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private/direct Base RPC if available; single atomic setup; only attempt with confirmed fill"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/TorosRebateFarm.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/FreshToros.t.sol",
+    "evidence/all_intents.json",
+    "evidence/base_activity_raw.json",
+    "evidence/base_lender_liquidity.json",
+    "evidence/base_lender_liquidity.log",
+    "evidence/base_lender_liquidity.py",
+    "evidence/base_state_raw.json",
+    "evidence/broadcast_dryrun_currentpin.log",
+    "evidence/broadcast_dryrun_oldpin.log",
+    "evidence/calculations.json",
+    "evidence/dossier_poc_fresh_block.log",
+    "evidence/fetch_base_activity.log",
+    "evidence/fetch_base_activity.py",
+    "evidence/fetch_base_state.log",
+    "evidence/fetch_base_state.py",
+    "evidence/fresh_fork_tests.log",
+    "evidence/negative_controls.json",
+    "evidence/oracle_surface_history.json",
+    "evidence/oracle_surface_history.log",
+    "evidence/oracle_surface_history.py",
+    "evidence/verified_openincentive_source.sol",
+    "verdict.json"
+  ]
+}

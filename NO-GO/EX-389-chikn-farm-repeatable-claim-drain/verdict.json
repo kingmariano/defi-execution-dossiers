@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-389",
+  "protocol": "Chikn Farm",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104428169,
+  "state_checked_at": "2026-12-30T05:36:35Z",
+  "min_capital_usd": 13.42,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None feasible: no atomic lender for Farmland NFT/JLP LP tokens; claimable requires block.timestamp-sinceTs accrual across >=1 block while LP stays staked (cannot repay same-tx flashloan); no lending market for Farmland/WORM/these LPs; per-claim payout $1.3784e-5 < gas $0.014944. Non-atomic own-capital path only.",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 12646482,
+  "expected_profit_now_usd": -0.01493,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Avalanche via LiFi quote (2026-12-30, 0.01 ETH=$15.6952 -> $15.6017): LayerSwap route, LiFi fixed fee $0.0392 + LayerSwap 0.31% $0.04787 + L1 send gas $0.1931 (178,090 gas), ~16s; exact min deposit not returned (UNVERIFIED). Fallback: official Avalanche Bridge (ETH/WETH->AVAX, fee/time UNVERIFIED) or CEX AVAX withdrawal (fee/min UNVERIFIED). AVAX is gas token; min path needs ~0.5 AVAX NFT + LP.",
+  "bridge_route_chain_to_eth": "Avalanche->ETH via LiFi quote: 0.5 AVAX ($2.7850) -> $2.7102 via gasZipBridge, fee $0.0070 fixed + AVAX send gas $0.0151 (128,846 gas), ~8s; fallback official Avalanche Bridge or CEX AVAX deposit->ETH withdrawal (fees UNVERIFIED). At max realizable exit $32.17, bridge cost ~$0.09 (~0.3%); claims/gas dwarf exit, net negative.",
+  "private_mempool": "Avalanche C-Chain has no Flashbots-style private mempool/builder relay; txs propagate to validator mempool and are ordered by validators. Mitigation: own-node/direct RPC via PRIVATE_RPC_URL, batch claimReward calls in one helper tx (batch avg 133,786 gas vs single 141k-153k), dynamic selection among 667 Farmland forSale listings; copier cannot redirect your msg.sender WORM payout but can drain shared farm dust or buy a specific listing first.",
+  "siblings": [
+    "4 Chikn WORM farms 0x85fd...127FF, 0xA268...938f, 0x8a9a...488b, 0x93c4...c76B: 632,324,065.431020968521232057 WORM at risk; max realizable exit $32.17; per-claim net -$0.01493; full-drain gas $188,986 => net -$188,954",
+    "Other farms farmingEggLP_V1/V2/V3, farmingFeedLP_V1, farmingFertLP_V1: zero WORM/FEED/FERT/EGG/USDC balance at fresh pin; not value-bearing",
+    "farmingWormLP_V1 205 USDC dust: NOT reachable by claimReward; guarded Ownable/authorized; addAuthorized/removeAuthorized/transferOwnership/renounce revert Ownable from attacker",
+    "Other Chikn ecosystem contracts hold EGG/FEED/FERT/USDC (e.g., feed FEED 571,892; roostrBulkRoosting EGG 417,274; coqfightEgg EGG 143,190; roostr EGG 100,001; egg FERT 130,181): no unprivileged path found for this bug/scope",
+    "Cross-chain siblings: none; Chikn Farm Avalanche-only; duplicate check only EX-389 in pocs/INDEX.csv and extractables, no EX-01..EX-223 report reference"
+  ],
+  "blockers": [
+    "Per-claim economics deeply negative: best exit 50 WORM via WORM/EGG->EGG/WAVAX = $0.0000137839 vs gas $0.014944 (batch-optimistic 133,786 gas * 20.00000015 gwei, AVAX $5.58495445) => net -$0.014930/claim; standalone +21k intrinsic => -$0.018096. Break-even WORM price $0.00029888 = 1,068x current via EGG ($2.798e-7) / 2,099x via WAVAX ($1.424e-7); cumulative profit monotonic decreasing, never reaches $5.",
+    "Realizable exit capped by thin pools: all 632,324,065.431 WORM at risk returns at most 5.75938 WAVAX = $32.1659 (optimal split WORM/WAVAX 352.025M WORM/8.975 WAVAX + WORM/EGG->EGG/WAVAX), not $90-$177 spot mark; full drain needs 12,646,482 calls = 1.6919e12 gas = 33,845 AVAX = $188,986 => net -$188,954. 205 USDC in farmingWormLP_V1 is guarded and not reachable.",
+    "No time/epoch/maturity path to viability: repeatable claim loop is real (fresh fork 40 calls=2000 WORM, projection stays 50e18, LP recovered) but every loop loses ~$0.015; cap time at 100% LP is 2.4945s/30.68s/36.35s/101.16s across 4 farms (1% LP 249s/3068s/3635s/10116s); waiting never raises payout above 50e18/call; 120-day dossier wait unnecessary.",
+    "Trigger is permissionless (correcting dossier victim-transfer model): 667 active Farmland buyToken listings at scan blocks 104427885-104427901, min price 0.5 AVAX=$2.79; fresh fork bought id 5000 for 2 AVAX gas 126,887; min capital <=5min ~$13.42 under $500 => not capital/victim-gated, pure negative ROI; code SHA3-256 hashes match dossier snapshot (code unchanged), source unverified (runtime fork proof only)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: four farms are unverified on explorer; hidden owner/admin/authorized rescue or state change could differ from fork behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Runtime SHA3-256 matches dossier snapshot 8/8; fresh fork at pin 104428169 5/5 passes; admin funcs revert Ownable; re-check code hash before any tx"
+    },
+    {
+      "risk": "Market: WORM price/exit liquidity thin (WORM/WAVAX pool holds only 8.975 WAVAX); selling 632M WORM caps at $32.17; 205 USDC not reachable",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use on-chain reserves/price-impact math not spot mark; cap size; NO-GO decision; monitor price/liquidity only if revalued >1068x"
+    },
+    {
+      "risk": "Execution/gas: gas price or AVAX price rise increases per-claim loss; nonce/RPC failure; unverified source causes unexpected revert",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Measured fresh gas 133,786-153,058/claim at 20 nAVAX; batch claims; abort if projection 0/LP insufficient; worst-case loss setup ~$4-$30"
+    },
+    {
+      "risk": "MEV/front-run: no private relay on Avalanche; copycats replicate exploit to drain shared farm WORM or buy specific listed NFT first",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Own-node/direct RPC; dynamic listing among 667 forSale NFTs; batch claims; claims pay msg.sender so payout cannot be stolen"
+    },
+    {
+      "risk": "Bridge: LiFi LayerSwap/gasZip route failure/delay/quote or min change; official Avalanche Bridge/CEX fallback fees unverified",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live LiFi quote (~$0.28 in, ~$0.09 out on small amounts); keep bridge size ~0.01 ETH; fallback official Avalanche Bridge or CEX"
+    },
+    {
+      "risk": "Counterparty/owner: deployer/owner can upgrade proxy implementations (Farmland/marketplace admin 0x3d4b...), pause/authorize rescue, or change farm state",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Verify owner/admin functions revert from attacker; exclude 205 USDC; current WORM balances and stale-branch code verified at pin; execute permissionlessly only"
+    },
+    {
+      "risk": "Token behavior: WORM/EGG/FEED/FERT ERC20s, JLP mint/burn fees/slippage, 6% Farmland buyToken royalty could reduce LP/exit proceeds",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-verified WORM transfers and real buyToken with royalty; use exact reserves/0.3% fee math; already negative by ~1000x"
+    },
+    {
+      "risk": "Economic/confidence: WORM revaluation >1068x or gas collapse could flip viability; current state proven negative",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Monitor live WORM/USD and pool depth; re-run fresh fork/calculations; flip only if realizable net >=$5 at size"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless claim of reward pools; no KYC/allowlist; dust value and no victim principal",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Do not execute; NO-GO; legal review if revalued; no sanctions/allowlist interaction in path"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ChiknFreshFork.t.sol",
+    "broadcast/tx_unsigned.json",
+    "evidence/admin_negative_controls.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/chikn_fork_fresh.log",
+    "evidence/dexscreener.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/farmland_listings_scan.json",
+    "evidence/fresh_live_state.json",
+    "evidence/fresh_live_state2.json",
+    "evidence/pin_headers.json",
+    "evidence/sibling_all_balances.json",
+    "evidence/sibling_farm_balances.json",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

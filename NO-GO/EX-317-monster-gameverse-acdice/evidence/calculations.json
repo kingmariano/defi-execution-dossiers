@@ -1,0 +1,89 @@
+{
+  "ex_id": "EX-317",
+  "protocol": "Monster Gameverse",
+  "chain": "Fantom Opera",
+  "pinned_block": 124561067,
+  "state_checked_at": "2026-12-30T02:39:17Z",
+  "live_state": {
+    "ACDice_proxy": "0xf2B9729d9a8D833bEF161D3550EFEFD496f256E2",
+    "impl": "0x16f6f373baE5945F7c1796Ba24Cf29dDF6c89EB1",
+    "flag": 638,
+    "NPC_role": 3,
+    "NPC_tokenId": 0,
+    "base": 98,
+    "initialized": 1,
+    "NPC_Copper_balance": 1211692,
+    "Copper_totalSupply": 100659486,
+    "role3_Copper": 87203925,
+    "Copper_isApproved_ACDice": true,
+    "Rarity_next_summoner": 4229958,
+    "CopperNPC_ratio": 500,
+    "CopperNPC_totalSold": 61373591,
+    "CopperNPC_MST_balance": 68347.182,
+    "MeatNPC_ratio": 12,
+    "MeatNPC_totalSupply": 16598224,
+    "Meat_AssetBox_totalSupply": 310734,
+    "market_CopperMST_tfee_bps": 500,
+    "market_minimumPrice_wei": 100000000000000,
+    "market_MST_balance": 2640.8818296181357,
+    "FTM_USD_from_WFTM_USDC_pair": 0.5703253224778521,
+    "MST_USD_WFTM_pair": 0.010619235246413599,
+    "MST_USD_USDC_pair": 0.010675924885588928
+  },
+  "fork_results": {
+    "pin_124561067_random73": {
+      "random": 73,
+      "expect": 74,
+      "amount": 32768,
+      "gain_copper": 9564,
+      "npc_after": 1202128,
+      "meat_claim_100_burns_1200_copper": true
+    },
+    "recent_winnable_max_block_124558580": {
+      "random": 0,
+      "expect": 3,
+      "amount": 32768,
+      "odds": 316666,
+      "win": 1037651,
+      "fee": 103765,
+      "gain_copper": 933886,
+      "npc_after": 277806
+    },
+    "second_roll_same_block_pin": {
+      "random2": 33,
+      "gain_copper": 55511,
+      "npc_after": 1146616
+    },
+    "loss_reverts_zero_balance": true,
+    "free_retry_cost": "expect=3 win probability 3% per block (random 0..2); ~33 failed attempts expected at ~250k gas each; Fantom gas ~1.025 gwei -> ~0.00026 FTM (~$0.00015) per attempt, ~$0.005 expected gas to win max 933,886 Copper."
+  },
+  "theoretical_if_copper_redeemable_at_protocol_quote": {
+    "single_max_roll_933886": {
+      "copper": 933886,
+      "protocol_quote_mst": 1867.772,
+      "usdc_pair_out_usdc": 17.937693727999672,
+      "wftm_pair_out_wftm": 34.639702066179616,
+      "wftm_pair_out_usd": 19.75589925143061
+    },
+    "full_bankroll_1211692": {
+      "copper": 1211692,
+      "protocol_quote_mst": 2423.384,
+      "usdc_pair_out_usdc": 22.61625265865743,
+      "wftm_pair_out_wftm": 44.93130295111531,
+      "wftm_pair_out_usd": 25.625459844944906
+    }
+  },
+  "realizable_value_usd_now": 0,
+  "blockers": [
+    "Copper is a non-transferable internal AssetBox ledger balance keyed by (roleIndex, tokenId); not an ERC20 and no DEX pair exists. Copper is only minted/burned by whitelisted contracts.",
+    "CopperNPC AssetNPCERC20 has no sell/redeem/buyback function: claim() only pulls MST from caller via transferFrom and mints Copper at ratio 500 Copper per MST; withdrawal() is owner-only. Protocol sells Copper to players; it never buys it back.",
+    "AssetMarket (0x1cAe... and old 0xa574...) is a P2P ask-only book: ask() burns seller Copper and stores an ask; bid() requires an external buyer to pay MST to sellerOwner. No resting bids exist by contract design; Asked/Bidded/Rolled logs are zero over the last 1,000,000 blocks (protocol dormant; ACDice flag unchanged at 638, next_summoner unchanged at 4,229,958). No observable exit/buyer/volume -> realizable value $0 per campaign rule.",
+    "Meat conversion is one-way Copper->Meat (12 Copper burns for 1 Meat via MeatNPC claim); Meat has no DEX pair, no protocol redemption, and no Meat market in the 83-address deployment map."
+  ],
+  "dossier_errors": [
+    "Dossier FTM price $0.0174 is stale/wrong: live WFTM/USDC pair at pin implies FTM $0.570325; consequently MST/WFTM reference is $0.010619/MST, not $0.000324/MST (33x). Both MST/WFTM and MST/USDC pairs agree at ~$0.0106-$0.0107/MST. The dossier upper range ~$20 for 933,886 Copper at USDC pair is directionally right; WFTM lower range $0.60 is wrong; corrected theoretical ~$19.8 at either pair if Copper could be converted to MST.",
+    "Dossier describes MeatNPC claim(1,tokenId,100) as converting 100 Copper to 100 Meat (\"Copper:Meat = 12:1\"); live call burns 1,200 Copper to mint 100 Meat (100*12). 933,886 Copper -> 77,823 Meat is correct.",
+    "Dossier says current snapshot/execute path at block 124500012 random=0; at arbitrary fresh blocks random differs; attacker must know expected random for next block or retry (free revert at zero balance). At fresh pin 124561067 random=73 gave gain 9,564; a recent block 124558580 has random=0 and reproduces 933,886 Copper max drain; retry cost is dust so this does not block."
+  ],
+  "verdict_reason": "NO-GO: realizable value $0 because stolen Copper/Meat have no observable exit (no DEX pair, no protocol redemption, ask-only P2P market with zero trade logs in last 1M blocks, protocol dormant). What would flip: an active buyer/bid/liquidity market paying >=$5 equivalent for Copper or Meat, or a permissionless protocol redeem/sell path; or verified off-chain OTC buyer (not on-chain observable)."
+}

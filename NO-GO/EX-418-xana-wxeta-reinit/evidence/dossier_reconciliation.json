@@ -1,0 +1,97 @@
+{
+ "dossier": "extractables/conditional/EX-418-xana-wxeta-reinit.md",
+ "pins": {
+  "dossier_pin": 26745097,
+  "fresh_pin": 26746693,
+  "dossier_pin_header": "0xe793e642588cddf52e470e813435c266c89c34b96718a9748dcd3e6c10896d8b ts 1798657667 (2026-12-30T19:07:47Z)",
+  "fresh_pin_header": "0xd5e7379f95031ebca9a7674535c9ca8125763a062fa1e37c4cb68fb7b59f04a9 ts 1798676927 (2026-12-31T00:28:47Z)"
+ },
+ "dossier_vs_live": [
+  {
+   "item": "WXetaDiamond code size",
+   "dossier": "7967 B",
+   "live": "7967 B",
+   "match": true
+  },
+  {
+   "item": "WXetaDiamond codehash",
+   "dossier": "key_codehashes.json: 0xa83546ff561b0bef2db7a2c6e81e7233e603a80b41c8ee2a7778b32f019fab72",
+   "live": "0x885c34d6cabf87d84266da5a37bf763e246846713c273fbb8c0cbe49e3f558b0 (pin and latest)",
+   "match": false,
+   "difference": "dossier hash irreproducible from deployed bytecode; live hash identical at pin 26745097 and fresh pin 26746693"
+  },
+  {
+   "item": "WXETA facet code size / codehash",
+   "dossier": "3904 B; hash 0xb7478e25b3facbd92bde4dada4c500e6f138a3d6607c2b2eddae9ee40baea8ec",
+   "live": "3904 B; keccak 0x430aec76de64371bed028a2da7aa84a9d45c05b6a92e03723188b0573f0f31f3 (pin and latest)",
+   "match": false,
+   "difference": "dossier codehash wrong; bytecode size and verified source (missing s.initialized=true) confirmed"
+  },
+  {
+   "item": "pair/bridge codehashes",
+   "dossier": "pair 0x8b5d..., bridge diamond 0xba5d..., bridge facet 0x16ba...",
+   "live": "pair 0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5; bridge diamond 0x49431a4a59152d3f26a0ea75574b96faf77dcf09cb0d0267be32e905042f4d0d; bridge facet 0x228d8b8a71a3bb20038b1c82d2d5d35453b80d518f86c28e588bfefda22e105a",
+   "match": false,
+   "difference": "all dossier key_codehashes values wrong though sizes match"
+  },
+  {
+   "item": "totalSupply / maxSupply",
+   "dossier": "24678961927661346107663821659 both",
+   "live": "same at fresh pin",
+   "match": true
+  },
+  {
+   "item": "owner",
+   "dossier": "0xccfe064d2f51e83b99c666c33091abdbe81344d8",
+   "live": "same",
+   "match": true
+  },
+  {
+   "item": "pair reserves / balances",
+   "dossier": "(35432, 282845800487836574098610623557445); actual WXETA 37286211329561673435415000; USDT 35432",
+   "live": "identical at fresh pin",
+   "match": true
+  },
+  {
+   "item": "exploit output",
+   "dossier": "35,430 raw USDT (0.035430 USDT)",
+   "live": "35,430 raw USDT (pair 2 raw left) at fresh pin",
+   "match": true
+  },
+  {
+   "item": "gas",
+   "dossier": "383,975 gas fork test; gas price 197,555,527 wei; cost $0.11812 at ETH $1556.61",
+   "live": "fresh direct-call fork 392,130 gas; constructor deploy 321,501 test gas / script estimate 340,462; fresh gasPrice 663,774,934 wei (baseFee 663,774,924); ETH $1605.45 -> attack cost $0.36282; exit swap est $0.15985",
+   "difference": "gas price 3.36x higher at fresh pin; fresh net -$0.48729 vs dossier -$0.08269; even at dossier gas price fresh net -$0.12018"
+  },
+  {
+   "item": "bridge last activity",
+   "dossier": "last on-chain activity Dec 2024",
+   "live": "Etherscan txlist: last functional release 2024-12-23; ownership transfer/accept 2025-02-10/12; no deposit/release after Dec 2024; bridge WXETA balance 0; re-init reverts already initialized",
+   "difference": "admin ownership tx Feb 2025 exists; functional bridge activity still ended Dec 2024"
+  },
+  {
+   "item": "owner WXETA balance",
+   "dossier": "24,628,745,323.624535 WXETA",
+   "live": "24,628,745,323.624532560794226181 WXETA (raw 24628745323624532560794226181)",
+   "difference": "~2.4e-6 WXETA rounding/dust in dossier prose"
+  },
+  {
+   "item": "BSC sibling",
+   "dossier": "same facet code; selector 0xfe4b84df absent; totalSupply 991,509,760.4211457; pair 0.076517 BUSD",
+   "live": "facet codehash identical 0x430a...; facetAddress(0xfe4b84df)=0; initialize reverts no facet; totalSupply 991,509,760.421145584402383696; BSC pair reserve BUSD 76,517,291,542,469,853 raw = 0.076517291542469853 BUSD",
+   "match": true
+  },
+  {
+   "item": "direct economics claim",
+   "dossier": "gross $0.035432 - gas $0.11812 = net -$0.08269; max direct dust",
+   "live": "gross $0.035395; attack gas $0.36282; exit gas $0.15985; net -$0.48729 (fresh); max gross $0.0354; still NO-GO",
+   "difference": "dossier uses 0.035432 gross at $1 parity and lower gas/ETH; fresh gas 3.36x higher and USDT $0.999; decisive <$5 cap unchanged"
+  }
+ ],
+ "dossier_errors": [
+  "All codehashes in evidence/key_codehashes.json (and facet hash in dossier prose 0xb7478e25...) do not match the live deployed bytecode (diamond 0x885c..., facet 0x430a..., pair 0x5b83..., bridge diamond 0x4943..., bridge facet 0x228d...). Sizes, verified source, and live behavior match.",
+  "Dossier says bridge last on-chain activity Dec 2024; ownership transfer/accept txs occurred 2025-02-10/12, though last functional deposit/release was Dec 2024.",
+  "Dossier economics omits the USDT->ETH exit swap cost and uses a much lower gas price; fresh net is -$0.487 vs -$0.083."
+ ]
+}

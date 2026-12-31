@@ -1,0 +1,168 @@
+{
+  "ex_id": "EX-216",
+  "protocol": "DZap",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99624393,
+  "state_checked_at": "2026-12-24T19:55:22Z",
+  "min_capital_usd": 1.534,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: gas-only capital $0.09 max; no principal)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.095,
+  "max_profit_usd": 0.377,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay Ethereum->Polygon: 0.001 ETH -> 26.763509242261260758 POL (in $1.534425, out $1.501212, impact $0.033213, ~1s); POL output is gas token. Fallbacks: Polygon PoS bridge, LiFi/deBridge, CEX POL withdrawal.",
+  "bridge_route_chain_to_eth": "Relay Polygon->Ethereum: 29.1938 POL -> 0.001042820516813024 ETH (in $1.642775, out $1.607843, impact $0.034932, ~3s); primary drain 2.430291 POL alone quoted 0.0000604243 ETH ($0.092717, -31.98%). Fallbacks: swap POL->USDC.e via Uniswap V3 then Relay/LiFi/USDC bridge, Polygon PoS 7-day bridge, CEX.",
+  "private_mempool": "Polygon PoS has a public mempool and no canonical Flashbots relay. Use bloXroute Polygon Protect/private transaction RPC via PRIVATE_RPC_URL (submit.sh --broadcast). Public submission is copycat-front-runnable; dust value bounds loss to gas.",
+  "siblings": [
+    {
+      "chain": "Polygon",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.25127 gross / $0.15854 on-chain net; $0.095 all-in",
+      "status": "live fork-drained; 18 of 19 token positions exited; pin 99624393"
+    },
+    {
+      "chain": "Arbitrum",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.12501 gross / $0.10386 on-chain net (USDt0 90,791 raw -> 90,742 USDC units; WETH -> 33,799 USDC units)",
+      "status": "fork-verified drain+exit; pin 536392681"
+    },
+    {
+      "chain": "Avalanche",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.07948 gross / $0.07101 on-chain net (0.0134303455 AVAX + WETH.e dust)",
+      "status": "eth_call drain PASS via whitelisted router 0xbb00FF08...; pin 104005821"
+    },
+    {
+      "chain": "Mantle",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.02265 gross / $0.02117 on-chain net (0.1148602985 MNT)",
+      "status": "eth_call drain PASS via router 0x57df...; pin 105005974"
+    },
+    {
+      "chain": "Celo",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.01993 gross / $0.01832 on-chain net (0.3765358101 CELO)",
+      "status": "eth_call drain PASS via router 0x1231...; pin 86242461"
+    },
+    {
+      "chain": "Base",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.00474 gross / $0.00360 on-chain net (0.0000030753 WETH)",
+      "status": "eth_call ERC20 drain PASS via router 0x2626664c...; pin 74759456"
+    },
+    {
+      "chain": "Scroll",
+      "address": "0xF708e11A7C94abdE8f6217B13e6fE39C8b9cC0a6",
+      "estimated_extractable": "$0.000002 (0.0001336895 SCR)",
+      "status": "eth_call drain PASS; pin 37158455"
+    }
+  ],
+  "blockers": [
+    "Profit < $5: maximum verified on-chain net after target-chain gas across all reachable chains is $0.37651 (Polygon $0.15854, Arbitrum $0.10386, Avalanche $0.07101, Mantle $0.02117, Celo $0.01832, Base $0.00360, Scroll ~$0.000002); Polygon gross is only $0.25127.",
+    "All-in ETH-treasury primary route nets only +$0.0952 after live Relay funding (0.001 ETH -> 26.763509 POL, $0.033213 impact), measured Polygon gas (5,883,695 gas * 280 gwei = 1.647435 POL, $0.09273) and Relay repatriation (29.1938 POL -> 0.00104282 ETH, $0.034932 impact); other chains are negative after fixed bridge fees.",
+    "Dossier overstated Polygon value by ~$0.44: raw WPOL balance 7,737,538,249 at on-chain decimals 18 is 7.7375e-9 WPOL (~$4.3e-10), not 7.7375 WPOL (~$0.44); corrected live Polygon gross including 18 verified token exits and native is $0.25127.",
+    "One-shot mutable dust: balances are fixed residual holdings that become zero after one sweep (no loop/compound), and public-mempool copycats can substitute recipient; hidden or unenumerated token value is bounded and cannot reach $5.",
+    "UNVERIFIED: Celo ERC20 inventory beyond native/common tokens not exhaustively enumerated (public RPC 403); 6 non-indexed Polygon tokens and 1 failed-swap AI token are counted $0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract upgrade/facet removal or pause before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehash/selector/router-whitelist checks and immediate fork simulation before send"
+    },
+    {
+      "risk": "Token non-standard/honeypot blocks ERC20 sale (AI 0xc098... already reverted)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Rely on fork-verified exits only; native drain needs no token transfer; count failed token $0"
+    },
+    {
+      "risk": "Market/exit slippage or token marks inaccurate",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork-tested exact Uniswap V3 swaps for 18 tokens; counted executed outputs only; marked pool reads"
+    },
+    {
+      "risk": "Gas spike/RPC failure/nonce error",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "submit.sh gas cap 2000 gwei; alternate RPC retry; dry-run default; pin evidence"
+    },
+    {
+      "risk": "MEV/copycat in public mempool changes recipient",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "bloXroute Polygon Protect/private RPC via PRIVATE_RPC_URL; atomic single tx; dust cap"
+    },
+    {
+      "risk": "Bridge failure/quote change/minimum strands funded POL",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live Relay quotes, fallback LiFi/deBridge/Polygon PoS bridge/CEX; fund only 0.001 ETH"
+    },
+    {
+      "risk": "Regulatory/sanctions/allowlist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain call, no KYC/allowlist; dust size; legal review before scaling"
+    },
+    {
+      "risk": "Counterparty/admin owner upgrades or sweeps diamond",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Immutable runtime hash verified at pin; execute immediately; monitor state"
+    },
+    {
+      "risk": "Token behavior/transfer tax/reentrancy",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "SafeERC20 transfer path; fork-proven transfers; native path avoids token code"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/arbitrum_mantle_token_inventory.json",
+    "evidence/arbitrum_token_prices.json",
+    "evidence/arbitrum_weth_drain.json",
+    "evidence/avalanche_token_inventory.json",
+    "evidence/bsc_base_celo_common_tokens.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run.log",
+    "evidence/flashloan_lenders.json",
+    "evidence/forge_fork_arbitrum.log",
+    "evidence/forge_fork_polygon.log",
+    "evidence/forge_tests/ArbFork.t.sol",
+    "evidence/forge_tests/DzapAllExits.t.sol",
+    "evidence/forge_tests/DzapFork.t.sol",
+    "evidence/multichain_state.json",
+    "evidence/negative_controls.json",
+    "evidence/pinned_live_state.json",
+    "evidence/polygon_token_marks.json",
+    "evidence/polygon_wpol_pool.json",
+    "evidence/prices_snapshot.json",
+    "evidence/relay_quotes_final.json",
+    "evidence/relay_quotes_first.json",
+    "evidence/siblings_avalanche_arbitrum.json",
+    "evidence/siblings_mantle_celo_scroll.json",
+    "evidence/siblings_partial_base.json",
+    "evidence/vulnerable_source_excerpt.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-137",
+  "protocol": "LiquiX (RewardTracker)",
+  "chain": "Arbitrum One",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.9,
+  "max_profit_usd": 1.9,
+  "min_capital_usd": 343.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO economics: maximum all-in net now is ~$1.90 (gross exit quote 1,970,907 USDC units=$1.970907 minus ~$0.069 gas+bridge; Aave V3 5 bps net ~$1.73), below the $5 GO floor; capped by pre-existing RewardTracker WETH balance 1,278,579,369,099,529 wei (0.001278579369099529 WETH).",
+    "Not loopable: payTradingFee advances round 93->94, RT WETH balance becomes 0, round-94 current WETH=1 wei, userLastClaimIndex=94; repeat needs new 3-day interval and fresh fee funding.",
+    "Privileged owner EOA 0x03E443DD5932B559A994A20FB89DC68063A5b3CE retains upgradeLogicContract/withdrawTokens/withdrawETH; state can change before broadcast; preflight required.",
+    "Cross-chain repatriation via canonical Arbitrum Outbox 0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840 has ~6.4-day challenge period; fast bridge quotes UNVERIFIED (Relay 429 without key, Across 404); L1 data fee exact component UNVERIFIED (buffered $0.01).",
+    "Siblings checked: Optimism stale round 55 immediate capture is diluted by prior next-round WETH/OP fees and next-round capture ~0.000617 WETH+0.918 OP after 3-day wait (<$2); Polygon only 1 micro-USDC pool; other Arbitrum RewardProxy instances legacy/UNVERIFIED; no other >$5 target."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,167 @@
+{
+  "ex_id": "EX-93",
+  "protocol": "moto.fun",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26702554,
+  "state_checked_at": "2026-12-24T20:15:59Z",
+  "min_capital_usd": 84.09,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not needed/unnecessary: required post-freeze capital 0.0522 WETH=$79.87 (<$500), max flashloan saving <=$0.04; technically feasible WETH sources at pin: Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 WETH 1,231.4222 fee 0 bps, Aave V3 aWETH 0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8 372,885.8674 WETH fee 5 bps (<=$0.04), Uni V3 WETH/USDC 500 pool 31,448.443 WETH fee 0.05%; victim floor-buy is cross-tx and cannot be atomic flashloaned; forced ~4.05 ETH self-trigger via flashloan loses 0.6436 ETH",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 253.03,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is both target chain and ETH treasury: no bridge. Native ETH is gas/profit; WETH 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 wrap/unwrap 1:1 at gas only inside atomic executor; fund from existing ETH treasury or CEX/L1 on Ethereum.",
+  "bridge_route_chain_to_eth": "No bridge. Atomic SandwichExecutor unwraps all WETH to native ETH and sends all ETH (sale proceeds + 0.015 ETH keeper bounty) to caller in the same tx; no bridge fee/time/minimum; only Ethereum gas 2,213,738 at basefee 0.247 gwei=$0.84 (1 gwei tip=$4.22).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io (fallback bloXroute/Merkle/Titan builder RPC). Exact command: PRIVATE_RPC_URL=REDACTED CONFIRM_BROADCAST=YES ./submit.sh --broadcast (equiv forge script BroadcastSandwich.s.sol --rpc-url $PRIVATE_RPC_URL --broadcast -vvvv). Pre-freeze variant: Flashbots eth_sendBundle [attacker front-run buy, victim floor-buy, attacker graduate+backrun]. Never public mempool; copycats/keepers race any Frozen token and standalone front-run loss capped ~0.0522 WETH+gas.",
+  "siblings": [
+    {
+      "target": "LaunchpadCurve all 76 tokens (same code; 70 Trading, 6 Graduated, 0 Frozen)",
+      "chain": "Ethereum",
+      "address": "0xb65b67e986d7B097652920d72202F2c78319BC2C",
+      "liquidity_or_cap": "curve TVL 1.185069808273550473 ETH; MOTO/WETH pair 1.864879247473568532 WETH / 125,575,251.7006 MOTO",
+      "estimated_extractable": "$0 now (0 Frozen); conditional ~$253 net per first graduation if victim floor-buys",
+      "status": "LIVE, victim-trigger-gated",
+      "evidence": "evidence/live_state_probe.json; evidence/poc_postfreeze_atomic.log; evidence/poc_gas_0522.log"
+    },
+    {
+      "target": "Top token 0x95F9203951D06abaB5EeEc516A8F526295Bc86Fe",
+      "chain": "Ethereum",
+      "address": "0x95F9203951D06abaB5EeEc516A8F526295Bc86Fe",
+      "liquidity_or_cap": "realEth 0.114478983747741540 ETH, tokenReserve 915,658,324.9119 tokens",
+      "estimated_extractable": "conditional max +0.16814 ETH incl bounty; forced best -0.643586893 ETH",
+      "status": "Trading (1), not Frozen",
+      "evidence": "evidence/live_state_probe.json; evidence/poc_forced_attack.log"
+    },
+    {
+      "target": "Token 0x247950858729C6E57c79187c0e39b41133F743d2",
+      "chain": "Ethereum",
+      "address": "0x247950858729C6E57c79187c0e39b41133F743d2",
+      "liquidity_or_cap": "realEth 0.100574735745392167 ETH",
+      "estimated_extractable": "$0 now; forced best -0.650718757 ETH",
+      "status": "Trading (1)",
+      "evidence": "evidence/live_state_probe.json; evidence/poc_forced_attack.log"
+    },
+    {
+      "target": "Token 0xc716bc9D4607345F7ba492C763C92F66Ed3ae274",
+      "chain": "Ethereum",
+      "address": "0xc716bc9D4607345F7ba492C763C92F66Ed3ae274",
+      "liquidity_or_cap": "realEth 0.094477193991068688 ETH",
+      "estimated_extractable": "$0 now; forced best -0.653851453 ETH",
+      "status": "Trading (1)",
+      "evidence": "evidence/live_state_probe.json; evidence/poc_forced_attack.log"
+    },
+    {
+      "target": "Other chains / MOTO pools",
+      "chain": "none",
+      "address": "n/a",
+      "liquidity_or_cap": "n/a",
+      "estimated_extractable": "$0",
+      "status": "addresses/moto.fun.json chains_covered=[ethereum]; MotoSwap factory 22 pairs, single MOTO/WETH pair; DefiLlama only Ethereum",
+      "evidence": "addresses/moto.fun.json; evidence/live_state_extra.json"
+    }
+  ],
+  "blockers": [
+    "Current state at pin 26702554: 0 Frozen tokens (70 Trading, 6 Graduated, 76 total); no new TokenCreated/Trade since dossier; pair reserves unchanged; trigger requires an external floor-hitting buy.",
+    "Cannot manufacture profitably: forced self-trigger (buy 4.0486 ETH to floor, front-run, self-graduate incl 0.015 bounty) loses 0.643586893 ETH (~$985) in best of 54 scenarios across top 3 tokens, needs ~$6,194 capital (> $500 by ~$5,700), and solver could not turn positive; expected net now=$0.",
+    "Conditional max if victim triggers: x=0.0522 WETH accepted (x=0.0525 reverts floor check), gross +0.168139967806585468 ETH incl 0.015 bounty=$257.26; gas 2,213,738 at 0.247 gwei+1 gwei tip=$4.22 -> net $253.03; min capital $84.09. Dossier's x=0.03/0.09074 ETH was not max and its claim x=0.05 reverts is WRONG (x=0.05 succeeds +0.147124 ex-bounty / +0.162124 incl bounty).",
+    "Dossier forced loss -0.658586893 ETH ex-bounty exactly matches live -0.643586893 incl 0.015 self-keeper bounty; both negative and capital-gated.",
+    "Flashloan unnecessary/impossible for trigger: capital 0.0522 WETH=$79.87 under $500; Balancer 0%/Aave 5bps feasible but saves <=$0.04; victim floor-buy is cross-tx cannot be atomic flashloaned; forced 4.05 ETH flashloan unrepayable due -0.6436 ETH loss.",
+    "TWAP warm (poke + 181s wait) and 15-minute SELL_REOPEN_DELAY; once Frozen, post-freeze atomic sandwich is permissionless but races other keepers/searchers; private bundle required; unverified logs via dRPC (state enumeration proves 0 Frozen)."
+  ],
+  "risks": [
+    {
+      "risk": "Gate: 0 Frozen tokens at pin; requires third-party floor-hitting buy (victim) or launch activity",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor launches/Frozen events and public pending buys; pre-warm TWAP; cannot force profitably (best forced loss $985 on $6,194)"
+    },
+    {
+      "risk": "Smart contract: curve proxy upgrade/pause or fee/band retune (maxTwapDeviationBps 400, feeRouter 70, factory 30)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight EIP-1967 impl 0xbd0b76... and live fee reads 70/30; abort on change"
+    },
+    {
+      "risk": "Smart contract: floor check reverts if x too large or TWAP invalid / MotoRefTooFresh",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "x=0.0522 max accepted (0.0525 reverts); pre-warm poke +181s; atomic executor reverts whole tx; only gas at risk"
+    },
+    {
+      "risk": "Market: MOTO/WETH pool depth grows (each graduation adds ~1.99 WETH) or MOTO price moves, lowering sandwich profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-quote live reserves/TWAP each block; profit decays with depth; skip if net<gas; one-time per token"
+    },
+    {
+      "risk": "MEV/ordering: keeper/searcher races to graduate Frozen token or copies pre-freeze bundle",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Flashbots Protect/MEV Blocker/eth_sendBundle private route; atomic single tx; first included wins; cap standalone front-run at 0.0522 WETH (~$80)"
+    },
+    {
+      "risk": "Execution/RPC: public mempool leak, nonce/gas, wrong token/chain, victim uses private mempool so bundle unseen",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Chain-id/status/impl preflight; PRIVATE_RPC_URL mandatory for broadcast; post-freeze atomic path still works; abort on non-Frozen"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0x9438... upgrades/pauses curve, factory governance changes fees, pair/factory risk",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Monitor owner/impl/fees; status==2; no role required for graduate"
+    },
+    {
+      "risk": "TWAP/timing: stale checkpoints, 180-540s window, 15-minute sell reopen lets holds unfreeze Frozen",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Permissionless poke; check twapRef() true; execute same block after trigger; retry after 180s if window missed"
+    },
+    {
+      "risk": "Regulatory/legal: MEV sandwich legal/regulatory and tax risk; capital loss if forced trigger attempted",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Legal review; self-custody; do not attempt forced trigger; report ETH income; worst-case conditional loss gas ~$4"
+    },
+    {
+      "risk": "Worst-case loss: forced trigger loses ~0.6436 ETH ($985) plus gas on ~$6,194 capital; conditional atomic failure loses gas only (~$0.84-$4.22)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not self-trigger; wait for victim Frozen and use atomic private tx; preflight status/impl/fees"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/BroadcastSandwich.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/MotoLiveFresh.t.sol",
+    "evidence/broadcast_build.log",
+    "evidence/calculations.json",
+    "evidence/fork_commands.txt",
+    "evidence/live_state_extra.json",
+    "evidence/live_state_probe.json",
+    "evidence/poc_boundary_coarse.log",
+    "evidence/poc_boundary_fine.log",
+    "evidence/poc_current_sandwich_sweep.log",
+    "evidence/poc_forced_attack.log",
+    "evidence/poc_gas_0522.log",
+    "evidence/poc_postfreeze_atomic.log",
+    "evidence/preflight_abort.log",
+    "evidence/source_excerpts.md",
+    "verdict.json"
+  ]
+}

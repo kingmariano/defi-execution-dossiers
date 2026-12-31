@@ -1,0 +1,144 @@
+{
+ "ex_id": "EX-385",
+ "protocol": "Bepro Network",
+ "chain": "Moonbeam",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 16796699,
+ "state_checked_at": "2026-12-30T06:36:47Z",
+ "min_capital_usd": 93.71,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none atomically usable on Moonbeam: no Aave/Moonwell BEPRO market, zero BEPRO DEX pairs across 639 Stellaswap/Beamswap V2 pairs, Meter Bridge needs 2 relayer signatures + multi-block wait; own capital N=2,382,591.733 BEPRO (~$76) plus fees/bridge/gas is under the $500 budget",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 48.73,
+ "max_profit_usd": 48.73,
+ "maturity_days": 0,
+ "maturity_date": "none (single atomic drain; bridge relayer wait expected minutes, historical Moonbeam->Ethereum execution 59s; no >24h lock)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum->Moonbeam: Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D buys N BEPRO for 0.048486045129241618 ETH (pair 0x51C1d5Cdf10DDa49219054920c22c8d4a23EEd89), approve Meter handler 0xEa31ca828F53A41bA2864FA194bb8A2d3f11C0C0, deposit(dest=9, resourceID 0x0000000000000000000000cf3c8be2e2c42331da80ef210e9b1b307c03d36a01, abi.encode(N)) with 0.0008 ETH fee to Meter bridge 0xa7E2cE557980618253D9dafdEDb27ecCe2F82167; threshold-2 relayers execute voteProposals on Moonbeam 0xc979... and mint BEPRO to depositor. GLMR gas/fee: Wormhole USDC -> USDC.wh 0x931715FEE2d06333043d11F658C8CE934aC61D0c (tokenBridge 0xb1731c586ca89a23809861c6103f0b96b3f57d92 wrappedAsset verified) then Stellaswap V2 pair 0x8CCBbcAF58f5422F6efD4034d8E8a3c9120ADf79 0.470344 USDC -> 70.1 GLMR; fallback CEX GLMR withdrawal",
+ "bridge_route_chain_to_eth": "Moonbeam->Ethereum: Meter bridge 0xc9796B65555B18Fe06a071B9F1ff26b76A4823eC handler 0x766E33b910Cd6329a0cBD5F72e48Ec162E38A25D, deposit(dest=1, resourceID 0x0000000000000000000000cf3c8be2e2c42331da80ef210e9b1b307c03d36a01, abi.encode(4_741_357.549016388721414252 BEPRO)) with fee 70 GLMR (specialFee(1), not 4.5 GLMR); burns BEPRO on Moonbeam and emits Deposit; threshold-2 relayers execute on Ethereum bridge 0xa7E2... releasing BEPRO from handler 0xEa31... to depositor; sell split 67.42% Uniswap V3 pool 0x695b30d636e4F232d443af6a93dF95AFD2FF485C + 32.58% Uniswap V2 pair 0x51C1d5Cdf10DDa49219054920c22c8d4a23EEd89 for 0.090671389239993606 WETH -> unwrap ETH; fallback CEX",
+ "private_mempool": "Ethereum: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io via PRIVATE_RPC_URL; Moonbeam: no public private-mempool relay, submit single atomic BeproDrain tx via direct/collator RPC and monitor bountiesIndex; never public mempool for Ethereum buy/sell/bridge",
+ "siblings": [
+  {
+   "target": "Moonbeam NetworkV2 set6 (primary)",
+   "chain": "Moonbeam",
+   "address": "0xa9938c8712552Fe0b5312547fA96Ad9f14d58d3C",
+   "tvl_or_liquidity": "2,382,591.733174064684127764 BEPRO in contract; no Moonbeam BEPRO DEX pair",
+   "estimated_extractable_usd": 48.73,
+   "status": "live exploitable, GO",
+   "evidence": "evidence/live_state_moonbeam.json; evidence/calculations.json; evidence/fork_tests_ex385.log"
+  },
+  {
+   "target": "Moonbeam NetworkV2 sets 1-5 legacy",
+   "chain": "Moonbeam",
+   "address": "0x41a8d76c..,0xbec57d23..,0xfc1a1e1a..,0x4f876bf7..,0x3699baf1..",
+   "tvl_or_liquidity": "0 BEPRO each",
+   "estimated_extractable_usd": 0,
+   "status": "empty",
+   "evidence": "evidence/siblings_raw_balances.json"
+  },
+  {
+   "target": "Moonbeam NetworkRegistry legacy sets 1/2/3/5",
+   "chain": "Moonbeam",
+   "address": "0x1f718653..,0xc0685054..,0x32a367a3..,0xbcd42900..",
+   "tvl_or_liquidity": "99.99 BEPRO each (~$0.011 total), locked to governor",
+   "estimated_extractable_usd": 0,
+   "status": "locked dust, no unprivileged unlock",
+   "evidence": "evidence/siblings_raw_balances.json"
+  },
+  {
+   "target": "Moonriver v1 Network",
+   "chain": "Moonriver",
+   "address": "0x85dE589aDc4bC5F17075fcd603E8A0f7561d90C9",
+   "tvl_or_liquidity": "49,017,003.60498973839675 BEPRO; no observable Moonriver DEX pair",
+   "estimated_extractable_usd": 0,
+   "status": "distinct v1 contract; merge/update path requires 25M BEPRO Council capital (~$693) and illiquid; not duplicate",
+   "evidence": "evidence/siblings_raw_balances.json"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Bridge/relayer liveness: Meter Bridge Ethereum->Moonbeam has no BEPRO deposit since 2024-11-08 and Moonbeam RPC head is stale at 2026-08-10; relayers could stop or censor",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight bridge not paused, getFee(9)=0.0008 ETH, handler whitelist; verify Moonbeam head and relayer delivery; capital remains claimable by depositor if relayers resume"
+  },
+  {
+   "risk": "Smart contract changes: governor could change params/fees, bridge admin could pause/upgrade, BEPRO admin could pause token",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash 0x18d3..., B0 exact, paused=false, fee=70 GLMR; abort on any mismatch"
+  },
+  {
+   "risk": "Market/exit: 4.741M BEPRO sale into Uniswap V3+V2 (~$19k pool) has ~4.8% impact; BEPRO/ETH price moves before exit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "split V3/V2, min-out guards, execute exit immediately after delivery, re-quote"
+  },
+  {
+   "risk": "Gas volatility: Ethereum gas 7.59 gwei at pin costs $14.32; spike above ~80 gwei erodes profit to near zero",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "use private RPC, execute during low gas, abort if gas exceeds precomputed threshold"
+  },
+  {
+   "risk": "MEV/front-run: public mempool sandwich on buy/sell or copycat drain on Moonbeam",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Flashbots Protect/MEV Blocker on Ethereum; single atomic BeproDrain tx on Moonbeam via direct RPC; no public mempool"
+  },
+  {
+   "risk": "Capital/gas-token funding: 70 GLMR outbound fee required; USDT/USDC Meter resources and DEX pairs are constrained; relayer fee quote unverified",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "fund GLMR before Step2 via Wormhole USDC.wh->Stellaswap or CEX fallback; preflight GLMR >=70.1; abort if unavailable"
+  },
+  {
+   "risk": "Moonbeam chain head stale at 16796699 (2026-08-10); state or chain liveness after that is UNVERIFIED",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "re-read current head on user's RPC; abort if state changed or chain halted"
+  },
+  {
+   "risk": "Execution sequencing: inbound deposit arrives but outbound bridge-back fails; BEPRO stays at EOA on Moonbeam and requires relayer to exit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "helper returns BEPRO to EOA before outbound deposit; retry approve+deposit; worst-case gas loss only after drain"
+  },
+  {
+   "risk": "Regulatory/legal/counterparty: none specific for on-chain DEX path; CEX fallback requires KYC; no sanctions/allowlist on target contracts",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "use on-chain DEX path; keep records; avoid CEX unless needed"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Step0b_SwapUsdcToGlmr.s.sol",
+  "broadcast/script/Step1_BuyAndBridgeBepro.s.sol",
+  "broadcast/script/Step2_ExploitAndBridgeBack.s.sol",
+  "broadcast/script/Step3_SellBepro.s.sol",
+  "broadcast/src/BeproDrain.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/Ex385_fork_test.sol",
+  "evidence/Step3_fork_test.sol",
+  "evidence/bridge_routes_relayer.json",
+  "evidence/calculations.json",
+  "evidence/fork_tests_ex385.log",
+  "evidence/live_state_ethereum.json",
+  "evidence/live_state_moonbeam.json",
+  "evidence/siblings_overlap.json",
+  "evidence/siblings_raw_balances.json",
+  "evidence/step3_fork_test.log",
+  "verdict.json"
+ ]
+}

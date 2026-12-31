@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-216",
+  "protocol": "DZap",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.095,
+  "max_profit_usd": 0.377,
+  "min_capital_usd": 1.534,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: maximum verified on-chain net after target-chain gas across all reachable chains is $0.37651 (Polygon $0.15854, Arbitrum $0.10386, Avalanche $0.07101, Mantle $0.02117, Celo $0.01832, Base $0.00360, Scroll ~$0.000002); Polygon gross is only $0.25127.",
+    "All-in ETH-treasury primary route nets only +$0.0952 after live Relay funding (0.001 ETH -> 26.763509 POL, $0.033213 impact), measured Polygon gas (5,883,695 gas * 280 gwei = 1.647435 POL, $0.09273) and Relay repatriation (29.1938 POL -> 0.00104282 ETH, $0.034932 impact); other chains are negative after fixed bridge fees.",
+    "Dossier overstated Polygon value by ~$0.44: raw WPOL balance 7,737,538,249 at on-chain decimals 18 is 7.7375e-9 WPOL (~$4.3e-10), not 7.7375 WPOL (~$0.44); corrected live Polygon gross including 18 verified token exits and native is $0.25127.",
+    "One-shot mutable dust: balances are fixed residual holdings that become zero after one sweep (no loop/compound), and public-mempool copycats can substitute recipient; hidden or unenumerated token value is bounded and cannot reach $5.",
+    "UNVERIFIED: Celo ERC20 inventory beyond native/common tokens not exhaustively enumerated (public RPC 403); 6 non-indexed Polygon tokens and 1 failed-swap AI token are counted $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

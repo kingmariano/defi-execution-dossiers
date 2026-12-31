@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-396",
+  "protocol": "DSX — DSXFeeTaker Solana program (setFee/setFeeAddress missing signer check)",
+  "chain": "Solana (mainnet-beta)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.0006,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No on-chain value at fresh slot 487674818: program owns only data PDA 2cdywn9izhfv5osqdWmggQadMSFN1AeExoeb1UBmURFD with 1,559,040 lamports rent (0.00155904 SOL ≈ $0.0935 at SOL $59.96) and no instruction withdraws PDA lamports; 0 token accounts; old fee wallet 3TJTfpUCHSfTX1yqk7pcCg2UrkLT9KkeuyVEm2u6p5JA is closed/null.",
+    "Fee flow dormant: DefiLlama DSX total24h=0, total7d=0, total30d=0 (all-time $7,467; last nonzero day 2025-12-24); latest successful data-PDA tx slot 388,790,927 at 2025-12-24T06:22:42Z; no active charge calls.",
+    "Victim signature gate proven: fresh local validator with exact live ELF and live-cloned data PDA shows unsigned setFeeAddress/setFee succeed, wrong admin key gives Custom(0), but charge() with victim non-signer fails InstructionError::PrivilegeEscalation; only victim-signed charge moves lamports (positive control 5 SOL fee on 1 SOL delta). Attacker cannot pull user funds.",
+    "Only future path is speculative non-atomic: requires external DSX Telegram bot/Terminal clients to resume and read on-chain feeAddress plus victims to sign charge after positive SOL delta; off-chain behavior UNVERIFIED/dormant; setup cost 10,000 lamports ($0.0006) yields -$0.0006 now.",
+    "Program ELF sha256 f8e38dafb834f623726087fec62ffd9f5fe325cc99ea061a753c50fbf9fd802b and data state fee=100/feeAddress=3TJT unchanged from dossier; no permissionless trigger exists; single-key upgrade authority EA6dbkbb9VdNYWkEUPga7Vg2hGtoS7VPHQyNisn15yyL can fix/revert."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

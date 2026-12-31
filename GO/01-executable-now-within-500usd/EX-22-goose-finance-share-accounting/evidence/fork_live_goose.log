@@ -1,0 +1,172 @@
+# EX-22 live-state fork reproduction (read-only; no broadcast)
+# Pinned BSC block: 140736220 (hash 0x172e7c29e9865b52bcbb17e88036b855341724ab2f9928fa8545f5ea851f9085, timestamp 1797899013 = 2026-12-22T00:23:33Z)
+# Command: cd /tmp/exwork/goose_live && forge test --match-path test/OptimizedGoose.t.sol -vv
+# Compiler: solc 0.8.20, optimizer_runs=200; fork RPC public BSC endpoint (no key)
+# Test source copy: evidence/fork_tests_goose.sol
+===== forge test --match-path test/OptimizedGoose.t.sol -vv =====
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 6.74s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:122:46:
+    |
+122 |         (uint256 W0, uint256 S0, uint256 R0, uint256 idle0) = _state();
+    |                                              ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:162:10:
+    |
+162 |         (uint256 W0, uint256 S0, uint256 R0, ) = _state();
+    |          ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:162:22:
+    |
+162 |         (uint256 W0, uint256 S0, uint256 R0, ) = _state();
+    |                      ^^^^^^^^^^
+
+
+Ran 5 tests for test/OptimizedGoose.t.sol:OptimizedGooseTest
+[PASS] test_negative_control_preharvest_optimized() (gas: 2064662)
+Logs:
+  after earn pending 0
+  neg gas 832188
+  neg preharvest final EGG 33570162769427241284114
+
+[PASS] test_negative_control_second_attack_optimized() (gas: 3406942)
+Logs:
+  first profit 8649760056565475525825
+  second attack net delta vs buffer -7776586414014822428208
+
+[PASS] test_negative_control_single_deposit() (gas: 1611599)
+Logs:
+  single deposit final vs initial 999097532249906542541417 1000000000000000000000000
+
+[PASS] test_optimized_fork() (gas: 1792501)
+Logs:
+  borrowed 6319664561920243505149706
+  firstWithdraw 0
+  finalWithdraw 0
+  repaid 6332329220360965436021750
+  profit EGG 8649760056565475525825
+  gas used attack 917199
+  W before/after 9243765864186080670773198 9284226665524160146276297
+  S before/after 1184578243937320484853962 1184578243937320484853963
+  pending before 61775219835366881900968
+  pending after 0
+  idle after 0
+  residual attacker shares 1
+
+[PASS] test_optimized_with_exit_swap() (gas: 1725188)
+Logs:
+  BUSD received after exit swap 8143276831369820190
+  gas used with swap 1011064
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 569.75ms (548.19ms CPU time)
+
+Ran 1 test suite in 574.96ms (569.75ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+
+===== forge test --match-test test_gas_and_bnb_exit -vv =====
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 8.47s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:123:46:
+    |
+123 |         (uint256 W0, uint256 S0, uint256 R0, uint256 idle0) = _state();
+    |                                              ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:189:10:
+    |
+189 |         (uint256 W0, uint256 S0, uint256 R0, ) = _state();
+    |          ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/OptimizedGoose.t.sol:189:22:
+    |
+189 |         (uint256 W0, uint256 S0, uint256 R0, ) = _state();
+    |                      ^^^^^^^^^^
+
+
+Ran 1 test for test/OptimizedGoose.t.sol:OptimizedGooseTest
+[PASS] test_gas_and_bnb_exit() (gas: 1819415)
+Logs:
+  deploy gas 906599
+  attack gas 917199
+  swap gas 136137
+  BNB out 18514684724883011
+  total gas deploy+attack+swap 1966443
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 180.11ms (36.70ms CPU time)
+
+Ran 1 test suite in 182.59ms (180.11ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+===== Dossier full-amount comparison at live block (earlier test run) =====
+Compiling 20 files with Solc 0.8.20
+Solc 0.8.20 finished in 4.01s
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/LiveGoose.t.sol:62:35:
+   |
+62 |     function pancakeCall(address, uint256 amount0, uint256 amount1, bytes calldata data) external {
+   |                                   ^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/LiveGoose.t.sol:136:10:
+    |
+136 |         (uint256 W0, uint256 S0, uint256 R0, uint256 idle0) = _state();
+    |          ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/LiveGoose.t.sol:136:22:
+    |
+136 |         (uint256 W0, uint256 S0, uint256 R0, uint256 idle0) = _state();
+    |                      ^^^^^^^^^^
+
+
+Ran 5 tests for test/LiveGoose.t.sol:LiveGooseTest
+[PASS] test_flash_opt() (gas: 1437375)
+Logs:
+  borrowed 3381472000000000000000000
+  first withdraw 3378995538972947600539542
+  final withdraw 3393041524142513970174941
+  repaid 3389946867167919799498747
+  net profit EGG 3094656974594170676194
+  gas used 1044400
+  W0/W1 9243765864186080670773198 9293971559878933582499225
+  S0/S1 1184578243937320484853962 1184578243937320484853963
+  pending before 61775219835366881900968
+  pending after 0
+  idle after 0
+
+[PASS] test_live_state() (gas: 94201)
+Logs:
+  block 140736220
+  W 9243765864186080670773198
+  S 1184578243937320484853962
+  pending 61775219835366881900968
+  idle 0
+  paused false
+  pair1 EGG reserve 10101052826942308537000053
+  pair2 EGG reserve 10758488424125514498881101
+
+[PASS] test_negative_control_preharvest() (gas: 1718418)
+Logs:
+  after earn pending 0 idle 0
+  neg preharvest final bal 36537732863927325965714
+  neg preharvest delta -13462267136072674034286
+
+[PASS] test_negative_control_second_attack() (gas: 2729669)
+Logs:
+  first profit 3094656974594170676194
+  second attack delta -13460606375520482020658
+
+[PASS] test_own_capital_small() (gas: 1404243)
+Logs:
+  own capital amount 529611000000000000000000
+  own capital profit EGG 2339785711954913761978
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.54s (29.38s CPU time)
+
+Ran 1 test suite in 8.54s (8.54s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

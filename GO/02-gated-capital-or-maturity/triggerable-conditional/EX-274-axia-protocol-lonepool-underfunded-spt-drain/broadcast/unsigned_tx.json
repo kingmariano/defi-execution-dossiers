@@ -1,0 +1,49 @@
+{
+  "chainId": 137,
+  "network": "Polygon PoS",
+  "pinBlock": 99926000,
+  "note": "Unsigned templates only. The Foundry runner deploys AxiaResidualExecutor in PHASE=stake, then calls claimAndSell() in a single atomic transaction in PHASE=claim after >=2026-12-30T23:24:58Z and maturity. Foundry reads RPC_URL and PRIVATE_KEY from env; broadcast only with CONFIRM_BROADCAST=YES. Values shown are the fresh-pin 99926000 example (X=66,578.831294624415880363 AXIA, WETH in=0.012281944051756159 + 0.00005 buffer); runtime values are recomputed on-chain/at dry-run.",
+  "transactions": [
+    {
+      "phase": "stake",
+      "step": 1,
+      "type": "create",
+      "from": "<derived from PRIVATE_KEY>",
+      "to": null,
+      "valueWei": "0",
+      "contract": "AxiaResidualExecutor (broadcast/src/AxiaResidualExecutor.sol)",
+      "function": "deploy()",
+      "notes": "Deploys the atomic executor; constructor sets owner=msg.sender. With Forge broadcasting this is sent automatically; capture the emitted Result(executor) address for EXECUTOR env in PHASE=claim."
+    },
+    {
+      "phase": "stake",
+      "step": 2,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+      "valueWei": "0",
+      "data": "0xa9059cbb<executor:address><12331944051756159:uint256>",
+      "function": "transfer(address,uint256)",
+      "notes": "Send 0.012331944051756159 WETH (0.012281944051756159 required + 0.00005 buffer) from treasury to executor. WETH is bridged MaticWETH; no deposit() function."
+    },
+    {
+      "phase": "stake",
+      "step": 3,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "<executor>",
+      "valueWei": "0",
+      "data": "0xc040e6b8",
+      "function": "stage()",
+      "notes": "Executor reads live pair reserves and LonePool balance, computes X=66,578.831294624415880363 AXIA (0.999 safety), swaps WETH->AXIA on QuickSwap pair 0xFa447eeC17206c4948cba28a229346AF925C2B07, approves LonePool, StakeTokens(X)."
+    },
+    {
+      "phase": "claim",
+      "step": 1,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "<executor from PHASE=stake>",
+      "valueWei": "0",
+      "data": "0x918fb225",
+      "function": "claimAndSell()",
+      "notes": "One atomic transaction after block.timestamp >= max(1798673098, stakeTime+64800). If nextDayTime is still open, executor triggers emission via AXIA.transfer(self,0) and receives 6,884.675510097656 AXIA TrigReward; calls UnstakeTokens(X) receiving principal + unfunded dividend (~46,701.29 AXIA at pinned state); sells all AXIA to the pair for ~0.02107882 WETH; returns all WETH (plus buffer) to owner. Simulation at pin yields net 0.008796879640135342 WETH before bridge/gas."
+    }
+  ]
+}

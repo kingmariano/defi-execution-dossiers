@@ -1,0 +1,156 @@
+{
+ "ex_id": "EX-170",
+ "protocol": "Musical Chairs (MusicalChairsGameV5)",
+ "chain": "Arbitrum One (chain id 42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 536405237,
+ "state_checked_at": "2026-12-24T21:55:29Z",
+ "min_capital_usd": 0.56,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (zero-value requestRefund(115); no principal needed; Aave V3/Balancer WETH liquidity read for reference only, actor gate cannot be bypassed)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 2.26,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across V3 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (Ethereum) depositV3 native ETH -> Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A; fresh quote 0.00035 ETH -> 0.000345522249869482 ETH, fee 4,477,750,130,518 wei (~$0.00693), fill ~2s, minDeposit 0.000322557753965847 ETH; fallback Relay router 0x4cd00e387622c35bddb9b4c962c136462338bc31 or canonical Arbitrum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAb3f (~10min) or CEX.",
+ "bridge_route_chain_to_eth": "Across V3 SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A (Arbitrum) native ETH -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; fresh quote 0.002540454463273702 ETH -> 0.002526239895577746 ETH, fee 14,214,567,695,956 wei (~$0.0220), fill ~6s, minDeposit 0.000322557753965847 ETH; fallback Relay, keep ETH on Arbitrum, CEX, or canonical 7-day Outbox.",
+ "private_mempool": "Arbitrum One has no public mempool (centralized FIFO sequencer); no Flashbots/MEV Blocker. Use private/own Arbitrum RPC or bloXroute Protect if subscribed (RPC_URL env) or direct sequencer raw tx: cast publish --rpc-url https://arb1-sequencer.arbitrum.io/rpc <signed_raw_tx>; call is actor-gated to depositor 0xFb08... so copycat theft is not possible.",
+ "siblings": [
+  {
+   "target": "Arbitrum game 115 (target)",
+   "chain": "Arbitrum One",
+   "address": "0xEDA164585a5FF8c53c48907bD102A1B593bd17eF",
+   "tvl_or_liquidity": "0.005379833333333336 ETH contract balance; 0.0022 ETH refund vs 0.0007 ETH deposit",
+   "estimated_extractable_usd": 2.26,
+   "status": "actor-gated to depositor 0xFb08...; net $2.26 if controlled, $0 now for user; below $5",
+   "evidence": "evidence/live_state_pin.json; evidence/fork_evidence.log"
+  },
+  {
+   "target": "Other cancelled/failed Arbitrum games",
+   "chain": "Arbitrum One",
+   "address": "0xEDA164585a5FF8c53c48907bD102A1B593bd17eF",
+   "tvl_or_liquidity": "0 claimable deposits (85 cancelled + 1 failed all have depositCount=0 except game 115)",
+   "estimated_extractable_usd": 0,
+   "status": "no stale refund path",
+   "evidence": "evidence/siblings_and_duplicates.json"
+  },
+  {
+   "target": "Ethereum proxy",
+   "chain": "Ethereum",
+   "address": "0x7c01a2a7e9012a98760984f2715a4517ad2c549a",
+   "tvl_or_liquidity": "balance 0 wei at block 26703132; nextGameId 1",
+   "estimated_extractable_usd": 0,
+   "status": "zero balance",
+   "evidence": "evidence/siblings_and_duplicates.json"
+  },
+  {
+   "target": "Base proxy",
+   "chain": "Base",
+   "address": "0xEDA164585a5FF8c53c48907bD102A1B593bd17eF",
+   "tvl_or_liquidity": "balance 0 wei at block 74799733; nextGameId 2",
+   "estimated_extractable_usd": 0,
+   "status": "zero balance",
+   "evidence": "evidence/siblings_and_duplicates.json"
+  }
+ ],
+ "blockers": [
+  "actor-gated: requestRefund(115) requires depositedPlayers[msg.sender]==true; only registered depositor 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca can call; arbitrary callers revert NoDepositFoundForRefund (fork-verified)",
+  "economics below $5: gross over-refund $2.3211; all-in net over historical deposit $2.2629 at pinned ETH/USD $1,547.39; live depositor also needs ~4.387e12 wei gas top-up",
+  "no permissionless alternate path: only game 115 has depositCount>0 among ended games; permissionlessTimeoutRefund(115) reverts GameAlreadyEnded; all other 137 games have 0 claimable deposits"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: refund reverts due state change, already claimed, insolvency, or hidden guard/pause",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight stakeAmount=0.0022 ETH, game Cancelled, depositCount=1, deposited=true, refundClaimed=false, proxy balance>=0.0022 ETH, codehash/impl slot; fork test at pin 536405237"
+  },
+  {
+   "risk": "Smart contract: proxy upgrade/fix changes code or repayment logic",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Live codehash/size and EIP-1967 impl slot verified; owner upgrades require 7-day timelock; preflight aborts on change"
+  },
+  {
+   "risk": "Market: ETH/USD moves reducing USD net",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Net computed at Chainlink $1,547.39; gross over-refund $2.32 far below $5; break-even for $5 net ~$3,419 ETH"
+  },
+  {
+   "risk": "Execution: gas spike, wrong chain, nonce/RPC failure, key handling",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "chainid 42161 require; env-only PRIVATE_KEY; dry-run default; explicit CONFIRM_BROADCAST/ALLOW_NOGO_BROADCAST gates; gasLimit 115,866 estimate"
+  },
+  {
+   "risk": "MEV/front-run: copycat or race with other claimants draining proxy balance",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Actor-gated msg.sender; no public Arbitrum mempool; direct sequencer/private RPC; reverts leave state unchanged (gas-only loss)"
+  },
+  {
+   "risk": "Bridge: Across quote expiry/fill failure, L1 gas spike, relayer/minDeposit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh quotes captured; 0.00035 ETH > minDeposit 0.000323; fallback Relay/canonical Delayed Inbox/CEX; keep ETH on Arbitrum if return fails"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting stale refund; sanctions/KYC; disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized research context; no broadcast from this package; permitted jurisdiction; coordinate disclosure with Musical Chairs"
+  },
+  {
+   "risk": "Counterparty/admin: owner or backend drains/upgrades contract before claim",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight live proxy balance/state; single atomic call; owner emergency withdrawal is deprecated/reverts in V5; abort on changed state"
+  },
+  {
+   "risk": "Token behavior: native ETH send to depositor could fail if receiver reverts (EIP-7702 delegated account)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork test confirms depositor receive succeeds and ETH transfer completes; if delegation changes call reverts with gas-only loss"
+  },
+  {
+   "risk": "Actor/key risk: user does not control depositor 0xFb08...; key lost/compromised; gas top-up unfunded",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Documented decisive blocker; sender require prevents wrong-key broadcast; expected net for user set $0; only depositor (or cooperating owner) can act"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/RequestRefund.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_template.json",
+  "evidence/EX170Fork.t.sol",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/calculations.json",
+  "evidence/cross_chain_quotes_arbitrum.json",
+  "evidence/dossier_pin_compare.json",
+  "evidence/flashloan_evidence.json",
+  "evidence/fork_evidence.log",
+  "evidence/live_state_pin.json",
+  "evidence/siblings_and_duplicates.json",
+  "evidence/submit_guard_abort.log",
+  "evidence/verified_source_metadata.json",
+  "evidence/verified_sources/MusicalChairs.sol",
+  "evidence/verified_sources/MusicalChairsGameV5_abi.json",
+  "evidence/verified_sources/MusicalChairsV5.sol",
+  "evidence/verified_sources/requestRefund_snippet.txt",
+  "verdict.json"
+ ]
+}

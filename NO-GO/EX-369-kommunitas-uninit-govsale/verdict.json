@@ -1,0 +1,140 @@
+{
+  "ex_id": "EX-369",
+  "protocol": "Kommunitas (PublicGovSaleEmergency3 uninitialized implementation)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 99932000,
+  "state_checked_at": "2026-12-30T04:05:36Z",
+  "min_capital_usd": 0.75,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary: zero principal required; deploy gas only (921,190 gas ~= 0.253 POL ~= $0.014); no Polygon flashloan needed or beneficial, and borrowing KOM to repay from the same 30,458.6656438 KOM balance is impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.32,
+  "max_profit_usd": 0.36,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across v3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096; 10 USDC live quote fee 5,755 raw ($0.005755), fill ~1s, min deposit 0.500143 USDC. Fallback official Polygon PoS bridge or CEX. Acquire POL gas via swap of part of USDC to POL on QuickSwap/Sushi (~$0.02 gas for drain+swap).",
+  "bridge_route_chain_to_eth": "Swap KOM->WPOL/USDC on QuickSwap (KOM/WPOL pair 0xe0a1fD98E9d151BABce27FA169Ae5D0fF180F1a4; all 30,458.6656438 KOM -> 7.011808 WPOL = $0.3777 gross) then swap WPOL->USDC; Across Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: 1 USDC live quote fee 16,877 raw ($0.016877), fill ~7s, min deposit 0.500143 USDC; fallback CCTP/USDC, official bridge, or CEX. Net from ETH treasury $0.3155; prefunded $0.3582.",
+  "private_mempool": "Polygon Private Mempool (Polygon Labs 2026, paid/request-access) or bloXroute polygon_private_tx at api.blxrbdn.com with Authorization header from env via curl; never public RPC because any caller can call init() first and steal the KOM. Atomic constructor protects inside the tx; copycat only wins by earlier inclusion; revert loses ~$0.014 gas.",
+  "siblings": [
+    {
+      "target": "PublicGovSaleEmergency3 implementation (primary)",
+      "chain": "Polygon 137",
+      "address": "0x3cD886be588685484528cbF6494729922E4e89c6",
+      "tvl_or_balance": "30,458.6656438 KOM; owner=factory=0; codehash verified",
+      "estimated_extractable_usd": 0.36,
+      "status": "live; permissionless on-chain exit only ~$0.36 net; no duplicate EX",
+      "evidence": "evidence/polygon_pinned_state.json; evidence/fork_drain_test.log"
+    },
+    {
+      "target": "Same-hex address on BSC (new KOM token proxy)",
+      "chain": "BSC 56",
+      "address": "0x3cD886be588685484528cbF6494729922E4e89c6",
+      "tvl_or_balance": "ERC1967Proxy KOM token, impl 0x1ec2f188...; not sale implementation",
+      "estimated_extractable_usd": 0,
+      "status": "distinct contract, not exploitable duplicate",
+      "evidence": "evidence/siblings_duplicates.json"
+    },
+    {
+      "target": "Other Kommunitas sale/vesting children and EX corpus",
+      "chain": "Polygon/BSC/Arbitrum",
+      "address": "see recon/children.json (336 children)",
+      "tvl_or_balance": "initialized/dust; not re-swept live",
+      "estimated_extractable_usd": 0,
+      "status": "UNVERIFIED non-primary; no duplicate EX-369 in 416 INDEX/past reports",
+      "evidence": "evidence/UNVERIFIED.md; evidence/siblings_duplicates.json"
+    }
+  ],
+  "blockers": [
+    "Decisive live economics at pinned block 99932000: drained 30,458.6656438 KOM has only $0.377747 gross / $0.35817 net permissionless polygon DEX exit (QuickSwap KOM/WPOL 7.011808 WPOL; KOM/USDC 0.248704 USDC; Sushi 4.046885 WPOL; best $0.358 prefunded, $0.3155 from ETH treasury after Across fees and ~$0.0196 gas) -> far below $5 GO threshold.",
+    "Dossier profit $11.75 is mispriced: it used $0.0003856718/KOM (and DefiLlama now returns $0.0005525 from CEX/aggregator marks), while live Polygon on-chain KOM trades at ~$0.00001259/KOM (~30x lower) with ~$785 total QuickSwap liquidity; the dossier's 'PancakeSwap LP and Polygon/BSC bridge liquidity' claim conflates new BSC KOM with legacy Polygon KOM and omitted the manual bridge gate.",
+    "Only route to nominal $11-17 is off-chain/counterparty: KommunitasBridge 0xf584... bridge() permissionlessly burns Polygon KOM, but BSC releaseKom() is onlyExecutor with self-service swap disabled and official 3-4 day manual team processing; Polygon proxy dstToken=0, dstBridge=0, executorNumber=0; even after BSC release, the only BSC new-KOM pool 0xa8e9... yields ~$2.37 gross for 30,458 KOM (h24 volume $0).",
+    "CEX mark ~$0.000553 (TokoCrypto, nominal ~$16.83) requires KYC/CEX account and acceptance of new BSC KOM deposit after manual bridge; not permissionless and unverified; AML/compliance can freeze exploited funds.",
+    "Permissionless init() race: any caller can initialize the implementation first; fork proof shows atomic deployment works but public mempool leaks calldata; private mempool endpoint (Polygon Private Mempool/bloXroute) requires paid/authenticated access, unverified live. Non-primary 336 children off-Polygon sweep not re-run (UNVERIFIED)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: implementation already initialized/front-run or code changed",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash 0x8b50ebca..., owner()==0, factory()==0, KOM balance>=3e12; atomic constructor deployment; private mempool; abort on mismatch"
+    },
+    {
+      "risk": "Market: KOM on-chain exit price/liquidity is only ~$0.0000126/KOM; total realizable ~$0.38",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live reserves read at pin; do not count CEX/NAV marks; verdict NO-GO under $5 threshold"
+    },
+    {
+      "risk": "Execution: gas price spike, RPC failure or deployment revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "921,190 gas estimate; 275 gwei pin; guarded dry-run tests; retry via private RPC"
+    },
+    {
+      "risk": "MEV/copycat: public mempool reveals permissionless init calldata",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Polygon Private Mempool or bloXroute polygon_private_tx; atomic constructor; preflight owner/factory"
+    },
+    {
+      "risk": "Bridge/funding: Across/L1 gas/inability to acquire POL",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across live quotes 1s/7s; min 0.50 USDC; swap small USDC to POL; fallback official bridge"
+    },
+    {
+      "risk": "Regulatory/legal: drain/MEV characterization, CEX KYC/AML",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permissionless public contract path only; avoid CEX/manual route; legal review if pursuing"
+    },
+    {
+      "risk": "Counterparty/admin: Kommunitas manual bridge BSC release onlyExecutor/team discretion",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Treat manual bridge as unavailable; do not burn KOM unless team commits in writing"
+    },
+    {
+      "risk": "Worst-case loss: gas ~$0.014 prefunded or ~$0.75 funded from ETH; manual bridge burn would strand 30,458 KOM worth ~$0.38 on-chain",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Guarded dry-run; no broadcast without confirmation; abort checks"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/src/KommunitasDrain.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/KommunitasLive.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/coingecko_tickers.json",
+    "evidence/defillama_prices.json",
+    "evidence/dexscreener_polygon_kom.json",
+    "evidence/fork_drain_test.log",
+    "evidence/geckoterminal_bsc_kom.json",
+    "evidence/geckoterminal_polygon_kom.json",
+    "evidence/kommunitas_bridge_sourcify.json",
+    "evidence/kommunitas_impl_sourcify.json",
+    "evidence/latest_crosscheck.json",
+    "evidence/polygon_pinned_state.json",
+    "evidence/prices_and_venues.json",
+    "evidence/siblings_duplicates.json",
+    "verdict.json"
+  ]
+}

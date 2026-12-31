@@ -1,0 +1,141 @@
+{
+  "ex_id": "EX-31",
+  "protocol": "Igra Attestation",
+  "chain": "Igra",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 24820595,
+  "state_checked_at": "2026-12-22T00:02:47Z",
+  "min_capital_usd": 2.09,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not needed (gas-only; no flashloan)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4.45,
+  "maturity_days": 0,
+  "maturity_date": "n/a (event-gated; no lock)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Igra Hyperlane USDC/WETH warp routes: Ethereum router 0xC3f8B34587EB403FC30a161d6A35cB724A3b273E (USDC) / 0x4eB3afF1A39a6477CA84b01B8e26B0f7aEEAE9D2 (WETH) -> Igra router 0xA5b8BF902b2844dA17d4506cc827F7F1681735E7 / 0x69790024D44504F05973E127197E6df17e283859, 0.1% token fee + 4.524560555519574 iKAS native gas quote (~$0.095), ~2-5 min; native iKAS gas still needs Kaspa L1 Entry: acquire KAS via CEX/ETH->KAS, send min 10 KAS per KAT UI (100 KAS per Igra protocol docs, UNVERIFIED) to kaspa:ppvnxxzm0rr37zpnwux2f2ntvfpr4uqdpm7zsvsztg3en92r7gs0wkmr72q9n, tx-id prefix 97b1, 1:1, ~1 min; fallback CEX/buy KAS.",
+  "bridge_route_chain_to_eth": "IGRA -> WiKAS on Zealous Swap pool 0xe3ec97320ab56f7d4401ba3a5e99ae1a118c25b8 (reserves at pin 13,265,223.222 IGRA + 579,776.292 WiKAS, ~$24.3k TVL, 0.3% swap fee) -> USDC on pool 0x7826f5421c324590b1c21d22231c48ad059cbe45 (61,594.411 WiKAS + 1,281.68 USDC, ~$2.57k) -> Hyperlane USDC Igra router 0xA5b8BF902b2844dA17d4506cc827F7F1681735E7 -> Ethereum router 0xC3f8B34587EB403FC30a161d6A35cB724A3b273E: 0.1% token fee + 4.524560555519574 iKAS native fee (~$0.095), ~2-5 min; fallback KasExitBridge 0x4bb88C213d3eD9dc4bae694f1bc1bF745903b2d0 min 10,000 KAS (~$209), fee 0, manual multi-sig 48-72h, uneconomic; IGRA has no CEX listing.",
+  "private_mempool": "No persistent public mempool, builder auction, or private RPC on Igra (docs 'MEV on Igra': ordering via Kaspa L1 observation); submit via own/trusted RPC. Incumbent challenger 0x97efb8a5af10900d0705a41d5bdfd91b4d60901b captured the only historical transition exploit on-chain at block 23686758 and remains active (3 penalties in last 40,772 blocks); race risk HIGH.",
+  "siblings": [
+    {
+      "target": "Igra Attestation Diamond (same bug applies to all attesters)",
+      "chain": "Igra",
+      "address": "0xc24Df70E408739aeF6bF594fd41db4632dF49188",
+      "tvl_or_stake": "117,120,198.284597 IGRA staked: 11 Active 67,051,907.229; 11 PendingActivation 45,665,939.904; 6 PendingExit 4,402,351.152",
+      "estimated_extractable_usd": 4.45,
+      "status": "live bug, no eligible transition at pin; aggregate one-penalty gross cap 5,083.341939 IGRA = $4.6489 (net <=$4.45); no permissionless trigger",
+      "evidence": "evidence/registered_attesters_live.json; evidence/lifecycle_summary.json"
+    },
+    {
+      "target": "Other Igra facets / old leaked facets",
+      "chain": "Igra",
+      "address": "0x481F/0xbc8FD7/0x5bEF/0xe01A/0xa42B/0x8524/0x0512",
+      "tvl_or_stake": "0 IGRA / 0 native per Dossier wave-9 registry (not re-audited)",
+      "estimated_extractable_usd": 0,
+      "status": "no value / inactive",
+      "evidence": "extractables dossier; addresses/igra-attestation.json"
+    },
+    {
+      "target": "Cross-chain Igra siblings",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_or_stake": "0",
+      "estimated_extractable_usd": 0,
+      "status": "Igra L2 on Kaspa; no sibling deployment found in docs/registry/campaign",
+      "evidence": "evidence/duplicate_sibling_check.md"
+    }
+  ],
+  "blockers": [
+    "No eligible victim at pin 24820595: 0 AttesterTreeUpdated/AttesterActivated/ExitRequested/ExitCancelled/AttesterRegistered events in 24779824..24820595 (40,772 blocks) and 0 logs in post-pin recheck to 24822766; all 11 Active attesters have exitCooldownStartBlock=0.",
+    "Trigger is victim-only: activate(), cancelExitRequest(), and increaseStake exit-cancel require msg.sender==attester; no permissionless way to manufacture it; self-register/stake/cancel is net negative and needs 7,200-block activation delay.",
+    "Profit below $5: zero-cost aggregate cap across all 117,120,198.284597 IGRA staked is 5,083.341939 IGRA = $4.6489 at $0.000914536; single largest PendingActivation 30,008,197 IGRA yields $1.1911 gross; historical-scale on-chain exploit reward 579.294694 IGRA = $0.5298 gross, ~$0.40 net after exit.",
+    "Incumbent challenger 0x97efb8a5af10900d0705a41d5bdfd91b4d60901b already executed the only real transition exploit on-chain at block 23686758 (penalty 1,158.589387251591369614 IGRA, reward 579.294693625795684807 IGRA) and is still active.",
+    "What flips to GO: a new Active transition from an inactive attester that you win before the incumbent + IGRA price >~$0.0009837 at current total stake (or total stake >126.1M IGRA), or discovery of a permissionless transition trigger; DAO can patch Challenger facet 0x3aF8676B... before then."
+  ],
+  "risks": [
+    {
+      "risk": "No eligible victim; life-cycle transition (activate / cancelExitRequest) is third-party only and absent at pin",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor AttesterTreeUpdated/ExitCancelled/AttesterActivated; preflight eth_call and require status Active before broadcasting [Residual: H - no permissionless trigger]"
+    },
+    {
+      "risk": "Incumbent challenger 0x97efb8... races and wins any future transition (already captured block 23686758 exploit)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Pre-sign/pre-simulate calldata for likely selected windows and submit immediately via trusted RPC; no private mempool exists [Residual: H - race may be lost]"
+    },
+    {
+      "risk": "Selection/oracle/window/policy revert (non-selected, already attested, age outside 257..512, cooldown 2700 blocks)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Derive exact l2BlockNumber/nextWindowDaaScore/daaScoreDelta from window and preflight cast call [Residual: M - gas only if reverted]"
+    },
+    {
+      "risk": "DAO/governance patches Challenger facet or changes ratios/cooldown before a transition",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify facet code hash 0x1f8ec26839e7663ad450e06580465b3936e1f1a58847eb87d37503c15ac81c97 and active facet set each run; abort on change [Residual: M]"
+    },
+    {
+      "risk": "IGRA price/exit liquidity (only Zealous Swap; ZEAL UI announced shutdown Jan 11 2027; thin pools)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "IGRA/WiKAS TVL ~$24.3k, max reward 5,083 IGRA <0.04% of reserves; direct pool/router calls independent of UI; small size [Residual: L]"
+    },
+    {
+      "risk": "Bridge exit failure/pause or KasExitBridge min 10,000 KAS (~$209) / manual multi-sig delay",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use Hyperlane USDC route with live quoteGasPayment; never use KasExitBridge for small rewards; keep IGRA and retry if paused [Residual: M]"
+    },
+    {
+      "risk": "Gas-token acquisition ambiguity: Kaspa Entry min 10 KAS (KAT UI) vs 100 KAS (protocol docs), KAS market access",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Budget worst-case 100 KAS (~$2.09); recover leftover iKAS via swap+Hyperlane; verify live entry policy before funding (UNVERIFIED) [Residual: M]"
+    },
+    {
+      "risk": "Execution: wrong RPC/chain, gas price spike, nonce, key handling",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "chain-id 38833 check, env-only key, dry-run default, preflight, fixed gasPrice 1e12 wei [Residual: L]"
+    },
+    {
+      "risk": "Regulatory/counterparty: IGRA governance token, DAO upgrade, Hyperlane pause controller/guardians",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Small size, no CEX/KYC dependency, check code hashes, exit quickly [Residual: L]"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata_example.hex",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PenalizeMissed.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_and_prices.json",
+    "evidence/calculations.md",
+    "evidence/duplicate_sibling_check.md",
+    "evidence/fork_test_commands.md",
+    "evidence/fork_test_historical.log",
+    "evidence/fork_test_live.log",
+    "evidence/fork_test_negative_control.log",
+    "evidence/historical_tx_23686758.json",
+    "evidence/lifecycle_summary.json",
+    "evidence/live_state.json",
+    "evidence/post_pin_recheck.txt",
+    "evidence/registered_attesters_live.json",
+    "evidence/source_hashes_and_excerpts.md",
+    "verdict.json"
+  ]
+}

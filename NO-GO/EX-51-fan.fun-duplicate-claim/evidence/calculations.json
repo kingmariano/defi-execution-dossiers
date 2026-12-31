@@ -1,0 +1,81 @@
+{
+  "pinned_block": 54541115,
+  "pinned_timestamp_iso": "2026-12-22T01:50:27Z",
+  "HYPE_USD": 64.375012635,
+  "ETH_USD": 1478.48854725,
+  "gas_price_wei": 100000000,
+  "gas_price_gwei": 0.1,
+  "block_gas_limit": 3000000,
+  "dossier_live_tx_check": {
+    "tx_gasUsed": 27490814,
+    "tx_gas": 29500000,
+    "block_number": 54504488,
+    "block_gasLimit": 30000000,
+    "block_gasLimit_now": 3000000,
+    "note": "Live bot tx at 54,504,488 used 27.49M gas in a 30M-gas block; current blocks have gasLimit 3,000,000, capping list length."
+  },
+  "top_creator_0x3905": {
+    "supply": 183,
+    "subscribers_decayed": 2,
+    "decayed_keys": 99,
+    "remaining_listed": 84,
+    "buy_cost_wei": 2267799999999999,
+    "buy_cost_HYPE": 0.002267799999999999,
+    "buy_cost_usd": 0.14598965365365296,
+    "subscriberFee_total_HYPE_after_buy_fork": 0.018776999999999953,
+    "subscriberFee_total_usd": 1.208769612247392,
+    "N100": {
+      "fee_received_wei": 10204891304347800,
+      "claim_gas": 1933763,
+      "net_wei_after_gas": 7743715004347801,
+      "net_usd": 0.4985017512467288
+    },
+    "N100_atomic_constructor": {
+      "gas": 2845449,
+      "net_wei_after_gas": 7652546404347801,
+      "net_usd": 0.49263277146981355
+    },
+    "N150_claim_tx": {
+      "claim_gas": 2735571,
+      "share_wei": 12036538461538430,
+      "net_wei_after_gas": 9495181361538431,
+      "net_usd": 0.6112524201206531
+    },
+    "N180_infeasible": {
+      "claim_gas_extrapolated": 3270000,
+      "fork_reverted": true,
+      "reason": "exceeds current 3,000,000 block gasLimit"
+    }
+  },
+  "second_creator_0xdc6b": {
+    "decayed_keys": 63,
+    "remaining_listed": 24,
+    "sell_value_HYPE": 0.08631,
+    "subscriberFee_HYPE": 0.008631,
+    "buy_cost_HYPE": 0.001615,
+    "N150_claim_gas_est": 2735571,
+    "estimated_net_usd": 0.35740750425030954
+  },
+  "tiny_creators_0x099a_0x2b9": {
+    "each_net_usd": 0.007274376427755001,
+    "N": 1,
+    "note": "fee 0.001248 HYPE, buy cost 0.001105 HYPE, remaining_listed 0"
+  },
+  "current_total_extractable_optimized": {
+    "top_creator_usd": 0.6112524201206531,
+    "second_creator_usd": 0.35740750425030954,
+    "two_tiny_usd": 0.014548752855510001,
+    "sum_usd": 0.9832086772264726,
+    "note": "All positive outstanding opportunities at pin under 3M block gas cap; top N=150 claim gas 2.735M plus separate buy tx; second/max similar; estimated total ~$0.98 (<$5)."
+  },
+  "unlimited_gas_theoretical_total_usd": 4.421,
+  "note": "Even ignoring 3M block gas cap and optimizing N without limit, sum of positive creators is ~$4.42 gross/net after approximated gas, still <$5.",
+  "exit_repatriation": {
+    "profit_asset": "HYPE (native HyperEVM gas token / WHYPE ERC20)",
+    "dex_route": "wrap/unwrap via WHYPE 0x5555...5555; swap HYPE/WHYPE->USDC on HyperSwap V3 WHYPE/USDC pool 0xe712...23c9 fee 0.30%. For 0.01 HYPE (~$0.64) output ~0.640 USDC before gas; negligible slippage vs $822k pool.",
+    "hyperevm_to_hypercore": "USDC HyperEVM->HyperCore via Circle CoreDepositWallet 0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24 deposit/depositFor; HYPE->HyperCore via payable send to system address 0x2222222222222222222222222222222222222222 (8 decimals on Core, 18 on EVM).",
+    "hypercore_to_eth": "USDC withdrawal via CCTP to Arbitrum/Ethereum or legacy Hyperliquid Bridge2 on Arbitrum 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7 (min 5 USDC; deprecated but active); docs quote ~0.20 USDC CCTP forwarding fee from Arbitrum to HyperCore; withdrawal fees/timing not executed/UNVERIFIED. For <$1 profit, bridge/fee/minimum and Ethereum gas exceed gross; no economic repatriation.",
+    "fallback": "accumulate HYPE on HyperEVM over many days and only bridge once balance > minimum/fees; still expected <$5/day and daily decay collapses after first claim."
+  },
+  "per_creator_loop_decay": "After first claim, 0x3905 creator balance drops 182->84 and fd113e 1->0; next day only 1 key decays for creator (periodsElapsed=1), subscriberFee ~0.000097 HYPE (~$0.006) vs fresh key buy cost 0.00227 HYPE (~$0.146) -> daily repeat is negative; not loopable. 0xdc6b remaining 24 keys across 2 holders; daily decay 2 keys -> fee tiny vs buy cost. No trivial loop exceeds $5."
+}

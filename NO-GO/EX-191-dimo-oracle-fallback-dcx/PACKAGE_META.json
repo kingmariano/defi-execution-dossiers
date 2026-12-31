@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-191",
+  "protocol": "DIMO",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -218.83,
+  "max_profit_usd": 0,
+  "min_capital_usd": 218.83,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO economics/no-exit: DCX is non-transferable (transfer onlyRole TRANSFERER_ROLE, approve/transferFrom revert InvalidOperation, burn onlyRole BURNER_ROLE, no redeem) and has no DEX pair, bid, or observable market; realizable value $0",
+    "Executing 1,000,000 DCX at block 99624301 costs 3,900.297783 WMATIC = $218.48 + ~$0.35 gas = $218.83 net (verified fresh fork); net result is -$218.83 with $0 realizable, max_profit $0",
+    "Dossier face-value gains ($781 at 1M DCX from $1,000 accounting face, $9,746 at 10M) rely on an unverified off-chain buyer/partner paying $0.001/DCX; DIMO's own $0.0001 reference makes 1M DCX worth only $100 < $218.83 cost and still has no observable buyer",
+    "Bug itself is live and fork-proven at block 99624301: 125 tick-moving writes (minimum 125 distinct blocks; same-block negative control writes <=1) make observe([1800,0]) revert OLD and TwapV3 fall back to spot; NO-GO is economic, not a false positive",
+    "What would flip: an observable liquid buyer or on-chain redemption/sink paying >=$0.00022/DCX net of transfer/exit costs; none exists now. Balancer flashloan (0% fee) makes min capital $218.83 <= $500 but cannot create an exit"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

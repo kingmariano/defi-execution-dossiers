@@ -1,0 +1,131 @@
+{
+ "ex_id": "EX-395",
+ "protocol": "DeNet File Token",
+ "chain": "Polygon",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 99933040,
+ "state_checked_at": "2026-12-30T04:31:36Z",
+ "min_capital_usd": 1.64,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (live DE balance 555,915.7 DE, flashloan fee 0%); fallback Uniswap V3 DE/DAI pool 0x54a59b0d4a068b9d9066604c25d242856e30b397 (4,600.98 DE, 1% fee). Not needed: 25 DE seed costs ~$0.015 USDT and is recovered in payout.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 23.23,
+ "max_profit_usd": 24.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay depository (relay.link) live quote: 0.001 ETH -> 27.9055075504660732 POL; ETH spent 0.0010420448 including L1 gas 0.0000420448 ETH, fees relayer 0.00002133 ETH + relayerGas 0.00000750 ETH + relayerService 0.00001383 ETH (~$0.1056 total funding loss), ETA relay seconds-minutes. Gas token POL received natively. Fallback LI.FI Layerswap (0.00005 ETH fixed + 0.04%) or official Polygon PoS Bridge then swap PoS ETH -> POL on Uniswap V3; CEX POL withdrawal fallback.",
+ "bridge_route_chain_to_eth": "Relay depository live quote: 24.9 USDT -> 0.015751602077747588 ETH ($24.7219 at WETH $1569.49); fees relayer 0.088669 USDT + relayerGas 0.051224 + relayerService 0.037445 + 0.043531 POL gas (~$0.1546 loss); residual 0.141083 USDT stays on Polygon (counted $0.1411). Fallback LI.FI/Relay alternate route, Across USDC.e route, or official Polygon PoS Bridge withdrawal (~30-60 min checkpoint + L1 gas).",
+ "private_mempool": "Polygon official Private Mempool (launched 2026-04-02; write-RPC endpoint with free/paid access) via PRIVATE_RPC_URL in submit.sh, OR bloXroute polygon_private_tx at https://api.blxrbdn.com/ with Authorization: $BLXR_AUTH and raw signed tx hex (prepaid). No canonical Flashbots Protect/MEV Blocker on Polygon; public mempool exposes proof/exit tx to copycats, so submit privately.",
+ "siblings": [
+  "DeNet legacy Payments 0xe84dfa1a440dab5a5945f7774b22baf2b431d6d3 holds 376.106859 DAI per dossier snapshot; legacy PoS/Payments lacks v3 TBY_Mined mint/inflation-close path, UNVERIFIED free-value path, not counted in max",
+  "Legacy ProofOfStorage 0x369fb0/0x9f09 + StakerV1/V2 siblings 0xa992/f2b2/52f0/ddab: only small TBY/DAI dust (0.5 DAI on 0x9f09), no verified free extraction",
+  "Arbitrum One DeNet deployment block 213866131 labelled [TESTNET] in source; not mainnet value",
+  "No production DeNet deployment on other mainnet chains (DefiLlama chains=[Polygon]); only EX-395 in 416 pocs/INDEX.csv or EX-01..EX-393 reports targets 0x4d37D386/0x081Ec4c0 - no duplicate GO"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: ProofOfStorage v3 public source unverified; hidden guard or selector drift",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Deployed runtime code hashes match dossier and fresh fork at block 99933040 passes exact calldata; package dry-run passes; keep prepare/state checks fresh"
+  },
+  {
+   "risk": "Smart contract: another prover resets lastProofTime/getSystemReward before our proof1",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight verify lastProofTime stale and reward >= lower bound; prepare immediately before broadcast; abort if reward changed"
+  },
+  {
+   "risk": "Smart contract: NodeNFT nextNodeID/threshold or Staker2 reserve/fee changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight nextNodeID==75, borrow fee 0.01905565 TBY, code hashes unchanged; abort on change"
+  },
+  {
+   "risk": "Market: exit pools thin/zero-volume, U4 20% fee, quotes move or impact larger than modeled",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Live fork exit tested with exact split; use minOut and fresh quote; split across U4 USDT, Balancer pool1/pool2, V4 POL; abort if live total <$12 (still >50% buffer to $5)"
+  },
+  {
+   "risk": "Execution: proof blockhash ages out 256 blocks (~8.5 min), gas spike or RPC failure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "prepare.py regenerates ProofData and package dry-run local simulation runs in seconds; 6M gas budget vs 1.77M measured; alternate RPC and gas cap; abort if proofBlock stale"
+  },
+  {
+   "risk": "MEV/front-running: copycat reuses proof signatures or front-runs exit swaps from public mempool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use Polygon Private Mempool or bloXroute polygon_private_tx via PRIVATE_RPC_URL/BLXR_AUTH; avoid public mempool; short prepare-to-broadcast window; atomic per-step swaps"
+  },
+  {
+   "risk": "Bridge: Relay quote failure/fee change or L1 congestion; residual USDT left on Polygon",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live Relay quote saved; fallback LI.FI/Polygon PoS Bridge/CEX; bridge only 0.001 ETH funding; residual 0.14 USDT counted and sweepable later"
+  },
+  {
+   "risk": "Token behavior: DE/TBY fee-on-transfer/blacklist or closeDeposit payout fee change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork exact output 72,396.97 DE at pinned and later blocks; preflight state/pairTokenBalance/codehash; abort if DE payout <60,000"
+  },
+  {
+   "risk": "Counterparty/admin: owner pauses/upgrades Payments/NodeNFT or DAO changes fees",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "No pause found; code hashes and stale state unchanged over 15.5h; execute promptly in one session; no admin action required"
+  },
+  {
+   "risk": "Exit liquidity concentration: only ~$23.6 accessible quote-side liquidity across 3 main pools; rest dust",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Optimized split water-filled at live state; sell size fixed 72,397 DE; max_profit upper bound caps dust <$0.85; do not revalue at NAV/oracle"
+  },
+  {
+   "risk": "Regulatory/legal: DEX/Relay only; CEX off-ramp could require KYC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Use permissionless DEX/Relay routes; avoid CEX; sender-side sanctions screening; jurisdiction check by user"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/prepare.py",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/script/ProofData.sol",
+  "broadcast/src/DenetInterfaces.sol",
+  "broadcast/src/ExitSeller.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.template.json",
+  "evidence/bridge_lifi_eth_to_pol.json",
+  "evidence/bridge_lifi_usdt_to_eth_23_5.json",
+  "evidence/bridge_relay_eth_to_pol_0p001.json",
+  "evidence/bridge_relay_usdt_to_eth_24p9.json",
+  "evidence/economics.json",
+  "evidence/exit_optimization.json",
+  "evidence/fork_exit_swaps.log",
+  "evidence/fork_test_fresh.log",
+  "evidence/fresh_proof_grind.json",
+  "evidence/liquidity_pools.json",
+  "evidence/live_vs_dossier.json",
+  "evidence/loop_projection.json",
+  "evidence/package_dryrun.log",
+  "evidence/package_prepare.log",
+  "evidence/polygon_state.json",
+  "evidence/prices_live.json",
+  "evidence/siblings.json",
+  "verdict.json"
+ ]
+}

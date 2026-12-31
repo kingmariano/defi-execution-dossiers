@@ -1,0 +1,26 @@
+{
+ "chain": "Robinhood Chain (chainId 4663)",
+ "architecture": "Arbitrum Orbit (Nitro) L2 settling to Ethereum; native gas ETH; ~100ms blocks; L1 data fee",
+ "mempool": "private sequencer mempool; no public pending-transaction feed. Sequencer orders by PGA (tip-based) with waiting list private; public/Fast Feed publishes transactions only after ordered/executed; docs state PGA does not give ability to see/reorder other users' pending transactions.",
+ "private_route": "No Flashbots/MEV Blocker/builder relay exists on this L2. Submission via standard EIP-1559 tx to sequencer-backed RPC with tip (maxPriorityFeePerGas); fast feed is post-ordering only.",
+ "sources": [
+  "https://docs.robinhood.com/chain/priority-gas-auction/",
+  "https://docs.robinhood.com/chain/connecting/",
+  "https://docs.robinhood.com/chain/bridging/",
+  "https://docs.robinhood.com/chain/protocol-contracts/"
+ ],
+ "implication_for_EX354": "Dossier attack requires attacker to observe a pending Hub.launch and insert buy before / sell after it. With a private sequencer mempool this is impossible; a buy tx can only be placed before an unknown future victim or after it (too late). Self-triggered launch loses 0.0048096 ETH; no-victim roundtrip loses 0.0010766 ETH.",
+ "canonical_bridge": {
+  "L1_delayed_inbox": "0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D",
+  "L1_bridge": "0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3",
+  "L1_outbox": "0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9",
+  "L2_gateway_router": "0x1E324B9316138CA9a73F960213621AD1aaf01B89",
+  "deposit_time": "~10 min",
+  "withdraw_time": "~7 day challenge + L1 claim",
+  "risks": "L1 gas, 7-day delay, retryable ticket 7d redemption"
+ },
+ "live_lifi_routes": {
+  "eth_to_rh": "0.3 ETH -> 0.29923761 ETH (0.258% all-in incl gas, tool layerswap, 10s); 0.06 ETH -> 0.05984134 (0.264%); fallback across/bridge",
+  "rh_to_eth": "0.3 ETH -> 0.29917297 ETH (0.277%, 22s); fallback canonical 7d"
+ }
+}

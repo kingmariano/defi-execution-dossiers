@@ -1,0 +1,109 @@
+{
+  "ex_id": "EX-72",
+  "protocol": "Polkamarkets legacy PredictionMarketV3 createMarket reentrancy",
+  "chain": "Gnosis (100); same-code siblings Celo (42220) and Arbitrum (42161)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 49912061,
+  "state_checked_at": "2026-12-22T01:24:55Z",
+  "min_capital_usd": 0.16,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 unnecessary: 0 principal; 1 wei seed comes from free FantasyERC20.claimTokens() (1000e18) and gas is dust (~1.3e-10 xDAI); no lending market/collateral value for land or points tokens; no exit regardless of flashloan",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Canonical OmniBridge Ethereum ForeignOmnibridge 0x88ad09518695c6c3712AC10a214bE5109a655671 -> Gnosis HomeOmniBridge 0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59 -> WETH 0x6A023CCd1ff6F2045C3309768eAd9E68F978f6e1; protocol fee 0%, ~5-15 min, practical min 0.0001 ETH, L1 deposit gas ~$0.01; fallback Relay/Across/CEX. Gas token xDAI acquired by swapping WETH->WXDAI on Sushi V2 pair 0x8C0C36c85192204c8d782F763fF5a30f5bA0192F via router 0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506, 0.3% fee, reserves 6.7408 WETH/9996.7276 WXDAI",
+  "bridge_route_chain_to_eth": "Swap WXDAI->WETH on Sushi V2 pair 0x8C0C36c85192204c8d782F763fF5a30f5bA0192F (0.3%) -> HomeOmniBridge 0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59 -> ForeignOmnibridge 0x88ad09518695c6c3712AC10a214bE5109a655671 -> WETH unwrap 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2; fee 0% OmniBridge + 0.3% swap + ~$0.2 gas, ~5-15 min, practical min 0.0001 ETH; fallback Relay/Across/CEX; current profit $0 so no repatriation",
+  "private_mempool": "No verified Gnosis private mempool/sequencer-private endpoint (Flashbots Protect and MEV Blocker are Ethereum mainnet); use own/trusted direct RPC and single atomic runner deployment tx; do not rely on public mempool if tokens ever gain value",
+  "siblings": [
+    "Gnosis PM_MAIN 0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04: live, drains 11,017,738.144826903614220299 unpaused FantasyERC20 tokens (VOZ/EPI/ALPHA/BEAR/TEST), PCL 253,786.361672 paused; tokens non-transferable, 0 DEX pairs, $0",
+    "Gnosis PM2 0xDcBe79f74c98368141798eA0b7b979B9bA54b026: same exact bytecode, marketIndex 6, holds 20,299.000000371033471611 VOZTEST + 1 raw spam; tokenManager=PM2, non-transferable, $0",
+    "Celo PM 0xDcBe79f74c98368141798eA0b7b979B9bA54b026 (block 86002861): 183,644,386.027028137346780223 BEED + 434,413,419.039038324399874 active PCL + 285,657,532.155315754279627 paused PCL; FantasyERC20 restriction, 0 DEX pairs, $0",
+    "Arbitrum PM 0x21DFb0a12D77f4e0D2cF9008d0C2643d1e36DA41 (block 535527843): 14,289,642.185064213427122933 PTS; TRANSFER_ROLE true for PM, false for zero/attacker; 0 DEX pairs, $0",
+    "Celo V3_4 fixed 0x39E66eE6b2ddaf4DEfDEd3038E0162180dbeF340 impl 0x537dc41fbb4f9faa4b9d6f8e6c2eb9071274f72b: holds 46.29046 USDT + 185,423,314.593540363209178194 PTS; nonReentrant + allowedManagers, not vulnerable",
+    "Linea V3_4 fixed old 0x756cc76895B4b87aE6CFd3cB66F51b97D13131b5 holds 1,408.161489 USDC; new 0x39E66e... holds 9,178.385609 USDC; both nonReentrant/allowedManagers, not vulnerable",
+    "Polygon V2 0x60d7956805ec5a698173def4d0e1ecdefb06cc57 marketIndex 551 bal 0; Ethereum V1 0xc24a02d81dee67fd52cc95b0d04172032971ea10 marketIndex 15 bal 5.242638642 ETH; V1/V2 fixed Realitio/no attacker callback and V1 outcome shares non-transferable; no duplicate EX dossier (only EX-72)"
+  ],
+  "blockers": [
+    "Drained FantasyERC20 tokens are non-transferable: _transfer requires from==tokenManager || to==tokenManager and tokenManager is fixed to PM; fork negative control reverts transfer to EOA with 'FantasyERC20: token transfer not allowed between the addresses'",
+    "No exit liquidity: DexScreener returns 0 pairs for all tokens on Gnosis/Celo/Arbitrum; Arbitrum PTS TRANSFER_ROLE is true only for PM (false for zero/attacker); no CEX/issuer redemption verified; realized USD = $0",
+    "Gnosis PM_MAIN live drain 11,017,738.144826903614220299 tokens is fork-proven matching dossier, but paper USD = $0; PCL 253,786.361672 is paused; extra spam tokens (!PEPE/NODECOIN) are worthless with 0 pairs",
+    "Celo legacy PM holds 183,644,386.027 BEED + 434,413,419.039 active PCL; Arbitrum PM holds 14,289,642.185 PTS; all equally non-transferable/role-gated; fixed V3_4 deployments (Celo 46.29 USDT + 185.42M PTS, Linea 1,408.16 + 9,178.39 USDC) are not vulnerable",
+    "Current expected net $0 vs min capital ~$0.16 from ETH (gas dust on Gnosis <$0.001); only future transferability/listing/redemption >= $5 or a transferable token accidentally sent to a legacy PM flips verdict"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy PM lacks guard/fix? Live code verified unchanged; PCL paused seed reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pinned fork tests 2/2 pass, codehash/tokenManager/paused preflight, PCL rejected, atomic runner checks drain"
+    },
+    {
+      "risk": "Market: drained tokens non-transferable with no DEX/CEX/issuer redemption; zero USD exit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified FantasyERC20 _transfer source + fork negative control + DexScreener 0 pairs; count only $0; NO-GO"
+    },
+    {
+      "risk": "Execution: Gnosis RPC outage, gas price/priority surge, nonce/revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default, chain-id/codehash/balance guards, single-tx runner, abort on revert; gas dust or ~$0.16 bridge"
+    },
+    {
+      "risk": "MEV/front-running: copycat copies drain from public mempool",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic runner tx, own/trusted direct RPC, no verified Gnosis private mempool; copycat gains $0"
+    },
+    {
+      "risk": "Bridge: OmniBridge/AMB delay or pause, Sushi WETH/WXDAI slippage, bridge fees exceed $0 profit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Deep Sushi reserves (~$9.9k/side), 0% OmniBridge + 0.3% swap, fallback Relay/Across/CEX; no bridge needed for $0"
+    },
+    {
+      "risk": "Regulatory/legal: points/land token classification, sanctions, jurisdiction, issuer terms",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain, no KYC, user confirms jurisdiction; no marketing/trading; zero profit"
+    },
+    {
+      "risk": "Counterparty: PM owners/managers, PTS role admin, FantasyERC20 pauser/default admin",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only preflight, codehash checks; cannot prevent admin actions; worst-case loss gas only (or ~$0.16 bridge)"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex72Polka.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex72Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/exit_and_bridge_checks.json",
+    "evidence/fork_tests_49912061.log",
+    "evidence/live_state_49912061.json",
+    "evidence/liveness.json",
+    "evidence/role_checks.json",
+    "evidence/sibling_checks.json",
+    "evidence/source_FantasyERC20.json",
+    "evidence/source_PredictionMarketV3.json",
+    "evidence/source_TokenERC20_celo_excerpts.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

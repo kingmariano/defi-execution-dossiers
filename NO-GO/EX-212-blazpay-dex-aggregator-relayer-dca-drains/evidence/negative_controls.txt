@@ -1,0 +1,7 @@
+Negative controls (fork, deployed bytecode):
+1. Arbitrum DCAInvestmentV2 at fresh pin 536385433: all 5 token balances 0; CreatePositionDepositOnly(amount=1) succeeds (allowance-only check) but removePosition(1) reverts because vault has 0 USDC to transfer. No attacker gain.
+2. Linea V0 at fresh pin 32983272: paused=false, owner unchanged; drain succeeds only for 54,507 raw USDC (measured callGas 135,552).
+3. Mainnet Arbitrum evidence: public attacker 0xa954... created positions 1..5 (blocks 536301533..645) then called removePosition(1..5) (blocks 536301541..650) draining 1,307,789 USDC, 3,138,403 USDT0, 33,524,328,923,411,905,782 W, 100 BOOP, 1,008,371,850,000,000 ARB; balances now 0.
+4. Arbitrum DCA native 0.001022048974649932 ETH is not drained by the ERC20 fromToken branch (fromToken!=address(0)).
+5. Paused legacy V0 proxies: BSC paused=true, Arbitrum paused=true, Polygon POLYV0 paused=true; active other-chain proxies Optimism/Avalanche/Fantom/Polygon zkEVM/Metis/Mantle/Scroll checked have 0 native and 0 tested canonical token balances.
+6. TOSHI stale allowance user 0xA513...=6.106704 TOSHI (balance 24.42681557, price ~$0.0000684) = ~$0.00042; negligible, not counted in net.

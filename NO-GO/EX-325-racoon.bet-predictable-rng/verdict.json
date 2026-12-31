@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-325",
+  "protocol": "Racoon.Bet",
+  "chain": "Osmosis",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "79510403",
+  "state_checked_at": "2026-12-30T03:16:22Z",
+  "min_capital_usd": 0.04,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (no flashloan needed; max stake 1.668115 OSMO = $0.0364; no Cosmos flashloan venue relevant)",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 2.185989,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum->Osmosis via Squid Router/Axelar or IBC Eureka (ETH/USDC -> OSMO); fixed relayer/source gas ~$0.50-$2 (live quote UNVERIFIED); fallback CEX withdrawal (KYC/minimums)",
+  "bridge_route_chain_to_eth": "Osmosis->Ethereum: swap OSMO->USDC on pool 1464 then Squid Router/Axelar to Ethereum; fixed fees exceed gross $2.185989; fallback CEX deposit/withdraw",
+  "private_mempool": "No private mempool on Osmosis (Cosmos SDK/CometBFT); validators order txs from peer mempool. Mitigation: own/trusted RPC, single atomic tx, timing, modest fees; no private relay exists.",
+  "siblings": [
+    "Osmosis 10 sibling game contracts code 801/810/811 (coin_flip, dice, double_dice, hundred_sided_dice, plinko, rocket, rocket_airdrop, roulette, slot, wheel_of_fortune, treasure_hunt) share same router/reserve/snapshot; no additional value beyond single Reserve $2.185989 liquid",
+    "Reserve balances at pin 79510403: GRAC 52,071,508.126532 ($0 exit), OSMO 100.086916 ($2.185059), udec 20 raw-M ($0.000504), loki 5 raw-M ($0.000426); router holds 143,575,251.77398 GRAC ($0 exit) + 7 uosmo",
+    "Legacy Juno (239 contracts), Chihuahua (162) and Migaloo origin deployments dead/archived; Migaloo REST/RPC endpoints 404/525/DNS fail; no live value found",
+    "Overlap check: only EX-325 in 416 pocs/INDEX for Racoon.Bet/Osmosis; no prior EX-01..EX-323 report targets it; predictable-RNG/selective-revert class shared with EX-160 CroVegas, EX-410 Revoluzion, EX-153 p2pflip but distinct protocols/chains"
+  ],
+  "blockers": [
+    "Realizable reserve value $2.185989 at pin 79510403: 100.086916 OSMO x $0.02183161 = $2.185059 + 20,000,000 raw udec = $0.000504 + 5,000,000 raw loki = $0.000426; shortfall to $5 = $2.814011",
+    "GRAC reserve 52,071,508.126532 has zero observable exit: 0 of 3,750 Osmosis poolmanager pools contain ibc/58E426...; price querier get_pool_id(GRAC)=0; IBC origin transfer/channel-642 factory/migaloo.../ugrac and Migaloo endpoints 404/525/DNS-dead; realizable $0",
+    "Dossier poc_contract always reverts: reply queries get_job in same-block tx; deployed wasm 801 returns game_output=null at same height (VM harness Test 1), so amount_won=0 -> Err LOSE_REVERT; snapshot {} execute from EOA reverts InvalidGame (gated); no working precompute contract supplied",
+    "Even a corrected repeatable selective-revert drain is capped at $2.185989 liquid Reserve (<$5); GRAC is $0 realizable so cumulative loops never reach $5; fixed ETH->Osmosis->ETH bridge/relay fees exceed gross",
+    "Router/game contracts hold only extra 143.6M GRAC (no pool, $0) + 7 uosmo each; no other value-bearing target; code 801/802/803/809 live hashes unchanged"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: game/reserve admin can halt/upgrade/change config; deterministic RNG in code 801/803",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verified halted=false/config/code hashes at pin; admin is centralized creator"
+    },
+    {
+      "risk": "Market: GRAC has zero Osmosis pool/no exit; OSMO price $0.02183",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Valued only realizable OSMO/udec/loki; GRAC marked $0; checked all 3,750 pools"
+    },
+    {
+      "risk": "Execution: supplied poc_contract always reverts; RNG precompute contract not built/tested",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Exploit requires new contract; no working PoC; preflight dry-run aborts"
+    },
+    {
+      "risk": "MEV/front-running: Cosmos validator ordering and copycats",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No private mempool; own/trusted RPC; atomic tx; no secret entropy"
+    },
+    {
+      "risk": "Bridge: ETH->Osmosis/Squid fees and time exceed gross reserve",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No bridge path profitable at $2.19; documented fallback routes"
+    },
+    {
+      "risk": "Regulatory/legal: gambling eligibility/jurisdiction; token rules",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Legal review; jurisdiction restrictions"
+    },
+    {
+      "risk": "Counterparty: centralized admin osmo1eqntnl...; reserve solvency limited to balance",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "On-chain balance read; admin can halt/withdraw; no off-chain counterparty needed"
+    },
+    {
+      "risk": "Token behavior: GRAC illiquid/non-redeemable; udec/loki dust",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Treated GRAC as $0; exact raw balances used"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/osmosis_guard.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_play_unsigned_example.json",
+    "evidence/deployed_wasm_hash_check.json",
+    "evidence/dossier_poc_contract_lib.rs",
+    "evidence/dossier_router_play_sim_output.txt",
+    "evidence/dossier_sensitivity_output.txt",
+    "evidence/dossier_snapshot_59356229_query.json",
+    "evidence/dossier_vm_harness_output.txt",
+    "evidence/dry_run_guard.log",
+    "evidence/live_router_play_simulate.txt",
+    "evidence/live_state_raw.json",
+    "evidence/poc_contract_flaw_analysis.md",
+    "evidence/pools_and_prices_raw.json",
+    "evidence/reserve_valuation_calc.json",
+    "evidence/snapshot_execute_gate_probe.json",
+    "verdict.json"
+  ]
+}

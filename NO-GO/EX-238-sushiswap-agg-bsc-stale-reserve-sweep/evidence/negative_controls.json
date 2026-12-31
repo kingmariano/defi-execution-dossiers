@@ -1,0 +1,37 @@
+{
+ "positive_control": {
+  "rp12_wbnb_balance_before": 14792243769110891,
+  "rp12_wbnb_balance_after": 14304503128500581,
+  "reserve_after": 14304503128500581,
+  "attacker_gain_wei": 487740640610310,
+  "result": "PASS"
+ },
+ "negative_controls": [
+  {
+   "case": "RP12 native sweep (NATIVE sentinel, request=full native balance)",
+   "result": "REVERT transferAboveReserve: out of balance",
+   "reason": "native reserve (0x2331321bcc5658) equals native balance 9905715469375064 => gap 0"
+  },
+  {
+   "case": "RP12 native sweep (NATIVE sentinel, request=1e15 wei < balance but > gap 0)",
+   "result": "REVERT transferAboveReserve: out of balance"
+  },
+  {
+   "case": "RP12 WBNB request = full WBNB balance 14792243769110891 (> gap 487740640610310)",
+   "result": "REVERT transferAboveReserve: out of balance (via native_wbnb variant)",
+   "reason": "guard caps at balance-reserve; cannot touch reserve"
+  },
+  {
+   "case": "RP13 WBNB sweep request = 2314551891224508 (balance; gap=1 wei)",
+   "result": "REVERT transferAboveReserve: out of balance",
+   "reason": "RP13 WBNB reserve is balance-1; only 1 wei above reserve"
+  },
+  {
+   "case": "RP12 native route commands 3/4 wrap variants",
+   "result": "REVERT (both variants)",
+   "reason": "no native gap; reserve protected"
+  }
+ ],
+ "fork_command": "forge test --fork-url https://bsc-rpc.publicnode.com --fork-block-number 142278764 --match-contract Fresh238 -vvvv",
+ "evidence_file": "evidence/fork_poc_fresh.log"
+}

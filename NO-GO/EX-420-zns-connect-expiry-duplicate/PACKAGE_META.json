@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-420",
+  "protocol": "ZNS Connect",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 2.88,
+  "loops": 0,
+  "maturity_days": 51.99,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No realizable exit/bid: Element collection page (zns-connect-base) shows only 0.002 ETH floor LISTING ask (~$3.23), 0.2% listed (~7 items), 24h sales '-', 24h volume '-', total volume '-', 3,489 items/2,306 owners; OpenSea collection URL 404 / API key invalid; no observable buy order for 1-char .boss names. Realizable value now = $0.",
+    "Economics cannot reach $5 at live market: registration 0.001763341067285382 ETH = $2.846 at Base Chainlink ETH/USD $1,614.05 (ZNS oracle $2,155 = $3.80 stale/33.5% high) + ~$0.032 gas = $2.878/name; even instant sale at 0.002 ETH floor ask after 7% fees (2% Element Base + 5% royalty) nets ~$0.124/name; all four active names at separate expiries ~$0.49 < $5. Required sale price for $5 net after fees ~0.0052485 ETH (~$8.47), 2.6x floor and no buyer exists.",
+    "Exact-expiry gate 51.99-55.48 days away: j 2027-02-21T00:18:19Z, t 2027-02-21T20:46:29Z, h 2027-02-23T13:42:55Z, 7 2027-02-24T12:00:41Z; requires block.timestamp == expirationDate (reachable: Base ~4.83 blocks/sec with ~5 blocks/second); missed second becomes EXPIRED until maintainer burn after 30-day grace; victim renewal pre-expiry shifts target.",
+    "Admin/maintainer centralization: deployer EOA 0x2C020c499FE84438724A028EA937D55C159A4990 holds DEFAULT_ADMIN_ROLE + MAINTAINER_ROLE with no timelock; can pause, protectDomains, burn, change pricing/oracle; unprivileged path works now (fork 6/6) but admin can block target.",
+    "What would flip verdict: observable Element/OpenSea bid or verified buyer paying >= ~0.00525 ETH (~$8.47) net per name after fees (or protocol-held/royalty cash stream claimable by NFT owner) -> then maturity_gated at 2027-02-21..24 boundaries. Private OTC buyer UNVERIFIED/uncounted."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

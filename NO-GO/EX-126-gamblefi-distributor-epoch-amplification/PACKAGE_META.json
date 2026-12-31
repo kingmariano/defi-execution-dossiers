@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-126",
+  "protocol": "GambleFi",
+  "chain": "Cronos (chain id 25)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 4.0,
+  "max_profit_usd": 4.0,
+  "min_capital_usd": 23.06,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "All-in net now ~$4.00 < $5 GO threshold: fork-optimized path (20 DAI buy, 1,400 distribute calls, 40% MMF/60% DAI) yields gross $6.677 (4.194654 DAI + 76.005952 WCRO), gas $1.349 (109,092,843 gas at 378.75 gwei/CRO $0.032657) => pre-bridge net $5.328; live ETH->Cronos 0.015 ETH funding (loss $0.4608) + WCRO->DAI swap and Cronos->ETH 1.73% return loss ($0.477) reduce all-in net to $3.996 (shortfall ~$1.00).",
+    "Dossier claimed executable_now with net $1.61 (DAI-only 0.2 DAI/3,000 calls) / $4.06 (dual marked at oracle $0.00005655/MMF), both already below $5 and missed mandatory ETH treasury bridge/repatriation and MMF sale fees; its $4.06 MMF leg assumed oracle price while live realized 45k MMF sells to ~76 WCRO ($2.48).",
+    "Atomic flashloan impossible: 1,400-call loop alone uses 106,237,594 gas > 60,000,000 Cronos block gas limit, requiring >=2 transactions; canonical Aave V3/Uniswap V3/Morpho addresses have code length 0 and Balancer-like 0xBA1222... holds 0 DAI/BETIFY/WCRO. Working capital 20 DAI + ~41.3 CRO (~$21.35; $23.06 bridged) fits $500, so no flashloan needed.",
+    "One-shot / not loopable: optimized path drains DAI pool to ~0.33 DAI and MMF pool residual dust; remaining 2,925 stale epochs cannot yield $5; gas/CRO sensitivity: all-in net only exceeds $5 if gas drops below ~115 gwei or bridge/swap costs fall below ~$0.33.",
+    "Race/griefing: any caller can advance nextEpochTime; stage1/2/3 span multiple transactions (2x700-call loop txs ~53M gas each), no verified Cronos private relay; public mempool/copycat can consume epochs or dilute share.",
+    "UNVERIFIED: live bridge fills/solver latency/refund (Relay quotes only), Cronos private RPC availability, exhaustive non-canonical Cronos flash lenders, legacy contract full re-audit, owner EOA 0x2B46... role/parameter actions; no broadcast/sign/transfer performed.",
+    "What would flip to GO: executor already holds >=20 DAI + ~45 CRO on Cronos (pre-bridge net $5.33; after return bridge on profit ~$5.17 > $5) => GO executable_within_budget with min capital ~$21.35 (or zero new principal if inventory held); or gas price <~115 gwei / lower CRO / bridge+swap round-trip cost <~$0.33; or deeper DAI/MMF liquidity."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

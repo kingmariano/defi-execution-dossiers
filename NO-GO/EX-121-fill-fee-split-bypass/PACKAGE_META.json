@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-121",
+  "protocol": "Fill",
+  "chain": "Solana mainnet-beta",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 2.1,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "All live launch quote ATAs hold 0 raw quote tokens at fresh finalized slot 485541508 (PEEPEE/FILLTEST/TINGLE/CA/ENTRY/FILL/FAIRCOIN all exist, creators match dossier, all quote balances 0) - no accrued fee pool exists to capture now; expected profit now $0.",
+    "pro_cpi requires caller == launch.creator (fresh deployed-ELF control fails InstructionError Custom(6000) Unauthorized); attacker cannot claim/swap fees on existing launches owned by other creators.",
+    "Only permissionless path is create_launch (WSOL allowlisted; only creator+mint signers) plus future third-party DLMM trading to accrue fees; no permissionless trigger can manufacture third-party volume, and self-trading to generate fees is net negative.",
+    "Even modeled 100,000,000 raw WSOL (~0.1 SOL) accrued fees yields platform share only 50,000,000 raw = 0.05 SOL = $3.01 at SOL $60.27 (<$5 GO floor), and requires exit liquidity/bridge costs; >0.166 SOL future fees needed and no volume exists.",
+    "No flashloan helps: no live asset to borrow/repay; acquisition-only self-trade loses fees; launch position/future fees have no LP/receipt/PT lending or collateral market; non-atomic future-volume path has no trigger.",
+    "End-to-end new launch + live third-party fee accrual not executed (prohibited broadcast/victim action; PoC uses creator patch + model-funded 100M WSOL as dossier); fresh bridge quote UNVERIFIED due LiFi HTTP 429."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

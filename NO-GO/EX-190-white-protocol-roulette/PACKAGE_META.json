@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-190",
+  "protocol": "White Protocol",
+  "chain": "opBNB",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.11535,
+  "max_profit_usd": 1.14877,
+  "min_capital_usd": 0.000421,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Below $5 GO threshold: max target net after CubiSwap exit+gas = $1.14877 (outcome2; typical outcome1 $1.11535); all 27 White deployer contracts' total token+native holdings ceiling = $2.52537 < $5 even including non-drainable staking/Alchemist/blocked 0x859c balances.",
+    "Exit/repatriation: only ~$1.15 USDT realizable via CubiSwap (~$1.149); ETH->opBNB funding and opBNB->ETH repatriation fixed bridge/CEX fees/minimums (~$1-$5, official withdrawal 7-day challenge) consume it; net to ETH treasury <=$0.",
+    "Non-loopable: one-shot drain of fixed 1.1448 USDT game balance to 0.0333 USDT jackpot; no refill; outcome0 helpers revert and retry costs dust gas only.",
+    "What would flip: new deposits pushing a drainable White roulette contract balance above ~$5 net, or a path draining owner EOA 292,344 WTE (no such path in deployed code)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

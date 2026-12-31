@@ -1,0 +1,167 @@
+{
+  "ex_id": "EX-295",
+  "protocol": "Syn DAO",
+  "chain": "Arc",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 39005436,
+  "state_checked_at": "2026-12-30T01:58:16Z",
+  "min_capital_usd": 1.05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.3027,
+  "maturity_days": 2.004,
+  "maturity_date": "2027-01-01T02:14:16Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Circle CCTP v2 burn-and-mint native USDC Ethereum (domain 0) -> Arc (domain 26); USDC is Arc native gas token; standard protocol fee 0, ~15-20 min, Ethereum gas ~$0.01-0.05, ~1 USDC working balance; fallback third-party USDC bridge (garc.app/basedprotocol.net) or pre-funded Arc wallet.",
+  "bridge_route_chain_to_eth": "Circle CCTP v2 burn native USDC on Arc (domain 26) -> mint on Ethereum (domain 0); standard fee 0, ~15-20 min, ~0.01 USDC Arc gas + ~$0.01-0.02 Ethereum gas; optional Uniswap V3 USDC->WETH/ETH; fallback keep USDC on Ethereum/Arc or CEX.",
+  "private_mempool": "No established private-mempool/MEV relay found for Arc mainnet (chain 5042); submit via own direct Arc RPC/own node. Front-running releaseMilestone still pays fixed executionTarget (attacker), so copycats cannot steal; owner pause is main risk.",
+  "siblings": [
+    {
+      "target": "SynArcTreasury USDC",
+      "chain": "Arc 5042",
+      "address": "0x8205e9782Fe54fD2aaD895b436B695db169F3d7B",
+      "tvl_or_liquidity": "0.33 USDC reachable + 0.33 native USDC trapped",
+      "estimated_extractable_usd": 0.3027,
+      "status": "live old unhardened code, fork PASS at 39005436; net 0.3027 pre-bridge (~$0.25 after)",
+      "evidence": "evidence/live_state_arc_39005436.json; evidence/fork_test_arc_39005436.log; evidence/calculations.json"
+    },
+    {
+      "target": "EURC balance at mainnet EURC token",
+      "chain": "Arc 5042",
+      "address": "0xBef5f6d51CB62b58e6A8f77868681825C6fe21c1; configured eurcToken 0x89b50855aa3be2f677cd6303cec089b5f319d72a",
+      "tvl_or_liquidity": "0.11 EURC at mainnet EURC; configured pointer code size 0",
+      "estimated_extractable_usd": 0,
+      "status": "unreachable: eurcBalance=0, configured pointer no code, releaseMilestone only transfers usdcToken",
+      "evidence": "evidence/live_state_arc_39005436.json; evidence/negative_controls.json"
+    },
+    {
+      "target": "10 SynArcCrowdfund escrows",
+      "chain": "Arc 5042",
+      "address": "0x99955b487aE5519a2b1Ff677f9bed3A6145b750d + 9 others",
+      "tvl_or_liquidity": "all 0 native/USDC/sARC/EURC",
+      "estimated_extractable_usd": 0,
+      "status": "empty at block 39005436",
+      "evidence": "evidence/extra_reads_arc_39005436.json"
+    },
+    {
+      "target": "Fixed SynArc contracts commit c208996/d8a882d",
+      "chain": "repo (not deployed)",
+      "address": "n/a",
+      "tvl_or_liquidity": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "upstream fixed source not live on Arc mainnet; deployed matches pre-audit adf10cc",
+      "evidence": "evidence/source_verification.json"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "all",
+      "address": "n/a",
+      "tvl_or_liquidity": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "pocs/INDEX.csv only EX-295 for Syn DAO; no EX-01..223 report overlaps",
+      "evidence": "pocs/INDEX.csv; reports grep"
+    }
+  ],
+  "blockers": [
+    "Hard gross cap: Treasury usdcBalance=330000 micro-USDC (0.33 USDC) and actual USDC balance=330000 at Arc block 39005436; all other balances unreachable/empty (0.33 native USDC trapped, 0.11 EURC dead pointer, 10 Crowdfund escrows 0).",
+    "All-in net <=0.303 USDC: gross 0.33 - Arc gas 0.02732 (1,366,097 gas @20 gwei) = 0.3027 before bridge (~0.25 after ~0.05 CCTP/gas estimate); shortfall to $5 = $4.70; not repeatable (release consumes balance and sets executedReleases/proposalReleased).",
+    "2.004-day lock: voting 120s + executionDelay 172800s; executable 2027-01-01T02:10:16Z if started 2026-12-30T02:08:16Z; owner EOA can pause during wait; faucet is off-chain keyed service.",
+    "What would flip verdict: Treasury reachable usdcBalance >= ~$5.30 (still below 50 USDC human-review threshold, or reviewer route available) via new deposits; same path would then be maturity_gated ~2 days."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner EOA pauses Treasury during the ~2-day executionDelay or changes state",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute stage 3 immediately when state==4; script preflights paused==false and aborts otherwise; owner 0xE819... single EOA."
+    },
+    {
+      "risk": "Smart contract: old pre-audit code has unexpected behavior/revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh fork test at pin 39005436 executes deployed bytecode 1/1 PASS; script verifies state/recipient/amount/hash before call."
+    },
+    {
+      "risk": "Off-chain dependency: faucet key rotated/disabled or cooldown/IP policy changes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live GET eligible + invalid POST key-check reproduced; claim 10 sARC before starting; on-chain precedent 96 transfers; fallback no other free sARC source."
+    },
+    {
+      "risk": "Market: USDC depeg or liquidity/repatriation cost",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only 0.33 USDC; CCTP burns/mints native USDC 1:1; keep USDC as canonical treasury asset instead of swapping; even zero cost still <$5."
+    },
+    {
+      "risk": "Execution: Arc RPC rate limiting/429, nonce or block timing during stages",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Staged scripts with explicit waits and preflight reads; retry/own RPC; 2-day delay removes urgency; gas buffer 0.03 USDC."
+    },
+    {
+      "risk": "MEV/front-running: copycat calls releaseMilestone first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Payment goes to proposal executionTarget (attacker), not caller; copycat can only pay attacker and save gas; no private relay needed; no way for third party to change payee."
+    },
+    {
+      "risk": "Bridge: CCTP attestation delay/failure or contract risk on ~1 USDC funding",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard Circle CCTP burn-and-mint; fallback third-party USDC bridges or pre-funded Arc wallet/keep USDC on Arc; exposure ~1 USDC."
+    },
+    {
+      "risk": "Regulatory/legal: USDC regulated token, exploit of DAO treasury",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No KYC/allowlist in deployed SynArc contracts; tiny value; consider local law; package is NO-GO and never broadcast by audit."
+    },
+    {
+      "risk": "Counterparty/admin: faucet signer and Treasury owner are same deployer EOA/off-chain service; can stop path",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute quickly; monitor paused/faucet; no privileged bypass available to attacker; residual risk cannot be eliminated during 2-day wait."
+    },
+    {
+      "risk": "Token behavior: sARC ERC20Votes snapshot needs prior block self-delegation; 10 sARC weight suffices",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Stage 1 delegate then >=1 block before stage 2; script requires getPastVotes(block.number-1)>=10e18; fork-proven."
+    },
+    {
+      "risk": "Worst-case loss: gas and bridge fees if path abandoned/paused",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "At-risk spend ~0.03-0.08 USDC; ~1 USDC bridge balance remains user's USDC, not lost; no collateral/lock."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/SynDaoDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/SynArcGovernor_deployed_commit_adf10cc.sol",
+    "evidence/SynArcTreasury_deployed_commit_adf10cc.sol",
+    "evidence/block_header_arc_39005436.json",
+    "evidence/calculations.json",
+    "evidence/extra_reads_arc_39005436.json",
+    "evidence/faucet_probe.json",
+    "evidence/fork_test_arc_39005436.log",
+    "evidence/fork_trace_arc_39005436.log",
+    "evidence/live_state_arc_39005436.json",
+    "evidence/negative_controls.json",
+    "evidence/source_verification.json",
+    "verdict.json"
+  ]
+}

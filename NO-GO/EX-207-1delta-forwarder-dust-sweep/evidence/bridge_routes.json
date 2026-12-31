@@ -1,0 +1,100 @@
+{
+ "as_of_utc": "2026-12-24T22:02:01.463425+00:00",
+ "eth_to_taiko": {
+  "route": "Canonical Taiko Bridge L1->L2",
+  "contracts": {
+   "L1_Bridge": "0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC",
+   "L2_Bridge": "0x1670000000000000000000000000000000000001",
+   "L1_SignalService": "0x9e0a24964e5397B566c1ed39258e21aB5E35C77C"
+  },
+  "asset": "ETH (native gas token on Taiko)",
+  "fee": "0 protocol fee for ETH; user pays Ethereum L1 gas to send (estimated 150,000 gas at live 0.176 gwei = 0.000026 ETH ~= $0.04) plus optional relayer processing fee (set 0 for self-claim) and Taiko L2 claim gas (<$0.001).",
+  "time": "Deposits relayed/claimable after next L2 block anchors L1 root, typically minutes.",
+  "minimum": "No protocol minimum; bridge UI practical minimum ~0.001 ETH.",
+  "failure_modes": "L1/L2 bridge pause, relayer omission (self-claim), withdrawal quota on ETH withdrawals. Since 2026-10-12 failed messages cannot be recalled; they must be retried.",
+  "fallback": "CEX withdrawal to Taiko if exchange lists Taiko; third-party bridge (live quote not available without API key; Relay API key-gated)."
+ },
+ "taiko_to_eth": {
+  "route": "Canonical Taiko Bridge L2->L1 withdrawal (Bridge.sendMessage on L2, then L1 Bridge.processMessage with MPT proof)",
+  "asset": "ETH or swapped canonical USDC/WETH",
+  "fee": "L2 gas + L1 claim gas (est. 150k gas ~= $0.04) plus Ethereum gas for proof claim; relayer optional.",
+  "time": "Current docs: proving window target 4 hours (observed finalized lag 30-40 min on 2026-10-24); permissionless proving delay up to 5 days if ProverWhitelist enabled, but relayer/whitelisted prover usually minutes-hours.",
+  "minimum": "No protocol minimum; dust swap/bridge economically dominated by fixed gas.",
+  "failure_modes": "Prover liveness/whitelist, bridge pause, failed message retry only (no recall/refund).",
+  "fallback": "Swap to USDC/ETH on Taiko and use a fast third-party bridge or CEX if supported; not cost-effective for $0.97 gross."
+ },
+ "eth_to_mantle": {
+  "route": "Canonical Mantle L1StandardBridge deposit",
+  "contracts": {
+   "L1_StandardBridge": "0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012",
+   "L2_StandardBridge": "0x4200000000000000000000000000000000000010",
+   "L2_CrossDomainMessenger": "0x4200000000000000000000000000000000000007",
+   "L1_MNT": "0x3c3a81e81dc49A522A592e7622A7E711c06bf354",
+   "L2_WMNT": "0x78c1b0C915c4Faa5FffA6CAbf0219DA63d7f4cb8",
+   "L2_WETH": "0xdEAddEaDdeadDEadDEADDEAddEADDEAddead1111"
+  },
+  "asset": "MNT for gas (deposit MNT via L1StandardBridge) or bridge ETH as WETH and swap to MNT on Mantle; live gas needed ~0.0113 MNT ~= $0.0022.",
+  "fee": "Ethereum L1 deposit gas (~150k gas ~= $0.04) + L2 claim gas; no protocol fee.",
+  "time": "~2-12 minutes typical deposit.",
+  "minimum": "Practical bridge UI minimum; no protocol minimum for MNT.",
+  "failure_modes": "Bridge pause/upgrade, L1 MNT liquidity, sequencer/DA outage.",
+  "fallback": "CEX withdrawal of MNT/ETH on Mantle; third-party bridge (Relay quote API key-gated)."
+ },
+ "mantle_to_eth": {
+  "route": "Canonical Mantle L2->L1 withdrawal via L2StandardBridge + prove/finalize on L1",
+  "asset": "MNT/MNT native or WETH/ETH",
+  "fee": "L2 gas + L1 finalize gas (docs estimate 600,000 L1 gas; at live 0.176 gwei ~= 0.000106 ETH ~= $0.16); no protocol fee.",
+  "time": "~7 days challenge period (maturity lock >24h).",
+  "minimum": "No protocol minimum; fixed L1 gas dominates dust.",
+  "failure_modes": "7-day delay, proof/finalization liveness, bridge upgrade; funds locked >24h.",
+  "fallback": "Third-party fast bridge (fee not quoted; Relay key-gated) or CEX deposit if listed; fast fee likely exceeds gross."
+ },
+ "net_repatriation_note": "Canonical L1/L2 gas to fund gas tokens and repatriate is estimated ~$0.18 round-trip (4 Ethereum txs x ~0.00003 ETH). Mantle withdrawal locks funds ~7 days. Net all-in from ETH treasury ~$0.755 before token swap slippage; fast bridge makes it negative. Full quote APIs attempted: Relay POST /quote returned HTTP 429 requiring API key; Across does not support Taiko/Mantle for ETH; deBridge endpoint 404. Exact third-party quotes UNVERIFIED.",
+ "live_references": {
+  "ethereum_block": 26703053,
+  "ethereum_gas_price_wei": "86848049",
+  "taiko_block": {
+   "number": 15752276,
+   "hash": "0xb00065c41c0da5c4e9050e03bf97d80ec0ba0c47ce39d4e4076850a057be80dc",
+   "timestamp": 1798149377,
+   "timestamp_iso": "2026-12-24T21:56:17+00:00"
+  },
+  "taiko_gas_price_wei": "144000000",
+  "mantle_block": {
+   "number": 105009533,
+   "hash": "0x69c02e0bfb3e53076c9175f2b542b3870ca252e2e0ac037eaaf10c74ffe90fbe",
+   "timestamp": 1798149378,
+   "timestamp_iso": "2026-12-24T21:56:18+00:00"
+  },
+  "mantle_gas_price_wei": "50000100000",
+  "mantle_gas_oracle_l1BaseFee": "87567495",
+  "mantle_gas_oracle_scalar": "10000",
+  "mantle_gas_oracle_decimals": 6
+ },
+ "contract_code_checks": {
+  "ethereum": {
+   "0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC": {
+    "code_len": 170
+   },
+   "0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012": {
+    "code_len": 1909
+   },
+   "0x9e0a24964e5397B566c1ed39258e21aB5E35C77C": {
+    "code_len": 170
+   }
+  },
+  "taiko": {
+   "0x1670000000000000000000000000000000000001": {
+    "code_len": 170
+   }
+  },
+  "mantle": {
+   "0x4200000000000000000000000000000000000010": {
+    "code_len": 2055
+   },
+   "0x4200000000000000000000000000000000000007": {
+    "code_len": 2055
+   }
+  }
+ }
+}

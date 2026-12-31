@@ -1,0 +1,132 @@
+{
+ "ex_id": "EX-237",
+ "protocol": "Superswap Ink DEX Aggregator",
+ "chain": "Ink",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 65094680,
+ "state_checked_at": "2026-12-30T01:11:31Z",
+ "min_capital_usd": 0.50258,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 unnecessary/not applicable: required principal is 0 wei (0x51d3 path spends the portal's own 69,858,300,865,675 wei ETH with msg.value=0); caller needs only Ink gas ~111,978 gas \u00d7 2,109,244 wei = $0.000362; no flashloan",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0913,
+ "max_profit_usd": 0.1071,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum -> Ink: Across V3 SpokePool ETH 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Ink SpokePool 0xeF684C38F94F48775959ECf2012D7E864ffb9dd4; live quote 0.001 ETH fee 488,442,601,513 wei (~$0.00075), output 999,511,557,398,487 wei (~2 s), minDeposit 323,283,526,118,076 wei (~$0.495); native ETH is Ink gas token; fallback official Ink OP Stack bridge/Portal (7-day, address lookup UNVERIFIED) or CEX.",
+ "bridge_route_chain_to_eth": "Ink -> Ethereum: Across V3 SpokePool Ink 0xeF684C38F94F48775959ECf2012D7E864ffb9dd4 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote for live extractable 69,858,300,865,675 wei is REJECTED AMOUNT_TOO_LOW ('Sent amount is too low relative to fees'); quote for 0.0005 ETH fee 8,353,308,562,259 wei (~$0.0128), output 491,646,691,437,741 wei; same AMOUNT_TOO_LOW for destination Base 8453; fallback official OP Stack withdrawal prove/finalize ~$0.015 L1 gas + 7-day delay or CEX (fixed fee > value).",
+ "private_mempool": "Ink is an OP Stack L2 with centralized sequencer and no public pending-transaction mempool; no documented Flashbots Protect/MEV Blocker relay for Ink. Submit via Ink RPC https://rpc-qnd.inkonchain.com or https://rpc-gel.inkonchain.com / own node; single atomic call; copycat risk limited to dust and worst-case gas ~$0.00036.",
+ "siblings": [
+  "Ink 0x8763Be3Fb81DBA2e6773Ca7447d94AdB23161E6e: dossier 999,681,582,479,183 wei WETH (~$1.58) is 0 at fresh pin; drained block 64914940 tx 0x474fb869... via Multicall3",
+  "Ink 0x51d3f0ecd9fd194eB3cF3aB177241AfEcE4d5494: 69,858,300,865,675 wei native ETH (~$0.1071) live; Across deposit claim on Base, Across rejects amount AMOUNT_TOO_LOW; <$5",
+  "Ink 0x8aF18b5B4d31D2479d5dB70CbEa34c788BdBC505: 0 WETH (drained block 64914522 tx 0x963e865b...); Ink 0x839072...: 0 WETH now (was 369,340,324,318,649 at dossier pin)",
+  "Ink 0x6B2D07A679eCCE149917Aa48a8B378c6FB2fA0ba: 1,999,474,424,265,647 wei WETH (~$3.06) negative control, fork-proven attacker gain 0; 0xC8e4... 1,998,345,352,106 wei ETH (~$0.003) owner-only; all 54 creator contracts scanned",
+  "Cross-chain SuperSwap known deployments on Ethereum/Optimism/Arbitrum/Base/BSC: only 1 wei WETH dust, 0 native ETH; no sibling value",
+  "Duplicate/overlap check against 416 pocs/INDEX.csv rows and EX-01..EX-223 reports: only EX-237 references SuperSwap/0x8763/0x51d3; no prior duplicate"
+ ],
+ "blockers": [
+  "Primary live value is gone: 0x8763 WETH balance 999,681,582,479,183 wei at dossier pin 64914560 is 0 at fresh pin 65094680, drained permissionlessly at block 64914940 tx 0x474fb8692671f082c628449213ac45c36e544c33185e60fc406522b6daf8e249 (0xd96aa3fd... via Multicall3).",
+  "Only remaining live extractable value is 0x51d3 native ETH 69,858,300,865,675 wei = 0.0000698583 ETH = $0.10709 gross ($0.091 net), 46.7\u00d7 below the $5 GO floor; it creates only an Across SpokePool deposit claim on Base, not cash.",
+  "Live Across API rejects 69,858,300,865,675 wei with AMOUNT_TOO_LOW for both destination Ethereum (1) and Base (8453); fixed bridge/CEX costs approach or exceed the $0.107 face value, so realizable value is \u2264$0.107 and effectively ~$0.09.",
+  "0x6b2d holds ~$3.06 WETH but is a fork-proven non-drainable negative control (handler never transfers WETH; 0 native ETH); 0xC8e4 ETH ~$0.003 is owner-only; even hypothetically combining all accessible values <$5.",
+  "No loop/epoch/accrual: 0x51d3 balance becomes 0 after one call; 0x8763 already 0; nothing repeats. What would flip: a legacy portal receives >~0.0033 ETH (~$5) of exploitable value or a new authless portal is funded."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: portal implementation upgrade or behavior change",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Codehash preflight 0xa5af.../0x0719...; fresh fork tests execute deployed bytecode; balances checked at fresh pin"
+  },
+  {
+   "risk": "Market: ETH price move on $0.107 dust",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live Chainlink $1,532.96; even +100% price keeps gross <$0.22 << $5"
+  },
+  {
+   "risk": "Exit liquidity/realization: no relayer accepts tiny Across deposit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live Across API rejects AMOUNT_TOO_LOW for destination ETH and Base; official bridge/CEX fixed cost \u2265 face value; treated as decisive NO-GO"
+  },
+  {
+   "risk": "Primary already drained / copycat race",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "0x8763 WETH=0 verified at fresh pin and drain tx decoded; 0x51d3 call atomic, worst-case loss Ink gas ~$0.00036"
+  },
+  {
+   "risk": "Execution: RPC/nonce/key/gas failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Dry-run default; guarded run.sh; key only from env; Ink gas 2,109,244 wei, total cost ~$0.00036"
+  },
+  {
+   "risk": "MEV/front-running on Ink",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Ink no public mempool, single atomic call, dust value; direct sequencer RPC/own node"
+  },
+  {
+   "risk": "Bridge/funding: Across min deposit $0.50 and failed/expensive return",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live minDeposit 323,283,526,118,076 wei; fallback official 7-day bridge/CEX; no profit regardless, do not fund"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless public call",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Standard public DeFi interaction; no KYC/mixing/securities"
+  },
+  {
+   "risk": "Counterparty/admin: portal owner, SpokePool or bridge admin",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No owner role required for 0x51d3 empty-originData path; preflight reads balances/code; only platform upgrade could pause"
+  },
+  {
+   "risk": "Token behavior: WETH wrap/unwrap on deposit",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Standard OP WETH; fresh fork shows exact SpokePool WETH delta equals portal ETH; no rebase/hook"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Call reverts atomically leaving only ~$0.00036 Ink gas; optional bridge ticket ~$0.50 returned minus ~$0.002; no principal/lock; do not execute for profit"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX237Drain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX237FreshPin.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/dossier_vs_live.json",
+  "evidence/drain_history.json",
+  "evidence/flashloan.json",
+  "evidence/fork_test.log",
+  "evidence/live_holdings_54.json",
+  "evidence/live_state_pin.json",
+  "evidence/portal_51d3_runtime.hex",
+  "evidence/portal_8763_runtime.hex",
+  "evidence/siblings.json",
+  "verdict.json"
+ ]
+}

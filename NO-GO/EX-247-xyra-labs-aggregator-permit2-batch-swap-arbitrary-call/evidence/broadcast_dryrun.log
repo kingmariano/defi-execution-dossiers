@@ -1,0 +1,49 @@
+== EX-247 Kana/Xyra stale Permit2 facet demo (NO-GO; dry-run default) ==
+Preflight OK: chain=137 diamond=0xA1BB807fF6701f4e1b404Eb35Da55d8E9f3fb25c code=4152 facet=0x3bddfe817B98c35c26376DCB1c1E3517B9E955cf code=7808
+Remaining candidate: owner=0x3f80A4947a59406501D0e4216b9D1539DBE38fAd BLCK balance=89000000000000000000000 allowance=100000000000000000000000 wei stor10[owner]=0x0000000000000000000000000000000000000000000000000000000000000000
+LIVE ABORT/NOTE: BLCK transferFrom requires stor10[from]==1; stor10[owner]=0 -> drain reverts. Hypothetical gross ~18.4065 WMATIC (~$1.00) < $5.
+DRY-RUN mode (default). No transaction will be sent.
+To attempt guarded broadcast after reading REPORT.md: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX247_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 2.12s
+Compiler run successful!
+Traces:
+  [51167] XyraDrainDemo::run()
+    ├─ [7488] 0xA1BB807fF6701f4e1b404Eb35Da55d8E9f3fb25c::facetAddress(0xf5d29362) [staticcall]
+    │   ├─ [2537] 0x1d5980Ed44fA7CfD915e6a3FBdc978BBBB07919d::facetAddress(0xf5d29362) [delegatecall]
+    │   │   └─ ← [Return] 0x0000000000000000000000003bddfe817b98c35c26376dcb1c1e3517b9e955cf
+    │   └─ ← [Return] 0x0000000000000000000000003bddfe817b98c35c26376dcb1c1e3517b9e955cf
+    ├─ [0] VM::load(0xb986A63DBB567E2DBB97436ae917cEaB4C50407c, 0xf235b0c1f56604a25e19182942d6d49002dc099b5c4a16573db73f40ce906aac) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [2745] 0xb986A63DBB567E2DBB97436ae917cEaB4C50407c::balanceOf(0x3f80A4947a59406501D0e4216b9D1539DBE38fAd) [staticcall]
+    │   └─ ← [Return] 89000000000000000000000 [8.9e22]
+    ├─ [3068] 0xb986A63DBB567E2DBB97436ae917cEaB4C50407c::allowance(0x3f80A4947a59406501D0e4216b9D1539DBE38fAd, 0xA1BB807fF6701f4e1b404Eb35Da55d8E9f3fb25c) [staticcall]
+    │   └─ ← [Return] 100000000000000000000000 [1e23]
+    ├─ [0] console::log("DRY_RUN preflight: facet f5d29362 mapped to unguarded stale facet", 1) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("BLCK owner balance", 89000000000000000000000 [8.9e22]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("BLCK owner allowance to diamond", 100000000000000000000000 [1e23]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("BLCK stor10[owner] (transferFrom requires 1)", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX-247 NO-GO: remaining path blocked by BLCK stor10[owner]=0; hypothetical gross ~18.4065 WMATIC (~$0.998) < $5.", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("DRY_RUN: no tx sent. Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX247_NO_GO and PRIVATE_KEY only if state has changed and you accept NO-GO risk.", 0) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN preflight: facet f5d29362 mapped to unguarded stale facet 1
+  BLCK owner balance 89000000000000000000000
+  BLCK owner allowance to diamond 100000000000000000000000
+  BLCK stor10[owner] (transferFrom requires 1) 0
+  EX-247 NO-GO: remaining path blocked by BLCK stor10[owner]=0; hypothetical gross ~18.4065 WMATIC (~$0.998) < $5. 0
+  DRY_RUN: no tx sent. Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX247_NO_GO and PRIVATE_KEY only if state has changed and you accept NO-GO risk. 0

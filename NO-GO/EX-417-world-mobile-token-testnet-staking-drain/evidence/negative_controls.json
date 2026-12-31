@@ -1,0 +1,38 @@
+{
+ "pinned_block": 77432197,
+ "fresh_fork_log": "evidence/forge_fresh_fork.log",
+ "tests": [
+  {
+   "name": "test_pinned_state_matches_evidence",
+   "result": "PASS",
+   "checks": "fork block 77432197, code size/hash, balance 5,492,368, totalStake 0, paused false, deadline 0, owner 0x28aE..., currentTime 1,788,178,397, stakes(0xBEEF)=0"
+  },
+  {
+   "name": "test_drain_with_model_capital",
+   "result": "PASS",
+   "gas": 410735,
+   "outcome": "stake 10,784,247; addSomeDays 2971; completeMonths=99; reward=5,492,368; unstake; contract balance 0; attacker gain 5,492,368"
+  },
+  {
+   "name": "test_morpho_zero_fee_flashloan_drain_feasible",
+   "result": "PASS",
+   "gas": 881216,
+   "outcome": "Morpho flashloan 10,784,247 WMTX repaid exactly; profit 5,492,368"
+  },
+  {
+   "name": "test_negative_control_without_time_advance",
+   "result": "PASS",
+   "outcome": "without addSomeDays calculateReward=0; unstake returns only principal; contract excess remains 5,492,368"
+  },
+  {
+   "name": "test_negative_control_unstake_without_stake_reverts",
+   "result": "PASS",
+   "outcome": "unstake without stake reverts (WrongAmount custom error 0x49986e73)"
+  }
+ ],
+ "independent_negative_controls": {
+  "mainnet_staking_source": "WMTStakingContractMainnet 0x19705... has getCurrentTime()=block.timestamp and no addSomeDays in verified source/bytecode (source_mainnet_staking.json, siblings_scan.json)",
+  "other_base_contracts": "none of 16 WMT-related Base contracts other than testnet contains addSomeDays selector 0x80766d6e (siblings_scan.json)",
+  "other_chains": "same testnet address has no code on Ethereum/BSC/Arbitrum/Optimism/Polygon/Avalanche (siblings_scan.json)"
+ }
+}

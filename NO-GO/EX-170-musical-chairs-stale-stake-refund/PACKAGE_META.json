@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-170",
+  "protocol": "Musical Chairs (MusicalChairsGameV5)",
+  "chain": "Arbitrum One (chain id 42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 2.26,
+  "min_capital_usd": 0.56,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "actor-gated: requestRefund(115) requires depositedPlayers[msg.sender]==true; only registered depositor 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca can call; arbitrary callers revert NoDepositFoundForRefund (fork-verified)",
+    "economics below $5: gross over-refund $2.3211; all-in net over historical deposit $2.2629 at pinned ETH/USD $1,547.39; live depositor also needs ~4.387e12 wei gas top-up",
+    "no permissionless alternate path: only game 115 has depositCount>0 among ended games; permissionlessTimeoutRefund(115) reverts GameAlreadyEnded; all other 137 games have 0 claimable deposits"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

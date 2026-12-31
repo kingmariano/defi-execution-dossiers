@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-411",
+  "protocol": "Robin",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 567.94,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Decisive: plots have zero observable exit/realizable value $0 - 24 PlotBought mints and 24 Transfer events with 0 non-mint transfers across blocks 58,682,722-149,578,176; no DEX pair, no protocol buyback/redemption, no bids found (OpenSea API 401 / site blocked -> off-chain bid book UNVERIFIED)",
+    "Dossier overstates profit: $5,821.24 (fresh pin) is a non-cash list-price/oracle discount on 20 illiquid ERC-721 plots, not realizable USD; execution costs net 0.3613264798643478 ETH ($567.94)",
+    "Forest yield cannot repay cost: new Seeds stream is funded 50% by attacker's own 90.045M ROBIN plot payment (45.022M ROBIN deposit); 100% capture is worth only $155.89 at post-attack quote 158.84M ROBIN/$550 < $567.94 cost; realistic 20-plot 90-day share ~23.4% = $36.52 while 20 cheapest 5+ letter names cost $99.86; ETH stream ended and old 66.36M ROBIN/0.01429 ETH accrual belongs to existing plots",
+    "Capital > $500 for 20-plot route: 5 ETH gross = $7,859 without flash; Uniswap v4 PoolManager gross flash borrow works at fee 0 but zero own capital reverts and own net 0.361326 ETH = $567.94 still required (!$68 shortfall vs $500); smaller plot counts fit $500 but have no exit",
+    "Flashloan impossible for full path: no same-tx plot buyer/exit; no Aave/Balancer/Morpho/Compound lending venue on Robinhood Chain (canonical addresses empty/2,109-byte stubs that revert); LP/receipt/PT tokens not applicable",
+    "What flips verdict: verified secondary-market bids/exit for these plots at >=~$568 for 20 plots (>=8.9% of $6,390 list) with real buyer depth, or protocol buyback/redemption, or third-party plot-sale volume paying Forest stream enough to exceed acquisition cost"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

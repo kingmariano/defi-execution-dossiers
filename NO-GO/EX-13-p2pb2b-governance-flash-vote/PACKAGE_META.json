@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-13",
+  "protocol": "P2PB2B / GovernorPACT (PACT)",
+  "chain": "Ethereum + BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.2,
+  "max_profit_usd": 0.2,
+  "min_capital_usd": 14.29,
+  "loops": 0,
+  "maturity_days": 2.43,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "ETH treasury path not acquirable: all ETH DEX PACT liquidity = 48,805.54 PACT < 1,300,000 threshold and < 5,200,000 quorum; no PACT flash-lender/lending market exists; P2PB2B website is a June-2023 maintenance page with no observable order book.",
+    "ETH path would lose money even if 5.2M PACT were bought at DEX print $0.00148282385 ($7,710.68 > $500 by $7,210.68): selling 60M PACT into all ETH DEX pools yields at most $72.31 gross -> net about -$7,638 before gas.",
+    "Only live executable cycle is BSC residual BasePool (1 PACT + 0.001 BNB): fork at block 140,739,226 recorded forVotes 10,503,601.409 PACT >= quorum 9,958,271.4 and drained 1 PACT + 0.001 BNB, but full-cycle net after deploy+gas is +447,256,826,547,196 wei = 0.000447257 BNB = $0.197 (BNB $440.77), below $5.",
+    "After any ETH<->BSC bridge cost the $0.197 net is <=$0.20 and likely negative; cycle is one-shot (BasePool emptied) and not loopable; 64,800-block (~8.1h) voting period does not lock PACT after proposal creation but delays profit.",
+    "Minimum all-in capital from ETH treasury ~$14.29 (0.03 BNB $13.22 + deploy/gas $0.067 + ~$1 bridge allowance), fits $500, but expected profit <$5; ETH path min capital $7,710.68 exceeds $500.",
+    "Deployer whale 0x780d has 39,802,706.36 PACT delegated votes (custody 0x03fe...) and could veto any ETH default proposal during 57.6h voting; dormant since 2021 but live risk."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

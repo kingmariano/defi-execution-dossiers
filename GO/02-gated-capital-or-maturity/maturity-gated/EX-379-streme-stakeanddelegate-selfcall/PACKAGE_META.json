@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-379",
+  "protocol": "Streme",
+  "chain": "Base",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 43.55,
+  "max_profit_usd": 44.73,
+  "min_capital_usd": 20.8,
+  "loops": 900,
+  "maturity_days": 20,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maturity gate: GDA stream accrues over time; full 300-call plan harvest plateau at 20 days (2027-01-19T04:26Z from pin); earliest all-in net >= $5 at ~114.7h = 4.78 days (2027-01-03T23:10Z); no permissionless acceleration",
+    "Donation tokens are locked 30 days (lockDuration 2,592,000s) until 2027-01-29T04:26Z; profit does not require waiting for unlock (rewards claimable while locked) but worst-case locked capital $7.49 for 30d",
+    "Dossier valuation error: corrected file used reserve ratio 7.435e-13 WETH/TF5 instead of live sqrtPrice 1.0019e-10; real top-clone exit 0.00019547 WETH ($0.3017), reward extractable ~$46.05 WETH gross vs dossier ~$13.7 stock/marginal",
+    "Reward exit is capped by shallow Uniswap V3 1% pools: 0.0092706 + 0.0118051 + 0.0087673 = 0.029843 WETH original WETH sell-side liquidity; max after donation $45.99 pre-gas, $43.55 all-in (optimized N=100 $44.73)",
+    "Competition risk: permissionless unit mint; copycats can add GDA units during 20d stream and dilute share; no verified Base private relay"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

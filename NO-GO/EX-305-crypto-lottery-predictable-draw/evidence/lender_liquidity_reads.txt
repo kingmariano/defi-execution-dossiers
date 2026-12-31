@@ -1,0 +1,10 @@
+Live reads (2026-12-30, archive pins Polygon 99926046 / Avalanche 104415588 / Celo 86693844):
+- Polygon Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD code present (4804 bytes incl 0x).
+  getReserveData(WPOL 0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270) aToken = 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97.
+  WPOL.balanceOf(aWPOL) = 28,370,178.267902392602534643 WPOL (2.837e25 raw) -> Aave V3 5 bps flashloan feasible but UNNECESSARY (capital $0.22).
+- Polygon Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8: WPOL.balanceOf(vault) = 877,379.841646472459165481 WPOL (8.77e23 raw), 0% flash loan fee; feasible but unnecessary.
+- Avalanche Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD code present (4804 bytes).
+  getReserveData(WAVAX 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7) aToken = 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97 (aAvaWAVAX).
+  WAVAX.balanceOf(aWAVAX) = 10,142,671.245489647674541884 WAVAX (1.014e25 raw) -> Aave V3 5 bps feasible but UNNECESSARY (capital 0.40 AVAX = $2.20).
+- Celo: no code at Aave V3 Pool canonical address 0x794a...; Balancer Vault 0xBA12... exists but wrapped CELO balance 0.000429 CELO (4.294e14 raw of 0x471EcE3750Da237f93B8E339c536989b8978a438) < 9 CELO needed -> no sufficient verified flash lender; capital is dust 9 CELO = $0.445 self-funded.
+- Total self-funded upfront capital for all 3 chains = 4.16 POL ($0.224) + 9 CELO ($0.445) + 0.40 AVAX ($2.204) = $2.873, plus gas ~$0.203 -> ~$3.08 << $500 budget. Flashloan unnecessary with exact numbers.

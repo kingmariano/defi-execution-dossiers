@@ -1,0 +1,40 @@
+{
+ "note": "Unsigned transaction templates for EX-276 at Cronos block 114731086. Amounts are exact live-state values: poolLiquidity=100100e18 GANG, quote=3.640420899055986567 WCRO. Replace from/nonce/gas; script signs from PRIVATE_KEY env and uses dynamic live quote with 1% minOut. No keys or signatures.",
+ "chain_id": 25,
+ "from_placeholder": "0x000000000000000000000000000000000000bEEF",
+ "transactions": [
+  {
+   "step": 1,
+   "name": "borrow_all_pool_liquidity",
+   "to": "0xBAeBA7c295a0d77a913598E351993Ff576E20aD3",
+   "value": "0",
+   "gas_limit": 180000,
+   "data": "0x4b8a35290000000000000000000000004ce15b52a34de6f62448fdbaddf1db4811ddc3ef0000000000000000000000000000000000000000000015326e8f3f7859900000"
+  },
+  {
+   "step": 2,
+   "name": "approve_gang_vvs_router",
+   "to": "0x4cE15b52a34dE6F62448fDBAdDF1dB4811DDC3EF",
+   "value": "0",
+   "gas_limit": 70000,
+   "data": "0x095ea7b3000000000000000000000000145863eb42cf62847a6ca784e6416c1682b1b2aeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  {
+   "step": 3,
+   "name": "swap_gang_to_wcro",
+   "to": "0x145863Eb42Cf62847A6Ca784e6416C1682b1b2Ae",
+   "value": "0",
+   "gas_limit": 250000,
+   "data": "0x38ed1739000000000000000000000000000000000000000000001522270f548717c2000000000000000000000000000000000000000000000000000032040a15afedc90d00000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000beef000000000000000000000000000000000000000000000000000000007735940000000000000000000000000000000000000000000000000000000000000000020000000000000000000000004ce15b52a34de6f62448fdbaddf1db4811ddc3ef0000000000000000000000005c7f8a570d578ed84e63fdfa7b1ee72deae1ae23",
+   "note": "amountOutMin set to 99% of live quote; deadline 2000000000 illustrative, script uses block.timestamp+600"
+  },
+  {
+   "step": 4,
+   "name": "unwrap_wcro_to_cro",
+   "to": "0x5C7F8A570d578ED84E63fdFA7b1eE72dEae1AE23",
+   "value": "0",
+   "gas_limit": 60000,
+   "data": "0x2e1a7d4d00000000000000000000000000000000000000000000000032855f851923e787"
+  }
+ ]
+}

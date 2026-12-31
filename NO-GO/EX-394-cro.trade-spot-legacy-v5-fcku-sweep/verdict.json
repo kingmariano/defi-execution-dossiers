@@ -1,0 +1,111 @@
+{
+ "ex_id": "EX-394",
+ "protocol": "cro.trade Spot",
+ "chain": "Cronos",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 114753005,
+ "state_checked_at": "2026-12-30T04:31:34Z",
+ "min_capital_usd": 0.01436,
+ "flashloan_feasible": false,
+ "flashloan_provider": "not needed - gas-only 0.4545 CRO ($0.0144) on Cronos; no principal or token acquisition; no lender required",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0695,
+ "max_profit_usd": 0.0695,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay depository (relay.link) live quote: 0.01 ETH -> 488.591684940807056632 CRO; fees gas 0.0000418947 ETH ($0.0658) + relayer 0.0000328366 ETH ($0.0516) + relayerGas $0.0003 + relayerService $0.0513 (~$0.169 total), L1 tx gas required; ETA small (Relay seconds-minutes; exact timeEstimate absent, UNVERIFIED). Gas token CRO is native. Fallback official Cronos Bridge (bridge.cronos.org / Crypto.com) or Crypto.com CEX deposit (KYC).",
+ "bridge_route_chain_to_eth": "Relay depository live quote: 3 CRO -> 0.000013851669190986 ETH ($0.02176) with fixed relayer fee 2.2746781120223251 CRO + relayerGas/service total 2.2747 CRO; for the 2.19979 CRO net profit the fixed fee exceeds the balance so repatriation is negative/uneconomic. Fallback official Cronos Bridge withdrawal to Ethereum (checkpoint wait + L1 gas) or Crypto.com CEX (KYC).",
+ "private_mempool": "No canonical Flashbots Protect/MEV Blocker relay on Cronos found. Use optional PRIVATE_RPC_URL trusted/validator RPC in submit.sh; exploit is atomic single-call and value $0.084 limits copycat incentive, but public-mempool calldata reveals target; keep deadline tight and deploy+exploit in one script run.",
+ "siblings": [
+  "CroTradeRouterV6c 0x07a383E7833B15d9B1f8bab808255B02bB5A8116 holds 960 BTB (10% tax): gross ~0.0198125 CRO, incremental exploit gas ~0.1136 CRO -> net -0.0938 CRO, non-realizable",
+  "CroTradeTgBotRouter 0x28d373d407acd655bc1e2922bc4a299ef6f70f0b holds 1 wei MCGA: dust $0",
+  "Other 22 cro.trade deployments (V2/V3/V4/V7/V9/V10/factories/burner/delegates): no positive token value beyond dust in dossier Blockscout snapshot; fresh V5/V6c balances unchanged",
+  "No cro.trade router deployment on other chains found; duplicate check across 416 pocs/INDEX.csv and EX-01..EX-393 reports found only EX-394 targeting this contract"
+ ],
+ "blockers": [
+  "Profit < $5 decisively: live gross ceiling 2.654290379347001987 CRO ($0.08384 at WCRO $0.0315898) and on-chain net after 1.2M gas at 378.75 gwei = 2.199790379347001987 CRO ($0.06949) at block 114753005; gross is 59.7x below $5 and requires 158.28 CRO (6,876x current 115,000 FCKU) or CRO >= $2.273 to net $5.",
+  "Bridge round-trip uneconomic: Relay ETH->CRO funding costs ~$0.169 fees + L1 gas on 0.01 ETH; Relay CRO->ETH 3 CRO quote charges fixed 2.2747 CRO ($0.0716) relayer fee, larger than the 2.1998 CRO net profit, so all-in ETH-treasury net is negative."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: V5 router could be drained by another actor or paused before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight read FCKU.balanceOf(V5), codehash, paused() at latest block; abort if changed; atomic script run"
+  },
+  {
+   "risk": "Smart contract: callback wrapper/ABI mismatch or unexpected token behavior",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fresh fork test at block 114753005 and package dry-run pass; 2.5% FCKU tax verified; minimal stateless wrapper"
+  },
+  {
+   "risk": "Market: CRO price move or WolfStreet liquidity change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Value already sub-$5 gross; live fork exact output 2.654290 CRO; abort if quote changes"
+  },
+  {
+   "risk": "Execution: gas spike or deploy/exploit gas above budget",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Budget 1.2M gas at 378.75 gwei; abort if gas price >750 gwei or simulation net <=0"
+  },
+  {
+   "risk": "MEV/front-running: copycat sweeps router first from public mempool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use PRIVATE_RPC_URL trusted/validator RPC; tight deadline; atomic script; capped value limits incentive"
+  },
+  {
+   "risk": "Bridge: Relay fixed fee 2.27 CRO or route failure makes repatriation negative",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not bridge; hold CRO or use official Cronos Bridge/CEX fallback; adds cost > profit (decisive NO-GO)"
+  },
+  {
+   "risk": "Regulatory/legal: CEX KYC or token classification if using off-ramp",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Keep native CRO on-chain; no KYC needed; sender-side sanctions screening"
+  },
+  {
+   "risk": "Counterparty/admin: legacy owner cannot stop path while unpaused but could pause or upgrade",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight paused()=false and codehash unchanged; no proxy upgrade observed"
+  },
+  {
+   "risk": "Token behavior: FCKU transfer tax changes or token blacklist",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork-demonstrated exact 112,125 FCKU received (2.5% tax); abort if output deviates"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/CroTradeLegacyExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_relay_cro_to_eth_3.json",
+  "evidence/bridge_relay_eth_to_cro_0p01.json",
+  "evidence/cronos_state.json",
+  "evidence/economics.json",
+  "evidence/fork_test_fresh.log",
+  "evidence/live_vs_dossier.json",
+  "evidence/package_dryrun.log",
+  "evidence/prices_live.json",
+  "evidence/siblings.json",
+  "verdict.json"
+ ]
+}

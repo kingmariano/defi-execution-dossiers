@@ -1,0 +1,73 @@
+EX71 preflight: block=26682670 victim_cETH=401124466
+EX71 preflight: D1-ETH cash_wei=8 seized_claim_wei=149626622228254040 claim_ETH=0.149626622228254041 ($ 221.36)
+EX71 preflight: D1-USDT cash_units=1000000 borrow_units=0
+EX71 preflight: gas_price_wei=61978374 gas_est=2405097 gas_cost_usd=0.2205
+EX71 preflight: gross_liquid_usd=0.0000 expected_net_now_usd=-0.2205 (NO-GO if <5)
+EX71 preflight: chain_id=1 block=26682670 proxy/impl/comptroller/D1-ETH/D1-USDC codehashes OK
+EX71 preflight: VICTIM cETH=422236280 D1-ETH cash=8 wei seized_claim=149626622228254040 wei
+EX71 preflight: D1-USDT cash=1000000 units EX71_BORROW_USDT=0
+EX71 DRY-RUN: PRIVATE_KEY unset -> read-only preflight-only forge script (no signing)
+No files changed, compilation skipped
+Traces:
+  [162856] Ex71Drops::run()
+    ├─ [7605] 0x11FF91f17E43C2C5C241850d261CaE5Febb9B439::comptroller() [staticcall]
+    │   ├─ [2437] 0x55666407d146e19B0Ca5F618Ee29566C157c5d95::comptroller() [delegatecall]
+    │   │   └─ ← [Return] 0xB70FB69a522ed8D4613C4C720F91F93a836EE2f5
+    │   └─ ← [Return] 0xB70FB69a522ed8D4613C4C720F91F93a836EE2f5
+    ├─ [5491] 0x11FF91f17E43C2C5C241850d261CaE5Febb9B439::isNFTLiquidation() [staticcall]
+    │   ├─ [323] 0x55666407d146e19B0Ca5F618Ee29566C157c5d95::isNFTLiquidation() [delegatecall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [7564] 0x11FF91f17E43C2C5C241850d261CaE5Febb9B439::extraRepayAmount() [staticcall]
+    │   ├─ [2396] 0x55666407d146e19B0Ca5F618Ee29566C157c5d95::extraRepayAmount() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [2531] 0xD72929e284E8bc2f7458A6302bE961B91bccB339::balanceOf(0xAc9d7336eC3DF01596bD3bF20Ff53ACc66bb4761) [staticcall]
+    │   └─ ← [Return] 422236280 [4.222e8]
+    ├─ [8052] 0xD72929e284E8bc2f7458A6302bE961B91bccB339::exchangeRateStored() [staticcall]
+    │   └─ ← [Return] 373017940591671714604018153 [3.73e26]
+    ├─ [458] 0xD72929e284E8bc2f7458A6302bE961B91bccB339::getCash() [staticcall]
+    │   └─ ← [Return] 8
+    ├─ [10395] 0xb4F88dc4783D7395bBC1B8cE64C66580Cde3c13A::getCash() [staticcall]
+    │   ├─ [5031] 0xdAC17F958D2ee523a2206206994597C13D831ec7::balanceOf(0xb4F88dc4783D7395bBC1B8cE64C66580Cde3c13A) [staticcall]
+    │   │   └─ ← [Return] 1000000 [1e6]
+    │   └─ ← [Return] 1000000 [1e6]
+    ├─ [0] console::log("EX71 chainid", 1) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 block", 26682670 [2.668e7]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [7564] 0x11FF91f17E43C2C5C241850d261CaE5Febb9B439::extraRepayAmount() [staticcall]
+    │   ├─ [2396] 0x55666407d146e19B0Ca5F618Ee29566C157c5d95::extraRepayAmount() [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("EX71 proxy extraRepayAmount", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 victim cETH", 422236280 [4.222e8]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 D1-ETH cash wei", 8) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 expected seized cETH", 401124466 [4.011e8]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 seized claim ETH wei", 149626622228254040 [1.496e17]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX71 D1-USDT cash units", 1000000 [1e6]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("EX71_PREFLIGHT_ONLY", false) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("EX71 preflight-only OK (no transaction signed or sent)") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  EX71 chainid 1
+  EX71 block 26682670
+  EX71 proxy extraRepayAmount 0
+  EX71 victim cETH 422236280
+  EX71 D1-ETH cash wei 8
+  EX71 expected seized cETH 401124466
+  EX71 seized claim ETH wei 149626622228254040
+  EX71 D1-USDT cash units 1000000
+  EX71 preflight-only OK (no transaction signed or sent)

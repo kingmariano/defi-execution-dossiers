@@ -1,0 +1,82 @@
+{
+ "pin": {
+  "chain": "Base",
+  "chain_id": 8453,
+  "block": 77013600,
+  "block_hash": "0x0ae07d61d3b60ee33b3d5981996dbbe1bb4857696892f39c63ebd644d7773fc9",
+  "timestamp": 1798593095,
+  "iso": "2026-12-30T01:11:35Z"
+ },
+ "price": {
+  "chainlink_eth_usd": "1532.95800914",
+  "round_updated_at": 1798592999,
+  "age_sec": 96,
+  "univ3_weth_usdc_spot": 1533.9929791078114,
+  "sup_usd_est": 0.0013237566349659953,
+  "source": "Base Chainlink ETH/USD 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70; Uniswap V3 WETH/USDC 0.05% 0xd0b53D9277642d899DF5C87A3966A349A798F224"
+ },
+ "capture": {
+  "out_token": "ETHx 0x46fd5cfB4c12D87acD3a13e92BAa53240C661D93",
+  "torex_balance_before_wei": "15387547075034900",
+  "gda_actual_out_wei": "15387500000000000",
+  "gross_eth": "0.0153875",
+  "gross_usd": "23.588391365641750",
+  "torex_dust_remaining_wei": "47075034900",
+  "dust_reason": "GDA rounds to multiple of totalUnits=1e11; 47,075,034,900 < 1e11 is permanently undistributable"
+ },
+ "gas": {
+  "deploy_gas": 774989,
+  "sweep_gas": 4664211,
+  "intrinsic_per_tx": 21000,
+  "total_gas_tx": 5481200,
+  "gas_price_wei": "6000000",
+  "gas_eth": "0.0000328872",
+  "gas_usd": "0.050414696638189008",
+  "l1_fee_upper_bound_10000wei": "48788784425",
+  "l1_fee_eth": "4.8788784425E-8",
+  "l1_fee_usd": "0.00007479115784050863964450",
+  "note": "Foundry gas report: deployment cost 774,989, sweep 4,664,211; add 21k intrinsic per tx (2 txs). L1 fee via Base GasPriceOracle getL1FeeUpperBound(10000) at pin."
+ },
+ "token_acquisition": {
+  "sweep_msg_value_wei": "1000000000",
+  "msg_value_eth": "1E-9",
+  "msg_value_usd": "0.00000153295800914",
+  "sup_bought_wei": "1154562020418439",
+  "sup_leftover_usd": "0.0000015313128458344",
+  "note": "0.000000001 ETH buys ~0.0011546 SUP; retained SUP dust returned to beneficiary, counted as zero upside (cost counted full)."
+ },
+ "bridge": {
+  "inbound_route": "Across V3 SpokePool ETH Ethereum -> WETH Base; quote for 0.00033 ETH",
+  "inbound_fee_wei": "1899575616503",
+  "inbound_fee_eth": "0.000001899575616503",
+  "inbound_fee_usd": "0.00291196965528532700883742",
+  "outbound_route": "Across V3 SpokePool WETH Base -> WETH Ethereum; quote for 0.0156765 ETH total",
+  "outbound_fee_wei": "15650671284901",
+  "outbound_fee_eth": "0.000015650671284901",
+  "outbound_fee_usd": "0.02399182189460640270199514",
+  "total_bridge_usd": "0.02690379154989172971083256",
+  "fallback_inbound": "Base L1StandardBridge 0x3154Cf16ccdb4C6D922629664174b904d80F2C35 bridgeETHTo (L1 gas ~$0.007 at 0.045 gwei basefee; 1-3 min)",
+  "fallback_outbound": "Base L2StandardBridge 0x4200000000000000000000000000000000000010 + OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (7-day challenge; safe but slow)"
+ },
+ "all_in": {
+  "total_cost_eth": "0.000050487235685829",
+  "total_cost_usd": "0.07739481230393038635047706",
+  "net_eth": "0.015337012764314171",
+  "net_usd": "23.51099655333781961364952294"
+ },
+ "capital": {
+  "min_capital_usd": "0.5127761430162",
+  "min_capital_detail": "0.00033 ETH Across inbound practical minimum = ~$0.506 + ~$0.007 L1 deposit gas = ~$0.513; official bridge alternative ~0.0001 ETH + L1 gas ~ $0.16",
+  "fits_500": true
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 1,
+  "reason": "Single stranded balance at one TOREX; after sweep balance 47,075,034,900 wei < minimum GDA distribution unit (1e11) and no repeatable accrual/pool; all other Base/OP/Arb TOREX balances with zero units are dust (<$0.03)."
+ },
+ "flashloan": {
+  "required_principal_usd": "<0.06 on Base (gas ~$0.0505 + 1e9 wei swap dust ~$0.0000015 + SUP needed 514,931 wei ~$6.8e-16)",
+  "needed": false,
+  "provider": "none \u2014 capital is dust; Aave V3 Base WETH reserve 21,468+ WETH liquid, Balancer Vault 21.03 WETH, Uniswap V3 SUP/WETH pool holds 14.63M SUP / 11.16 WETH; SUP not listed on Aave V3 Base (config=0) and Balancer vault SUP=0; atomic Uniswap V3 pool flash of SUP possible (fee 0.30%) but adds gas > dust and unnecessary."
+ }
+}

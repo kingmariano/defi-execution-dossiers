@@ -1,0 +1,105 @@
+{
+  "ex_id": "EX-276",
+  "protocol": "Cronos Gangsters",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 114731086,
+  "state_checked_at": "2026-12-30T01:29:46Z",
+  "min_capital_usd": 0.06,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: zero principal; gas 0.18 CRO \u2248 $0.0056)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.001,
+  "max_profit_usd": 0.108,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay api.relay.link ETH->Cronos: 0.001 ETH ($1.5438) -> 47.934 CRO ($1.4933), cost ~$0.057 total incl gas, ~1s; fallback LI.FI/CEX/swap on VVS; CRO is gas token.",
+  "bridge_route_chain_to_eth": "GANG->WCRO via VVS router 0x145863Eb42Cf62847A6Ca784e6416C1682b1b2Ae, WCRO.withdraw -> CRO; Relay CRO->ETH: 51.4 CRO ($1.6016) -> 0.00100479 ETH ($1.5526), cost ~$0.049, ~5s; fallback LI.FI/CEX.",
+  "private_mempool": "None on Cronos (no Flashbots/bloXroute Protect/Merkle/Titan coverage); submit directly via trusted Cronos RPC; public-mempool copycat can front-run the single borrow call; NO-GO.",
+  "siblings": [
+    "Unique LEND bytecode 0xb519acb7... among 135 deployer-created contracts; same-codehash count=1",
+    "Other GANG holders are distinct contracts: MasterChef 0x3713567b8DB60D7127B2614965eef71cE50871Ea 301.24M GANG (owner deployer, reward logic), Staking V2 0x74DdcBE737a2759D844B6c6B39Edb3ddFC293836 101.11M, StakingRewards 0xdCE084e86955fB3f677a9a4f94fff5e0b2236D72 21.67M, Staking V1 0x03c3C706F0d2f4754755988A686a70E661e6925F 5.01M, Referral 0xd4791929e86EFE7D770b64B6dEC021dE28E8773a 2.00M; no unguarded borrow/drain path; prior wave_37 tests/admin-gate checks",
+    "No same-code deployment found on other chains; DefiLlama listing Cronos-only; no overlap in pocs/INDEX.csv or existing EX-01..EX-223 reports"
+  ],
+  "blockers": [
+    "Profit < $5 even gross: 99,799.7 GANG -> 3.640420899055986567 WCRO/CRO = $0.1135 at CRO $0.03118; on-chain net after gas $0.108; all-in ETH-treasury net after bridge round trip (~$0.1065) ~$0.0014.",
+    "Single-shot, non-loopable, no time accrual: poolLiquidity(GANG)=100,100e18 drained by one borrow; second borrow reverts; max extractable capped by 100,100 GANG.",
+    "No private mempool/protected RPC on Cronos; public mempool copycat can take the small prize.",
+    "What would flip: GANG/pool value >$5 (>=45x current) or new deposit lifting poolLiquidity(GANG) above ~$5 plus gas/bridge."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: borrow path fixed/owner withdraws pool before broadcast",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks codehash/owner/feeBps/poolLiquidity/balance; execute immediately"
+    },
+    {
+      "risk": "Market: GANG/WCRO price or VVS reserves move",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live router quote and 1% minOut; immediate swap; value already dust"
+    },
+    {
+      "risk": "Execution: RPC failure/nonce/gas spike",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run first; prefund ~0.2 CRO; forge gas estimate; retry"
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat calls borrow first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No Cronos private relay; do not broadcast for profit; single-call value ~$0.11; worst case gas loss"
+    },
+    {
+      "risk": "Bridge/relayer delay or wrapped-asset risk on ETH<->Cronos",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use Relay/LI.FI fallback; small 0.001 ETH transfer; verify receipt; bridge fees exceed profit"
+    },
+    {
+      "risk": "Regulatory/legal classification of exploit or venue restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only simulation only; no broadcast; no funds moved"
+    },
+    {
+      "risk": "Counterparty/admin: owner can withdraw/alter fee before execution",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live preflight poolLiquidity/balance; execute atomically; NO-GO"
+    },
+    {
+      "risk": "Token behavior: anti-whale maxTx or owner pause/blacklist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "100,100 GANG << 20M maxTx; live maxTxEnabled/maxTxAmount checked; Sourcify standard ERC20"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit276.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_cronos_to_eth_4cro.json",
+    "evidence/bridge_cronos_to_eth_51.4cro.json",
+    "evidence/bridge_eth_to_cronos_0.001eth.json",
+    "evidence/economics.json",
+    "evidence/fork_test.log",
+    "evidence/fresh_fork_test.t.sol",
+    "evidence/live_state.json",
+    "evidence/price_quotes.json",
+    "evidence/sibling_scan.json",
+    "verdict.json"
+  ]
+}

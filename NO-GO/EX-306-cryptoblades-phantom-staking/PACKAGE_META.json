@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-306",
+  "protocol": "CryptoBlades",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 2.89,
+  "loops": 0,
+  "maturity_days": 353,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No realizable weapon exit: CryptoBlades NFTMarket has 10 asks, no bid/offer function, and 0 PurchasedListing events in blocks 50,000,000..104,415,600 (>2 years since 2024-09-01); 40 random + 1 event#10 special weapon realizable value = $0 (external marketplaces UNVERIFIED: OpenSea API 401).",
+    "Per-address event limit defeats repeatable stream: orderSpecialWeaponWithShards requires userOrderOptionForEvent[msg.sender][eventId]==0; after forging event#10 once, same address can never order again (fresh-pin test second order reverts 'Limit 1'); dossier claim of indefinite repeat per address is false.",
+    "Cumulative net is negative at every horizon: setup cost $2.8938 (8.4977 SKILL via Pangolin = $1.70 + 10.645M gas = $1.19); residual 0.18 SKILL worth $0.035 locked 7 days; special weapon requires 353.04 days and has zero bid/sale exit; scaled 300-SKILL variant costs ~$275-290 for 10-day 1 weapon/address and still $0 exit.",
+    "Flashloan cannot fix it: Aave/Balancer hold 0 SKILL; Pangolin pair could flash-swap 392.66 SKILL but atomic repayment impossible because 8.3177 SKILL is spent to Game, 0.18 is locked 7 days, and shards accrue over 353 days; setup capital is dust ($2.89 << $500) so flashloan unnecessary.",
+    "Minutes/numbers discrepancy: live split at block 104415600 confirms event#10 active/identical state but dossier did not cost acquisition (Pangolin SKILL/USDT.e quote 1.701472 USDT.e) or exit liquidity; BSC/Polygon have no active events."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

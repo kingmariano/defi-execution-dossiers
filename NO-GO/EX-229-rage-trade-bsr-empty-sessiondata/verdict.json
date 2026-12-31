@@ -1,0 +1,109 @@
+{
+  "ex_id": "EX-229",
+  "protocol": "Rage Trade / Biconomy BatchedSessionRouter",
+  "chain": "Optimism + Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Optimism 161507848 / Arbitrum 537978687",
+  "state_checked_at": "2026-12-30T07:57:00Z",
+  "min_capital_usd": 0.001,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (zero principal; gas-only dust ~$0.000016 at sample gas; Aave V3 Optimism Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD verified liquid 829,692.93 USDT / 2,708.84 WETH but any borrow fee worsens dust)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0237,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across OP SpokePool 0x6f26Bf09B1C792e3228e5467807a900A503c0281 -> ETH SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live 0.0001 ETH quote 400 AMOUNT_TOO_LOW; minDeposit 0.000317621649091602 ETH (~$0.50), 0.0005 ETH fee 0.0000469747 ETH output 0.0004530 ETH ~6s. Relay POST quote min ~0.00003397 ETH (~$0.06). Fallback canonical OP StandardBridge or CEX; any funding minimum >=$0.06 exceeds total $0.0237 gross, so ETH treasury net $0.",
+  "bridge_route_chain_to_eth": "Local exit LARRY->WETH on Uniswap V2 pair 0x3D0159b767F4C8BDA37118c27F79582ca272E470 (token0 WETH/token1 LARRY; reserves 0.300944250779496909 WETH / 99,595,224,849,087.08 LARRY): exact 5e9 LARRY swap outputs 15,069,841,874,453 wei WETH (0.0000150698 WETH = $0.02363), + 99 raw USDT = $0.000099; local net ~$0.02370 after gas. Repatriate WETH/ETH via Across min 0.0003176 ETH or Relay min 0.000034 ETH -> proceeds 21x/2.25x below minima (400 AMOUNT_TOO_LOW); CEX minimums also exceed; net to ETH treasury $0.00.",
+  "private_mempool": "Optimism: no official sequencer private mempool; use bloXroute optimism_private_tx via authenticated OP_PRIVATE_RPC_URL (or low-latency direct sequencer), submission via ACTION=... ./run.sh --broadcast with OP_PRIVATE_RPC_URL set. Arbitrum: no official private mempool; use bloXroute arbitrum_private_tx via ARB_PRIVATE_RPC_URL. Copycat sees handleOps and can replay permissionlessly to drain same victim if public; private submission + immediate atomic tx; worst-case loss gas only (~$0.0000156 at sample gas; <=~$0.00055 at 1 gwei estimate), forgone $0.0237; no principal at risk.",
+  "siblings": [
+    "Optimism old-BSR LARRY accounts 0x47021B60..., 0xf5433b06..., 0x6730d6e1..., 0xe4718282..., 0xfc8dee0e...: 1e27 raw LARRY each = 5e9 LARRY total; exact V2 quote $0.02363; INCLUDED max; fork test drains 0x47021 (LARRY+WGC).",
+    "Optimism WGC accounts 0x47021B60..., 0xf5433b06...: 1e6 raw WGC each (2 WGC); no Dexscreener pair, V2 getPair=0 -> $0.",
+    "Optimism dust accounts 0xb09619fa... (DTORO 1e18), 0xc72da52a... (OPTOPUS 1e22+OPT 1e22), 0xf22d6316... (DTORO 1e18+OPTOPUS 1e22+OPT 1e22): Dexscreener 0 pairs; OPTOPUS V2 pair 0x01517af9... has 1 wei WETH reserve; OPT address unresolved -> $0.",
+    "Optimism Rage-BSR account 0x53edE864...: 99 raw USDT + 1 wei ETH + 296,937 wei EntryPoint deposit; fork ARM PASS drains USDT 99, native delta 296,938 wei, EP 0; INCLUDED $0.000099.",
+    "Arbitrum Rage-BSR account 0x53edE864...: EP deposit 305,893 wei ($0.0000000000005); old-BSR EP dust accounts 0x0a8ec446..., 0x29621e51..., 0x80fe798e... (323,695/278,598/323,695 wei); prior 30-account OX/FTW dust ~$0.0017 gross (addresses not in dossier, UNVERIFIED fresh) -> excluded.",
+    "Patched control 0x00000D09967410f8C76752A104c9848b57ebba55: rejects empty sessionData (fork PASS patched_bsr_ok=0); proves fix. Same vulnerable code hashes 0x4844fd46... (old BSR) and 0x8b8100fc... (Rage BSR) on both chains.",
+    "Future deposits into any of the 47 OP / 52 Arb old-BSR-enabled accounts or 2+2 Rage-BSR accounts would become immediately drainable but are not current state/no inflow schedule.",
+    "Duplicates: pocs/INDEX.csv line 230 only EX-229 mentions Rage Trade; no prior EX-01..223 report targets Rage Trade/0x9dE1e01d/0x000008dA; no duplicate GO."
+  ],
+  "blockers": [
+    "Extractable value is dust: 5e9 LARRY exact Uniswap V2 sale = 15,069,841,874,453 wei WETH ($0.02363) + 99 raw USDT ($0.000099); local net after gas ~$0.02370, ~211x below the $5 GO threshold. Dossier gross $0.02417 consistent.",
+    "ETH treasury net $0.00: proceeds 0.00001507 WETH/ETH are below Across minDeposit 0.0003176 ETH (~$0.50) and Relay minimum ~0.00003397 ETH (~$0.06); live Across 0.0001 ETH and Relay 0.00001507 ETH quotes return 400 AMOUNT_TOO_LOW; top-up exceeds proceeds.",
+    "All other token balances (WGC, DTORO, OPT, OPTOPUS, Arb EP/OX/FTW dust) have no observable economic exit and are valued $0; OPT address unresolved (UNVERIFIED).",
+    "One-shot atomic drain of dormant wallets; no lock/maturity, no repeating accrual/loop (loops=0); future deposits are new events not current value.",
+    "Dossier errors: LARRY/WETH pair is Uniswap V2 (getReserves/factory) not V3; live LARRY price $4.741e-12 vs $4.815e-12; fresh state adds 3 extra DTORO/OPTOPUS/OPT dust accounts (still $0).",
+    "UNVERIFIED: full new-account creation log scan between dossier pins and fresh pins did not complete (provider 10k-block/range/timeout limits); known 49 OP + 54 Arb accounts revalidated and any new accounts would need >200x current gross to flip verdict."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: BSR module upgraded/disabled or SmartAccount changes enablement before execution",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight codehash/size (old BSR 3784B 0x4844fd46..., Rage BSR 3810B 0x8b8100fc..., patched 4048B 0x2cb899f2...) and isModuleEnabled(victim,module); fork test at fresh pins; abort on mismatch."
+    },
+    {
+      "risk": "Execution: wrong UserOp nonce/dummy signature/beneficiary or handleOps revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Read fresh getNonce(victim,0), sign dummy digest over userOpHash with 0xA11CE via vm.sign, maxFee=0, simulate via dry-run fork test; worst case gas-only loss."
+    },
+    {
+      "risk": "MEV/front-run: copycat replays empty-sessionData handleOps and drains victim first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Submit via bloXroute/private OP/Arb RPC, execute immediately and atomically; no principal at risk; worst-case gas loss ~$0.000016 (<=$0.00055 at 1 gwei) plus forgone $0.0237."
+    },
+    {
+      "risk": "Market/liquidity: LARRY price drops or V2 pair reserves change/swap reverts; valued tokens WGC/DTORO/OPT/OPTOPUS/Arb dust unsellable",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Exact constant-product quote at pin; direct V2 pair swap or hold; all unlisted tokens valued $0; already NO-GO."
+    },
+    {
+      "risk": "Bridge/repatriation: Across/Relay minimums and fees exceed proceeds; ETH treasury realization impossible",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live quotes documented (400 AMOUNT_TOO_LOW; min $0.50/$0.06 vs proceeds $0.0236); treat as local OP dust only, do not bridge; NO-GO."
+    },
+    {
+      "risk": "Dossier error/valuation: wrong V3 pair assumption, stale price, extra dust accounts could be misvalued",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Re-derived live V2 reserves/factory and exact quote; Dexscreener/on-chain pair checks for all known tokens; extra accounts valued at $0; OPT/OX/FTW marked UNVERIFIED."
+    },
+    {
+      "risk": "Regulatory/legal or counterparty: exploit classification/sanctions/CEX KYC if bridging or selling",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless self-custody local path, no KYC; NO-GO means no tx needed; not legal advice."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RageActions.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/RageBSRFork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/discovery_fresh.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_tests.log",
+    "evidence/live_state_fresh.json",
+    "evidence/market_checks.json",
+    "evidence/pins.json",
+    "evidence/source_excerpts.txt",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

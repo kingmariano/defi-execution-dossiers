@@ -1,0 +1,157 @@
+{
+  "ex_id": "EX-383",
+  "protocol": "0x0.ai (Arcane / RelayerManager / Treasury)",
+  "chain": "Ethereum/BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Ethereum:26741009; BSC:142304835",
+  "state_checked_at": "2026-12-30T05:23:23Z",
+  "min_capital_usd": 113.84,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (zero repayable extraction: Ethereum Treasury realizable $0; BSC relayer registration blocked because 0x0 token 0x5a3e has no code)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN ethereum(1)->bsc(56) native ETH->BNB (fresh quote: request 0.005 ETH -> src 0.005085976297587628 ETH -> dst 0.016920968526158909 BNB ~$7.78 at BNB $459.42, seconds, opex included); BNB is BSC gas token; fallback canonical BSC bridge or CEX ETH/BNB withdrawal (KYC); no profit to move",
+  "bridge_route_chain_to_eth": "deBridge DLN bsc(56)->ethereum(1) native BNB->ETH (fresh quote: request 0.005 BNB -> src 0.007397840042872725 BNB -> dst 0.001447423448678627 ETH ~$2.27 at ETH $1569.88; fixed cost heavy at small size); fallback PancakeSwap to USDT/USDC then bridge, canonical BSC bridge, or CEX deposit/KYC",
+  "private_mempool": "Ethereum: Flashbots Protect REDACTED, MEV Blocker https://rpc.mevblocker.io, or bloXroute/Merkle/Titan private bundle; BSC: no canonical Flashbots Protect, use own/private RPC, direct validator or subscribed bloXroute BSC endpoint (UNVERIFIED) with atomic tx; copycats cannot reuse sender-bound signature but a relayer could keep status; current state has $0 extractable and BSC registration blocked",
+  "siblings": [
+    {
+      "target": "Arcane/Treasury Ethereum (this target)",
+      "chain": "Ethereum",
+      "address": "0x657CcB845c12eb0Fcb68B34da98C55cd83736170 / 0xCf3eFCF158Da8017549C963541ba43C08cbe3163",
+      "tvl": "Treasury ETH 0; major tokens 0; 12 spam tokens nominal $0.00069 (<$0.001 exit)",
+      "est_extractable_usd": 0,
+      "status": "historical exploit Nov 2026 block 26373090; code still vulnerable but drained; NO-GO",
+      "evidence": "evidence/live_state_eth_pin.json; evidence/fork_test_fresh.log"
+    },
+    {
+      "target": "Arcane/Treasury BSC (same proxy addresses, different impl)",
+      "chain": "BSC",
+      "address": "0x657CcB845c12eb0Fcb68B34da98C55cd83736170 / 0xCf3eFCF158Da8017549C963541ba43C08cbe3163",
+      "tvl": "0.303101701766392237 BNB + 15.181099558740659721 USDT + 9.390448237949343945 USDC + 0.00027963511836844 WBNB = $163.95 nominal",
+      "est_extractable_usd": 0,
+      "status": "locked: configured 0x0 token 0x5a3e...AD5 has zero code on BSC; registerRelayer reverts on balanceOf; transferFromMultiple reverts 0x0ebd3782 for random and owner",
+      "evidence": "evidence/live_state_bsc_pin.json; evidence/bsc_register_relayer_trace.txt; evidence/bsc_transferfrommultiple_trace.json"
+    },
+    {
+      "target": "0x0 token (OxO)",
+      "chain": "Ethereum",
+      "address": "0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5",
+      "tvl": "Uniswap V2 pair ~$580,843 liquidity; 253,648,064 0x0 + 186.5874 WETH",
+      "est_extractable_usd": 0,
+      "status": "standard taxed ERC20; owner renounced; live final tax 5%; min relayer balance 100,000 tokens ~$113.34",
+      "evidence": "evidence/token_liquidity_and_prices.json; evidence/token_0x0_live_state.json"
+    },
+    {
+      "target": "Other chains",
+      "chain": "\u2014",
+      "address": "\u2014",
+      "tvl": "none identified",
+      "est_extractable_usd": 0,
+      "status": "no other 0x0.ai Arcane/Treasury deployment found in dossier/address map/DefiLlama",
+      "evidence": "dossier address map + overlap check"
+    }
+  ],
+  "blockers": [
+    "Ethereum Treasury drained: fresh pin 26741009 Treasury ETH=0, USDT=0, USDC=0, WETH=0, 0x0=0; across 92 tokens ever transferred (15 Etherscan pages) only 12 spam airdrop tokens remain with nominal $0.0006913 total and <$0.001 realizable DEX exit (only UNDG has any pair, $171 liquidity, balance worth $0.00069). Expected profit now $0.",
+    "BSC Treasury holds 0.303101701766392237 BNB + 15.181099558740659721 USDT + 9.390448237949343945 USDC + 0.00027963511836844 WBNB (~$163.95) but is unreachable: Arcane's configured 0x0 token 0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5 has zero code on BSC (at deployment ~55,257,759, 100M, 140M and pin 142304835); registerRelayer reverts in balanceOf with 'call to non-contract address 0x5a3e...AD5' (live trace).",
+    "All non-relayer calls to transferFromMultiple revert 0x0ebd3782 at RelayerManager 0x6d1d9c41 gate (verified from random and Arcane owner); no permissionless relayer path on BSC and attacker cannot control any existing relayer. Deploying code at 0x5a3e is infeasible (nonce 0, no CREATE2 preimage; deployer EOA has no code and nonce 8).",
+    "Dossier errors: BSC transferFeePercentage() is 90 bps (0.9%, slot7=0x5a), not 0/no getter; BSC residual is ~$163.95 not ~$30. Ethereum historical exploit (10.033970280266745490 ETH drain net 9.943664547744344781 ETH) and 0x0 owner-renounced/5%-tax claims verified correct.",
+    "What would flip verdict: Ethereum Treasury receives >~$20 net after ~$113 relayer-registration asset round-trip/tax and gas and attacker can acquire >=1e14 raw 0x0; or BSC 0x0 token is deployed at 0x5a3e (or owner updates token pointer) and attacker acquires 1e23 raw, then assess $163.95+ vs gas/bridge.",
+    "UNVERIFIED: complete BSC Treasury token inventory beyond 4 checked balances (irrelevant to locked verdict); Arcane/RM source unverified (behavior proven by fork replay/traces); 76 historical drains count not exhaustively re-counted (4 receipts verified); fallback bridge/CEX fees."
+  ],
+  "risks": [
+    {
+      "risk": "Live Ethereum treasury empty (decisive economic blocker)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; monitor deposits; script aborts NO_LIVE_TREASURY_VALUE"
+    },
+    {
+      "risk": "BSC relayer registration blocked: 0x0 token address 0x5a3e has no code (decisive technical blocker)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Script aborts BSC_TOKEN_NO_CODE; do not send tx; only owner pointer update or impossible code deployment at 0x5a3e changes this"
+    },
+    {
+      "risk": "Smart contract: array-length mismatch in unverified Arcane impl; future upgrade could change behavior",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fork replay confirms current behavior; monitor EIP-1967 impl slots and ProxyAdmins 0x2b75.../0x483b..."
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA 0x9629... or ProxyAdmin can upgrade/pause/blacklist; owner is not relayer",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor owner/impl slots; no permissionless path for non-relayer"
+    },
+    {
+      "risk": "Market/exit: 0x0 token 5% live transfer tax + maxTx/maxWallet + 0.3% pool fee on registration asset",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Account tax in cost; current extractable value $0; min hold cost ~$113.34"
+    },
+    {
+      "risk": "Execution: gas/nonce/calldata failure and RPC privacy",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run preflight; private RPC/bundle; abort conditions; simulation only"
+    },
+    {
+      "risk": "MEV/front-run/copycat",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private bundle on Ethereum; signature binds sender/token/receiver/amount; relayer-only gate; no value now"
+    },
+    {
+      "risk": "Bridge failure: deBridge ETH-BSC/BSC-ETH delay, liquidity, contract risk",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback canonical bridge or CEX; no profit to move now"
+    },
+    {
+      "risk": "Regulatory/legal: privacy/mixer-adjacent service, ToS/sanctions/KYC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only audit; no execution/funds; jurisdiction review before any future tx"
+    },
+    {
+      "risk": "Token behavior: 0x0 fee-on-transfer (5% live), 9 decimals, maxTx/maxWallet; BSC token absent; worst-case loss if NO-GO ignored ~$114-120 on ETH or gas only on reverting BSC tx",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not broadcast; default dry-run; abort conditions prevent tx"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ArcaneDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_template.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_bsc.log",
+    "evidence/broadcast_dryrun_eth.log",
+    "evidence/bsc_register_relayer_trace.txt",
+    "evidence/bsc_transferfrommultiple_trace.json",
+    "evidence/decompiled_and_provenance_evidence.txt",
+    "evidence/economics_calculations.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/fork_test_fresh.sol",
+    "evidence/historical_receipts.json",
+    "evidence/live_state_bsc_pin.json",
+    "evidence/live_state_eth_pin.json",
+    "evidence/token_0x0_live_state.json",
+    "evidence/token_liquidity_and_prices.json",
+    "verdict.json"
+  ]
+}

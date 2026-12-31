@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-311",
+  "protocol": "JustBet (WINR Protocol)",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4898.0,
+  "min_capital_usd": 10.24,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Decisive blocker: own-leaf Merkle proof is not permissionlessly obtainable. Leaf=keccak256(bytes.concat(keccak256(abi.encode(msg.sender,amount,epoch)))) bound to msg.sender; only merkleRoots[epoch] is on-chain; deployed frontend has no emergencyWithdraw selector 0xbc1b101b/UI/route (63 JS chunks, sitemap 66 URLs, /emergency /recover /proof /merkle /verify 404), no public proof API, 0 all-time EmergencyWithdrawal logs (Etherscan No records found).",
+    "Trigger requires off-chain settler 0x308a0f4Fd17a4c4d4c0f57796F5eD73F1Ce50bFA to include attacker balance in a future settle root AND disclose the sibling Merkle path; settle is onlySettler and cannot be forced; PoC cheats with vm.prank(settler) single-leaf root + empty proof, which real attacker cannot do.",
+    "Dossier economics overstated: 31.44M WINR headline $21,446.93 counted NAV as cash; live Kyber exit for full 33.21M WINR escrow is only $5,398.46 USDC.e (78.3% haircut). PoC B=1M WINR costs ~$775-780 (> $500 budget); at $500 budget k=2 theoretical net ~$428.02 before gas/bridge.",
+    "Proof-remediation flip: a public/verified operator proof API or emergency tree publication for any user's leaf would enable a triggerable_conditional candidate; also duplicate EX-382 must be deduplicated by parent (same contract/root cause).",
+    "UNVERIFIED: off-chain operator proof issuance policy; fallback bridge quotes (Wormhole/Mayan/CEX); WINRBankroll/legacy contracts not re-audited beyond dossier/state check."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

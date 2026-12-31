@@ -1,0 +1,141 @@
+{
+ "purpose": "EX-301 Tetu Pawnshop closeAuctionBid repeat drain \u2014 live-state economics (Polygon, chain id 137)",
+ "pinned_state_block": 99932161,
+ "pinned_state_block_hash": "0x55c3396461cd95a7b1e3d89786156fc1bc79e07ecb1447669b3a357ce1a9f0ec",
+ "pinned_state_time_utc": "2026-12-30T04:09:37Z",
+ "fork_test_block": 99932975,
+ "fork_test_result": "6/6 pass (fork_verify.log / dry_run.log): atomic single-tx flashloan drain + exit swaps",
+ "chain_state_balances_units": {
+  "USDC.e": {
+   "v1.0.5b_0xDeABAd": 8360000,
+   "v1.0.2a_0xe57527": 5000000,
+   "v1.0.3b_0x77E301": 113000,
+   "total": 13473000,
+   "decimals": 6
+  },
+  "USDT": {
+   "v1.0.5b": 1100000,
+   "v1.0.2a": 1000010,
+   "v1.0.3b": 1000000,
+   "total": 3100010,
+   "decimals": 6
+  },
+  "DAI": {
+   "v1.0.2a": 1600000000000000,
+   "total": 1600000000000000,
+   "decimals": 18
+  },
+  "UNI": {
+   "v1.0.5b": 1100000000000000100,
+   "total": 1100000000000000100,
+   "decimals": 18
+  },
+  "WPOL": {
+   "v1.0.5b": 1000000000000000000,
+   "total": 1000000000000000000,
+   "decimals": 18
+  },
+  "TETU": {
+   "v1.0.5b": 591750000000000000000,
+   "v1.0.2a": 11002200000000000004,
+   "v1.0.3b": 397001000000000000000,
+   "total": 999753200000000000004,
+   "decimals": 18
+  },
+  "tetuBAL": {
+   "v1.0.5b": 100000000000000000,
+   "main_v1.0.6": 110000000000000000,
+   "total": 210000000000000000,
+   "excluded": "no DEX pair; NAV ~$0.0289 via SmartVault.withdraw + Balancer exit; not included in package"
+  }
+ },
+ "spot_prices_usd_at_2026-12-30T04:32Z": {
+  "POL": 0.05387294162469805,
+  "ETH": 1540.2573333999999,
+  "USDC.e": 0.9997216654893897,
+  "USDT": 0.9990691941117189,
+  "DAI": 0.9999893505338405,
+  "UNI": 4.5303743,
+  "TETU": 2.067e-05,
+  "WETH_polygon": 1541.7850655610632,
+  "BAL_polygon": 0.11736960040845046
+ },
+ "gross_shop_value_excl_tetubal_usd": 21.625924044806368,
+ "token_path_and_fork_outputs": {
+  "inside_atomic_tx_buy_exact_TETU_cost_usdc_e_units": 20741,
+  "inside_atomic_tx_buy_exact_TETU_amount_units": 999753200000000000004,
+  "after_atomic_tx_beneficiary_balances": {
+   "USDC.e_units": 13452259,
+   "USDT_units": 3100010,
+   "DAI_units": 1600000000000000,
+   "UNI_units": 1100000000000000100,
+   "WPOL_units": 1000000000000000000,
+   "TETU_units": 1999506400000000000008
+  },
+  "atomic_tx_gas": 13568416,
+  "exit_swaps_gas": 1023808,
+  "exit_swap_final_native_usdc_units": 21557188,
+  "exit_swap_final_native_usdc": 21.557188,
+  "exit_swap_route": "USDT->native USDC (Uniswap V3 0.01% 0x31083a78e11B18e450fd139F9ABEa98CD53181B7); UNI->USDC.e (Uniswap V3 0.3% 0x74D3c85df4dbd03c7C12f7649FAa6457610e7604); WPOL->USDC.e (Uniswap V3 0.05% 0xA374094527e1673A86dE625aa59517c5dE346d32); TETU->USDC.e (QuickSwap V2 TETU/USDC.e pair 0x22E2BDaBEbA9b5ff8924275DbE47aDE5cf7b822B); all USDC.e->native USDC (Uniswap V3 0.01% 0xD36ec33c8bed5a9F7B6630855f1533455b98a418)",
+  "unswapped_dai_dust_units": 1600000000000000,
+  "exit_dex_fee_and_price_impact_usd": 0.06873604480636786
+ },
+ "lenders": {
+  "chosen": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 flashLoan, fee 0% at blocks 99932101/99932975; live Vault balances at block 99932101: WPOL 878,302.68; USDC.e 399,988.23; USDT 32,821.94; DAI 41,510.53; UNI 46.42",
+  "flashloan_amounts": {
+   "WPOL_units": 1000000000000000000,
+   "USDC.e_units": 13473000,
+   "DAI_units": 1600000000000000,
+   "UNI_units": 1100000000000000100,
+   "USDT_units": 3100010
+  },
+  "flashloan_fee_usd": 0,
+  "TETU_not_flashloaned": "bought inside tx via QuickSwap V2 router 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff swapTokensForExactTokens(999.7532 TETU, max 0.10 USDC.e); actual cost 0.020741 USDC.e",
+  "alternatives": "Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD premium 5 bps; aUSDC.e liquidity 1,731,266.679061 USDC.e at block 99932101; NOT needed because Balancer fee=0 and fork-proven"
+ },
+ "funding_eth_treasury_to_polygon": {
+  "route": "LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE -> Layerswap (native ETH Ethereum -> native POL Polygon); 17 s; quote in funding_quote_lifi.json",
+  "input_eth": 0.0002,
+  "input_eth_usd": 0.30805146668,
+  "l1_gas_eth": 1.052745610052e-05,
+  "l1_gas_usd": 0.01621533336638285,
+  "output_pol": 5.5803962,
+  "output_pol_usd": 0.300631,
+  "funding_fee_and_slippage_usd": 0.00742,
+  "fallback": "Across (Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096) ETH->WETH min 0.000324 ETH, 2 s, then swap WETH->POL if POL gas already seeded; or CEX withdrawal of POL (~$1-2 fixed fee, KYC).",
+  "minimum_funding_probe": "0.00015 ETH -> 4.168 POL (just above 4.095 POL gas); recommended 0.0002 ETH -> 5.5804 POL (36% gas buffer)"
+ },
+ "repatriation_polygon_to_ethereum": {
+  "route": "Across V3 SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 depositV3 native USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359 -> Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  "input_usdc": 21.557188,
+  "output_usdc_ethereum": 21.541993,
+  "fee_usd": 0.015195,
+  "fill_time_sec": 7,
+  "min_deposit_usdc": 0.50014,
+  "max_deposit_usdc": 562336.883217,
+  "quote_file": "repatriation_quote_across.json",
+  "fallback": "Across USDT route 0xc2132D...->0xdAC17F... or Polygon PoS bridge (slower); USDC can remain on Ethereum or be swapped to ETH via Uniswap V3 (additional L1 gas/fee)."
+ },
+ "costs": {
+  "polygon_gas": {
+   "deploy_gas": 13568416,
+   "exit_gas": 1023808,
+   "bridge_approve_deposit_gas_estimate": 300000,
+   "total_gas": 14892224,
+   "gas_price_wei": 275000000000,
+   "gas_pol": 4.0953616,
+   "gas_usd": 0.22062917640883004
+  },
+  "leftover_pol_after_gas": 1.4850345999999996,
+  "leftover_pol_usd": 0.0800031823164568,
+  "l1_gas_usd": 0.01621533336638285,
+  "funding_fee_and_slippage_usd": 0.00742,
+  "bridge_fee_usd": 0.015195
+ },
+ "net_now_usd": 21.297729724175586,
+ "net_now_usd_rounded": 21.3,
+ "max_profit_usd": 21.3,
+ "min_capital_usd": 0.3242664581408725,
+ "optional_excluded_tetubal_nav_usd": 0.02889631579225237,
+ "optional_excluded_tetubal_note": "0.21 tetuBAL has no DEX pair; SmartVault withdraw -> 20WETH-80BAL BPT -> Balancer exit yields ~$0.029 NAV, below implementation/gas complexity; excluded from executable net/max."
+}

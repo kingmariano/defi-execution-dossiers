@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-368",
+  "protocol": "Kava Football Club (EventCenter / Kapaswap USDT-LION)",
+  "chain": "Kava EVM (chain id 2222)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 62.26,
+  "min_capital_usd": 505.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim-gated with expected profit now $0: exploit requires an external public EventCenter.depositToken(amount,USDT) victim tx; EventCenter emitted 0 logs over Kava blocks 24,175,500..24,179,200 (~1.7h); cannot manufacture profitably: self-deposit control 1,500 USDT -> 1,384.383521 USDT (loss $115.62), no-victim 500 USDT round trip -> 472.456326 USDT (loss $27.543674).",
+    "Dossier conditional profit 84.130880 USDT is overstated for fresh live state: at pinned block 24,179,200 with reserves 9,638.921871 USDT / 1,156,643.312389 LION, 500 USDT front + 1,000 USDT victim yields +67.261779 USDT gross (front LION 56,822.808432; victim credited 98,394.764163 vs baseline 108,323.949448). Dossier PoC withdrew 2,000 USDT from pair + sync() making reserves ~8,150 USDT before attacking.",
+    "Pair charges 0.4% swap fee exported to 0xd25004207F7b11BF0f4677c9250C059Fb45dAaD4 on every swap (observed trace), LION charges 5% transfer tax on attacker's LION sell; both cut profit. Victim <=~250 USDT at 500 front is negative (victim 250 -> -4.62 USDT; victim 100 -> -18.43 USDT).",
+    "No Kava EVM flashloan lender: canonical Aave V3/Balancer V2/Uniswap V2-V3/Morpho/Euler addresses all have 0 code at pin; pair swap callback cannot hold LION across victim tx; atomic flashloan impossible and own capital via Stargate is required.",
+    "No private mempool/bundle on Kava EVM; front/back must be separate public txs around victim; copycat/searcher can steal spread or back-run the front leg; default package 500 front + ~$5 bridge/gas = $505 exceeds $500 budget by $5 (smaller front 495 + $5 = $500, conditional net $61.65; min front for >$5 gross is 35 USDT; unconstrained conditional max $450.30 needs 14,775 USDT front). Stargate exact fee quote/min UNVERIFIED; EventCenter verified source unavailable via public API (fork behavior + codehash verified)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

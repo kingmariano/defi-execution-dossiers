@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-112",
+  "protocol": "BBBFi Launchpad (BBBPumpFun + old-family pumps)",
+  "chain": "XDC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.08862,
+  "min_capital_usd": 0.62,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic ceiling: all WETH in all six vulnerable pairs = 123.70303797585917283 WETH = $3.0645 at XDC $0.02477277, which is < $5 even with zero gas and 100% pool drain",
+    "Live optimized net now = 3.577386 XDC = $0.08862 after 794,996,516 gas at 13.5 gwei (gross 14.309839 WETH out; gas 10.732453 XDC); at 0.25 gwei net only 94.968 XDC = $2.3525 (<$5)",
+    "No standalone ETH repatriation: WanBridge XDC->WAN/BNB minQuota 12.8 XDC > max profit 3.577 XDC and fee floor 8 XDC > profit; USDC route minQuota 0.4 USDC > $0.0886; standalone realizable value to ETH treasury $0",
+    "Not loopable: BTST marginal is negative at n=0; after per-pool optimum marginal WETH out falls below 13.5 gwei gas cost; SHIFU optimum 26,921 claims needs 759.9M gas > 420M block gas limit and must be split across 3 txs",
+    "Dossier missed old-pool optimization and used BTST 2nd holder; corrected live max is still 57x below $5 threshold"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

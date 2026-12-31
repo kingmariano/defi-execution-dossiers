@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-201",
+  "protocol": "NEOPIN Staking",
+  "chain": "Kaia (chain id 8217)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.22,
+  "loops": 0,
+  "maturity_days": 2.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: vNPT has zero observable exit. NEOPIN DEX factory 31 pairs -> 0 vNPT; KlaySwap V3 4 fee tiers -> 0 pools; DexScreener pairs null; no CEX/redemption/lending venue; leaveStaking requires userInfo.amount>=amount. Realizable profit now and max = $0.00 (below $5).",
+    "Atomic flashloan impossible: emergencyWithdraw(0) and leaveStaking revert 'withdraw locked' until block.number > depositBlock+172800 (172800 blocks = 2.0 days at verified 1.000 s/block; earliest maturity from pin 2026-12-26T20:05:51Z). Single EVM tx cannot advance the lock, so no atomic repayment path; non-atomic capital only.",
+    "Dossier timestamp error: dossier says block 235872800 timestamp 1798023433 (2026-12-23T10:57:13Z); live archive header at 235872800 is 1798078794 (2026-12-24T02:19:54Z), off by 55,361 s. State values unchanged; fresh pin 235936752 at 1798142751.",
+    "Reward-budget constraint: vNPT holds 14,594.715612 NPT (~$29.83) + 1,970.333657 IPV, but pool reward-per-block is 0, pendingReward sample=0, and transfer role is restricted to 0x306ee REWARDER_ROLE; no unprivileged way found to claim it.",
+    "Minimum local capital ~$0.22 (100 NPT = 8.060669639610408108 WKLAY = $0.214666 at KAIA $0.026631345 + ~$0.0006 gas); principal recoverable but net cycle is a loss (~$0.002) before fixed CEX/bridge fees; not capital-gated and fits $500.",
+    "What flips verdict: evidence of a real vNPT buyer/DEX/CEX/lending/redemption market or monetizable governance acceptance with >= $5 net exit liquidity after fees; or protocol upgrade/redeem path enabling conversion. Admin/owner EOA pause/fix/fix vNPT burn would remove the bug."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

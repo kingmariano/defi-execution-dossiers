@@ -1,0 +1,176 @@
+{
+  "ex_id": "EX-405",
+  "protocol": "AltLayer",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26740804,
+  "state_checked_at": "2026-12-30T04:42:11Z",
+  "min_capital_usd": 61.88,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Atomic flashloan impossible despite feasible ALT lender: Uniswap V2 ALT/USDT pair 0x65680A987f4871a7bB865C86FaE11667e6aA8068 holds 9,207,941.71 ALT (fork-proven 100,000 ALT flash swap, fee 300.9027 ALT); Aave V3 ALT unlisted (aToken=0); V3 ALT/WETH 10000 holds 95,893.93 ALT; stALT is ERC-1155 with no lender and stALT->ALT requires 21-day cooldown (fork same-block unstake attempt reverts), so loan cannot be repaid atomically. Non-atomic own capital used.",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 90,
+  "expected_profit_now_usd": 21.72,
+  "max_profit_usd": 49.42,
+  "maturity_days": 111,
+  "maturity_date": "2027-04-20T04:42:11Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Same chain: Ethereum mainnet is the ETH treasury, no bridge or gas-token acquisition. ETH->ALT via Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D path WETH->USDT->ALT (V2 WETH/USDT 3,798.46 WETH/5,855,941 USDT; V2 ALT/USDT 9,207,941.71 ALT/34,662.79 USDT $69k TVL). Fork at pin: 0.324 ETH ($499.50) -> 130,020.112393 ALT. Fallback: WETH->USDT via Uniswap V3 0.05% pool 0x4e68Ccd3 (quote 0.324 ETH -> 498.085 USDT) then V2 ALT/USDT; V3 ALT/WETH 10000 thin; CEX ALT withdrawal (KYC) manual fallback.",
+  "bridge_route_chain_to_eth": "Same chain: exit ALT->USDT->WETH via Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D, unwrapped to native ETH to attacker. Fork-exact: immediate 130,172 ALT -> 0.320526 ETH; robust 90d 137,470 ALT -> 0.338227 ETH ($521.32); 180d -> 0.355806 ETH; 182d -> 0.356198 ETH. No bridge/lock beyond protocol 21-day cooldown already accounted. Fallback: V3 0.05% USDT/WETH deep pool (0.324 ETH = 498.085 USDT), or hold ALT/USDT; CEX manual fallback.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; submit.sh requires PRIVATE_RPC_URL + CONFIRM_BROADCAST=YES; use private RPC for enter/exit swaps on thin ALT/USDT pool. Copycat deposits only dilute share; third-party harvests do not hurt hold strategy (fork test with 30d/60d harvests).",
+  "siblings": [
+    {
+      "target": "Current reALT vault + StakedALT",
+      "chain": "Ethereum",
+      "address": "0xF96798F49936EfB1a56F99Ceae924b6B8359afFb;0xb6D149C8DdA37aAAa2F8AD0934f2e5682C35890B",
+      "liquidity_or_cap": "vault totalAssets 95,777,518.01 stALT; pending 112,138.71 ALT; ALT reward vault 16,946,331.96 ALT; V2 ALT/USDT $69,029 TVL; emission 59,654.81 ALT/day until 2027-06-30T08:00Z",
+      "estimated_extractable": "$21.72 net 90d with $499.71 all-in (max $49.42 to emission end; min 0.04 ETH plan $5.94)",
+      "status": "LIVE; fresh state + 10/10 fork tests at 26740804",
+      "evidence": "evidence/fresh_state_raw.json; evidence/fork_fresh_log.txt; evidence/calculations.json"
+    },
+    {
+      "target": "Legacy StakedALT proxy 0xF4662d",
+      "chain": "Ethereum",
+      "address": "0xF4662d251b7898e5799d0dfe81b45a84219b5869",
+      "liquidity_or_cap": "totalStaked=0, totalCooldown=0, totalVoting=0, ALT=0",
+      "estimated_extractable": "$0",
+      "status": "empty",
+      "evidence": "evidence/siblings_state.json"
+    },
+    {
+      "target": "Legacy reALT proxy 0x81dBc5",
+      "chain": "Ethereum",
+      "address": "0x81dBc5e405B9323e9b4bbAddC68eBaa413F5598D",
+      "liquidity_or_cap": "totalAssets=0, totalSupply=0, ALT=0",
+      "estimated_extractable": "$0",
+      "status": "empty",
+      "evidence": "evidence/siblings_state.json"
+    },
+    {
+      "target": "Xterio StakedALT vault 0xD3f52a",
+      "chain": "Ethereum",
+      "address": "0xD3f52ad671d38663fB813a26c4B42C75Ea6ec34e",
+      "liquidity_or_cap": "totalStaked 2,309,287.357 ALT, totalVoting 2,232,349.911 ALT, totalCooldown 76,937.446 ALT",
+      "estimated_extractable": "$0 via this bug",
+      "status": "distributions(1).emissionPerSecond=0 (no rewards)",
+      "evidence": "evidence/siblings_state.json"
+    },
+    {
+      "target": "Legacy Xterio proxy 0x8B0457",
+      "chain": "Ethereum",
+      "address": "0x8B0457354BB2eBF94508a67E100ACF9C07254380",
+      "liquidity_or_cap": "totalStaked=0, totalSupply=0, ALT=0",
+      "estimated_extractable": "$0",
+      "status": "empty",
+      "evidence": "evidence/siblings_state.json"
+    },
+    {
+      "target": "Airdrop managers ETH/Base; ALT other-chain markets (BSC Pancake ALT/USDT ~$47.7k)",
+      "chain": "Ethereum/Base/BSC",
+      "address": "0xC9b2A7Cc...;0x3244dBc4...;0x9669B9EE...",
+      "liquidity_or_cap": "no reALT/vault deployment on other chains; airdrops 0 ALT at pin",
+      "estimated_extractable": "$0",
+      "status": "no unprivileged value path",
+      "evidence": "evidence/siblings_state.json; addresses/altlayer.json"
+    },
+    {
+      "target": "Overlap/duplicate check",
+      "chain": "\u2014",
+      "address": "\u2014",
+      "liquidity_or_cap": "pocs/INDEX.csv only EX-405 AltLayer; JIT-family EX-42/47/114/117/309/316 different protocols/chains",
+      "estimated_extractable": "$0",
+      "status": "no duplicate target or GO; EX-316 previously listed EX-405 as sibling only",
+      "evidence": "pocs/INDEX.csv; execution-campaign/reports grep"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: reALT/StakedALT proxy upgrade, pause, hidden guard, reentrancy/rounding; Safe owner 0xAd9A... controls both",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Code hashes/sizes unchanged at both pins; fork 10/10 passes; preflight checks paused/owner/codehash/operator/fees/cooldown; monitor implementation slots; no admin path used"
+    },
+    {
+      "risk": "Market: ALT price move during hold and 21-day cooldown; thin V2 ALT/USDT pool (~$69k TVL) exit slippage; ALT depeg",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "$500 trade ~1.4% of ALT reserve; fork-exact roundtrip; use 90d plan rather than 182d; private RPC swap; only risk $500 budget; 1% ALT move ~ $5 vs $21.72 expected; consider shorter exit; on-chain hedge UNVERIFIED"
+    },
+    {
+      "risk": "Execution: gas spike, RPC/nonce failure, key handling, wrong chain",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pin base fee 0.068 gwei; 2M gas at 0.07 gwei $0.216 (at 1 gwei $3.08 still >$5; at 5 gwei $15.4 kills 90d net); abort if gas >~1.5 gwei; dry-run/preflight; chain id 1; keys env only"
+    },
+    {
+      "risk": "MEV/front-running: sandwich on V2 ALT/USDT enter/exit; copycat JIT deposit dilutes one-time bonus",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Flashbots Protect / MEV Blocker private RPC; $500 small size; robust hold strategy not dependent on being first harvester; fork simulated 30d/60d harvests"
+    },
+    {
+      "risk": "Bridge: not applicable (Ethereum mainnet treasury same chain); DEX failure fallback",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; native ETH; fallback split V3 0.05% WETH/USDT route or hold ALT/USDT; CEX manual fallback only if DEX fails"
+    },
+    {
+      "risk": "Regulatory/legal: ALT token/tax reporting, sanctions/KYC if CEX fallback",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody on-chain DEX; comply with local tax; avoid CEX fallback unless required"
+    },
+    {
+      "risk": "Counterparty/admin: Safe owner pause/upgrade, operator freeze, emission change, reward-vault funding",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live checks: paused false, isFrozen false, operator/protocol fees 0, cooldown 1814400, endTime 1814342400, reward vault 16.95M ALT vs 12.47M remaining emission (~1.36x); abort on mismatch; stream ends 2027-06-30"
+    },
+    {
+      "risk": "Token behavior: ALT/reALT decimials/transfer; stALT ERC-1155 approval requirement",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live verified ALT/reALT 18dp; fork-tested exact amounts; setApprovalForAll; no fee-on-transfer observed; claimRewards allowance fork-proven"
+    },
+    {
+      "risk": "Stream/competition: third-party harvest resets pending; totalVotingStake dilution; emmission end; min plan needs 201d",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Hold reALT from T0 (robust to third-party harvests, fork-tested); vault share 87.10%; per-day yield 0.06228%; monitor totalVotingStake; min plan only if full stream persists; stop if paused/endTime changed"
+    },
+    {
+      "risk": "Trigger/timing: 111-day maturity (or 201d min plan); cannot shorten cooldown; ALT exit price unknown",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Dated calendar; 90d recommended plan; staked position can be cooled/redeemed; only deploy lock-tolerant $500; min viable plan documented separately"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/AltLayerJit.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/AltLayerFresh.t.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/config_raw.json",
+    "evidence/dexscreener_alt.json",
+    "evidence/fork_fresh_log.txt",
+    "evidence/fresh_state_raw.json",
+    "evidence/logs_between_pins.json",
+    "evidence/prices.json",
+    "evidence/quotes_raw.json",
+    "evidence/reconciliation.json",
+    "evidence/siblings_state.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,7 @@
+EX-366 negative controls and state checks (all read-only/fork):
+1. Pre-attack state assertions in Ex366Fork.t.sol: escrow.credited(vault,0)=5049687570557984; vault.circulating()=3087778771858359165212; accPerShare=0; vault token balance=0; vault ETH=0; activated(creator)=false; pending(creator)=0.
+2. Sink-already-harvested control: after consuming sink with harvest(0), deploying OnOneSniper still succeeds and nets >5e15 wei because _runSniper ignores failed sink call and only deploys Stage2 if fresh escrow credit >= 2e13 wei. Log: sink_empty_net_wei=5086112018380269.
+3. Exact primary fork control: net_wei must equal 5082325038575340; test reverts otherwise.
+4. Sink standalone sandwich scan: every buy size 0.0001..0.01 ETH lost ETH (best -9.17e12 wei; see stage_analysis_fork.log), proving standalone sandwich is not counted as profit.
+5. Broadcast gate: run.sh --broadcast without CONFIRM_BROADCAST aborts before any forge broadcast (broadcast_gate_abort.log).
+6. No secret scan/keys: all commands use env names only; no signed tx/broadcast performed.

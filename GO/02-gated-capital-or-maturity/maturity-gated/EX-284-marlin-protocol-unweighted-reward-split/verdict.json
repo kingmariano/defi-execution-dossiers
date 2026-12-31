@@ -1,0 +1,121 @@
+{
+ "ex_id": "EX-284",
+ "protocol": "Marlin Protocol",
+ "chain": "Arbitrum One (42161)",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 537908700,
+ "state_checked_at": "2026-12-30T01:31:26Z",
+ "min_capital_usd": 137.42,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none usable atomically \u2014 Aave V3 Arbitrum POND reserve absent (DataProvider 0x243A... returns 0/0/0; oracle reverts), Balancer V2 Vault POND=0, UniV3 POND/WETH pool holds 978.70 POND (<573,825 needed), and ReceiverStaking snapshot requires holding stake across >=1 epoch so atomic same-tx repayment is impossible; 1-wei delegation dust needs no flashloan",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 192,
+ "expected_profit_now_usd": 10.19,
+ "max_profit_usd": 328.7,
+ "maturity_days": 9.0,
+ "maturity_date": "2027-01-08T01:31:26Z (48h farming + 6.36d canonical withdrawal challenge + ~0.64d assertion/batch cadence; earliest expected net>=5 at 2027-01-06T16:32:42Z with 1.26d farming + 6.36d challenge)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Arbitrum gas: L1 Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth() payable (~10-15 min, ~$0.01-0.05 at 0.0488 gwei) or Relay/Across fast bridge fallback. Capital: Ethereum UniV3 WETH/USDC 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (0.05%) then UniV2 POND/USDC 0xd18748B9839b0081a867A1a871D5B562B2eC9884 (0.30%+impact); approve L1 Custom Gateway 0xcEe284F754E854890e311e3280b767F80797180d; L1GatewayRouter 0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef.outboundTransfer(L1 POND 0x57B946...,to,amount,maxGas=200000,gasPriceBid=100000000,abi.encode(maxSubmissionCost,'')) value=maxSubmissionCost+maxGas*gasPriceBid; L2 Custom Gateway 0x096760F208390250649E3e8763348E783AEF5562 mints L2 POND 0xdA0a... after ~10-15 min. Fallbacks: L1 retryable cancel/re-execute; no known third-party POND bridge.",
+ "bridge_route_chain_to_eth": "L2 POND 0xdA0a57B710768ae17941a9Fa33f8B720c8bD9ddD: approve L2 Custom Gateway 0x096760F208390250649E3e8763348E783AEF5562; L2GatewayRouter 0x5288c571Fd7aD117beA99bF60FE0846C4E84F933.outboundTransfer(L1 POND 0x57B946008913B82E4dF85f501cbAeD910e58D26C,to,amount,'') burns L2 POND; challenge confirmPeriodBlocks=45818 L1 blocks (~6.36d; typical ~7d with assertion/batch cadence); generate Outbox proof (Arbitrum SDK/UI) and Outbox 0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840.executeTransaction releases L1 POND from L1 Custom Gateway 0xcEe284...; sell POND->USDC on Ethereum UniV2 0xd18748..., then USDC->WETH->ETH on UniV3 0x88e6... (0.05%). Fallbacks: UniV3 mainnet POND/WETH (~$15k); Arbitrum local UniV3 POND/WETH holds 978.7 POND/0.00148 WETH (~$2.28) and UniV4 fees 75-99.98%/liquidity 0 unusable; Relay rejects 1M POND ('too small to cover fees'), Across no route, LiFi UNVERIFIED rate-limited.",
+ "private_mempool": "Arbitrum One centralized FIFO sequencer has no public pending-tx mempool; no canonical Flashbots Protect/MEV Blocker Arbitrum relay confirmed. Submit via own/private Arbitrum RPC (RPC_URL/PRIVATE_RPC_URL env) or direct sequencer https://arb1-sequencer.arbitrum.io/rpc: forge script script/MarlinExecute.s.sol:MarlinExecute --rpc-url \"$PRIVATE_RPC_URL\" --sig \"runL2Claim()\" --broadcast -vvv after CONFIRM_BROADCAST=YES_EX284_ARB. Ethereum L1 legs (l1-buy-bridge/l1-sell): Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io. issueTickets reveals target; copycat can front-run by pre-delegating POND to target (dilution) unless private RPC used; script checks total POND delegation==1 wei.",
+ "siblings": [
+  "RewardDelegators 0xfb1f3ffa0d9819da45d4e91967d46faf025aa1c3 (Arbitrum): live shared bug; same 41.11M POND reward pool across all clusters",
+  "Zero-POND comm-10 targets: 0x1Ae5bB4447fB609faeFcbe73ec9345d40445643E, 0x98dE2a163628CF30402956499F98D8DB4bFf6530, 0xbA21C226a076f1Edd85c8FD40AdDb66E9705f612 (28/221 epochs had one selected)",
+  "Zero-POND comm-100 targets: 0xbfcb5c05e27673f54a02c92edeaabbecdb0edbf0, 0xd3ba0e2067e2399ca0db5b5f03f416d1464dd684, 0xfd1594709aac5777a10a3bb18a4a177b78ef92f8: $0 attacker profit (delegatorReward=0)",
+  "Other 42 clusters with existing POND delegation (200k-15.3M POND): 1-wei share diluted to 1/(POND+1), not viable at $500",
+  "Legacy Ethereum/BSC POND tokens: legacy token only, no RewardDelegators/ReceiverStaking kernel; DefiLlama claims Arbitrum only; no other-chain sibling",
+  "Marlin Bridge 0x7cf89b836d1c647ef31a5eeb152b7addcf002a08 POND->MPond (1e6:1): MPond has no UniV3/UniV2/Sushi/Camelot pairs at pin; no exit",
+  "Duplicate/overlap check: all 416 pocs/INDEX.csv + EX-01..EX-223; only EX-284 targets Marlin; EX-103 Kassandra stakeFor is different protocol; no duplicate GO"
+ ],
+ "blockers": [
+  "Mandatory 45,818-L1-block (~6.36d, typical ~7d) canonical L2->L1 bridge delay for POND exit; no economical fast route (Relay/Across fail; Arbitrum UniV3 depth ~$2.28; UniV4 fees 75-99.98%)",
+  "Capture rate stochastic: only 28/221 epochs (12.67%) had a selected zero-POND comm-10% cluster live; 48h $480 plan needs >=16 captures (mean 24.33, 97.2% binomial) to net >=$5",
+  "Unhedged POND price exposure on ~$480 principal for ~9 days: a ~2% POND decline erases expected $10.19 net; protocol owner can upgrade/pause"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: RewardDelegators/ReceiverStaking/ClusterRewards upgraded, paused or hidden guard/fix",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fresh codehash + implementation-slot + gateway preflight in run.sh; verified source; abort on any change; no pause on entrypoints"
+  },
+  {
+   "risk": "Smart contract: target commission raised/100% or competitor dilutes 1-wei POND bucket",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Claim checks commission<100, total POND delegation==1 wei and my delegation==1; skips diluted epochs; three target clusters; multiple captures"
+  },
+  {
+   "risk": "Market: POND price drops while holding principal ~9 days (unhedged); DEX slippage/exit pool loss",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Limit to $480 plan; monitor and exit early; exact UniV2 buy/sell math; slippage minOut guards; no leverage; worst case principal price loss"
+  },
+  {
+   "risk": "Market/execution: stochastic capture rate lower than 28/221; no qualifying epoch for long stretch",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Pre-delegate to all 3 known zero-POND comm-10 clusters; 48h plan 97.2% >=$5; extend to 3d ($17.22) or 7d ($45.32); claim range script"
+  },
+  {
+   "risk": "Execution: gas spike, RPC rate limits/node failure, nonce/key handling error, reverted tx",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Measured gas ~$0.55 total at live 0.0201/0.0488 gwei; env-only PRIVATE_KEY; /tmp artifacts; preflight; retry; private RPC; small loss bounded to gas"
+  },
+  {
+   "risk": "MEV/front-run: copycat pre-delegates POND to target after seeing issueTickets or replicates strategy",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Private Arbitrum RPC/direct sequencer; atomic issue+withdraw optional; script skips if total POND delegation !=1 wei; no public pending mempool on Arbitrum"
+  },
+  {
+   "risk": "Bridge: L2->L1 6.36d challenge, manual Outbox proof, assertion delay, gateway/outbox upgrade/admin pause",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Verified gateway/counterpart/mappings; use official Outbox/SDK; keep receipt/exit proof; small size; monitor assertion; worst case principal stuck in escrow"
+  },
+  {
+   "risk": "Regulatory/legal: token/farming characterization, tax, sanctions; CEX fallback KYC",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody permissionless calls; no KYC in protocol; small size; consult local rules; primary route avoids CEX"
+  },
+  {
+   "risk": "Counterparty/admin: UUPS admins (deployer EOAs) can upgrade/pause; cluster owners can change commission; token behavior (POND transfer/bridge)",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Codehash/pause/preflight checks; short 48h exposure; monitor protocol and cluster commission; fork-tested POND transfers/stake/claim; do not use MPond bridge"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/MarlinExecute.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/DryRun.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/block_headers_pinned.json",
+  "evidence/bridge_quotes_fast_bridges.json",
+  "evidence/calculations_marlin.json",
+  "evidence/cluster_history_221_epochs.json",
+  "evidence/code_hashes_arbitrum.json",
+  "evidence/code_hashes_l1_bridge.json",
+  "evidence/dry_run_broadcast.log",
+  "evidence/flashloan_checks.json",
+  "evidence/fork_exploit_fresh_pin.log",
+  "evidence/fork_reproduction_test.sol",
+  "evidence/live_state_fresh.json",
+  "evidence/live_state_summary.json",
+  "evidence/prices_and_exit_liquidity.json",
+  "evidence/raw_rpc_pin_537908700.json",
+  "evidence/siblings_duplicates.json",
+  "verdict.json"
+ ]
+}

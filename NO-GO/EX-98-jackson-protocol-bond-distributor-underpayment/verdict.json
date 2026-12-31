@@ -1,0 +1,116 @@
+{
+ "ex_id": "EX-98",
+ "protocol": "Jackson Protocol",
+ "chain": "Sui",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 359567179,
+ "state_checked_at": "2026-12-24T21:07:45Z",
+ "min_capital_usd": 0.64,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 required payment 0 MIST via coin::zero<SUI>() (or 1 MIST = $5.7e-10 dust); gas 0.008209628 SUI = $0.004678; no borrow, fee, repayment or lender liquidity needed",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH/USDC -> Binance deposit -> sell for SUI (0.1% spot) -> withdraw SUI on Sui network: live fee 0.06 SUI ($0.034), min 1 SUI ($0.570), 1 conf, deposit/withdraw enabled; alternative USDC Sui network fee 0.1 USDC, min 3 USDC, 1 conf; fallback Wormhole Portal/CCTP USDC to Sui 0xdba346... then swap (fee/time UNVERIFIED); minimum all-in funding ~$0.64.",
+ "bridge_route_chain_to_eth": "Sui SUI -> Binance deposit on Sui (1 conf) -> sell SUI/USDT/ETH (0.1%) -> withdraw ETH Ethereum ERC20: live fee 0.00015 ETH ($0.230), min 0.001 ETH ($1.531), 6 conf, enabled; fallback Wormhole/CCTP USDC back to Ethereum (UNVERIFIED fee/time). No profit to repatriate because legacy JacksonBond realizable value is $0; only residual SUI gas remains.",
+ "private_mempool": "Non-EVM Sui has NO private mempool/Flashbots-style relay; txs go through fullnode/GraphQL to validators and Sui consensus ordering. Mitigation: single atomic PTB (coin::zero + create_bond), own fullnode/GraphQL, low profile. Copycat can mint remaining free supply (counter cap 100/distributor) but steals $0 because realizable exit value is $0; no profit to front-run; our tx either succeeds or aborts atomically.",
+ "siblings": [
+  "b54d SUI distributor 0x6c0442fd62b015ee92d6afdefcf2657699beec0b2a1778a9d69156c2fe889f43: coin_value 280 SUI, max 100, counter 0, active, redeem false; live zero-payment mint success; face $15,955.83, realizable $0",
+  "b54d USDC distributor 0xea3cbf8ddecb7cd8f7ea2ee52b80d1a5a491e33edeac1e71441b3aca756e0293: coin_value 1000 USDC, max 100, counter 0, active, redeem false; live zero-payment mint success; face $99,973.90, realizable $0",
+  "b54d small distributors 0xc136ccf7... (USDC 0.1, counter 2/100) and 0xdec06000... (SUI 0.00028, counter 3/100), f548 USDC 0x5798ec... counter 2/100 and SUI 0xce91b6... counter 1/100, 459b SUI 0x91f215... counter 1/100: same inverted check, active, redeem false, realizable $0",
+  "9000 final LP v2 packages SUI 0x9be134... (100/100) and USDC 0x9d7277... (50/50) sold out; live simulation abort code 5; realizable $0",
+  "Other chains: DefiLlama /protocol/jackson-protocol chains=['Sui'] TVL $779.28; same deployer 5 packages all Sui; no other-chain/factory sibling; no duplicate EX dossier (EX-114 mention unrelated)"
+ ],
+ "blockers": [
+  "No realizable exit: all 9 live distributors have is_redeem_open=false; disassembled b54d::distributor::redeem_bond only checks distributor_id/is_redeem_open, emits BondRedeem, destroys JacksonBond, and performs NO Coin/token payout; there is no on-chain redemption cashflow.",
+  "Legacy JacksonBond certificates are non-fungible NFTs with no DEX pair/pool, no observable order-book bid and no observable marketplace bid; on-chain realizable value is $0 (dossier $121k and live-market $115,929.73 are paper face value only, not cash).",
+  "Off-chain issuer settlement is unverified/unenforceable and may reject legacy 0xb54d or amount=0 certificates; final 0x9000 package is sold out (counter==max at both distributors); minting more free NFTs yields $0 realizable profit.",
+  "Expected net now $0.00; one call gas $0.004678 (0.008209628 SUI); minimum CEX funding $0.64; flashloan unnecessary (0 MIST payment)."
+ ],
+ "risks": [
+  {
+   "risk": "No realizable exit / off-chain issuer may disavow legacy certificates",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not mint for profit; treat face value as paper only; verify any real bid/payout before action; abandon if no buyer"
+  },
+  {
+   "risk": "is_redeem_open=false and redeem_bond pays no Coin (only emits event and destroys NFT)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified live all 9 objects and disassembly; do not rely on redemption; no NFT burn"
+  },
+  {
+   "risk": "Smart contract/package state: counter caps, is_active=false, new package version, SystemState version",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Preflight checks package digest C7n7..., active, counter<max, coin type; simulation abort conditions; abort on mismatch"
+  },
+  {
+   "risk": "Execution/PTB gas/RPC failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Single atomic PTB; dry-run simulateTransaction; gas budget; only 0.00821 SUI per call"
+  },
+  {
+   "risk": "MEV/front-running/copycat (Sui non-EVM no private mempool)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Single atomic PTB; no value to steal ($0 exit); own fullnode if desired"
+  },
+  {
+   "risk": "Market/valuation: stale oracle/face value $115.9k is not cash; no bid",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use realizable $0 in all arithmetic; never count oracle/NAV mark as proceeds; check observable exits"
+  },
+  {
+   "risk": "Bridge/CEX funding: Binance maintenance/regional restriction, min 1 SUI + 0.06 SUI fee",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Check live deposit/withdraw enabled and busy=false; use SUI or USDC Sui withdraw; fallback Wormhole/CCTP (UNVERIFIED)"
+  },
+  {
+   "risk": "Regulatory/legal/securities classification, KYC/sanctions",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Small gas-only exposure; no marketing; legal advice; avoid restricted jurisdictions"
+  },
+  {
+   "risk": "Counterparty/admin: deployer UpgradeCap/HandlerCap and off-chain settlement promises",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight reads live objects; abort on changes; no reliance on off-chain promises"
+  },
+  {
+   "risk": "Worst-case loss: funding 1 SUI min + 0.06 fee + ETH gas; 100-call gas upper bound 0.821 SUI",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fund only ~0.64 USD; call minimally; no leverage/flashloan"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/messages.json",
+  "broadcast/package.json",
+  "broadcast/run.sh",
+  "broadcast/tx.mjs",
+  "evidence/binance_sui_fees.json",
+  "evidence/broadcast_dryrun_success.log",
+  "evidence/calculations.json",
+  "evidence/live_simulations.json",
+  "evidence/live_state_graphql.json",
+  "evidence/redeem_bond_disassembly_excerpt.txt",
+  "evidence/sim_ex98.mjs",
+  "verdict.json"
+ ]
+}

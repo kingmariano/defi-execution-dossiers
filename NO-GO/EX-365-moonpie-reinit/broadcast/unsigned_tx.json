@@ -1,0 +1,28 @@
+{
+  "package": "EX-365-moonpie-reinit",
+  "verdict": "NO-GO",
+  "warning": "UNSIGNED TEMPLATE ONLY. No key, nonce, signature or broadcast. Live total extractable is 6.831832530031055982 xRWA (~$0.0101 at live Uni V3 price $0.001478; stale oracle $0.012639 would imply $0.08635, not realizable). Far below $5; ETH bridge/claim gas exceeds value. Use script/MoonpieSweep.s.sol via run.sh --dry-run for canonical fork simulation.",
+  "chainId": 42420,
+  "pinnedBlock": 2263857,
+  "pinnedBlockHash": "0x0000162c000018d2a681eca18043182d93354d3f78b7aa5d34fb74b26362e2a8",
+  "addresses": {
+    "xRWA": "0x02afe9989D86a0357fbb238579FE035dc17BcAB0",
+    "V2Oracle": "0x67dFd90607711e98475e70f8B1B30A569d28D5Dc",
+    "LegacyOracle": "0xD708c5B2f159Aceb05629243D0FC6baF5aDFE483",
+    "UniV3Factory": "0xa9d53862D01190e78dDAf924a8F497b4F8bb5163",
+    "NFPM": "0x8804e26B04f52B0183ECE80b797d1c1079956E56",
+    "xRWA_USDT_Pool": "0xD3133BC015E20DDbeF61205e8Cf1A577f966AB15",
+    "V2_complete": 28,
+    "Legacy_complete": 16,
+    "V2_active_clones": ["0x752B21A8280c121f52089B92a5c026775722d08b", "0x95171D12D8271c67a2870F8d8ebf6EAD3Ab089fD"],
+    "Legacy_active_clones_count": 15
+  },
+  "transactions": [
+    {"step": 1, "to": null, "function": "deploy FakePaymentToken()", "value": "0", "note": "Any fake ERC20 whose transferFrom/transfer return true and balanceOf returns 1; script deploys it."},
+    {"step": 2, "to": "0x02afe9989D86a0357fbb238579FE035dc17BcAB0", "function": "transfer(address,uint256)", "args": ["0x160fEB9F4cEe730a69D09806b7bB79D8f4C75eB1", "17573800000000000"], "value": "0", "note": "First legacy top-up to 1 whole xRWA; script does this sequentially using V2-drained 0.00178863 xRWA + 0.01578517 pre-bought xRWA, then repeats for 14 more legacy clones."},
+    {"step": 3, "to": "0x160fEB9F4cEe730a69D09806b7bB79D8f4C75eB1", "function": "__initialize(address,address,address,uint256,uint256,uint256,address,address,uint256)", "selector": "0x4e1ed5b2", "args": ["xRWA", "FAKE", "actor", "0", "1000000000000000000000000000", "1606938044258990275541962092341162602522202993782792835301376", "actor", "0xD708c5B2f159Aceb05629243D0FC6baF5aDFE483", "0"], "value": "0"},
+    {"step": 4, "to": "0x160fEB9F4cEe730a69D09806b7bB79D8f4C75eB1", "function": "buyTokens(uint256)", "selector": "0x3610724e", "args": ["4524886877828055"], "value": "0", "note": "Quote 0xac762957(1e18)=221e18 -> payment ceil(1e36/outPer) yields 1 whole xRWA; clone balance goes to 0."},
+    {"step": 5, "to": "0x752B21A8280c121f52089B92a5c026775722d08b", "function": "__initialize((address,address,address,uint256,uint256,uint256,address,address,uint256,uint256,uint256,address,address,address))", "selector": "0x388d5ca2", "args": ["xRWA", "FAKE", "actor", "0", "1682685485759220", "1", "actor", "0x67dFd90607711e98475e70f8B1B30A569d28D5Dc", "0", "1", "100", "0xa9d53862D01190e78dDAf924a8F497b4F8bb5163", "0x8804e26B04f52B0183ECE80b797d1c1079956E56", "actor"], "value": "0", "note": "teamAllocationPercentage=100 with token=xRWA transfers full clone balance to actor; repeat on 0x95171... (105944545296762)."},
+    {"step": 6, "to": "0xD3133BC015E20DDbeF61205e8Cf1A577f966AB15", "function": "swap (Uniswap V3, exit)", "value": "0", "note": "Sell final 6.8476177 xRWA -> USDT on live 0.3% pool; expected ~0.01009 USDT before ~0.00001 USD gas. Script stops after extraction; exit via swap.assetchain.org or Uni V3 router."}
+  ]
+}

@@ -1,0 +1,93 @@
+No files changed, compilation skipped
+
+Ran 4 tests for test/BeracanaFresh.t.sol:BeracanaFreshTest
+[PASS] test_control_no_reinvest() (gas: 2993614)
+Logs:
+  CTRL x 50000000000000000
+    pnl -2199120811134684
+    wEnd 47800879188865316
+  CTRL x 100000000000000000
+    pnl -4279143257324275
+    wEnd 95720856742675725
+  CTRL x 200000000000000000
+    pnl -30896258992104635
+    wEnd 169103741007895365
+  CTRL x 500000000000000000
+    pnl -330896123422455806
+    wEnd 169103876577544194
+  CTRL x 1000000000000000000
+    pnl -830895897472920330
+    wEnd 169104102527079670
+  CTRL x 2000000000000000000
+    pnl -1830895445573396522
+    wEnd 169104554426603478
+
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_fresh_state_and_reinvest_trace() (block: 30564265) (gas: 953133)
+Logs:
+  PRE block 30564265
+    vault iBGT 0
+    strategy iBGT 924320765626090406240
+    vault totalAssets 3290653527571418954
+    shallow WBERA 36220129315021859373
+    shallow iBGT 44266087918244930759
+    deep WBERA 29199064933168480018992
+    deep iBGT 108832462503891018690713
+  reinvest gas 848223
+  vault iBGT after 30221903621249738304
+  vault iBGT delta 30221903621249738304
+  strategy iBGT after 891284229185634670980
+
+[FAIL: SPL] test_optimize_grid() (block: 30564265) (gas: 8409767)
+Logs:
+  GRID x 1000000000000000
+    profit 540589349795745
+    wEnd 1540589349795745
+    ibEnd 0
+    gasUsed 1206856
+  GRID x 5000000000000000
+    profit 2597783502895118
+    wEnd 7597783502895118
+    ibEnd 0
+    gasUsed 1205847
+  GRID x 10000000000000000
+    profit 4940599339137525
+    wEnd 14940599339137525
+    ibEnd 0
+    gasUsed 1206864
+  GRID x 20000000000000000
+    profit 8910998675268328
+    wEnd 28910998675268328
+    ibEnd 0
+    gasUsed 1206907
+  GRID x 50000000000000000
+    profit 15862146800611954
+    wEnd 65862146800611954
+    ibEnd 0
+    gasUsed 1206908
+  GRID x 100000000000000000
+    profit 14749084556075537
+    wEnd 114749084556075537
+    ibEnd 0
+    gasUsed 1206866
+
+[FAIL: PROFIT_BELOW_MIN] test_two_reinvests() (block: 30564265) (gas: 2417277)
+Logs:
+  ROUND 1
+    profit 15862146800611954
+    vault iBGT 30270580084433926360
+    strategy iBGT 891284229185634670980
+
+Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 347.99ms (643.02ms CPU time)
+
+Ran 1 test suite in 350.31ms (347.99ms CPU time): 1 tests passed, 3 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 3 failing tests in test/BeracanaFresh.t.sol:BeracanaFreshTest
+[FAIL: panic: arithmetic underflow or overflow (0x11)] test_fresh_state_and_reinvest_trace() (block: 30564265) (gas: 953133)
+[FAIL: SPL] test_optimize_grid() (block: 30564265) (gas: 8409767)
+[FAIL: PROFIT_BELOW_MIN] test_two_reinvests() (block: 30564265) (gas: 2417277)
+
+Encountered a total of 3 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 3 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

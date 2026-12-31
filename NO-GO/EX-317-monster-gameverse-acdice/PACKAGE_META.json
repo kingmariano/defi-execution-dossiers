@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-317",
+  "protocol": "Monster Gameverse",
+  "chain": "Fantom",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No observable exit: Copper is a non-transferable internal AssetBox ledger balance keyed by (roleIndex,tokenId), not ERC20; no DEX pair exists; per campaign rule realizable value is $0.",
+    "Protocol has no redemption/sell: CopperNPC (AssetNPCERC20) claim() only pulls MST from caller via transferFrom and mints Copper at 500 Copper/MST; withdrawal() is owner-only. No sell/redeem/buyback function exists.",
+    "AssetMarket 0x1cAe... and old 0xa574... are ask-only P2P books: ask() burns seller Copper into an order; external buyer must call bid() paying MST; no resting bids exist by design and Asked/Bidded/Rolled logs are zero over the last 1,000,000 blocks (dormant protocol; _flag=638, next_summoner=4,229,958 unchanged).",
+    "MeatNPC converts 12 Copper -> 1 Meat one-way; Meat has no DEX pair, no market, and no redemption; Rarity NFTs are free to mint so NFT wrapper adds no buyer.",
+    "Theoretical illiquid mark at protocol quote is 933,886 Copper = 1,867.77 MST ~= $19.76-$19.94 and full 1,211,692 Copper = 2,423.38 MST ~= $25.63-$25.83 at live MST $0.0106; not realizable without a buyer/redemption. What would flip: active buyer/bid/volume market or permissionless redeem/sell path or verified OTC buyer paying >=$5 equivalent."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,8 @@
+# UNVERIFIED items (EX-36)
+
+1. 20-minute live price persistence: fork tests warp time (vm.warp 1300s). Live execution requires keeping both RGT pools aligned and defended for >=1,200s across real blocks; external RGT holders (12.48M supply, only ~271k RGT in the two pools) could sell into the pumped price, diluting the TWAP or extracting WETH. No live 20-min market test is possible read-only; UNVERIFIED risk, mitigated by dual-venue pump and private submission.
+2. Slippage/min-out: broadcast contract router calls use amountOutMin=0/amountInMax implied by seller calc; fork simulation shows positive profit, but live block ordering/sandwiching could reduce proceeds; private mempool recommended.
+3. Gas cost: measured in forge test (~14.70M gas for deployment+constructor+execute); actual mainnet gas price/priority at execution may change net ROI. At 0.0572 gwei gas cost is ~$1.25; above ~15-20 gwei ROI is materially eroded.
+4. Other 6 Indexed sellers: recon balances show no meaningful RUNE/value; not exhaustively re-queried for every dust token this run. No cross-chain Indexed deployment.
+5. Raw reads re-queried at latest block ~26,682,673 due provider state pruning at pin; seller RUNE balance and pair reserves matched pinned fork values (seller 11,209.545628035386346553 RUNE; UniV2 RGT pair 0.0633424835 WETH/9,599.206 RGT; Sushi RGT pair 1.7263375 WETH/261,461.788 RGT). DEGEN pool RGT balance changed since dossier pin (257.207 -> 3.570 RGT) and was re-verified not to block desiredDenorm/calc path.
+6. Maximum profit at larger sizes (>1.0 WETH UniV2 spend / >28.25 WETH total) not fully optimized; tested max 0.084328 ETH at wUni=1.0; size2 slightly lower 0.084266 ETH.

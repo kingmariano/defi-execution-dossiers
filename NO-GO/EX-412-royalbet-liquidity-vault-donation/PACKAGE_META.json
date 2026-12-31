@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-412",
+  "protocol": "RoyalBet / SuperBet (WPOL LiquidityVault)",
+  "chain": "Polygon (chain ID 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0483,
+  "max_profit_usd": 0.0497,
+  "min_capital_usd": 0.0061,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: live gross capture 1.011536248871988762 WPOL; QuickSwap V2 sale of 1.012536 WPOL payout yields only 54,424 micro-USDC = $0.054413; after ~405,000 gas at 275 gwei (0.111375 POL = $0.006012) net on Polygon is $0.04835 (ideal single-context max $0.04975), ~100x below the $5 GO floor",
+    "No economic ETH-treasury repatriation: Relay Polygon->Ethereum minimum 0.2185 USDC (rejects 0.054424 and 0.1 USDC); Across minimum deposit 0.500147 USDC and ~20.2% fee on 1 USDC; both exceed gross, so net to ETH treasury <= $0",
+    "One-shot not loopable: after first deposit totalShares=1000 dead shares and residual 1,012,537 wei locked; second depositor loses 1 wei (negative control PASS); no time-accruing stream",
+    "Flashloan unnecessary: capital dust $0.000054; providers feasible (Balancer 0 fee, Aave 5 bps) but flash receiver overhead exceeds profit"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

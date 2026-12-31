@@ -1,0 +1,165 @@
+{
+ "ex_id": "EX-126",
+ "protocol": "GambleFi",
+ "chain": "Cronos (chain id 25)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 113834900,
+ "state_checked_at": "2026-12-24T20:04:46Z",
+ "min_capital_usd": 23.06,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none feasible atomically on Cronos: optimized 1,400-call loop uses 106,237,594 gas > 60,000,000 block limit requiring >=2 transactions (no cross-tx flashloan); canonical Aave V3/Uniswap V3/Morpho addresses have code length 0 and Balancer-like 0xBA1222... holds 0 DAI/BETIFY/WCRO; working capital 20 DAI + ~41.3 CRO (~$21.35 on-chain; $23.06 bridged) fits $500 so flashloan unnecessary for budget",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 4.0,
+ "max_profit_usd": 4.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum -> Cronos via Relay intent bridge: live quote 2026-12-24 0.015 ETH ($22.9499 quote / $23.057 live) -> 692.101459892 WCRO ($22.4891 quote / $22.602 live), loss $0.460756 (2.01%), ~1s, deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; on Cronos keep ~41.3 WCRO->CRO for gas ($1.349 at 378.75 gwei, 109.09M gas), swap remainder WCRO->USDC (pair 3.44M WCRO/112,072 USDC) then USDC->DAI (pair 5,865.7 USDC/5,844.0 DAI) to ~20.94 DAI for 20 DAI buy. Fallback: CEX CRO/DAI withdrawal (KYC/fees), other bridge UNVERIFIED.",
+ "bridge_route_chain_to_eth": "After stage3: DAI profit+principal (~25.13 DAI) + 76.006 WCRO -> DAI->USDC->WCRO gives ~843.0 WCRO ($27.53 live) -> Relay Cronos WCRO->Ethereum ETH live quote 680 WCRO ($22.11836) -> 0.014135742405758726 ETH ($21.73483), loss $0.38353 (1.73%), ~5s (relay rejects <1.539 WCRO); all-in ETH input $23.057 -> output $27.053 => net $3.996. Fallback: CEX CRO/DAI deposit (KYC/fees) or hold WCRO/DAI on Cronos.",
+ "private_mempool": "No verified Cronos private relay/Flashbots/MEV Blocker; Cronos EVM has public mempool/RPC path. Use own node/private endpoint as PRIVATE_RPC_URL with CONFIRM_BROADCAST=YES; submit only via publish run.sh --broadcast; stage1/stage3 owner-only helper; monitor nextEpochTime/pair reserves; griefing can consume 4,325 stale epochs (~$4 gas) or copycat stake dilutes rewards; no private relay availability verified.",
+ "siblings": [
+  {
+   "target": "GambleFi BETIFY/DAI + BETIFY/MMF pools (target)",
+   "chain": "Cronos",
+   "address": "0x76F0ADfff61Fd9a542a36a98b96909Ec7D3a8C53 / 0xe2c5275d86D2fB860F19a2CbBED9967d39AA73e8",
+   "tvl_or_liquidity": "4.524147 DAI + 24,032.574 BETIFY; 46,255.549 MMF + 14,212.808 BETIFY",
+   "estimated_extractable_usd": 4.0,
+   "status": "live vulnerable; optimized all-in net $4.00 <$5 => NO-GO",
+   "evidence": "evidence/cronos_live_and_dossier_pin_raw.json; evidence/calculations.json"
+  },
+  {
+   "target": "MMF/WCRO exit pool",
+   "chain": "Cronos",
+   "address": "0xba452a1c0875d33a440259b1ea4dca8f5d86d9ae",
+   "tvl_or_liquidity": "451,211.473 WCRO / 257,260,490.769 MMF",
+   "estimated_extractable_usd": 0,
+   "status": "exit venue used for 76.006 WCRO; not independent bug",
+   "evidence": "evidence/cronos_markets_and_lenders.json"
+  },
+  {
+   "target": "wBetSlipStaking legacy rewards",
+   "chain": "Cronos",
+   "address": "0x40822C8E1389dE62980691bF0AFBd5B8D1D56cB7",
+   "tvl_or_liquidity": "6,189.970889615 WCRO; periodFinish 1,652,227,361 (2022), totalSupply 20,339.72",
+   "estimated_extractable_usd": 0,
+   "status": "reward period expired 2022; no new-staker past capture; not extractable",
+   "evidence": "evidence/cronos_value_holders.json"
+  },
+  {
+   "target": "Nfticket (Cronos)",
+   "chain": "Cronos",
+   "address": "0x3e06e89dfe593bd411c868e3d82fbaf11c1822c9",
+   "tvl_or_liquidity": "600.000000 USDC",
+   "estimated_extractable_usd": 0,
+   "status": "no withdrawal function; token-bound; not extractable",
+   "evidence": "evidence/cronos_value_holders.json"
+  },
+  {
+   "target": "SportPassPool / PreSalePool / Treasury legacy",
+   "chain": "Cronos",
+   "address": "0x4bcc4338e384ae4d3651562d57657ab478a0b9fe / 0xf165a7e94ea5f120caaa42d6f0c0070cecfc89cd / 0x596a6DFf0CF36fABf75EDeB6aA2992C950Ff14bA",
+   "tvl_or_liquidity": "180.889 wBETSLIP ($<1); 2.582639 BETIFY (dust); 2.038062 WCRO ($0.067)",
+   "estimated_extractable_usd": 0,
+   "status": "owner/poolValue-bound; no unprivileged path",
+   "evidence": "evidence/cronos_value_holders.json"
+  },
+  {
+   "target": "Other chains / duplicate EX",
+   "chain": "any",
+   "address": "none",
+   "tvl_or_liquidity": "Cronos-only deployment; pocs/INDEX.csv row 127 only; no other EX report",
+   "estimated_extractable_usd": 0,
+   "status": "no cross-chain or duplicate sibling",
+   "evidence": "addresses/gamblefi.json; pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "All-in net now ~$4.00 < $5 GO threshold: fork-optimized path (20 DAI buy, 1,400 distribute calls, 40% MMF/60% DAI) yields gross $6.677 (4.194654 DAI + 76.005952 WCRO), gas $1.349 (109,092,843 gas at 378.75 gwei/CRO $0.032657) => pre-bridge net $5.328; live ETH->Cronos 0.015 ETH funding (loss $0.4608) + WCRO->DAI swap and Cronos->ETH 1.73% return loss ($0.477) reduce all-in net to $3.996 (shortfall ~$1.00).",
+  "Dossier claimed executable_now with net $1.61 (DAI-only 0.2 DAI/3,000 calls) / $4.06 (dual marked at oracle $0.00005655/MMF), both already below $5 and missed mandatory ETH treasury bridge/repatriation and MMF sale fees; its $4.06 MMF leg assumed oracle price while live realized 45k MMF sells to ~76 WCRO ($2.48).",
+  "Atomic flashloan impossible: 1,400-call loop alone uses 106,237,594 gas > 60,000,000 Cronos block gas limit, requiring >=2 transactions; canonical Aave V3/Uniswap V3/Morpho addresses have code length 0 and Balancer-like 0xBA1222... holds 0 DAI/BETIFY/WCRO. Working capital 20 DAI + ~41.3 CRO (~$21.35; $23.06 bridged) fits $500, so no flashloan needed.",
+  "One-shot / not loopable: optimized path drains DAI pool to ~0.33 DAI and MMF pool residual dust; remaining 2,925 stale epochs cannot yield $5; gas/CRO sensitivity: all-in net only exceeds $5 if gas drops below ~115 gwei or bridge/swap costs fall below ~$0.33.",
+  "Race/griefing: any caller can advance nextEpochTime; stage1/2/3 span multiple transactions (2x700-call loop txs ~53M gas each), no verified Cronos private relay; public mempool/copycat can consume epochs or dilute share.",
+  "UNVERIFIED: live bridge fills/solver latency/refund (Relay quotes only), Cronos private RPC availability, exhaustive non-canonical Cronos flash lenders, legacy contract full re-audit, owner EOA 0x2B46... role/parameter actions; no broadcast/sign/transfer performed.",
+  "What would flip to GO: executor already holds >=20 DAI + ~45 CRO on Cronos (pre-bridge net $5.33; after return bridge on profit ~$5.17 > $5) => GO executable_within_budget with min capital ~$21.35 (or zero new principal if inventory held); or gas price <~115 gwei / lower CRO / bridge+swap round-trip cost <~$0.33; or deeper DAI/MMF liquidity."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: core bytecode upgrade/pause/guard or owner changes rate/recipient/reward-manager roles",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "run.sh/script verify 7 core code hashes, stale epoch, epochLength, isRewardManager, pair liquidity; no proxy; abort on any change"
+  },
+  {
+   "risk": "Market: thin DAI/MMF liquidity, MMF->WCRO slippage, CRO/DAI price and gas spikes",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fork-optimized at live reserves; 1% slippage guards; realized MMF->WCRO exit; gas/CRO break-even ~115 gwei; abort if reserves move; all-in net $4.00"
+  },
+  {
+   "risk": "Execution: wrong chain/RPC/nonce, stage2 tx fails, gas limit, helper ownership, approval handling",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "chain 25 plus codehash/preflight checks; dry-run at pinned block; owner-only helper; stage2 capped 700 calls (<60M block); --slow broadcast; stage3 profit require; keys env-only"
+  },
+  {
+   "risk": "MEV/front-running: public Cronos mempool, copycat stakes first or consumes 4,325 stale epochs; ordering",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Own node/private RPC; stage1 promptly then loops; monitor nextEpochTime/pair reserves; slippage guards; unwind stage3 if aborted"
+  },
+  {
+   "risk": "Bridge: Relay solver unfilled/quote expiry/refund delay, 2% funding + 1.73% return loss, fallback CEX KYC",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live quotes saved; small amounts; keep CRO buffer; fallback CEX or hold DAI/WCRO on Cronos; re-quote before send"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless pool manipulation characterization, tax, sanctions, CEX KYC/AML",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Public DeFi on Cronos; permitted jurisdiction; legal/tax review; avoid sanctioned addresses; no CEX if KYC concern"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA 0x2B46... controls BETIFY/Staking/Treasury/Distributor roles and can change rates/mint manager",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "No owner role needed; monitor hashes/roles; abort on change; Treasury value only 2.038 WCRO not counted"
+  },
+  {
+   "risk": "Token behavior: BETIFY/Betslip rebase 9dp, MMF/DAI/USDC transfer semantics, rounding/warmup timing",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Deployed-code fork executed full path; exact rebase/warmup/rounding verified; keep 1% slippage; standard token checks"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Attack.s.sol",
+  "broadcast/src/GambleFiAttackHelper.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/GambleFiFresh.t.sol",
+  "evidence/GambleFiHelperFork.t.sol",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/cronos_code_hashes.json",
+  "evidence/cronos_live_and_dossier_pin_raw.json",
+  "evidence/cronos_markets_and_lenders.json",
+  "evidence/cronos_pinned_block_header.json",
+  "evidence/cronos_value_holders.json",
+  "evidence/fork_test_output.log",
+  "evidence/helper_fork_test.log",
+  "evidence/prices.json",
+  "evidence/unverified_blockers.md",
+  "verdict.json"
+ ]
+}

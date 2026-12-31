@@ -1,0 +1,97 @@
+{
+ "purpose": "EX-300 Clawloan borrowAndExecute \u2014 live state and economics (Base/Arbitrum/Optimism)",
+ "pinned_blocks": {
+  "base": 77023903,
+  "base_hash": "0x966f4c49d4c583f6d382b810e1d3cd86ead96e4e25edcf4722c3758b0d35b45d",
+  "base_time_utc": "2026-12-30T01:45:56Z",
+  "arbitrum": 537911745,
+  "arbitrum_hash": "0x9a8191fab43eebc0188b8b50d4a2e99ca50d0b3b3ec40af5ce4e246f2f8d0d8d",
+  "arbitrum_time_utc": "2026-12-30T01:45:59Z",
+  "optimism": 161498192,
+  "optimism_hash": "0xc7223f73e2f252a1be53ba6430df9b79ead4c0be87437fdd2ecae42f2c6d43fe",
+  "optimism_time_utc": "2026-12-30T01:46:01Z"
+ },
+ "live_state_summary": {
+  "base_v2_pool": "0x3Dca46B18D3a49f36311fb7A9b444B6041241906",
+  "base_v2_usdc_balance": 0,
+  "base_v2_codehash": "0xd6a7426aa9ca3c32449210bdc9993c5d24f76a0b42b1a03deb3bbac4d427c7d2",
+  "base_v2_totalDeposits": 321756019,
+  "base_v2_totalBorrows": 13000000,
+  "base_v2_paused": false,
+  "base_v2_active_loans": [
+   6,
+   7
+  ],
+  "base_v1_pool": "0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09",
+  "base_v1_usdc_balance": 0,
+  "base_v1_codehash": "0xf23a211ed58b2cd60cc98aff7a284960432396af74a752eee7edb095a312a0c2",
+  "base_v1_active_loan_bot24_principal": 2100364,
+  "base_v1_paused": false,
+  "base_v2_clones": {
+   "0x8e27e22afbdba62cc4121cd5d052cc37276cadd5": 0,
+   "0xea515cf418232a19f5dbca4714b099d21d422ba0": 0
+  },
+  "arb_v2_pool": "0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09",
+  "arb_v2_usdc_balance": 0,
+  "arb_v2_codehash": "0x2251049910426c56a9a24571d6e078c61bf789d164bea976608134ea8c2cd547",
+  "arb_v2_totalDeposits": 21000000,
+  "arb_v2_totalBorrows": 9000000,
+  "arb_v2_paused": false,
+  "op_v2_pool": "0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09",
+  "op_v2_usdc_balance": 0,
+  "op_v2_codehash": "0x062deb25f994d10003254ea6040ff83b6082397864f405c0e563ce6d9ac520d9",
+  "op_v2_totalDeposits": 13000000,
+  "op_v2_totalBorrows": 11000000,
+  "op_v2_paused": false,
+  "operator_USDC": {
+   "base": 113778545,
+   "arb": 37998000,
+   "op": 48000000
+  },
+  "operator_allowance_to_v2": {
+   "base": 0,
+   "arb": 0,
+   "op": 0
+  },
+  "common_tokens_checked": {
+   "WETH": "0",
+   "USDT": "0",
+   "DAI": "0",
+   "USDbC": "0",
+   "cbBTC": "0",
+   "WBTC": "0"
+  }
+ },
+ "historical_reference_dossier": {
+  "base_feb4_tx": "0xd9f9fd65827335edabab473e688fe1ff1173d919efbae247aeb483ad0b98a879",
+  "profit_units": 1999998,
+  "base_nov16_tx": "0x0ed97d9b64441d0d6738763fcd5ddc5ca1d779a25b67f1da6d744148ddb20a86",
+  "arb_nov16_tx": "0x0bca838b9e56f91e9bb0b1e93afaffbb5aac0daab436dfb1ea8ea08ca196a7d5",
+  "op_nov16_tx": "0x1c19dd91173074b36c23bc1cde93d8e5077bb58cc27edc0c5ccd7880c5dab091",
+  "v1_base_profit_units": 2100364,
+  "note": "Historical receipts not re-queried (public archive RPC 403); dossier evidence files remain primary for history. Current codehash/fork test proves path live."
+ },
+ "live_executable_profit_usd_now": 0,
+ "max_profit_usd_now": 0,
+ "min_capital_usd": 0.01,
+ "gas_assumption_usd": {
+  "base_gas_price_wei": 6000000,
+  "estimated_gas": 500000,
+  "base_chain_gas_usd_approx": 0.0046,
+  "l1_data_fee_allowance_usd": 0.005,
+  "note": "Base gas price 6 gwei from lender_and_gas.json block 77066563; gas insignificant vs needed >= pool balance"
+ },
+ "flashloan_analysis": {
+  "atomic_flashloan": "unnecessary/impossible to create profit: borrowAndExecute already needs zero attacker capital because amount+fee is repaid from pool-sent funds; if attacker flashloans X USDC and deposits it into the empty pool then drains, attacker receives own X back minus 2 base units fee (loss).",
+  "balance_required_to_profit": "pool idle USDC > gas+fee; with 0 balance borrowAndExecute reverts InsufficientLiquidity (fork test).",
+  "lenders_available_but_irrelevant": {
+   "base_aave_v3_pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+   "base_aave_premium_bps": 5,
+   "base_aave_atoken_usdc_liquidity": 21075350754638,
+   "base_balancer_vault_usdc": 52177768182,
+   "arb_aave_atoken_usdc_liquidity": 21203096298926,
+   "op_aave_atoken_usdc_liquidity": 1677024791930
+  }
+ },
+ "verdict_blocker": "All 5 pools (Base V2+2 clones+V1, Arbitrum V2, Optimism V2) hold 0 USDC and 0 common ERC20s; remaining V2 totalBorrows 33 USDC are in expired loans whose operator has allowance 0 to pools, so liquidate reverts safeTransferFrom; V1 loan 2,100,364 is unrecoverable with no deadline/liquidation. No permissionless trigger can create pool deposits; requires a third-party lender/repayment."
+}

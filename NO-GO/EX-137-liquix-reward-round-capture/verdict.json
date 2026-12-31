@@ -1,0 +1,149 @@
+{
+  "ex_id": "EX-137",
+  "protocol": "LiquiX (RewardTracker)",
+  "chain": "Arbitrum One",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 536392870,
+  "state_checked_at": "2026-12-24T20:51:39Z",
+  "min_capital_usd": 343.01,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 Arbitrum Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD WETH (Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 zero-fee alternative)",
+  "flashloan_fee_usd": 0.1715,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.9,
+  "max_profit_usd": 1.9,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH (Ethereum mainnet) -> Arbitrum One Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth() payable; L1 gas ~$0.018, ~10-15 min, no protocol fee/min; ETH is native gas, wrap to WETH 1:1; fallback fast bridge/CEX (quote UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Arbitrum WETH.withdraw -> ArbSys precompile 0x0000000000000000000000000000000000000064 withdrawEth(address) selector 0x25e16063 -> ~6.4-day challenge -> Ethereum Outbox 0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840 executeTransaction(...); L1 claim ~$0.018; alternative exit WETH->USDC on Uniswap V3 fee-100 pool 0x6f38e884725a116C9C7fBF208e79FE8828a2595F (quote 1,970,907 USDC units) then bridge/CCTP/CEX (fallback quote UNVERIFIED).",
+  "private_mempool": "Arbitrum One has no public Flashbots-style mempool; txs ordered by central sequencer via https://arb1.arbitrum.io/rpc (or https://arb1-sequencer.arbitrum.io/rpc); no verified private relay available; mitigation atomic 5-call sequence, preflight, direct sequencer submission; exact command in broadcast/README.md.",
+  "siblings": [
+    {
+      "target": "Arbitrum RewardTracker proxy (EX-137 target)",
+      "chain": "Arbitrum",
+      "address": "0x8d6Fd7e2806D6FEb1B18394705b7CC28DcdB51f0",
+      "liquidity_or_cap": "RT WETH balance 0.001278579369099529 WETH; stale round 93; next WETH reward = 0 (no prior WETH payer in round)",
+      "estimated_extractable": "$1.90 net all-in own-capital/Balancer; $1.73 with Aave 5 bps flashloan",
+      "status": "LIVE, fork-proven at block 536385081"
+    },
+    {
+      "target": "Optimism RewardTracker proxy",
+      "chain": "Optimism",
+      "address": "0x3f28b47050A4B79E515fCfCE2af41744c42084Ae",
+      "liquidity_or_cap": "currentInfoIndex=55, lastCalculateTime=1728621079 (stale); round55 current WETH 49,918,638,368,366 / next 617,336,478,394,213; OP current 103,442,448,579,207,487 / next 918,469,957,911,304,855; RT balances WETH 0.0065189, OP 3.3163",
+      "estimated_extractable": "Immediate stale-advance diluted by existing next-round WETH/OP payers; after 3-day interval round56.current = 0.000617 WETH + 0.918 OP (<$2 at optimistic OP price) -> below $5",
+      "status": "LIVE stale at block 161272744 but not economically viable now; UNVERIFIED OP price"
+    },
+    {
+      "target": "Polygon RewardTracker proxy",
+      "chain": "Polygon",
+      "address": "0xb8C9f8Eef9324eE5E1ad713dBD27A82a37BC0E00",
+      "liquidity_or_cap": "currentInfoIndex=41, lastCalculateTime=1794812015 (stale 3,332,252s); all current pools 0 except USDC 1 micro-USDC; next pools all 0; RT balances WETH 0.05147, WBTC 35995 sats, LINK 0.024, WPOL 7.286 (unaccounted, not payable by getRewardInfo)",
+      "estimated_extractable": "1 micro-USDC max via stale-advance (~$0.000001)",
+      "status": "LIVE stale at block 99625823 but economically zero"
+    },
+    {
+      "target": "Other Arbitrum RewardProxyContract instances from creator scan",
+      "chain": "Arbitrum",
+      "address": "0x9f1dee41e189f0b4759b88e06e6cd7e45b88d6ee (idx 2, last 1698732120), 0x5c9b30d6a170291968d8d454048058a13b698882 (idx 3, last 1698733199), 0xe6957a5ca89e8af8d7b9a2e3180dd50e197b4123 (idx 0 uninitialized)",
+      "liquidity_or_cap": "legacy deployments; queryRewardInfo decode hit rate limits/long RPC calls",
+      "estimated_extractable": "UNVERIFIED; legacy/uninitialized siblings, not the target",
+      "status": "UNVERIFIED sibling scan"
+    }
+  ],
+  "blockers": [
+    "NO-GO economics: maximum all-in net now is ~$1.90 (gross exit quote 1,970,907 USDC units=$1.970907 minus ~$0.069 gas+bridge; Aave V3 5 bps net ~$1.73), below the $5 GO floor; capped by pre-existing RewardTracker WETH balance 1,278,579,369,099,529 wei (0.001278579369099529 WETH).",
+    "Not loopable: payTradingFee advances round 93->94, RT WETH balance becomes 0, round-94 current WETH=1 wei, userLastClaimIndex=94; repeat needs new 3-day interval and fresh fee funding.",
+    "Privileged owner EOA 0x03E443DD5932B559A994A20FB89DC68063A5b3CE retains upgradeLogicContract/withdrawTokens/withdrawETH; state can change before broadcast; preflight required.",
+    "Cross-chain repatriation via canonical Arbitrum Outbox 0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840 has ~6.4-day challenge period; fast bridge quotes UNVERIFIED (Relay 429 without key, Across 404); L1 data fee exact component UNVERIFIED (buffered $0.01).",
+    "Siblings checked: Optimism stale round 55 immediate capture is diluted by prior next-round WETH/OP fees and next-round capture ~0.000617 WETH+0.918 OP after 3-day wait (<$2); Polygon only 1 micro-USDC pool; other Arbitrum RewardProxy instances legacy/UNVERIFIED; no other >$5 target."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner EOA 0x03E4... upgrades implementation or changes state (owner privileged)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight getCurrentRewardTracker/codehash/round state immediately before tx; submit atomically; abort on any change."
+    },
+    {
+      "risk": "Smart contract: round 93 already advanced or another WETH fee payer dilutes/consumes opportunity",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight currentInfoIndex==93, WETH nextReward==0, RT balance unchanged; single atomic 5-call sequence submitted directly."
+    },
+    {
+      "risk": "Execution: top-up sent in step 4 but claimReward step 5 reverts, stranding 0.2225 WETH in RT",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Exact fork simulation, gas estimation, state checks; order calls with preflight; do not broadcast if any mismatch; no non-owner rescue exists."
+    },
+    {
+      "risk": "Market: WETH price drop / USDC exit slippage over WETH->USDC swap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use deep Uniswap V3 fee-100 WETH/USDC pool (quote 1,970,907 USDC units); tiny size has negligible impact."
+    },
+    {
+      "risk": "MEV/front-running: Arbitrum sequencer feed copycat sees pending payTradingFee and races",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Single atomic sequence; no public Flashbots-style relay verified for Arbitrum; submit to direct sequencer RPC; small profit limits incentive."
+    },
+    {
+      "risk": "Execution: RPC failure, wrong chain, nonce/order error, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Env-only PRIVATE_KEY, chain-id 42161 check, dry-run default, explicit CONFIRM_BROADCAST=YES, local fork simulation."
+    },
+    {
+      "risk": "Bridge: ETH->Arbitrum Inbox or ~6.4-day Outbox withdrawal delay / L1 gas spike / proxy admin upgrade",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use verified canonical Inbox 0x4Dbd...AB3f and Outbox 0x0B98...4840; buffer L1 gas; fallback fast bridge (quote UNVERIFIED)."
+    },
+    {
+      "risk": "Regulatory/legal: WETH/USDC trading or CEX fallback KYC/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "On-chain self-custody path; legal review if scaling or using CEX fallback."
+    },
+    {
+      "risk": "Counterparty/admin: proxy owner or protocol upgrade changes RewardTracker logic/token list",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight implementation equals 0x3b149..., owner unchanged; abort on change; act immediately."
+    },
+    {
+      "risk": "Token behavior: nonstandard token/fee-on-transfer or USDC blacklist on exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "WETH is canonical 18-decimal ERC20; verify balance deltas on fork; use direct wrap/unwrap or Uni V3; small USDC exit."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/LiquiXExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/LiquiXFork.t.sol",
+    "evidence/archive_pin_reads.json",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/decompiled_summary.md",
+    "evidence/fork_test.log",
+    "evidence/live_state.json",
+    "evidence/siblings_dupes.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

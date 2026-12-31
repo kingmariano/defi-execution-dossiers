@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-263",
+  "protocol": "Kyo Ag (Router.swap residual token sweep)",
+  "chain": "Robinhood Chain (chain id 4663) primary; HyperEVM/Soneium/Elysium/Monad/RISE siblings",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.02,
+  "max_profit_usd": 0.0049,
+  "min_capital_usd": 0.52,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 floor decisively: fresh live gross $0.053455 at deepest DexScreener pools (optimistic max-pool upper bound $0.079249); sweep gas 440,474 @20,090,000 wei = $0.013633; 4 sells ~800k gas = $0.024761; on-chain net $0.015025 deep / $0.040819 max before bridge.",
+    "All-in from Ethereum treasury negative at deep marks: Across 0.00033 ETH in -> 0.000325393 ETH (fee 0.000004607 ETH) + L1 gas 0.000010733 ETH; 0.000338 ETH out -> 0.000330022 ETH (fee 0.000007978 ETH); spent $0.5249, returned ~$0.5041, net -$0.0209 (max optimistic $0.0049).",
+    "Token exit unverified/high risk: 3 of 8 tokens have no DEX pair (value $0); priced tokens are thin spam impersonators ($8.62/$5.68/$6.2 alt pools; $376k/$1.19M/$1.33M deep pools) and may be honeypots/unsellable; if unsellable realizable value is $0.",
+    "No loop/time-accrual: 8 residual balances unchanged from dossier pin 147908327 (Dec 27) to 149511764 (Dec 30); 13 post-pin incoming stock-token flows all have current balance 0; no observed stream or rate to reach $5.",
+    "Sibling chains non-viable: HyperEVM 1 LILLY $0.000417 vs gas $0.001085 (net -$0.000667); Soneium RSNC transfer reverts Non-transferable and legacy2 ETH dust 379,335,133,903 wei < gas; Elysium/Monad/RISE zero native ETH."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

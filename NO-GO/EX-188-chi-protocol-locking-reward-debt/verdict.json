@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-188",
+  "protocol": "Chi Protocol",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26702442,
+  "state_checked_at": "2026-12-24T19:53:23Z",
+  "min_capital_usd": 40.95,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none feasible atomically \u2014 LockingManager epoch lock prevents same-tx principal unwind; Aave V3 (aWETH 372,886.56 WETH, 5 bps), Balancer V2 (1,231.02 WETH, 0 fee), Morpho Blue (23,854.49 WETH, 0 fee), UniV3 USDC/WETH (31,488.29 WETH, 5 bps) exist but immediate CHI sale 0.0023487 WETH is only 9.09% of 0.0258419 WETH principal (shortfall ~0.0235 WETH); non-atomic own capital 0.02584185 ETH + gas used",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.27,
+  "max_profit_usd": 2.27,
+  "maturity_days": 0.1,
+  "maturity_date": "2026-12-24T22:20:02Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None \u2014 Ethereum mainnet chain id 1 is the treasury chain. Fund attacker EOA directly with native ETH from treasury: 0.025841850639620465 ETH principal + ~0.000815511 ETH gas = 0.026657362 ETH (~$40.95 at Chainlink ETH $1536.23515743); gas token is ETH; no bridge/L1 data fee.",
+  "bridge_route_chain_to_eth": "None \u2014 all proceeds are native ETH on Ethereum mainnet via Uniswap V2 swapExactTokensForETH and removeLiquidityETH; WETH dust unwrapped via WETH.withdraw; no bridge; 0.3% V2 fee/price impact included in 0.002348728954622431 WETH sale quote.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED or MEV Blocker https://rpc.mevblocker.io (keyless public private RPCs accepting eth_sendRawTransaction); alternatives bloXroute/Merkle/Titan require auth. Phase1 is a single atomic ChiAttacker contract-creation tx; submit via RPC_URL=REDACTED ./run.sh --broadcast-phase1; phase2 via private RPC too. Copycat draining SM CHI first makes constructor revert on claim>=99% check (gas loss only); unwind() onlyOwner.",
+  "siblings": [
+    "LP_USC_ETH staking pool (primary): SM 0x1402452D1FF1066AcB48Aa2d5E4c0Ca81a8a6B16, stLP 0x044bCdf7deA1a825B7be24573b738462a4FE9D3f, LM 0x06Ad9F7DCF8DB10B1a39168e32ace2425a1F88aE \u2014 ONLY pool with setLockingManager (event block 21365180); extractable capped at 658,488.986 CHI -> $3.6082 gross / $2.2737 net",
+    "LP_CHI_ETH staking pool (sibling ruled out): stLP 0x8f3871fD26Ac117f6E3D55E5f98E627Ca5d5e581, LockingManager 0x371a13Db03e929944AD61530F5bfc7a86cF98ff5; R=23045189480222046281324784098 but StakingManager lockingManager for LP_CHI is address(0); full SetLockingManager history has only LP_USC event; fork negative control locking stLP_CHI in 0x371a -> SM effective balance 0, claim 0",
+    "Other LockingManagers 0x96F3258e9c15EA33C82cd062220634df7Fb096B1 (lockToken 0xa90f..., CHI balance 0), 0x371a (R=0, CHI=0), implementations 0x40C5/F602/da86/b976 \u2014 no funded CHI exploitable path",
+    "LockingManager 0x06Ad lock-reward side channel: 20,000 CHI funded, rewardsPerEpoch 10,000e18; lockPeriod=1 reward share yields at most ~10,000 CHI (~$0.02-0.05) only if held past endEpoch to epoch 748; <=20,000 CHI total (~$0.11) cannot bridge $5 gap",
+    "Other Chi surfaces (ArbitrageV5/legacy Arbitrage V1-V4, ReserveHolder V1/V2, stUSC/wstUSC, ChiStaking/LPStaking/ChiVesting) cannot receive StakingManager over-credit; no additional extraction from this bug",
+    "Duplicate/overlap check: pocs/INDEX.csv, extractables/, prior EX-01..EX-83 reports \u2014 only EX-188 for Chi Protocol; no overlap; EX-77 mentions unrelated StakingManager"
+  ],
+  "blockers": [
+    "Decisive profit ceiling below $5: maximum realizable gross is draining 100% of StakingManager CHI (658,488.986109544001879107) sold into the sole live Uniswap V2 CHI/WETH exit (reserves 25,437,950.024317871761155827 CHI / 0.093355003807269029 WETH): 0.002348728954622431 WETH = $3.6082 at Chainlink ETH $1536.23515743 \u2014 below $5 even at zero gas; net after atomic 8,105,665 gas at pinned base fee 0.100610014 gwei (+10 wei priority) = 0.000815511 ETH ($1.2528) => $2.2737 now.",
+    "Atomic flashloan impossible and non-atomic epoch lock: LockingManager.lock(amount,1) sets endEpoch=currentEpoch+1 and withdraw requires block.timestamp-derived epoch>=endEpoch, so locked principal cannot unwind same tx; immediate CHI sale is only 0.0023487 WETH (9.09% of 0.0258419 WETH principal; shortfall ~0.0235 WETH vs Aave 5 bps repayment 0.0258548 WETH). Best funding is own 0.026657362 ETH ($40.95) capital locked until epoch 747 boundary 2026-12-24T22:20:02Z (2h26m39s at pin; <=24h to daily boundary).",
+    "No loop/second exit: after one claim only 220,147 wei CHI remains in StakingManager; Uniswap V3 CHI/WETH 1% pool 0xdCb075EDa5F7203018668B9413d06a5b6dBA0466 has liquidity=0 with 13 wei WETH + 2.6e-5 CHI dust; CoinGecko tickers empty; LP_CHI_ETH high-R pool not wired to StakingManager (fork negative control claim=0); owner/admin can pause/upgrade."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: StakingManager/LockingManager upgraded, paused, or reward state changed",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight + ChiAttacker constructor check EIP-1967 impls, getIsPaused, R exact, SM CHI >=600k, SM LP coverage, pair token order; abort on mismatch; Safe 3/8 admin can still act"
+    },
+    {
+      "risk": "Smart contract: copycat drains SM CHI first or hidden guard",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic constructor requires claim >=99% of chiSm else whole tx reverts; only gas lost; no persisted lock on revert"
+    },
+    {
+      "risk": "Market/liquidity: CHI/WETH exit value or depth falls; gross already $3.61",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live V2 reserve/quote reading; max gross $3.6082 at pin; no V3/CEX exit; decisive sub-$5 cap; skip if state changes"
+    },
+    {
+      "risk": "Execution: gas spike/base fee >0.2904 gwei turns net negative or RPC failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Read base fee in preflight; atomic path 8,105,665 gas; breakeven 0.2904 gwei; latest 0.255 gwei gives ~$0.43 net; retry/abort; private RPC"
+    },
+    {
+      "risk": "MEV/front-running: sandwich on USC/CHI swaps, public mempool ordering",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Phase1 atomic deployment; Flashbots Protect/MEV Blocker private RPC for both phases; no approvals split; copycat revert loses gas only"
+    },
+    {
+      "risk": "Bridge/cross-chain: none (Ethereum mainnet treasury) but mainnet liveness",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; fund with mainnet ETH; unwrap WETH locally; all proceeds native ETH mainnet"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorised value extraction, token classification, sanctions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "NO-GO package; do not execute; lawful jurisdiction/self-custody; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: Safe 3/8 ProxyAdmin can patch/pause mid-lock",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Impl checks each phase; abort if changed; locked stLP onlyOwner unwind retry; worst case principal stuck until fix (~$40.95)"
+    },
+    {
+      "risk": "Token behaviour: CHI/USC ERC20 transfer semantics/fee/hooks",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified fork swap/transfer/lock/unstake exact amounts; no fee-on-transfer/rebase observed; codehash checked"
+    },
+    {
+      "risk": "Liquidity/lock: principal locked 2.44h at pin (<=24h to daily epoch boundary); boundary missed extends wait",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Phase1 emits nextEpochStart; Phase2 requires epoch>=endEpoch; retry after boundary; capital $40.95 << $500"
+    },
+    {
+      "risk": "Worst-case loss: gas + failed tx + protocol pause/price collapse during locked period",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic phase1 failure loses only gas (~$1.25 at pin); after lock max exposure ~$40.95 principal for 2.44h (<=24h) plus gas; phase2 recovers LP if protocol live"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ChiExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/block_headers.json",
+    "evidence/block_pin_raw.json",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_atomic_contract_test.log",
+    "evidence/broadcast_preflight.log",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_evidence.json",
+    "evidence/fresh_fork_test.log",
+    "evidence/fresh_fork_test.sol",
+    "evidence/live_state_raw.json",
+    "evidence/siblings.json",
+    "evidence/source_excerpts.md",
+    "verdict.json"
+  ]
+}

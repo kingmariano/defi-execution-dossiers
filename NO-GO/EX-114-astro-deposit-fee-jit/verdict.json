@@ -1,0 +1,155 @@
+{
+  "ex_id": "EX-114",
+  "protocol": "Astro",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145880000,
+  "state_checked_at": "2026-12-24T19:48:15Z",
+  "min_capital_usd": 490.98,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Morpho Blue 0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010 (0% fee, 63,714,271.42 USDG idle; fork-tested 60,000,000 USDG borrow/repay exact) — atomic USDG flashloan is feasible on-chain but cannot fund this exploit: shares must be held across a later victim deposit tx; non-atomic capital required",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 2.96,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay /quote/v2: 0.33 ETH ($508.87) -> 507.883693 USDG on chain 4663 in ~1s, fee 0.197% ($1.00); native ETH also bridgeable. Fallback LI.FI/Across (LI.FI HTTP 429 at collection) or Uniswap v3 WETH/USDG pool 0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca (~$8.3M, 0.01% fee) after bridging ETH.",
+  "bridge_route_chain_to_eth": "Relay /quote/v2: 500 USDG -> 0.323357992481439221 ETH (~$498.63) in ~4s, fee 0.272% ($1.36). Fallback USDG->WETH on Uniswap v3 pool 0x52e65B... then Relay/LI.FI/Across; no lock. Round-trip cost ~$2.31 at $490.",
+  "private_mempool": "No Flashbots Protect/MEV Blocker/builder private relay verified on Robinhood Chain (Arbitrum Nitro sequencer); no private mempool route known. Direct sequencer/private RPC if available, pre-sign, same-block transfer bypass; copycat risk UNVERIFIED/unmitigated.",
+  "siblings": [
+    {
+      "target": "Current BankrollVault 0x58D2f2D46af20C357885d540A9c02fDD791Ee1CF",
+      "chain": "Robinhood Chain",
+      "address": "0x58D2f2D46af20C357885d540A9c02fDD791Ee1CF",
+      "liquidity_or_cap": "442.899658 USDG NAV; maxDeposit 1,000,000 USDG",
+      "estimated_extractable": "$0 now; conditional net max $2.96 under $500 budget (A=498,B=1M)",
+      "status": "live, dormant 63.24d, 0 logs since dossier pin, no victim",
+      "evidence": "evidence/fresh_state_raw.json; evidence/calculations.json"
+    },
+    {
+      "target": "Legacy vault 0x74D2F9332d6C2a39B13A719e942EAbAD947fA555",
+      "chain": "Robinhood Chain",
+      "address": "0x74D2F9332d6C2a39B13A719e942EAbAD947fA555",
+      "liquidity_or_cap": "0 totalAssets/0 supply; 2.7266 USDG = player balances",
+      "estimated_extractable": "$0",
+      "status": "no surplus",
+      "evidence": "evidence/fresh_state_raw.json legacy_vault_calls"
+    },
+    {
+      "target": "Legacy vaults 0xC0B9...,0x3625...,0x651a...",
+      "chain": "Robinhood Chain",
+      "address": "see evidence/fresh_state_raw.json",
+      "liquidity_or_cap": "0 USDG",
+      "estimated_extractable": "$0",
+      "status": "empty",
+      "evidence": "evidence/fresh_state_raw.json"
+    },
+    {
+      "target": "Astros (Sui)",
+      "chain": "Sui",
+      "address": "different packages",
+      "liquidity_or_cap": "n/a",
+      "estimated_extractable": "$0",
+      "status": "unrelated protocol/name; no code overlap",
+      "evidence": "research/campaigns/remaining-defi-categories/addresses/astros.json"
+    }
+  ],
+  "blockers": [
+    "No trigger: vault/game logs 0 since dossier pin 144,923,656 through fresh pin 145,880,000; CrashGame round 4497 COMMITTED with 0 players since 1792680923 (63.24d). No external victim deposit exists or can be manufactured (self-deposit control loses -4.702003 USDG at A=490).",
+    "Sub-threshold economics under $500 budget: A=490/B=10k fork profit only +4.341182 USDG; max case A=498/B=1,000,000 gives +5.318380 gross but ~$2.35 bridge round-trip + ~$0.01 gas => net ~+$2.96, below $5 floor.",
+    "Dossier profits +$90.07 (A=10k,B=10k), +$172.40 (A=100k,B=10k), +$1,811.71 (A=1M,B=100k) require 20x-2000x the $500 budget and omit bridge fees; dossier USDG address is a 39-hex typo and vault.operator differs from AC operator.",
+    "Atomic Morpho 0-fee USDG flashloan (63.7M USDG idle, fork-proven) is feasible but cannot fund exploit because shares must be held across a later victim deposit transaction; owned capital required.",
+    "What would flip verdict: an actual large victim USDG deposit (or much larger capital budget >$500) plus explicit acceptance of bridge/MEV risk; even then current under-budget net <$5."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: vault/game bytecode unverified, admin upgrade/pause/fee change before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Recheck codehash/size at fresh pin, fork PoC, owner/operator checks; abort on code/asset change"
+    },
+    {
+      "risk": "Smart contract: hidden guard or game settlement changes NAV while holding shares",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use same-block share-transfer bypass; monitor; limit holding window"
+    },
+    {
+      "risk": "Market: USDG depeg or Uniswap/bridge slippage on entry/exit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pool 0x52e65B has $8.3M TVL; quote via Relay/LI.FI; small size"
+    },
+    {
+      "risk": "Execution: RPC/sequencer failure, nonce, key handling, wrong chain",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run script; chain-id 4663 check; keys only from env; private RPC"
+    },
+    {
+      "risk": "MEV/front-running: copycat sees victim/attacker deposit and front-runs fee capture",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Same-block bundle/pre-signed direct sequencer; no verified private mempool on chain 4663"
+    },
+    {
+      "risk": "Bridge: Relay/LI.FI/Across failure, delay, wrapped-asset or fee loss",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Quote fallback and DEX pool fallback; limit to budget; verify receipt"
+    },
+    {
+      "risk": "Regulatory/legal: USDG issuer freeze/blacklist, sanctions/KYC, tax reporting",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Compliant self-custody; check token status; avoid large exposure"
+    },
+    {
+      "risk": "Counterparty/admin: owner/operator keys, AccessController role, upgradeability",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify attacker non-privileged; no admin path used; monitor upgrades"
+    },
+    {
+      "risk": "Token behavior: USDG proxy 6 decimals / pause / blacklist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read live asset()/decimals(); exact raw amounts; abort on proxy change"
+    },
+    {
+      "risk": "Trigger/timing: no victim ever deposits; dormant game persists",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; NO-GO; re-evaluate only on observed large external deposit"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/AstroConditional.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/AstroFresh.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/code_raw.json",
+    "evidence/fork_fresh_astro.log",
+    "evidence/fresh_state_raw.json",
+    "evidence/logs_since_dossier_pin.json",
+    "evidence/morpho_and_pool_raw.json",
+    "evidence/prices.json",
+    "evidence/reconciliation.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

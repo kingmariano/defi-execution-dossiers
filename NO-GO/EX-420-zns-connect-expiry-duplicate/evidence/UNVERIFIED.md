@@ -1,0 +1,9 @@
+# UNVERIFIED / caveats — EX-420
+
+- **Live Element bid/offers**: Element collection page rendered (Firecrawl + raw SSR) shows floor listing 0.002 ETH, 0.2% listed, 2,306 owners, 3,489 items, 24h volume/sales and total volume "-". Element requires an API key for its GraphQL offers endpoint; individual token 3085 asset page SSR returned Apollo `asset=null`. No live bid/offer for `j/t/h/7.boss` was observable; a private OTC buyer could exist but is UNVERIFIED and not counted.
+- **OpenSea**: public collection URL `zns-connect-base` returned HTTP 404; env OPENSEA_API_KEY was rejected as invalid (401). Docs list Element only for Base .boss.
+- **Other chains**: BSC and Polygon active registries were live-read (same code logic, open, different TLD/pricing); the remaining ~18 readable chains from the prior address recon map were not individually re-queried live in this wave. No demand/marketplace evidence found for any, and the Base no-exit blocker applies generally.
+- **Exact future Base block timestamps at 2027-02-21..24**: current Base blocks average 4.83 blocks/sec with repeated timestamps (5 blocks per second in sampled windows), so the exact integer timestamp is highly likely to occur in ~5 blocks; exact future block schedule is UNVERIFIED.
+- **Bridge quote/minimum**: canonical Base ETH deposit route is known; exact live Relay/LI.FI quote and current L1 gas not captured (needed amount ~$3 dust; bridge cost exceeds any modeled profit).
+- **Gas at execution**: measured 466,736 gas for single registerDomains; Base gas price 0.007502774 gwei at pin; L1 data fee upper bound read; exact 2027 gas UNVERIFIED but negligible (<$0.05).
+- **Element fee**: assumed 2% Element Base fee (from public Element docs/marketplace comparison) + 5% on-chain royalty (SSR royalty=500); exact fee schedule at sale time UNVERIFIED. Even with 0% fees, single-name floor net is ~$0.38 and four names ~$1.53 < $5.

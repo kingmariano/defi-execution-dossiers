@@ -1,0 +1,56 @@
+{
+ "negative_controls": [
+  {
+   "test": "live approval scan all 43,889 Approval logs -> 1,554 pairs",
+   "result": "25 allowances >0, 895 owner-token balances >0, 0 pairs with both >0 at pin 26806432",
+   "meaning": "Finding 1 current extractable = $0"
+  },
+  {
+   "test": "historical redirect simulation block 26783798",
+   "result": "reverted=false, 12 events; reproduces dossier proof at historical block",
+   "meaning": "bug is real but historical victim state no longer live"
+  },
+  {
+   "test": "proxy actionType=2 selector 0x07c1f9ed on all 25 proxies",
+   "result": "only D747 produces events/transfers (4 events/1 transfer, gas 113190); 5 other proxies return no-op fallback (gas ~2.1-2.3k, 0 events); rest revert",
+   "meaning": "no sibling proxy has the wrap sweep"
+  },
+  {
+   "test": "0x036F legacy proxy selector 0x07c1f9ed simulation",
+   "result": "no-op (0 events/0 transfers, gas 2341)",
+   "meaning": "legacy 611.76 VET not drainable via this path"
+  },
+  {
+   "test": "0xeb7a VTHO holder withdraw(1) simulation from attacker",
+   "result": "reverted vmError execution reverted, error selector 0xbcc7b31a (insufficient balance/allowance)",
+   "meaning": "no trivial public withdraw"
+  },
+  {
+   "test": "D747 ERC20 balances all 70 approval tokens + known tokens",
+   "result": "only 1-2 wei of 3 spam tokens (0x67fd..., 0xb082..., 0xb9c1...) -> realizable $0",
+   "meaning": "no hidden token residual"
+  }
+ ],
+ "dossier_reconciliation": [
+  {
+   "claim": "D747 native balance 0.04 VET at block 26788592",
+   "fresh": "0.03 VET at 26806432; no VET->BVET event in range; cause UNVERIFIED",
+   "verdict": "dossier stale by 0.01 VET"
+  },
+  {
+   "claim": "actionType=2 gross ~0.03984 BVET ~$0.000169",
+   "fresh": "0.02988 BVET = $0.0001212 gross; gas 1.1319 VTHO = $0.0004140 => net -$0.0002927",
+   "verdict": "dossier omitted gas; net is negative"
+  },
+  {
+   "claim": "all 26 live allowances holders zero balance",
+   "fresh": "25 live allowances at pin; all zero balance; 1,554 pairs checked from 43,889 logs",
+   "verdict": "confirmed, counts updated (25 vs 26)"
+  },
+  {
+   "claim": "legacy 0x036F holds ~2245 VET",
+   "fresh": "611.763983694916296439 VET at pin (-~1633.5 VET); 2 owner-origin events txOrigin 0xe7c0... in range; no permissionless path found",
+   "verdict": "changed by owner/other actions; UNVERIFIED cause; upper bound all 25 proxies 624.05 VET = $2.53 < $5"
+  }
+ ]
+}

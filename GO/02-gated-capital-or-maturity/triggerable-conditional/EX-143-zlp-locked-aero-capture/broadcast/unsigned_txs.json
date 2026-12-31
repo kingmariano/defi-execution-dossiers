@@ -1,0 +1,47 @@
+{
+  "chainId": 8453,
+  "network": "Base",
+  "note": "Unsigned templates only. Run PHASE=deposit, wait for the 4h unlock stream, PHASE=compound, wait 6-7h profit vest, then PHASE=withdraw. Foundry script reads PRIVATE_KEY/RPC_URL from env and broadcasts only with CONFIRM_BROADCAST=YES.",
+  "transactions": [
+    {
+      "phase": "deposit",
+      "step": 1,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "valueWei": "0",
+      "data": "0x095ea7b3000000000000000000000000a6145ff995fcaf6112d053255bf8b3f278750fec000000000000000000000000000000000000000000000000000000001daee080",
+      "function": "approve(address,uint256)",
+      "notes": "Approve exactly 498,000,000 micro-USDC (498 USDC) to V5."
+    },
+    {
+      "phase": "deposit",
+      "step": 2,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0xA6145ff995FCaf6112D053255Bf8B3F278750FEC",
+      "valueWei": "0",
+      "data": "0xc55d16e2000000000000000000000000000000000000000000000000000000001daee0800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000beef",
+      "function": "depositUsdc(uint256,uint256,address)",
+      "notes": "Deposit 498 USDC, minSharesOut=0, receiver=sender. At pin 74775352 this mints 277,470,266,183,902,... shares (see dry-run Result event)."
+    },
+    {
+      "phase": "compound",
+      "step": 1,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0xA6145ff995FCaf6112D053255Bf8B3F278750FEC",
+      "valueWei": "0",
+      "data": "0x3a280094",
+      "function": "compoundAero()",
+      "notes": "Permissionless. Run after the post-deposit unlock stream completes (~3.75-4h); dry-run until aeroSpent is near 42.76 AERO. Set MIN_AERO_OUT_WEI=40000000000000000000 for a strict guard."
+    },
+    {
+      "phase": "withdraw",
+      "step": 1,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0xA6145ff995FCaf6112D053255Bf8B3F278750FEC",
+      "valueWei": "0",
+      "data": "0x807bb47d<shares:uint256><minUsdcOut:uint256><receiver:address>",
+      "function": "withdrawUsdc(uint256,uint256,address)",
+      "notes": "Wait >=6h after compound for the 6h linear profit vest (UNLOCK_DURATION=21600s), then withdraw all shares. shares is runtime V5.balanceOf(sender); minUsdcOut from MIN_USDC_OUT env (example 0)."
+    }
+  ]
+}

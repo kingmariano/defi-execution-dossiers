@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-289",
+  "pin_block": 37384070,
+  "atomic_flashloan_of_required_asset": {
+    "required_asset": "PED (no principal needed for harvest; stake position is non-transferable state)",
+    "status": "impossible",
+    "provider_checks": {
+      "AaveV3_Scroll_Pool_0x11fCfe756c05AD438e312a7fd934381537D3cFfe": {"code_size": 1933, "FLASHLOAN_PREMIUM_TOTAL": 5, "PED_getReserveData": "all-zero configuration/id=0 and aToken address 0 — PED is not a listed reserve; cannot flashloan PED"},
+      "BalancerV2_canonical_0xBA12222222228d8Ba445958a75a0704d566BF2C8": {"code_size": 1456, "flashLoanFeePercentage_call": "empty/non-decodable (not a usable Balancer Vault at address on Scroll)", "PED_balance_raw": 0},
+      "MorphoBlue_canonical_0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": {"code_size": 0},
+      "UniswapV3_factory_canonical_0x1F98431c8aD98523631AE4a59f267346ea31F984": {"code_size": 2109, "note": "factory address has code but no PED liquidity path; only external PED market is iZiSwap pool 0x47ED... with $4.82 USDT and zero active liquidity"}
+    },
+    "reason": "Even if PED were flash-borrowable, borrower must have a nonzero userInfo[1][borrower].amount; deposit/withdraw revert 'Farm: not start yet' (tokenPerBlock=0). flashLoan cannot create historical stake. Repayment from exit is moot."
+  },
+  "acquisition_only_flashloan": {"status": "impossible", "reason": "No on-chain market/transfer for a farm stake position; farm userInfo is keyed to address and non-transferable; vault shares are not farm userInfo and deposit/withdraw gated to farm."},
+  "lp_receipt_pt_token_flashloan": {"status": "not applicable", "reason": "No LP/receipt/PT token represents pool-1 stake; getUserInfo is internal accounting."},
+  "flashloan_plus_collateralized_loop": {"status": "impossible", "reason": "No borrowable stake/collateral market; cannot acquire or loop existing staker userInfo."},
+  "cross_chain_non_atomic_variant": {"status": "impossible/not valid", "reason": "Could only pay an existing staker off-chain to harvest; requires victim cooperation/private key, not permissionless, and realizable exit <= $4.817651 USDT."},
+  "final_determination": "impossible",
+  "flashloan_feasible": false,
+  "flashloan_provider": "none — no PED reserve on Aave V3 Scroll (premium 5 bps but reserve absent); PED balance 0 in canonical Balancer address; no Morpho; stake position non-transferable and fresh deposits disabled",
+  "flashloan_fee_usd": 0
+}

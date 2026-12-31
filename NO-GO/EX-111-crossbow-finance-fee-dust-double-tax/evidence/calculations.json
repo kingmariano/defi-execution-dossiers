@@ -1,0 +1,72 @@
+{
+ "prices": {
+  "cbBTC_usd_from_feed": 48360.0,
+  "note": "feed 0x0009cD... latestRoundData used in fork test; exact feed answer in fork log; vault API dustUsd and position values below"
+ },
+ "bug_formula": {
+  "r": 0.2,
+  "r_bps": 2000,
+  "fee_on_profit_P": "F = r*P = 0.20P",
+  "taxedUSD_delta_on_in_kind": "P + F = 1.2P (should be P)",
+  "future_fee_undercharge": "r*F = r^2*P = 0.04P",
+  "net_gain_to_vault_owner": "0.04P minus gas (requires P>0 and dust>=F at exit, plus later outbound to realize omitted fee base)",
+  "P_needed_for_5usd": "P >= 5/0.04 = $125; fee paid F=$25 and dust>=25 USD required; capital+strategy must actually earn $125 profit"
+ },
+ "live_state": {
+  "vaults_total": 52,
+  "code_hash_unchanged": "0x20724833ce29ab749e310e36796efe767367a195ef526b931246073c0bef98fc",
+  "active_open_vaults": {
+   "0xb3a6416e1d673547c8eBBeA4803B39078632cdf1": {
+    "contributed_usd": 2517.3960113185,
+    "withdrawn_usd": 1509.1734584260132,
+    "live_position_value_usd_fork": 633.6291309017261,
+    "api_value_usd": 686.14,
+    "api_net_usd": -322.08,
+    "status": "earning"
+   },
+   "0x7a676ec6efca8fd39e5614636d36f7acd4da4f70": {
+    "contributed_usd": 299.973,
+    "withdrawn_usd": 0,
+    "api_value_usd": 278.46,
+    "api_net_usd": -21.51,
+    "status": "planting"
+   },
+   "0x46659a04c43b046463313841f8a590fcfd2f1c18": {
+    "contributed_usd": 99.98981,
+    "withdrawn_usd": 0,
+    "api_value_usd": 73.45,
+    "api_net_usd": -26.54,
+    "status": "earning"
+   }
+  },
+  "closed_vaults_with_historical_positive_net": [
+   "0x3a4D9A7a3b1EeC31d078Bd1a68A55172DDF9e6f7",
+   "0x28753257d4Daf6f440be5DDF155447f7dE93b41f",
+   "0x33B7f464605ea66786D4E9132b574D49f8F70a54",
+   "0x258Af9a5320d2A63bc2e21c9977f64530Fa1a58a",
+   "0x0f271D8E8D6067103e2D6E8D40Ee5483D5D820db",
+   "0x0daA9E5CBEb6830460286a8953943D38067aBdCB",
+   "0xB720B2062b001373D1686a93F294107a1393eBf5"
+  ],
+  "closed_vaults_note": "All 7 have valueUsd=0, positions=0, dust=0, status suspended; on-chain withdrawn-contributed-taxed <= 0 (profit already realised and taxed).",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_now_usd": 0.0
+ },
+ "min_capital_for_5usd_bug_benefit": {
+  "requires_profit_P_usd": 125.0,
+  "requires_dust_at_exit_usd": 25.0,
+  "strategy_capital_required": "at least the capital needed to earn $125 profit (market/strategy dependent; live vaults show >$2,500 capital lost $322)",
+  "fits_500_budget": "NO for guaranteed $5 net: you would need to turn <=$500 into >=$125 profit (>=25% return) and post $25 dust; not a protocol-extraction path and not guaranteed."
+ },
+ "gas_and_bridge_costs": {
+  "l2_base_fee_wei": 20046000,
+  "l2_base_fee_gwei": 0.020046,
+  "gas_units_fork_test_fee_path": 1764262,
+  "l2_gas_cost_eth": 3.5366396052e-05,
+  "l2_gas_cost_usd_at_eth_1540_6": 0.054485469757711194,
+  "l1_data_fee": "UNVERIFIED exact; Arbitrum L2 calldata ~2-4 kB at Ethereum blob/gas prices, typically <$0.10 at low activity; add ~$0.02-0.10",
+  "bridge_eth_to_robinhood": "canonical Arbitrum deposit ~10 min, L1 gas cost only; fast intents seconds with fee",
+  "bridge_robinhood_to_eth": "canonical ~7-day challenge + L1 claim; fast intents seconds-minutes with fee",
+  "note": "gas/bridge sub-$1 and do not change NO-GO; no profit to repatriate"
+ }
+}

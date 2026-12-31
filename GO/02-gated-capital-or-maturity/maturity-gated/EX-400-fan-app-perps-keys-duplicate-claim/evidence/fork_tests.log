@@ -1,0 +1,204 @@
+=== KeysProbe2 day0/day52 direct claim calibration ===
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 497.20ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/KeysProbe2.t.sol:33:19:
+   |
+33 |     function _run(string memory tag, address creator, address[] memory subs, uint256 copies) internal {
+   |                   ^^^^^^^^^^^^^^^^^
+
+
+Ran 6 tests for test/KeysProbe2.t.sol:KeysProbe2
+[PASS] test_day0_6159_N86() (gas: 2359922)
+Logs:
+  buyCallGas: 325825
+  claimCallGas: 1743851
+  totalGas: 2139926
+  netPreGas: 543373049645312
+  netAfterGas: 329380449645312
+  listLen: 89
+  copies: 86
+
+[PASS] test_day0_dc6b_N148() (gas: 3428179)
+Logs:
+  buyCallGas: 331362
+  claimCallGas: 2781897
+  totalGas: 3199509
+  netPreGas: 8303213675213637
+  netAfterGas: 7983262775213637
+  listLen: 153
+  copies: 148
+
+[PASS] test_day52_3905_N151() (gas: 3407986)
+Logs:
+  buyCallGas: 319998
+  claimCallGas: 2761964
+  totalGas: 3168212
+  netPreGas: 5352735238095160
+  netAfterGas: 5035914038095160
+  listLen: 153
+  copies: 151
+
+[PASS] test_day52_4a96_N150() (gas: 3435147)
+Logs:
+  buyCallGas: 326301
+  claimCallGas: 2776219
+  totalGas: 3188770
+  netPreGas: 7951428776978306
+  netAfterGas: 7632551776978306
+  listLen: 153
+  copies: 150
+
+[PASS] test_day52_dc6b_N1() (gas: 849231)
+Logs:
+  buyCallGas: 331362
+  claimCallGas: 303596
+  totalGas: 684458
+  netPreGas: 9666000000000000
+  netAfterGas: 9597554200000000
+  listLen: 6
+  copies: 1
+
+[PASS] test_day52_f9725_N149() (gas: 3469116)
+Logs:
+  buyCallGas: 334415
+  claimCallGas: 2793461
+  totalGas: 3214126
+  netPreGas: 10495665445462013
+  netAfterGas: 10174252845462013
+  listLen: 153
+  copies: 149
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 34.38ms (112.32ms CPU time)
+
+Ran 1 test suite in 38.49ms (34.38ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+
+=== KeysProbe3 max atomic-range direct claim calibration ===
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 295.92ms
+Compiler run successful!
+
+Ran 3 tests for test/KeysProbe3.t.sol:KeysProbe3
+[PASS] test_d52_3905_N155() (gas: 3469735)
+Logs:
+  claimCallGas: 2826138
+  totalGas: 3233386
+  netAfterGas: 5054047619739201
+  listLen: 157
+  copies: 155
+
+[PASS] test_d52_4a96_N153() (gas: 3480368)
+Logs:
+  claimCallGas: 2824357
+  totalGas: 3237658
+  netAfterGas: 7838854830372385
+  listLen: 156
+  copies: 153
+
+[PASS] test_d52_f9725_N153() (gas: 3530846)
+Logs:
+  claimCallGas: 2857634
+  totalGas: 3279299
+  netAfterGas: 10635010348962618
+  listLen: 157
+  copies: 153
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 44.32ms (91.12ms CPU time)
+
+Ran 1 test suite in 47.00ms (44.32ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+
+=== ExecutorProbe atomic executor gas calibration (block gas limit 3,000,000) ===
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 311.05ms
+Compiler run successful!
+
+Ran 4 tests for test/ExecutorProbe.t.sol:ExecutorProbe
+[PASS] test_n100() (gas: 2990031)
+Logs:
+  callGas: 2628059
+  netPreGas: 5495042105263077
+  n: 100
+  listLen: 104
+
+[PASS] test_n110() (gas: 3156453)
+Logs:
+  callGas: 2794547
+  netPreGas: 6845852173912987
+  n: 110
+  listLen: 114
+
+[PASS] test_n120() (gas: 3322990)
+Logs:
+  callGas: 2961040
+  netPreGas: 8173372413792977
+  n: 120
+  listLen: 124
+
+[FAIL: EvmError: Revert] test_n125() (block: 55255118) (gas: 3350750)
+Suite result: FAILED. 3 passed; 1 failed; 0 skipped; finished in 48.35ms (118.65ms CPU time)
+
+Ran 1 test suite in 51.35ms (48.35ms CPU time): 3 tests passed, 1 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/ExecutorProbe.t.sol:ExecutorProbe
+[FAIL: EvmError: Revert] test_n125() (block: 55255118) (gas: 3350750)
+
+Encountered a total of 1 failing tests, 3 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+=== Package fork test run (broadcast/test/FanAppMaturityFork.t.sol at pin 55255118) ===
+preflight block=55258981 now=1798610379 pin_maturity_ts=1803963379 gasprice=100000000
+plan_creators=25 expected_onchain_net_hype=0.08238879 onchain_usd=5.3935 expected_after_bridge_usd=5.1142 upfront_key_cost_usd=5.5340 gas_usd=0.4058
+  0xdc6b533bc1c8046e445b4d5bfc379caa3e2d0438 decayed=87 R=0 copies=1 txGas=1021258 netUSD=0.6261
+  0xf9725f5b5e6323c2d466600311bb973f095c8f3a decayed=216 R=1022 copies=116 txGas=2953444 netUSD=0.5935
+  0x4a96c9bee54eef205c37846d378daf4636b9bff8 decayed=144 R=525 copies=117 txGas=2953444 netUSD=0.4726
+  0x3905f9b4022fd9cf379807645b5a3487b4f96566 decayed=69 R=14 copies=118 txGas=2953444 netUSD=0.4138
+  0xd41ca5101f2558d3ca77f2dbe5fe74371af9e99f decayed=145 R=636 copies=117 txGas=2953444 netUSD=0.4111
+  0xa748e1bcbb1e48038acda54fd81e4f8d6d1bb34d decayed=72 R=142 copies=118 txGas=2953444 netUSD=0.2876
+  0x11a677640329663de3d770703c9b9a515995f5b6 decayed=71 R=206 copies=118 txGas=2953444 netUSD=0.2333
+  0xf1e844fae89cd11a1790f016fa7a23bf1eeaf5b2 decayed=71 R=207 copies=118 txGas=2953444 netUSD=0.2326
+  0x307643d3c800cb04fedcf903393449b2a99a73d1 decayed=72 R=248 copies=118 txGas=2953444 netUSD=0.2119
+  0xbcccf110f56c9da8a682ea4c42a14542a6af549f decayed=73 R=270 copies=118 txGas=2953444 netUSD=0.2043
+  0x09a51ba9b15241bffc46de8bd27d3bf2878ceafe decayed=73 R=318 copies=118 txGas=2953444 netUSD=0.1755
+  0x80094af18168950e0fcfe13e866fb2b14b516f5c decayed=73 R=318 copies=118 txGas=2953444 netUSD=0.1755
+  0x0e3c4004a73ddd311f753892a1e6907bcf6514e2 decayed=72 R=318 copies=118 txGas=2953444 netUSD=0.1695
+  0x3dda81b648a6f297375d4d15350474a5bdb12d81 decayed=72 R=318 copies=118 txGas=2953444 netUSD=0.1695
+  0x66c65c6e83d89356aac89602ffc4724803bbce59 decayed=72 R=318 copies=118 txGas=2953444 netUSD=0.1695
+  0xd2ae1b9aa5bea16728fd1d91c4abf95cafdc2711 decayed=72 R=319 copies=118 txGas=2953444 netUSD=0.1689
+  0xf3d4ef171d8b7b93dfb4257dc52a64f0065f5f10 decayed=72 R=319 copies=118 txGas=2953444 netUSD=0.1689
+  0x77627c94278a01db0dee9b3dbf804cf103e9f790 decayed=72 R=379 copies=118 txGas=2953444 netUSD=0.1352
+  0x5528c8edb06389fa09d4ef6b2ca8ca54abe55d15 decayed=72 R=443 copies=118 txGas=2953444 netUSD=0.1008
+  0x6159fbe050ca486bb0b09406240b13b73e9a4b1e decayed=25 R=0 copies=1 txGas=987360 netUSD=0.0938
+  0xae7e30f77799c65541814ba8af68bc1b605a6962 decayed=25 R=0 copies=1 txGas=987360 netUSD=0.0938
+  0x3b11f4f3206b7315b874f6f841fd001eb78e243e decayed=72 R=519 copies=118 txGas=2953444 netUSD=0.0615
+  0xfb3001b626fa349ec68b70defedac53de24f9d33 decayed=14 R=0 copies=1 txGas=970411 netUSD=0.0170
+  0x099a5369b147340e35eb22b8eaa5b93c741b01e6 decayed=12 R=0 copies=1 txGas=953462 netUSD=0.0036
+  0x2b9edffe570eee2e62903974d6afbbf2aeb13429 decayed=12 R=0 copies=1 txGas=953462 netUSD=0.0036
+PREFLIGHT OK: expected net after bridge >= MIN_NET_USD; state matches plan; safe to simulate/broadcast ONLY after explicit env confirmation.
+[dry-run] Running fork tests at pin 55255118 (no broadcast)
+Compiling 2 files with Solc 0.8.28
+Solc 0.8.28 finished in 374.05ms
+Compiler run successful!
+
+Ran 4 tests for test/FanAppMaturityFork.t.sol:FanAppMaturityForkTest
+[PASS] test_day62_dc6b_n1_matures() (gas: 1042890)
+Logs:
+  netPreGas: 9666000000000000
+
+[PASS] test_day62_f9725_atomic_gas_under_3m() (gas: 3130898)
+Logs:
+  callGas: 2892852
+  netPreGas: 9361208787346133
+
+[PASS] test_negative_control_honest_day0_loses() (gas: 960362)
+Logs:
+  honestNetWei: -453407407407407
+
+[PASS] test_pin_state() (gas: 58421)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 54.75ms (111.60ms CPU time)
+
+Ran 1 test suite in 57.98ms (54.75ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+DRY-RUN COMPLETE. No tx signed or broadcast.

@@ -1,0 +1,65 @@
+{
+  "verified_sources": {
+    "PaymentProcessor (router)": {
+      "address": "0x9A1D00bEd7CD04BCDA516d721A596eb22Aac6834",
+      "contract_name": "PaymentProcessor",
+      "compiler": "v0.8.19+commit.7dd6d404",
+      "source_sha256": "652c4583b915d059788f5e3904ff215361199509589ab75e508aeb2732a0894b"
+    },
+    "ModuleTrades": {
+      "address": "0x9A1D0059f5534E7a6C6c4DAe390ebD3a731Bd7Dc",
+      "contract_name": "ModuleTrades",
+      "compiler": "v0.8.19+commit.7dd6d404",
+      "source_sha256": "b36477d45dd91419ec097795d832f70ff70f4204b28ac06da945066f6583ae91"
+    },
+    "Terraforms": {
+      "address": "0x4E1f41613c9084FdB9E34E11fAE9412427480e56",
+      "contract_name": "Terraforms",
+      "compiler": "v0.8.0+commit.c7dfd78e",
+      "source_sha256": "8f94021b44accc9a25abf2fdc5ce35ccc6dae9bb77373a65bbc9283219c6b5f3"
+    },
+    "GodsUnchainedCards": {
+      "address": "0x0E3A2A1f2146d86A604adc220b4967A898D7Fe07",
+      "contract_name": "BatchWrapper",
+      "compiler": "v0.5.11+commit.c082d0b4",
+      "source_sha256": "bd2a655fa3c7bdcbacd733d71128566f206b7393eaefb00fbb08e3a7b9cfde72"
+    }
+  },
+  "critical_code_excerpts": {
+    "delegateCallReplaceDomainSeparator": "uses calldatasize()-68 and calldata data.offset instead of data.length; malformed offset word 0 makes data.offset=36 while copying full tail (PaymentProcessor.sol lines 174-198)",
+    "ModuleTrades.buyListing": "appendedDataLength = msg.data.length - 900; taker = appendedDataLength == 20 ? _msgSender() : msg.sender (ModuleTrades.sol lines 87-103)",
+    "ModuleTrades.acceptOffer": "appendedDataLength = msg.data.length - 1060 - 32*proofLen; taker = appendedDataLength == 20 ? _msgSender() : msg.sender (ModuleTrades.sol lines 161-183)",
+    "ERC2771Context._msgSender": "if factory.isTrustedForwarder(msg.sender) returns last 20 bytes of calldata (TrustedForwarderERC2771Context.sol lines 32-45)",
+    "ModuleTrades._computePaymentSplits": "try IERC2981(tokenAddress).royaltyInfo(tokenId,salePrice) returns (...) catches revert; a contract fallback returning empty success causes ABI decode revert (blocks Terraforms)",
+    "GodsUnchained.isTradable": "transferFrom requires isTradable(tokenId); some tokens (e.g. 146990017) are non-tradable and revert DispensingTokenWasUnsuccessful 0xf40863ff"
+  },
+  "cross_chain_codehashes": {
+    "ethereum_mainnet": {
+      "chain_id": 1,
+      "block": 26682333,
+      "ppv2": "0x7f710dbe02ec41992287c9782a9d0dc237cb630d8677c7be3bc2936a0a691b45",
+      "module_trades": "0xf58ab846b69620d00ae7853204389da4c357a179d7201b89d7c0f1661ffbf836",
+      "forwarder_5ebc": "0xf24a4a34869b4c8e85b05b9aaf2d172a3dc4231122d4abfd040efd7fa86ef5aa"
+    },
+    "base": {
+      "chain_id": 8453,
+      "block": 73553420,
+      "ppv2": "0x00a0d2eaf40574000d9df2383ee8c800a11549506426d20aee4688b615823bd7",
+      "module_trades": "0xfadc45eae07335f47a15f68abc1c722e59b74f57f69d41e7ec88e0213eeba953",
+      "pp_module_payment_settings": "0xa28480012e7c59c2965826dcecbdcb613469b2d1646fb40c4e39713db75afe87"
+    },
+    "polygon": {
+      "chain_id": 137,
+      "block": 99463690,
+      "ppv2": "0xc311e4577bfcb2f152ec87abde939b464f54b205d658a85f4b42f383b60a0c8e",
+      "module_trades": "0x39a76309b512e06c7085716aa9d78e6b5099194cd52ca20bb84495b336eb491c"
+    },
+    "arbitrum": {
+      "chain_id": 42161,
+      "block": 535519186,
+      "ppv2": "0x8e64913a560ac1ae83642af095750a245135f608b9a6b242b38cef0f483e4230",
+      "module_trades": "0xa180fb751dd069792633e59373932c4b6c495bba4875e30564a8f2ec085e3c93"
+    },
+    "note": "Same source verified on all 4 chains (PaymentProcessor, length 157451) and same 10500-byte size; codehashes differ due to chain-specific immutable/constructor values. Forwarder 0x5ebc signer=0 and trusted on all chains; ApeChain PPv3 0x9a1D00000000fC540e2000560054812452eB5366 (not verified in this run)."
+  }
+}

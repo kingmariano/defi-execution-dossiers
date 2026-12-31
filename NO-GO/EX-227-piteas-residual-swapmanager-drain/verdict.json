@@ -1,0 +1,114 @@
+{
+  "ex_id": "EX-227",
+  "protocol": "Piteas",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 28435113,
+  "state_checked_at": "2026-12-30T01:26:25Z",
+  "min_capital_usd": 0.25,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None needed: principal 1 wei WPLS ($4.93e-12) + 600k gas * 687,292,980,856,916 wei/gas = 412.38 PLS ($0.00203); Aave V3 absent on PulseChain (code size 0 at 0x794a6135...), Balancer V2 Vault exists (24,512 B, 93.2785 WPLS) and could lend 1 wei fee-free but is unnecessary because capital is dust and output is capped by SwapManager residual",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.68,
+  "max_profit_usd": 2.69,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official PulseChain Bridge (OmniBridge): Ethereum token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D / PLS mediator 0xe20E337DB2a00b1C37139c873B92a0AAd3F468bF -> PulseChain 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef / 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996; on-chain FOREIGN_TO_HOME fee 0%; documented min 0.018 token (0.018 ETH ~$27.67) except WPLS min 50,000 WPLS (~$0.246) via PLS mediator; 65 ETH blocks (~13 min)+signatures (docs ~14-19 min); fallback CEX; gas token PLS",
+  "bridge_route_chain_to_eth": "Swap WPLS->USDC on PulseX (2,694,947 raw USDC at pin), burn USDC on PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef, on-chain HOME_TO_FOREIGN fee 0.30% ($0.0081), wait 65 PulseChain blocks (~11 min)+signatures, claim on Ethereum token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D (~60k gas ~$0.004); fallback CEX or keep USDC on PulseChain; net ~$2.68",
+  "private_mempool": "PulseChain has no documented private mempool, Flashbots/MEV-Blocker relay or builder bundle API; submit via trusted/direct RPC using RPC_URL=<RPC> bash submit.sh immediately after preflight; single-tx atomic router.swap; a copycat could change destAccount and steal residual, but our at-risk capital is only 1 wei WPLS + ~$0.002 gas",
+  "siblings": [
+    "Active SwapManager 0x58aB37D02696A481E2e5b5779967F3F4d237baA9 (PulseChain): 786,107,203,172,191 wei PAXG -> 548,508.990427 WPLS -> 2,694,947 raw USDC = $2.69428 gross; 30 ERC20 residuals fork-swept max 2,706,982 raw USDC = $2.70631 gross; native 11,246.11 PLS ($0.055) unchanged/unreachable",
+    "Active PiteasRouter 0x6BF228eb7F8ad948d37deD07E595EfddfaAF88A6: 6,743,769 PLS + 208 token balances; protected by beginBalance delta accounting and onlyOwner withdrawFunds/changeSwapManager; fork router WPLS delta 0",
+    "Legacy router 0x6107f669963b6fe3feff640a324f6d8e5eaa7743 + legacy SM0 0x3c05730e... tier: 0 PLS / only 1 raw M32 token; not profitable",
+    "Legacy SM1 0xeFc4a833..., SM2 0x258e0bC6..., SM3 0xFc2c4Ed...: hold 5,935.5 / 194,033 / 398,689 PLS plus 57/141/154 tokens but onlyRouter points active router while active router slot1 is fixed to active SwapManager 0x58aB; changeSwapManager onlyOwner => unreachable",
+    "Piteas deployments are PulseChain-only per addresses/piteas.json lineage; no duplicate target in pocs/INDEX.csv row 228 or any prior EX-01..EX-223 report; other PulseChain EXs (EX-27/85/280/291 etc.) are different protocols"
+  ],
+  "blockers": [
+    "At pin 28435113 PAXG residual 786,107,203,172,191 wei quotes 548,508,990,426,960,868,724,844 WPLS -> 2,694,947 raw USDC = $2.69428 gross; gross ceiling < $5",
+    "Fork sweep of all 30 ERC-20 residuals succeeds for 14 tokens totalling 550,959.113453507128281828 WPLS -> 2,706,982 raw USDC = $2.70631 gross; after target gas $0.00203, 0.30% bridge fee $0.00808, PulseChain burn gas and Ethereum claim gas $0.00414, net now = $2.67969 (all-token max $2.69168), < $5",
+    "Not loopable/time-accruing: residual is one-shot static balance; owner 0x36900BA7...6A4 can withdraw at any time; after sweep active SwapManager ERC-20 balance is zero",
+    "Flashloan cannot fix gap: required capital 1 wei WPLS + 412.38 PLS gas = $0.002; even fee-free Balancer flashloan does not create value beyond the SwapManager's own residual balances",
+    "Legacy managers holding PLS/tokens are unreachable (onlyRouter active router, whose slot1 is fixed to active SwapManager, changeSwapManager onlyOwner); router custody is delta-protected. What flips verdict: active residual >= ~$5 (PAXG >= ~0.00146 PAXG / WPLS ~1.85x) or new valuable residuals"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: router/SwapManager upgraded, paused or guard added",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks router and SwapManager codehashes and router slot1; verified source; fork 3/3 PASS"
+    },
+    {
+      "risk": "Market: PAXG/WPLS/USDC price or pair reserve move before inclusion",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Compute live getAmountsOut quotes in broadcast tx; 99% min USDC out with 2.0 USDC abort floor; swap to USDC in same sequence"
+    },
+    {
+      "risk": "Execution: gas price/RPC failure or transaction revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Trusted RPC, dry-run default, on-chain simulation in broadcast, abort checks; revert costs only ~$0.002 gas"
+    },
+    {
+      "risk": "MEV/front-run: copycat modifies destAccount and sweeps residual first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Direct/private RPC and immediate submission; single atomic exploit tx; at-risk user capital only 1 wei WPLS + gas; loss capped ~$0.002"
+    },
+    {
+      "risk": "Bridge: official PulseChain bridge delay/upgrade/insolvency or minimum-size issue",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Bridge only small profit slice after sweep; verified 0.30% fee; documented min 50k WPLS funding; fallback CEX or keep USDC on PulseChain; worst-case bridge loss <= ~$2.70"
+    },
+    {
+      "risk": "Regulatory/legal: KYC/sanctions/allowlist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless DEX swap + self-custody; no KYC/allowlist; tiny size"
+    },
+    {
+      "risk": "Counterparty/admin: SwapManager owner withdraws residual or upgrades",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Execute promptly after preflight; owner has not withdrawn at pin; abort if residual zero; no funds lost beyond gas if too late"
+    },
+    {
+      "risk": "Token behavior: fee-on-transfer/restricted tokens (CASHX) or no pair (Atropa)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork-tested all 30 residuals; only 14 succeed; PAXG standard; failed tokens excluded from max profit"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PiteasResidualSweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/blockscout_sm_token_balances.json",
+    "evidence/bridge_fee_onchain.json",
+    "evidence/bridge_onchain_reads.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_fresh_test.log",
+    "evidence/fork_test_harness.sol",
+    "evidence/lender_reads.json",
+    "evidence/pls_fresh_raw.json",
+    "evidence/prices_llama.json",
+    "evidence/residual_quotes_fresh.json",
+    "evidence/sibling_token_balances.json",
+    "evidence/source_omnibridge_fee_manager.sol",
+    "evidence/source_router_active.sol",
+    "evidence/source_router_legacy.sol",
+    "verdict.json"
+  ]
+}

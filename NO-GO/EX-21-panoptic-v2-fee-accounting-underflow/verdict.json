@@ -1,0 +1,105 @@
+{
+  "ex_id": "EX-21",
+  "protocol": "Panoptic V2",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682350,
+  "state_checked_at": "2026-12-22T00:28:23Z",
+  "min_capital_usd": 0.013,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "None \u2014 Ethereum mainnet is the treasury chain; fund gas with native ETH; no bridge required.",
+  "bridge_route_chain_to_eth": "Same chain (no bridge): if an executable path existed, swap USDC/WETH to ETH/WETH via Uniswap V3 USDC/WETH 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (fee 0.05%, <1 min, fallback CoW Swap/1inch/CEX deposit); currently no extractable profit (net $0).",
+  "private_mempool": "Ethereum: Flashbots Protect RPC REDACTED, MEV Blocker https://rpc.mevblocker.io/fullprivacy, or bloXroute ETH Protect https://eth-protect.rpc.blxrbdn.com (all chain id 1 live); submit via forge script --rpc-url \"$PRIVATE_RPC_URL\" --broadcast or cast send --rpc-url \"$PRIVATE_RPC_URL\". Private routing cannot bypass guardian lock; no valid tx exists now.",
+  "siblings": [
+    "Ethereum PanopticPool 0x00000000000011a63e9aDe4C4983F3Da97D2ca9D: 85,152.73 USDC + 72.0674 WETH (~$192.3k), safeMode 3, locked; 0 unprivileged extraction",
+    "Ethereum value-bearing pools: 20/20 locked safeMode 3-5 at block 26682440 (e.g. 0x9bb5a621..., 0x00000000009c7b...d7ed7c4, 0x00000000000e98...0d49d7)",
+    "Base value-bearing pools: 3/3 locked safeMode 3-4 at block 73550090 (0x0000000000026f4a...7432, 0x00000000000655a7...2124, 0x0000000000fe3941...6b16)",
+    "Robinhood value-bearing pools: 16/16 locked safeMode 3-4 at block 143729839 (0x00000000064bc3...ded9, 0x0000000009def5...f57, 0x0000000006cda7...7413)",
+    "Arbitrum(4), Unichain(1), Ink(8), BSC(2) Panoptic pools: all CT0/CT1 totalAssets==1 (empty, no value); historical attacker contract 0x5714... has 0 legs; no duplicate EX covers Panoptic V2"
+  ],
+  "blockers": [
+    "Guardian lock active: PanopticPool.isSafeMode()==3 at block 26682350 (RiskEngine lockMode adds 3); dispatch fresh-position branch reverts StaleOracle() (0x88cce429); RiskEngineV2.unlockPool is onlyGuardian with no permissionless trigger or scheduled date.",
+    "No unprivileged position ownership: fresh sender numberOfLegs==0; passing another holder's tokenId into dispatch enters fresh branch (s_positionBalance[msg.sender][tokenId]==0) and reverts StaleOracle; positions are internal per-account balances with no transfer function; short-leg settlement only credits when msg.sender==owner.",
+    "Third-party dispatchFrom on C084 reverted AccountInsolvent(0,4) (0xcdef092d) and credited attacker CT0/CT1 assets 0; owner C084 5-leg settlement under lock succeeded without revert but debited 2.693203 USDC + 0.000553309 WETH premium, no inflated underflow payout at current state.",
+    "Historical attacker contract 0x5714e9f17EA7660450F03F241574ef6D05940163 has 0 legs live; no reusable attacker-owned short position exists.",
+    "All 39 value-bearing sibling pools across Ethereum/Base/Robinhood remain guardian-locked (safeMode>=3); other chains have no value-bearing pools."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unchecked _getPremia underflow remains in implementation, hidden guard, upgrade/pause, reentrancy, oracle failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No unprivileged reachability: safeMode=3 blocks fresh mints; short-leg credit requires msg.sender==owner; verify impl hash/safeMode each run; do not attempt"
+    },
+    {
+      "risk": "Market: USDC/WETH price, slippage, liquidity, depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exit pool deep but no extraction to exit; no market exposure taken; net $0"
+    },
+    {
+      "risk": "Execution: gas, RPC, nonce/ordering, key handling; attempt reverts StaleOracle",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Guarded script aborts before startBroadcast(); dry-run only; chain-id=1 check; no tx broadcast; at most ~$0.013 gas if a reverted attempt is forced"
+    },
+    {
+      "risk": "MEV/front-running: copycats, sandwiching, builder censorship, private-mempool limits",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No valid fresh-actor tx to front-run; if state flips use Flashbots Protect/MEV Blocker/bloXroute; private routing cannot bypass lock"
+    },
+    {
+      "risk": "Bridge: contract risk, delay, wrapped asset, counterparty",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge required (Ethereum mainnet is treasury chain); moot"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction, sanctions, KYC/allowlist, securities, acting on known incident",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No transaction; do not act on holder-only or privileged guardian paths; consult counsel if state flips"
+    },
+    {
+      "risk": "Counterparty: guardian/timelock admin keys, upgradeability, existing vault owners",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "unlockPool is onlyGuardian; monitor state; no permissionless unlock; treat as blocked (NO-GO)"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/PanopticGuard.s.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dry_run_panoptic.log",
+    "evidence/calculations_panoptic.json",
+    "evidence/code_verification.json",
+    "evidence/exit_liquidity_ethereum.json",
+    "evidence/fork_live_panoptic.log",
+    "evidence/fork_tests_panoptic.sol",
+    "evidence/incident_anchor.json",
+    "evidence/live_reads_ethereum.json",
+    "evidence/pinned_block_ethereum.json",
+    "evidence/private_mempool_checks.json",
+    "evidence/siblings_panoptic_live.json",
+    "verdict.json"
+  ]
+}

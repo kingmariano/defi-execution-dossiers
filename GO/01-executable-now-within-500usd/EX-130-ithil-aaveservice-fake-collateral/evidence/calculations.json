@@ -1,0 +1,106 @@
+{
+ "ex_id": "EX-130",
+ "protocol": "Ithil",
+ "chain": "Arbitrum One (42161)",
+ "pinned_block": 536397272,
+ "pin_timestamp": 1798146848,
+ "pin_timestamp_iso": "2026-12-24T21:14:08Z",
+ "state_checked_at": "2026-12-24T21:14:08Z",
+ "live_prices_usd_at_pin": {
+  "USDT": 0.99888,
+  "WETH": 1545.9,
+  "WBTC": 48485.0959529
+ },
+ "vault_state_at_pin": {
+  "v1_USDT": {
+   "freeLiquidity": 6462284,
+   "netLoans": 0,
+   "cap_pct": 0.8,
+   "absCap": 10000000000000000000000,
+   "loanA": 5169826,
+   "minMargin": 10000000,
+   "bufferUsed": 10,
+   "usdtProfit_units": 5169816
+  },
+  "v2_USDT": {
+   "freeLiquidity": 1199,
+   "netLoans": 0,
+   "loanA": 958,
+   "minMargin": 10000000,
+   "bufferUsed": 10,
+   "usdtProfit_units": 948
+  },
+  "v2_WETH": {
+   "freeLiquidity": 200496644434139,
+   "netLoans": 0,
+   "loanA": 160397315547310,
+   "minMargin": 4000000000000000,
+   "bufferUsed": 10,
+   "wethProfit_wei": 160397315547300
+  },
+  "v2_WBTC": {
+   "freeLiquidity": 1000,
+   "netLoans": 0,
+   "loanA": 799,
+   "minMargin": 20000,
+   "bufferUsed": 10,
+   "wbtcProfit_sat": 789
+  },
+  "v1_WETH": {
+   "freeLiquidity": 3,
+   "netLoans": 0,
+   "note": "dust 3 wei; no material profit"
+  }
+ },
+ "frozen_reserves_at_pin": [
+  "USDC",
+  "DAI",
+  "FRAX"
+ ],
+ "dex_quotes_at_pin": {
+  "WETH_in_for_20USDT_wei": 13002477822837208,
+  "WETH_in_for_40000sat_WBTC_wei": 12541378071649541,
+  "USDT_out_for_WETH_0.013_wei": 20182382,
+  "WBTC_out_for_WETH_0.012617_wei": 40041,
+  "USDT_to_WETH_25.170780_out_wei": 16256455486356407,
+  "WBTC_40797sat_to_WETH_out_wei": 12778285303310243,
+  "pool_WETH_USDT_fee500": "0x641C00A822e8b671738d32a431a4Fb6074E5c79d",
+  "pool_WETH_WBTC_fee500": "0x2f5e87C9312fa29aed5c179E456625D79015299c",
+  "router": "0xE592427A0AEce92De3Edee1F18E0157C05861564"
+ },
+ "production_fork_result_at_pin": {
+  "command": "FORK_URL=https://arb1.arbitrum.io/rpc FORK_BLOCK=536397272 forge test --match-test test_prod_attackAll -vv",
+  "eth_in_value_wei": 34000000000000000,
+  "eth_returned_wei": 37721419247113260,
+  "gross_net_pnl_eth_wei": 3721419247113260,
+  "gross_net_pnl_usd": 5.7529420141123895,
+  "deploy_gas": 4288240,
+  "attack_gas": 7368060,
+  "total_L2_gas": 11656300,
+  "gas_price_wei": 20016000,
+  "l2_gas_cost_eth": 0.0002333125008,
+  "l2_gas_cost_usd": 0.36067779498672004
+ },
+ "costs": {
+  "l2_gas_usd": 0.36067779498672004,
+  "l1_data_fee_estimate_eth": 2.5613605766112e-05,
+  "l1_data_fee_estimate_usd": 0.03959607315383254,
+  "across_fund_fee_eth": 7.825463284205636e-06,
+  "across_fund_fee_usd": 0.01208565451313354,
+  "across_exit_fee_eth": 3.0214046009772722e-05,
+  "across_exit_fee_usd": 0.04670789372650765,
+  "mainnet_l1_deposit_gas_est_eth": 1.226517285e-05,
+  "mainnet_l1_deposit_gas_est_usd": 0.018960730708815002,
+  "total_cost_usd": 0.4780281470910048
+ },
+ "result": {
+  "expected_profit_now_usd": 5.274913867023375,
+  "max_profit_usd": 5.274913867023375,
+  "min_capital_eth": 0.03427900915541918,
+  "min_capital_usd": 52.99192025336251,
+  "flashloan": "unnecessary (capital $53 < $500; Aave V3 flashloan feasible but adds 5 bps = $0.01 on 20 USDT; attack runs atomically with own capital in one tx)",
+  "loopable": false,
+  "loops": 0,
+  "sibling_note": "Four live AaveService vaults captured in single tx; remaining V1 WETH/DAI/WBTC dust and frozen USDC/DAI/FRAX vaults have no extractable value; no second loop because manager exposure already at 80% cap"
+ }
+}

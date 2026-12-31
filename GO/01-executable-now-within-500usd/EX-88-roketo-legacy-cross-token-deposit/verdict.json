@@ -1,0 +1,142 @@
+{
+  "ex_id": "EX-88",
+  "protocol": "Roketo",
+  "chain": "NEAR",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 230537207,
+  "state_checked_at": "2026-12-24T21:52:21Z",
+  "min_capital_usd": 61.98,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (NEAR has no atomic flashloan lender; multi-block stream cycle; capital $61.98 < $500 budget)",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 13,
+  "expected_profit_now_usd": 388.0,
+  "max_profit_usd": 388.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "NEAR Intents 1Click exact quote: 0.04 ETH -> 28.060152570719240352610878 wNEAR (minAmountOut 27.779551045012047949084769 wNEAR, ETA ~45s, spread ~$0.43); fallback 1Click ETH USDC->NEAR USDC (500 USDC -> 499.886619) + Ref swap, or CEX NEAR deposit.",
+  "bridge_route_chain_to_eth": "Sell target FTs to wNEAR on Ref pools 2/79/377/1371 (CP exit 203.45923 wNEAR); NEAR Intents 1Click exact quote 205.468802221501911754866688 wNEAR -> 0.291069198863987646 ETH (minAmountOut 0.288158506875347769, ETA ~27s, withdrawFee 0.000035 ETH); fallback unwrap wNEAR->NEAR and CEX.",
+  "private_mempool": "No private mempool on NEAR mainnet; submit via dedicated NEAR_RPC_URL directly, one target token at a time with immediate withdrawal; payout receiver is fixed to attacker account so copycat can only race the legacy pool; worst-case loss bounded to $61.98 capital.",
+  "siblings": [
+    {
+      "target": "roketodapp.near (legacy, this bug)",
+      "chain": "NEAR",
+      "address": "roketodapp.near",
+      "status": "AFFECTED_PRIMARY",
+      "evidence": "2026-12-24T21:52:21Z/230537207/evidence:ft_balances_metadata_pin.json+ref_pool_onchain.json"
+    },
+    {
+      "target": "streaming.r-v2.near",
+      "chain": "NEAR",
+      "address": "streaming.r-v2.near",
+      "status": "NOT_AFFECTED_token_equality_check",
+      "evidence": "2026-12-24T21:52:21Z/230537207/evidence:siblings_and_overlap.json code HvDNKz1p..."
+    },
+    {
+      "target": "finance.r-v2.near",
+      "chain": "NEAR",
+      "address": "finance.r-v2.near",
+      "status": "NOT_AFFECTED_token_equality_check",
+      "evidence": "2026-12-24T21:52:21Z/230537207/evidence:siblings_and_overlap.json code GTLZYw6x..."
+    },
+    {
+      "target": "vault-roketo.near",
+      "chain": "NEAR",
+      "address": "vault-roketo.near",
+      "status": "NOT_AFFECTED_deployed_v0.2.0",
+      "evidence": "2026-12-24T21:52:21Z/230537207/evidence:siblings_and_overlap.json code ChesXP43..."
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy closed-source WASM could contain hidden guard/state for some tokens",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exact on-chain WASM hash verified (95d16d...); sandbox PoC deterministic + 8/8 randomized; preflight checks code hash; test DAI pass first"
+    },
+    {
+      "risk": "Token behavior: nonstandard listed FT (fee/rebase/pause) for a target",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use canonical listed FTs DAI/REF/PARAS/DBIO; check decimals=18, balance>0, payout; skip anomalous target"
+    },
+    {
+      "risk": "Market: PARAS/DBIO price or Ref pool moves during exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live CP exit math at pinned reserves incl. fees; sell promptly with 2% min_out; split exits if needed; base case robust to -25%"
+    },
+    {
+      "risk": "Execution: RPC timeout/rate-limit or tx failure after MYRIA deposit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dedicated RPC with retries; one pass at a time; stream owned by sender can be started/withdrawn; gas budget 0.46-2 NEAR"
+    },
+    {
+      "risk": "MEV/copycat: public NEAR ordering lets searcher drain same legacy pool first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "One target at a time, immediate withdrawal, payout fixed to our receiver, pre-check legacy balance; loss bounded to $61.98 capital"
+    },
+    {
+      "risk": "Bridge: 1Click solver/quote delay or refund; wrapped-asset mismatch",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small size (~$62 in/~$450 out); live exact quotes saved; re-quote before send; fallback CEX or 1Click USDC route"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC fallback, exploit characterization",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Non-custodial 1Click primary; CEX only with KYC; permissionless contract bug with no victim"
+    },
+    {
+      "risk": "Counterparty/admin: Roketo DAO full-access keys migrate/pause/drain legacy contract",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Execute promptly (~12 min); abort if code hash/balances change; no lock so stop anytime"
+    },
+    {
+      "risk": "Oracle/price: none used; exit is live Ref pool CP",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live pool reserve reads only; no oracle dependency"
+    },
+    {
+      "risk": "Gas token: need NEAR for attached 0.001 commission and network gas",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Unwrap ~0.5-1 NEAR from bridged wNEAR before passes; keep receiver ~0.1 NEAR"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/exit_plan.json",
+    "broadcast/exploit.mjs",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "evidence/block_pin.json",
+    "evidence/bridge_quotes_1click.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/defillama_prices.json",
+    "evidence/economics_calculations.json",
+    "evidence/ethereum_gas_snapshot.json",
+    "evidence/ft_balances_metadata_pin.json",
+    "evidence/get_status_pin.json",
+    "evidence/poc_legacy_cross_token_rerun.log",
+    "evidence/ref_pool_onchain.json",
+    "evidence/ref_pools_relevant.json",
+    "evidence/roketodapp_pin.wasm",
+    "evidence/siblings_and_overlap.json",
+    "evidence/view_account_pin.json",
+    "evidence/view_code_pin.json"
+  ]
+}

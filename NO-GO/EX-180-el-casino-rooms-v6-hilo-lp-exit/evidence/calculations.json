@@ -1,0 +1,74 @@
+{
+ "ex_id": "EX-180",
+ "pin": 145888100,
+ "pin_timestamp_utc": "2026-12-24T20:03:54Z",
+ "eth_price_usd_at_pin": "1530.14580905",
+ "pool_wtf_weth_1pct": "0x8c0C346DB1fC61C710e45fe50A767a50febee776",
+ "pool_balances": {
+  "weth_wei": "180423336844860",
+  "wtf_wei": "899841327372705701620785863",
+  "weth_eth": "0.00018042333684486",
+  "weth_usd": "0.2760740127279789790339830",
+  "wtf_tokens": "899841327.372705701620785863"
+ },
+ "onchain_price": {
+  "sqrtPriceX96": "2499532487913350224670393808143298",
+  "wtf_per_weth": "995310084.41580324701932494070038006814327103804345",
+  "weth_per_wtf": "1.0047120145345955140922574952098693099279844492737E-9",
+  "usd_per_wtf": "0.0000015373558783422940121251980213488319747845209623697",
+  "dossier_usd_per_wtf": "0.000002332155662",
+  "dossier_overstatement_factor": "1.5169914102873342146308728498047743755785019176527"
+ },
+ "gross_token_profit_from_fork_WTF": "689783.035952489732194949",
+ "gross_token_profit_nominal_usd_at_spot": "1.0604420051023540213966281101432786024431848156840",
+ "executable_roundtrip_optimal": {
+  "buy_weth_eth": "0.0037",
+  "wtf_bought_wei": "3631108601528166512589821",
+  "gross_net_weth_wei": "143423336844850",
+  "gross_net_weth_eth": "0.00014342333684485",
+  "gross_net_usd": "0.2194586177931136775758925",
+  "explanation": "sell proceeds extract pre-existing WETH 0.000180423 ETH minus 1% buy fee (0.000037 ETH) and sell fee paid in WTF; fork-measured"
+ },
+ "execution_gas": {
+  "measured_test_gas": 6690021,
+  "gas_price_wei_at_pin": 20046000,
+  "gas_eth": "0.000134108160966",
+  "gas_usd": "0.20520504046152769954230",
+  "note": "test-measured gas includes WETH->WTF buy, exploit sequence and WTF->WETH sell; single-tx ideal; separate live txs add ~21k base gas each"
+ },
+ "l1_data_fee_usd_est": "0.0002",
+ "bridge_quotes": {
+  "eth_mainnet_to_rh_0.0065_eth": {
+   "fee_eth": "0.000005027947380479",
+   "fee_usd": "0.00769349261236386763153495",
+   "fill_sec": 2
+  },
+  "rh_to_eth_0.0065_eth": {
+   "fee_eth": "0.000021306931605284",
+   "fee_usd": "0.03260271209954030143502020",
+   "fill_sec": 6
+  }
+ },
+ "all_in_net_usd_optimal": "-0.02624262738031819103296265",
+ "hard_exit_caps": {
+  "wtf_pool_pre_existing_weth_usd": "0.2760740127279789790339830",
+  "test_pool_pre_existing_weth_eth": "0.000242111120208033",
+  "test_pool_pre_existing_weth_usd": "0.37046531591072245909409865",
+  "combined_pre_existing_weth_usd": "0.64653932863870143812808165",
+  "note": "no swap can output more WETH than pool holds; WTF/TEST unsupported by Across; combined ceiling $0.647 < $5 GO floor before gas/buy fees"
+ },
+ "min_capital": {
+  "working_weth_buy": "0.0037 ETH ($5.66)",
+  "gas_eth": "0.0001341 ETH ($0.205)",
+  "bridge_fee_usd": "0.0077",
+  "source_l1_gas_usd": "~0.02",
+  "approx_total_usd": 5.9
+ },
+ "sibling_TEST_room": {
+  "address": "0x666C9c3C327047B6E57e0c2e12bff43374DB95F3",
+  "fork_token_profit_TEST": "689621.497300127821129396",
+  "pool_weth_wei": "242111120208033",
+  "pool_weth_usd": "0.37046531591072245909409865"
+ },
+ "worst_case_loss_usd": "~$5.90 (0.0037 WETH working capital $5.66 + gas $0.205 + bridge $0.04 if all stages paid and WTF cannot be sold)"
+}

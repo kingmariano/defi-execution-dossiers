@@ -1,0 +1,8 @@
+Source: /tmp/opencode/skate_research/range-veridise-vault-diff-audit.txt (cached copy of Veridise AMM Vault diff audit, read-only research artifact).
+
+V-RMV-VUL-002 (Medium, Fixed upstream at de02b78, 80a59f9, f910db7, 2db602d):
+"The burn function is not subtracting the recently collected fees ... The feeBalance variable is initialized at the beginning of the function as the sum of managerBalance + otherBalance. However, the feeBalance does not account for the increase in the manager and other balances that occur during _applyPerformanceAndOtherFee. ... As a result, the code will incorrectly return a portion of the recently collected fees to the user, which should remain in the contract's balance."
+
+V-RMV-VUL-004 (Low, Fixed upstream at same commits):
+"Should be >= instead of >. However, the code has a flaw when passiveBalance == feeBalance. The code will not subtract the fee balance making the vault to think that it hold more tokens that it really does. ... The same issue is present in the burn function."
+Live target at block 104884369 has vault token balances strictly greater than managerBalance (USDT: 195,804,148 > 186,433,381; WMNT: 174,763,661,346,860,455,899 > 167,159,638,787,582,000,040), so the equality branch is not reachable at current state; fork negative controls confirm old managerBalance is not stolen.

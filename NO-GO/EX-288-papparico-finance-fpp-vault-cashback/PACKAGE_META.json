@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-288",
+  "protocol": "Papparico Finance",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.82,
+  "max_profit_usd": 0.9,
+  "min_capital_usd": 0.77,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic floor: fresh live on-chain net at pin 114731770 is $0.8985 ($1.177985 gross USDC minus $0.279435 gas), and $0.8209 all-in after ETH<->Cronos Relay bridge fees; both far below $5 GO floor.",
+    "Theoretical maximum: all four enabled cashback pools combined sell for only $3.172604 USDC at live VVS quotes even with ZERO gas (MERY $1.177274 + CORGIAI $1.092272 + PPFT $0.324415 + xPPFT $0.578643); disabled WCRO/MOON balances are 0. No sizing/optimization can reach $5.",
+    "Extra children for CORGIAI/PPFT/xPPFT are gas-negative (e.g. CORGIAI 457,221 gas = $0.005414 vs 275 CORGIAI = $0.004835); one 48-child MERY pass is optimal and yields $0.8985 on-chain.",
+    "Dossier overstates gross by $0.0686 (used DefiLlama marks vs live VVS swaps) and wrongly says xPPFT has no DEX pair; corrected live gross $1.177985 still positive but <$5.",
+    "Not a false positive: deployed code unchanged and fork-executed at block 114731770; would flip only with >~$6-7 liquid pool value or drastically lower gas/fees or zero-fee exit."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

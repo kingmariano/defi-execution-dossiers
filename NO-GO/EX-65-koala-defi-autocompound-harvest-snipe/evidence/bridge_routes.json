@@ -1,0 +1,36 @@
+{
+ "treasury_chain": "Ethereum mainnet (chain id 1)",
+ "eth_to_bsc_route": {
+  "primary": "Across V3 SpokePool (Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> BSC 0x4e8E101924eDE233C13e2D8622DC8aED2872d505). Deposit native ETH on Ethereum; receive WETH/pegged-ETH token 0x2170Ed0880ac9A755fd29B2688956BD959F933F8 on BSC.",
+  "live_quote_0.005_ETH": {
+   "fee_wei": "2221427205652",
+   "fee_usd": 0.00328,
+   "estimated_fill_sec": 2,
+   "output_wei": "4997778572794348",
+   "output_token": "WETH (BSC pegged 0x2170...)"
+  },
+  "minimum": "Across API returns AMOUNT_TOO_LOW for 0.00001 ETH (HTTP 400: Sent amount is too low relative to fees); 0.005 ETH accepted. Use >= ~0.001 ETH or CEX for gas seed.",
+  "gas_token_acquisition": "Across delivers WETH/pegged ETH (0x2170), not native BNB. Swap part of it to WBNB via PancakeSwap router 0x10ED43C718714eb63d5aA57B78B54704E256024E (WETH 0x2170 -> WBNB 0xbb4CdB9CBd36B01d1d1cBaEBF2De08d9173bc095c) and unwrap WBNB to BNB for gas. Alternatively withdraw BNB directly from a CEX (Binance) to BSC.",
+  "fallbacks": [
+   "CEX (Binance) BNB/BUSD withdrawal to BSC (KYC; withdrawal fee/time per CEX, ~$0.1-1)",
+   "Stargate/LayerZero or another BSC bridge",
+   "Bridge USDT/USDC then swap to BNB/BUSD on PancakeSwap"
+  ]
+ },
+ "bsc_to_eth_route": {
+  "primary": "Profit is BUSD/BNB dust on BSC. Swap BUSD -> WETH/pegged ETH (0x2170) via PancakeSwap/ApeSwap, then Across BSC SpokePool 0x4e8E101924eDE233C13e2D8622DC8aED2872d505 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5.",
+  "live_quote_0.01_WETH": {
+   "fee_wei": "10715167433786",
+   "fill_sec": 8,
+   "output_wei": "9989284832566214"
+  },
+  "tiny_profit_blocker": "Across BSC->Ethereum quote for 0.0002 WETH (~$0.30) returns HTTP 400 AMOUNT_TOO_LOW. EX-65 expected net is ~$0.15, below practical bridge minimum after swap/fees; repatriation of single run is uneconomic.",
+  "fallbacks": [
+   "Accumulate profit in BSC BUSD/WBNB and bridge once balance >= economic minimum (~0.01 WETH)",
+   "CEX deposit BUSD/BNB on Binance and withdraw ETH/USDT to Ethereum treasury",
+   "Hold BSC BNB/BUSD; later swap/bridge"
+  ],
+  "net_repatriated_value": "Single-run profit $0.15 cannot be economically bridged (>\u2248$0.05-0.30 fee/minimum and swap costs); with CEX fee/time it is negative. If accumulated to >=0.01 WETH, Across fee \u22480.107% + destination gas."
+ },
+ "gas_token_usd_note": "Gas is paid in BNB on BSC. At 0.05 gwei and $440.20/BNB, 1,249,446 gas costs 0.00006247 BNB = $0.02750, already deducted from expected net."
+}

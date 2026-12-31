@@ -1,0 +1,103 @@
+{
+  "ex_id": "EX-122",
+  "protocol": "Suterusu (Suter Shield V2)",
+  "chain": "BNB Smart Chain (BSC, chain id 56)",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 141276721,
+  "state_checked_at": "2026-12-24T19:59:04Z",
+  "min_capital_usd": 38.34,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic flashloan impossible: exploit requires two epoch boundaries across blocks (fund epoch e, transfer/replay e+1, burn e+2; min 47 BSC blocks / ~22 s at pin) so no same-tx repayment; principal is dust (~$27.56 across 4 pools, <$500)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 24.94,
+  "max_profit_usd": 24.94,
+  "maturity_days": 0.0003,
+  "maturity_date": "No lock; two epoch boundaries \u224822 s at pin (blocks 141276744 ts 2026-12-24T19:59:15Z and 141276768 ts 2026-12-24T19:59:26Z)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN: 0.025 ETH on Ethereum -> 0.083411 BNB on BSC, fee ~$0.125, seconds-minutes, quote raw in evidence/bridge_quotes.json; fallback CEX (Binance KYC) or Stargate/LayerZero BNB route",
+  "bridge_route_chain_to_eth": "deBridge DLN: 0.140112 BNB on BSC -> 0.041347 ETH on Ethereum, fee ~$0.476 (~1.25%), seconds-minutes, quote raw in evidence/bridge_quotes.json; fallback CEX or swap to USDT/WETH then bridge",
+  "private_mempool": "BSC public mempool exposes deposits; use protected BSC RPC via env RPC_URL: bloXroute BSC Protect, 48Club validator private tx, or NodeReal protected endpoint; command: RPC_URL=\"$PRIVATE_RPC_URL\" CONFIRM_BROADCAST=I_UNDERSTAND_BROADCAST_OWN_FUNDS ./submit.sh (multi-epoch, no atomic bundle; execute one pool at a time)",
+  "siblings": [
+    "BUSD_V2 0x382926Ba4D92E5d7652A85Aa7085Ffb15b6b6C89 BSC: 2 BUSD, +$1.69 net \u2014 included",
+    "CAKE_V2 0xa19e53Af2381F34AEcA80cDcEBF6c4a3F37037a2 BSC: 4 CAKE, +$5.47 net \u2014 included",
+    "SUTER_V2 0x1E02013eF23C1784b3c2E2c08b1e4c253ABa2b85 BSC: 206,100 SUTER, +$1.10 net \u2014 included (live pair exit only 0.00297 WBNB/$1.36 gross)",
+    "xSUTER_V2 0x41690D4E1E20B0cBB1fb6004CA80e67bdFa6BA02 BSC: 1.15 xSUTER; pair holds only 0.002758 xSUTER -> no live exit/acquire, value ~$0 \u2014 excluded",
+    "BAKE_V2 0x6F3Ad49e287c2dC12aA5f0bD9e8173C57d1AdECa BSC: totalBalance 0 \u2014 empty",
+    "DAI_V2 0xbdf418486D438e44F5aAC6aF86330dA638ea70AD Ethereum: 1 DAI, 0.98 DAI gross but ~$3.36 gas -> negative \u2014 excluded; USDT_V2/ETH_V2 empty",
+    "All V1 pools on BSC/Ethereum (e.g. BNB_V1 0x2A00d7d2de1E147a3BCAa122B4EC5D6f9F0c1147): not vulnerable because V1 transfer calls rollOver before nonce validation"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Proxy upgrade/pause/fix by owner 0x7b08EdB7Ca737b8e0aA7FA35c6A8C9222a9CdAB0",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify EIP-1967 impl slot and bytecode hash immediately before funding; execute within ~22 s; monitor upgrade events"
+    },
+    {
+      "risk": "ERC-20 exit slippage/liquidity on BUSD/CAKE/SUTER Pancake V2 pairs",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use live getAmountsOut quotes and exact reserve math; restrict to BNB_V2 if liquidity moves; skip xSUTER/DAI"
+    },
+    {
+      "risk": "Epoch timing: tx1 and replay must land in same epoch; burn only in following epoch",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Wait for bn%24<=3, send tx1+replay concurrently with consecutive nonces; abort on wrong-epoch receipt; recovery burn T at next epoch (~99% deposit back)"
+    },
+    {
+      "risk": "MEV/copycat deposits during ~22 s multi-epoch wait",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private BSC RPC (bloXroute Protect/48Club/NodeReal); one pool at a time; monitor totalBalance"
+    },
+    {
+      "risk": "Bridge deBridge contract/delay/fee risk",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small 0.025 ETH transfer, live quote, fallback CEX/Stargate; split bridge if needed"
+    },
+    {
+      "risk": "Regulatory/legal/sanctions filtering on private RPC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless contracts, no KYC/allowlist, small own funds; fallback direct RPC"
+    },
+    {
+      "risk": "Gas price spike or RPC failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Explicit gas limits, public/private RPC fallback, abort on revert; total gas ~$1"
+    },
+    {
+      "risk": "Token behavior (BUSD deprecation/pause, non-standard transfer)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify live token balances/transferFrom; execute BNB_V2 first; skip any failing token pool after burn"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/SubmitRawTx.s.sol",
+    "broadcast/attack.js",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_template.json",
+    "evidence/SuterBase_v2_commit_e31141d.sol",
+    "evidence/V1_SuterBase_bsc.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/economics_calc.json",
+    "evidence/epoch_schedule.json",
+    "evidence/fork_bnb_replay.log",
+    "evidence/live_state_bsc_eth.json",
+    "verdict.json"
+  ]
+}

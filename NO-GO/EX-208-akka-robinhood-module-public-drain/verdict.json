@@ -1,0 +1,172 @@
+{
+  "ex_id": "EX-208",
+  "protocol": "AKKA",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145909537,
+  "state_checked_at": "2026-12-24T20:45:40Z",
+  "min_capital_usd": 1.59,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (required principal 0; Morpho Blue 0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010 holds 238.327 WETH, 0 bps flash fee, but borrowing adds no value; gas 2.6e-6 ETH not flashloanable)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.034,
+  "max_profit_usd": 0.031,
+  "maturity_days": 0,
+  "maturity_date": "N/A",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Robinhood Chain canonical Arbitrum-style bridge: Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth(address) selector 0x439370b1, no bridge fee, ~91-93k L1 gas, ~10 min (fallback LI.FI/Across 0.001 ETH -> 0.00099285 ETH, 2 s, fee ~$0.011 + L1 gas ~$0.053).",
+  "bridge_route_chain_to_eth": "Robinhood Chain -> Ethereum: canonical withdrawal on L2, ~7-day challenge (45,818 L1 blocks), claim on Ethereum Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 paying L1 gas; fast fallback LI.FI/Layerswap exact 33,150,325,995,800 wei -> 0.00002661 ETH, 17 s, fee ~$0.0100 + source gas ~$0.0055.",
+  "private_mempool": "No documented Flashbots/MEV Blocker/private relay on Robinhood Chain (Arbitrum Orbit L2 single sequencer); submit single atomic tx directly to sequencer RPC (RPC_URL), no pre-announcement; copycat race loss bounded to ~$0.004 gas.",
+  "siblings": [
+    {
+      "target": "AKKA NonLinearSwapModule (primary)",
+      "chain": "Robinhood Chain",
+      "address": "0xAE3FBA9dbc5226A23e4E95EE2C729143d3dB5c6e",
+      "liquidity_or_cap": "8e28 raw 0xeC90... token; V4 pool quote reserve 0.001656 ETH, fee 900000 (90%)",
+      "estimated_extractable": "$0.051 gross / $0.031 net pre-funded gas / -$0.034 all-in from ETH treasury",
+      "status": "LIVE, fork-proven at block 145909537",
+      "evidence": "evidence/raw_live_state.json; evidence/fork_test.log; evidence/calculations.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "Ethereum",
+      "address": "0xFF74880F17d80b2C56b65C991cF2EC019E443a86",
+      "liquidity_or_cap": "native 0; wave-29 scan 563 dust tokens <=1e9 wei",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, dust only (native rechecked at current head; token dust from wave-29)",
+      "evidence": "evidence/siblings_native_live.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "Arbitrum",
+      "address": "0x3E52EB96ffA0482FbF09628977Cf17819d31Edbf",
+      "liquidity_or_cap": "native 0; wave-29 scan 168 dust tokens <=4 wei",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, dust only",
+      "evidence": "evidence/siblings_native_live.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "BSC",
+      "address": "0x85A912AA3C175852dcEc22adEF8E5339CE665E96",
+      "liquidity_or_cap": "native 0; major tokens 0",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, no value",
+      "evidence": "evidence/siblings_native_live.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "HyperEVM",
+      "address": "0x97689122f9cbBd0e540819B41179f81ac0EB1CAB",
+      "liquidity_or_cap": "native 0; major tokens 0",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, no value",
+      "evidence": "evidence/siblings_native_live.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "XDC",
+      "address": "0x7C70fD4D5BED4759b24A6Afd7d0c20E43b110229",
+      "liquidity_or_cap": "native 0; major tokens 0",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, no value",
+      "evidence": "evidence/siblings_native_live.json"
+    },
+    {
+      "target": "AKKA NonLinearSwapModule",
+      "chain": "Elysium",
+      "address": "0xb258058BbeAa5E3b647b5DB86436Db4D43Bc2BA2",
+      "liquidity_or_cap": "native 0; major tokens 0",
+      "estimated_extractable": "$0",
+      "status": "LIVE code, no value",
+      "evidence": "evidence/siblings_native_live.json"
+    }
+  ],
+  "blockers": [
+    "Profit below $5 floor: live gross 33,150,325,995,800 wei = $0.0510; net after exploit gas $0.0470; best repatriated net with pre-funded Robinhood gas $0.0314.",
+    "All-in from an empty Ethereum treasury is negative (-$0.034): 0.001 ETH bridge-in + L1 gas ($1.5909 total) plus exit fees/gas exceed the $0.051 output.",
+    "All 357 Blockscout module token balances cannot reach $5: 175 priced tokens sum $0.000968; top-58 no-fee constant-product upper bound $0.4877; other 299 entries are dust/no liquidity; top token pool charges 90% fee.",
+    "Siblings on 6 other AKKA chains hold 0 native and dust tokens only; no loop/repeatable accrual (module balance becomes 0 after one call).",
+    "V4 pool state changed since dossier: output fell 4.50% from 34,711,027,855,276 to 33,150,325,995,800 wei at fresh pin."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: route reverts or module state changed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight exact balance 8e28, chain 4663, V4 pool key fee=900000/tickSpacing=9000; script asserts output>0 and balance 0"
+    },
+    {
+      "risk": "Smart contract: another caller sweeps module first",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Single atomic tx direct to sequencer RPC; check balance same block; no pre-announcement"
+    },
+    {
+      "risk": "Market: 90% V4 pool fee and price impact cap output",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Measured live fork output 33,150,325,995,800 wei; fixed balance so no size optimization possible"
+    },
+    {
+      "risk": "Execution: gas or L1 data fee spike turns net negative",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Gas at pin 0.02 gwei and 129,938 gas = $0.0040; cap gas limit and abort if fee exceeds output"
+    },
+    {
+      "risk": "MEV/front-running/copycat on permissionless call",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No private relay on Robinhood Chain; direct sequencer submission; single atomic full-balance sweep"
+    },
+    {
+      "risk": "Bridge: Layerswap/Relay failure or canonical 7-day withdrawal",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use quoted fast route with minOut 0.00002648 ETH; fallback canonical Outbox after challenge period"
+    },
+    {
+      "risk": "Cross-chain funding: fixed L1 gas and bridge fees exceed tiny output",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "NO-GO verdict; if proceeding, only from pre-funded Robinhood gas and treat as dust"
+    },
+    {
+      "risk": "Regulatory/legal/sanctions and counterparty admin upgrade",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless immutable module; no KYC/securities; comply with local law; bytecode hash verified"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/DrainModule.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/dexscreener_57_liquid_candidates.json",
+    "evidence/dexscreener_all_module_tokens.json",
+    "evidence/dexscreener_top_unvalued_raw.json",
+    "evidence/duplicate_overlap_check.txt",
+    "evidence/flashloan_lender_robinhood.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/lifi_quotes.json",
+    "evidence/live_calldata_estimate.json",
+    "evidence/module_token_balances_raw.txt",
+    "evidence/raw_live_state.json",
+    "evidence/siblings_native_live.json",
+    "verdict.json"
+  ]
+}

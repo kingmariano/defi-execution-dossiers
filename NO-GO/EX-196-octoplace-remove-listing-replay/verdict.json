@@ -1,0 +1,112 @@
+{
+ "ex_id": "EX-196",
+ "protocol": "OCTOplace",
+ "chain": "Theta / Kava EVM",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 37185972,
+ "state_checked_at": "2026-12-24T20:36:00Z",
+ "min_capital_usd": 0.1663,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none verified \u2014 canonical Aave V3 Pool/Balancer V2 Vault have code size 0 on Theta and Kava; native TFUEL/KAVA flash source absent; unnecessary (direct capital $0.10 total: 14.8 TFUEL + 0.501 KAVA)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.0431,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Theta: Meter Passport disabled (live page: transfers temporarily unavailable), fallback Binance (KYC) TFUEL withdrawal fee 2.8 TFUEL min 5.6 TFUEL; thirdweb bridge UNVERIFIED. Kava: Stargate wETH/USDT or Binance KAVA EVM (withdrawal fee 0.002 KAVA min 0.1 KAVA); Axelar reported paused 2026-11-14 (UNVERIFIED). Gas tokens are native TFUEL/KAVA.",
+ "bridge_route_chain_to_eth": "Theta/Kava native deposit to Binance (KYC) -> sell to ETH/USDT -> Binance ETH ERC20 withdrawal fee 0.00015 ETH ($0.2306) min 0.001 ETH ($1.5373), USDT min 5 USDT; combined target net $0.2907 is below every min => standalone self-custody ETH realizable $0.00; marginal net with existing Binance balance >=0.001 ETH is $0.0431.",
+ "private_mempool": "No verified private builder relay on Theta mainnet or Kava EVM (Kava Cosmos/Tendermint mempool is visible to validators). Mitigation: single atomic OctoplaceExecutor.attack() tx (mock NFT + createListing + repeated removeListingById + payout), direct RPC/own node (PRIVATE_RPC_URL); copycat can duplicate tx and steal ~$0.29 leaving only gas loss.",
+ "siblings": [
+  "Theta v1 SwapFlat 0x6E4c614da85DD861E08f84706742239dBA892Df1: 50 TFUEL live at block 37185972; txCharge 10 TFUEL; net 45.2 TFUEL = $0.26345 target-chain; listing 3 cancelled remove eth_call succeeds",
+  "Kava v1 SwapFlat 0x61F91266F6abEA61447E00EB781A3c38A3d1b925: 1.007003 KAVA live; txCharge 0.5 KAVA; fork at 24098702 PASS net +1.0 KAVA = $0.02726 target-chain, residual 0.007003 KAVA",
+  "Theta v2 proxies 0xa53693f5\u2026afac7 & 0x14459D6C\u20265781b: 0 native, getTxCharge=0; Kava v2 proxy 0xBfb7Dde2\u20264842: 0 native; no value",
+  "Kava other OCTOplace contracts (0x33ca\u20269259, 0x1210\u202684ef, 0x2677\u2026d064, 0x2281\u20265a8a, 0x494c\u20269dbb): 0.000002 KAVA each total 0.00001 KAVA dust, no drain path",
+  "Avalanche Glacier token proxy 0x37128714\u202628F6 / minter 0xB8923e69\u2026609F: no unprivileged mint/withdraw found; no native value"
+ ],
+ "blockers": [
+  "Profit < $5: fresh Kava fork at block 24,098,702 nets +1 KAVA ($0.02726 after gas); Theta live state has 50 TFUEL ($0.29143 gross, net 45.2 TFUEL after 4.8 TFUEL gas = $0.26345); combined target-chain net $0.29072, below $5 by $4.71.",
+  "No standalone economical exit to ETH treasury: Meter Passport is disabled; fallback Binance ETH ERC20 withdrawal fee $0.2306 with minimum $1.5373 (USDT min 5 USDT) exceeds $0.2907 profit, so standalone realizable = $0.00; max marginal with existing Binance balance is $0.0431 before ~$0.05 ETH deposit gas.",
+  "Not loopable: finite SwapFlat balances (50 TFUEL / 1.007003 KAVA) drain once; Kava residual 0.007003 < 0.5 txCharge, Theta residual 0; no repeat/emission.",
+  "No flashloan needed/available: capital $0.10 dust (Theta 14.8 TFUEL $0.0863 + Kava 0.50095 KAVA $0.0137); canonical Aave/Balancer code size 0 on both chains; min capital fits $500."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: revert/upgrade/pause/hidden guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Matching code hash/size, Kava fresh fork PASS, Theta live eth_call replay succeeds, preflight exact balance/txCharge"
+  },
+  {
+   "risk": "Market: TFUEL/KAVA price/liquidity",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "CEX markets exist; total value $0.29; price moves are cents only"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/ordering/CEX failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "1.2M gas budget Theta, 947,659 measured Kava, atomic helper, direct RPC; failed tx loses gas only (~$0.03)"
+  },
+  {
+   "risk": "MEV/front-running/copycats",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Single atomic tx, direct validator/own-node RPC; copycat can steal $0.29 leaving gas loss"
+  },
+  {
+   "risk": "Bridge contract/delay/wrapped-asset/counterparty",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Meter Passport disabled; fallback Binance KYC route; Stargate for Kava wETH/USDT; standalone exit remains blocked by CEX fee/min"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdiction/sanctions/KYC/AML",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "On-chain exploit permissionless; CEX fallback requires KYC/AML; verify local law"
+  },
+  {
+   "risk": "Counterparty/admin: admin keys/upgradeability/off-chain keeper",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "v1 SwapFlat/DataFlat non-upgradeable; no admin/off-chain keeper needed; only listing owner check"
+  },
+  {
+   "risk": "Token behavior: native transfer failure/reentrancy",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Native .call require success; all steps atomic; use EOA beneficiary"
+  },
+  {
+   "risk": "Economics: sub-$5 profit and blocked repatriation minimum",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified target net $0.2907, standalone realizable $0, max marginal $0.0431; ACK_BELOW_5USD guard"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/OctoplaceExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/OctoplaceExploit_fresh.t.sol",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/fork_kava_fresh.log",
+  "evidence/fork_kava_fresh_first.log",
+  "evidence/live_reads_raw.json",
+  "evidence/prices_llama.json",
+  "evidence/source_excerpts.md",
+  "verdict.json"
+ ]
+}

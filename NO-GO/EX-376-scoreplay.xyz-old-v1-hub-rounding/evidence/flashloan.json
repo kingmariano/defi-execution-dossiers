@@ -1,0 +1,27 @@
+{
+  "required_asset": "none (msg.value=0 for buyTokens; native ETH only for gas)",
+  "hypotheses": {
+    "atomic_flashloan_required_asset": {
+      "feasible": false,
+      "needed": false,
+      "reason": "Attacker principal is exactly 0 wei. Both buyTokens calls send msg.value=0 and cost=0; sellTokens pays native ETH. Borrowing any asset adds a fee with zero benefit. Live Base lenders checked at block 77079848: Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 code 1,933 B with WETH balance 171,659,052,948,867 wei; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 code 24,512 B with WETH balance 20,977,164,630,998,647,636 wei; Uniswap V3 factory 0x33128a8fC17869897dcE68Ed026d694621f6FDfD code 24,535 B. All are unnecessary; a 0.05% Aave fee on any notional would only reduce the $0.184 gross."
+    },
+    "acquisition_only_flashloan": {
+      "feasible": false,
+      "reason": "No token acquisition is needed: kasd2 is minted free by the hub in the same tx. Borrowing kasd2 would add a fee and is not required."
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "feasible": false,
+      "reason": "Not applicable: the position is a free hub-minted LBC token, no LP/receipt/PT token exists for this path; hub holds WETH directly and pays native ETH."
+    },
+    "flashloan_plus_collateralized_loop": {
+      "feasible": false,
+      "reason": "Not applicable: no collateral/loop; profit is a one-time 124e12 wei accounting bucket, not a yield stream. No lending market is needed and no loop exists."
+    },
+    "cross_chain_or_non_atomic": {
+      "feasible": false,
+      "reason": "The 17 buy/sell cycles are atomic on Base; no cross-chain leg is needed for the exploit. Only funding of Base gas is cross-chain (Relay/canonical bridge). No non-atomic variant improves profit."
+    }
+  },
+  "final_determination": "unnecessary — capital is dust/zero principal; exact gas cost $0.053, max gross $0.184 < $5. flashloan_feasible=false, provider=none, fee_usd=0"
+}

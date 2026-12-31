@@ -1,0 +1,163 @@
+{
+  "ex_id": "EX-159",
+  "protocol": "Nexter / Bhavish (BhavishBalancerVault share-mint denominator desync)",
+  "chain": "Polygon PoS (137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99624300,
+  "state_checked_at": "2026-12-24T21:06:44Z",
+  "min_capital_usd": 0.03385,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 impossible atomically: EOA-only (lossyWrapper=0) rejects contract flash receivers and withdraw requires strict next-block timestamp (lockPeriod=0); 0.1028 POL capital is $0.0058 dust, no flashloan needed",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.1761,
+  "max_profit_usd": 0.1825,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Polygon: Across V3 WETH route Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096, input WETH -> output WETH 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619, live 0.005 WETH quote fee 0.003225619970652 ETH (~64.5%, $4.97 fixed gas dominates tiny size), ~2s, isAmountTooLow=false; native-ETH route ROUTE_NOT_ENABLED; fallback canonical Polygon PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 / ChildChainManager 0xA6FA4fB5f76172d178d61B04b0ecd319C5d1C0aa (~7d exit challenge) or Binance CEX: ETH deposit gas ~$0.0036, buy POL, withdraw POL Polygon min 0.44 POL ($0.0246) fee 0.1 POL ($0.0056), enabled 200 conf (~5-10min); gas token POL.",
+  "bridge_route_chain_to_eth": "Polygon -> ETH: swap extracted POL to USDC via deep Uniswap V3 WPOL/USDC pool 0x9B08288C3Be4F62bbf8d1C20Ac9C5e6f9467d8B7 ($932,589.77 liquidity, fee 0.05%, price impact <0.001% for 3.26 POL) or QuickSwap; Across Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live 3 USDC quote fee 0.027525 USDC (~0.9175%) ~7s; 0.05 WETH quote fee 0.0000236042 WETH (~0.0472%) ~6s; fallback canonical Polygon bridge (7-day challenge) or Binance CEX USDC Polygon min 5 USDC fee 0.12 USDC / POL min 0.44 POL then ETH Ethereum withdraw min 0.001 ETH ($1.541) fee 0.00015 ETH ($0.2312). Fixed bridge/CEX minimums exceed $0.18 profit, so ETH-treasury net is $0 unless retained as USDC/POL on Polygon; on-Polygon DEX net ~$0.1761.",
+  "private_mempool": "Polygon PoS (Bor/Heimdall EVM) has public validator mempool and no canonical private mempool/Flashbots equivalent; use own/private RPC or paid private relay (bloXroute/Merkle) and minimal block gap. Shares are internal non-transferable mapping keyed to EOA; msg.sender==_user and lossyWrapper=0 reject contracts, so copycat cannot withdraw your shares; only admin/operator performClaim/pause could change state between deposit and withdraw; preflight A/D immediately before both txs. NO-GO so do not broadcast.",
+  "siblings": [
+    {
+      "target": "BhavishBalancerVault target",
+      "chain": "Polygon 137",
+      "address": "0x8BA54959441124C315843057cA415DA0C815E161",
+      "tvl_or_balance": "A=109.815303118527421585 POL, D=3.258822708961150279 POL, ratio 33.697845",
+      "estimated_extractable_usd": 0.182545,
+      "status": "Live; fork PASS 0.1 and Xmax at 99624300; codehash 0x42ddc9...6a23e; net on-chain $0.1761 (<$5)",
+      "evidence": "evidence/polygon_pinned_state.json; evidence/fork_test.log"
+    },
+    {
+      "target": "Same-cluster BhavishBalancerVault siblings",
+      "chain": "Polygon 137",
+      "address": "0x61a45b589da5d5457996ffad20cc6a20390bdca6; 0x773b56a4d65b7f1b9ad19bf22dd969f6eb623443; 0x8af3ee5735282ede40e876d8fe32f3f090e0bdf1",
+      "tvl_or_balance": "0x61a: A=1 wei D=2.59 POL ratio 3.86e-19; 0x773: A=0.6523 D=1.3057 ratio 0.4996; 0x8af3: A=0 D=1.6168 ratio 0",
+      "estimated_extractable_usd": 0,
+      "status": "All A<=D; no profitable deposit; scanned at 99624300",
+      "evidence": "evidence/sibling_vault_scan.json"
+    },
+    {
+      "target": "Other 54 Bhavish vaults (Native/Balancer/NoLoss)",
+      "chain": "Polygon 137",
+      "address": "see evidence/polygon_pinned_state.json",
+      "tvl_or_balance": "all A<=D (max other ratio 1.0; largest other BhavishNativeVault 0x3bc0d5 A=149.021 D=166.460 ratio 0.8952); NoLoss 0xbc236e A=1 POL D=0",
+      "estimated_extractable_usd": 0,
+      "status": "No A>D with D>0; 58 vaults scanned total",
+      "evidence": "evidence/sibling_vault_scan.json"
+    },
+    {
+      "target": "Mantle deployment",
+      "chain": "Mantle 5000",
+      "address": "0xca0112597B795728d0aFC33dB2E3eD56D95F624d",
+      "tvl_or_balance": "code 22,982 B, native balance 0, vaultDeposit/totalAssets revert",
+      "estimated_extractable_usd": 0,
+      "status": "Not a Bhavish vault; no 13.5k-byte vault clusters in Mantle deploy artifacts",
+      "evidence": "evidence/sibling_vault_scan.json"
+    },
+    {
+      "target": "Duplicate/overlap check and legacy predictions",
+      "chain": "all",
+      "address": "legacy OddzPrediction/BhavishPrediction",
+      "tvl_or_balance": "no active/bettable round; only old July/Aug 2022 rounds",
+      "estimated_extractable_usd": 0,
+      "status": "No duplicate EX (pocs/INDEX.csv only EX-159); secondary stale-refund excluded/UNVERIFIED",
+      "evidence": "pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Economic threshold: optimized max net 3,258,496,826,690,254,143 wei POL = $0.182545 gross / $0.176138 net after gas+swap at live POL $0.056021175, far below $5.",
+    "One-shot cap: stale totalDeposit D=3.258822708961150279 POL caps extraction; at Xmax=floor(D^2/(A-2D))=102,808,966,677,844,410 wei, D_new=21 wei, second loop divides by 21 wei / cannot withdraw; no repeatable loop.",
+    "Atomic flashloan impossible: lossyWrapper=0 rejects contract callers (fork test_contract_caller_blocked PASS) and lockPeriod=0 strict userLastDepositTime+0<block.timestamp requires next block (same-block withdraw revert PASS); acquisition-only/collateralized loop uneconomic vs $0.18 gross.",
+    "ETH treasury repatriation fixed costs exceed profit: Across 3 USDC fee 0.027525 USDC (min quote), Binance USDC Polygon min 5 USDC/fee 0.12 USDC, ETH Ethereum withdraw min 0.001 ETH ($1.54), POL Polygon min 0.44 POL; must retain on Polygon/accumulate.",
+    "No larger sibling: 58 Bhavish vaults scanned at 99624300; only target has A>D (ratio 33.697845); all others A<=D; Mantle address is not a vault."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin pauses vault, changes lockPeriod/maxCapacity, or performClaim/Refund changes totalDeposit",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight reads live codehash 0x42ddc9, paused=false, lockPeriod=0, lossyWrapper=0, A>2D and D immediately before deposit and withdraw; recompute X on any change; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: deposit/withdraw underflow or revert after state/front-run change",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Xmax=floor(D^2/(A-2D)) with 21-wei headroom or conservative 0.1 POL; withdraw next timestamp; if revert wait/recompute smaller X"
+    },
+    {
+      "risk": "Market: POL price decline or DEX exit slippage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live POL price $0.056021175 and Uni V3 WPOL/USDC pool $932,589.77 liquidity; 3.26 POL impact negligible; 0.05% fee included"
+    },
+    {
+      "risk": "Execution: Polygon gas/RPC failure, deposit lands but withdraw fails",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas 252,634*280 gwei=0.07074 POL included; sign offline/own RPC; verify shares then withdraw next block; no leverage/liquidation"
+    },
+    {
+      "risk": "MEV/copycat/ordering: front-run deposit dilutes share price or sandwiches withdraw",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Shares non-transferable and EOA-only (msg.sender==_user); private/own RPC; minimal block gap; preflight A/D; copycat cannot withdraw your shares"
+    },
+    {
+      "risk": "Bridge/repatriation: Across/CEX fixed minimum and fee exceed $0.18 profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live quotes show Across 3 USDC fee $0.0275, Binance ETH min $1.54, Polygon USDC min $5/fee $0.12; retain on Polygon or accumulate; keep own capital only"
+    },
+    {
+      "risk": "Regulatory/legal: KYC/sanctions/CEX policy on POL/USDC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain vault path; lawful self-custody; small notional; no legal/securities claim"
+    },
+    {
+      "risk": "Counterparty/admin: centralized bhavishAdmin/operator and prediction SDK",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified immutable cluster, no proxy; admin cannot withdraw user shares directly; preflight config/state; avoid performPrediction-dependent paths"
+    },
+    {
+      "risk": "Oracle/model: no oracle in path; totalAssets=address(this).balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live raw balance reads at pins; no price oracle dependency; assetPair/supportedCurrency informational only"
+    },
+    {
+      "risk": "Economic: optimized net ~$0.1761 far below $5 threshold",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verdict NO-GO; run.sh requires CONFIRM_BROADCAST and ACKNOWLEDGE_NO_GO; do not broadcast"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX159Attack.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/NexterFresh.t.sol",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/fork_test.log",
+    "evidence/live_checks.json",
+    "evidence/polygon_pinned_state.json",
+    "evidence/prices_exit_liquidity.json",
+    "evidence/provider_liquidity.json",
+    "evidence/sibling_vault_scan.json",
+    "verdict.json"
+  ]
+}

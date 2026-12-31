@@ -1,0 +1,144 @@
+{
+ "block": 39018330,
+ "eth_usd_placeholder": "not applicable; Arc native gas is USDC",
+ "formula": {
+  "curve_constant_product": "vTokens_new = vTokens_old*vUsdc_old/vUsdc_new; marketCap = totalSupply * vUsdc / vTokens",
+  "totalSupply": "1000000000000000000000000000",
+  "graduationMcap_wei": "69000000000000000000000",
+  "graduationMcap_usdc": 69000.0,
+  "x_needed_fef3": "14903388876359631514457",
+  "net_deposit_needed_fef3_usdc": "11621731194322195666621",
+  "gross_spend_needed_fef3_usdc": 1.173912241850727e+22,
+  "x_needed_top_vuln": "14903388876359631514477",
+  "net_deposit_needed_top_vuln_usdc": "11591343802656039870957",
+  "gross_spend_needed_top_vuln_usdc": 1.1708428083490948e+22,
+  "fee_pct_per_buy": 1.0
+ },
+ "FEF3_curve_0x73115": {
+  "dossier_pin_state_at_38753200": {
+   "vUsdc_wei": "3281657682037435847836",
+   "vTokens_wei": "980906697739864668226014963",
+   "usdcReserve_wei": "281657682037435847836",
+   "graduated": false
+  },
+  "fresh_pin_state_at_39018330": {
+   "vUsdc_wei": "3281657682037435847836",
+   "vTokens_wei": "980906697739864668226014963",
+   "usdcReserve_wei": "281657682037435847836",
+   "graduated": false,
+   "unchanged": true
+  },
+  "victim_15k_scenario_attacker_b1_1000_usdc": {
+   "profit_usdc": 13704.168091,
+   "attacker_initial_usdc": 1000.0,
+   "victim_spend_usdc": 15000.0,
+   "pair_USDC_reserve_after_migration_usdc": 16121.657683,
+   "burned_USDC_usdc": 11358.120997,
+   "dump_USDC_usdc": 3346.047095
+  },
+  "victim_grid_usdc": {
+   "b1_1": 83.870065,
+   "b1_10": 806.602132,
+   "b1_100": 5775.646667,
+   "b1_500": 12124.735353,
+   "b1_1000": 13704.168091
+  },
+  "self_trigger_grid_loss_usdc": {
+   "b1_10": 1688.148971,
+   "b1_100": 1410.079836,
+   "b1_500": 831.231887,
+   "b1_1000": 565.716847,
+   "b1_3000": 279.629984,
+   "b1_6000": 184.624667,
+   "b1_10000": 143.034536,
+   "b1_11500": 134.633488,
+   "b1_11700": 133.670441,
+   "b1_11720": 133.575881,
+   "b1_11735": 133.505166,
+   "b1_11739": 133.486338,
+   "b1_11739.1": 133.485867
+  },
+  "self_trigger_best_observed_loss_usdc": 133.485867,
+  "self_trigger_conclusion": "attacker self-trigger loses money (minimum observed -$133.49 on ~$11,740 gross spend)"
+ },
+ "top_vulnerable_7517_curve_0x722c": {
+  "token": "0x00004E97d6F986BAC5549dE4e97Bc5Cb7EB349eC",
+  "fresh_pin_state_at_39018330": {
+   "vUsdc_wei": "3312045073703591643520",
+   "vTokens_wei": "971907062967731028891264583",
+   "usdcReserve_wei": "312045073703591643520",
+   "graduated": false
+  },
+  "self_trigger_grid_loss_usdc": {
+   "b1_11108.428083": 1118.35866,
+   "b1_11408.428083": 1102.6706,
+   "b1_11608.428083": 1092.64632,
+   "b1_11688.428083": 1088.72926,
+   "b1_11706.428083": 1087.85504,
+   "b1_11707.928083": 1087.7823
+  },
+  "self_trigger_best_observed_loss_usdc": 108.77823,
+  "self_trigger_conclusion": "attacker self-trigger loses money (minimum observed -$108.78)"
+ },
+ "flashloan_analysis": {
+  "atomic_flashloan_of_USDC_for_self_trigger": {
+   "required_amount_usdc": 11739.12,
+   "best_net_pnl_usdc": -108.78,
+   "can_repay": false,
+   "reason": "creation of pair+migration in one tx by the only buyer recovers ~99% of own spend minus 1% curve fees and dead-LP leakage; even at zero flashloan fee the tx loses >=108.78 USDC"
+  },
+  "acquisition_only_flashloan": {
+   "feasible": false,
+   "reason": "buying seed tokens and preseed pair then unwinding in same tx yields a loss from 1% curve buy fee + sell fee; no graduation in same tx without a second buy of ~11.7k USDC which is also loss-making; cannot be repaid from exit proceeds"
+  },
+  "LP_receipt_PT_token_flashloan": {
+   "applicable": false,
+   "reason": "no LP/receipt/PT token exists before pair creation; no Arc lender identified"
+  },
+  "flashloan_plus_collateralized_loop": {
+   "applicable": false,
+   "reason": "no live lending market / collateral market found on Arc; position is illiquid pre-graduation"
+  },
+  "cross_chain_non_atomic": {
+   "feasible": false,
+   "reason": "victim must be a separate buyer tx after attacker seeds pair; no permissionless victim exists and no curve is within $65,149 of graduation"
+  }
+ },
+ "all_curves_scan": {
+  "tokens": 690,
+  "states_valid": 690,
+  "graduated": 5,
+  "graduated_all_migrated": true,
+  "max_non_graduated_mc_usdc": 3850.93,
+  "max_non_graduated_token": "0xcD303adf872a286172BF9472Aa94cB6dFBe37e96",
+  "max_non_graduated_curve": "0xac89E022FF8De2dad11893e4A5c03fe51254B676",
+  "max_non_graduated_reserve_usdc": 520.8144782388968,
+  "min_headroom_usdc": 65149.07,
+  "vulnerable_7517_template_count_known": 74,
+  "vulnerable_7517_top_reserve_usdc": 312.04507370359164,
+  "vulnerable_7517_top_token": "0x00004E97d6F986BAC5549dE4e97Bc5Cb7EB349eC",
+  "vulnerable_7517_top_curve": "0x722c659337d676D156992D4dB45CE7c41a2AAB4C",
+  "note": "410 curves returned code size 0 due to Arc RPC rate-limited eth_getCode; state scan still covers all 690 curves and no curve is near graduation. Top mc curve 0xac89 uses 7649-byte Uniswap-v4-migration template, not the WarpDex-pair template."
+ },
+ "cross_chain_quotes_relay": {
+  "ethereum_to_arc_50_USDC": {
+   "amount_in_usdc": 50,
+   "amount_out_usdc": 49.973179,
+   "fee_usdc": 0.026821,
+   "fee_pct": 0.053642,
+   "time_s": 1,
+   "route_steps": 2
+  },
+  "arc_to_ethereum_50_USDC": {
+   "amount_in_usdc": 50,
+   "amount_out_usdc": 49.769672,
+   "fee_usdc": 0.230328,
+   "fee_pct": 0.460656,
+   "time_s": 5,
+   "route_steps": 2
+  }
+ },
+ "expected_profit_now_usd": 0.0,
+ "max_conditional_profit_if_15k_victim_appears_usd": 13704.168091,
+ "min_conditional_capital_usd": 1.0
+}

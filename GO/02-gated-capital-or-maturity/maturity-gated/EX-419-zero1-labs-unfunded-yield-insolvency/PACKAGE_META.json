@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-419",
+  "protocol": "Zero1 Labs (DEAI DailyVesting staking vaults)",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 71.3,
+  "max_profit_usd": 268.89,
+  "min_capital_usd": 499.22,
+  "loops": 1,
+  "maturity_days": 273.93,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity gate: DAILY3 lockPeriod=23,667,687s (273.9316 days); full profit from pin T0 2026-12-31T00:16:11Z matures 2027-09-30T22:37:38Z; stake later shifts maturity; claim is linear so partial early unwinds pay pro-rata (same-block claim=0), but full interest requires full lock and cannot be shortened/bypassed.",
+    "Capital fits $500: recommended 0.3115 ETH principal ($498.51) + conservative 1.2M gas ($0.70) = $499.22 all-in -> $71.30 net; absolute $5 threshold ~0.02 ETH ($32.01) + gas = $32.71 -> $5.06 net. Unconstrained optimum 8 ETH ($12,803) -> $268.89 net is capital-gated beyond budget.",
+    "Owner/ProxyAdmin risk: owner EOA 0xFA330... can rescueERC20Token / setVestingStop / setLockPeriod / setApy with no timelock; last owner tx 2026-08-07 (dormant) but worst-case loss up to $499.22 principal+gas; `isVestingStop` blocks claim too.",
+    "Vault insolvency / competition: DAILY3 balance 5.42M DEAI vs our ~1.39M full claim; other claims active (115k DEAI 2026-12-14, 55.7k 2026-12-23, 365 2026-12-27) and vault4 has been drained 12,789.86 DEAI since dossier pin; claim can revert if vault insufficient; monitor and partial-claim early.",
+    "Market risk over 273.93d: DEAI is an unhedged low-liquidity token (only V3 WETH pool ~1.496 WETH/$9.8k); pile ~14% expected return can be erased by DEAI price/liquidity decline or pool removal; exit via private RPC/bundle with MIN_WETH_OUT guard.",
+    "UNVERIFIED forward items: 2027 gas/base fee, 2027 DEAI price/pool liquidity, future owner action and other stakers' claims, Vault4 implementation source (not in primary path); raw Vault4 slot 0x6b56ee02 differs from balance-implied withdrawn by constant 935,896.09134 DEAI."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

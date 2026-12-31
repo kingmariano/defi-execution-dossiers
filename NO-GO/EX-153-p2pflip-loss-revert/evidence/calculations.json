@@ -1,0 +1,100 @@
+{
+  "fresh_block": 190099567,
+  "fresh_block_timestamp": 1798142188,
+  "dossier_pin": 189735117,
+  "state_unchanged_since_pin": {
+    "nextFlipId_pin": 460,
+    "nextFlipId_fresh": 460,
+    "activeFlipCount_pin": 0,
+    "activeFlipCount_fresh": 0,
+    "custody_native_wei": "82593758515683156",
+    "custody_usdt_units": "11020000",
+    "custody_mat_wei": "10349434777777776999",
+    "last_flip_id": 459,
+    "last_flip_createdAt": 1751984249,
+    "seconds_before_fresh": 46157939,
+    "days_before_fresh": 534.235,
+    "last_flip_token": "MAT",
+    "last_flip_amount_wei": "100000000000000000 (0.1 MAT)",
+    "active_seconds_since_last_flip": "~46,157,939 s (534 days; 17.6 months); zero new flips in 364,450 blocks / 91,112 s between pin and fresh"
+  },
+  "fees_and_profit_math": {
+    "feeBP": 50,
+    "fee_formula": "fee = (2*X / 10000)*feeBP + ((2*X % 10000)*feeBP)/10000 = 1% of stake X",
+    "own_capital_net_per_success": "X - fee = 0.99X (plus victim stake forfeited X; total pool 2X - fee to attacker)",
+    "examples": {
+      "USDT_min_1": {
+        "stake_units": 1000000,
+        "fee_units": 10000,
+        "payout_units": 1990000,
+        "net_own_usdt": "0.99",
+        "net_own_usd": 0.99,
+        "net_after_gas_usd": "0.98987"
+      },
+      "USDT_10": {
+        "stake_units": 10000000,
+        "fee_units": 100000,
+        "payout_units": 19900000,
+        "net_own_usdt": "9.9",
+        "net_own_usd": 9.9,
+        "net_after_gas_usd": "9.89974"
+      },
+      "native_1_BNB": {
+        "stake_wei": 1000000000000000000,
+        "fee_wei": 10000000000000000,
+        "payout_wei": 1990000000000000000,
+        "net_own_bnb": "0.99",
+        "net_own_usd": "452.925"
+      },
+      "native_min_0_0001_BNB": {
+        "stake_wei": 100000000000000,
+        "fee_wei": 1000000000000,
+        "payout_wei": 199000000000000,
+        "net_own_bnb": "0.000099",
+        "net_own_usd": "0.0452925"
+      }
+    },
+    "threshold_for_5usd_net": {
+      "usdt_stake": "5.0505 USDT",
+      "native_stake_bnb": "0.011039 BNB"
+    },
+    "dossier_claim": "Dossier said +9.9 USDT on 10 USDT and +0.99 USDT on 1 USDT \u2014 arithmetic correct. Dossier omitted that last historical flip is 2025-07-08 (not 'recent') and that min 1 USDT / min native flips are below $5 floor and no active victim exists."
+  },
+  "flashloan": {
+    "provider": "MSwap V2 USDT/WBNB pair 0xD79C8dCd2400c602CF1eC6a4371DEBEf1210C792 (token0 WBNB, token1 USDT)",
+    "live_USDT_reserve_units": "964544353 (964.544353 USDT)",
+    "max_borrow_approx_usdt": "~961.6 USDT (after 0.3% fee buffer; reserve 964.54 USDT)",
+    "flash_fee": "0.3% (Uniswap V2 same-token repayment ceil(amount*1000/997)); 1 USDT borrow repays 1,003,010 units = 1.003010 USDT (fee 0.003010 USDT = 0.301%)",
+    "fork_test": {
+      "borrow_1_usdt_repay_units": 1003010,
+      "net_profit_1usdt_flash_units": 986990,
+      "net_profit_10usdt_flash_units": 9869909,
+      "losing_block": "whole tx reverts; no capital at risk; only gas lost",
+      "winning_block": "withdraw 2X-fee, repay flash 1.003009X, forward 0.986991X to owner (profitable)"
+    },
+    "verdict": "feasible and fork-tested but unnecessary: own capital 1-10 USDT << $500 budget and own-capital net 0.99X > flash net 0.9870X; Aave/Balancer/Morpho/Euler/Oku pools absent or no USDT liquidity (Aave/Balancer/etc code size 0 on chain 698; Oku getPool returns zero for USDT/WBNB & USDT/WETH)."
+  },
+  "gas_costs": {
+    "gas_price_wei": 1000000,
+    "base_fee_wei": 0,
+    "native_losing_gas": 178426,
+    "native_winning_gas": 201567,
+    "usdt_losing_gas": 246571,
+    "usdt_winning_gas": 286725,
+    "native_winning_gas_usd": "0.00009221690250",
+    "usdt_winning_gas_usd": "0.00013117668750",
+    "full_setup_note": "Helper deployment ~250-400k gas plus L1 security fee ~0.0000002-0.0000004 BNB/tx; <$0.001 per attempt."
+  },
+  "min_capital": {
+    "usdt_min_own": "1.00 USDT + gas <$0.001 => ~$1.001",
+    "native_min_own": "0.0001 BNB ($0.04575) + gas <$0.001 => ~$0.046",
+    "extra_eth_treasury_funding": "bridge min/fees UNVERIFIED; any ETH->Matchain route adds fixed bridge/gas cost; $500 budget fits easily if victim exists"
+  },
+  "max_profit_current_usd": 0,
+  "max_profit_conditional_examples": {
+    "10_USDT_flip_own_net_usd": "9.90",
+    "10_USDT_flip_flash_net_usd": "9.869909",
+    "1_USDT_min_flip_own_net_usd": "0.99",
+    "note": "unbounded in principle by victim stake; none exists now; historical flips 0.1 MAT with no MAT/USDT DEX pair"
+  }
+}

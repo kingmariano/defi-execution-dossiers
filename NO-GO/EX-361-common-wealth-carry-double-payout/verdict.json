@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-361",
+  "protocol": "Common Wealth (WLTH)",
+  "chain": "Base (8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77062031,
+  "state_checked_at": "2026-12-30T05:15:00Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 exploit requires an existing qualifying investor account's historical InvestmentNFT value checkpoint + account-bound ended WLTH stake; no lender can supply a past-block accountValueHistory or msg.sender authorization. WLTH staking starts at block.timestamp with MIN_STAKING_DURATION=6*30 days=15,552,000s and PreviousStake is pushed only when ended, so atomic repayment is impossible; transferring/buying InvestmentNFT does not transfer past checkpoints (fork: attacker current value 256 USDC but past value at block 70,000,000=0, availableFundsDetails=0). Holder needs zero principal (gas only ~$0.01), so flashloan unnecessary for holder and impossible for non-holder.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base 8453: canonical OP Stack Base bridge L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35.depositETH(uint32,bytes) payable -> Base L2StandardBridge 0x4200000000000000000000000000000000000010; ETH native gas token; ~1-5 min; live estimate 659,419 gas * 78,574,007 wei = 0.0000518 ETH = $0.0797 + L2 execution; fallback Relay/Across/LiFi (Relay 429/LiFi 403 quotes UNVERIFIED) or CEX. Holder needs gas only (~$0.01), unprivileged attacker $0.",
+  "bridge_route_chain_to_eth": "Base -> Ethereum: profit asset is USDC direct from fund (no DEX slippage); options: canonical Base USDC withdrawal via L2StandardBridge 0x4200000000000000000000000000000000000010 / L2ToL1MessagePasser 0x4200000000000000000000000000000000000016 -> OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e after 7-day challenge + L1 gas; swap USDC->ETH on Base deep Uniswap pools then bridge; fast bridge Relay/Across/LiFi (quotes UNVERIFIED); or CEX (KYC/availability UNVERIFIED). Unprivileged attacker realizable $0; qualifying holder extra 199.160941 USDC direct transfer.",
+  "private_mempool": "Base is OP Stack L2 with centralized Coinbase sequencer; transactions via RPC ordered by priority fee, no Ethereum-style public pending-tx mempool; no verified Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay endpoint for Base at pin. Mitigation: submit directly to official/private Base RPC or own node; unstake/withdraw are msg.sender-authorized to the qualifying holder only, no AMM swap, so third-party copycat/front-run cannot steal the payout; holder can batch via EIP-7702 SMA7702 or send two txs; worst-case loss gas ~$0.01.",
+  "siblings": [
+    "tSPAX fund 0xdddf2D5BD302eBdf72CA29800Cd55B4d27787069 Base: USDC 140,030.123129; 8 payouts, carryCollected[4..7]=true (281 investors each); +199.160941 USDC accessible only to existing qualifying holder (reference 0xA6e5...); unprivileged attacker $0",
+    "tCEREBRAS fund 0x38c81Eed865101c3ea487340f55020550A8B5149 Base: USDC 37,351.889548; 6 payouts, carryCollected[2..5]=true; holder-only, $0 third-party",
+    "tSPACEX-SERIES2 fund 0xfF7f75F1364C545FE76fcE9F3055265872728e64 Base: USDC 6,708.979299; 7 payouts, carryCollected[5,6]=true; holder-only, $0 third-party",
+    "tXENERGY fund 0xB0AA97262F79F228fD034F1E14DF83558C23355A Base: USDC 11,525.030688; 1 payout, carryCollected[0]=false; owner has not collected carry; $0",
+    "Priceless Fund 0xe8a2f0B7...bf6A (USDC 40,215.769349, 44 payouts) and Alpha Fund 0x0c6E05D0...8E9b (USDC 42,081.107458, 15 payouts): older DETF accounting, carryCollected getter reverts; no permissionless path verified; $0",
+    "Duplicate/overlap check vs all 416 pocs/INDEX.csv and prior reports: only EX-361 for Common Wealth/WLTH; no prior report/address overlap; not EX-400/401 vs EX-51 or EX-371 vs EX-150"
+  ],
+  "blockers": [
+    "Holder-only authorization: StakingForDiscount.unstake and InvestmentFund.withdraw both use msg.sender and StakingForDiscount.calculateDiscountForPastInvestmentValue uses account's own s_stakes/previousStakes + NFT.getPastInvestmentValue(account, payoutBlock). Fresh address getAvailableFundsDetails=0, getPastInvestmentValue(...,70000000)=0, unstake reverts, withdraw reverts (fork pin 77062031). Third-party attacker realizable value $0.",
+    "No permissionless acquisition of qualifying position: buying/transferring tSPAX InvestmentNFT #559 to attacker gives current getInvestmentValue 256 USDC but past value at payout blocks=0 and availableFundsDetails=0 (fork test); historical checkpoint and userNextPayout/stake are per-account and not transferred. New stake starts now, requires current investment, min 6 months, cannot create past entitlement. Staking/withdraw revert for fresh wallet.",
+    "Reference qualifying holder 0xA6e5Fde4e6D81FbDa6184cC56E9E031825231d85 is an EIP-7702 smart account (code 0xef0100...690077...139 = Alchemy SemiModularAccount7702); direct execute from attacker reverts (fork test); no permissionless initialization/takeover. Without that account's key/authorization the +199.160941 USDC (avail 1,262.376219 -> 1,461.537160) is unreachable by an unprivileged attacker.",
+    "One-time holder claim only, not loopable/stream: fund balance 140,030.123129 USDC (dossier pin 141,217.693656, -1,187.570527 drift); carryCollected[4..7]=true, 281 investors each; userNextPayout(holder)=6, global next unlock=8. After withdraw s_userNextPayout advances; no repeat unless future owner provideProfit (privileged, not now).",
+    "UNVERIFIED: whether the operator/user personally controls a qualifying existing investor account is off-chain; if yes, holder path is fork-proven and yields 199.160941 USDC extra one-time; fast-bridge quotes Relay 429/LiFi 403 unavailable (immaterial to $0 attacker value). What would flip verdict: operator controls a qualifying investor key/account, or evidence of a public/unsecured qualifying account (none found), or privileged admin state change exposing entitlement."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: verified proxy/impl codehash and logic live for holder; owner can upgrade/migrate logic; no fix observed",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight EIP-1967 impl slots/codehashes/state/carry/payout checks; fork holder path PASS; monitor upgrades"
+    },
+    {
+      "risk": "Market: USDC direct payout no slippage/depeg; fund USDC 140,030 vs 1,461 payout; other investors could withdraw before holder",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Direct USDC transfer; script checks fund balance >= avail; canonical Base USDC"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce; two-tx unstake+withdraw sequencing; EIP-7702 holder batch or sequential",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run preflight, separate STAGE or batch, retry withdraw if second fails (PreviousStake persists)"
+    },
+    {
+      "risk": "MEV/front-run/copycat: no public pending mempool on Base; msg.sender authorization prevents third-party calls; no AMM swap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Direct Base RPC/own node; holder batch; no approvals; fresh attacker reverts"
+    },
+    {
+      "risk": "Bridge: canonical Base withdrawal 7-day delay; fast bridge quotes UNVERIFIED (Relay 429/LiFi 403); CEX KYC",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Holder may keep USDC on Base or use canonical/CEX exit; fees small vs $199; unprivileged attacker $0"
+    },
+    {
+      "risk": "Regulatory/legal: tokenized investment fund/prediction launchpad; KYC/allowlist/securities/jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "NO-GO for third party; no funds move; legal review before any holder claim"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0xaCB1... EIP-7702 stateless delegator owns ProxyAdmin/fund/staking and can upgrade/pause/set params/provide profit; off-chain profit provider",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "NO-GO; preflight current state/carry; holder claim is current one-time; admin can change logic anytime"
+    },
+    {
+      "risk": "Token behavior: WLTH ERC20 1% stake fee already sunk; USDC 6 decimals; tSPAX NFT per-account history; no transfer of past checkpoints",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified token/NFT source and fork transfer test; script checks stake/NFT/past value"
+    },
+    {
+      "risk": "Authorization/account: requires control of existing qualifying investor account (reference holder EIP-7702 SMA7702); fresh attacker $0 and reverts",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; preflight requires ended stake+avail>0; do not attempt from fresh wallet; if operator controls account, holder path works"
+    },
+    {
+      "risk": "Time/opportunity: no time stream; one-time holder claim; no permissionless path; off-chain key uncertainty",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Classify NO-GO; monitor for publicly callable qualifying accounts only if evidenced"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/CommonWealthCarry.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/FreshCommonWealth.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicate_check.json",
+    "evidence/fresh_fork.log",
+    "evidence/live_state_raw.json",
+    "evidence/negative_controls.md",
+    "evidence/siblings.json",
+    "evidence/source/InvestmentFund_0x6a03.sol",
+    "evidence/source/InvestmentNFT_0xc175.sol",
+    "evidence/source/StakingForDiscount_0xed7b.sol",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

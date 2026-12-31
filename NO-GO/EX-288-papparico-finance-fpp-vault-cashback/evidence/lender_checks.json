@@ -1,0 +1,26 @@
+{
+  "ex_id": "EX-288",
+  "pin_block": 114731770,
+  "atomic_flashloan_of_required_asset": {
+    "required_asset": "PPFT (48 wei total for 48 children) + ~0.001 CRO swap + gas",
+    "capital_is_dust": true,
+    "principal_usd": 0.000032,
+    "gas_usd": 0.279435,
+    "providers_checked": {
+      "AaveV3_shared_PoolAddressesProvider_0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb": {"code_size": 0, "status": "not deployed"},
+      "BalancerV2_canonical_Vault_0xBA12222222228d8Ba445958a75a0704d566BF2C8": {"code_size": 1456, "flashLoanFeePercentage_call_result": "0x (empty/non-decodable, not a usable Balancer Vault on Cronos)", "ppft_balance_raw": 0},
+      "UniswapV3_factory_0x1F98431c8aD98523631AE4a59f267346ea31F984": {"code_size": 0, "status": "not deployed"},
+      "MorphoBlue_0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": {"code_size": 0, "status": "not deployed"},
+      "VVS_WCRO_PPFT_pair_0xb036145476Ad16782eC05C7EC340D7e3cE6D09b7": {"exists": true, "reserves_ppft_raw": "37073610427356760536475294353", "reserves_wcro_raw": "55660657768956947825843", "note": "Uniswap-V2-style pair has ample PPFT liquidity for 48 wei, but flash fee only adds cost."}
+    },
+    "determination": "unnecessary (capital is dust: 48 wei PPFT + 0.001 CRO swap + ~$0.28 gas; own capital $0.77 funding quote << $500); no flashloan needed and none improves profit"
+  },
+  "acquisition_only_flashloan": {"status": "not applicable/unnecessary", "reason": "PPFT acquired for 0.001 CRO (~663 PPFT returned as dust after 48 wei used); own capital is $0.001 CRO"},
+  "lp_receipt_pt_token_flashloan": {"status": "not applicable", "reason": "FPP is a non-transferable accounting point awarded by Vaults; no LP/PT token represents it"},
+  "flashloan_plus_collateralized_loop": {"status": "not applicable", "reason": "FPP not collateral; no borrow market; 5 FPP per fresh address cannot be looped"},
+  "cross_chain_non_atomic_variant": {"status": "not applicable", "reason": "attack is single-transaction atomic on Cronos; no lock/epoch"},
+  "final_determination": "unnecessary",
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (capital dust: 48 wei PPFT + 0.001 CRO + ~$0.28 gas; no Aave/UniV3/Morpho on Cronos; Balancer canonical address non-functional; VVS pair exists but adds fee with no benefit)",
+  "flashloan_fee_usd": 0
+}

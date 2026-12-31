@@ -1,0 +1,59 @@
+{
+  "chain_id": 1,
+  "network": "Ethereum mainnet",
+  "verdict": "NO-GO - recipient/manager signature gate; this package is auditable and will only run for the signed recipient key",
+  "note": "Unsigned calldata templates only; no keys/signatures/private data. No broadcast is performed by run.sh.",
+  "pinned_block": 26740774,
+  "pinned_block_hash": "0xedda5a19af23c64ceaa85df3a9a334248c5c524fcbb923c48ee95a80b8b3295a",
+  "target_staking": "0x339c888C71605937661F58F6115B693f6a62057D",
+  "bank": "0xd12A277f2F0f66d187F6cEaf32654bBBeFFdb143",
+  "open": "0xA227Cc36938f0c9E09CE0e64dfab226cad739447",
+  "signed_permit": {
+    "recipient": "0x10e987c11835BCd36975449BD45C8222e5a9aC70",
+    "configId": 1,
+    "amount_wei": "11963000000000000000000",
+    "startTime": 1757709686,
+    "nonce": 8771863984739847580,
+    "original_sig": "0x4581a8efc1efa2a76f271fd36f3e014ab75eb4a1b146f333835291ba72f283817c33ae3d44ca18d6849dc31dfeda6e43425aae40d476f9aa7ee7d6c074adf39e1c"
+  },
+  "variants": {
+    "compact_low_s_64B": "0x4581a8efc1efa2a76f271fd36f3e014ab75eb4a1b146f333835291ba72f28381fc33ae3d44ca18d6849dc31dfeda6e43425aae40d476f9aa7ee7d6c074adf39e",
+    "high_s_65B": "0x4581a8efc1efa2a76f271fd36f3e014ab75eb4a1b146f333835291ba72f2838183cc51c2bb35e7297b623ce2012591bb78542ea5dad1a69140ea87cc5b884da31d"
+  },
+  "conditional_txs": [
+    {
+      "to": "0x339c888C71605937661F58F6115B693f6a62057D",
+      "function": "commitStake(bytes)",
+      "data_selector": "0x2b3f9a6a",
+      "argument": "variantA"
+    },
+    {
+      "to": "0x339c888C71605937661F58F6115B693f6a62057D",
+      "function": "requestUnstakeWithCommitment(uint256,uint256,uint256,uint256,uint256)",
+      "args": [
+        894,
+        1,
+        1757709686,
+        8771863984739847580,
+        "11963000000000000000000"
+      ],
+      "note": "msg.sender must equal signed recipient 0x10e9...; reverts Unauthorized otherwise"
+    },
+    {
+      "to": "0x339c888C71605937661F58F6115B693f6a62057D",
+      "function": "commitStake(bytes)",
+      "argument": "variantB"
+    },
+    {
+      "to": "0x339c888C71605937661F58F6115B693f6a62057D",
+      "function": "requestUnstakeWithCommitment(uint256,uint256,uint256,uint256,uint256)",
+      "args": [
+        895,
+        1,
+        1757709686,
+        8771863984739847580,
+        "11963000000000000000000"
+      ]
+    }
+  ]
+}

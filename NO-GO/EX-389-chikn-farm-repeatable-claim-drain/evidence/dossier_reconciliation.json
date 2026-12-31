@@ -1,0 +1,57 @@
+{
+ "ex_id": "EX-389",
+ "dossier_pin": 104357259,
+ "fresh_pins": {
+  "state_reads": 104427415,
+  "listings_scan_range": [
+   104427885,
+   104427901
+  ],
+  "fork_test": 104428169,
+  "sibling_scan": 104428391,
+  "dossier_pin_inauguration": 104357259
+ },
+ "claims_vs_live": [
+  {
+   "dossier_claim": "Farmland acquisition modeled by vm.prank(currentOwner) transfer; \"acquiring Farmland NFT is permissionless (transferable ERC-721, 5,000 supply), though its market price is a capital/opportunity-cost gate\"",
+   "live_observation": "Farmland has public on-chain fixed-price listing sale: Farmland.buyToken(id) payable when lands(id).forSale==true; full 1..5000 scan at blocks 104427885-104427901 found 667 active listings, min price 0.5 AVAX (ids 645 size20 and 2079 size50; 47 <=1 AVAX; cheapest size120 1.39 AVAX id 2721/4729). Fork at 104428169 bought id 5000 for 2 AVAX via buyToken (gas 126,887), no owner/victim action; 6% royalty included in msg.value. totalSupply=maxSupply=5000 and mint() reverts \"max supply\".",
+   "difference": "Dossier did not identify permissionless on-chain buyToken listings; live acquisition is truly permissionless with min price 0.5 AVAX (~$2.79) \u2014 NOT victim-dependent. Capital gate only."
+  },
+  {
+   "dossier_claim": "PoC waits 120 days to reach 50e18 cap; \"at 100% LP share a shorter period also reaches the cap\"",
+   "live_observation": "Measured live scaling (fork pin 104428169, 1% LP 1s): farmingWormLP_V1 0.200438 WORM/s (100% LP rate 20.0438/s -> cap 2.4945s); farmingFeedDualRewardsLP_V1 0.00494277/s (100% rate 0.49428/s -> 101.16s); farmingFertDualRewardsLP_V1 0.01375685/s (100% rate 1.37568/s -> 36.35s); farmingWormDualRewardsLP_V1 0.01629745/s (100% rate 1.62975/s -> 30.68s). At 1% LP: 249s, 10,116s, 3,635s, 3,068s. 120 days was unnecessary because full LP is fast; time gate is seconds-minutes at full LP, hours at 1%.",
+   "difference": "Dossier 120-day example is not a live minimum; exact rates/time-to-cap now measured."
+  },
+  {
+   "dossier_claim": "Per-call projection 50e18 WORM across all 4 farms; repeatable; withdraw recovers LP; all four live",
+   "live_observation": "Confirmed at fresh pin: all 4 farms silo0=50e18; fork at 104428169 claimed 10 calls per farm = 40 calls = 2000 WORM total, projection stayed 50e18, farm balances decreased exactly, LP fully withdrawn/recovered; 205 USDC in wormLP farm untouched and admin addAuthorized/removeAuthorized/transferOwnership/renounceOwnership revert Ownable from attacker.",
+   "difference": "None on bug mechanism."
+  },
+  {
+   "dossier_claim": "WORM balances 521,997,199.594242864653061401 / 53,386,878.393114073197472095 / 21,041,787.672608582567496764 / 35,898,199.771055448103201797; total 632,324,065.431020968521232057",
+   "live_observation": "Identical at fresh pin 104427415 and fork pin 104428169; total exactly 632,324,065.431020968521232057 WORM; WORM totalSupply 2,214,859,681.137394109521251773 unchanged.",
+   "difference": "None."
+  },
+  {
+   "dossier_claim": "WORM/WAVAX reserves 352,025,024.364287279306122592 WORM / 8.975131917643289256 WAVAX; WORM/EGG reserves 14.760330043926462096 EGG / 5532.237084595977449814 WORM; WAVAX ~$5.58",
+   "live_observation": "Exact reserves match at pin 104427812. AVAX/USD Chainlink 0x0A7723... = $5.58495445 at pin 104427415. WORM spot $1.4239e-7 via WAVAX, $2.7984e-7 via EGG.",
+   "difference": "None material."
+  },
+  {
+   "dossier_claim": "Gross farm reward value ~$90-$180 at spot; per-call 50 WORM ~$7e-6 to $1.4e-5; gas 156,210/claim; net ~-$0.0218 at 25 nAVAX; full drain ~12.65M calls ~$278k gas",
+   "live_observation": "Realizable exit is capped by pool depth: max sale of all 632.324M WORM across WORM/WAVAX and WORM/EGG->EGG/WAVAX routes yields 5.7594 WAVAX = $32.17, not $90-180 (spot mark ignores price impact; WORM/WAVAX pool only holds 8.975 WAVAX). Best per-call exit for 50 WORM via WORM/EGG->EGG/WAVAX = $1.3784e-5 (direct WORM/WAVAX $7.10e-6). Fresh gas price 20.00000015 gwei; single claim exec 141,011-153,058, batch avg 133,786-144,139; batch-optimistic cost $0.014944/claim -> net -$0.014930/claim (standalone +21k intrinsic -> -$0.018096). Break-even WORM price $2.9888e-4 (~1068x current via EGG). Full drain 12,646,482 calls, 1.6919e12 gas = 33,845 AVAX = $188,986 gas for max realizable $32.17 gross -> net -$188,954.",
+   "difference": "Dossier overstated realizable gross ~3-6x; exact fresh gas lower (20 nAVAX) and batch gas lower; economics still negative by ~1000x, full-drain gas ~$189k vs dossier $278k; no path to $5."
+  },
+  {
+   "dossier_claim": "Dossier codehash values",
+   "live_observation": "Dossier codehash = SHA3-256 (NIST) of runtime bytecode, not Ethereum keccak256. Recomputed SHA3-256 at fresh pin matches dossier for worm, wormAvaxJLP, eggAvaxJLP, all 4 farms, farmland (8/8 match); code unchanged. Keccak differs only by algorithm.",
+   "difference": "Hash algorithm note; code unchanged."
+  },
+  {
+   "dossier_claim": "Four farms unverified on Snowtrace; behavior proven by decompiled ABI vs FarmingLPV2 source",
+   "live_observation": "Still unverified on explorer; runtime code verified via SHA3 hash + fresh fork at pin 104428169; source unavailable.",
+   "difference": "UNVERIFIED source; behavior live-proven."
+  }
+ ],
+ "fork_evidence": "evidence/chikn_fork_fresh.log: 5/5 tests pass at pin 104428169; buyToken(5000) 2 AVAX real purchase; all 4 farms 40 calls total 2000 WORM; LP recovered; normal base-path resets (negative control); mint/transfer negatives pass; initial 2s test was a test expectation issue (wormLP rate 20.04/s needs 2.494s to cap), corrected to 120s and rateScaling measured exact rates."
+}

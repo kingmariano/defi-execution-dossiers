@@ -1,0 +1,126 @@
+{
+  "ex_id": "EX-193",
+  "protocol": "Zebec Network (legacy AJnd bridge + zbcK vault)",
+  "chain": "Solana / BSC",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Solana 485573753 (proof; scan 485559022) / BSC 141298785",
+  "state_checked_at": "2026-12-24T23:03:41Z",
+  "min_capital_usd": 5.607242,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 34.529862,
+  "max_profit_usd": 34.529862,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->BSC: live LiFi quote 0.02 ETH -> 0.06714408 BNB via Layerswap (fees $0.0777 LiFi fixed + $0.0077 LayerSwap, ~24s); needed only 0.008017 BNB ($3.70) for 4x0.002 BNB arbiter fees + gas; fallback Binance CEX ETH deposit -> BNB BEP20 withdrawal (KYC, minutes) or alternate LiFi route. ETH->Solana: live LiFi quote 0.02 ETH -> 0.507843226 SOL via Mayan (LiFi fixed fee $0.0777, ~28s); needed only 0.026538 SOL ($1.61) for 4x0.006386 SOL rent + fees + ATA; fallback Binance CEX ETH -> SOL withdrawal (KYC, ~0.01 SOL fee) or Wormhole bridge + Jupiter swap.",
+  "bridge_route_chain_to_eth": "Solana profit: drain Portal BNB (9gP2kCy3wA1ctvYWQk75guqXuHfrEomqydHLtcTCqiLa) -> Jupiter swap 8,743,334 raw -> 40.282730 USDC (100 bps quote, price impact 0) -> live LiFi quote Solana USDC 40 -> Ethereum USDC via Relay depository 39.858472 USDC (fees $0.10 LiFi fixed + $0.0183 relayer gas + $0.0232 service = $0.1415, ~4 min); fallback LayerSwap Solana USDC 40 -> 0.02561649 ETH (fee ~$0.26, ~25s) or CEX USDC/SOL deposit -> ETH withdrawal (KYC). No BSC profit to repatriate; BSC only spends 0.008 BNB arbiter fees.",
+  "private_mempool": "BSC: bloXroute Protect https://bsc.rpc.blxrbdn.com (or Cloud bsc_private_tx), 48Club https://rpc.48.club / https://privacy.bsc-rpc.com, or Pancake MEV Guard; never public BSC mempool (copycat can re-emit same victim sender/token_mint and race Solana drain). Solana: no private mempool; prebuild/sign verify/post/drain txs and submit direct RPC/TPU or Jito bundle; atomic tx prevents redirection; worst-case race loss ~$1.32 fee/rent per attempted drain.",
+  "siblings": [
+    "AJnd BNB vaults: 6 live (V_VIC EHbX\u2026Nu9o 0.05, J9sd\u2026m1d8 0.01953334, BbGk\u2026LXj4m1 0.0189, ACiZ\u2026uiZ1z 0.01, DBPA\u2026xW5yx 0.001, J9Z\u2026kQ6Q 0.0001 BNB); drainable excess 0.08743334 BNB = 8,743,334 raw across 4 profitable vaults; fork-proven deployed ELFs, split txs 739/813/651 B",
+    "AJnd old ZBC vault 82.488617108 ZBC (V_VIC BbGk\u2026LXj4m1, ATA 3vvAtquk\u2026): no observable exit (Jupiter 400 not tradable, DexScreener pairs null) -> $0 realizable",
+    "2w1Q bridge vaults: 0.23911205 WSOL (~$14.55 exit), 0.01906667 Portal BNB, 117.41 old ZBC, 0.01 USDTbs; UNVERIFIED upside excluded: deployed program upgraded slot 173953592 to Xstream ABI, old store_msg/create_transaction_sender_withdraw revert InstructionFallbackNotFound 101; new XstreamSenderWithdraw unproven",
+    "13 bridge-derived vault native SOL: 13*890880=11581440 lamports (~$0.704) but instant_token_transfer does not move vault lamports (proof delta 0); excluded",
+    "Other Zebec current programs (zSTRM/zSTK/zCNF/zPAY/zicG/zVLT/5Saauz) and normal user vaults not derived from bridge PDAs: not affected; no overlap with other EX dossiers (pocs/INDEX only EX-193)"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: AJnd/zbcK upgrade or bridge pause changes code/check",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Script asserts exact programdata ELF sha256 (b7ba\u2026de1e / 7fc6\u20260ed85) and BSC Messenger keccak/fee/selector live; execute promptly; upgrade authority JCCX/5aUD residual risk"
+    },
+    {
+      "risk": "Smart contract: zbcK StreamedAmt / withdraw_state changes between scan and drain",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight recomputes live excess; VAA amount must equal current drainable amount or script aborts; four vaults fork-proven with StreamedAmt negative control"
+    },
+    {
+      "risk": "Smart contract: account-layout bypass fails or hidden guard",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Deployed AJnd/zbcK ELFs executed in LiteSVM with exact balance deltas; bad selector and 2w1Q old ABI negative controls revert"
+    },
+    {
+      "risk": "Market: BNB price/slippage on Portal BNB exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Jupiter quote 40.28273 USDC at 100 bps; swap immediately; aggregate output used conservatively; abort if quote net <$5"
+    },
+    {
+      "risk": "Market: old ZBC/2w1Q/dust liquidity",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Excluded from valuation: old ZBC has no exit, 2w1Q unproven due to Xstream upgrade, dust vaults below $1.32 cost"
+    },
+    {
+      "risk": "Execution: BSC revert/wrong value/RPC failure; Solana tx size/rent/blockhash error",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live eth_call/estimateGas preflight; exact 0.002 BNB value; 3 split Solana txs 739/813/651 B <=1232; dry-run default and CONFIRM_BROADCAST gate; worst loss ~$1.32/drain"
+    },
+    {
+      "risk": "MEV/front-running: copycat re-emits victim sender after seeing BSC tx and races Solana drain",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private BSC submission (bloXroute Protect/48Club/Pancake MEV Guard); prebuild/sign Solana txs via RPC/TPU/Jito; worst-case loss fee/rent ~$1.32 per attempted drain, profit opportunity may be lost"
+    },
+    {
+      "risk": "Bridge: LiFi/Layerswap/Mayan/Relay quote drift, pause, counterparty",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Small live-quoted funding ($5.61) and profit in transit (~$40); fallbacks LayerSwap/CEX/canonical Wormhole; keep only necessary amounts in transit"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized drain/sanctions/KYC on CEX fallback",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only analysis; agent never broadcasts; user must confirm legality/jurisdiction; non-custodial bridge avoids KYC; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: Wormhole guardian quorum, Messenger owner changes arbiter fee",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live guardian/VAA validation; live arbiter fee/owner checks; abort/retry if changed"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge/locked rent",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Pre-profit max loss on-chain $5.31 (4 drains) or ~$1.32 first attempt + funding fixed fees $0.29; if bridging profit fails, up to ~$40 in transit at risk, use small test/fallback; no borrowed principal"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_plan.json",
+    "broadcast/zebec_broadcast.py",
+    "evidence/bridge_routes_external.json",
+    "evidence/bsc_and_exit_live.json",
+    "evidence/bsc_messenger_source_excerpt.sol",
+    "evidence/bsc_messenger_verified_source.json",
+    "evidence/bsc_tx_dryrun_f674.json",
+    "evidence/calculations.json",
+    "evidence/drain_dryrun_f674.json",
+    "evidence/litesvm_direct_drain_all_ajnd_bnb.json",
+    "evidence/litesvm_negative_full_amount_streamed.json",
+    "evidence/preflight_dryrun.json",
+    "evidence/reconcile.md",
+    "evidence/solana_scan_live.json",
+    "evidence/unverified.md",
+    "evidence/verify_post_dryrun_f674.json",
+    "evidence/withdraw_state_live.json",
+    "evidence/zbcK_source_excerpt.rs",
+    "verdict.json"
+  ]
+}

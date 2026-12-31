@@ -1,0 +1,124 @@
+{
+ "ex_id": "EX-145",
+ "protocol": "Orange Finance",
+ "chain": "arbitrum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 536384850,
+ "state_checked_at": "2026-12-24T20:12:24Z",
+ "min_capital_usd": 1.6488,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary \u2014 principal $0 (gas only ~$0.035 on Arbitrum); Aave V3 Arbitrum Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD WETH aToken 0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8 holds 14,851,387.752266286 WETH and USDC aToken 0x724dc807b04555b71ed48a6896b6f41593b8c637 holds 19,883,507.5067 USDC, premium 5 bps (0.05%), but borrowing costs ~$0.000283 with zero benefit",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.5316,
+ "max_profit_usd": 0.5472,
+ "maturity_days": 0,
+ "maturity_date": "none",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across V3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A: 0.001 ETH quote relay fee 0.000004590097164266 ETH (~$0.00702), ~2s, plus Ethereum L1 gas (~150k gas ~$0.077 at 0.337 gwei; ~$0.020 at low 0.0856 gwei); fallback canonical Arbitrum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f deposit ETH (~10 min, L1 gas only) or CEX to Arbitrum; gas token is Arbitrum ETH.",
+ "bridge_route_chain_to_eth": "Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (Across): live AMOUNT_TOO_LOW for 0.00019933768 WETH and 0.261797 USDC; minimum quoted 0.001 WETH fee 0.000031654215280894 WETH (3.165%, ~$0.0484) or 1 USDC fee 0.0441 USDC (4.41%), ~6-7s; fallback canonical Arbitrum Outbox 0x0B9857ae2D4A3DBe74ffE1d7DFa0458F4FF6C8F9 withdrawal (~7-day challenge + L1 prove/finalize) or hold/accumulate on Arbitrum/CEX; net to ETH treasury ~$0.40 or less, <$5.",
+ "private_mempool": "Arbitrum One has no public mempool; transactions go directly to the Offchain Labs sequencer via RPC (https://arb1.arbitrum.io/rpc or private sequencer endpoint), ordered by arrival/Timeboost; Flashbots Protect and MEV Blocker are Ethereum-mainnet only. Mitigation: one atomic Multicall3 transaction, direct sequencer RPC, preflight, immediate submission; optional account-configured bloXroute/Automata Arbitrum private RPC.",
+ "siblings": [
+  "odpxWETH-USDC malicious vault 0xe1B68841E764Cc31be1Eb1e59d156a4ED1217c2C: 22 WETH owners, 199,337,680,428,085 wei drainable (~$0.3049); LIVE, fork PASS",
+  "odpxUSDC-ARB malicious vault 0x708790D732c5886D56b0cBBEd7b60ABF47848FaA: 1 USDC owner, 260,211 units drainable (~$0.2602); LIVE",
+  "osykpcsUSDC-ARB malicious vault 0xE32132282D181967960928b77236B3c472d5f396: 1 USDC owner, 1,586 units drainable (~$0.0016); LIVE",
+  "odpxBOOP-WETH malicious vault 0x3D2692Bb38686d0Fb9B1FAa2A3e2e5620EF112A9: 2 BOOP owners, 747,803,054,648 wei; BOOP price 3.48e-6 USD -> $2.6e-12 dust, excluded",
+  "Other 6 malicious-impl vaults 0x01E371c5..., 0x5f6D5a7e..., 0x22dd31a4..., 0x49f60f02..., 0x5bb109e8..., 0x3D2692Bb...: 0 current drainable allowances",
+  "Full EIP-1967 scan of all 1,269 Arbitrum Orange census addresses at block 536388991: exactly the same 9 malicious-impl holders; 0 additional compromised vaults; 0 new Approval logs to the 9 vaults from block 536072031 to 536384850",
+  "Berachain 111 Orange census addresses: 0x17c8ea17... has no code on Berachain (eth_getCode=0x); Bera census value scan inherited from dossier (not re-scanned)",
+  "Duplicate/overlap check: pocs/INDEX.csv and all 223 dossiers/reports contain only EX-145 for Orange Finance; no overlap with EX-144 Cleave"
+ ],
+ "blockers": [
+  "Profit < $5: gross all drainable 199,337,680,428,085 wei WETH + 261,797 USDC = $0.566673 at ETH $1529.444; net on Arbitrum after 635,419 gas ($0.01944 L2 + L1 data $0.000003 measured / $0.0156 conservative) = $0.5316-$0.5472, far below $5; BOOP dust value $2.6e-12 excluded.",
+  "Repatriation uneconomic: Across returns AMOUNT_TOO_LOW for 0.000199 WETH and 0.2618 USDC; minimum 0.001 WETH fee 3.165% (~$0.048) and 1 USDC fee 4.41%; canonical Outbox ~7-day challenge; ETH->Arb gas funding adds 0.0000045901 ETH relay fee (~$0.007) + L1 gas (~$0.02-0.08).",
+  "One-shot non-loopable: one call drains min(victim balance, allowance) across 26 owners (4 vaults, 3 value tokens); no repeat; max pool cap = $0.5667 gross.",
+  "Permissionless copycat: selector 0x2998f2d5 callable by anyone; Arbitrum has no public mempool but leaked tx can be copied; worst-case loss gas ~$0.02 only; no principal at risk.",
+  "Dossier overstates net: its $0.5535-$0.555 omitted full 26-owner calldata L1 data cost and bridge costs; fresh net $0.5316-$0.5472."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault implementation upgraded/changed or selector removed",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Preflight EIP-1967 slot equals 0x17c8 on 3 vaults; atomic Multicall3 allowFailure=false; revert loses only gas"
+  },
+  {
+   "risk": "Smart contract: token behavior/fee/blacklist or hidden guard in WETH/USDC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live fork drains WETH/USDC successfully; only known tokens; atomic revert; no approvals"
+  },
+  {
+   "risk": "Market: victims revoke allowances or move funds before tx",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Fresh preflight balanceOf/allowanceOf immediately before send; single atomic tx; no delay; worst case gas ~$0.02"
+  },
+  {
+   "risk": "Execution: Arbitrum RPC/sequencer outage, nonce/gas error, dropped tx",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Direct sequencer RPC fallback; gas estimate 635,419; no value attached; preflight; resubmit"
+  },
+  {
+   "risk": "MEV/copycat: permissionless 0x2998f2d5 tx taken by another caller",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Arbitrum no public mempool; direct/private sequencer RPC; single atomic tx; tiny value reduces incentive; worst case gas loss"
+  },
+  {
+   "risk": "Bridge/exit: Across AMOUNT_TOO_LOW / 3-4% minimum fee / 7-day canonical Outbox / ETH funding gas",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Hold/accumulate on Arbitrum or CEX; canonical later; account bridge costs; already NO-GO (<$5)"
+  },
+  {
+   "risk": "Regulatory/legal: taking residual allowances without consent may be unauthorized transfer/theft",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Do not broadcast; NO-GO; return/notify if ever moved"
+  },
+  {
+   "risk": "Counterparty/admin: malicious impl owner/upgrader changes vault state or another searcher competes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight impl/allowance; atomic tx; no admin/role used"
+  },
+  {
+   "risk": "Token behavior: BOOP dust has no USDC market and negligible WETH value",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Excluded from broadcast script; value $2.6e-12"
+  },
+  {
+   "risk": "Operational/accounting: owner list changes or some owners have zero allowance at execution",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Script preflight requires drainable>0; aggregate3 reverts atomically if none; re-read state"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Drain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/OrangePoC.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/arb_aave_flashloan_raw.json",
+  "evidence/arb_full_impl_scan.json",
+  "evidence/arb_recent_approvals.json",
+  "evidence/arb_state_raw.json",
+  "evidence/bridge_quotes_raw.json",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_block536384850.log",
+  "evidence/fork_latest_check.log",
+  "evidence/impl_selector_check.json",
+  "verdict.json"
+ ]
+}

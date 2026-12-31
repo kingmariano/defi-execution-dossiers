@@ -1,0 +1,114 @@
+{
+  "ex_id": "EX-358",
+  "protocol": "CircleWarp (Warp)",
+  "chain": "Arc",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 39018330,
+  "state_checked_at": "2026-12-30T03:45:43Z",
+  "min_capital_usd": 1.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none feasible: no Arc flash lender verified; even 0-fee flashloan of 11,739.12 USDC for self-trigger loses >=108.78 USDC and cannot be repaid",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 13704.168091,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDC -> Arc native USDC via Relay (live 50 USDC quote: out 49.973179 USDC, fee 0.026821 USDC = 0.054%, ~1s, 2 steps); fallback Circle CCTP USDC -> Arc (USDC is native gas token; ERC20 facade 0x3600000000000000000000000000000000000000); Arc gas is USDC so no gas-token swap required.",
+  "bridge_route_chain_to_eth": "Arc USDC -> Ethereum USDC via Relay (live 50 USDC quote: out 49.769672 USDC, fee 0.230328 USDC = 0.461%, ~5s, 2 steps); fallback Circle CCTP Arc USDC -> Ethereum USDC, then CEX/swap; only after profit.",
+  "private_mempool": "No documented Flashbots Protect/MEV Blocker/private relay for Arc; submit via own node/trusted direct RPC, atomic single-tx preseed/exit; copycat can front-run public preseed pair creation / avoid buying, and victim trigger is non-atomic.",
+  "siblings": [
+    "FEF3 legacy 7,517-byte curve 0x73115DF7a31142A4058AdA1BF2CD9c3f9B177dd2 / token 0xFEF3...: reserve 281.66 USDC, mcap 3,345.53, ungraduated pair=0; conditional +13,704.17 USDC with 15k victim; self-trigger min loss -133.49 USDC",
+    "Top legacy 7,517-byte curve 0x722c659337d676D156992D4dB45CE7c41a2AAB4C / token 0x00004E97d6F986BAC5549dE4e97Bc5Cb7EB349eC: reserve 312.05 USDC, mcap 3,407.78; self-trigger min loss -108.78 USDC; no victim",
+    "Top MC curve 0xac89E022FF8De2dad11893e4A5c03fe51254B676 / token 0xcD303adf872a286172BF9472Aa94cB6dFBe37e96: 7,649-byte Uniswap-v4-migration template (189 classified), not WarpDex preseed bug; reserve 520.81, mcap 3,850.93",
+    "5 graduated curves (0x991d5fed8bb384b5f8e427884a7a7b5edd3462b1, 0xff32834fc94c11e0c13596a29f5a68a512de36b0, 0x05abe0b3eb8a11afedbac331c054450da0f52f17, 0x3daf6a272faafe07a96babc4ff83ca326318343b, 0x96f8aa559680c69813527fa921b24f95894b8b4f) all migrated()=true, reserve=0",
+    "690 launch curves total: max non-graduated mcap 3,850.93 vs 69,000 threshold (min headroom 65,149.07); 74 classified 7,517B legacy, 17 7,979B, 410 code sizes rate-limited (states all 690 valid)",
+    "Duplicate/overlap check: pocs/INDEX.csv and EX-01..EX-340 reports contain only EX-358 CircleWarp; EX-400/401 vs EX-51 and EX-371 vs EX-150 unrelated"
+  ],
+  "blockers": [
+    "No reachable gate at fresh pin 39018330: all 690 curve states scanned, max non-graduated marketCap 3,850.93 USDC vs 69,000 USDC graduationMcap (min headroom 65,149.07 USDC); 5 graduated curves all migrated=true with reserve 0; FEF3 state unchanged since dossier pin (~1.5 days).",
+    "Self-trigger is uneconomic: fresh fork grid on top legacy curve gives minimum loss 108.78 USDC (gross spend 11,708-11,740 USDC); FEF3 min loss 133.49 USDC; no permissionless profitable trigger exists.",
+    "Conditional profit requires a third-party buyer spending >=11,708-11,739 USDC (or >=65,149 USDC headroom) to cross graduation after attacker preseed; no victim/live volume exists; current realizable net $0.",
+    "Flashloan cannot help: no verified Arc flash lender; even a zero-fee loan of 11,739.12 USDC loses >=108.78 USDC and cannot be repaid.",
+    "Dossier omitted template variants: top TVL/MC curve and 189 curves are a newer 7,649-byte Uniswap-v4-migration template without WarpDex pair; the bug only affects legacy 7,517-byte template."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: curve/factory upgrade, legacy vs v4-migration template mismatch, WarpDex pair behavior",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Pin/fresh code hashes verified for all key contracts; only target 7,517-byte legacy template; fork-execute exact runtime with mock USDC facade; re-check code hash before tx"
+    },
+    {
+      "risk": "Market: no victim/graduation; token/curve illiquidity; price impact on exit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Decisive blocker: max non-grad mcap 3,850.93 vs 69,000; do not preseed/send funds; unwind seed if no graduation; monitor graduated()"
+    },
+    {
+      "risk": "Execution: tx revert, gas spike, Arc native-USDC precompile unsupported by revm, nonce/ordering",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh fork with 6-dec mock at facade 0x3600 matching live RPC; preflight chain id 5042 and state reads; own node; gas buffer; abort on mismatch"
+    },
+    {
+      "risk": "MEV/front-running: copycat pre-seeds same WarpDex pair first or avoids token; public pair creation",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Use own node/direct RPC; keep preseed atomic and tiny; monitor; never race large inventory; conditional victim tx not atomic"
+    },
+    {
+      "risk": "Bridge: Relay/CCTP contract risk, latency, USDC mint/burn, minimum amounts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Relay quotes 0.054%/0.461%; fallback CCTP; bridge only after profit; keep funds on origin until needed"
+    },
+    {
+      "risk": "Regulatory/legal: market manipulation/launchpad terms, sanctions/allowlist, securities",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "USDC stable pair, no securities sale; check jurisdiction/ToS; current verdict no funds sent"
+    },
+    {
+      "risk": "Counterparty: factory owner can upgrade proxy/pause; creator fee/admin; hook/MEV module; USDC issuer",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Curves immutable once deployed; verify factory impl slot/owner at pin; no privileged role required; execute promptly if gate ever appears"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC20, fee-on-transfer, hook pause or revert on transfer/swap",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork exact token runtime; test mint/burn/transfer; abort on unexpected revert or balance mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/ArcExploit.s.sol",
+    "broadcast/README.md",
+    "broadcast/arc_execute.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/arc_all_curves_scan.json",
+    "evidence/arc_calculations.json",
+    "evidence/arc_code_hashes.json",
+    "evidence/arc_cross_chain_quotes.json",
+    "evidence/arc_curve_scan_summary.json",
+    "evidence/arc_fork_FEF3_self_trigger_1000_15000_loss.log",
+    "evidence/arc_fork_FEF3_self_trigger_grid_near_threshold.log",
+    "evidence/arc_fork_FEF3_victim_15k.log",
+    "evidence/arc_fork_FEF3_victim_grid.log",
+    "evidence/arc_fork_top_vuln_curve_self_trigger_grid.log",
+    "evidence/arc_live_reads.json",
+    "evidence/arc_pinned_block.json",
+    "evidence/broadcast_dry_run.log",
+    "verdict.json"
+  ]
+}

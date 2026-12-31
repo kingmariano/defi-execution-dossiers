@@ -1,0 +1,89 @@
+{
+ "ex_id": "EX-102",
+ "protocol": "Fixes frc20 (Fixes World)",
+ "chain": "Flow Cadence mainnet",
+ "state_checked_at": "2026-12-24T20:04:17Z",
+ "pin": {
+  "flow_height": 175446548,
+  "block_id": "7bdc18a5747c652fcb9eeda0c7ef669740b5646162fbf987ebda482a87aeac54"
+ },
+ "prices": {
+  "flow_usd": 0.0129356796,
+  "eth_usd": 1537.5110788,
+  "source": "DefiLlama coins API timestamp 1798144257"
+ },
+ "live_state": {
+  "entrusted_accounts_count": 37,
+  "entrusted_total_flow": 50.77020056,
+  "accounts_with_balance_gt_0.01": [
+   {
+    "addr": "0xb863a5c15d583baa",
+    "flow": "40.00000000",
+    "net_after_0.01_agency_fee": 39.99,
+    "frc20": {}
+   },
+   {
+    "addr": "0x35aa33f3e8ae9c33",
+    "flow": "0.32500056",
+    "net_after_0.01_agency_fee": 0.31500056,
+    "frc20": {}
+   },
+   {
+    "addr": "0xcd581a3b7062db97",
+    "flow": "0.99000000",
+    "net_after_0.01_agency_fee": 0.98,
+    "frc20": {
+     "fixes": "4000.00000000"
+    }
+   },
+   {
+    "addr": "0xf516e21d1a6a2d7c",
+    "flow": "9.00000000",
+    "net_after_0.01_agency_fee": 8.99,
+    "frc20": {}
+   },
+   {
+    "addr": "0xc89b47af254e5a94",
+    "flow": "0.13520000",
+    "net_after_0.01_agency_fee": 0.1252,
+    "frc20": {
+     "fixes": "4000.00000000"
+    }
+   }
+  ],
+  "agency_fee_per_call_flow": 0.01,
+  "attacker_net_flow_gross": 50.40020056,
+  "fixes_frc20_tokens_held": 8000.0,
+  "fixes_frc20_benchmark_flow_per_token": 0.00020408,
+  "fixes_frc20_benchmark_flow_value": 1.63264,
+  "fixes_frc20_benchmark_note": "benchmark = token treasury pool 42706.66767089 FLOW / (supplied 1e9 - burned 790743759.50835042) = 0.00020408 FLOW/token; not a firm bid/orderbook; conservative exit value $0 if no buyer",
+  "contract_hashes_unchanged_vs_dossier": 38,
+  "signature_verified_live_under_deployed_ETHUtils": true,
+  "coa_native_balances_flow_evm_wei": {
+   "0x000000000000000000000002af265837f26b42b1": 0,
+   "0x000000000000000000000002efc8f65ad1006f40": 0,
+   "0x000000000000000000000002b9b19b3926d44c16": 0,
+   "0x00000000000000000000000248f44f14e064e203": 0
+  },
+  "tvl_treasury_flow": 63104.24455727
+ },
+ "economics": {
+  "flow_gross_usd": 0.652,
+  "fixes_benchmark_usd": 0.0211,
+  "total_gross_max_usd": 0.6731,
+  "victim_40_flow_only_gross_usd": 0.5173,
+  "flow_tx_fees": "<0.0001 FLOW (~<$0.000002) for ~5-6 txs on Flow (compute fee scale 1e-8 FLOW/gas); negligible vs $0.65",
+  "funding_bridge_live_quote": "Relay ETH chain1 -> Flow EVM chain747 quote for 0.01 ETH ($15.3776): 1175.9364 FLOW ($15.2027), total impact -1.14%, minimum input 0.01 ETH quote accepted, time ~1s; then Cross-VM Bridge Cadence<->Flow EVM for native FLOW",
+  "exit_bridge": "Relay Flow EVM 747 -> Ethereum 1 route supported (Relay chains list includes 747 flow-evm); exact 50-FLOW quote rate-limited UNVERIFIED (Relay no-key quota); CEX FLOW deposit fallback min/fee UNVERIFIED; 50.4 FLOW = $0.652 gross is below practical bridge/CEX minimums and far below $5",
+  "net_on_flow_usd": 0.652,
+  "net_to_eth_treasury_after_bridge_usd": "<= $0.65 before bridge; likely <= $0 or uneconomic because practical cross-chain transfer/funding minimum ($15.38 sample 0.01 ETH Relay quote / CEX minimum) exceeds extractable value",
+  "min_capital_usd": "~$0.01-0.02 on Flow if existing account funded (Flow account min ~0.001 FLOW + tiny tx fees), but practical cross-chain funding minimum from ETH treasury ~$15.38 via Relay quote; fits $500 but profit <$5"
+ },
+ "flashloan": {
+  "atomic": "not applicable/needed: exploit requires no principal/token acquisition; only Flow account + tx fee; signature is public and replay drains victim account atomically in one Flow transaction",
+  "acquisition_only": "not applicable: no tokens purchased; victim FLOW is withdrawn from victim vault after signature verification",
+  "lp_receipt_pt": "not applicable: no LP/receipt/PT token involved",
+  "collateralized_loop": "no loop: each entrusted account drained once; only 5 accounts have >0.01 FLOW; 37 total; after drain balances zero; small value makes leverage irrelevant",
+  "non_atomic": "not needed: atomic single tx; signature verification + fee + withdraw all in one transaction"
+ }
+}

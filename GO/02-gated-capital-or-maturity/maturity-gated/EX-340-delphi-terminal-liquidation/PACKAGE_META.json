@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-340",
+  "protocol": "Delphi",
+  "chain": "Gensyn",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 33.47,
+  "max_profit_usd": 33.47,
+  "min_capital_usd": 86.88,
+  "loops": 1,
+  "maturity_days": 46.5,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Funds locked until earliestResolveTime 1802620800 = 2027-02-14 16:00 UTC (~46.5 days) if bought at pin; category maturity_gated",
+    "Oracle failure is off-chain: permissionless resolveMarket triggers relayer but attacker cannot force failMarket; if oracle settles normally instead of FAILED position is an outcome bet, worst-case loss ~86.45 USDC principal + bridge/gas (~$87.27)",
+    "Must buy before tradingDeadline 1802592000 (2027-02-14 08:00 UTC); abort if market not OPEN/quote changed/game concluded; no secondary exit for ERC-6909 shares",
+    "No private mempool on Gensyn; atomic buy with 0.5% maxTokensIn cap bounds copycat slippage to ~$0.43"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

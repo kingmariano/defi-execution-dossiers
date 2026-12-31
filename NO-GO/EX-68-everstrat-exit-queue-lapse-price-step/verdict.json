@@ -1,0 +1,201 @@
+{
+  "ex_id": "EX-68",
+  "protocol": "Everstrat ExitQueue priced-batch 3-day lapse price step",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682540,
+  "state_checked_at": "2026-12-22T01:06:35Z",
+  "min_capital_usd": 296.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 price step only occurs at pricedAt+3d+1 and batch pricing/processing is KEEPER_ROLE/off-chain; any EVE position must span >3 days so atomic repayment impossible; Aave V3 5 bps / Balancer 0 / Uni V3 0.3% unusable; acquisition-only flashloan cannot unwind",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.0563,
+  "maturity_days": 3.0,
+  "maturity_date": "Conditional: pricedAt + 3d + 1s after keeper priceBatch; no live priced batch at pin 26682540 (batch 24 unpriced/empty), so no fixed date; keepers processed batches 20-23 ~5 min after pricing",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None: target is Ethereum mainnet (treasury chain); native ETH is gas; no bridge, fee, time or minimum; fallback native rollup bridge/Across/Stargate only if capital starts elsewhere.",
+  "bridge_route_chain_to_eth": "No cross-chain bridge. On-chain exit: EVE -> WETH via Uniswap V3 SwapRouter 0xE592427A0AEce92De3Edee1F18E0157C05861564 exactInputSingle fee3000 on pool 0xf903C84644be2FEf2dff7D72972025B26526f0f4, then WETH.withdraw to ETH (0.3% + price impact; <1 min; min any); immediate 0.2 WETH roundtrip returns 0.198839936630895491 WETH (-$1.716); fallback AMM exit queues because freeBalance=0; CEX unverified.",
+  "private_mempool": "Flashbots Protect REDACTED (default BROADCAST_RPC_URL; alt MEV Blocker https://rpc.mevblocker.io; bundle eth_sendBundle https://relay.flashbots.net). Deterministic lapse second and thin EVE/WETH pool are sandwichable/copyable; never use public mempool; stages queue/pricing/lapse/cancel time-separated cannot share bundle.",
+  "siblings": [
+    {
+      "target": "ExitQueue v1.0.0 proxy/impl (primary G1)",
+      "chain": "Ethereum",
+      "address": "0x70E284502e99e150Fde1C07B4E8171ffc365423c / 0x05Ad32E2dEeEc1acc6C5Ea2648e797bAd0feF846",
+      "tvl_or_balance": "protocol TVL 7.745959215556493543 ETH ($11,459.62); currentBatchId 24, live offsets (0,0), no live priced batch",
+      "estimated_extractable_usd": 0.0563,
+      "status": "live bug v1.0.0 unchanged; no trigger, conditional gross $0.0563, net after est gas -$0.0716, not realized",
+      "evidence": "live_state_26682540_raw.json, fork_test.log, calculations.json"
+    },
+    {
+      "target": "Queue batch 24 (current)",
+      "chain": "Ethereum",
+      "address": "ExitQueue batch 24",
+      "tvl_or_balance": "0 tokens, canBeProcessed=false, createdAt 1797483923 (2026-12-17T05:05:23Z)",
+      "estimated_extractable_usd": 0,
+      "status": "empty/unpriced; any request queues, minBatchAge already elapsed so keeper can price immediately",
+      "evidence": "live_state_26682540_raw.json batchInfo_24"
+    },
+    {
+      "target": "Recent batches 20-23",
+      "chain": "Ethereum",
+      "address": "ExitQueue batches 20-23",
+      "tvl_or_balance": "requests 9.7125/9.6692/9.6449/9.2064 EVE",
+      "estimated_extractable_usd": 0,
+      "status": "priced ~24h cadence Dec 14-17 and processed ~5-8 min after pricing; RequestClosed=0; no lapse",
+      "evidence": "exitqueue_events_26625000_26682540.json"
+    },
+    {
+      "target": "EVE/WETH Uniswap V3 0.3% pool",
+      "chain": "Ethereum",
+      "address": "0xf903C84644be2FEf2dff7D72972025B26526f0f4",
+      "tvl_or_balance": "447.138615398284613324 EVE / 0.597976130550771053 WETH; liquidity 108146872023411201425; spot $1.0782 vs NAV $1.0473",
+      "estimated_extractable_usd": 0,
+      "status": "only EVE market; +3% premium; immediate roundtrip -$1.716; other V3 fee pools/Sushi absent",
+      "evidence": "live_state_26682540_raw.json, pool_venues_26682540.json"
+    },
+    {
+      "target": "Registered strategies 0xfbcC / 0xE80b",
+      "chain": "Ethereum",
+      "address": "0xfbcC73fA67F50D38FB318991C6CAbD5A6f64014A / 0xE80bfd65A55855ead8Cb5f7040031426CB718Cc5",
+      "tvl_or_balance": "NAV 3.489814908728662011 ETH (weight 47) / 4.256144306827831532 ETH (weight 53)",
+      "estimated_extractable_usd": 0,
+      "status": "live registered; sum equals total NAV; no standalone unprivileged path",
+      "evidence": "live_state_26682540_raw.json"
+    },
+    {
+      "target": "Related G2 UniCLStrat.navInETH gross valuation",
+      "chain": "Ethereum",
+      "address": "registered UniCLStrat v2 strategies",
+      "tvl_or_balance": "NAV gross of exit cost (PR #59 not deployed)",
+      "estimated_extractable_usd": 0,
+      "status": "related open finding; not independently profitable/UNVERIFIED as primary path",
+      "evidence": "dossier + source review; not fork-exploited"
+    },
+    {
+      "target": "Retired v1/UNI strategies, whitelist, cross-chain/testnet, EX overlap",
+      "chain": "Ethereum/testnet",
+      "address": "v1 addresses; Whitelist 0x225B517a\u2026; Base Sepolia testnet; EX-01..EX-83",
+      "tvl_or_balance": "residual NAV 0/dust; disabled=false",
+      "estimated_extractable_usd": 0,
+      "status": "no value path; whitelist blocks AMM.enter; no value cross-chain deployment; only EX-68 covers Everstrat",
+      "evidence": "live_state_26682540_raw.json, code_hashes.json, grep duplicate"
+    }
+  ],
+  "blockers": [
+    "Decisive: no live priced batch at pin (currentBatchId=24, liveScan=24, liveRedemptionOffsets=(0,0), batch24 canBeProcessed=false/tokens=0/pricedAt=0); trigger requires a priced batch with E>0 to remain unprocessed >3 days; priceBatch/processRequests are KEEPER_ROLE only and not permissionlessly manufacturable.",
+    "Keeper liveness evidence: BatchPriced batches 20-23 every ~86,700s (~24h) Dec 14-17 and RequestPulled/RedemptionProcessed ~5-8 min after pricing; RequestClosed=0; normal keeper processes far inside 3 days, so lapse gate did not fire.",
+    "Even if gate fired, conditional step at live public liquidity is dust: 0.2 WETH buys 256.112 EVE; queued 128.056; modelled +10% ETH/USD (NAV -3.55%) step gain = 38,061,834,949,730 wei = $0.0563 gross; estimated actor gas ~1.05M ($0.1279) -> net -$0.0716 (harness 3.84M gas -> -$0.4116); mark-to-NAV not realized because AMM freeBalance=0 and V3 pool doesn't track NAV.",
+    "EVE acquisition/exit constrained: only EVE/WETH V3 0.3% pool with 447.1386 EVE / 0.597976 WETH and spot $1.0782 vs NAV $1.0473 (+3.0% premium); immediate 0.2 WETH roundtrip loses $1.716; whitelist disabled=false blocks AMM.enter for non-whitelisted; no other V3/Sushi pool; CEX UNVERIFIED.",
+    "Timing/flashloan/loop: gate requires off-chain keeper failure, >3-day lock if it occurs (no fixed maturity), atomic/acquisition flashloans impossible, one-shot/no loop (loops=0); TVL $11,459.62 cannot be extracted by this path.",
+    "Dossier issues: formula sign in write-up is inverted (correct P_lapse-P_in = E*(N0-N1)/(S*(S-E))); it didn't measure keeper latency (~5 min) or note batch 24 createdAt is old so new request can be priced immediately; dossier mechanism/state/economics are otherwise correct."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: ExitQueue upgraded to PR60 or paused, AMM paused/broken before execution",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks proxy EIP-1967 impl slot 0x05ad32\u2026, impl codehash 0x94d1bb60\u2026, version 1.0.0, paused=false; abort on change"
+    },
+    {
+      "risk": "Oracle/NAV: ETH/USD or strategy LP NAV move exogenous; G2 gross NAV valuation distorts price",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live NAV/price recomputation in preflight; no attacker oracle control; G2 treated as-related/UNVERIFIED; fork +10% ETH/USD only -3.55% NAV"
+    },
+    {
+      "risk": "Market: EVE/WETH pool depth only 447 EVE/0.598 WETH and +3% above NAV; slippage erases edge",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cap EX68_WETH_IN 0.2 WETH; live minOut; fork roundtrip measured -$1.716; abort if pool liquidity changes"
+    },
+    {
+      "risk": "Execution: gas exceeds conditional step; RPC/nonce/key failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Preflight basefee print; estimated actor gas $0.1279 > gross $0.0563; dry-run/fork-sim; chain-id/codehash/balance gates; private RPC"
+    },
+    {
+      "risk": "MEV/front-running: deterministic lapse second, sandwich thin EVE/WETH pool, copycat",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker/private bundle; no public mempool; monitor pricedAt; edge below priority cost so do not broadcast"
+    },
+    {
+      "risk": "Bridge: none (Ethereum->Ethereum base path)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge in base path; native ETH gas; fallback bridge only if capital elsewhere"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized protocol access characterization, jurisdiction/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public permissionless view/queue; no KYC on DEX; dust value; user confirms jurisdiction; not legal advice"
+    },
+    {
+      "risk": "Counterparty: off-chain keeper liveness is the required trigger; Mimic allowlist; 48h admin timelock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot manufacture keeper downtime; monitor BatchPriced/RequestPulled/RequestClosed; only act if live priced batch ages >3d; abort if processed"
+    },
+    {
+      "risk": "Timing/realization: step is mark-to-NAV only; AMM freeBalance=0 and exit queues; 3-day lock if lapse occurs",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Fork proves mark gain only; no realized-profit claim; require AMM liquidity/external buyer and 3-day capacity before attempting; otherwise no-op"
+    },
+    {
+      "risk": "Whitelist/access: Whitelist.disabled=false blocks fresh AMM.enter; invite path untested",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use DEX acquisition only; never depend on enter/invite; DEX depth still caps size/price"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex68Everstrat.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex68EverstratFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/AMM_source_meta.json",
+    "evidence/AMM_standard_input.json",
+    "evidence/AMM_verified.sol",
+    "evidence/Controller_source_meta.json",
+    "evidence/Controller_standard_input.json",
+    "evidence/Controller_verified.sol",
+    "evidence/ExitQueue_source_meta.json",
+    "evidence/ExitQueue_standard_input.json",
+    "evidence/ExitQueue_verified.sol",
+    "evidence/QueueKeeperExecutor_source_meta.json",
+    "evidence/QueueKeeperExecutor_standard_input.json",
+    "evidence/QueueKeeperExecutor_verified.sol",
+    "evidence/StrategyManager_source_meta.json",
+    "evidence/StrategyManager_standard_input.json",
+    "evidence/StrategyManager_verified.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_26680882.json",
+    "evidence/block_26682540.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/exit_and_bridge_checks.json",
+    "evidence/exitqueue_events_26625000_26682540.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/live_state_26682540_raw.json",
+    "evidence/liveness.json",
+    "evidence/pool_venues_26682540.json",
+    "verdict.json"
+  ]
+}

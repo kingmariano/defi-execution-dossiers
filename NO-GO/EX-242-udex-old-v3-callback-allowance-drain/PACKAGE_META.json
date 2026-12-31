@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-242",
+  "protocol": "uDEX (legacy SpotSwapRouter / SpotLimitOrderRouter)",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.443958,
+  "max_profit_usd": 0.504846,
+  "min_capital_usd": 0.03711,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: fresh pin 99925701 gross drainable $0.504846 across 23 deduped pairs; after 2.5M gas ($0.037110), 0.30% non-stable swap fee ($0.000062), and 4.74% LI.FI bridge cost ($0.023716) all-in net = $0.443958 (<$5).",
+    "One-shot mutable state, not loopable: 18 active approvals on old swap + 8 on old limit-family; after sweeping, victim balances/allowances are 0; no permissionless way to create new funded approvals. loops=0.",
+    "Dossier understated value and missed 0x34fF34C39DE27Cabf1Ed8976C3C7D4E2d6bb7C3F (8 active approvals, fork-proven callback) and understated gas by ~40x; corrected live gross $0.504846 vs dossier ~$0.327, net $0.443958.",
+    "BSC/Base legacy router live funded approvals UNVERIFIED: Etherscan V2 free tier returns NOTOK for BSC/Base logs/token transfers; public RPC eth_getLogs range caps/403/429; top token balances of legacy contracts are 0; no verified funded pair found (could flip verdict if live funded approvals >~$5).",
+    "Contract-held tokens on old routers are spam tokens with no DEX pair (realizable $0); SWCH live pool liquidity $1.87 so SWCH dust counted $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

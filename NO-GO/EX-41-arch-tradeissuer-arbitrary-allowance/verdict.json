@@ -1,0 +1,165 @@
+{
+  "ex_id": "EX-41",
+  "protocol": "Arch (TradeIssuerV3 / TradeIssuerV2 periphery)",
+  "chain": "Polygon (chain ID 137); Ethereum sibling (chain ID 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99463301,
+  "state_checked_at": "2026-12-22T00:47:56Z",
+  "min_capital_usd": 0.15,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (zero principal; only ~2 POL gas)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.61,
+  "max_profit_usd": 1.61,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Polygon (chain 137) via Relay intents for gas POL: 0.01 ETH quote -> 265.004212841974508133 POL, fill ~1s, total impact -$0.067992 (-0.46%), relayer fee 0.000032397224592145 ETH + L1 gas 0.000005098631581248 ETH; min output 259.704 POL. Fallback: Polygon PoS Portal canonical bridge (deposit ~10-30 min) or CEX (KYC/fee > profit). No principal required; ~2-2.2 POL gas ($0.10-0.12).",
+  "bridge_route_chain_to_eth": "Polygon -> Ethereum via Relay WETH intent (full exit 0.001186808478690836 WETH -> 0.001170405333161355 ETH, fill ~4s, total impact -$0.026302 (-1.50%), origin gas 0.347267 POL + relayer fee 0.024415 USDC); plus 0.002521 USDC. Net repatriated ~$1.613 after execution gas and bridge. Fallback canonical Polygon PoS bridge withdrawal requires ~1-3h checkpoint + L1 claim gas ~0.008 ETH (~$12 at 80 gwei) > gross $1.77; CEX fees also exceed profit.",
+  "private_mempool": "Polygon has a public mempool; private submission mandatory: bloXroute Polygon Private Transactions, JSON-RPC https://api.blxrbdn.com/ method polygon_private_tx (Authorization header; docs entry-tier $0.060 attempted / $0.240 landed, prepaid), exact curl command in broadcast/README.md; alternative Polygon native Private Mempool (free tier, exact endpoint UNVERIFIED in fetched docs); fallback own Bor node/private RPC. run.sh --broadcast uses configurable BROADCAST_RPC_URL; never public mempool (copycat can replace _allowanceTarget and drain first).",
+  "siblings": [
+    {
+      "target": "TradeIssuerV3 (primary)",
+      "chain": "Polygon",
+      "address": "0xdCB99117Ba207b996EE3c49eE6F8c0f1d371867A",
+      "tvl_or_balance": "50 POL native (owner-only) + 8 value tokens; gross full exit ~$1.7679 at pin 99463301",
+      "estimated_extractable_usd": 1.61,
+      "status": "live; atomic permissionless drain fork-proven; net $1.61 < $5",
+      "evidence": "live_state_reads.json + fork_exploit_and_controls.log + calculations.json"
+    },
+    {
+      "target": "TradeIssuerV2",
+      "chain": "Ethereum",
+      "address": "0xbbCA2AcBd87ce7A5e01fb56914D41F6a7E5c5a56",
+      "tvl_or_balance": "13,729 yvUSDT raw = 0.01588 USDT (PPS 1,156,412)",
+      "estimated_extractable_usd": 0.016,
+      "status": "same bug, no chamber check; dust below gas/net; pin 26682447",
+      "evidence": "live_state_reads.json + code_hashes_pin_vs_fresh.json"
+    },
+    {
+      "target": "TradeIssuerV2",
+      "chain": "Polygon",
+      "address": "0x2b13d2b9407d5776b0bb63c8cd144978b6b7ce58",
+      "tvl_or_balance": "scam tokens only (2,999.9e18 baseusd.org + 1 raw)",
+      "estimated_extractable_usd": 0,
+      "status": "live identical bytecode; no value",
+      "evidence": "live_state_reads.json"
+    },
+    {
+      "target": "Old TradeIssuer 0x548d",
+      "chain": "Polygon",
+      "address": "0x548dda8F7995aAd2974aBD23d6aAaC958b1Cde5B",
+      "tvl_or_balance": "3,043 raw USDC.e ($0.003)",
+      "estimated_extractable_usd": 0,
+      "status": "old fixed-target flow; dust",
+      "evidence": "live_state_reads.json + siblings_live.json"
+    },
+    {
+      "target": "Old TradeIssuer 0x70ad",
+      "chain": "Polygon",
+      "address": "0x70ad9206158a78dAbEFb7EC02130715EBAdA18c8",
+      "tvl_or_balance": "0.01 POL native ($0.00056)",
+      "estimated_extractable_usd": 0,
+      "status": "old flow; dust/owner-only native",
+      "evidence": "live_state_reads.json + siblings_live.json"
+    },
+    {
+      "target": "Other Arch routers/periphery",
+      "chain": "Polygon/Ethereum",
+      "address": "0xc7710e3a9efaec22dacad63705f6fcefede0b9d5 etc.",
+      "tvl_or_balance": "largest extra 0.458276969 WPOL ($0.0256) + 0.0014095 POL; rest dust/role-gated (bridges 0xe2c7/0xd328/0x2e22 role-gated)",
+      "estimated_extractable_usd": 0.026,
+      "status": "no comparable TradeIssuer bug path; dust",
+      "evidence": "siblings_live.json"
+    }
+  ],
+  "blockers": [
+    "Profit below $5 GO threshold: full-token exit $1.7679 gross; $1.6569 on Polygon after dry-run gas (6,617,770 gas @300 gwei=$0.111); net repatriated $1.613 after Relay WETH->ETH quote (output 0.001170405333161355 ETH) and origin gas $0.0194. Below $5 by ~$3.39.",
+    "One-shot and not loopable: after drain TradeIssuerV3 holds 0 value tokens; only 11 wei WPOL dust and 50 POL native remain. Native is owner-only (transferEthToOwner reverts for non-owner, fork control). loops=0.",
+    "Repatriation cost: canonical Polygon PoS withdrawal needs checkpoint + L1 claim gas ~0.008 ETH (~$12 at 80 gwei), > entire gross $1.77; only small Relay/Across intent route leaves ~$1.61; paid private submission may add $0.06-$0.24.",
+    "State re-verified unchanged vs dossier pin (codehash 0x56aaf5...4d1c, exact balances, allowed targets, wizard; 0 inbound Transfer logs); no fix/exploit. Sibling Ethereum V2 yvUSDT only 0.01588 USDT; no material sibling.",
+    "UNVERIFIED: source-to-bytecode equivalence not locally recompiled (archived verified source not self-contained); deployed behavior fork-proven. bloXroute polygon_private_tx live auth/fee and Polygon native Private Mempool endpoint not live-tested; Relay quotes not executed."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unexpected code/guard/state change or owner sweep/remove allowed target",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks codehash, isWizard, isAllowedTarget, live WEB3 balance; script aborts on mismatch; immutable non-proxy TI"
+    },
+    {
+      "risk": "Smart contract: non-standard token/blacklist during transferFrom or swap",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Low-level per-token pull and swap try/catch; all 8 tokens fork-tested; failed swaps still transfer tokens to payout"
+    },
+    {
+      "risk": "Market: ultra-thin WEB3/WETH pools (~$11/$24 reserves) and exit slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-optimized 25/75 split across fee-3000/fee-10000 pools plus CHAIN/fxADDY/fxAEDY/WBTC pools; exact swaps simulated; no reliance on spot mark"
+    },
+    {
+      "risk": "Execution: gas spike/RPC failure/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run preflight, chain-id 137 check, env-only PRIVATE_KEY, gas buffer; failed tx loses ~$0.10 only"
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat replaces _allowanceTarget; exit swap sandwich",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private bloXroute polygon_private_tx or verified Polygon private endpoint; single atomic constructor tx; never public mempool; paid route fee $0.06-$0.24"
+    },
+    {
+      "risk": "Bridge: Relay intent failure/rate limit; canonical withdrawal L1 claim gas exceeds profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Relay/Across small amount; fallback hold WETH/USDC on Polygon; avoid canonical bridge ($12 L1 claim) and CEX fees"
+    },
+    {
+      "risk": "Counterparty/legal: owner/admin control; sanctions/CDR/AML; token classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No KYC self-custody, avoid sanctioned addresses, preflight state; legal opinion not obtained; not material to sub-$2 NO-GO"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ArchDrain.s.sol",
+    "broadcast/src/ArchDrainExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ArchForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/TradeIssuerV2_verified_source.sol",
+    "evidence/TradeIssuerV3_verified_source.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/code_hashes_pin_vs_fresh.json",
+    "evidence/exit_liquidity_pools.json",
+    "evidence/fork_exploit_and_controls.log",
+    "evidence/geckoterminal_web3_pools.json",
+    "evidence/inbound_transfer_log_scan.json",
+    "evidence/live_state_reads.json",
+    "evidence/pinned_block_ethereum_26682447.json",
+    "evidence/pinned_block_polygon_99463301.json",
+    "evidence/poly_ti_inbound_transfer_logs.json",
+    "evidence/prices_defillama.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/relay_eth_to_polygon_0.01eth.json",
+    "evidence/relay_polygon_weth_to_eth.json",
+    "evidence/siblings_live.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+ "ex_id": "EX-42",
+ "chainId": 4663,
+ "network": "Robinhood Chain",
+ "pinnedBlock": 143741906,
+ "note": "Unsigned EOA transaction templates. No keys/signatures. STAGE=deposit txs 0-3; keeper harvest (external, not included) and >=3601s wait; STAGE=exit txs 4-6. Values/gas are estimates; verify with forge script dry-run and live eth_estimateGas. Verdict NO-GO (keeper-only harvest).",
+ "transactions": [
+  {
+   "stage": "deposit",
+   "step": 0,
+   "action": "approve USDG to SwapRouter02 (350e6)",
+   "from": "<SENDER>",
+   "to": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "value": "0",
+   "gas": "60000",
+   "data": "0x095ea7b3000000000000000000000000caf681a66d020601342297493863e78c959e5cb20000000000000000000000000000000000000000000000000000000014dc9380"
+  },
+  {
+   "stage": "deposit",
+   "step": 1,
+   "action": "SwapRouter02.exactInputSingle USDG->SPCX fee=500 amountIn=350000000 minOut=MIN_SPCX_OUT",
+   "from": "<SENDER>",
+   "to": "0xCaf681a66D020601342297493863E78C959E5cb2",
+   "value": "0",
+   "gas": "180000",
+   "data": "0x04e45aaf0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d1680000000000000000000000004a0e65a3eccec6dbe60ae065f2e7bb85fae35eea00000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000000000000000000000000000000000000000c0de0000000000000000000000000000000000000000000000000000000014dc938000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "stage": "deposit",
+   "step": 2,
+   "action": "approve SPCX to vault max",
+   "from": "<SENDER>",
+   "to": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+   "value": "0",
+   "gas": "60000",
+   "data": "0x095ea7b300000000000000000000000071b146ab3824683e0e928d114cce9cf95bf6cd5fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  {
+   "stage": "deposit",
+   "step": 3,
+   "action": "vault.deposit(amount0=<SPCX_BALANCE_FROM_TX1>, amount1=0, minShares=0)",
+   "from": "<SENDER>",
+   "to": "0x71B146Ab3824683e0e928d114CCe9CF95BF6CD5f",
+   "value": "0",
+   "gas": "600000",
+   "data": "0x00aeef8a0000000000000000000000000000000000000000000000001fa4e309b0ecd94800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "stage": "exit_after_keeper_harvest_plus_1h",
+   "step": 4,
+   "action": "vault.withdrawAll(0,0)",
+   "from": "<SENDER>",
+   "to": "0x71B146Ab3824683e0e928d114CCe9CF95BF6CD5f",
+   "value": "0",
+   "gas": "600000",
+   "data": "0x7aff49d700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "stage": "exit_after_keeper_harvest_plus_1h",
+   "step": 5,
+   "action": "approve SPCX to SwapRouter02 max",
+   "from": "<SENDER>",
+   "to": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+   "value": "0",
+   "gas": "60000",
+   "data": "0x095ea7b3000000000000000000000000caf681a66d020601342297493863e78c959e5cb2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  {
+   "stage": "exit_after_keeper_harvest_plus_1h",
+   "step": 6,
+   "action": "SwapRouter02.exactInputSingle SPCX->USDG fee=500 amountIn=<SPCX_BALANCE> minOut=MIN_USDG_OUT (example calldata amountIn=538421256262537968)",
+   "from": "<SENDER>",
+   "to": "0xCaf681a66D020601342297493863E78C959E5cb2",
+   "value": "0",
+   "gas": "180000",
+   "data": "0x04e45aaf0000000000000000000000004a0e65a3eccec6dbe60ae065f2e7bb85fae35eea0000000000000000000000005fc5360d0400a0fd4f2af552add042d716f1d16800000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000000000000000000000000000000000000000c0de0000000000000000000000000000000000000000000000000778db47a70c52f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ]
+}

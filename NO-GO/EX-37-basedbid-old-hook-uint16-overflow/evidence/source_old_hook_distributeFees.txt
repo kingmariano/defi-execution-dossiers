@@ -1,0 +1,121 @@
+    function distributeFees(
+        IPoolManager poolManager, IWETH weth, Flags storage flags,
+        PoolKey memory key,
+        IBasedBidHook.PoolConfig storage poolCfg,
+        IBasedBidHook.HookFeeDistributionConfig storage feeCfg,
+        IBasedBidHook.PendingFees storage pf,
+        PoolKey storage rewardSwapPoolKey
+    ) public {
+        if (flags.distributing) return;
+        flags.distributing = true;
+
+        uint256 amount = pf.totalFeeAmount;
+        if (amount == 0) { flags.distributing = false; return; }
+
+        bool isCurrency1 = poolCfg.projectTokenIsCurrency1;
+        (Currency nonProjectToken, Currency projectToken) = isCurrency1 ? (key.currency0, key.currency1) : (key.currency1, key.currency0);
+
+        uint16 nonLiqBps;
+        unchecked { nonLiqBps = BPS - feeCfg.liquidityFeeBps; }
+        // 100 % LP split: any queued residue (accumulated when the pool had no liquidity)
+        // can only be donated. Try to donate now; otherwise leave the accounting intact
+        // so it remains claimable once the pool has active liquidity.
+        if (nonLiqBps == 0) {
+            if (poolManager.getLiquidity(key.toId()) != 0) {
+                (uint256 a0, uint256 a1) = nonProjectToken == key.currency0
+                    ? (amount, uint256(0))
+                    : (uint256(0), amount);
+                poolManager.donate(key, a0, a1, "");
+                nonProjectToken.settle(poolManager, address(this), amount, true);
+                pf.totalFeeAmount = 0;
+                emit IBasedBidHook.LiquidityAdded(key.toId(), a0, a1);
+            }
+            flags.distributing = false;
+            return;
+        }
+        pf.totalFeeAmount = 0;
+
+        uint16 rewardBps = feeCfg.rewardFeeBps;
+        address dividendTracker;
+        if (rewardBps > 0) {
+            // The project token is configured by the pool owner; tolerate tokens that
+            // don't implement IDividendTracker so a misconfiguration cannot indefinitely
+            // brick fee distribution. Falls back to redirecting `rewardBps` to the
+            // remaining recipients.
+            try IDividendTracker(Currency.unwrap(projectToken)).dividendTracker() returns (address dt) {
+                dividendTracker = dt;
+            } catch {
+                dividendTracker = address(0);
+            }
+            if (dividendTracker == address(0)) {
+                nonLiqBps -= rewardBps;
+                rewardBps = 0;
+            } else {
+                bool hasSupply;
+                try IERC20(dividendTracker).totalSupply() returns (uint256 supply) {
+                    hasSupply = supply != 0;
+                } catch {
+                    hasSupply = false;
+                }
+                if (!hasSupply) {
+                    nonLiqBps -= rewardBps;
+                    rewardBps = 0;
+                }
+            }
+        }
+
+        uint256 taken = 0;
+        // Tracks portions of `amount` that swap operations could not fully consume
+        // (e.g. price-limit early exit). The leftover ERC-6909 stays on the hook and
+        // is re-credited to `pf.totalFeeAmount` at the end so it gets retried later.
+        uint256 deferred = 0;
+
+        {
+            uint16 buybackBps = feeCfg.buybackFeeBps;
+            if (buybackBps != 0) {
+                uint256 buybackAmt;
+                unchecked { buybackAmt = amount * buybackBps / nonLiqBps;
+                taken += buybackAmt; }
+                if (buybackAmt != 0) {
+                    uint256 unusedBuyback = _executeBuyback(poolManager, flags, key, poolCfg, nonProjectToken, buybackAmt);
+                    unchecked { deferred += unusedBuyback; }
+                }
+            }
+        }
+
+        {
+            if (rewardBps != 0) {
+                uint256 rewardAmt;
+                unchecked { rewardAmt = amount * rewardBps / nonLiqBps;
+                taken += rewardAmt; }
+                if (rewardAmt != 0) {
+                    uint256 unusedReward = _distributeRewardNP(
+                        poolManager, weth, flags, key, rewardSwapPoolKey,
+                        nonProjectToken, rewardAmt, dividendTracker
+                    );
+                    unchecked { deferred += unusedReward; }
+                }
+            }
+        }
+
+        {
+            uint256 len = feeCfg.customWalletBps.length;
+            for (uint256 i; i < len; ) {
+                uint256 share;
+                address wallet = feeCfg.customWallets[i];
+                if(i == len - 1) {
+                    share = amount - taken;
+                } else {
+                    unchecked { share = amount * feeCfg.customWalletBps[i] / nonLiqBps;
+                    taken += share; }                            
+                }
+                if (share != 0) {
+                    nonProjectToken.settle(poolManager, address(this), share, true);
+                    poolManager.take(nonProjectToken, wallet, share);
+                    emit IBasedBidHook.CustomWalletFeeDistributed(key.toId(), wallet, share);
+                }
+                unchecked { ++i; }
+            }
+        }
+
+        // Re-credit any portion the swap-based recipients (buyback, reward) could not

@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-99",
+  "protocol": "Oddz",
+  "chain": "Avalanche",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 11.48,
+  "max_profit_usd": 11.53,
+  "min_capital_usd": 499.94,
+  "loops": 0,
+  "maturity_days": 13.16,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maturity/lock: 14-day premiumLockupDuration (1,209,600 s); provider._date is UTC day start, so earliest claim is 2027-01-07T00:00:00Z (13.16 days from pin 104003727); no early-withdraw path that keeps premium.",
+    "One-shot: only 3 Active expired options (1125/1126/1127); unlock makes them Expired and repeat reverts; IV oracle stale (lastUpdatedAt 1,782,865,896, delay 604,800, age 176.8 days) blocks new premium inflow.",
+    "Gas backfill is material not negligible: first Pool1 addLiquidity ~25,166,742 gas (historical day loop from 1,702,425,600); full 2-pool cycle ~33.4M gas = $3.93 at 20 gwei & AVAX $5.89; requires >=32M gas limit and reliable RPC.",
+    "Principal risk during lock: LP manager holds only 721.98 USDC against 57,234.02 oUSD supply; another oUSD holder could withdraw LP USDC during the 13-day lock (worst-case loses ~$496.30 principal).",
+    "Private ordering: Avalanche C-Chain has no canonical Flashbots/MEV-Blocker; use own/private RPC, atomic executor, execute near UTC day end to avoid same-day dilution/copycat; dry-run needs reliable RPC for ~1,100-slot backfill.",
+    "BSC legacy Oddz suite same stale-option path UNVERIFIED (6.351220 USDC LP balance, no optionStorage selector); no other chains."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

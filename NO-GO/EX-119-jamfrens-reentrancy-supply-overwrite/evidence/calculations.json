@@ -1,0 +1,92 @@
+{
+ "pin_block": 99629073,
+ "pin_block_hash": "0xaee1e863f6ba198bca1d0e121e2e42d40195e30f869ea26fc91a26c896906d30",
+ "pin_time_iso": "2026-12-24T21:52:22Z",
+ "pre_gas_profit_pol": "5.425",
+ "v1_loss_incl_protocol_fee_pol": "5.7125",
+ "creator_fee_liability_pol": "0.2875",
+ "gas_used_measured_approx": {
+  "deploy": 872382,
+  "attack_call": 887509,
+  "total": 1759891,
+  "note": "fresh fork test at block 99629073; dossier estimated ~1.3M"
+ },
+ "gas_price_wei": 280000000000,
+ "gas_cost_pol": "0.49276948",
+ "gas_cost_usd": 0.027852760051992616,
+ "net_after_gas_pol": "4.93223052",
+ "net_after_gas_usd": 0.2787839725680145,
+ "pol_price_usd": 0.056522900022121125,
+ "pol_price_sources": {
+  "uni_v3_WPOL_WETH_fee500": {
+   "weth_per_wpol": 3.653760372966938e-05
+  },
+  "uni_v3_WPOL_WETH_fee3000": {
+   "weth_per_wpol": 3.6522915350618694e-05
+  },
+  "uni_v3_WPOL_USDCe_fee100": {
+   "usd_per_wpol": 0.0563691808562344
+  },
+  "uni_v3_WPOL_USDCe_fee500": {
+   "usd_per_wpol": 0.056522900022121125
+  },
+  "uni_v3_WPOL_USDCe_fee3000": {
+   "usd_per_wpol": 0.056290968034886014
+  },
+  "uni_v3_WPOL_USDCn_fee500": {
+   "usd_per_wpol": 0.05651719258554086
+  },
+  "uni_v3_WPOL_USDCn_fee3000": {
+   "usd_per_wpol": 0.05632909247575562
+  },
+  "quickswap_WPOL_USDCe": {
+   "wpol": 4079777.97202877,
+   "usdc": 229968.343156,
+   "timestamp": 1798148427,
+   "usd_per_wpol": 0.056367857450253
+  }
+ },
+ "weth_price_usd_implied": 1546.9788451458633,
+ "max_cap_contract_balance_pol": "7.48",
+ "max_net_ceiling_pol": "6.987230520000001",
+ "max_net_ceiling_usd": 0.39493853211347346,
+ "min_capital_onchain_pol": "23.24276948",
+ "min_capital_onchain_usd": 1.3137487355552482,
+ "flashloan": {
+  "required_trading_capital_pol": "22.75",
+  "required_trading_capital_usd": 1.2858959755032555,
+  "under_500_budget": true,
+  "hypothesis_atomic_flashloan": "Feasible in principle via Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD flashLoanSimple of WMATIC/WPOL 0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270 (available aToken underlying 28,308,031.97 WPOL > 22.75; premium 5 bps = 0.011375 POL ~$0.00064), Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (869,093.62 WPOL, fee 0), or Uni V3 WPOL/WETH pools (1,780,061 / 1,198,031 WPOL, 0.05%/0.30% = 0.011375 / 0.06825 POL); MUST unwrap WPOL->POL, run buy/sell, wrap back and repay in same tx. Feasible but UNNECESSARY and net-reducing: only 22.75 POL (~$1.286) required, total capital $1.314 << $500 budget; flashloan adds contract/gas/premium and cannot change dust <$5.",
+  "determination": "unnecessary \u2014 capital is dust ($1.314 all-in < $500), exact lender liquidity read at pin"
+ },
+ "cross_chain": {
+  "eth_to_polygon_across_quote": {
+   "amount_weth": "0.01",
+   "total_fee_weth_wei": "3730709003832",
+   "total_fee_usd_est": 0.005771327906323302,
+   "min_deposit_weth_wei": "323022456521177",
+   "min_deposit_usd_est": 0.4997089067453102,
+   "fill_time_sec": 2,
+   "is_amount_too_low": false,
+   "src_spoke_pool": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+   "dst_spoke_pool": "0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096"
+  },
+  "polygon_to_eth_across_quote": {
+   "amount_weth": "4.9",
+   "total_fee_weth_wei": "478771300546444",
+   "total_fee_usd_est": 0.7406490736083209,
+   "min_deposit_weth_wei": "323022456521177",
+   "min_deposit_usd_est": 0.4997089067453102,
+   "fill_time_sec": 10,
+   "is_amount_too_low": false,
+   "src_spoke_pool": "0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096",
+   "dst_spoke_pool": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5"
+  },
+  "note": "Net exploit profit 4.932 POL \u2248 0.000183 WETH (~$0.279) is below Across minDeposit 0.000323 WETH (~$0.500) and relay fee $0.74 exceeds entire profit; repatriation to ETH treasury is uneconomic ($0 standalone)."
+ },
+ "verdict_economics": {
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "reason": "live bug real but net ~$0.279 < $5 floor; max ceiling ~$0.395; bridge min/fees exceed profit"
+ }
+}

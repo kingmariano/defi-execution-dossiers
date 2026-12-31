@@ -1,0 +1,157 @@
+{
+  "ex_id": "EX-404",
+  "protocol": "Ferrum",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26740804,
+  "state_checked_at": "2026-12-30T04:42:11Z",
+  "min_capital_usd": 0.163,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Not required: zero-principal drain pulls existing victim approvals; only native ETH gas is needed (~$0.163) and proceeds $0.0644 cannot repay a gas/asset flashloan. No token acquisition or receipt token involved.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0644,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Same chain: Ethereum mainnet is the ETH treasury. No bridge/gas-token acquisition; native ETH in EOA pays gas (minimum ~0.0001057 ETH = $0.163 at 0.07 gwei). Zero principal required.",
+  "bridge_route_chain_to_eth": "Same chain: proceeds are native ETH from Uniswap V2 FRM/WETH, 2KEY/WETH, PHNX/WETH sales via router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D (fork realised 33,762,048,551,651 wei total ETH = $0.05205) plus USDT 0.006 and USDC 0.006375 held directly. No bridge, no lock; fallback hold stables/leave dust.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; submit.sh requires PRIVATE_RPC_URL and CONFIRM_BROADCAST=YES. Drain is atomic; copycats see public allowances but value is dust and gas exceeds gross, so front-running is negative-EV.",
+  "siblings": [
+    {
+      "target": "PoolDrop old 0x953816",
+      "chain": "Ethereum",
+      "address": "0x953816f333952F2132f132df8EDd9B703582B30F",
+      "liquidity_or_cap": "2KEY 666,666,666,666 raw + PHNX 600,046,064,540 raw",
+      "estimated_extractable": "$1.6e-10",
+      "status": "live, drainable, fork-proven",
+      "evidence": "evidence/fresh_state_raw.json; evidence/fork_fresh_log.txt"
+    },
+    {
+      "target": "PoolDrop new 0x9AaB2992",
+      "chain": "Ethereum",
+      "address": "0x9AaB2992923F5a744Dd770ee63D3D08c23bD7941",
+      "liquidity_or_cap": "USDT 0.006 + USDC 0.006375",
+      "estimated_extractable": "$0.012375",
+      "status": "live, drainable, fork-proven",
+      "evidence": "evidence/fresh_state_raw.json; evidence/fork_fresh_log.txt"
+    },
+    {
+      "target": "P2pSwap 0xe65D22",
+      "chain": "Ethereum",
+      "address": "0xe65D22fA1b79f98e2336CF37B60C045E0d9bFDbB",
+      "liquidity_or_cap": "100 FRM + 188.666600666666666666 2KEY",
+      "estimated_extractable": "$0.05205 via V2 exit",
+      "status": "live, drainable, fork-proven",
+      "evidence": "evidence/fresh_state_raw.json; evidence/fork_fresh_log.txt"
+    },
+    {
+      "target": "USDT-only P2pSwap variants 0xac9726/0xd579/0x390c/0x3ac588",
+      "chain": "Ethereum",
+      "address": "0xaC97262883f44BBeFBcd5E077f0d538e2e6f1dA2;0xd579d4704FfF2339D6086ec867CfBc0cD8c55D34;0x390C8B4e5C5DdAC6f0E5CdbaE596903041389223;0x3aC588Dced8704CA76513aAb64e24eb916676B0B",
+      "liquidity_or_cap": "USDT allowances 1.5/0.01/0.01/0.01, USDT transferFrom returns no bool",
+      "estimated_extractable": "$0",
+      "status": "non-executable; negative controls revert",
+      "evidence": "evidence/fresh_state_raw.json; evidence/extra_spender_3ac588.json"
+    },
+    {
+      "target": "Safe controls PoolDrop 0x6aCC52 / P2pSwap 0xDa3C8a",
+      "chain": "Ethereum",
+      "address": "0x6aCC523bfC2C7a3739308b161b2efcF1873BD1ec;0xDa3C8a854413e34E4b550D1335CEd146c17736cc",
+      "liquidity_or_cap": "0 reachable victim",
+      "estimated_extractable": "$0",
+      "status": "patched negative controls",
+      "evidence": "evidence/fork_fresh_log.txt"
+    },
+    {
+      "target": "Polygon/Arbitrum Ferrum family (55+11 contracts)",
+      "chain": "Polygon/Arbitrum",
+      "address": "see addresses/ferrum.json",
+      "liquidity_or_cap": "staking/token/factory; all allowance_spender_aggregator entries Ethereum-only",
+      "estimated_extractable": "$0 (UNVERIFIED approvals non-blocking)",
+      "status": "no vulnerable spender role on those chains at dossier lineage pin",
+      "evidence": "research/campaigns/remaining-defi-categories/addresses/ferrum.json"
+    }
+  ],
+  "blockers": [
+    "Gross drainable value is fixed dust: 6,000 raw USDT + 6,375 raw USDC + 100 FRM + 188.666600666666666666 2KEY + tiny 2KEY/PHNX = $0.0644247 total exit value; even zero-gas maximum is $0.06442, 77.6x below the $5 floor.",
+    "Full-cycle gas is 1,510,686 (deploy+drain 1,002,730 + sell 465,956 + 42,000 intrinsic; measured fork). At pinned base fee 68,061,868 wei gas costs $0.1585; at modelled 0.07 gwei $0.1630 -> net now -$0.0941 to -$0.0986. Break-even gas price is 0.02766 gwei (at 0.01 gwei net is only +$0.0411).",
+    "One-shot standing-allowance drain, not a live repeatable stream: all 23 live allowances / 10 funded balances are unchanged and exactly match the dossier; no permissionless way to manufacture >=$5 of new approvals or victim balances exists.",
+    "USDT allowances on old PoolDrop 0x953816 and P2pSwap 0xac9726/0xd579/0x390c/0x3ac588 (1.52 USDT total) are non-executable because USDT transferFrom returns empty data and the contracts decode bool; live fork negative controls revert with victim balance unchanged.",
+    "What would flip verdict: a new approval/balance worth >=$5 to any of 0x953816, 0x9aab2992, 0xac9726, 0xd579, 0x390c, 0xe65d, 0x3ac588 (not present now), or gas <=0.02766 gwei plus much larger live balances (gas alone still cannot lift $0.064 past $5)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy PoolDrop/P2pSwap bytecode could be upgraded/fixed; USDT empty-return semantics; hidden token behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Recheck codehash/size at fresh pin (unchanged); fork-test exact paths and negative controls; exclude non-executable USDT paths; abort on codehash change"
+    },
+    {
+      "risk": "Market: FRM/2KEY/PHNX Uniswap V2 exit pools thin or quotes change; stablecoin depeg",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live reserves/getAmountsOut read at pin; tiny size; hold USDT/USDC directly; if pools vanish FRM/2KEY/PHNX value is $0"
+    },
+    {
+      "risk": "Execution: gas price spike, revert/nonce/key handling, wrong chain",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Preview/dry-run; explicit CONFIRM_BROADCAST; keys only from env; abort if gas >0.02766 gwei or state changed; already negative at pin"
+    },
+    {
+      "risk": "MEV/front-running: copycat drains same standing allowances first; public mempool sandwich/censorship",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic single deployment; Flashbots Protect / MEV Blocker via PRIVATE_RPC_URL; preflight live balances"
+    },
+    {
+      "risk": "Bridge: not applicable (Ethereum mainnet treasury same chain)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; native ETH; USDT/USDC kept directly on Ethereum"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/tax reporting for legacy tokens",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, dust amounts, comply with local tax/law"
+    },
+    {
+      "risk": "Counterparty/admin: no admin needed; victim can move balances before execution",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight reads live victim balances/allowances; atomic tx; abort if changed"
+    },
+    {
+      "risk": "Token behavior: USDT no-return, 6/18 decimals, potential blacklist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested exact raw amounts/decimals; exclude USDT non-standard paths; do not rely on unknown tokens"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/FerrumDrain.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/FerrumFresh.t.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/extra_spender_3ac588.json",
+    "evidence/fork_fresh_log.txt",
+    "evidence/fresh_state_raw.json",
+    "evidence/prices.json",
+    "evidence/reconciliation.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-309",
+  "protocol": "GODL Protocol",
+  "chain": "Solana",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 12.55,
+  "max_profit_usd": 141.08,
+  "min_capital_usd": 100.61,
+  "loops": 90,
+  "maturity_days": 90,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity/time gate: 90-day reward accrual to reach >=$5 net after DEX roundtrip, bridges and gas; maturity 2027-03-30T01:51:56Z from pin 2026-12-30T01:51:58Z (earliest ~63d at C~200; min tested 90d plan C100 all-in $100.61 nets $6.19)",
+    "Operator/counterparty dependency: all distribution triggers require bury_authority signer BURYid...; stream was active (93 Bury + 5 BuyGold in 9.4-9.6h = $639.34/day; recheck 18.5 min later confirmed more), but can stop or change; 50% stream cuts C300 90d net to -$1.12",
+    "Market/upgrade risk: 90-day GODL price exposure on ~$300 principal dwarfs $12.55 reward margin (10% GODL drop => ~-$21.9 net); upgrade authority 3sPEBs... active can patch/steal; atomic flashloan impossible; confidence MEDIUM"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-257",
+  "protocol": "Toros Options",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 19791.2,
+  "min_capital_usd": 102.09,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No permissionless trigger: executeRfq/executeBook are onlyExecutor (0xadf50D7486cE33d7352e5af283B06807cf4cAAA3) and require order-signer 0xe41e89BAD9bdae863393C79d9e3a0020d15177c1 attestation; OpenIncentive.onOpen reverts unless msg.sender==market.",
+    "Zero fills live: intents 402-444 (43 consecutive intents) all Refunded(3) at pin 77032820; last executed id 401 at 2026-12-24T15:42:15Z; last onOpen currentDay 20810 (2026-12-23), spentToday6=1,969,151 (1.969151 USDC) unchanged through 2026-12-30.",
+    "Chamber execTransaction(MARKET,submitIntent) reverts 'no oracle mark' at pin 77032820 (mark updatedAt 1798588500, age 8439s > assetMaxPriceAge(MARKET)=90s); Toros ETH surface pushes occur every 14400s (7 observed, next projected 2026-12-30T03:55:10Z), leaving only a <=90s window, and intentTtl=60s.",
+    "Even if filled, $500 budget max gross rebate is $24.99 and net $24.49 before option spread; option exit requires a second permissioned fill or holding to expiry (nearest BTC expiry 2027-01-01T08:00Z; ETH 2027-03-26T08:00Z) plus 86,400s Chamber cooldown. Full $19,791.20 theoretical capture needs ~$100k/day and >=4.04 days of fills.",
+    "Admin kill switch: 3/5 Owner Safe can withdraw the 20,195.106 USDC budget or change rates; keeper 0xe65f8ebc... or any Safe signer can lower vaultBps to 0 without threshold."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

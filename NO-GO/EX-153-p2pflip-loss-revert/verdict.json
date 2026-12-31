@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-153",
+  "protocol": "P2PFlip",
+  "chain": "Matchain (chain id 698)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 190099567,
+  "state_checked_at": "2026-12-24T19:56:28Z",
+  "min_capital_usd": 1.001,
+  "flashloan_feasible": true,
+  "flashloan_provider": "MSwap V2 USDT/WBNB pair 0xD79C8dCd2400c602CF1eC6a4371DEBEf1210C792 (USDT reserve 964.544353; 0.3% flash-swap fee, same-token repay ceil(amount*1000/997)); fork-tested borrow 1 USDT repay 1,003,010 units (fee 0.00301 USDT) and end-to-end flash selective-revert attack net 0.98699X (10 USDT -> 9.869909 USDT); feasible but unnecessary vs own 1-10 USDT capital; Aave/Balancer/Morpho/Euler absent and Oku USDT pools zero.",
+  "flashloan_fee_usd": 0.00301,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Matchain: Router Nitro (documented official route supporting USDT/USDC/WETH between Matchain and 25+ chains with BNB gas top-up) OR ETH->BNB on BSC (CEX or LayerZero/Stargate-style bridge) then official native BNB bridge bridge.matchain.io/native (BSC chain 56 -> Matchain 698); token bridge bridge.matchain.io uses Hyperlane warp routes for MAT/USDT/USDC/EURC; exact live fee/minimum/time UNVERIFIED (wallet/JS-gated UI); fallback CEX/alternate bridge; failure: bridge pause/upgrade, Hyperlane/validator outage, wrong asset, BSC gas.",
+  "bridge_route_chain_to_eth": "Profit is USDT (or native BNB): preferred bridge USDT directly via bridge.matchain.io Hyperlane warp route to a supported chain then swap/bridge to ETH (exact fee/time/minimum UNVERIFIED); native BNB withdrawal via bridge.matchain.io/native requires prove on BSC after output root then 7-day challenge period; do NOT use MSwap DEX exit: USDT/WBNB pair 0xD79C... holds 964.54 USDT/0.0884 WBNB (implied BNB $10,910; 1 USDT -> ~$0.041 WBNB), USDT/WETH pair 0xBD41... holds 7.70 USDT/0.00378 WETH (1 USDT -> ~$0.66), USDT/USDC dust; fallback hold USDT on Matchain; failure: route/fee/min, pause, 7-day challenge.",
+  "private_mempool": "No verified private relay/builder on Matchain chain 698 (centralized sequencer, block miner 0x4200000000000000000000000000000000000011); submit via trusted official/sequencer RPC through broadcast/submit.sh with explicit confirmations; accept+resolve is one atomic tx; losing attempts revert (gas only); copycats get independent acceptor-hashed randomness and race for the flip.",
+  "siblings": [
+    "Current proxy 0xb71348d7035bC86bbb82471d2963789863E64b60 (v2 impl 0x035B9134c1e561c8436d6C940423D9618514C43D): custody 0.082593758515683156 BNB + 11.02 USDT + 10.349434777777776999 MAT; activeFlipCount=0, nextFlipId=460; no live victim flip.",
+    "Legacy v1 proxies 0x26a1ae7d394cebcaa2206156f154b138e9bd7050 and 0xb439e7b6e22b2c6a7839da4b3aabab995518783f: native 0, USDT 0, MAT 0, activeFlipCount 0, nextFlipId 1 \u2014 zero value.",
+    "Legacy impl v1 0xc65Fd5A0D9b2F20672FB01A2C21e0F628079bEF6 (codehash 0x2758ca3e...b676) has same _resolveFlip weakness but no funded proxy; deployer 0x2ffb...fa1a nonce 5 on Matchain accounts for all 5 contracts; nonce 0 on Ethereum mainnet and BSC \u2014 no other deployments found (other EVM chains UNVERIFIED).",
+    "Zkasino CoinFlip (wave_18, BSC/Polygon) is Chainlink-VRF based, different code/protocol, not same bug and not a duplicate; pocs/INDEX.csv has only EX-153 P2PFlip; no overlap with prior EX-01..EX-83 reports."
+  ],
+  "blockers": [
+    "No live victim flip: fresh block 190099567 activeFlipCount()=0, nextFlipId()=460 unchanged from dossier pin 189735117 => zero flips created in 364,450 blocks (~25.3 h); last flip #459 createdAt=1751984249 (2025-07-08T14:17:29Z) is 534 days before fresh and resolved (0.1 MAT). No permissionless function can create a third-party flip; requires victim action that is neither present nor forceable.",
+    "Selective-revert bug verified live on deployed proxy/implementation in fork tests with synthetic flips: losing attempt reverts and rolls back stake; winning attempt pays 2X - fee where fee=0.01X -> own-capital net +0.99X; current realizable value is $0 because no open flip exists.",
+    "Even at minimum live stake, 1 USDT flip nets $0.99 (<$5 floor) and min native 0.0001 BNB nets $0.0453 (<$5); needs victim stake >=5.0505 USDT or >=0.011039 BNB to clear $5 before bridge costs. Dossier 10 USDT example (net $9.9 own / $9.869909 flash) is conditional only.",
+    "Historical flips 450-459 are all 0.1 MAT resolved and MSwap getPair returns zero for MAT/USDT, MAT/WBNB, MAT/WETH -> MAT has no observable DEX exit, value $0. DEX USDT exits are severely imbalanced: USDT/WBNB implied $10,910/BNB (1 USDT->~$0.041), USDT/WETH 1 USDT->~$0.66; direct USDT Hyperlane bridge fee/min is UNVERIFIED.",
+    "Cross-chain ETH treasury: Matchain native BNB bridge via BSC requires 7-day challenge for withdrawals; Router Nitro/Hyperlane token routes documented but exact live fee/minimum/time UNVERIFIED (wallet/JS-gated quote); no victim now so funding would only add cost/risk."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: UUPS upgrade by owner EOA, change to _resolveFlip/fee/relayer, reentrancy or nonstandard token handling",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight proxy/impl codehashes, owner, feeBP, approved token checks; abort on any change"
+    },
+    {
+      "risk": "Market: USDT depeg, imbalanced MSwap exit pools, MAT has no DEX pair/price; conditional profit depends on victim stake size",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not swap USDT via MSwap at size; require direct USDT bridge quote; treat MAT as $0; only consider stake >=5.06 USDT"
+    },
+    {
+      "risk": "Execution: gas price/RPC/sequencer failure, nonce/ordering, key handling; losing attempt only loses gas",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas at 1e6 wei; trusted sequencer RPC; env-only keys; single atomic tx; retry across blocks"
+    },
+    {
+      "risk": "MEV/front-running: copycat accept race and centralized sequencer ordering/censorship; no private relay on chain 698",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic accept+withdraw; losing attempts revert; per-acceptor randomness; fresh helper address; bounded retry gas"
+    },
+    {
+      "risk": "Bridge: Hyperlane/Matchain bridge pause/upgrade, unknown fee/minimum, native BNB 7-day challenge, wrong route/asset",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Verify live quote only after a victim flip exists; use USDT token bridge; fallback CEX/alternate bridge; do not bridge speculatively"
+    },
+    {
+      "risk": "Regulatory/legal: luck-game/gambling classification, Matchain jurisdiction, bridge/CEX KYC/sanctions, tax",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Not a GO; no broadcast; legal review before any action; small size; no reliance on untrusted venue"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can upgrade/change feeRecipient/relayers/add tokens; bridge admins can pause/upgrade",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor state/owner; preflight codehash/owner; no admin action assumed; minimal exposure"
+    },
+    {
+      "risk": "Token behavior: USDT blacklist/pause/admin, MAT unknown/illiquid; historical MAT flips may have no real exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use USDT only; verify standard 6d token behavior on fork; do not count MAT value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/P2PFlipAttack.s.sol",
+    "broadcast/src/SelectiveAcceptor.sol",
+    "broadcast/test/P2PFlipForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/flip_history.json",
+    "evidence/fork_test.log",
+    "evidence/live_state.json",
+    "evidence/prices.json",
+    "evidence/providers_live.json",
+    "evidence/siblings_legacy.json"
+  ]
+}

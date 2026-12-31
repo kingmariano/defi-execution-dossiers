@@ -1,0 +1,24 @@
+{
+  "note": "Unsigned templates only. No key, nonce or signature. The script deploys FakePool + FakeController via CREATE then calls ProxyInvest.exitPoolExactTokenInWithSwap (selector 0x41a7d2bb) with amountBptIn=0; exact calldata is assembled dynamically from Balancer Vault getPoolTokens(poolId).",
+  "proxyinvest": {
+    "polygon": {"chain_id": 137, "proxy": "0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a", "implementation": "0x193dab225ba8b8e1c3a29c31d3b50344250301ba", "balancer_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8", "pool_id": "0xfaf3bc722d34146be83a2aac40b43148a51a9126000200000000000000000b4c", "default_token_out": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619"},
+    "arbitrum": {"chain_id": 42161, "proxy": "0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a", "implementation": "0xca3f379d99c39594b6447e1761fd02ed4f9a94c9", "balancer_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8", "pool_id": "0x2ae2baeec8ccd16075d821832ffee9172bae36760001000000000000000004f1", "default_token_out": "0xfc5A1A6EB076a2C7aD06eD22C90d7E710E35ad0a"},
+    "avalanche": {"chain_id": 43114, "proxy": "0xaE107b47f1565b8EF0c537E4322866d42095051a", "implementation": "0x71dc31b4601120cf089a74c260ba421f72c9bbc4", "balancer_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8", "pool_id": "0x856561c3b21efca7e483b1ad197e4ab5fb56ccdb000100000000000000000048", "default_token_out": "0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB"}
+  },
+  "call": {
+    "function": "exitPoolExactTokenInWithSwap(address recipient,address controller,uint256 amountBptIn,address tokenOut,uint256 minAmountOut,(address[] assets,uint256[] minAmountsOut,bytes userData,bool toInternalBalance) request,bytes[] datas)",
+    "selector": "0x41a7d2bb",
+    "args_template": {
+      "recipient": "<sender>",
+      "controller": "<deployed FakeController>",
+      "amountBptIn": 0,
+      "tokenOut": "<residual token>",
+      "minAmountOut": 0,
+      "request.assets": "<Balancer Vault getPoolTokens(poolId).tokens>",
+      "request.minAmountsOut": "<zeros>",
+      "request.userData": "abi.encode(uint256(1), uint256(0))",
+      "request.toInternalBalance": false,
+      "datas": ["0xd2c4b598"]
+    }
+  }
+}

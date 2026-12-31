@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-413",
+  "protocol": "Santa Browser",
+  "chain": "Aptos (chain ID 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.098,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No permissionless value realization: claim_rewards/convert/direct_admin_transfer_coins/transfer_coins all require admin signer; control Move test proves attacker claim_rewards aborts permission_denied(1)=0x50001; ledger inflation moves 0 coins",
+    "On-chain treasury < $5 and zero stablecoins: fresh balances 31,607,180 octas = 0.3160718 APT = $0.10455 at live $0.330766 (primary admin 0.2970718 APT = $0.09826; 10 delegates 0.019 APT); 0 USDT/USDC; supported_coins=[]; total_coins_distributed=0; transfer_processed_events=0",
+    "Off-chain BFF settlement UNVERIFIED and dormant: no on-chain conversion events (0), last cash event 2026-03-20T13:24:12Z; no proof API/BFF honors forged on-chain RewardAccount balances; no permissionless trigger",
+    "Not loopable/time-accruing: repeated santa_points/award_verification_bonus/setters inflate points only and yield $0 forever; no maturity date or payout stream",
+    "ETH<->Aptos bridge fixed fees/minimums exceed entire $0.105 protocol balance; no economic funding/repatriation; live bridge quote UNVERIFIED (LI.FI lacks Aptos)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

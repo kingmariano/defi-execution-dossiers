@@ -1,0 +1,139 @@
+{
+  "ex_id": "EX-315",
+  "protocol": "Metastrike",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142305078,
+  "state_checked_at": "2026-12-30T04:38:03Z",
+  "min_capital_usd": 0.0312,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "N/A (no lock; one-shot mint; no exit)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "LI.FI quote 0.001 ETH ($1.5422) -> 0.00335657 BNB ($1.5277) in 23s via Layerswap; fees LIFI fixed $0.0039 + LayerSwap $0.007772 + L1 gas $0.0201 = $0.0318 overhead; on-chain alternative Ethereum USDT -> Stargate V2 pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973 -> BSC pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 (~6 bps + LZ fee, ~1 min) then PancakeSwap USDT->BNB; fallback Binance CEX BNB withdrawal; BSC gas token is BNB (need only 0.0000154 BNB = $0.0070)",
+  "bridge_route_chain_to_eth": "LI.FI quote 10 USDT -> 9.921055 USDC ($9.9185) in 24s via lifiIntents, fixed fee $0.025 + BSC gas $0.0048; fallback Stargate V2 BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 -> Ethereum USDT pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973 (~6 bps + gas, ~1 min) or Binance CEX BEP20->ERC20; expected exploit proceeds = $0 so nothing to repatriate",
+  "private_mempool": "BSC has a public mempool and call is copy-cattable. Use 48Club Privacy RPC https://rpc.48.club (cast send --rpc-url https://rpc.48.club) or 48Club builder https://puissant-builder.48.club/ eth_sendPrivateTransaction [signed_raw_tx]; Merkle free BSC private RPC https://bsc.merkle.io; bloXroute bsc_private_tx at https://api.blxrbdn.com (Cloud API auth, mev_builders all). Copycat can only consume free inventory; no attacker funds at risk; realizable value $0.",
+  "siblings": [
+    {
+      "target": "MetastrikeBoxV3Operator/BoxV3 (primary)",
+      "chain": "BSC",
+      "address": "0xc81c42411c65ed25fe70dc2661d7b0374e51b1a7 / 0xa80bac5965c4b2393a20df13e99646159cbdacaa",
+      "tvl_or_liquidity": "29,830 free-mintable boxes nominal $756,723.70 list; realizable exit $0; operator USDT 837.1179 admin-only",
+      "estimated_extractable_usd": 0.0,
+      "status": "Bug live and fork-proven; NO-GO zero observable exit",
+      "evidence": "evidence/raw_rpc_pin.json; evidence/exit_liquidity.json; evidence/calculations.json"
+    },
+    {
+      "target": "BattlePassV2Operator.govRenew",
+      "chain": "BSC",
+      "address": "0xd087c6ca708f07c14a0acd1bbd9e1abeef38e93d",
+      "tvl_or_liquidity": "90.57 USDT admin; soulbound battle pass price 29.99 USDT",
+      "estimated_extractable_usd": 0.0,
+      "status": "Missing access control live; no cash extraction; soulbound ERC-721 no resale",
+      "evidence": "evidence/fork_test_log.txt; evidence/live_state_pin.json"
+    },
+    {
+      "target": "MetaMarketplace latent cancelOffer/acceptOffer",
+      "chain": "BSC",
+      "address": "0x5afed82daedc7fb94ff3bc3fc81d46dd2f65d5e9",
+      "tvl_or_liquidity": "9,885.325 MTS (~$0.07 at BUSD pool) + 57 Core NFTs",
+      "estimated_extractable_usd": 0.0,
+      "status": "Not armed: offers length 0, offerOperating=false",
+      "evidence": "evidence/live_state_pin.json; evidence/exit_liquidity.json"
+    }
+  ],
+  "blockers": [
+    "No observable exit / realizable value $0: MetaMarketplace nfts(BoxV3)=(false,false), offerOperating=false, offers slot3=0, listings 269 (Core only); PancakeSwap V2 getPair(BoxV3,WBNB)=0 and V3 getPool fee 500/3000=0; BoxV3 has no public open/redeem; legacy MetaStrikeBox randomRegistry=0 reverts; metastrike.io now repurposed crypto-casino spam page. Nominal $756,723.70 list price is not cash; dossier's 1% ($7,567) assumption has no buyer.",
+    "Only cost is gas: 308,169 gas (govMint 94,897 + govMintBatch 213,272; single-batch fork script 285,812) at 50,000,000 wei = 0.00001540845 BNB = $0.00701 at $455.03/BNB; expected net now $0.00, net if executed -$0.00701. Secondary govRenew only grants soulbound entitlement; MetaMarketplace latent offer bug unarmed (offers length 0).",
+    "No flashloan needed/possible value: required principal 0 USDT (attacker USDT 17,475,777,989,545,457 wei unchanged before/after in fork); no token acquisition or LP/receipt loop; native BNB gas cannot be flash-borrowed; cross-chain gas funding overhead ~$0.032 on 0.001 ETH->0.00335657 BNB LI.FI quote."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hidden guard/data mismatch blocks free mint",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh pin state reads + fork 4/4 and 2/2 PASS against deployed bytecode; govWithdraw reverts control; codehash unchanged"
+    },
+    {
+      "risk": "Market: zero exit liquidity / dead game makes boxes worthless",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Confirmed no BoxV3 pair/allowlist/redeem and repurposed website; realizable value $0; do not execute"
+    },
+    {
+      "risk": "Execution: copycat takes free inventory first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Submit via 48Club/Merkle private RPC; tx atomic; no funds at risk; only gas lost"
+    },
+    {
+      "risk": "MEV/front-run: searcher replays pending govMintBatch",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Private mempool route; no approvals/transfers; inventory value $0 at pin"
+    },
+    {
+      "risk": "Bridge/funding: LI.FI rate limit/outage; minimum amount",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fallback Stargate V2 USDT or Binance CEX; overhead ~$0.03; expected proceeds $0"
+    },
+    {
+      "risk": "Regulatory/legal: gambling/game token restrictions; KYC if CEX route",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No KYC/allowlist/role on contract; avoid CEX if jurisdiction restricted; self-custody bridge"
+    },
+    {
+      "risk": "Counterparty: admin pause/upgrade or withdraw operator USDT",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "govMint/govMintBatch have no whenNotPaused; admin USDT untouched; attacker only mints boxes"
+    },
+    {
+      "risk": "Token behavior: ERC-1155 boxes unlisted/no bid; old box registry zero",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Quantified as $0 realizable; no approvals; no redemption path; dead project"
+    },
+    {
+      "risk": "Gas/funding: cost exceeds zero-payoff mint",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Gas only $0.007; do not broadcast; NO-GO"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_route.json",
+    "evidence/calculations.json",
+    "evidence/dossier_claims_check.json",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_probes.json",
+    "evidence/fork_test_log.txt",
+    "evidence/fork_tests/FreshExtra.t.sol",
+    "evidence/fork_tests/MetastrikeExploit.t.sol",
+    "evidence/live_state_pin.json",
+    "evidence/prices.json",
+    "evidence/quotes_lifi_bsc_eth_usdt10.json",
+    "evidence/quotes_lifi_eth_bsc_0.001.json",
+    "evidence/raw_rpc_pin.json",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

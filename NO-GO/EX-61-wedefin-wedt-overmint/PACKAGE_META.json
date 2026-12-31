@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-61",
+  "protocol": "WeDeFin (WEDXManager/WEDXTreasury WEDT stale totalRankSum over-mint)",
+  "chain": "Base mainnet (chain ID 8453); same defect on Ethereum and Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.13215,
+  "min_capital_usd": 1.18,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Root cause live at Base pin 73555784: totalRankSum=1,358,715 vs sum ranked scores=5,947,942 (4.38x), top score=4,181,242 (3.08x); code hashes unchanged from dossier pin; deposits/redeems public.",
+    "Economics decisively negative for unprivileged fresh attacker on all chains: Base fresh setup 19,737,590 + exec 266,178 = 20,003,768 gas at 6,000,000 wei = 120,022,608,000,000 wei ($0.17750) vs gross 21.86e12-22.27e12 wei ($0.0323-$0.0329) => net -$0.145; Ethereum net -$1.136; Arbitrum net -$0.406. Profit <$5; no loop.",
+    "Only positive path is holder-only: top-ranked EOA 0xCe700A0D5D4D423fcC1e7BE8faDd9025edFE45e3 nets ~$0.0317 on Base (gas 231,929=$0.00206, gross $0.0338); all 7 ranked addresses are 6 EOAs + 1 EIP-7702 delegated EOA 0x6ffd...AC31c; none attacker-controlled. Dossier 'already-ranked unprivileged account' is mischaracterized.",
+    "Fresh setup requires 10 timestamp-separated deposits (getNPoints=10); 9 points succeeds rankMe with score=0; cannot batch atomically or flashloan. Deposit 1 USDC also charges ~$0.001 ETH fee to treasury.",
+    "Total ETH behind all three WEDT treasuries is 89,354,929,777,130 wei = 0.0000893549 ETH = $0.13215 at ETH $1,478.93; even zero-gas full drain <$5. Bridge Base->ETH fee alone ~$0.025 fixed (Relay 0.00003 ETH quote 56.24% impact).",
+    "Dossier ETH price $3,000 stale; live Chainlink Base ETH/USD $1,478.93. Dossier 'top-ranked profit ~$0.063' double-counts ETH price; live top net $0.0317 holder-only.",
+    "UNVERIFIED: current V1.5 source not explorer-verified (heimdall decompile + live fork bytecode execution used); 1 USDC seed withdrawal mechanics not exhaustively verified; EIP-7702 delegate selectors not exhaustively audited (score share 169,972/1,358,715, tiny)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

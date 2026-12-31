@@ -1,0 +1,103 @@
+{
+ "pinned_block": 2263857,
+ "block_hash": "0x0000162c000018d2a681eca18043182d93354d3f78b7aa5d34fb74b26362e2a8",
+ "block_timestamp_utc": "2026-12-30T04:22:53+00:00",
+ "gas_price_wei": 1025012000,
+ "native_rwa_usd": 0.00054857,
+ "oracle": {
+  "price_usd": 0.012639303948786844,
+  "updated_at_ts": 1790798402,
+  "updated_at_utc": "2026-09-30T20:00:02+00:00",
+  "stale_days": 90
+ },
+ "dex_xrwa_usdt_pool": {
+  "pool": "0xd3133bc015e20ddbef61205e8cf1a577f966ab15",
+  "fee_tier": 3000,
+  "sqrtPriceX96": 3045966077301452623228477863,
+  "price_usdt_per_xrwa": 0.0014780562328260021,
+  "oracle_over_dex_ratio": 8.551301140025538,
+  "liquidity": 292645625359719539613092,
+  "xrwa_balance_raw": 5446382817089668232526079,
+  "usdt_balance_raw": 7569227796751563962531
+ },
+ "arbitrum_rwa_weth_pool": {
+  "pool": "0x066b28f0c160935cf285f75ed600967bf8417035",
+  "fee_tier": 3000,
+  "rwa_balance_raw": 5226321738129440862594551,
+  "weth_balance_raw": 4699222683954422095,
+  "eth_usd_chainlink": "1567.17354864",
+  "price_usd_per_rwa": 0.0014091167475843676
+ },
+ "sales_route_check": {
+  "asset_chain_route_net_usd": 0.01005739916646478,
+  "arbitrum_route_net_usd": 0.00959674414081338,
+  "oracle_illusion_usd": 0.08634960787427194,
+  "note": "realizable at live DEX; oracle value 8.55x overstated"
+ },
+ "extractable_xrwa": {
+  "v2_clones_raw": 1788630031055982,
+  "legacy_clones_raw": 6830043900000000000,
+  "total_raw": 6831832530031055982,
+  "total_xrwa": 6.831832530031056,
+  "legacy_clone_count_with_balance": 15,
+  "legacy_max_balance_raw": 982426200000000000,
+  "min_topup_for_one_legacy_clone_raw": 17573800000000000,
+  "total_topup_if_all_simultaneous_raw": 8169956100000000000
+ },
+ "strategy_economics": {
+  "steps": "V2 init drains 0.001788630 xRWA free; buy 0.015785170 xRWA on Uni V3 USDT pool; unlock legacy clone with highest balance 0x160f... (0.9824262) by top-up 0.0175738 and buy 1 whole token with fake payment; repeat sequentially for all 15 legacy clones; sell all xRWA for USDT",
+  "initial_buy_xrwa": 15785169968944018,
+  "initial_buy_cost_usd": 2.340136296539198e-05,
+  "final_xrwa": 6.8476177,
+  "sell_proceeds_usd": 0.01009080052943017,
+  "gas_usd_est": 1e-05,
+  "net_usd": 0.01005739916646478,
+  "min_capital_usd": 3.340136296539198e-05
+ },
+ "flashloan_hypotheses": {
+  "atomic_flashloan_required_asset": {
+   "asset": "xRWA",
+   "provider": "Uniswap V3 xRWA/USDT 3000 pool 0xd3133bc015e20ddbef61205e8cf1a577f966ab15",
+   "pool_xrwa_balance_raw": 5446382817089668232526079,
+   "fee_bps": 30,
+   "needed_flash_amount_xrwa": 0.015785169968944017,
+   "flash_fee_xrwa": 4.735550990683205e-05,
+   "repay_xrwa": 0.015832525478850848,
+   "verdict": "feasible but unnecessary: capital needed is 0.015785 xRWA = $0.000023 + gas; flash fee $0.00000007, no benefit"
+  },
+  "acquisition_only": {
+   "verdict": "equivalent to atomic xRWA flash; unnecessary because capital is dust under $500"
+  },
+  "lp_receipt_pt": {
+   "verdict": "not applicable: exit is spot xRWA/USDT; no LP receipt token needed"
+  },
+  "collateralized_loop": {
+   "verdict": "not applicable: one-shot clone balances, no yield/collateral/loop"
+  },
+  "cross_chain_non_atomic": {
+   "verdict": "not applicable: exploit local on Asset Chain; bridge only for payout and uneconomic"
+  }
+ },
+ "bridge": {
+  "eth_to_asset_chain": "Asset Chain Native Bridge BridgeAssist contracts (Ethereum USDC 0x85FCf4D25895Eeb5306643777F1205331415F51a etc), feeSend=0, feeFulfill=0, limitPerSend USDC 1e12 raw ($1M if 6 dec), 3-relayer consensus, paused=false; source gas + claim",
+  "asset_chain_to_eth": "xRWA -> USDT on Uni V3 -> BridgeAssist USDT 0x196434734f09DFE6D479b5a248a45cfbe516382a to evm.1 -> fulfill 0x26fa2991f15473B3502D767b49e5805753b8F7F8 on Ethereum; Ethereum fulfill gas > $0.01 profit; net to ETH treasury $0",
+  "net_repatriated_to_eth_usd": 0.0
+ },
+ "dossier_comparison": {
+  "dossier_pin": 2258073,
+  "live_pin": 2263857,
+  "dossier_extractable_xrwa": 0.001788630031055982,
+  "dossier_usd_at_oracle": 2.261e-05,
+  "live_extractable_xrwa_total": 6.831832530031056,
+  "live_usd_at_dex": 0.010097832652635837,
+  "live_usd_at_oracle": 0.08634960787427194,
+  "differences": [
+   "dossier said legacy sub-1-token xRWA not extractable; fork proves top-up to 1 whole token + fake-payment buyTokens drains each legacy clone balance (net +6.8300439 xRWA)",
+   "dossier valued at stale oracle $0.012639; live Uni V3 price is $0.001478 (oracle 8.55x overstated); Arbitrum pool ~$0.001409",
+   "dossier pinned block 2258073; fresh pin 2263857 has identical balances and no new deployments"
+  ]
+ },
+ "max_profit_capped_usd": 0.01005739916646478,
+ "loopable": false,
+ "loops": 0
+}

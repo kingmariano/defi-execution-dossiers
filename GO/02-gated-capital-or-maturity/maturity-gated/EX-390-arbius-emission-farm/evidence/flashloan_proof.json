@@ -1,0 +1,43 @@
+{
+  "pinned_block": 537958746,
+  "required_asset": "AIUS (0x4a24B101728e07A52053c13FB4dB2BcF490CAbc3)",
+  "required_principal_aius": 805.95,
+  "required_principal_usd_at_pin": 57.25,
+  "budget_usd": 500,
+  "hypotheses": {
+    "1_atomic_flashloan_required_asset": {
+      "feasible": false,
+      "reason": "Claim delay minClaimSolutionTime=3600s and validator withdrawal exitValidatorMinUnlockTime=259200s mean any borrowed AIUS cannot be repaid in the same transaction; validator stake stays locked across claim. Additionally no lender has AIUS liquidity.",
+      "live_checks": {
+        "aave_v3_pool_arbitrum_0x794a61358D6845594F94dc1DB02A252b5b4814aD_AIUS_balance": "0",
+        "aave_v3_data_provider_0x69FA688f1Dc47d4B5d8029D5a35FB7a548310654_getReserveTokensAddresses": ["0x0000000000000000000000000000000000000000","0xd94112B5B62d53C9402e7A60289c6810dEF1dC9B","0x0000000000000000000000000000000000000000"],
+        "aave_getReserveConfigurationData": [0,0,0,0,0],
+        "balancer_v2_vault_0xBA12222222228d8Ba445958a75a0704d566BF2C8_AIUS_balance": "0",
+        "morpho_blue_0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb_code_on_arbitrum": "0x (not deployed)",
+        "uniswap_v3_AIUS_WETH_1pct_pool_0xD177F2e74813C86300CBEB76aaB4bb4E97E113C4_AIUS_balance_wei": "32375315810529349010649",
+        "uniswap_v3_pool_fee_bps": 100,
+        "note": "Uniswap V3 pool holds 32,375.3 AIUS but flash fee 1% and pool flash cannot span 3600s/3d, so atomic repayment impossible; using own 805.95 AIUS costs $57.25 (10% of $500 budget)."
+      }
+    },
+    "2_acquisition_only_flashloan": {
+      "feasible": false,
+      "reason": "Would borrow WETH/USDC to buy 800 AIUS stake and repay from exit proceeds, but claim requires >=3600s wait and withdraw requires 259200s; cannot repay atomically. Non-atomic own capital $84.99 all-in used instead."
+    },
+    "3_LP_receipt_PT_token_flashloan": {
+      "feasible": false,
+      "reason": "No transferable/loanable staking receipt or LP token exists for Arbius validator stake; the only LP is the Uniswap V3 AIUS/WETH NFT which is not accepted by the engine and does not substitute for validator stake."
+    },
+    "4_flashloan_collateralized_loop": {
+      "feasible": false,
+      "reason": "AIUS is not listed collateral on Aave V3 Arbitrum (reserve config all zeros), no lending market for AIUS; loop adds no capital leverage and cannot span 1h/3d lock."
+    },
+    "5_cross_chain_non_atomic": {
+      "feasible": true,
+      "reason": "Own capital bridged from ETH treasury via Across/Relay (ETH->Arbitrum ~$0.02) -> buy 805.95 AIUS -> stake/farm/claim -> withdraw on 3-day unlock -> sell to WETH -> bridge back; non-atomic own-capital route is the only viable path."
+    }
+  },
+  "final_determination": "impossible atomically; unnecessary (own capital $84.99 all-in < $500 budget; required principal 805.95 AIUS = $57.25)",
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed: own capital $84.99 all-in < $500; atomic flashloan impossible due 3600s claim delay + 259200s validator unlock and zero AIUS lender liquidity (Aave/Balancer 0 AIUS, Aave not listed, Morpho not on Arbitrum)",
+  "flashloan_fee_usd": 0
+}

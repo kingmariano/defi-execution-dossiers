@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-01",
+  "protocol": "tBTC (Threshold Network)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -1796.69,
+  "max_profit_usd": 20.73,
+  "min_capital_usd": 8973,
+  "loops": 0,
+  "maturity_days": 26,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO economics: under $500 budget max ~0.0112 BTC => fee waiver ~$1.01 gross, net negative after exit/gas and below $5 floor.",
+    "Dossier 12.4 BTC net (~$1,150-$1,200) is wrong on live state: WETH->WBTC(Uni 0.05%)->tBTC(Curve) acquisition costs $558,508 for 12.4 BTC output worth $557,269 even with fee waiver (gross -$1,238.42; net -$1,796.69 at 0.1% exit); dossier omitted acquisition slippage and BTC->ETH exit cost.",
+    "Optimized peak is only +$20.73 net at 1.0 BTC on ~$44,874 capital, and only with an unverified 0.1% CEX BTC->ETH exit tier; at 0.2% exit every size is negative; verifiable on-chain exit (tBTC deposit 0.2% + swaps ~0.25-0.4%) is negative.",
+    "Minimum profitable capital (best-case exit) ~$8,973 (0.2 BTC) = shortfall ~$8,473 vs $500.",
+    "Worst case loses full principal: pending redemption refund on timeout (2,246,400 s = 26 days) or watchtower veto goes to request.redeemer = victim staker, not attacker; risk-adjusted EV negative.",
+    "Bug itself is live and fork-proven; fix PR #965 absent from deployed Bridge/Redemption/RebateStaking/TBTCVault; NO-GO is economic/risk, not a false positive."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

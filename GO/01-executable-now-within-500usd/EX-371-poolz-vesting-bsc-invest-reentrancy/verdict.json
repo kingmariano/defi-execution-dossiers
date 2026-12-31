@@ -1,0 +1,128 @@
+{
+ "ex_id": "EX-371",
+ "protocol": "Poolz Vesting",
+ "chain": "BSC",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 142302978,
+ "state_checked_at": "2026-12-30T04:22:18Z",
+ "min_capital_usd": 0.84,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (capital dust: ~$0.12 BSC / $0.84 bridged); Aave V3 BSC has WBNB/USDT but not GBCK/QAN; Balancer has zero GBCK/QAN; GBCK/WBNB V2 pair blacklisted; atomic wrap infeasible due EOA ECDSA-safeDeposit multi-tx sequence",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 14.36,
+ "max_profit_usd": 15.2,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "LiFi GasZip ETH mainnet->BSC native BNB: 0.0005 ETH -> 0.001697999193881769 BNB (~3s, fixed fee $0.002 + L1 gas 0.00003567 ETH); fallback LayerSwap/Stargate V2 or Binance CEX",
+ "bridge_route_chain_to_eth": "KyberSwap GBCK->USDT (14.745952923374939575 USDT fork-proven) then LiFi near (1Click/Near Intents) 14.74595 USDT -> 0.009280043874239949 ETH (~6s? quote tool near; fees ~$0.1095 + BSC gas $0.0047); fallback LiFi Intents USDT->USDC or Binance CEX",
+ "private_mempool": "BSC public mempool risk; use BlockRazor fullprivacy RPC https://bsc.blockrazor.xyz/fullprivacy, 48Club privacy RPC https://rpc.48.club or eth_sendPrivateTransaction to https://puissant-builder.48.club/, or bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (auth from env only)",
+ "siblings": [
+  "GBCK Vault 35 0x78b6300127110c2F9A0eeD81CF3c8a6a8Bed7Cd6: 6298.370170665638 GBCK -> 14.74595292337494 USDT Kyber limit-order exit; helper 0.0044 USD (QAN); fork-proven GO primary $14.36 net",
+  "VON Vault 29 0x775998A45DF645DcA1a302231798E887BB4D9429: 228638.038 VON -> 0.3307 USDT; helper 0.1819 USD; fresh fork gross 0.000328 BNB, net ~$0.06; dossier target below $5",
+  "FPS Vault 10 0x0eefd5f9b821d7c50694d8822a3149ccec9abf6b: 235106.85 FPS (12 dec) -> 0.8834 USDT; helper ~0.0000067 USD; optional est ~$0.78 net (not fork-tested)",
+  "$QAN Vault 49 0x8F33D1512FA3215680e63037355DC74Cc3CB407c: 79.27M QAN -> 19.96 USDT exit vs 264.22 USD helper cost (negative)",
+  "CDX Vault 6 0x4276130aa0087dacdeff7782cc9cd15e48688c55: 17.85M CDX -> 19.31 USDT exit vs 53.52 USD helper cost (negative)",
+  "All other active vaults: exit <=0.03 USD or no route; Vault 21 RTF (EX-150 primary) is 1 wei drained",
+  "Duplicate/overlap: same root cause as EX-150; EX-150 RTF primary drained; EX-150 GBCK sibling was unverified estimate with no package; EX-371 is current fork-proven GBCK package; no other 416-poc/prior report targets GBCK Vault 35"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: split/callback revert or pool-id shift from competing mint",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Dynamic P=totalSupply; fresh invest signature; private RPC; preflight asserts; retry"
+  },
+  {
+   "risk": "Smart contract: Poolz admin upgrade/pause/approvals changed before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify codehashes/approvals/active vault at fresh pin; execute promptly; no principal committed before setup"
+  },
+  {
+   "risk": "Market/exit: Kyber limit-order book cancels/fills or maker balance drops; no V2 fallback (GBCK/WBNB pair blacklisted)",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fresh route/build immediately before broadcast; 1% slippage; hold/split sell or retry; GBCK is only exit token"
+  },
+  {
+   "risk": "Token behavior: GBCK owner blacklists EOA or GBCK transfer hook/blacklist blocks seed or exit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Check GBCK.blacklist(alice)==false preflight; use clean fresh EOA; already fork-executed real GBCK transfers; exit immediately"
+  },
+  {
+   "risk": "Execution: gas spike/RPC failure/nonce race/partial setup sequence",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "0.0005 BNB buffer; dedicated hot wallet env-only; private RPC; sequential nonces; retry/re-sign"
+  },
+  {
+   "risk": "MEV/front-running: public-mempool copycat or griefing pool mint before split",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "BlockRazor fullprivacy / 48Club / bloXroute Protect; signatures bind attacker; copycat cannot steal; grief causes revert then re-sign"
+  },
+  {
+   "risk": "MEV/exit sandwich on Kyber AMM leg",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Limit-order legs fixed price; 1% slippage; private RPC exit; split if needed"
+  },
+  {
+   "risk": "Bridge: GasZip funding or LiFi Near exit failure/quote drift/contract risk",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Funding capped 0.0005 ETH; fresh quote; fallback LayerSwap/Stargate/CEX and LiFi Intents USDC; move only post-drain proceeds"
+  },
+  {
+   "risk": "Regulatory/legal: token/market restrictions, sanctions or KYC on CEX fallback",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use own non-sanctioned wallet; permissionless on-chain route; jurisdiction review if CEX used"
+  },
+  {
+   "risk": "Counterparty/admin: Poolz owner can pause/upgrade vaults; GBCK owner can blacklist addresses",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Codehash/approval/blacklist checked; execute immediately; no reliance on admin; setup capital <$0.5"
+  },
+  {
+   "risk": "Optional siblings FPS/VON estimates fail or fill worse",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Treat GBCK $14.36 as base; verify live before extra gas; max drops to $14.36 if siblings fail"
+  }
+ ],
+ "files": [
+  "verdict.json",
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/PoolzGbckExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_plan.json",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/duplicate_check.json",
+  "evidence/flashloan_lenders_bsc.json",
+  "evidence/fork_test_gbck_fresh.log",
+  "evidence/fork_test_source.sol",
+  "evidence/fork_test_von_fresh.log",
+  "evidence/kyber_build_gbck_to_usdt.json",
+  "evidence/kyber_build_seed_gbck.json",
+  "evidence/kyber_quotes_all_vaults.json",
+  "evidence/kyber_route_gbck_to_usdt.json",
+  "evidence/kyber_route_seed_gbck.json",
+  "evidence/live_state_bsc_pin_142302978.json",
+  "evidence/raw_rpc_bsc_recheck.json"
+ ]
+}

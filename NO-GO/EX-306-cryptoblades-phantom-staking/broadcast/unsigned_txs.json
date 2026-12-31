@@ -1,0 +1,30 @@
+{
+  "note": "UNSIGNED illustrative template for EX-306 (Avalanche chain id 43114). VERDICT NO-GO: docs/evidence show minted weapons have no observable exit (0 sales >2 years, no bids) and event#10 order is limited to 1 per address per event. Do NOT broadcast for profit. Replace from with your own address and amount with your own value; the Foundry script signs only from env PRIVATE_KEY.",
+  "chainId": 43114,
+  "from": "0x1111111111111111111111111111111111111111",
+  "nonce": 0,
+  "transactions": [
+    {
+      "purpose": "approve SKILL to staking proxy",
+      "to": "0x483416eB3aFA601B9C6385f63CeC0C82B6aBf1fb",
+      "value": "0",
+      "gas": "60000",
+      "maxFeePerGas": "41000000000",
+      "maxPriorityFeePerGas": "2000000000",
+      "data": "0x095ea7b3000000000000000000000000e8f14f0a5a5f059ae060664e0f165b7e5a52e4e5ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "calldata_note": "approve(0xE8f14F0a5a5f059ae060664e0f165B7e5A52e4e5, uint256.max)"
+    },
+    {
+      "purpose": "stake SKILL (starts phantom-shard bookkeeping via SpecialWeaponsManager.updateStakingReward)",
+      "to": "0xE8f14F0a5a5f059ae060664e0f165B7e5A52e4e5",
+      "value": "0",
+      "gas": "250000",
+      "maxFeePerGas": "41000000000",
+      "maxPriorityFeePerGas": "2000000000",
+      "data": "0xa694fc3a00000000000000000000000000000000000000000000000075ede93cdf9893c0",
+      "calldata_note": "stake(8497704519576622016) = 8.497704519576622016 SKILL (approval must be set first; script handles)"
+    }
+  ],
+  "expected_outcome": "If executed: staked 8.497704519576622016 SKILL, then generateWeaponSeedUsingStakedSkill(10,0,0)+mintWeapon cycles spend 8.317704519576622016 SKILL for 40 random weapons while SWM.userStakedSkill stays 8.4977; residual 0.18 SKILL requires 7-day minimumStakeTime; after 353.04 days phantom accrual reaches 300 shards but orderSpecialWeaponWithShards allows only ONE event#10 weapon per address ever. Weapons have no observed buyers/exit, so expected realizable profit is $0 (net -$2.86).",
+  "explorer": "https://snowtrace.io/address/0xE8f14F0a5a5f059ae060664e0f165B7e5A52e4e5"
+}

@@ -1,0 +1,146 @@
+{
+ "ex_id": "EX-101",
+ "protocol": "BNBMiner Finance",
+ "chain": "BSC (chain id 56)",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 141277430,
+ "state_checked_at": "2026-12-24T20:04:23Z",
+ "min_capital_usd": 151.31,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - atomic flashloan impossible: 30-day (2,592,000 s) hatchery accrual cannot be spanned in one tx; buyEggs locks value in internal non-transferable hatcheryMiners and immediate sellEggs reverts (getMyEggs=0). Pancake V2 WBNB/USDT pair 0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae holds 13,550.041 WBNB and charges 0.25% (0.000825 BNB on 0.33 WBNB) but cannot be repaid same-tx; no LP/receipt/PT token. Own capital $151.31 fits $500 so flashloan unnecessary; fee $0.",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 12,
+ "expected_profit_now_usd": 43.1,
+ "max_profit_usd": 401.19,
+ "maturity_days": 60,
+ "maturity_date": "2027-02-22T20:04:23Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->BSC: Relay (relay.link) quote/v2 native ETH->BNB live sample 0.15 ETH ($229.42)->0.499103776225697567 BNB ($227.84), total impact -0.69%, ~1s, deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; input ~0.10 ETH for 0.329 BNB+gas. Gas token BNB acquired directly. Fallback: Stargate LayerZero, Binance CEX withdrawal (KYC/min), canonical bridge; fallback quotes UNVERIFIED.",
+ "bridge_route_chain_to_eth": "BSC->ETH: Relay quote/v2 native BNB->ETH live sample 0.4 BNB ($182.60)->0.118853190826674959 ETH ($181.78), total impact -0.45%, ~4s, deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; 2-cycle exit 0.427572671 BNB -> 0.127045941 ETH ($194.41). Fallback: Stargate BSC->Ethereum, CEX BNB deposit/ETH withdrawal, hold BNB; fallback quotes UNVERIFIED.",
+ "private_mempool": "BSC has no protected default mempool: use private/low-latency route (bloXroute BSC Protect/BDN, 48Club validator route, NodeReal private mempool, or own BSC node) via env PRIVATE_RPC_URL and CONFIRM_BROADCAST=YES ./run.sh buy|sell --broadcast; chain id 56 checked. Buy/sell separated by >=30 days so no atomic MEV steal; copycats/other miners can dilute finite 1.498 BNB pool; worst-case loss locked principal ~$150 + ~$2 fees.",
+ "siblings": [
+  {
+   "target": "BNBMiner (primary)",
+   "chain": "BSC",
+   "address": "0xce93F9827813761665CE348e33768Cb1875a9704",
+   "tvl_or_liquidity": "1.498067846649482489 BNB ($684.5) at block 141277430; marketEggs 1.7836e40",
+   "estimated_extractable_usd": 401.19,
+   "status": "LIVE codehash unchanged, initialized=true, no admin sweep; 2-cycle net $43.10, 12-cycle max net $401.19; GO maturity_gated 60d",
+   "evidence": "evidence/bsc_live_rpc_reads.json; evidence/fork_test_fresh.log; evidence/calculations.json"
+  },
+  {
+   "target": "GooseFarmFinance (dust sibling)",
+   "chain": "BSC",
+   "address": "0x3f542935598ca932A4a7279e30d797aca1e110b1",
+   "tvl_or_liquidity": "0.001584924997511474 BNB ($0.724) total pool; 1-day accrual (EGGS_TO_HATCH_1GOOSE=86400)",
+   "estimated_extractable_usd": 0.05,
+   "status": "LIVE same deployer nonce 0; 2-cycle 0.00037 BNB profit $0.050; pool <$5 excluded",
+   "evidence": "evidence/bsc_live_rpc_reads.json; evidence/fork_test_fresh.log"
+  },
+  {
+   "target": "Peripheral deployer creation nonce 2535",
+   "chain": "BSC",
+   "address": "0x364f7a2bd832947b442f8a891b0ff7641d1eae5b",
+   "tvl_or_liquidity": "0 BNB; 13,696 B unverified",
+   "estimated_extractable_usd": 0,
+   "status": "no value, not BNBMiner family",
+   "evidence": "evidence/bsc_live_rpc_reads.json"
+  },
+  {
+   "target": "Other chains/factories/same-code deployments",
+   "chain": "BSC/other",
+   "address": "none discovered",
+   "tvl_or_liquidity": "deployer EOA 0x5ce4... direct CREATE nonce 67 & 0; no factory/proxy; dossier nonce sweep 0..2577",
+   "estimated_extractable_usd": 0,
+   "status": "no siblings; full nonce sweep not rerun live (UNVERIFIED)",
+   "evidence": "evidence/siblings_overlap.json"
+  }
+ ],
+ "blockers": [
+  "Maturity/time gate (why maturity_gated, not executable now): each sellEggs requires block.timestamp-lastHatch >= 2,592,000 s (30 days); first profitable exit after 2 cycles = 60 days, exact maturity 2027-02-22T20:04:23Z from pin 2026-12-24T20:04:23Z. Cannot shorten/bypass; no atomic flashloan possible (immediate sell reverts).",
+  "Capital fits $500: min all-in capital $151.31 for optimized 2-cycle (0.329 BNB principal $150.32 + live gas $0.008 + ETH->BNB Relay impact/fee $0.985); shortfall $0. 5-cycle min capital $312.28; 12-cycle $350.93.",
+  "Profit >= $5: 2-cycle live fork profit 0.098589821469643494 BNB = $45.05 gross, $43.10 net to ETH treasury after Relay entry/exit + gas; 5-cycle net $227.49; 12-cycle net $401.19 (used max_profit_usd).",
+  "Active pool competition risk: contract balance fell 1.525884447 -> 1.498067847 BNB over 1.39 days (and marketEggs rose); pool is finite 1.498 BNB and other miners can drain/decay it during the 60-day lock. Worst-case loss locked principal ~$150.35 + ~$2 costs.",
+  "Fallback bridge quotes (Stargate/CEX) and full deployer nonce sweep 0..2577 were not rerun live (UNVERIFIED); primary Relay ETH<->BNB quotes captured live. Gas price 0.05 gwei at pin; even 60x gas spike <$0.50.",
+  "GooseFarmFinance sibling pool only 0.001584925 BNB ($0.724) and 2-cycle profit $0.050 (<$5) -> excluded; no other siblings/duplicates across 223 dossiers/prior reports."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: code upgraded/fixed/paused, hidden guard, reentrancy",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verified source/runtime match, codehash fixed, no proxy/admin/pause, fork 6/6 pass; immutable contract at 0xce93...; preflight status"
+  },
+  {
+   "risk": "Market: BNB price moves during 60-360d lock; finite 1.498 BNB pool drained/decayed by other miners",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Monitor balance/marketEggs; use shortest 2-cycle strategy; worst-case capped by principal $150; exit after cycle 2"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/order, wrong chain, key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "run.sh chain-id 56 checks, preflight balance/state, dry-run default, CONFIRM_BROADCAST+PRIVATE_RPC_URL gate, keys from env only"
+  },
+  {
+   "risk": "MEV/front-running/copycat: public buy/sell observed, other miners drain same pool",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Private BSC RPC route via env; calls separated by 30 days, no atomic steal; copycats cannot take existing miners; small pool lowers incentive"
+  },
+  {
+   "risk": "Bridge: Relay solver/quote failure, minimum, fallback fees; wrapped-asset exposure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live Relay quotes 0.15 ETH->0.4991 BNB (-0.69%) and 0.4 BNB->0.11885 ETH (-0.45%); fallback Stargate/CEX; small principal; retry/refund"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting insolvent 2021 Ponzi; KYC/AML/sanctions/jurisdiction",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized security research, comply local law, avoid KYC-constrained CEX, coordinate disclosure"
+  },
+  {
+   "risk": "Counterparty/admin: ceoAddress/ceoAddress2/deployer, no admin sweep",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Both ceo addresses same EOA 0x5ce4... code 0; only 5% fee functions; no sweep; verify preflight"
+  },
+  {
+   "risk": "Token behavior: BNB native, no transfer fee/blacklist; BSC gas token",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Native BNB only; exact balance deltas fork-verified; check initialized/marketEggs"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Buy.s.sol",
+  "broadcast/script/Sell.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/BnbMinerFreshFork.t.sol",
+  "evidence/broadcast_build.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/broadcast_status_dryrun.log",
+  "evidence/bsc_live_rpc_reads.json",
+  "evidence/calculations.json",
+  "evidence/etherscan_BNBMiner_getsourcecode.json",
+  "evidence/etherscan_GooseFarmFinance_getsourcecode.json",
+  "evidence/etherscan_pancake_pair_getsourcecode.json",
+  "evidence/fork_test_fresh.log",
+  "evidence/pancake_v2_pair_read.json",
+  "evidence/prices_llama.json",
+  "evidence/relay_bridge_quotes.json",
+  "evidence/siblings_overlap.json",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "prices_usd": {
+  "WBERA": 0.06824858410738048,
+  "HENLO": 1.0266493497266976e-07,
+  "WETH": 1533.1380423125443,
+  "HONEY": 1.001016447196648,
+  "ETH_usd": 1540.6,
+  "BERA_usd": null
+ },
+ "donation_condition": "victim_shares = floor(V * 1000 / (1 + D + V)) = 0 iff D > 999*V - 1; practical D=1001*V (PoC) or 999*V+1",
+ "budget_500": "D<=500 -> V <= 500/999 = $0.5005 profit before gas/acquisition (< $5 GO threshold)",
+ "profit_5_usd": {
+  "victim_deposit_V_usd": 5.0,
+  "min_donation_D_usd": 4994.0,
+  "poc_donation_1001V_usd": 5005.0,
+  "kodiak_HENLO_V_tokens": 48702120.16723179,
+  "kodiak_HENLO_D_tokens": 48653418047.06456,
+  "wasabee_WBERA_V_tokens": 73.261593121597,
+  "wasabee_WBERA_D_tokens": 73188.3315284754,
+  "min_capital_with_own_funds_usd_incl_gas_approx": 4994.0
+ },
+ "hypothetical_atomic_flashloan_math": {
+  "formula": "net = V - f*D - gas; D ~= 999*V (practical 1001V)",
+  "BEX_fee_100pct": {
+   "D_usd": 4994.0,
+   "fee_usd": 4994.0,
+   "proceeds_usd": 4999.0,
+   "net_usd": -4989.0
+  },
+  "Bend_fee_0": {
+   "D_usd": 4994.0,
+   "fee_usd": 0,
+   "net_usd": 5.0,
+   "but_atomic_impossible": true
+  },
+  "Kodiak_1pct": {
+   "D_usd": 4994.0,
+   "fee_usd": 49.94,
+   "net_usd": -44.94
+  },
+  "Aave_5bps_hypothetical": {
+   "D_usd": 4994.0,
+   "fee_usd": 2.497,
+   "net_usd": 2.503
+  }
+ },
+ "live_provider_shortfalls_for_V5": {
+  "HENLO_D_needed_usd": 4995.0,
+  "HENLO_liquidity_usd": {
+   "BEX": 20.743237874941027,
+   "Bend": 0,
+   "Kodiak_pool": 300.06063952331556
+  },
+  "HENLO_total_available_usd": 320.8038773982566,
+  "HENLO_shortfall_usd": 4674.196122601744,
+  "WBERA_D_needed_usd": 4995.0,
+  "WBERA_liquidity_usd": {
+   "BEX": 57163.08833418133,
+   "Bend": 17.812537948415557,
+   "Kodiak_pool": 707.2349067375236
+  },
+  "WBERA_BEX_fee_100pct_usd_for_D5": 4995.0,
+  "WBERA_Bend_shortfall_usd": 4977.187462051585,
+  "WBERA_Kodiak_shortfall_usd": 4287.7650932624765,
+  "note": "Even ignoring atomic impossibility, BEX has 100% fee (net negative), Bend & Kodiak pool WBERA balances are far below D5; HENLO total liquidity across all providers is only ~$321 vs ~$4,994 needed."
+ },
+ "live_tvl": {
+  "sum_getTotalAmounts_usd_approx": 1484.42,
+  "by_family_usd": {
+   "kodiak": 1050.1,
+   "honeypot": 183.69,
+   "wasabee": 250.63
+  }
+ },
+ "expected_profit_now_usd": 0.0,
+ "max_profit_now_usd": 0.0,
+ "gas_cost_estimates": {
+  "berachain_basefee_wei": 1000000000,
+  "berachain_gas_units_seed_plus_withdraw_conservative": 3000000,
+  "berachain_gas_cost_BERA": 0.003,
+  "berachain_gas_cost_usd": 0.00020474575232214145,
+  "note": "0.003 BERA * $0.06825 = $0.000205 (using WBERA price); tiny vs donation; does not change NO-GO"
+ }
+}

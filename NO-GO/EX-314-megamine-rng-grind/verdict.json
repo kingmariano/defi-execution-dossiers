@@ -1,0 +1,148 @@
+{
+  "ex_id": "EX-314",
+  "protocol": "Megamine",
+  "chain": "MegaETH",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 35808466,
+  "state_checked_at": "2026-12-30T04:37:57Z",
+  "min_capital_usd": 0.5233,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 12,
+  "expected_profit_now_usd": 0.27,
+  "max_profit_usd": 0.27,
+  "maturity_days": 0,
+  "maturity_date": "N/A (no lock; 60s rounds; live stream capped <$5 at current pool liquidity)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> MegaETH SpokePool 0x3Db06DA8F0a24A525f314eeC954fC5c6a973d40E; native ETH; live quote 0.0005 ETH -> 0.000499514449151411 ETH, fee 0.000000485550848589 ETH (~$0.00075), ~5s; minDeposit 0.000324275244827809 ETH (~$0.5002); L1 gas ~$0.018; fallback canonical L1StandardBridgeProxy 0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75 depositETH or LI.FI/Relay; gas token is ETH",
+  "bridge_route_chain_to_eth": "Across SpokePool MegaETH 0x3Db06DA8F0a24A525f314eeC954fC5c6a973d40E -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote 0.0005 ETH -> 0.000487678417310543 ETH, fee 0.000012321582689457 ETH (~$0.0190), ~5s; minDeposit 0.000324275244827809 ETH; MINE sold first on sole Uniswap V3 1% pool 0x35a20d23D81210c74BAB3Ca2D896360C90dF7352 (0.000231040879257534 WETH = $0.3564 cap); fallback canonical L2StandardBridge 0x4200000000000000000000000000000000000010 + OptimismPortalProxy 0x7f82f57F0Dd546519324392e408b01fcC7D709e8 (~7-day challenge) or Relay/CEX",
+  "private_mempool": "MegaETH single centralized sequencer; no public mempool or Flashbots-style relay. Submit directly to mainnet.megaeth.com/rpc; settleIf reverts atomically on unfavorable block. L1 forced inclusion via OptimismPortalProxy 0x7f82f57F0Dd546519324392e408b01fcC7D709e8 (12h max, 5-20 min normal). Precompute next-block winningBlock from parentHash (mixHash constant across observed blocks).",
+  "siblings": [
+    {
+      "target": "Megamine GridMining (primary)",
+      "chain": "MegaETH",
+      "address": "0x04aa48b2a431a8bb163a00003a37db7f41209c5d",
+      "tvl_or_liquidity": "Grid ETH 0.016984821130505064; zero active deposits; sole MINE/WETH pool 0.000231040879257534 WETH ($0.3564)",
+      "estimated_extractable_usd": 0.27,
+      "status": "NO-GO; live self-mining capped <$0.35; requires third-party deposit >=0.003715 ETH for >=$5",
+      "evidence": "evidence/raw_rpc_pin.json; evidence/calculations.json"
+    },
+    {
+      "target": "MineBean GridMining (lineage sibling)",
+      "chain": "Base",
+      "address": "0x9632495bdb93fd6b0740ab69cc6c71c9c01da4f0",
+      "tvl_or_liquidity": "live rounds; separate protocol EX-316",
+      "estimated_extractable_usd": 0.0,
+      "status": "Not same bug: verified source uses Chainlink VRF requestRandomWords/rawFulfillRandomWords, winningBlock=randomWords[0]%25",
+      "evidence": "research/.../wave_42/work/minebean/source/extracted/GridMining/contracts__GridMining.sol L381-445"
+    },
+    {
+      "target": "Other Megamine deployer contracts (Treasury/Staking/AutoMiner/RewardVault/EscrowVault)",
+      "chain": "MegaETH",
+      "address": "0x34cdb86ab4be37e5c5ed74bba2c0caf581c4e872 / 0x572eddc077b122cba0d6e314b25153fc988b975f / 0x00ea3dd7c83caf3052826e1c8f2b3366a3d86913 / 0x20f7f8b322d0920caad6da2eaea715aa5e995289 / 0x5b17a20e55159eaf32cb067f05196ec20c1a66ad",
+      "tvl_or_liquidity": "AutoMiner 1.1017 ETH accumulatedFees; EscrowVault 1,296.4 MINE; RewardVault 1 wei MINE",
+      "estimated_extractable_usd": 0.0,
+      "status": "owner/operator-only 0xFB54; no unprivileged path",
+      "evidence": "evidence/live_state_pin.json"
+    }
+  ],
+  "blockers": [
+    "No counterparty deposits: round 19346 has been ended/empty/unsettled for 10.73 days (since 2026-12-19T11:00:13Z); totalDeployed=0, settled=false; full 16-range eth_getLogs scan 35651575..35808466 returned 0 events and 0 errors. The conditional-revert bug yields $0 without a third-party deposit; for >=$5 net a victim deposit of >=0.003715 ETH is required (0.05 ETH net $67.34 hypothetical, not present).",
+    "Live permissionless self-mining stream is hard-capped by sole MINE/WETH Uniswap V3 1% pool (only 0.000231040879257534 WETH = $0.3564; no other pool across factory fee tiers 100/500/3000/10000; DexScreener no pairs). Optimal 12 rounds (10.8 MINE -> 0.000211333802428613 WETH = $0.3260 gross) nets $0.27 after stake $0.00139, gas $0.01335, Across roundtrip $0.01976 and L1 gas $0.01805; curve declines after 12 rounds and can never reach $5 at current liquidity.",
+    "Flashloan is unnecessary and no verified lender exists: required stake is 0.0000025 ETH ($0.00386) plus ~0.0000087 ETH gas; Aave canonical Provider/Pool and Morpho Blue have no code on MegaETH; canonical Balancer Vault address holds unrelated recovery-contract code (codehash 0x0631eb...); Across minDeposit $0.5002 dominates."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: GridMining hidden guard/pause/upgrade blocks reset",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Codehash/size unchanged; no pause in ABI; fresh-pin fork executes actual deployed code successfully"
+    },
+    {
+      "risk": "Smart contract: conditional-revert attempt corrupts round state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Atomic revert verified in fresh fork loop; round stays unsettled on unfavorable block"
+    },
+    {
+      "risk": "Market: exit liquidity only 0.000231 WETH in sole MINE/WETH pool",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Size capped at 12-round optimum $0.27 net; no other pool; do not scale beyond pool depth"
+    },
+    {
+      "risk": "Market: no counterparty/victim deposit ever arrives",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor GridMining logs/deposits; only proceed if third-party deposit >=0.003715 ETH appears"
+    },
+    {
+      "risk": "Execution: failed conditional-settlement attempts consume gas",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Precompute next-block outcome from parentHash; cap to ~25 retries (~$0.004/round) at 0.001 gwei"
+    },
+    {
+      "risk": "MEV/front-run: competitor settles round first at unfavorable block",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Submit directly to MegaETH sequencer; conditional revert prevents loss; precompute favorable block"
+    },
+    {
+      "risk": "Bridge: Across outage or 0.000324275 ETH minDeposit forces top-up",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback canonical L1/L2 bridge (minutes/7-day challenge) or Relay/Bungee; budget L1 gas"
+    },
+    {
+      "risk": "Regulatory/legal: gambling-style game restrictions; no KYC gate on contract",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No securities/KYC/allowlist in contract; check local restrictions; use self-custody"
+    },
+    {
+      "risk": "Counterparty: owner EOA 0xFB54 controls admin setters/Treasury/vaults",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exploit does not depend on admin functions; admin contracts untouched"
+    },
+    {
+      "risk": "Token behavior: MINE 10% transfer tax and WETH pool depth",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Accounted 0.9 MINE after tax and fork-measured sell quotes; no approvals required"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/grind.sh",
+    "broadcast/run.sh",
+    "broadcast/script/Phase1Start.s.sol",
+    "broadcast/script/Phase2Settle.s.sol",
+    "broadcast/src/SettleAttacker.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_across_eth_to_mega_0005.json",
+    "evidence/bridge_across_mega_to_eth_0005.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/dossier_claims_check.json",
+    "evidence/flashloan_probes.json",
+    "evidence/fork_test_log.txt",
+    "evidence/fork_tests/Fresh.t.sol",
+    "evidence/fork_tests/FreshExtra.t.sol",
+    "evidence/fork_tests/Multi.t.sol",
+    "evidence/grid_logs_since_dossier_pin.json",
+    "evidence/live_state_pin.json",
+    "evidence/raw_rpc_pin.json",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

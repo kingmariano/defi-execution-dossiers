@@ -1,0 +1,53 @@
+{
+ "same_staking_manager_pools": [
+  {
+   "staking_token": "LP_USC_ETH 0x88d1fFB9F94Fc881ea0D83Dddcdb196EE9DA8739",
+   "staked_token": "stLP_USC 0x044bCdf7deA1a825B7be24573b738462a4FE9D3f",
+   "lockingManager": "0x06Ad9F7DCF8DB10B1a39168e32ace2425a1F88aE",
+   "configured": true,
+   "rewardPerStakedToken": 268819476789783162499927,
+   "sm_reward_balance_chi": 658488986109544001879107,
+   "exploitable": true,
+   "note": "ONLY staking token with setLockingManager; confirmed SetLockingManager event block 21365180 tx 0xfd0898b0b8faa282cce48714e8045e4daffdffe87c251fcc166990355e82b375"
+  },
+  {
+   "staking_token": "LP_CHI_ETH 0x9f93F419d0267877247A39b4eb6b2775AbAC6bdc",
+   "staked_token": "stLP_CHI 0x8f3871fD26Ac117f6E3D55E5f98E627Ca5d5e581",
+   "lockingManager": "address(0) (NOT configured in StakingManager)",
+   "configured": false,
+   "rewardPerStakedToken": 23045189480222046281324784098,
+   "sm_reward_balance_chi": 0,
+   "exploitable": false,
+   "note": "Huge R but StakingManager never called setLockingManager for LP_CHI; LockingManager 0x371a (lockToken stLP_CHI, rewardToken CHI, rewardsPerEpoch=0, CHI balance 0) is not wired to StakingManager. Fork negative control test_control_lpchi_lm_not_wired: locking stLP_CHI in 0x371a gives SM getUserStakedBalance=0, claim 0. Without locking manager, transfer hook tracks balanceOf correctly; no over-credit."
+  }
+ ],
+ "other_locking_managers": [
+  {
+   "address": "0x06Ad9F7DCF8DB10B1a39168e32ace2425a1F88aE",
+   "lockToken": "stLP_USC",
+   "rewardToken": "CHI",
+   "rewardsPerEpoch": 1e+22,
+   "chi_balance": 2e+22,
+   "note": "primary vuln; secondary lock-reward max 10,000 CHI (~$0.05) requires holding lock past endEpoch to next epoch; not counted in max"
+  },
+  {
+   "address": "0x371a13Db03E929944Ad61530F5bfc7a86Cf98Ff5",
+   "lockToken": "stLP_CHI",
+   "rewardToken": "CHI",
+   "rewardsPerEpoch": 0,
+   "chi_balance": 0,
+   "note": "not wired to StakingManager; no reward funded"
+  },
+  {
+   "address": "0x96F3258e9c15EA33C82cd062220634df7Fb096B1",
+   "lockToken": "0xa90f...",
+   "rewardToken": "CHI",
+   "rewardsPerEpoch": 1e+22,
+   "chi_balance": 0,
+   "note": "no CHI funded; different lock token"
+  }
+ ],
+ "setLockingManager_logs_full_history": "Only one SetLockingManager event to StakingManager across deployer history/etherscan full range: block 21365180 topic 0x86fda879... args LP_USC -> 0x06Ad; verified via Etherscan V2 logs API and Tenderly logs scan.",
+ "duplicate_overlap_check": "grep pocs/INDEX.csv and extractables/ for chi-protocol/Chi Protocol/StakingManager/LP_USC: only EX-188; no overlap with EX-01..EX-83 reports. EX-77 mentions unrelated StakingManager. No other Chi Protocol dossier.",
+ "other_surfaces": "Dossier's other-surface notes (ArbitrageV5, legacy Arbitrage V1-V4, ReserveHolder, stUSC/wstUSC, ChiStaking etc) not re-audited in full; none can receive the over-credit CHI paid by StakingManager, and total extractable CHI is capped by SM CHI balance 658,488.986; no other reward tokens configured."
+}

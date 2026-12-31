@@ -1,0 +1,36 @@
+{
+  "prices": {
+    "eth_usd": 1546.1003816,
+    "source": "DefiLlama coins API",
+    "timestamp_utc": "2026-12-30T04:04:27Z"
+  },
+  "gas": {
+    "eth_base_fee_wei": 39448459,
+    "measured_gas_units_deploy_list_buy": 1124485,
+    "measured_gas_usd": 0.06858377669469153,
+    "measured_gas_units_full_h02_test": 1580173,
+    "full_test_gas_usd": 0.09637676996223232
+  },
+  "reproduced_bug": {
+    "collateral_capital_for_price": "P (recovered same tx via creator payout if protocol fee 0)",
+    "seller_delta": 0,
+    "attacker_eth_delta": 0,
+    "attacker_receives_nft": true,
+    "profit_now_usd": 0,
+    "reason": "No victim listing exists on a collection whose royalty recipients attacker controls; attacker cannot make existing collection malicious (RoyaltyRegistry permissioned) and cannot force a victim to list."
+  },
+  "hypothetical_victim_listing_case": {
+    "example_price_eth": 1,
+    "attacker_gross_eth_out": 0,
+    "attacker_receives_nft": "value = external resale value of victim NFT (unobserved/no buyer listed here)",
+    "costs": {
+      "balancer_flash_fee_eth": 0,
+      "aave_flash_fee_eth": 0.0005,
+      "gas_eth": "0.0000434 (1.124M gas)",
+      "worst_case_loss_usd": "~$0.07 (Balancer flashloan, revert) or ~$0.84 (Aave 1 ETH flashloan)"
+    },
+    "note": "Profit is not created by the bug alone: attacker recovers price and gets NFT; must resell victim's NFT to realize value. For attacker's own malicious collection NFT value is 0/self-created (circular)."
+  },
+  "worst_case_loss_usd": 0.07,
+  "worst_case_loss_aave_1eth_usd": 0.84
+}

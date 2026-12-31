@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-277",
+  "protocol": "DefiEdge",
+  "chain": "Arbitrum/Optimism/Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "537927916/161500450/99929461",
+  "state_checked_at": "2026-12-30T03:04:05Z",
+  "min_capital_usd": 5.5,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: max seed 0.0001 WBTC + 0.0001 WETH ~= $4.98, returned in burn same tx)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.34,
+  "max_profit_usd": 0.46,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay ETH->Arbitrum 0.01 ETH -> 0.00998148 ETH cost $0.0353 (~10min/canonical fallback); ETH->Optimism 0.01 ETH -> 0.00998204 ETH cost $0.0344 (~2s/Across); ETH->Polygon 0.01 ETH -> 284.094 POL cost $0.0804 (~16s); gas token ETH on Arb/OP, POL on Polygon.",
+  "bridge_route_chain_to_eth": "Uniswap V3 exit to USDC/USDC.e (live QuoterV2 quotes); Relay USDC.e->ETH: Arb 2 USDC cost $0.0445 (~5s), OP cost $0.0283 (~27s), Polygon cost $0.0326; fallbacks Across/LI.FI/official bridges/CEX.",
+  "private_mempool": "Arbitrum/Optimism: centralized sequencer, no public mempool, direct RPC submission; Polygon: bloXroute polygon_private_tx (api.blxrbdn.com, paid/auth) or official Polygon private mempool, else direct RPC; no Flashbots/MEV Blocker on L2s.",
+  "siblings": [
+    "Nine live zero-supply strategies with stranded AUM: Arbitrum 7 (0x96daee2755cB2C22AB512c86235BdBaC65b68f50, 0x12a49F8D6C2E0Db118e3d008a2c30267df820E85, 0xa41aB045b4532a2509F35FB1Ac56Dac713A11915, 0xbAbBe79fe3b788df917D1393c799eAB9303eEb3b, 0xa041d84BfF81E74f8a0201a86dA2F515B66FC22B, 0xfF3c220d9F487A850422375243Fce007860F6DB2, 0x871BE605412eC23C5bAeF983eCb38325Ab65F6f9), Optimism 1 (0x4F2c58d6d93D480887Dc4307e883Dd64FCdEa395), Polygon 1 (0x3FCA3c87C7F6D3Ef209dC4D0b9217dAf76AF5F83); total gross $0.8620",
+    "2,523 other strategies: nonzero supply or zero AUM; 5 BeaconProxy strategies totalSupply reverts and mint/withdraw role/allowlist-gated; 3 manager wrappers not ERC20 strategies; rescan counts Arb 1116/489 ts0/7 nonzero, Polygon 571/225 ts0/1 nonzero, Optimism 246/119 ts0/1 nonzero, other 10 chains 0",
+    "No duplicate in pocs/INDEX.csv or existing EX-01..EX-223 reports; no overlap with EX-51/EX-400/EX-401 or EX-371/EX-150"
+  ],
+  "blockers": [
+    "Profit < $5 even gross: all 9 live strategies sum to $0.8620 (Arbitrum $0.8063, Optimism $0.0459, Polygon $0.0098) at ETH $1539/BTC $48032.",
+    "On-chain net after gas is $0.444 (Arb+OP $0.4587); all-in ETH-treasury optimal is Arbitrum-only $0.3447 (bridge funding $0.0353 + return $0.0445 + gas $0.3818); Optimism and Polygon standalone are negative after bridges.",
+    "Single-shot first-depositor capture per strategy, not loopable and no time accrual; after mint totalSupply>0 (Optimism retains ~2% locked shares); no cumulative path reaches $5.",
+    "Dossier errors: 'no effective locked minimum' false on Optimism (~2% locked shares, ts_after_burn 12,826,234,853,475); Polygon gas $190.88 wrong by ~6000x (POL not ETH); stale ETH $3000 valuation.",
+    "What would flip: additional zero-supply strategies with >~$4.2 AUM appear, or stranded AUM/token prices rise >5x, or gas/bridge costs become zero/shared so gross >$5."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: another actor captures strategies first or legacy bytecode reverts",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight totalSupply==0 and AUM>0; immediate execution; 9/9 fresh fork tested"
+    },
+    {
+      "risk": "Smart contract: hidden guard/upgrade/pause/locked minimum on Optimism",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehash matches dossier; fresh fork mint/burn PASS; Optimism ~2% locked accounted in profit"
+    },
+    {
+      "risk": "Market: token price/depeg reduces already tiny USD value",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live DefiLlama prices; immediate exit; dust size"
+    },
+    {
+      "risk": "Market/exit: DEX slippage or no exit liquidity",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Uniswap V3 pool/liquidity/quotes to USDC/USDC.e; dust amounts <1% impact"
+    },
+    {
+      "risk": "Execution: gas spike or L1 data fee exceeds gross",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live gas pins and all-in net computed; skip Optimism/Polygon which are negative; abort if gas too high"
+    },
+    {
+      "risk": "Execution: RPC failure/nonce/key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run first; PRIVATE_KEY env only; independent txs; preflight checks"
+    },
+    {
+      "risk": "MEV/front-running: Polygon public mempool copycat dilutes mint/burn",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Arb/OP sequencer no public mempool; Polygon private endpoint or skip (Polygon gas-negative); tiny value"
+    },
+    {
+      "risk": "Bridge: relayer failure/fee erosion/funding cost",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live Relay quotes; Across/LI.FI/official bridge fallbacks; compute all-in net; skip bridge-dependent chains"
+    },
+    {
+      "risk": "Regulatory/legal classification of exploit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only simulation; no broadcast/funds moved"
+    },
+    {
+      "risk": "Counterparty/admin: strategy owner/whitelist action before execution",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Legacy non-upgradeable contracts; preflight live state; no admin path in tested bytecode"
+    },
+    {
+      "risk": "Token behavior: fee-on-transfer/blacklist/non-standard token",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Only DAI/USDC/USDT/WETH/WBTC/USDC.e; exact transfers verified in fork"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/DustCapture.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_eth_to_arbitrum_0.01eth.json",
+    "evidence/bridge_eth_to_optimism_0.01eth.json",
+    "evidence/bridge_eth_to_polygon_0.01eth.json",
+    "evidence/bridge_usdce_arbitrum_to_eth_2usdc.json",
+    "evidence/bridge_usdce_optimism_to_eth_2usdc.json",
+    "evidence/bridge_usdce_polygon_to_eth_2usdc.json",
+    "evidence/dex_exit_quotes.json",
+    "evidence/economics.json",
+    "evidence/fork_test.log",
+    "evidence/fresh_fork_test.t.sol",
+    "evidence/live_state.json",
+    "evidence/price_quotes.json",
+    "evidence/rescan_summary.json",
+    "verdict.json"
+  ]
+}

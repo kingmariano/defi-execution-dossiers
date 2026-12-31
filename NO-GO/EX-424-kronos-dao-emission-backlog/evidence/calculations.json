@@ -1,0 +1,91 @@
+{
+ "ex_id": "EX-424",
+ "pinned_block_fresh": 236467371,
+ "pinned_block_hash_fresh": "0xe8e5850c52b316f10135d225b6f7c538c4699e073762f1feb388d33748158e37",
+ "pinned_timestamp_fresh": 1798676719,
+ "pinned_block_dossier": 236453139,
+ "state_unchanged_vs_pin": true,
+ "price_inputs": {
+  "KLAY_USD": 0.02456800850618611,
+  "KAIA_USD": 0.024710265000000002,
+  "ETH_USD": 1620.9074699999999,
+  "source": "DefiLlama coins.llama.fi",
+  "timestamp": 1798677319
+ },
+ "emission_state": {
+  "KRNO_totalSupply_raw": 5995190403436826,
+  "Staking_KRNO_balance_raw": 5487951328945135,
+  "sKRNO_totalSupply_raw": 1386093920663508798,
+  "sKRNO_circulatingSupply_raw": 5473418331448700,
+  "Treasury_excessReserves_raw": 6732215881159710,
+  "Treasury_totalReserves_raw": 12727406284596536,
+  "Distributor_rate": 2430,
+  "Distributor_nextRewardAt_2430_raw": 14568312680351,
+  "Staking_warmupPeriod": 0,
+  "Staking_manager": "0xa88ee3bf47b51fd6175e380f92f0b491f41e7e33",
+  "Distributor_policy": "0xa88ee3bf47b51fd6175e380f92f0b491f41e7e33",
+  "Treasury_manager": "0xa88ee3bf47b51fd6175e380f92f0b491f41e7e33",
+  "max_successful_distribute_from_fresh": 310,
+  "nextReward_after_backlog_raw": 30914799770794,
+  "excessReserves_after_backlog_raw": 5266461224298,
+  "post_attack_311th_distribute_reverts": true,
+  "why": "after 310 mints totalSupply reaches 12,722,139.823372238 KRNO and excessReserves 5,266.461224298 KRNO < nextRewardAt(2430) 30,914.799770794 KRNO; testBacklogCap stops at 310"
+ },
+ "optimal_size_fork_400_KLAY": {
+  "spend_wei_KLAY": 400000000000000000000,
+  "KRNO_bought_raw": 4419999205069,
+  "KRNO_after_unstake_raw": 9808709685199,
+  "KRNO_extra_emission_capture_raw": 5388710480130,
+  "sold_KLAY_wei": 416890071700828004204,
+  "net_before_gas_wei": 16890071700828004204,
+  "net_before_gas_usd": 0.4149554252160357,
+  "gas_used": 5758393,
+  "gas_price_wei": 27500000000,
+  "gas_cost_wei": 158355807500000000,
+  "gas_cost_usd": 0.00389048682566397,
+  "net_after_gas_wei": 16731715893328004204,
+  "net_after_gas_KLAY": 16.731715893328005,
+  "net_after_gas_usd_chain_level": 0.4110649383903717,
+  "KRNO_supply_post_raw": 12722139823372238,
+  "excessReserves_post_raw": 5266461224298
+ },
+ "liquidity_cap_proof": {
+  "KlaySwap_pair": "0x193ce4066aebe1911feb03425d4312a7b6514081",
+  "pool_native_KLAY_wei": 33155148785507234814,
+  "pool_KRNO_raw": 4787465933444,
+  "pool_KLIP_balance_note": "pair holds native KLAY (KlaySwap pair); getCurrentPool() = (33155148785507234814, 4787465933444)",
+  "max_net_KLAY_upper_bound_wei": 33155148785507234814,
+  "max_net_KLAY_upper_bound": 33.15514878550724,
+  "max_net_usd_upper_bound": 0.8145559773862079,
+  "proof": "Pool native KLAY final = x0 + spend - proceeds >= 0 => net profit = proceeds - spend <= x0 = 33.155148785507234814 KLAY; fee/cap only lowers it. No other KRNO market found (KlaySwap factory tokenToPool(KRNO, WKLAY/KUSDT/KUSDC/KDAI/KETH)=0; tokenToPool(KRNO, native 0x0)=this pair).",
+  "hard_cap_vs_5_usd": 0.1629111954772416
+ },
+ "bridge_repatriation": {
+  "route": "LI.FI gasZipBridge Kaia(8217)->Ethereum(1), native KLAY/KAIA -> native ETH",
+  "from_KLAY": 16.731723153328005,
+  "to_ETH_wei": 237973585315031,
+  "to_ETH_min_wei": 235593849461881,
+  "to_ETH_usd": 0.3873,
+  "to_ETH_min_usd": 0.3852,
+  "quote_duration_s": 17,
+  "net_after_bridge_usd": 0.3873,
+  "note": "chain-level net after gas $0.4111; after bridge $0.3873; still 12.9x below $5 and below hard cap $0.8146"
+ },
+ "flashloan_hypotheses": {
+  "atomic_flashloan_required_asset": {
+   "needed": "400 KLAY attacker principal (or as low as ~0.2 KLAY for positive net) + 0.1584 KLAY gas; KLAY is native gas token so must be held by sender for gas",
+   "providers_on_kaia": "NO Aave V3 / Balancer V2 / Morpho / Euler deployment on Kaia (chain 8217); verified no such code at canonical addresses",
+   "dex_flash_swap": "KlaySwap pair 0x193ce... is KlaySwap V2 pool with native KLAY balance 33.155 KLAY, KRNO 4,787.466; flash swap callback support not verified (UNVERIFIED interface); even if flash-swappable, cannot borrow MORE than 33.155 KLAY pool reserve, and atomic borrow/sell of same pool cannot repay profitably (fee + self-impact); gas KLAY cannot be flash-borrowed",
+   "final": "unnecessary, capital is dust: on-chain minimum 0.358 KLAY = $0.0088; optimal 400.158 KLAY = $9.83, far under $500; flashloan not needed and would add fee"
+  },
+  "acquisition_only_flashloan": "not applicable/not needed: KRNO is acquired in same tx by swapping KLAY on pool; 400 KLAY at optimal size (~$9.83) is needed and it is under budget",
+  "LP_receipt_PT": "no usable LP/receipt/PT flashloan: wsKRNO wrapper exists (0xE944... 'Wrapped sKRNO' holds 0.000965 wsKRNO + 5,031,541.7 sKRNO?) but no lending market/LP flashloan source on Kaia; staking KRNO is direct",
+  "collateralized_loop": "no lending market on Kaia for KRNO/sKRNO; no loop",
+  "cross_chain_non_atomic": "exploit is atomic single-tx on Kaia; non-atomic only for funding KLAY (ETH->Kaia USDT via Layerswap then swap to KLAY, or CEX), no state dependency",
+  "final_determination": "unnecessary (capital is dust): on-chain working capital 0.358 KLAY ($0.0088) minimum / 400.158 KLAY ($9.83) optimal, under $500"
+ },
+ "net_now_usd_chain_level": 0.4110649383903717,
+ "net_now_usd_after_gaszip_bridge": 0.3873,
+ "max_profit_usd_chain_level": 0.4110649383903717,
+ "max_profit_usd_upper_bound": 0.8145559773862079
+}

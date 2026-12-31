@@ -1,0 +1,37 @@
+accounts {'owner': ('6XAGBZBGLLWLYP7JVOTDGPTTKDTGO4YY7LFA57GBCN4R6OJAOTZZ7FG2TE', '[REDACTED_LOCAL_DEVNET_KEY]'), 'manager': ('BGLX2S4Z336IBLVEMTZZVI6P6LIIGFVR6XTF6A7KV72EZXLWX7SSYUQ53E', '[REDACTED_LOCAL_DEVNET_KEY]'), 'staker': ('647YJAPCCYPTRYPXVZJXGVDCCN7JZJJCMGHKIMD6LRDEMKOH62QQS7OBJA', '[REDACTED_LOCAL_DEVNET_KEY]'), 'attacker': ('TSEA4HPOMSQFA4BZZNINQPXA4EF6H3WAPRQHT7HSUOLHJ6XNZHCS7XIL7U', '[REDACTED_LOCAL_DEVNET_KEY]')}
+registry app 1005
+load_template: round 7 txid 4N6HHARN resources boxes=[(1005, b'poolTemp')] apps=[] accts=0
+getMbrAmounts: round 8 txid XTFI46J2 resources boxes=[] apps=[] accts=0
+mbr [442900, 963500, 5225300, 74100]
+addValidator: round 9 txid 6WJKZMYW resources boxes=[(1005, b'v\x00\x00\x00\x00\x00\x00\x00')] apps=[] accts=0
+vid 1
+addPool: round 10 txid 527AKVNS
+pool 1 1 1020
+initStorage: round 11 txid T5QSAOL4 resources boxes=[(1005, b'v\x00\x00\x00\x00\x00\x00\x00'), (1020, b'stakers')] apps=[1005] accts=0
+addStake: round 12 txid VV2XGL32 resources boxes=[(1005, b'sps\xf7?\x84\x81\xe2'), (1020, b'stakers'), (1005, b'v\x00\x00\x00\x00\x00\x00\x00')] apps=[1020] accts=0
+addStake return None logs None
+pool gs {'binRoundStart': 0, 'creatorApp': 1005, 'epochNumber': 0, 'ewma': '00000000000000000000000000000000', 'lastPayout': 10, 'minEntryStake': 1000000, 'numStakers': 1, 'poolId': 1, 'rewardAccumulator': 0, 'roundsPerDay': 30857, 'stakeAccumulator': '000000000000000000000047d10d7c80', 'staked': 10000000, 'validatorId': 1}
+round 12
+round after addStake 12
+staker entry f73f8481e2161f38e1f7ae53735462137e9ca522618ea4307e5c464629c7f6a1 10000000 0 0 332
+advance to epoch boundary 360 entry 332
+ advanced to 112 target 360
+ advanced to 212 target 360
+ advanced to 312 target 360
+advance time 24.7206449508667
+epochBalanceUpdate1: round 361 txid BZQTCN6Q resources boxes=[(1005, b'v\x00\x00\x00\x00\x00\x00\x00')] apps=[1005] accts=0
+pool gs after epoch1 {'binRoundStart': 0, 'creatorApp': 1005, 'epochNumber': 1, 'ewma': '00000000000000000000000000000000', 'lastPayout': 361, 'minEntryStake': 1000000, 'numStakers': 1, 'poolId': 1, 'rewardAccumulator': 0, 'roundsPerDay': 30857, 'stakeAccumulator': '000000000000000000000047d10d7c80', 'staked': 10000000, 'validatorId': 1} pool acct 15225300
+removeStake_staker: round 362 txid OJWM6NYV resources boxes=[(1020, b'stakers'), (1005, b'v\x00\x00\x00\x00\x00\x00\x00'), (1005, b'sps\xf7?\x84\x81\xe2')] apps=[1005] accts=0
+after staker exit pool gs {'binRoundStart': 0, 'creatorApp': 1005, 'epochNumber': 1, 'ewma': '', 'lastPayout': 361, 'minEntryStake': 1000000, 'numStakers': 0, 'poolId': 1, 'rewardAccumulator': 0, 'roundsPerDay': 30857, 'stakeAccumulator': '', 'staked': 0, 'validatorId': 1}
+after donation pool acct 10225300 minbal 5225300 staked 0
+addStake_attacker: round 364 txid OQNW7BGE resources boxes=[(1020, b'stakers'), (1005, b'v\x00\x00\x00\x00\x00\x00\x00'), (1005, b'sps\x9c\x88\x0e\x1d\xee')] apps=[1020] accts=0
+attacker entry 684 advance to 720
+ advanced to 464 target 720
+ advanced to 564 target 720
+ advanced to 664 target 720
+advance2 time 29.603087663650513
+epochBalanceUpdate2: round 721 txid HKDZ5NXF resources boxes=[(1005, b'v\x00\x00\x00\x00\x00\x00\x00'), (1020, b'stakers')] apps=[1005] accts=1
+pool gs after epoch2 {'binRoundStart': 0, 'creatorApp': 1005, 'epochNumber': 2, 'ewma': '', 'lastPayout': 721, 'minEntryStake': 1000000, 'numStakers': 1, 'poolId': 1, 'rewardAccumulator': 4950000, 'roundsPerDay': 30857, 'stakeAccumulator': '', 'staked': 5950000, 'validatorId': 1} pool acct 11175300
+removeStake_attacker: round 722 txid A22U5LKW resources boxes=[(1005, b'v\x00\x00\x00\x00\x00\x00\x00'), (1005, b'sps\x9c\x88\x0e\x1d\xee'), (1020, b'stakers')] apps=[1005] accts=0
+ATTACKER balance before stake 49999899000 after stake+epoch+withdraw 50004467900 delta 4568900 (includes tx fees)
+pool acct final 5225300 minbal 5225300

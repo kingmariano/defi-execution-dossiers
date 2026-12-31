@@ -1,0 +1,105 @@
+{
+ "ex_id": "EX-373",
+ "protocol": "Rainbow Token Launchpad (RainbowSuperTokenFactory)",
+ "chain": "Base (chain id 8453)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 77095776,
+ "state_checked_at": "2026-12-30T05:45:30Z",
+ "min_capital_usd": 0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "not applicable: zero principal required (launchRainbowSuperToken is nonpayable and mints LP from supply); Base Aave/Balancer/Uniswap flashloans cannot manufacture a victim pending launch or external trading volume",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH -> Base gas: Across native ETH Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base, 0.001 ETH -> 0.000998008218642615 ETH, fee 0.000001991781357385 ETH (~$0.003), ~2s, minDeposit 0.000318317247701749 ETH; fallback Relay/LiFi or canonical OP Superchain bridge (~minutes) or CEX; Base gas token is native ETH",
+ "bridge_route_chain_to_eth": "Base -> ETH: Across 0.01 ETH -> 0.009878568739584767 ETH, fee 0.000121431260415233 ETH (1.21%), ~6s, minDeposit 0.000468214430595275 ETH; fallbacks Relay/LiFi, canonical 7-day OP withdrawal, CEX or hold on Base; expected proceeds $0 so bridge is not used",
+ "private_mempool": "Base is an OP Stack L2 with a centralized sequencer and no public pending-tx mempool like Ethereum; no verified Flashbots Protect/MEV Blocker endpoint on Base. Pending launch calldata is not broadly visible; front-running requires orderflow access/intent exposure and cannot be manufactured. If ever needed: private RPC/own node, atomic single tx, priority fee; copycat risk high if victim calldata leaks",
+ "siblings": [
+  "Base factory 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229: 19,991 bytes codehash 0x27d7da3e3bb7aa7bc2e6b86adfcaa8c6517b1cbbf40e6f3bb7ecd7f69f6e0a8b, owner Safe 0xe4aeb08ccef4b9740289d752f3677c59d7536e65 threshold 1/3, POOL_FEE 10000, TICK_SPACING 200, WETH balance 377261526983912417 wei; latest RainbowSuperTokenCreated block 36783927 (2025-10-13T12:06:41Z), 442.7 days before pin, no launches since",
+  "Same factory address/code on Ethereum: latest launch block 23543684 (2025-10-10); Optimism block 141832340 (2025-09-30); Arbitrum block 384705183 (2025-09-30); Polygon block 77100500 (2025-09-30); Ink block 25721154 (2025-09-30); Unichain block 24387530 (2025-08-14); BSC/Berachain/Zora code 19,991 bytes; all checked dormant",
+  "Avalanche 43114 and Blast 81457: UNVERIFIED due RPC 429/DNS failure; dossier claims Sourcify exact_match same address; sibling pattern dormant",
+  "Existing sample token 0x0d12e1cbfebc1c3ab23196c55f6c687e7405d59f totalSupply 1e27, creator 0x223477b2e41e279c3570d136f8d1952cb690dcab; latest launch token 0x3Af92c97F9B25F1092CFb6D4479Fd79D7879D02A creator 0x5237f36aacf2a0cb0d47c47b2933b9d029b4b141, tokenId 4048765, unclaimed creator fee 49849999999 wei WETH (~4.98e-8 WETH), protocol fee 49850000000 wei; claim by attacker reverts Unauthorized (fork)",
+  "Liquid Protocol separate factory 0x04F1a284168743759BE6554f607a10CEBdB77760 on Base excluded from this finding; EX-230 Rainbow Swap TON is unrelated; only EX-373 in 416 pocs/INDEX.csv targets RainbowSuperTokenFactory (no duplicate)"
+ ],
+ "blockers": [
+  "Victim gate cannot be manufactured permissionlessly: launchRainbowSuperToken lacks creator==msg.sender binding (fork-confirmed at block 77095776), but value is 50% of future LP fees on a victim's intended token and requires observing a pending victim launch with matching params; latest Base RainbowSuperTokenCreated is block 36783927 (2025-10-13T12:06:41Z), 442.7 days (14.5 months) before pin, and checked sibling chains show no launches since Sep-Oct 2025",
+  "Base uses a centralized sequencer with no public pending-tx mempool; an unannounced victim call is not broadly observable and the race cannot be forced by an ordinary wallet",
+  "No at-rest capturable value: existing tokens' tokenFeeConfig.creator is fixed; fork tests show attacker claimCreatorFees and claimProtocolFees revert Unauthorized; CREATE2 collision blocks overwriting config; latest token unclaimed creator fees are 49,849,999,999 wei WETH (~4.98e-8 WETH, <$0.001); factory 0.3772615 WETH is creator/owner-claimable only",
+  "Even if a victim existed, PoC 0.01 WETH fee came from a synthetic attacker-funded 2 ETH trader; self-generated volume pays 1% pool fee of which attacker recovers 50%, so looping self-trades is net negative after protocol share/slippage/tax/gas and no repeatable stream exists"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: factory upgraded, paused, or creator binding fixed",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight codehash/size/owner/POOL_FEE/TICK_SPACING/defaultPairToken; fork test at pin confirms bug currently live"
+  },
+  {
+   "risk": "Market: no external trading volume after any hijack; synthetic volume only returns 50% of fees",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not broadcast without a real observed victim and credible external volume; PoC uses synthetic trader; expected net set to $0"
+  },
+  {
+   "risk": "Execution: gas/RPC failure, wrong chain, revert",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Dry-run default, chain 8453 and codehash preflight, atomic single launch tx, gas <$0.05"
+  },
+  {
+   "risk": "MEV/front-running: copycat observes victim calldata and lands first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No public mempool; if ever relevant use private RPC/own node and priority fee; decisive NO-GO means no tx sent"
+  },
+  {
+   "risk": "Bridge: unnecessary for $0 proceeds; funding/repatriation fees would be a loss",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Do not bridge for NO-GO; fallbacks Across/Relay/canonical if ever needed"
+  },
+  {
+   "risk": "Regulatory/legal: token launchpad/securities/AML concerns",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "No transaction; ordinary permissionless contracts; legal review only if ever used"
+  },
+  {
+   "risk": "Counterparty/admin: owner Safe 1-of-3 can ban names/tickers/change defaults; factory dormant",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Owner powers cannot grant attacker claims or create victims; preflight owner/config; residual owner control"
+  },
+  {
+   "risk": "Token behavior: victim token illiquid/fee-on-transfer or never trades; attacker holds no tokens or capital",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "No capital at risk; only gas if someone ignores NO-GO; no claim without real volume"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/RainbowFrontrun.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_unsigned.json",
+  "evidence/activity_and_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/fork_RainbowFresh.t.sol",
+  "evidence/fork_RainbowFresh_block_77095776.log",
+  "evidence/live_state_block_77095776.json",
+  "verdict.json"
+ ]
+}

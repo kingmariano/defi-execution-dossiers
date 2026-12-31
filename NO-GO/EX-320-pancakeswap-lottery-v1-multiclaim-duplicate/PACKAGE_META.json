@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-320",
+  "protocol": "PancakeSwap Lottery (Legacy V1)",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 1184.09,
+  "min_capital_usd": 14.25,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Owner-only gate: multiClaim loops require msg.sender == lotteryNFT.ownerOf(ticketId) for every array entry; fork tests show non-owner call reverts 'not from owner' (evidence/forge_live_verify.log) and broadcast preflight aborts for a fresh key (evidence/broadcast_abort_nonowner.log).",
+    "No permissionless acquisition: all 6 unclaimed winning V1 tickets are held by 4 EOAs (code size 0, nonces 12/197/8241/14355), getApproved=0 for all 6, isApprovedForAll=0 for OpenSea conduit/Seaport/Pancake NFT on all 4 owners, no ticket DEX/lending/flashloan market, and issueIndex=499/lastTimestamp=2021 means no new tickets can be bought; dossier's 'buy at entitlement' requires voluntary owner sale/transfer and is not available.",
+    "Fresh attacker expected profit = $0 (do not send funds). Bug is live and real; what would flip to GO: current owner transfers one of the six tickets to the attacker or a valid owner-signed marketplace order appears (theoretical net $1184.09, nominal capital ~$14.25 at entitlement + gas).",
+    "Dossier overstates acquisition: it assumes an attacker can buy a winning ticket from its owner at ~$14.30; this is a victim/owner-dependent action, not permissionless, and no on-chain listing/approval exists."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-313",
+  "protocol": "MegaChad",
+  "chain": "MegaETH / off-chain API",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 35797100,
+  "state_checked_at": "2026-12-30T01:28:31Z",
+  "min_capital_usd": 1.56,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (capital dust: 1000 MC ~ $0.00149 + gas ~$0.002-0.009 = ~$0.011 << $500; API mint itself $0 server-paid gas); Aave V3 MegaETH pool 0x7e324AbC5De01d112AfC03a584966ff199741C28 holds 0 MC/0 MG; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 0 MC/0 MG; Kumbaya V3 MC/WETH 1% pool 0x1C08... holds 86.6M MC but 1,000 MC flash fee 10 MC ($1.5e-5) cannot fix negative exit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay live 0.01 ETH Ethereum->MegaETH -> 0.009881931341688142 ETH (impact -$0.181793, -1.18%, ~seconds); 0.001 ETH -> 0.000976426818066375 ETH (-$0.036284, -2.35%); fallback canonical OP Stack L1StandardBridge 0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75 depositETH (L1 gas only ~1-2 min, no protocol minimum), Rabbithole/LI.FI, Across, Stargate, deBridge, Portal; gas token is native ETH",
+  "bridge_route_chain_to_eth": "Relay live 0.005 ETH MegaETH->Ethereum -> 0.004979372792334678 ETH (impact -$0.031760, -0.41%, ~seconds); fallback canonical OP Stack L2StandardBridge 0x4200000000000000000000000000000000000010 (7-day challenge + L1 prove/finalize), Rabbithole/LI.FI, Across, deBridge, CEX; profit asset ETH native",
+  "private_mempool": "Exploit is off-chain HTTPS POST to https://megachad.xyz/api/ipfs-mint (Cloudflare/Vercel), cannot use private relay; server key sends mint tx and pays gas; publicly copyable, 120 req/min/IP in-memory rate limit, no MEV value. Optional MegaETH on-chain follow-ups: single centralized sequencer, no public mempool and no documented Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan endpoint; submit via https://mainnet.megaeth.com/rpc (RPC_URL) or own node, single preflighted tx",
+  "siblings": [
+    "MegaChad/MEGACHADNFT deployment only on MegaETH; deployer 0x85bf9272DEA7dff1781F71473187b96c6f2f370C nonces Ethereum/Arbitrum/Optimism/Polygon=0, Base=2 (no MegaChad), no same contract elsewhere",
+    "Same server routes: /api/generate verifies burn+dev receipts/logs/amounts and uses atomic claimTx; /api/x402/looksmaxx verifies burn + USDm x402 payment; /api/warren/deploy lacks burn verification but requires Warren payment and calls non-existent _nextTokenId() getter (likely reverts; secondary UNVERIFIED); /api/beta/mint-nft testnet+whitelist+burn receipt; /api/gasless/burn requires burner EIP-712 signature; /api/beta/faucet testnet+whitelist",
+    "Pools: only Kumbaya V3 1% MC/WETH 0x1C08A462E50532640441B4fC64385E610BA3a78D ($257.78 TVL) and MegaChadLP MC/MG 0x437a433534FF6e7712D7e0A03Fa6CE577EeA1fef (840 MC/42 MG, $0.0025 TVL); no MEGAGOONER/WETH pool at Kumbaya fee tiers 100/500/3000/10000; DexScreener 0 pairs for both tokens",
+    "Overlap: pocs/INDEX.csv lists only EX-313 for MegaChad; no EX-01..EX-223 report targets MegaChad; not related to EX-51/EX-400/EX-401 or EX-371/EX-150"
+  ],
+  "blockers": [
+    "No realizable exit for MEGACHADNFT: no observable marketplace bids/floor and no on-chain sale (39 Transfer logs = 29 mints + 10 secondary == 9 deployer distributions + 1 user transfer); avoided burn 225,000 MC = $0.335211/NFT at live MC $1.489827e-6 is a cost avoidance, not cash; realizable NFT value $0",
+    "Only reward path (MOGGER staking requires >=1 NFT): fresh-pin fork block 35,797,100 proves owner-key mint of 25 NFTs gives 1.15x, staking 1,000 MC, and permissionless distributeWeeklyRewards mints 18,233,354.484938271604938258 MG backlog (live lastProcessedWeek=1 currentWeek=32); attacker earns 8,197,880.926112559127266250 MG over 7 days, but selling ALL MG into sole MC/MG LP (840 MC/42 MG) returns only 839.995683521515285396 MC = $0.0012514 ($0.001236 after 1% Kumbaya MC->WETH); hard constant-product cap 840 MC = $0.001251",
+    "No loop to $5: cumulative realizable USD never exceeds ~$0.00125 at any horizon (LP exit cap fixed; weekly emissions decay quadratically over 225 weeks; reward stream is permissionless/copyable); 1000 MC + gas ~$0.011 and bridge fees ~$0.03-0.07 exceed all exit value; break-even to $5 would need ~4,000x current LP MC reserve",
+    "Governance cannot convert to value: Framemogger current week 32 top3 all zero -> permissionless proposer reachable by burning dust (4 MC + 1 MG ~$0.000036 with 1 NFT), Jestermogger vote/timelock 1d+3d+1d and arbitrary-call execute, but all protocol contracts hold <= 1 MC + 187.83 LP ($0.0025) + dust; 77,814,375.28 MC treasury is at EOA 0x85bf..., Kumbaya pool $257.78 is external AMM, admin roles all deployer EOA -> governance-drainable < $0.003",
+    "Valid 3-field POST mint response is UNVERIFIED (read-only constraint forbids triggering server mint): live only GET 405 / malformed POST 400; source megachadxyz/mega-chad@044aaf5 matches; even assuming mint succeeds, economics/exit cap make attacker net $0; third-party API/Redis/MINTER_PRIVATE_KEY dependency and 120/min/IP rate limit",
+    "Dossier error: records net value $0.3345 avoided burn/call and calls finding EXTRACTABLE; avoided burn is not cash and MG exit cap is $0.001251; no $5 realizable value; also dossier's on-chain fork probe called distributeWeeklyRewards only locally (live backlog still unclaimed)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (NFT onlyOwner mint; no proxy/pause; owner can change ownership)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh codehash 0x12b3...5d6a and owner 0x85bf... checked; attacker direct mint reverts on fork; preflight checks codehash/owner; residual: Owner/minter trust boundary; no attacker on-chain mint"
+    },
+    {
+      "risk": "Market (no NFT bids/marketplace; MG only LP $0.0025 caps exit $0.001251)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Compute constant-product cap 840 MC; fork proves 8.198M MG -> 839.996 MC; treat realizable NFT value $0; never count avoided burn as cash; residual: Decisive economic blocker"
+    },
+    {
+      "risk": "Execution (API 500/429, 120/min rate limit, Redis/env/minter unset, valid POST unverified)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live 405/400 preflight; source commit checked; dry-run default; env gates for any POST; read-only verification; residual: Third-party route can break or change any time"
+    },
+    {
+      "risk": "MEV/front-running (copycats call API and stake MC, diluting MG; sequencer ordering)",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "No positive value to steal; follow-ups via sequencer RPC/own node single preflight tx; no public mempool on MegaETH; residual: Permissionless stream copyable; no moat"
+    },
+    {
+      "risk": "Bridge (Relay 0.4-2.35% + fixed cost; canonical 7-day challenge; failure)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live Relay quotes 0.001/0.005/0.01 ETH; canonical OP Stack bridge fallback; gas ETH native; residual: Fixed fees exceed all exit value"
+    },
+    {
+      "risk": "Regulatory/legal (unauthorized API abuse/ToS, gaming NFT/token, no KYC)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast; read-only analysis; no capital at risk from mint; document ToS/abuse risk; residual: Operator may treat abuse as violation"
+    },
+    {
+      "risk": "Counterparty/admin (server MINTER_PRIVATE_KEY and deployer own NFT/all roles; Redis dependency)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Treat as external dependency; no approvals/keys in package; owner can disable/fix anytime; no funds at risk; residual: Centralized service trust"
+    },
+    {
+      "risk": "Token behaviour (MC FireToken transfer mechanics, MG illiquid, LP 0.3%/Kumbaya 1% fees)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fresh reserves/price reads; fork swap simulation; fee accounted; no principal beyond dust; residual: Selling any size moves LP price toward zero; exit remains dust"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/ipfs_mint_client.py",
+    "broadcast/request_template.json",
+    "broadcast/run.sh",
+    "broadcast/script/MegaChadPreflight.s.sol",
+    "broadcast/submit.sh",
+    "evidence/MegaChadFreshFork.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/address_set_balances.json",
+    "evidence/api_live_readonly.txt",
+    "evidence/bridge/relay_eth_to_megaeth.json",
+    "evidence/bridge/relay_eth_to_megaeth_0.001.json",
+    "evidence/bridge/relay_megaeth_to_eth.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/defillama_mc.json",
+    "evidence/defillama_mg.json",
+    "evidence/dexscreener_megachad.json",
+    "evidence/dexscreener_megagooner.json",
+    "evidence/eth_price.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_megachad_fresh.log",
+    "evidence/gt_mc.json",
+    "evidence/nft_transfer_logs.json",
+    "evidence/raw_rpc_megaeth_extra.json",
+    "evidence/raw_rpc_megaeth_pin.json",
+    "evidence/source_contracts.ts",
+    "evidence/source_ipfs_mint_route.ts",
+    "evidence/source_redis.ts",
+    "evidence/state_summary.json",
+    "verdict.json"
+  ]
+}

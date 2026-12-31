@@ -1,0 +1,123 @@
+{
+  "ex_id": "EX-260",
+  "protocol": "Injex Finance (Injex Limit Orders)",
+  "chain": "Injective (injective-1, CosmWasm)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 198202797,
+  "state_checked_at": "2026-12-30T02:15:00Z",
+  "min_capital_usd": 0.05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary/impossible: native 0.01 INJ setup fee + gas only; no Injective flashloan market for this asset and 0 live CW20 escrow",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH treasury -> Injective: canonical Injective Peggy bridge contract 0xF955C57f9EA9Dc8781965FEaE0b6A2acE2BAD6f3 (approve ERC20 then sendToInjective; Peggo relayers mint peggy/WETH on injective-1, ~2 min deposit; withdrawal-side bridge fee $10 USD + Ethereum gas). Fallbacks: Wormhole Gateway / deBridge DLN / Squid / CEX (Binance INJ/USDT). Gas token INJ acquired by swapping bridged WETH/USDC on Helix/Dojo or via CEX. Live quote API unavailable (UNVERIFIED exact quote); fixed $10 fee alone exceeds any current value.",
+  "bridge_route_chain_to_eth": "Injective -> Ethereum ETH treasury: swap any INJ/DOJO to INJ/WETH then burn via Peggy MsgSendToEth on injective-1 ($10 USD bridge fee + Ethereum gas; relayer batch ~30 min) or sell on CEX (Binance). DOJO token inj1zdj9... has no observable DexScreener DEX pair (pairs:null) so DOJO realizable value is $0 before any bridge; current extractable is $0.",
+  "private_mempool": "Injective is a Cosmos SDK/CometBFT chain with a public mempool; no Flashbots Protect/MEV Blocker/builder private endpoint applies. Mitigation: pre-submit with own node/validator RPC, keep pay_fee+receive+cancel_order in one atomic tx, do not publicize calldata. Copycat could copy a future phantom order; current escrow is $0, so worst-case loss is gas only.",
+  "siblings": [
+    "Injex Limit Orders inj1t6wtlwelwjzej9srwc80u6e7f8mj3j7m0wgqx0 code 1082: live DOJO balanceOf(limit)=0, 453 orders (386 opened/58 canceled/9 fulfilled), 6 CW20 orders all DOJO, 3 open CW20 (1 unbacked DOJO + 2 uncancelable phantom inj orders); extractable $0.",
+    "Injex router inj1wc0vcvw5r24nr7j9l4h6dwcyuj6vhpc84uk2dv code 1081: 0 bank balances; 1,500-run fuzz no outflow; extractable $0.",
+    "Injex staking inj13t6yaq7qjckgkqq66wf364whdp8k3dt4s8qrdc code 1115: live 35,482,122,251,539 raw INJX + 2 inj; 2,000-run auth/fuzz and timeline show fresh stake claimable 0; extractable $0.",
+    "Injex vesting inj1mrfnmvdr8vqz9jhwsl8hwl3cjmwwn43swcelrd code 1159: live 2,371,100,000,000 raw INJX exactly matching vested-unclaimed liability; admin-only vest; extractable $0.",
+    "Injex sale inj15wp58gyylm32gydny8t2auv88ca5c4ghk3kvx4 code 577: live 5,347,013,134,750 raw INJX + 1.011301667708466846 INJ; admin/owner gates deny attacker; stale Pyth blocks buy_tokens; extractable $0.",
+    "Duplicate/overlap: pocs/INDEX.csv has only EX-260 for Injex; EX-118 CALC is same CW20 receive-sender spoof bug class on Osmosis but distinct protocol/chain/contract; no duplicate GO."
+  ],
+  "blockers": [
+    "Live CW20 escrow is zero: DOJO balanceOf(limit)=0 at pin 198202797; the only 1 DOJO escrow was already drained in old canceled order 453 (time 1797435214..., 2026-12-16T15:33:34Z), and all 6 CW20 orders use DOJO. Current extractable value $0.",
+    "Contract bank balances are not reachable via the CW20 path: 4.171 INJ = 4.071 INJ open native-order escrow + 0.1 INJ fee surplus; every other native/IBC denom bank balance matches open native-order liabilities; cancel_order on phantom CW20 emits Wasm execute to offer_denom and cannot move bank denoms; no public withdraw/return handler.",
+    "Economics: setup fee 0.01 INJ = $0.04922 + gas (~$0.0005-0.0024) versus $0 live extractable and historical 1 DOJO worth $0.000262 at dossier mark with no observable DEX exit; historical net was negative.",
+    "No loop/stream: CW20 escrow is one-shot per external deposit; no permissionless refill, no time-accruing mechanism; loopable=false, loops=0; DOJO has no DexScreener pair.",
+    "UNVERIFIED residual caveats: unsolicited CW20 transfers not reflected in order state cannot be enumerated; stranded shroom factory balance 405,674,608,650,499,145,312 raw has no matching order and no public withdrawal handler/verified exit; exact Injective Peggy live fee quote unavailable (documented $10 withdrawal fee)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: immutable code id 1082 code hash mismatch/upgrade or hidden guard; deployed wasm differs from tested artifact",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No contract admin (admin empty), code id immutable; preflight verifies data_hash 433250C9...2A82B and fresh cosmwasm-vm replay matches sha256; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: CW20 transfer reverts or zero balance causes fee loss",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight queries DOJO.balanceOf(limit)=0 and aborts; script refuses broadcast when target balance is 0; never spend 0.01 INJ fee without live escrow"
+    },
+    {
+      "risk": "Market: DOJO has no observable DEX exit; oracle/mark price not cash",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "DexScreener token endpoint pairs:null; treat realizable DOJO value as $0; verify live DEX liquidity before any future attempt"
+    },
+    {
+      "risk": "Execution: wrong chain/RPC, nonce/key handling, gas/fee overpayment",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain id injective-1 preflight, dry-run default, PRIVATE_KEY/MNEMONIC env only and never printed, fixed 3,000,000 gas limit; broadcast requires explicit env confirmations"
+    },
+    {
+      "risk": "MEV/front-running: copycat observes future phantom CW20 order and steals escrow",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use own/validator RPC, submit atomic 3-message tx, avoid publicizing calldata; at current 0 escrow loss is gas only"
+    },
+    {
+      "risk": "Bridge/repatriation: Peggy $10 withdrawal fee + Ethereum gas, relayer delay, quote unverified; funding 0.01 ETH ~$15 > value",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not bridge for $0; fallback CEX/Wormhole/deBridge only if value > costs; exact live quote UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions/KYC on CEX exit or bridge interface",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain self-custody; user confirms jurisdiction; no KYC contract path; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: historical drainer/team already took escrow; admin keys or third-party actions change state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live state checked at pin; no reliance on admin/third party; no keys in package"
+    },
+    {
+      "risk": "Token behavior: non-standard CW20/blacklist/no transfer or illiquid token; worst-case loss includes gas/fee or bridge funding",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify token contract, balanceOf and transfer behavior plus DEX pair before future use; worst-case current irrational attempt ~$0.05 fee+gas, cross-chain funding up to ~$10-15 if bridge used"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/execute.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_msgs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_and_node_config.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/dojo_dex_check.json",
+    "evidence/limit_phantom_cw20_demo_fresh.log",
+    "evidence/parsed_state_summary.json",
+    "evidence/prices.json",
+    "evidence/raw_bank_balances.json",
+    "evidence/raw_block_198202797.json",
+    "evidence/raw_code_1082_meta.json",
+    "evidence/raw_contract_info.json",
+    "evidence/raw_contract_state.json",
+    "evidence/raw_dojo_contract_info.json",
+    "evidence/raw_dojo_queries.json",
+    "evidence/related_contracts_live.json",
+    "evidence/wasm_harness_replay.log",
+    "evidence/wasm_sha256_fresh.txt",
+    "verdict.json"
+  ]
+}

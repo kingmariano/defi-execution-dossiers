@@ -1,0 +1,17 @@
+EX-17 INDEPENDENT NEGATIVE CONTROLS (fork at Soneium block 32382099)
+1. Oversized trade negative control: 3,500 ASTR and 4,000 ASTR inputs on primary Sonex
+   fee-500 pool revert "LOSS" (fork log live_fork_test.log test_optimize_uni), proving the
+   profit is not an accounting artifact and the edge is bounded by pool depth.
+2. Repeat-loop negative control: a second 2,000 ASTR round after a first 2,000 ASTR round
+   reverts "LOSS" (live_fork_test.log test_second_loop_unprofitable), proving one-shot /
+   non-loopable and confirming pool price moves to/through refundRate.
+3. Alternative-pool negative control: Sonex fee-10000 pool (0xA643...) quote for 1,000 ASTR
+   gives 1,121.7828341 nsASTR? actually 1.121782834e21 nsASTR -> refund <= 974.43 ASTR,
+   a loss after 1% fee; fee-100 pool has zero liquidity and reverts SPL.
+4. Refund-manager negative controls from prior dossier fork tests (read-only artifact):
+   random caller with no nsASTR balance reverts requestRefund; paused/inactive paths not
+   present (manager paused=false, active=true live); direct nsASTR mint/burn reverts.
+5. Unprofitable arithmetic control: if refundRate were <= pool implied price (live spot
+   0.8595 ASTR/nsASTR), every size would trigger LOSS; the executor guard mirrors this.
+6. Known-positive control (prior harness): MockVulnRefundManager overpay fixture fires;
+   our live positive 1,725 ASTR test fires +8.646 ASTR gross, not a false positive.

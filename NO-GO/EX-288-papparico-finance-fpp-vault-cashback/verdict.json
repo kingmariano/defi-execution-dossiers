@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-288",
+  "protocol": "Papparico Finance",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 114731770,
+  "state_checked_at": "2026-12-30T01:35:20Z",
+  "min_capital_usd": 0.77,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (capital is dust: 48 wei PPFT + 0.001 CRO swap + ~$0.28 gas; Aave V3 provider/UniV3 factory/Morpho code 0 on Cronos, canonical Balancer vault non-functional and PPFT balance 0; VVS WCRO/PPFT pair exists but flash fee adds cost with no benefit)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.82,
+  "max_profit_usd": 0.9,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Cronos: Relay quote 0.0005 ETH ($0.772619) -> 23.484220476548887281 CRO (out $0.735573, impact $0.037046, ETA ~1 min, chain 1->25); 0.01 ETH -> 482.00 CRO. Fallback: Crypto.com/CEX ETH->CRO withdrawal on Cronos network (KYC, fixed fee) or Cronos Bridge web app (fee waived, network gas only; exact route UNVERIFIED). CRO is native gas token; 23.48 CRO covers 8.94 CRO gas+swap with 14.54 CRO leftover.",
+  "bridge_route_chain_to_eth": "Cronos -> ETH treasury: sell MERY/CORGIAI -> USDC on VVS router 0x145863Eb42Cf62847A6Ca784e6416C1682b1b2Ae, then Relay USDC Cronos->Ethereum quote 2 USDC -> 1.958611 USDC (fee $0.037801, ETA ~4 min; 10 USDC -> 9.917073). Fallback: Crypto.com/CEX USDC/CRO withdrawal (KYC + fixed fee > $0.82 profit) or official Cronos Bridge USDC->Ethereum (fee/min UNVERIFIED). Net repatriated ~$0.82 before Ethereum L1 tx gas.",
+  "private_mempool": "No private mempool/relay on Cronos (no Flashbots Protect/MEV Blocker/builder bundle endpoint). Use own/validator Cronos RPC as PRIVATE_RPC_URL for --broadcast; submit via submit.sh requiring CONFIRM_BROADCAST=YES_BROADCAST_EX-288 and PRIVATE_KEY from env. Atomic 48-child attack tx; copycat risk bounded by $1.18 gross / $0.90 net.",
+  "siblings": [
+    {
+      "target": "MERY cashback pool 33423211",
+      "chain": "Cronos",
+      "address": "BullishPools 0xB1CF500235dA7DCd457AB5b803D6c94C1A87A234 / MERY 0x3b41B27E74Dd366CE27cB389dc7877D4e1516d4d",
+      "liquidity_or_cap": "982,050 MERY; MERY/USDC 153.8M vs 186.1 USDC and MERY/WCRO deep",
+      "estimated_extractable": "$1.177274 max gross; $0.8985 optimal on-chain net with 48-child pass",
+      "status": "enabled, unchanged at pin 114731770",
+      "evidence": "evidence/live_state_fresh.json; evidence/forge_fresh_exploit.log; evidence/calculations.json"
+    },
+    {
+      "target": "CORGIAI cashback pool 76523211",
+      "chain": "Cronos",
+      "address": "CORGIAI 0x6b431B8a964BFcf28191b07c91189fF4403957D0",
+      "liquidity_or_cap": "62,120 CORGIAI; CORGIAI/USDC 1.766B vs 31,152.6 USDC",
+      "estimated_extractable": "$1.092272 max gross; extra child 457,221 gas $0.005414 vs 275 CORGIAI $0.004835 = -$0.000579/child",
+      "status": "enabled; full drain gas-negative",
+      "evidence": "evidence/calculations.json; evidence/live_state_fresh.json"
+    },
+    {
+      "target": "PPFT cashback pool 32165789",
+      "chain": "Cronos",
+      "address": "PPFT 0x59BAfb7168972EcCA5e395F7dA88e71eCe47a260",
+      "liquidity_or_cap": "6,934,020 PPFT; PPFT/WCRO 37.07B vs 55,660 WCRO; PPFT/USDC 633,991 vs $0.0304",
+      "estimated_extractable": "$0.324415 max gross; ~970 children gas-negative",
+      "status": "enabled; not viable",
+      "evidence": "evidence/live_state_fresh.json; evidence/calculations.json"
+    },
+    {
+      "target": "xPPFT cashback pool 32168512",
+      "chain": "Cronos",
+      "address": "xPPFT 0x961105dD9bE34B64A27251d72B6D8F086847bc1c",
+      "liquidity_or_cap": "53,615 xPPFT; xPPFT/WCRO pair 0xA99F...b179 21.64M vs 7,511 WCRO",
+      "estimated_extractable": "$0.578643 max gross; ~2,145 children gas-negative; dossier 'no DEX pair' is wrong",
+      "status": "enabled; no viable net",
+      "evidence": "evidence/live_state_fresh.json; evidence/reconciliation.md"
+    },
+    {
+      "target": "WCRO/MOON cashback pools",
+      "chain": "Cronos",
+      "address": "pools 73261580 (WCRO) and 55332117 (MOON)",
+      "liquidity_or_cap": "both zero Bullish balance, isEnabled=false",
+      "estimated_extractable": "$0",
+      "status": "disabled",
+      "evidence": "evidence/live_state_fresh.json"
+    },
+    {
+      "target": "Other chains / duplicate EX",
+      "chain": "all",
+      "address": "addresses/papparico-finance.json 86 deployments all on Cronos",
+      "liquidity_or_cap": "none other chain",
+      "estimated_extractable": "$0",
+      "status": "no cross-chain deployments; no duplicate in 416 pocs or existing EX reports",
+      "evidence": "addresses/papparico-finance.json chain inventory; pocs/INDEX.csv grep"
+    }
+  ],
+  "blockers": [
+    "Economic floor: fresh live on-chain net at pin 114731770 is $0.8985 ($1.177985 gross USDC minus $0.279435 gas), and $0.8209 all-in after ETH<->Cronos Relay bridge fees; both far below $5 GO floor.",
+    "Theoretical maximum: all four enabled cashback pools combined sell for only $3.172604 USDC at live VVS quotes even with ZERO gas (MERY $1.177274 + CORGIAI $1.092272 + PPFT $0.324415 + xPPFT $0.578643); disabled WCRO/MOON balances are 0. No sizing/optimization can reach $5.",
+    "Extra children for CORGIAI/PPFT/xPPFT are gas-negative (e.g. CORGIAI 457,221 gas = $0.005414 vs 275 CORGIAI = $0.004835); one 48-child MERY pass is optimal and yields $0.8985 on-chain.",
+    "Dossier overstates gross by $0.0686 (used DefiLlama marks vs live VVS swaps) and wrongly says xPPFT has no DEX pair; corrected live gross $1.177985 still positive but <$5.",
+    "Not a false positive: deployed code unchanged and fork-executed at block 114731770; would flip only with >~$6-7 liquid pool value or drastically lower gas/fees or zero-fee exit."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin disables pools, changes ratios/roles, or upgrades implementation",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks code hashes, roles SOURCE_BENEFIT/TARGET_BENEFIT, ratios, isEnabled, exact pool balances; abort on any change"
+    },
+    {
+      "risk": "Smart contract: deposit/cashback reverts (deposit(0), insufficient points, disabled pool)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use deposit(1, V_48M), prefund child 1 wei PPFT, fresh CREATE2; verified fork and negative controls"
+    },
+    {
+      "risk": "Market: MERY/CORGIAI price or VVS liquidity drops during execution",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live getAmountsOut quotes and same-tx VVS sells; size capped; economics already below $5 by wide margin"
+    },
+    {
+      "risk": "Market: bridge spread/fees exceed $0.82 profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Relay live quotes; if only own CRO on Cronos, best-case $0.90 still <$5; do not bridge for this trade"
+    },
+    {
+      "risk": "Execution: RPC rate limit/archive failure, nonce/ordering, or partial deploy/attack failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Local retry/cache RPC or own node; atomic attack tx; empty sweeper holds no funds; simulate before broadcast"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays visible attack calldata",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No private relay on Cronos; use own/validator RPC and single atomic tx; copycat gain capped at ~$1.18 gross"
+    },
+    {
+      "risk": "Bridge: Relay/Cronos Bridge failure, CEX KYC/withdrawal block",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback Cronos Bridge official route or CEX; bound exposure to <=$0.77 funding quote; can abandon"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions, tax reporting, exploit of abandoned protocol",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use self-custody/on-chain routes, legal review; profit <$1 makes risk not worthwhile"
+    },
+    {
+      "risk": "Counterparty/admin: deployer EOA 0x3837... holds admin/operator roles over dead protocol",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight code/slots; no reliance on admin cooperation; 48 wei PPFT deposits only"
+    },
+    {
+      "risk": "Token behavior: MERY/CORGIAI/USDC non-standard transfer, tax or rebase",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh fork transfers and balance deltas verified exactly at pin"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/PapparicoSweeper.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes_relay.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/forge_fresh_exploit.log",
+    "evidence/lender_checks.json",
+    "evidence/live_fork_test.sol",
+    "evidence/live_state_fresh.json",
+    "evidence/negative_controls.json",
+    "evidence/reconciliation.md",
+    "evidence/submit_dryrun.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

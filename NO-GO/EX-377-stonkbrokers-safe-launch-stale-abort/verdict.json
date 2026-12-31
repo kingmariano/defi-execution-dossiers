@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-377",
+  "protocol": "StonkBrokers Safe Launch",
+  "chain": "Robinhood Chain / Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 149550708,
+  "state_checked_at": "2026-12-30T04:36:16Z",
+  "min_capital_usd": 0.0126,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none / impossible \u2014 V2orig squat needs 0 launch fee + ~$0.013 gas; no verified lender on Robinhood Chain 4663 (Aave V3 Pool 0xA238Dd80\u2026 code 0, Morpho Blue 0xBBBB\u2026 code 0, Euler 0x2718\u2026 code 0, 0xBA1222\u2026 2,109 B but getAuthorizer() empty, not Balancer Vault); profit requires separate future victim arm tx so atomic flashloan cannot repay",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Robinhood Chain 4663 via Relay (live quote 0.01 ETH -> 0.009980418768097383 ETH, fee 0.000019581231902617 ETH ~$0.030, ~1s; deposit 0x4cd00e387622C35bdDB9B4c962c136462338BC31 on Ethereum); fallback Across L1 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0xD29C85F15DF544bA632C9E25829fd29d767d7978, or canonical Arbitrum Nitro bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3 / Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D (deposit ~10 min, 7d withdrawal). Gas token native ETH.",
+  "bridge_route_chain_to_eth": "Robinhood 4663 -> Ethereum via Relay (live quote 0.0001 ETH -> 0.000080914141885764 ETH, fee 0.000019085858114236 ETH ~$0.030, ~4s, ~19% fixed impact at dust size); fallback Across spoke 0xD29C\u2026 -> 0x5c7B\u2026 (~seconds) or ArbSys precompile 0x\u20260064 sendTxToL1 + 7-day challenge + Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 claim, or CEX. Standing realized value $0.",
+  "private_mempool": "Robinhood Chain (Arbitrum Nitro) centralized sequencer, no documented public pending-tx mempool; use direct official RPC https://rpc.mainnet.chain.robinhood.com. No Flashbots/Merkle/Titan/bloXroute private relay verified for 4663. No way to hide public pre-squat; copycat can win TokenInUse; only creator can call abort, so atomic but race-fragile.",
+  "siblings": [
+    "8 V2orig unpatched pads (24,257 B, launchFee 0): 0x0c3b\u2026, 0x4b9d\u2026, 0x8f67\u2026, 0xb045\u2026, 0xd4f2\u2026, 0xdb3c\u2026, 0xee96\u2026, 0xfcd6\u2026; bug live, strays $0.0101 gross, no victim",
+    "8 V1quoted unpatched pads (24,486 B, launchFee 0.00025 ETH): 0x2e51\u2026, 0x77103b\u2026, 0xa70a\u2026, 0xabea\u2026, 0xbab1\u2026, 0xccfe\u2026, 0xd312\u2026, 0xfdeb\u2026; strays $0.0105 gross, no victim",
+    "1 V1eth unpatched pad 0xEcA5726dae1e53365c37fFc02369d947A91d71f9 (24,456 B): launchFeeWei 1e24 (1,000,000 ETH) blocks squat; huge CLOCKIN strays unreachable",
+    "Patched families: 8 r2 (24,307 B, e.g. 0x5bce\u2026 6 launches), 45 late (24,394 B, e.g. 0x0144\u2026 0 launches), 21 Arbitrum V3 (24,394 B, 0x9540AC41\u2026 20 launches fresh); all add l.aborted + TokenInUse + loadedSupply cap",
+    "Stray tokens with no observable exit: NVDA 25e18 on 0xee96 transferable/fork-swept but no DEX pair/pool ($0); CLOCKIN/SPROUT/AGI/etc no pair; AVNT and USDG 0x98b2 transfer-from-pad revert",
+    "Duplicate check: only EX-377 in pocs/INDEX.csv (416 rows); no pad address hits; no prior EX-01..EX-223 overlap; different StonkBrokers wave negatives are unrelated products"
+  ],
+  "blockers": [
+    "No live victim / armed external-token supply: all 16 unpatched pad launchCounts unchanged vs dossier pin; 5 pre-existing aborted launches have zero pad token balance and launchIdOfToken=0; active external launches have nonzero mapping (createLaunch reverts TokenInUse); no attacker-owned stale id exists; trigger (victim createLaunch+arm) cannot be manufactured or forced.",
+    "Permissionless strays are dust and net-negative: 28 reachable entries total $0.020625 gross at live DEX/v3-pool prices; best single entry $0.007858 < one sweep gas $0.012593; v1quoted adds $0.3889 launch fee; NVDA 25e18 fork-swept but no observable exit ($0); v1eth CLOCKIN blocked by 1e24 wei fee.",
+    "Profit path non-atomic and flashloan-impossible: requires separate future victim arm tx; standing squat costs 0 principal + ~$0.013 gas; no verified lender on 4663 (Aave/Morpho/Euler code 0; 0xBA12 not Balancer Vault).",
+    "Copycat race even if victim appears: pre-squat is public, no private mempool/relay on 4663, competing squatter can win TokenInUse; legal/regulatory risk of stealing victim supply.",
+    "What would flip verdict: a real third-party victim arming a valuable external token on an unpatched pad after observed pre-squat (or owner lowering v1eth fee / valuable liquid stray arriving)."
+  ],
+  "risks": [
+    {
+      "risk": "Victim/counterparty: requires future victim external-token arm; 0 live victims, launchCounts unchanged",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; NO-GO; re-evaluate only if on-chain victim arms valuable token"
+    },
+    {
+      "risk": "Smart contract: unpatched abort missing l.aborted/current-id/loadedSupply guards",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Classified NO-GO; patched families fix; disclose to protocol; owner could raise fee (privileged)"
+    },
+    {
+      "risk": "Market: strays total $0.0206 gross, best $0.00786 < gas $0.0126; no exit for NVDA etc.",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fork-test/value strays before any tx; do not sweep; value no-exit tokens $0"
+    },
+    {
+      "risk": "Execution: gas ~$0.013/two txs, nonce/RPC failure, v1eth fee 1e24",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight codehash/chain/token mapping; official RPC; measured 403,815 gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat pre-squat/sequencer reorder; public stale id",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No private relay on 4663; no way to hide pre-squat; only atomic abort after victim arm; race-fragile"
+    },
+    {
+      "risk": "Bridge: Relay/Across fixed fees ~$0.03 each way or 7-day canonical",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Pre-funded 4663 gas avoids bridge; live Relay/Across quotes; canonical fallback; standing value $0"
+    },
+    {
+      "risk": "Regulatory/legal: theft of victim armed ERC-20; restricted/tokenized assets",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; NO-GO; disclose vulnerability; warn users not to launch external tokens on unpatched pads"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0x3914\u2026 privileged; pads immutable direct no proxy; pendingOwner 0",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight launchFee/codehash; no attacker admin path; owner action not accessible"
+    },
+    {
+      "risk": "Token behavior: FoT rejected at arm; AVNT/USDG0x98b2 transfer revert; arbitrary victim token hooks/blacklists",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Simulate transferFrom/abort and swap before broadcast; fork tests"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/StonkStaleAbort.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/StonkSafeLaunchPoC.t.sol",
+    "evidence/StraySweepCheck.t.sol",
+    "evidence/bridge_code.json",
+    "evidence/bridge_notes.md",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/broadcast_dryrun_sweep.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dexscreener.json",
+    "evidence/duplicates_check.json",
+    "evidence/flashloan.json",
+    "evidence/fork_test.log",
+    "evidence/lenders.json",
+    "evidence/negatives_and_siblings.json",
+    "evidence/pools.json",
+    "evidence/price.json",
+    "evidence/rpc_state.json",
+    "evidence/source_notes.md",
+    "evidence/stray_sweep_fork.log",
+    "evidence/stray_sweep_pepons_result.txt",
+    "evidence/stray_sweep_result.txt",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

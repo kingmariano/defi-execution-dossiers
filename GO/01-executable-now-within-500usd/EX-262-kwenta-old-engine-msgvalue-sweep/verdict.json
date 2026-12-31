@@ -1,0 +1,174 @@
+{
+ "ex_id": "EX-262",
+ "protocol": "Kwenta (deprecated Smart Margin v3 Engine implementation)",
+ "chain": "Base (chain id 8453)",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 77019396,
+ "state_checked_at": "2026-12-30T01:30:54Z",
+ "min_capital_usd": 0.52,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Morpho Blue Base 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb: zero-fee flashLoan(WETH,0.01e18,data), live 93,941.9456 WETH at pin, fork-proven at block 77019396 (0.01 WETH profit after repayment); fallbacks Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 21.0072 WETH fee 0; Aave V3 aBasWETH 0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7 21,462.6587 WETH 5 bps; Uniswap V3 WETH/USDC pool 0xd0b53D9277642d899DF5C87A3966A349A798F224 2,466.7405 WETH 5 bps. Feasible but unnecessary: own-capital direct path needs 0.01 ETH ($15.50 K=2) or ~$0.52 all-in K=51/101, far under $500 budget; no flashloan adds value.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 15.35,
+ "max_profit_usd": 15.35,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across SpokePool native ETH 1->8453, live quote 0.011 ETH -> 0.010997036841 ETH, fee 0.000002963159 ETH (~$0.0046), ~2 s, minDeposit ~0.000325 ETH; Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; L1 source tx gas modelled 200k @53,665,779 wei = 0.000010733 ETH (~$0.0165). Fallback official Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904D80F2C35 depositETH (~minutes, L1 gas only). Gas token is native ETH.",
+ "bridge_route_chain_to_eth": "Across SpokePool native ETH 8453->1, live quote 0.020993 ETH -> 0.020971520221 ETH, fee 0.000021479779 ETH (~$0.0331), ~2 s, minDeposit ~0.000325 ETH; source Base tx gas ~0.0000013 ETH reserved. Fallback canonical Base L2StandardBridge 0x4200000000000000000000000000000000000010 withdrawal + L1 prove/finalize (~7-day challenge), or hold Base ETH / CEX. All-in net after funding/repatriation/gas = $15.35.",
+ "private_mempool": "Base is an OP-Stack single-sequencer chain with no public peer-to-peer pending-tx mempool (Base docs: nodes do not gossip; public endpoints removed txpool namespace). Submit directly to official sequencer tx endpoint https://mainnet-sequencer.base.org or a reputable MEV-protected Base RPC/own node; avoid txpool-exposing RPCs. Flashbots Protect is Ethereum-mainnet only; not required. Copycat who sees tx can race to drain first, in which case our multicall reverts atomically (0 + 0.01 msg.value cannot pay two 0.01 subcalls) and only gas ~$0.0000003 is lost; preflight aborts if balance != 0.01 ETH.",
+ "siblings": [
+  {
+   "target": "Deprecated Engine impl v0.8.20 (primary)",
+   "chain": "Base",
+   "address": "0x7219cECaA0923dDfE7cDB3b782Aff7a69A2Ae478",
+   "tvl_or_liquidity": "0.01 ETH + 4.99 locked snxUSD",
+   "estimated_extractable_usd": 15.35,
+   "status": "live, fork+anvil proven; GO",
+   "evidence": "evidence/live_state_raw.json; evidence/fork_poc_fresh.log; evidence/anvil_simulation.json"
+  },
+  {
+   "target": "Historical Engine impl 0xD1F129",
+   "chain": "Base",
+   "address": "0xD1F129e0cDd3Cc5c65ea00041623841C3d709F83",
+   "tvl_or_liquidity": "0 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "zero balance; codehash unchanged",
+   "evidence": "evidence/live_state_raw.json"
+  },
+  {
+   "target": "Historical Engine impl 0x6b17",
+   "chain": "Base",
+   "address": "0x6b17Cfa48ee616C864e5310e4a04b863051CCCeA",
+   "tvl_or_liquidity": "0 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "zero balance; codehash unchanged",
+   "evidence": "evidence/live_state_raw.json"
+  },
+  {
+   "target": "Current Engine proxy dump 3530 wei",
+   "chain": "Base",
+   "address": "0xe331a7eeC851Ba702aA8BF43070a178451d6D28E",
+   "tvl_or_liquidity": "3530 wei ETH + 2,558.60 snxUSD + 46.405807 USDC (tokens locked)",
+   "estimated_extractable_usd": 5.4e-06,
+   "status": "3,530 wei drainable but below gas ($0.0004); token balances locked",
+   "evidence": "evidence/live_state_raw.json; evidence/fork_poc_fresh.log test_proxyDust_k2"
+  },
+  {
+   "target": "Current Engine impl",
+   "chain": "Base",
+   "address": "0xE0adcEde8853725A99bFAb7eBfd51A96d4c00000",
+   "tvl_or_liquidity": "0",
+   "estimated_extractable_usd": 0,
+   "status": "no balance",
+   "evidence": "evidence/live_state_raw.json"
+  },
+  {
+   "target": "Optimism Smart Margin v2 Factory/accounts",
+   "chain": "Optimism",
+   "address": "0x8234F990b149Ae59416dc260305E565e5DAfEb54",
+   "tvl_or_liquidity": "49.768424 USDC locked (Factory); sampled accounts user-owned ETH",
+   "estimated_extractable_usd": 0,
+   "status": "locked/user-owned per dossier; not re-audited this pass; no sibling path",
+   "evidence": "dossier; not counted"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: deprecated impl codehash/state changes, hidden guard, upgrade/destruction",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks chain 8453, codehash 0x535645eb...4f480, exact balance 0.01 ETH; fresh fork test; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: multicall/EIP7412 fails to forward 2x msg.value or reverts",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork test and anvil tx prove sink receives 0.02 ETH and impl drains to 0; atomic revert loses only gas"
+  },
+  {
+   "risk": "Market: ETH price decline reduces USD net",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live Chainlink ETH/USD $1,540.63; at $1,000 gross still $10 > $5; recompute preflight; no lock"
+  },
+  {
+   "risk": "Market/execution: Base or L1 gas spike",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Gas ~$0.0025 at 6M wei; even 100 gwei <$0.04; L1 deposit gas modelled 200k with live 53.7M wei; buffer in preflight"
+  },
+  {
+   "risk": "Execution: wrong chain/RPC/nonce/key; delegated/smart-wallet recipient swallows ETH",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "chain-id 8453 and balance checks; use fresh EOA with empty code (EIP-7702 warning documented); --slow; simulate before broadcast"
+  },
+  {
+   "risk": "MEV/front-running: copycat drains residual first",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Base no public mempool; direct sequencer/private RPC; our tx reverts atomically if already drained; only gas/bridge fees lost"
+  },
+  {
+   "risk": "Bridge: Across quote expiry/solver failure/delayed fill",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live quotes recorded; fallback canonical Base bridge or hold Base ETH/CEX; exposure ~$17"
+  },
+  {
+   "risk": "Regulatory/legal: characterization/tax/sanctions for permissionless drain",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Permissionless on-chain action; permitted jurisdiction; no CEX/KYC needed; tax review; avoid sanctioned addresses"
+  },
+  {
+   "risk": "Counterparty/admin: Kwenta pDAO can upgrade current proxy, but deprecated impl is immutable/unowned",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Only old impl used; no admin/owner on old impl; current proxy not involved"
+  },
+  {
+   "risk": "Token behavior: none (native ETH only)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No ERC20 approvals/tokens; ETH forwarded directly to fresh EOA"
+  },
+  {
+   "risk": "Worst-case loss: failed/copied tx only loses gas ~$0.002 + bridge round-trip ~$0.055; 0.01 ETH principal remains recoverable on Base; dedicated low-balance key caps exposure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Atomic transaction, preflight abort on changed balance, fresh key, recover/hold Base ETH or canonical withdrawal fallback"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/src/KwentaDrain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/KwentaDrainFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/anvil_simulation.json",
+  "evidence/block_pin_77019396.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/dossier_reconciliation.md",
+  "evidence/economics.json",
+  "evidence/fork_poc_fresh.log",
+  "evidence/gas_l1_table.json",
+  "evidence/lender_liquidity.json",
+  "evidence/live_state_raw.json",
+  "evidence/negative_controls.md",
+  "evidence/prices.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "commands": [
+  "BASE_RPC=https://base-rpc.publicnode.com forge test --match-path test/PrimusFork.t.sol -vv",
+  "BASE_RPC=https://base-rpc.publicnode.com forge test --match-path test/PrimusMulti.t.sol -vvvv"
+ ],
+ "pin": 77039566,
+ "tests": [
+  {
+   "name": "test_live_state_and_real_historical_attestation",
+   "result": "PASS",
+   "gas": 76970,
+   "asserts": "Tip balance 0.014883 ETH, claimFee 5e13, historical attestation verifyAttestation success, hash 0x7f36..."
+  },
+  {
+   "name": "test_forge_collision_and_claim_top2",
+   "result": "PASS",
+   "gas": 1208578,
+   "asserts": "A/B1/B2 encodeAttestation collision; verifyAttestation passes for all with local signer model; two claims drain 0.007 + 0.001001 ETH; fee 3*5e13"
+  },
+  {
+   "name": "test_multi_claim_and_task_gas",
+   "result": "PASS",
+   "gas": 7196769,
+   "asserts": "7-target claimByMultiSource drains 0.008471 ETH with totalFee 0.0004 ETH; measured execution gas claimByMultiSource=1,868,727 and submitTask=286,443"
+  }
+ ],
+ "measured_gas": {
+  "claimByMultiSource_7targets": 1868727,
+  "claimBySource_1target": 243376,
+  "claimBySource_2record_second": 239775,
+  "submitTask": 286443,
+  "total": 2155170
+ },
+ "model_change": "Owner prank setAttestor(localSigner) only models the off-chain attestor private key unavailable in read-only environment; all target logic (PrimusTip, PrimusZKTLS, encodeAttestation, ecrecover, _checkClaim, transfers) uses deployed implementation code at pin. A real historical signed attestation was separately verified on deployed verifier without model changes."
+}

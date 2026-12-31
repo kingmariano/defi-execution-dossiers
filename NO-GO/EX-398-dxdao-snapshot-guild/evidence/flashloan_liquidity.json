@@ -1,0 +1,39 @@
+{
+  "capital_requirement_xDAI": 0.04615566532661985,
+  "determination": "unnecessary (capital is dust: 0.0461556653 xDAI to acquire min lock, <$0.05, recovered after 4h lock; no loan needed). Atomic flashloan also cannot span the mandatory 300s proposal voting window or the 14400s lock withdrawal.",
+  "hypotheses": {
+    "atomic_flashloan_required_asset": {
+      "feasible_lender": true,
+      "fork_test": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 flashLoan 46,155,665,326,619,848 WXDAI fee 0 PASS at pin",
+      "aave_v3": {
+        "pool": "0xb50201558B00496A145fE76f7424749556E326D8",
+        "premium_bps": 5,
+        "wxdai_aToken": "0xd0Dd6cEF72143E22cCED4867eb0d5F2328715533",
+        "available_wei": 263636112112695598313232,
+        "available": 263636.1121126956,
+        "fee_wei": 23077832663310,
+        "fee_usd": 2.307794740879217e-05,
+        "repay_wei": 46178743159283158
+      },
+      "economics": "borrowing 0.0461556653 WXDAI costs 0 (Balancer) or 0.0000230778 WXDAI (Aave 5bps); net change in profit 0 or -0.0000231 USD; but cannot fund the 300s proposal wait atomically and xDXD is locked 14,400s so cannot be sold same tx to repay a loan used for acquisition",
+      "verdict": "feasible as a lender but unnecessary and cannot atomically complete exploit"
+    },
+    "acquisition_only_flashloan": {
+      "feasible": "no atomic variant: WXDAI would be swapped into xDXD and locked; locked xDXD cannot be sold before 14,400s; proposal requires 300s wait before endProposal; same-tx repayment impossible unless borrower already holds own WXDAI equal to loan",
+      "best_non_atomic_funding": "own 0.0461556653 xDAI dust"
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "applicable": false,
+      "reason": "No LP/receipt/PT market for xDXD; pair LP token represents reserves only and does not give borrowable xDXD; no Aave/Balancer/Euler xDXD reserve"
+    },
+    "flashloan_plus_collateralized_loop": {
+      "applicable": false,
+      "reason": "No xDXD lending/market collateral; governance lock has no borrowable debt asset; one-shot guild balance"
+    },
+    "cross_chain_non_atomic": {
+      "atomic_impossible_reason": "300s proposalTime plus 14,400s token lock; governance threshold snapshot requires lock before createProposal and endProposal after endTime",
+      "best_funding": "hold 0.0461556653 xDAI locally (or bridge small ETH via Relay); no cross-chain atomic substitute"
+    }
+  },
+  "final": "unnecessary (capital dust 0.0461556653 xDAI + gas ~0.0000036 xDAI); Balancer zero-fee flashloan live+fork-tested and Aave V3 5bps liquidity live but no economic benefit and cannot span 300s/14400s lock"
+}

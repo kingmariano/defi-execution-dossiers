@@ -1,0 +1,102 @@
+== EX-139 BCraft preflight (read-only) ==
+chain_id=8453 head_block=74783455 head_ts=1798147066 age_s=0 pin_block=74774630
+network_gas_price_wei=6001075 max_gas_price_wei=500000000
+  EX139-chain-id 8453
+  EX139-enemy-treasury-wei 14487500000000000
+  EX139-pct-15 1
+  EX139-pct-16 3
+  EX139-pct-13 6
+  EX139-pct-11 11
+  EX139-expected-net-profit-wei 9325000000000000
+  EX139-gasprice-wei 6000000
+  EX139-l1-basefee-wei 73975284
+  EX139-PREFLIGHT_OK
+[dry-run] Fork tests at Base block 74774630
+No files changed, compilation skipped
+
+Ran 5 tests for test/BcraftFork.t.sol:FinalEvidenceTest
+[PASS] test_aave_flashloan_feasible() (gas: 622382)
+Logs:
+  aave_premium_bps: 5
+  loan_amount_wei: 1500000000000000
+  expected_premium_wei: 750000000000
+  expected_repay_wei: 1500750000000000
+  actual_premium_paid_wei: 750000000000
+  aave_flashloan: REPAID_OK
+
+[PASS] test_aave_flashloan_unpaid_reverts_negative_control() (gas: 312715)
+Logs:
+  unpaid_negative_control: REVERTED_AS_EXPECTED
+
+[PASS] test_failed_attempt_reverts_and_rolls_back_cooldown() (gas: 1208515)
+Logs:
+  failed_attempt: REVERTED_NO_STATE
+
+[PASS] test_final_sequence_at_pin() (gas: 13443673)
+Logs:
+  fork block: 74774630
+  fork timestamp: 1798145301
+  clan7 treasury before: 14487500000000000
+  clan7 winnings before: 95109375000000
+  clan: 15
+    supply_before: 1
+    buy_cost_wei: 67500000000000
+    attempts_in_sim: 21
+    cycles: 16
+    gross_received_wei: 3737500000000000
+    win_call_gas: 1251377
+  clan: 16
+    supply_before: 2
+    buy_cost_wei: 270000000000000
+    attempts_in_sim: 13
+    cycles: 5
+    gross_received_wei: 2817500000000000
+    win_call_gas: 557370
+  clan: 13
+    supply_before: 1
+    buy_cost_wei: 67500000000000
+    attempts_in_sim: 15
+    cycles: 8
+    gross_received_wei: 1897500000000000
+    win_call_gas: 746640
+  clan: 11
+    supply_before: 4
+    buy_cost_wei: 1080000000000000
+    attempts_in_sim: 7
+    cycles: 1
+    gross_received_wei: 2357500000000000
+    win_call_gas: 305015
+  total_initial_share_cost_wei: 1485000000000000
+  total_gross_received_wei: 10810000000000000
+  net_profit_wei: 9325000000000000
+  total_sim_attempts: 56
+  clan7 treasury after: 3478448750000000
+  clan7 winnings after: 95109375000000
+
+[PASS] test_rng_prediction_matches_live_prevrandao() (gas: 2136367)
+Logs:
+  fork prevrandao: 0xe35595cb64ad22718a82f2fae635f79315a3de9da4ac2885afd1de1e636b4d77
+  fork ts: 1798145301
+  clan13 post-buy threshold pct: 6
+  chosen future ts: 1798145309
+  predicted r: 1
+  result: PREDICTED_WIN_MATCHED
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 29.64ms (48.17ms CPU time)
+
+Ran 1 test suite in 30.44ms (29.64ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+[dry-run] Simulated deploy_and_prepare (no broadcast, in-memory sender)
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  EX139-chain-id 8453
+  EX139-enemy-treasury-wei 14487500000000000
+  EX139-pct-15 1
+  EX139-pct-16 3
+  EX139-pct-13 6
+  EX139-pct-11 11
+  EX139-expected-net-profit-wei 9325000000000000
+  EX139-attack-contract 0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d
+  EX139-prepared-value-wei 1485000000000000
+DRY-RUN COMPLETE. No transaction broadcast.

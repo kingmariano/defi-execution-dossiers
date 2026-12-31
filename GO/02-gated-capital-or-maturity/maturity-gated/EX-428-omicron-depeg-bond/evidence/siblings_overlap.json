@@ -1,0 +1,53 @@
+{
+ "pocs_index_overlap": "pocs/INDEX.csv row 429 is EX-428 itself (Omicron, Arbitrum). Grep of all 435 rows and EX-01..EX-416 REPORT.md for 0xF4455Aa7, 0x490b7e95, 0x9EF8600b, 0x86b33533, Omicron returned no other dossier/report. No duplicate GO.",
+ "same_protocol_depositors_checked_fresh": [
+  {
+   "target": "Z2O MIM bond 0xF4455Aa7447Bc4aC127E3593eAAEfE109Ede6f1a",
+   "status": "ACTIVE reserveDepositor=true; terms bcv500,minPrice0,maxPayout128,fee0,maxDebt1e15,vesting432000; fresh totalDebt 279.1418835, currentDebt 272.3862622, lastDecay 1798666103, bondPrice 245, maxPayout 120.150559907 OMIC; competitor deposit at block 538164307 (174.941880436 MIM, payout 112.865729313 OMIC)",
+   "estimated_extractable": "part of optimized cycle: 2 MIM deposits yield 121.96+122.12 OMIC payout"
+  },
+  {
+   "target": "Z2O LP bond 0x490b7e951692A1e81017d9Cef82876d2894d7c49 (principle Sushi OMIC/MIM LP 0xCF4f...)",
+   "status": "ACTIVE liquidityDepositor=true; terms bcv30,minPrice0,maxPayout500,fee0,maxDebt1e16,vesting432000; fresh totalDebt 931.2560602, currentDebt 815.8234224, lastDecay 1798623010, bondPrice 126, maxPayout 469.33812464 OMIC; calculator 0x289B030a... gives valueOf full LP 21,460.885592844 OMIC nominal",
+   "estimated_extractable": "part of optimized cycle: 3 LP deposits yield 469.34+471.68+474.04 OMIC payout"
+  },
+  {
+   "target": "Old OmicronBondDepository 0x6185f3d36b3D0ED280094B3732542A1662dBFe97",
+   "status": "ACTIVE reserveDepositor=true (principle USDC 6dec) but DEAD: price=100, fee=10000 (100% payout), profit=value-payout-fee underflows -> deposit reverts; currentDebt 0",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0x32a715C09e1E3F6b810A16aDacCa0656DdffE97a",
+   "status": "ACTIVE liquidityDepositor=true (OMIC/MIM LP) but DEAD: price=100, fee=10000 -> underflow revert at price100; maxPayout 938.676 OMIC unusable",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0x073c1BF7b6cf1706b967899Df2C5055F03307CF7",
+   "status": "ACTIVE liquidityDepositor=true (OMIC/USDC LP) but UNPROFITABLE: minPrice300, price300, fee=10000; pays 1/3 nominal OMIC per LP value while Treasury 0x503E calculator values entire OMIC/USDC LP supply at only 14.451570710 OMIC nominal; deposit = huge loss",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0xD70301D4b0336361BB9385f1D54541d87D57B348",
+   "status": "ACTIVE liquidityDepositor=true (OMIC/USDC LP) but UNPROFITABLE same as 073c (price300, fee10000, 0xBe0b calculator; Treasury valueOf uses 0x503E 14.45 OMIC full LP)",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0x77A9EB2544435d80F2e0f43566e14E3Be192449B",
+   "status": "ACTIVE liquidityDepositor=true (OMIC/USDC LP) but UNPROFITABLE same as 073c; isLiquidityBond=false but Treasury.valueOf routes LP via 0x503E 14.45 OMIC full supply",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0x6F95C4b67430153d42836e63d3D73FE3F4fa8F33 (legacy MIM bond)",
+   "status": "DELISTED: isReserveDepositor=false; terms maxPayout=1000/fee0 but Treasury.deposit reverts Not approved",
+   "estimated_extractable": "$0"
+  },
+  {
+   "target": "Old 0xBE22F4c106C947655E23F7007b20E487cD6F5eC8 and 0x8dD7C4Be122B747e4b3448E3DbDD6011fD645744",
+   "status": "DELISTED: reserve=0,liquidity=0; not usable",
+   "estimated_extractable": "$0"
+  }
+ ],
+ "competition_evidence": "BondMIM event at block 538164307 tx 0xc9335a4767055d594101921a7cec9eda51b5bad439925983e11c7d08883368a2: 174.941880436 MIM deposit -> 112.865729313 OMIC payout (from 0x992999... smart account via multicall); OMIC/USDC pair USDC reserve fell 1,216.37 -> 1,200.07 between dossier pin and fresh pin. Active competitors already farming the same bonds.",
+ "other_chains": "OMIC token address has no code on Optimism/Base/BSC checks (evidence/siblings_extra.json); Ethereum/Polygon public RPC checks returned 403/401 (UNVERIFIED); dossier deployer scan found Arbitrum-only deployment. No cross-chain sibling found.",
+ "duplicate_overlap": "No prior EX report targets Omicron or these addresses; EX-428 unique."
+}

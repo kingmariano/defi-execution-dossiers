@@ -1,0 +1,99 @@
+Verified source contract: WINREscrow (compiler v0.8.28+commit.7893614a), retrieved via Etherscan v2 API chainid=42161 at 2026-12-30.
+Impl: 0x3a343bf868bebfde7fbeac8fda2e4dccef419dfe; live runtime codehash 0x119e01b57db4a5359797e096d50dac25dd8a1826a32d522d022bc88e9bc2d366 (code size 9611 B).
+
+function emergencyWithdraw(uint256 amount, uint256 epoch, bytes32[] calldata proof) external override nonReentrant {
+        if (amount == 0) revert ZeroAmount();
+        if (epoch > currentEpoch) revert InvalidEpoch();
+
+        bytes32 root = merkleRoots[epoch];
+        if (root == bytes32(0)) revert NoMerkleRoot();
+        if (emergencyWithdrawn[msg.sender][epoch]) revert AlreadyWithdrawn();
+
+        // forge-lint: disable-next-line(asm-keccak256)
+        bytes32 leaf = keccak256(bytes.concat(keccak256(abi.encode(msg.sender, amount, epoch))));
+
+        if (!MerkleProof.verify(proof, root, leaf)) revert InvalidProof();
+
+        emergencyWithdrawn[msg.sender][epoch] = true;
+
+        winr.safeTransfer(msg.sender, amount);
+
+        emit EmergencyWithdrawal(msg.sender, amount, epoch);
+    }
+
+
+Events:
+event Deposited(address indexed user, uint256 amount);
+event Settled(
+        uint256 indexed epoch, bytes32 merkleRoot, int256 toBankroll, uint256 toAdmin, uint256 totalWithdrawals
+    );
+event RevenueDistributed(uint256 amount, uint256 timestamp);
+event EmergencyWithdrawal(address indexed user, uint256 amount, uint256 indexed epoch);
+event ActionScheduled(bytes32 indexed actionId, uint256 readyAt);
+event ActionExecuted(bytes32 indexed actionId);
+event ActionCancelled(bytes32 indexed actionId);
+event SettlerUpdated(address indexed oldSettler, address indexed newSettler);
+event TimelockDelayUpdated(uint256 newDelay);
+event BankrollShareBpsSet(uint256 oldBps, uint256 newBps);
+event WithdrawalFailed(address indexed recipient, uint256 amount, uint256 indexed epoch);
+event WithdrawalCompleted(address indexed recipient, uint256 amount, uint256 indexed epoch);
+
+function settle(
+        bytes32 merkleRoot,
+        int256 toBankroll,
+        uint256 toAdmin,
+        address[] calldata recipients,
+        uint256[] calldata amounts
+    ) external override onlySettler whenNotPaused nonReentrant {
+        if (recipients.length != amounts.length) revert LengthMismatch();
+        if (recipients.length > MAX_RECIPIENTS) revert TooManyRecipients();
+
+        currentEpoch++;
+        uint256 epoch = currentEpoch;
+        merkleRoots[epoch] = merkleRoot;
+
+        if (toBankroll > 0) {
+            // forge-lint: disable-next-line(unsafe-typecast)
+            uint256 profit = uint256(toBankroll);
+            winr.safeIncreaseAllowance(address(bankroll), profit);
+            bankroll.receiveProfit(profit);
+        } else if (toBankroll < 0) {
+            if (toBankroll == type(int256).min) revert InvalidLossAmount();
+            // forge-lint: disable-next-line(unsafe-typecast)
+            uint256 loss = uint256(-toBankroll);
+            bankroll.coverLoss(loss);
+        }
+
+        pendingAdminEarmark += toAdmin;
+
+        uint256 totalWithdrawals;
+        uint256 len = recipients.length;
+        for (uint256 i = 0; i < len; ++i) {
+            if (amounts[i] == 0) revert ZeroAmount();
+
+            if (_tryTransfer(address(winr), recipients[i], amounts[i])) {
+                totalWithdrawals += amounts[i];
+                emit WithdrawalCompleted(recipients[i], amounts[i], epoch);
+            } else {
+                emit WithdrawalFailed(recipients[i], amounts[i], epoch);
+            }
+        }
+
+        emit Settled(epoch, merkleRoot, toBankroll, toAdmin, totalWithdrawals);
+    }
+
+function deposit(uint256 amount) external override whenNotPaused nonReentrant {
+        if (amount == 0) revert ZeroAmount();
+        winr.safeTransferFrom(msg.sender, address(this), amount);
+        emit Deposited(msg.sender, amount);
+    }
+
+function scheduleUpgrade(address newImplementation) external onlyOwner timelocked {
+        if (newImplementation == address(0)) revert ZeroAddress();
+        approvedUpgrades[newImplementation] = true;
+    }
+
+function _authorizeUpgrade(address newImplementation) internal override onlyOwner {
+        if (!approvedUpgrades[newImplementation]) revert UpgradeNotAuthorized();
+        approvedUpgrades[newImplementation] = false;
+    }

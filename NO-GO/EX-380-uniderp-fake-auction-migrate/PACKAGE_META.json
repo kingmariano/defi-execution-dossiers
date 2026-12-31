@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-380",
+  "protocol": "UniDerp",
+  "chain": "Unichain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -1.2458,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 1.2458,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Launcher live ETH balance 901,111,808 wei at fresh pin 67856398 vs deployFee 690,000,000,000,000 wei; fork-replayed current exploit gross 883,089,571 wei = floor(0.98*balance), net before gas -689,116,910,429 wei (-0.0006891169 ETH ≈ -$1.0958); all-in expected net -$1.2458. Max extractable now $0.",
+    "No launch fees accrued: launcher balance identical 901,111,808 wei from historical post-exploit block 64457530 to fresh pin 67856398 for 3,398,868 s (39.34 days). Break-even needs launcher balance >=0.0007120263 ETH; >=$5 net needs >=0.0039610298 ETH (~6 new launches at 0.00069 ETH); no permissionless way to manufacture launch fees.",
+    "Launcher-held tokens 30,000,000,000 e7ca (DONCCA) and 29,999,999,999.999999999955 c36f (mock AAAA/BBBB) have no observable DEX market (DexScreener pairs null); realizable value $0.",
+    "Four old launcher proxies holding total 0.00759 ETH are not extractable via this path: implementations lack migrate(address)/0xce5494bb and only expose role-gated withdrawETH(address) (admin Safe 0xb275...); Base zero code; no other vulnerable sibling.",
+    "Flashloan cannot repair negative EV: proceeds 883,089,571 wei cannot repay 690,000,000,000,000 wei deployFee (shortfall 689,116,910,429 wei) even at zero fee; capital $1.25 is dust under $500."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

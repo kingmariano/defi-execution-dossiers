@@ -1,0 +1,40 @@
+{
+ "chain": "ethereum",
+ "chainId": 1,
+ "contract": "0xA62142888ABa8370742bE823c1782D17A0389Da1",
+ "note": "Unsigned transaction templates for EX-14. Two separate transactions: (1) buyXaddr at T0; wait >=31 seconds / at least 2-3 blocks; (2) withdraw after round expiry. No sender/nonce/signature included; sign locally. NEVER broadcast from a key in a file.",
+ "transactions": [
+  {
+   "step": 1,
+   "action": "buyXaddr",
+   "to": "0xA62142888ABa8370742bE823c1782D17A0389Da1",
+   "function": "buyXaddr(address,uint256)",
+   "selector": "0x98a0871d",
+   "args": [
+    0,
+    1
+   ],
+   "value_wei": "80000000000000",
+   "value_eth": "0.00008",
+   "data": "0x98a0871d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "gas_estimate": "~250000-350000",
+   "precondition": "round 174 expired (plyr=0, block.timestamp > end=1797864707)",
+   "requires": "buy price iWantXKeys(1e18) <= 0.00008 ETH; current value 75000000000000 wei"
+  },
+  {
+   "step": 2,
+   "action": "withdraw",
+   "to": "0xA62142888ABa8370742bE823c1782D17A0389Da1",
+   "function": "withdraw()",
+   "selector": "0x3ccfd60b",
+   "args": [],
+   "value_wei": "0",
+   "data": "0x3ccfd60b",
+   "gas_estimate": "~450000-550000",
+   "precondition": "block.timestamp > round[174].end after step 1; no competing buy became leader",
+   "expected_gain_wei": "971682747664109",
+   "expected_net_after_gas_usd": "1.34",
+   "warning": "NO-GO: expected net < $5; 2-block exclusion cost at current basefee is ~$14.22"
+  }
+ ]
+}

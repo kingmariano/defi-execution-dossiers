@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-334",
+  "protocol": "Helio",
+  "chain": "Solana",
+  "fresh_slot": 487659341,
+  "fresh_block_time": 1798604559,
+  "fresh_iso": "2026-12-30T04:22:39+00:00",
+  "programs": {
+    "P1": {
+      "program": "ENicYBBNZQ91toN7ggmTxnDGZW14uv9UkumN7XBGeYJ4",
+      "program_account_slot": 487659342,
+      "program_owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "program_executable": true,
+      "program_data_len": 36,
+      "programdata_from_program_account": "Hzfe2FnvTqSDbGDaVco4xETgSsjxD5EeUCn3e7hss8Tk",
+      "programdata_matches_dossier": true,
+      "programdata_owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "programdata_len": 1016829,
+      "last_deploy_slot": 272937680,
+      "upgrade_authority_option": 1,
+      "upgrade_authority": "4tgC8LDoaFydDjA8WYxgufF5xdJAcgnAgbVyX3HY8JxQ",
+      "elf_len": 1016784,
+      "elf_sha256": "702a610fd556c87e1815ac8c7147e26ecff65581448d18a6a806b952903d3863"
+    },
+    "P2": {
+      "program": "3KPRuKWxV6PtneZXbokMBwdF4T9brCFx7FcmKJ2tPqqt",
+      "program_account_slot": 487659343,
+      "program_owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "program_executable": true,
+      "program_data_len": 36,
+      "programdata_from_program_account": "CKnnaxYJkzKYErdicN4vVgVSfDwrkEHkZUsRWXHK8P5v",
+      "programdata_matches_dossier": true,
+      "programdata_owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "programdata_len": 999181,
+      "last_deploy_slot": 166643546,
+      "upgrade_authority_option": 1,
+      "upgrade_authority": "GFWcBy8Uv6jt9bC3vzd69r2euMXw1T1WyA4k5pAnbWeV",
+      "elf_len": 999136,
+      "elf_sha256": "6ce54c61343457b60da6922b1970777e84850ac0ca8b4a240593d868202a5857"
+    }
+  },
+  "payment_account": {
+    "address": "EwHKf84aPb7xQzgLPq4ZXyZG8JjmBgup6yJ1MzQ5ocB3",
+    "amount_raw": 4500000000,
+    "amount_usdc": 4500.0,
+    "withdrawal_raw": 0,
+    "start_at": 1710348015,
+    "end_at": 1733676015,
+    "expired": true,
+    "recipient": "DyhwMPB6pi1br7XAoio5xJS56DPLXG5BfE8G8n3aw6w5",
+    "sender": "5EMr9jqZ4f7v4o3ekv2F7HLRxKSaqyimkKULQdxj1dtt",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "payment_token_balance_raw": 4500000000,
+    "payment_token_balance_usdc": 4500.0,
+    "recipient_owner": "11111111111111111111111111111111",
+    "recipient_system_account": true
+  },
+  "fee_math": {
+    "base_fee_35_bps_of_stream": 15.75,
+    "recipient_at_0bps": 4500.0,
+    "recipient_at_35bps": 4484.25,
+    "fee_saved_by_recipient_only_usdc": 15.75,
+    "dossier_p1_usdc_escrow": 57832.132166,
+    "dossier_p1_intended_fee_35bps_usdc": 202.41246258100003,
+    "dossier_p1_sol_excess": 16.438436913,
+    "dossier_p1_intended_fee_35bps_sol": 0.0575345291955,
+    "attacker_extractable_usd": 0
+  },
+  "simulation_results": {
+    "p1_withdraw_baseFee_0_recipient_signer": {
+      "error": null,
+      "amount_logs": [
+        "Program log: Amount to withdraw 4500000000, fee 0, total: 4500000000"
+      ]
+    },
+    "p1_withdraw_baseFee_35_recipient_signer": {
+      "error": null,
+      "amount_logs": [
+        "Program log: Amount to withdraw 4484250000, fee 15750000, total: 4500000000"
+      ]
+    },
+    "p1_withdraw_baseFee_0_attacker_signer_negative_control": {
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 6015
+          }
+        ]
+      },
+      "amount_logs": [
+        "Program log: AnchorError thrown in programs/helio-protocol/src/instructions/withdraw.rs:15. Error Code: UnauthorizedSigner. Error Number: 6015. Error Message: Signer not authorized to perform operation.."
+      ]
+    },
+    "p1_withdraw_baseFee_10000_recipient_signer_upper_bound_control": {
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 6014
+          }
+        ]
+      },
+      "amount_logs": [
+        "Program log: AnchorError thrown in programs/helio-protocol/src/instructions/withdraw.rs:27. Error Code: InvalidFee. Error Number: 6014. Error Message: Invalid fee, 100 percent or larger.."
+      ]
+    }
+  },
+  "flashloan": {
+    "required_asset": "none (withdraw takes no caller input; signer must equal stored recipient)",
+    "atomic_flashloan_feasible": false,
+    "reason": "ed25519 signer gate on stored recipient; no P1 instruction accepts flashloan/lender accounts; IDL has 13 fixed accounts for withdraw; non-recipient signer simulation returns UnauthorizedSigner 6015",
+    "acquisition_only": false,
+    "lp_receipt_pt": false,
+    "collateralized_loop": false,
+    "cross_chain_non_atomic": false
+  },
+  "verdict_numbers": {
+    "verdict": "NO-GO",
+    "category": "no_go",
+    "expected_profit_now_usd": 0,
+    "max_profit_usd": 0,
+    "min_capital_usd": 0.01,
+    "flashloan_feasible": false,
+    "flashloan_fee_usd": 0,
+    "loopable": false,
+    "loops": 0,
+    "maturity_days": 0
+  }
+}

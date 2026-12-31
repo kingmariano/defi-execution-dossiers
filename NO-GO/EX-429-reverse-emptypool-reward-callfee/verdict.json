@@ -1,0 +1,126 @@
+{
+  "ex_id": "EX-429",
+  "protocol": "Reverse",
+  "chain": "Harmony",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": false,
+  "pinned_block": 93624315,
+  "state_checked_at": "2026-09-10T14:41:43Z",
+  "min_capital_usd": 4.2e-05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (exploit needs 0 principal and is EOA-direct earn(); gas 0.064579 ONE = $0.0000418 at true ONE $0.00064727; no Harmony lender needed; chain permanently halted at block 93624315)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.064284,
+  "maturity_days": 0,
+  "maturity_date": "none (Harmony L1 permanently halted at block 93624315; requires chain resume/fork)",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "None executable: Harmony shard-0 L1 ceased block production 2026-09-10T14:41:43Z at block 93624315; ONE snapshotted and reissued as ERC-20 on Ethereum, but Harmony-network bridge/CEX deposits are closed (Binance.US permanent closure) and contract-held T2/WONE/UST positions cannot migrate. No ETH->Harmony gas route exists.",
+  "bridge_route_chain_to_eth": "None: no block production means no tx can transfer WONE/UST out; contract liquidity stranded; realizable value $0. ONE ERC-20 on Ethereum migration covers snapshotted self-custody balances, not contract pools. Fallback none.",
+  "private_mempool": "Harmony had no Flashbots-style private mempool/relay; historical submission only to validator RPCs (api.harmony.one, s0.t.hmny.io). No private route exists or helps now because the chain is permanently halted (head 93624315, block 93624316 null). Pre-halt copycat could call earn() first and take callFee; helper dump is owner-restricted/atomic. Copycat loss bound was gas ~$0.00004.",
+  "siblings": [
+    "Reverse primary Harmony (59 official contracts) incl. CoffinMakerV2 first deployment 0xeea718\u2026 and all vault/pool contracts: same permanently halted Harmony chain at block 93624315; realizable now $0; historical max for primary $0.0643 gross.",
+    "Arbitrum sibling (live block 538206031): RVRSToken 0x6b50fBE8852E19799563d9EaD550EA44Cb9B7975 (4,630 B, keccak 0x7a35c761\u20265267, supply 9,489,677.032 RVRS), RewardClaim 0x33A4951Cb21f12ea4204EB1ed8AcE6429056162F (3,582 B, keccak 0xa6a6cbbd\u2026d914, RVRS balance 866,200e6 raw, underfunded; sends only to _user), RVRSBond 0xF86Ca8a05C832bDD3aB0cf1dD2EdC07E7b4dc23c (2,685 B, keccak 0x79b70dfd\u202645a7, holds 0.975758 USDC.e) \u2014 no ReverseVault/CoffinMaker; no same uncapped-harvest caller-fee path.",
+    "DefiLlama protocol reverse chains = ['Harmony'] only; no other chain deployment found.",
+    "Duplicate/overlap check: only EX-429 in pocs/INDEX.csv (436 lines) and no prior EX-01..EX-416 report mentions 0xa385399b/0x9a50fbc4/ReverseVault/CoffinMaker; no overlap; known prior overlaps unrelated.",
+    "Alternate same-root pool1 empty-pool bug on primary CoffinMakerV2: still capped by T2/WONE 98.064 WONE + T2/UST 1.3849 UST pools = ~$0.0644 gross true value; $0 now (halted)."
+  ],
+  "blockers": [
+    "DECISIVE: Harmony shard-0 L1 permanently halted at final block 93624315 (hash 0xfe561c86\u20267c90, 2026-09-10T14:41:43Z); api.harmony.one, rpc.s0.t.hmny.io and harmony-0.drpc.org all return head 0x59497fb; block 93624316 returns null; net_peerCount=1; web/sunset sources confirm chain ceased and ONE migrated to ERC-20 on Ethereum. No tx can be mined; realizable value now $0; requires chain resume/fork (none planned).",
+    "Dossier valuation error 277.5x: true historical gross is $0.064326 not $17.84. Dossier assumed Harmony bridged 1USDC=$1 from WONE/1USDC pair (0.179626 1USDC per WONE); WONE market price at final block timestamp is $0.0006472708969276761 (DefiLlama historical; CoinGecko 2026-09-10 close $0.0006455836), implying 1USDC=$0.0036034 (depegged) and 1.344599 WONE from UST swap. True gross 98.0358 WONE*$0.00064727 + 1.3446 WONE*$0.00064727 = $0.064326; gas 645,790*100 gwei=0.064579 ONE=$0.0000418; net $0.064284.",
+    "True historical value <$5 by ~78x even if chain were live; max exit is capped by dead pools (98.064115 WONE + 1.384891 UST reserves); no loop/stream reaching $5 and no live bridge/exit; liquidity is frozen/stranded and cannot migrate.",
+    "Dossier UST/WONE pair address 0x4dab\u2026 has no code (size 0); official Reverse map pair 0x61356c852632813f3d71d57559b06cdff70e538b has 68,380.5266 UST / 66,693.9326 WONE (0.97533 WONE/UST). Dossier ratio close but address wrong; not used in PoC. PoC gas 645,790 matches; IIS 647,810 test/639,944 exploit slice.",
+    "What would change verdict: only an official resumed/forked Harmony chain with this state (still <$0.07 => still NO-GO on economics), or a deep real exit for T2 making value >=$5 (no such market exists)."
+  ],
+  "risks": [
+    {
+      "risk": "Chain permanent halt: no block production since 2026-09-10T14:41:43Z; no tx can be mined",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not broadcast; NO-GO. Only an official chain resume/fork plus a real exit market would change verdict"
+    },
+    {
+      "risk": "Smart contract: bytecode/upgrade/pause/hidden guard blocks earn()",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live codehash matches dossier at final block; paused=false; eth_call earn() from EOA succeeds, from contract reverts contract-not-allowed; no proxy/upgrade on target; moot on halted chain"
+    },
+    {
+      "risk": "Market/exit: depegged 1USDC and tiny T2/WONE+UST pools; no live exit after halt",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Re-priced with true WONE $0.00064727; max gross $0.0643; realizable now $0; do not execute"
+    },
+    {
+      "risk": "Execution/RPC: all Harmony endpoints frozen; no nonce progression; broadcast cannot land",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Two RPCs confirm head 93624315; block 93624316 null; run.sh --broadcast aborts exit 10; dry-run only for audit"
+    },
+    {
+      "risk": "MEV/copycat: public EOA earn() race; no private relay on Harmony",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Historical only; loss bound gas ~$0.000042; owner-restricted dumper protects post-earn T2; moot now"
+    },
+    {
+      "risk": "Bridge/funding: contract positions excluded from ONE ERC-20 migration; Harmony-network CEX/bridge deposits closed",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No route exists; do not attempt; realizable $0"
+    },
+    {
+      "risk": "Regulatory/legal: Harmony sunset/migration deadlines, KYC/AML on any CEX route",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No execution attempted; no securities claim; value dust"
+    },
+    {
+      "risk": "Counterparty/admin: Reverse deployer owns 99.03% T2/WONE LP and protocol contracts",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No unprivileged admin path found; protocol-owned LP is victim; chain halted makes state frozen"
+    },
+    {
+      "risk": "Token behavior: T2/UST/WONE standard ERC20 but UST/T2 pair fee/order assumptions; tiny rounding",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork test exact match with pair order and 0.3% JewelPair formula; already dust value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/ReversePoC_fork_test.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/arbitrum_siblings_live.json",
+    "evidence/arbitrum_siblings_live.py",
+    "evidence/broadcast_abort.log",
+    "evidence/broadcast_dry_run.log",
+    "evidence/broadcast_status.log",
+    "evidence/coingecko_one_history_2026-09-10.json",
+    "evidence/defillama_reverse_protocol.json",
+    "evidence/defillama_wone_historical_1789051303.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/duplicate_overlap_check.md",
+    "evidence/economics_calc.json",
+    "evidence/economics_calc.py",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/fork_test_final_block.log",
+    "evidence/live_checks.py",
+    "evidence/live_state_harmony_decoded.json",
+    "evidence/live_state_harmony_raw.json",
+    "evidence/shutdown_evidence.json",
+    "evidence/shutdown_page_extract.txt",
+    "verdict.json"
+  ]
+}

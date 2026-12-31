@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-158",
+  "protocol": "Vingt.io (ExchangeIssuanceZeroEx + 0x AllowanceHolder residual drain)",
+  "chain": "Arbitrum One (42161) / BNB Chain (56)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.0748,
+  "max_profit_usd": 2.7474,
+  "min_capital_usd": 0.6034,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic threshold: live gross extractable $2.7474 (Arb $0.2480 + BSC $2.4994) and all-in net $2.0748 (on-chain before CEX fees ~$2.53) are both below the $5 GO floor.",
+    "Residual balances are finite one-shot dust: Arbitrum USDC 221492 units/WBTC 28 sat/ARB 0.12275 and BSC ~$2.4994; after drain router balances <=20 wei, no loop; max extractable capped at router balances.",
+    "Old BSC router $6.7094 sibling is non-realizable: legacy 0x ExchangeProxy returns address(0) implementations for transformERC20/sellToUniswap/sellToPancakeSwap/multicall/bootstrap/migrate and direct call reverts; onlyOwner withdrawTokens unavailable.",
+    "Flashloan not needed and cannot increase value: component dust <$0.001, Aave V3/Balancer V2 liquidity live (5 bps/0%) but 1-wei components leak to router in redemption and flashloan gas/fee exceeds dust cost; working capital ~$0.25 on-chain.",
+    "Workable path requires 1 wei of each SetToken component externally sourced (WBTC dust ~$0.000484, USDC etc negligible) plus helper deploy/approvals; dossier gas estimate (<$0.10) understated measured 2.35M Arb + 5.18M BSC gas (~$0.19) and CEX exit fees (~$0.46) making net $2.0748."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

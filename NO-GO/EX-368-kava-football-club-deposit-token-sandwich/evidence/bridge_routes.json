@@ -1,0 +1,45 @@
+{
+  "generated": "2026-12-30",
+  "pinned_kava_block": 24179200,
+  "eth_to_kava_usdt": {
+    "protocol": "Stargate Finance V2 (LayerZero V2 OFT/Pool) native USDT",
+    "ethereum_pool": "0x933597a323Eb81cAe705C5bC29985172fd5A3973",
+    "ethereum_pool_code_size": 23741,
+    "ethereum_pool_usdt_balance_raw6": 2540581802160,
+    "kava_pool": "0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b",
+    "kava_pool_code_size": 23741,
+    "kava_pool_token": "0x919c1c267bc06a7039e03fcc2ef738525769109c",
+    "kava_pool_usdt_balance_raw6": 147077042002,
+    "endpoint_ids": {
+      "ethereum": 30101,
+      "kava": 30177
+    },
+    "fee": "Stargate pool fee + LayerZero messaging fee; exact live quote not captured (UNVERIFIED). Typical dollar amounts for $100-$500: <$1-$2; gas paid in ETH on Ethereum and KAVA on Kava. Route docs list Kava USDT asset and pool 0x41A5b047..., code/token/balance verified live at Kava chain.",
+    "time": "1-5 minutes finality (LayerZero DVN); need KAVA for destination gas unless native gas option/swap prepared.",
+    "minimum": "UNVERIFIED; small bridge amounts generally allowed; 0.5-1 USDT test recommended.",
+    "fallbacks": [
+      "Axelar Satellite -> axlUSDT Kava 0x7f5373AE26c3E8FfC4c77b7255DF7eC1A9aF52a6 then swap to native USDT",
+      "Squidrouter (Kava EVM squidRouter 0xEa749Fd6bA492dbc14c24FE8A3d08769229b896c) cross-chain swap ETH->USDT/KAVA",
+      "Celer cBridge: API returned {\"err\":{\"code\":500,\"msg\":\"chain forbidden\"}} on 2026-12-30 -> not usable as live route",
+      "CEX fallback: buy/withdraw KAVA or USDT to Kava EVM/CEX (KYC; counterparty)."
+    ]
+  },
+  "kava_to_eth_usdt": {
+    "protocol": "Stargate Finance V2 Kava USDT pool 0x41A5b047... -> Ethereum USDT pool 0x933597a3... (or early USDT/USDC swap on Kava)",
+    "fee": "same Stargate/LayerZero fee; exact quote UNVERIFIED; Kava gas ~1 gwei*~1m gas = 0.001 KAVA ~= $0.000027",
+    "time": "1-5 minutes; failover if LayerZero DVN stalls: wait/retry or use CEX.",
+    "fallbacks": [
+      "Axelar axlUSDT route",
+      "Squidrouter",
+      "CEX withdrawal to Ethereum (KYC)"
+    ]
+  },
+  "gas_token_acquisition": {
+    "kava_native": "KAVA (Kava EVM gas token; 18 decimals native; WKAVA 0xc86c7C0eFbd6A49B35E8714C5f59D99De09A225b with deposit()/withdraw(uint256) selectors 0xd0e30db0/0x2e1a7d4d)",
+    "route": "Bridge USDT via Stargate to Kava USDT, then swap ~0.2-0.5 USDT -> WKAVA on Equilibre USDT/WKAVA pair 0xbe87f2e81aa16238445651fabf62ae097498c200 (reserves at pin: 154.358014 USDT / 5,755.460409 WKAVA; router 0xA7544C409d772944017BB95B99484B6E0d7B6388) then WKAVA.withdraw(amount) to native KAVA. Or Squidrouter cross-chain swap directly to KAVA.",
+    "gas_price_wei_at_pin": 1000000000,
+    "kava_price_usd": "0.026976942803673624 (DefiLlama coingecko:kava at 2026-12-30)",
+    "gas_cost_usd_estimate": "~0.001-0.002 KAVA per 1-2m gas = $0.00003-$0.00005; negligible"
+  },
+  "net_repatriated_note": "Conditional sandwich profit is USDT on Kava; repatriation via Stargate costs <$1-$2 fixed on $60-$67 conditional profit, so net conditional remains >$55; but expected now=$0 because victim trigger is absent."
+}

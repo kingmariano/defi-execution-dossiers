@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-271",
+  "protocol": "BOT Oracle",
+  "chain": "BOT Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.2072,
+  "min_capital_usd": 0.41,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Local gross is fixed 5 stale Pending requests x 0.018 BOT = 0.09 BOT escrow; attacker 90% = 0.081 BOT = $0.2740 gross at $3.38283/BOT. Strict all-in 8 EOA tx gas 1,106,250 x 20 gwei = 0.022125 BOT ($0.0748) leaves 0.058875 BOT = $0.1992 local net (BDEX 0.081 WBOT->USDT 282,056 raw = $0.282056 minus gas = $0.2072) — ~24x below $5.",
+    "ETH treasury realizable is $0.00: official BOT Chain bridge live getMinAmountUsd=10, getMinFee=1 USDT; outbound transfer must be >10 USDT with 0.1% min 1 USDT fee; 0.081 BOT is ~0.282 USDT, 35x below minimum and fee >3.5x gross; no economic CEX/bridge fallback.",
+    "Finite one-shot escrow, not loopable: nextRequestId=147 unchanged over 239,133 blocks / 2.08 days since dossier pin 35244394; only 5 stale requests 101-105; no new requests/recurring stream; 1h unbonding only for stake recovery (not >24h, not maturity_gated).",
+    "Atomic flashloan impossible for native BOT / 3600s-locked stake: no native BOT lender; all canonical lender addresses 0 code on BOT Chain; BDEX WBOT flash swap 0.3% needs 0.1003 WBOT repayment but same-tx fee is 0.081 BOT and stake locked 1h; capital dust 0.122125 BOT ($0.41 local; ~$10.05 from ETH due 10 USDT bridge min) so flashloan unnecessary anyway. To flip to >=$5 net would need ~1.667 BOT stale escrow (~18.5x current 0.09) or BOT ~$63/BOT."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

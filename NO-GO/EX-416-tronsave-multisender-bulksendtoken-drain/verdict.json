@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-416",
+  "protocol": "TRONSAVE",
+  "chain": "Tron",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 89310946,
+  "state_checked_at": "2026-12-30T05:19:33Z",
+  "min_capital_usd": 4.48,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: principal 0 USDT; only ~11.56 TRX TronSave energy rental + bandwidth/activation ~$3.48 on-chain, ~$4.48 all-in, within $500; TRON TVM has no Aave/Morpho/Euler/Balancer; SunSwap V2 pair TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ can flash-swap but borrowing 3 USDT adds 9,028 raw fee = $0.009 and extra energy, no benefit)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -1.5,
+  "max_profit_usd": 2.997,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH/USDT on Ethereum -> CEX (Binance/OKX/Bitget/Kraken) withdraw native TRX on TRON to T address (~5-30 min, KYC; live fee/min UNVERIFIED, typical ~1 TRX fee + ~10 TRX min); fallback ETH->USDT ERC20 -> NEAR Intents/Layerswap/SimpleSwap/Symbiosis/SunX USDT to Tron (~41s-3min, ~0.01-0.15% + Tron source energy 64,285-130,285 = 6.43-13.03 TRX burn or 4.18-8.47 TRX at live TronSave 65 SUN) -> SunSwap V2 pair TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ/router TKzxdSv2FZKQrEqkKVgp5DcwEXBEKMg2Ax swap USDT->TRX (0.3%); BTTC Bridge discontinued (official notice, live app.bt.io JS); fixed fees >=~$1.9 dwarf $2.997 gross.",
+  "bridge_route_chain_to_eth": "Drained 3 USDT on Tron: (a) SunSwap V2 TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ swap 3 USDT -> 10.460192 WTRX (~$2.9886 live, 0.3% + negligible impact) then CEX/NEAR Intents/Layerswap/SimpleSwap TRX->ETH (~$1.9-3.8 fixed source gas + bridge/CEX fee); (b) direct 3 USDT TRC20 transfer to CEX deposit (64,285 energy if deposit holds USDT = 4.178525 TRX/$1.194 at 65 SUN, 130,285 if empty = 8.468525 TRX/$2.420; CEX withdrawal fee/min UNVERIFIED, likely min >=10 USDT); (c) contract bridges Symbiosis/NEAR/Legacy Mesh source gas 36-42 TRX ($10-12) + 0.03-0.15% fee, not economic; routecompare live $1,000 quotes Across 0.01% $0.13/10s, Symbiosis 0.15% $1.46/49s (small-amount quote UNVERIFIED); BTTC discontinued. Net negative after live TronSave energy; max on-Tron $2.9886 before fixed exit cost.",
+  "private_mempool": "Tron has no private mempool/Flashbots-style relay. Submit the single atomic TriggerSmartContract transaction directly to a trusted full node/SR HTTP endpoint with fresh ref block and tight expiration after immediate preflight. Copycat can see calldata and race with a different fresh bytes32 uniqueId to drain the 3 USDT first; our tx then reverts (insufficient balance after zero transferFrom), losing only reverted-call energy (~120,733 energy = ~$2.2-3.4) and no principal; tiny prize limits competition but not the race.",
+  "siblings": [
+    "Other 11 TRONSAVE deployer-created contracts on Tron (TFsHUj..., THKmzy..., TYLUEy..., TEbcq..., TNMdt..., TXNWK..., TYyaz..., TTGS..., TXEte..., TSbK9..., TGVxu...): fresh balances 0 USDT / 0 TRX each, distinct code hashes, no value.",
+    "179 Tronscan contracts named MultiSender/Multisender/etc.: eth_getCode all 179, zero fetch errors; only TVy3BzRk9o5J1oTNewbdz4ne9ZCeBsopJC matches target runtime sha256 2c118dab...; other different-code multisenders (e.g. TDk3... 3,580 TRX, TLCjZ... 998 TRX) not proven extractable by this bug.",
+    "TRONSAVE on other chains: DefiLlama id 5864 chains only Tron; GitHub org docs/sdk/mcp/node only, no contract deployments; no cross-chain sibling.",
+    "Target TRC10 spam assets (13 asset IDs 1004990-1005207: Pay.bi, HX28com, BestAdsCoin etc.): no price/exit in Tronscan overview ($0 realizable), omitted by dossier.",
+    "Duplicate/overlap check: pocs/INDEX.csv only EX-416 for TRONSAVE/TVy3; no prior EX-01..EX-223 report overlaps; EX-400/401 vs EX-51 (Fan/HyperEVM) and EX-371 vs EX-150 (Poolz/BSC) are unrelated families, not duplicates.",
+    "Residual sibling gap UNVERIFIED: Tronscan does not expose bytecode-hash search, so identical-bytecode clones under unrelated names are not exhaustively excluded."
+  ],
+  "blockers": [
+    "Maximum gross extraction is 3,000,000 raw USDT = 3.0 USDT x live $0.999 = $2.997 at pinned block 89310946 (code sha256 2c118dab... unchanged, simulation confirmed Transfer(MultiSender->attacker,3000000)); $2.997 < $5 GO floor even with zero gas/energy/bridge/exit cost.",
+    "Live energy exceeds gross: triggerconstantcontract energy_used=177,885 (includes penalty 118,391); TronSave live 900s quote 65 SUN/energy = 11.562525 TRX = $3.3036 -> net -$0.3066 before exit; burn at getEnergyFee=100 SUN/energy = 17.7885 TRX = $5.0824 -> net -$2.086. Dossier 15-18 SUN market claim unverified/likely wrong; even 18 SUN net $2.082 < $5.",
+    "One-shot finite balance: successful bulksendToken([0,3_000_000]) sets contract balance to 0; replay same uniqueId guard-skipped; new uniqueId reverts insufficient balance; loops=0, no time-accruing stream, cumulative net never reaches $5.",
+    "All-in net negative: live TronSave exploit energy 11.562525 TRX + exit plain USDT transfer 64,285 energy=4.178525 TRX -> total $4.4974 vs $2.997 gross => -$1.5004 before any CEX/bridge fee; max on-Tron after SunSwap 0.3% = $2.9886 < $5.",
+    "No economic cross-chain exit: BTTC Bridge officially discontinued (live JS notice); CEX/bridge/NEAR Intents/Layerswap/SimpleSwap fixed costs >=~$1-3.8, contract bridge source gas 36-42 TRX ($10-12); 3 USDT below sane exit size; live small-amount quote UNVERIFIED.",
+    "Raceable with no private mempool on Tron; copycat can sweep 3 USDT first; example attacker T9y... is unactivated and needs an active funded account; contract balance can change with active bulk-send usage."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hidden guard/upgrade or bytecode change blocks path",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fresh eth_getCode len 3,481 / sha256 2c118dab... checked; no proxy/admin/withdraw functions; constant-call simulation confirms drain; broadcast script aborts on any code change"
+    },
+    {
+      "risk": "Market/exit: USDT depeg/slippage; 3 USDT below CEX/bridge minimum; fixed exit fees exceed value",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live SunSwap V2 reserves 152.3M WTRX / 43.5M USDT and getReserves/getAmountsOut 10.460192 WTRX verified; price $0.999; economics remains negative so do not execute"
+    },
+    {
+      "risk": "Execution: dynamic energy penalty/energy cost exceeds measurement; bandwidth exhaustion; fee_limit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live triggerconstantcontract energy_used=177,885 incl penalty 118,391; TronSave quote 11.562525 TRX; fee_limit 30 TRX covers protocol max factor; preflight recomputes and aborts on mismatch"
+    },
+    {
+      "risk": "Private mempool absent: copycat races with fresh uniqueId and drains 3 USDT first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Single atomic tx to trusted full node/SR with fresh preflight; copycat win causes revert after zero transferFrom at energy_used 120,733 (~$2.2-3.4) and no principal loss"
+    },
+    {
+      "risk": "Bridge/funding: BTTC discontinued; CEX/bridge delay, freeze, minimum/fee; live small-amount quote unavailable",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "CEX TRX withdrawal or NEAR Intents/Layerswap/SimpleSwap/Symbiosis fallback; verify live quote and keep float small; fixed costs already exceed $2.997 gross"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML/sanctions/region restriction; token classification",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use compliant KYC venue, screen addresses, document on-chain tx; value tiny; no securities claim"
+    },
+    {
+      "risk": "Counterparty/admin: TRONSAVE/team or any caller sweeps 3 USDT via same bug; balance changes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No admin withdraw function but anyone can call bulksendToken; preflight requires exact balance 3,000,000 raw and aborts if changed; state stable ~6h at pin; execute promptly or skip"
+    },
+    {
+      "risk": "Token/exit: USDT TRC20 return/blacklist behavior; contract ignores transfer return value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard USDT TRC20 reverts on insufficient balance (over_balance_3000001 control reverts); constant simulation log check; USDT not malicious"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tronsave_drain.py",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/accounts_fresh.json",
+    "evidence/all_deployer_contract_balances_fresh.json",
+    "evidence/bridge_route_pages_fresh.json",
+    "evidence/bridge_routes.md",
+    "evidence/broadcast_dry_run_output.json",
+    "evidence/bttc_bridge_discontinued_evidence.json",
+    "evidence/chain_parameters_fresh.json",
+    "evidence/code_hash_fresh.json",
+    "evidence/deployer_contracts_codehash_fresh.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/duplicate_overlap_check.md",
+    "evidence/economics_calc.json",
+    "evidence/exit_liquidity_sunswap_fresh.json",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/live_checks.py",
+    "evidence/live_checks_meta.json",
+    "evidence/multisender_trc10_balances.json",
+    "evidence/negative_controls_fresh.json",
+    "evidence/pin_block_raw.json",
+    "evidence/plain_usdt_transfer_energy_fresh.json",
+    "evidence/poc_simulation_fresh.json",
+    "evidence/poc_simulation_fresh_raw.json",
+    "evidence/prices_fresh.json",
+    "evidence/recent_incoming_trc20_history.json",
+    "evidence/sibling_scan_named_multisender.json",
+    "evidence/tronsave_energy_quote_fresh.json",
+    "evidence/tronscan_token_overview.json",
+    "evidence/usdt_balances_fresh.json",
+    "verdict.json"
+  ]
+}

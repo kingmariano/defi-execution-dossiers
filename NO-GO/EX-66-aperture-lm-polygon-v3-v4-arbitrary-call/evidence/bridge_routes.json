@@ -1,0 +1,38 @@
+{
+ "treasury_chain": "Ethereum mainnet (chain id 1)",
+ "eth_to_polygon_route": {
+  "primary": "Across V3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096. Deposit native ETH; receive WETH (Polygon 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619).",
+  "live_quote_0.005_ETH": {
+   "fee_wei": "3310580411015",
+   "fee_usd": 0.0049,
+   "estimated_fill_sec": 2,
+   "output_wei": "4996689419588985"
+  },
+  "gas_token_acquisition": "Across delivers WETH, not POL. Swap a small WETH slice -> WMATIC via QuickSwap router 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff (path WETH 0x7ceB... -> WMATIC 0x0d50...) and call WMATIC.withdraw to receive native POL for gas; or use a CEX/on-ramp to fund POL directly.",
+  "fallbacks": [
+   "CEX withdrawal of POL to Polygon (KYC/fee)",
+   "Polygon PoS bridge (deposit ETH/USDC, slower bridge exit ~30 min-3h)",
+   "Stargate/LayerZero"
+  ]
+ },
+ "polygon_to_eth_route": {
+  "primary": "After exploit attacker holds WETH (Polygon 0x7ceB...). Bridge WETH Polygon -> Ethereum via Across SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; or unwrap WETH? WETH on Polygon is wrapped ETH; Across output on Ethereum is WETH.",
+  "live_quote_at_profit_size": {
+   "amount_weth": "1519704211007200",
+   "fee_wei": "10090137513547",
+   "fee_usd": 0.014927,
+   "output_weth": "1509614073493653",
+   "output_usd": 2.2334,
+   "estimated_fill_sec": 6,
+   "isAmountTooLow": false
+  },
+  "net_after_bridge": "$2.2483 gross - $0.0133 gas - $0.0149 Across fee \u2248 $2.220; still < $5 and doesn't change NO-GO.",
+  "fallbacks": [
+   "Hold WETH on Polygon",
+   "CEX deposit/withdraw WETH (KYC/fee)",
+   "Polygon PoS bridge WETH withdrawal (~30 min-3h, no relayer fee)",
+   "Swap WETH->USDC via QuickSwap and bridge CCTP/Across"
+  ]
+ },
+ "gas_token_note": "Gas is paid in POL on Polygon. At 275 gwei and $0.05556/POL, 871,193 gas costs 0.239578075 POL = $0.01331, deducted from expected net."
+}

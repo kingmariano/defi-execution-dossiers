@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-176",
+  "protocol": "SynthEx (EscrowedSYX)",
+  "chain": "Arbitrum One (chain id 42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.0044,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.5,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No realizable exit: SYX has zero DEX pairs on Uniswap V3 (100/500/3000/10000), Uniswap V2, SushiSwap V2 and Camelot V2; Dexscreener pairs=null; GeckoTerminal 404; EscrowedSYX holds 10,000,000 SYX = 100% of total supply. Realizable USD value is $0.",
+    "Net after gas is negative ~-$0.0044 (gross $0 minus ~142k gas * 20,056,000 wei/gas = 2.855e12 wei = 0.000002855 ETH at ETH $1,530.66); L1 data fee small/UNVERIFIED.",
+    "Profit $0 < $5 GO floor; not loopable (exactly one matured request; after claim claimed=10,000e18 and unlocked=0; no other request).",
+    "Flashloan unnecessary/impossible: required principal 0; Balancer V2 Vault SYX balance 0; Aave V3 SYX reserve inactive (getReserveData all zero); no SYX market to convert borrowed SYX for repayment.",
+    "Would flip verdict: verifiable liquid SYX market/OTC bid, token bridge/listing, or protocol redemption yielding >$5 net for 10,000 SYX after all costs."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,102 @@
+{
+ "pinned_block": 142303103,
+ "block_hash": "0x745649e14d7acf557ad50bce608be2c23cd18cf349fba953f21a7a3d7be33959",
+ "block_timestamp_utc": "2026-12-30T04:23:14+00:00",
+ "gas_price_wei": 50000000,
+ "bnb_usd": 454.68005480169995,
+ "mint_usd_spot": 7.828549613e-08,
+ "live_state": {
+  "zapv2_buidler_wei": 550000000000000000000,
+  "zapv5_ecw_wei": 250000000000000000000,
+  "buidler_reserve_mint_wei": 162498990389191734439889,
+  "ecw_reserve_mint_wei": 3886427196220663862923503,
+  "buidler_total_supply": 570085941572306682750,
+  "ecw_total_supply": 2787983929731541283628,
+  "mint_wbnb_pair_reserve0_mint": 2786283817683490003687822106,
+  "mint_wbnb_pair_reserve1_wbnb": 480015407812273443,
+  "wbnb_usdt_pair_reserve0_usdt": 6176892740935816120382910,
+  "wbnb_usdt_pair_reserve1_wbnb": 13585140909929903748581,
+  "token_count_scanned": 4801,
+  "balance_calls_scanned": 24005,
+  "nonzero_zap_token_holdings": [
+   {
+    "token": "0x5b46362b26b97c7acc40e5fff67b502b4f247653",
+    "zap": "V2",
+    "balance_raw": "550000000000000000000"
+   },
+   {
+    "token": "0xd5612b54a7ce0e463fc394692c55858b1fde6f18",
+    "zap": "V5",
+    "balance_raw": "250000000000000000000"
+   }
+  ]
+ },
+ "exploit_fork": {
+  "buidler_swept_wei": 550000000000000000001,
+  "ecw_swept_wei": 250000000000000000000,
+  "mint_profit_wei": 817278688043784494467034,
+  "mint_profit_spot_usd": 0.06398106756998316,
+  "usdt_out_after_swap_all_mint_sweep_only": 0.06368023611681647,
+  "direct_full_acquire_bnb_spent": 1e-05,
+  "direct_full_acquire_usdt_out": 0.06819303124044031,
+  "direct_full_acquire_gas_measured": 1167612,
+  "direct_full_acquire_gas_with_base_bound": 1419000,
+  "direct_full_acquire_gas_usd": 0.03225954988818061,
+  "direct_full_acquire_net_usd": 0.0313866808042427,
+  "direct_full_acquire_min_capital_usd": 0.036806350436197614,
+  "atomic_sweeper_deploy_gas": 879609,
+  "atomic_sweeper_sweep_gas": 757384,
+  "atomic_sweeper_total_gas_with_2base": 1678993,
+  "atomic_sweeper_gas_usd": 0.038170231462583526,
+  "atomic_sweeper_net_usd": 0.025475999229839785,
+  "direct_full_acquire_bnb_spent_usd": 0.004546800548017,
+  "direct_full_acquire_tx_count": 11,
+  "note_gas": "11 broadcast EOA txs (swap acquire + 4 approvals + 2 zapIn + 2 sells + approve router + swap); 1,167,612 measured execution gas at pin + 11*21,000 base + ~20,000 calldata = 1,419,000 gas bound"
+ },
+ "dossier_comparison": {
+  "dossier_pin": 142028095,
+  "live_pin": 142303103,
+  "dossier_gross_usd": 0.064793,
+  "live_spot_gross_usd": 0.06398106756998316,
+  "live_realized_swap_usdt": 0.06368023611681647,
+  "dossier_net_usd": 0.04517,
+  "live_net_usd_direct_optimum": 0.03781922437274991,
+  "dossier_gas_wei_est": 855703,
+  "live_measured_gas_with_base_direct": 1335612,
+  "differences": [
+   "dossier omitted DEX swap fees/price impact ($0.063981 spot -> $0.063680 realized USDT)",
+   "dossier assumed only 4 tx / 855,703 gas; full EOA sequence requires approvals + router swap and ~1.336M gas incl base; helper deploy+call ~1.679M gas",
+   "dossier assumed free 2000 wei MINT from impersonation; real acquisition needs 0.00001 BNB swap + fees"
+  ]
+ },
+ "flashloan_hypotheses": {
+  "atomic_flashloan_required_asset": {
+   "asset": "MINT",
+   "required_wei": 2000,
+   "required_usd": 1.5657099226e-22,
+   "verdict": "unnecessary: principal is dust ($1.6e-22); no lender fee can improve; exact profit unaffected"
+  },
+  "acquisition_only": {
+   "asset": "BNB/WBNB for 0.00001 BNB acquisition + gas",
+   "required_usd": 0.030373806867690402,
+   "verdict": "unnecessary: own BNB $0.0045; flashloan cannot pay gas and adds fee"
+  },
+  "lp_receipt_pt": {
+   "verdict": "not applicable: no LP/receipt/PT token is required; exit is MINT->WBNB->USDT Pancake V2"
+  },
+  "collateralized_loop": {
+   "verdict": "not applicable: one-shot fixed stranded balances; no yield/loop/collateral"
+  },
+  "cross_chain_non_atomic": {
+   "verdict": "not applicable: exploit is BSC-local atomic; cross-chain only for funding/repatriation and is uneconomic"
+  }
+ },
+ "bridge": {
+  "eth_to_bsc_lifi_quote": "see lifi_bridge_quotes.json; 0.01 ETH -> 0.03408734 BNB, toAmountUSD $15.6669 vs from $15.7189, fees ~$0.052 + source gas $0.039, 24s",
+  "bsc_to_eth_lifi_quote": "0.001 BNB -> 0.000272962752312080 ETH, from $0.4596 to $0.4291, cost ~$0.0305, 10s",
+  "net_repatriated_to_eth_usd": 0.0
+ },
+ "max_profit_capped_usd": 0.0313866808042427,
+ "loopable": false,
+ "loops": 0
+}

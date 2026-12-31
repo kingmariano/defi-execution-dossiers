@@ -1,0 +1,37 @@
+{
+ "lens": {
+  "eth_to_lens": {
+   "routes": [
+    "Official Lens Bridge (https://lens.xyz/bridge) / ZKsync Shared Bridge: Ethereum L1AssetRouter 0x8829AD80E425C646DAB305381ff105169FeECe56, L1NativeTokenVault 0xbeD1EB542f9a5A6419Ff3deb921A372681111f6, L1 base token (Lens Wrapped GHO/LGHO) 0x1ff1dC3C9b9eeDbC6Eb2d99C03b30A05cA625fB5a -> Lens native GHO (0x800A), L2 shared bridge 0x0000000000000000000000000000000000010003; acquire GHO on Ethereum DEX then wrap to LGHO and deposit."
+   ],
+   "fallback": "Across/Gas.zip UI routes (docs); Across live chain list on 2026-12-30 did not include 232 in our API read \u2014 UNVERIFIED freshness."
+  },
+  "lens_to_eth": {
+   "routes": [
+    "Withdraw native GHO via Lens L2 shared bridge 0x...10003 / legacy 0x8116A750e2091B2ba0D94223e7b20a6A65A279f4 -> L1AssetRouter 0x8829... -> LGHO 0x1ff1... -> unwrap/swap GHO -> ETH. Requires L2 burn tx, L1 finalize tx after batch/proof, and L1 gas; time hours (ZK finality) unless a fast bridge (Across/Gas.zip) is used at a fee."
+   ],
+   "cost_note": "L1 gas at live 0.052 gwei is cheap (~$0.01-$0.03 per tx) but multiple L1/L2 txs + GHO acquisition slippage + bridge finalization exceed the $0.02996 gross; on-chain net is only $0.02943 before any bridge. No profitable ETH repatriation."
+  }
+ },
+ "furo_targets": {
+  "core": {
+   "bridge": "Core Bridge (bridge.coredao.org), LayerZero-based; Ethereum OriginalTokenBridge 0x52e75d318cfb31f9a2edfa2dfee26b161255b233; supports WETH/USDC/USDT/WBTC; source gas + LayerZero fee (not published; quote UI); fallback CEX (Core listed) or swap WCORE->USDT on Core DEX then bridge."
+  },
+  "optimism": {
+   "bridge": "OP Standard Bridge (canonical, 7-day challenge period for withdrawals) or Relay/Across (live API supports Optimism; fast); gross is 2 wei (~$0.000) so any route is uneconomic."
+  },
+  "moonbeam_moonriver": {
+   "bridge": "Legacy Moonbeam/Moonriver networks migrated GLMR/MOVR 1:1 to Base ERC20s (GLMR 0xB3846fD356c2149ee8D30b0449088Dc74e265459, MOVR 0x43fEB74608334DDa8c1a6500D185cFC3Ea962B83); official migration bridge at migrate.portal.moonbeam.network; migration deadline 31 Jul 2026 (prior to 2026-12-30). RPCs appear frozen at blocks 16796699/17381654 (2026-08-10); legacy balance exit UNVERIFIED/stranded. Even if exit existed, gross $0.0015 (GLMR) + $0.0045 (MOVR) is far below any bridge fee."
+  },
+  "fantom": {
+   "bridge": "Fantom Opera is legacy/retiring; official docs point to Squid (Axelar) / Stargate (Stargate V1 deprecated 15 Dec 2026; Fantom assets may cease bridging after Opera shutdown). WFTM gross 0.00000164 FTM (~$0.00000004), below gas; no economic route."
+  },
+  "bttc": {
+   "bridge": "BTTC Bridge officially discontinued June 2026 (deposits closed Jun 13, withdrawals concluded Jun 18, 2026). No official bridge exit; CEX fallback only; WBTT gross 69 BTT (~$0.000027) is below gas and any CEX minimum."
+  },
+  "ethereum": {
+   "bridge": "native chain; FuroStream WETH shares already 0, no current value; only future victim deposits could refill, not permissionless."
+  }
+ },
+ "conclusion": "All bridge routes carry fixed/gas costs or failures exceeding the $0.0219 total residual gross; net realizable to ETH treasury is $0."
+}

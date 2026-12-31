@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-106",
+  "protocol": "OnyxDAO (prelaunch OnyxVault2)",
+  "chain": "Arbitrum One (chain id 42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.012279,
+  "max_profit_usd": 0.012279,
+  "min_capital_usd": 0.7854,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: fresh target-chain net only $0.012279 (gross WETH 0.025824; 3-tx gas 439,668 x 20,010,000 wei = $0.013526 L2 + $0.000019 L1) vs $5 GO threshold; one-shot cap mint, second harvest pays 0.",
+    "Exit/repatriation uneconomic/realizable value $0: WETH proceeds 0.000016788986 < Relay min accepted 0.00002 ETH; Relay min quote outputs only 0.000000495 ETH (97.52% fee $0.029982); canonical 7-day withdrawal gas > value; sell-to-USDC leaves <$0.03 stranded on Arbitrum.",
+    "Funding from Ethereum costs ~$0.0376 (Relay 0.0005 ETH quote, 2.77%) > extraction $0.0258; all-in from ETH treasury negative (~-$0.025 before exit; -$0.77 including deposit+exit); pair WETH reserve only 0.00002949 WETH ($0.045) caps sale.",
+    "Operational: vault notContract requires code-free EOA (Hardhat 0xf39F... has 23-byte 7702 delegation on Arbitrum and reverts); pair reserves tiny/stale; copycat can steal permissionless one-shot harvest (~$0.0258) leaving gas loss ~$0.0135.",
+    "What flips: ONYX2/WETH pair WETH reserve/deep exit grows so 4,258 ONYX2 sale nets >=$5 after gas/funding/exit, or bridge min/fees fall enough to repatriate and pair value rises ~200x; no privileged/other cap-mint path found."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

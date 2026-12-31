@@ -1,0 +1,173 @@
+{
+ "ex_id": "EX-342",
+ "protocol": "DevvE (Fias vesting proxies)",
+ "chain": "Ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26740698,
+ "state_checked_at": "2026-12-30T04:20:59Z",
+ "min_capital_usd": 0.19,
+ "flashloan_feasible": false,
+ "flashloan_provider": "not applicable/unnecessary: zero principal required (only ~1.13M gas ~$0.19); no flashloan can supply the missing existing-investor authorization key and borrowing adds fee with no benefit",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.18,
+ "max_profit_usd": 0.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "None needed: Ethereum mainnet (chain id 1) is the ETH treasury chain; gas paid directly in ETH from treasury. No funding bridge required.",
+ "bridge_route_chain_to_eth": "None needed: already on Ethereum mainnet. FIAS has no bridge route; only observed exit is DODO DVM pool 0xde599d33b23231fcd144e53b87612d20ac6cca9e (WETH/FIAS) quoting 4,481,824,847,168 WETH wei ($0.0069) for the full 1,256.079446 FIAS, below ~$0.19 gas.",
+ "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED (or MEV Blocker https://rpc.mevblocker.io / bloXroute) via eth_sendRawTransaction to PRIVATE_RPC_URL env; never public mempool. Copycat cannot redirect payout (withdraw pays msg.sender=investor).",
+ "siblings": [
+  {
+   "target": "FiasPrivateVestingProxy",
+   "chain": "Ethereum",
+   "address": "0x2e76e0B3bb0A71EC913e12a99e5B8CC2F71207Fd",
+   "tvl_or_liquidity": "223.169185050960000119 FIAS",
+   "estimated_extractable_usd": 0.0012,
+   "status": "live bug; fresh fork PASS only with existing investor key; NO-GO role + negative net",
+   "evidence": "evidence/state_eth_26740698.json; evidence/dodo_sellquote.json; evidence/fias_fresh_fork.log"
+  },
+  {
+   "target": "FiasSAFTVestingProxy",
+   "chain": "Ethereum",
+   "address": "0x7A9ECcc3ED80bd0f028044e1fdEA05ee5655A4C8",
+   "tvl_or_liquidity": "1025.586049883640000357 FIAS",
+   "estimated_extractable_usd": 0.0056,
+   "status": "same family bug; needs existing investor key; NO-GO",
+   "evidence": "evidence/state_eth_26740698.json; evidence/dodo_sellquote.json"
+  },
+  {
+   "target": "FiasDevvDropVestingProxy",
+   "chain": "Ethereum",
+   "address": "0xC2A0dB4d8dd48db343CFe4Ae151AC975F5A08a75",
+   "tvl_or_liquidity": "7.324211111111112170 FIAS",
+   "estimated_extractable_usd": 4e-05,
+   "status": "addAirdrop variant; needs existing investor key; NO-GO",
+   "evidence": "evidence/state_eth_26740698.json; evidence/dodo_sellquote.json"
+  },
+  {
+   "target": "FiasPublicVestingProxy",
+   "chain": "Ethereum",
+   "address": "0xbd6202be3a7618f48b912b0f2f0e226005a81dc1",
+   "tvl_or_liquidity": "0 FIAS",
+   "estimated_extractable_usd": 0.0,
+   "status": "unfunded",
+   "evidence": "evidence/state_eth_26740698.json"
+  },
+  {
+   "target": "old FiasDevvDropVestingProxy",
+   "chain": "Ethereum",
+   "address": "0xCc439b2DdDA74591d8f0779e6AC4d8Fd033f4B3A",
+   "tvl_or_liquidity": "0 FIAS",
+   "estimated_extractable_usd": 0.0,
+   "status": "unfunded",
+   "evidence": "evidence/state_eth_26740698.json"
+  },
+  {
+   "target": "DODO DVM FIAS/WETH exit pool",
+   "chain": "Ethereum",
+   "address": "0xde599d33b23231fcd144e53b87612d20ac6cca9e",
+   "tvl_or_liquidity": "0.04291522068818118 WETH + 10,823,449.396435961 FIAS; zero 24h trades",
+   "estimated_extractable_usd": 0.0069,
+   "status": "exit-only; quote 0.000004481824847168 WETH gross for all stolen FIAS",
+   "evidence": "evidence/dodo_sellquote.json"
+  },
+  {
+   "target": "Cross-chain DevvE/FIAS",
+   "chain": "other chains",
+   "address": "none found",
+   "tvl_or_liquidity": "DefiLlama lists Ethereum only; DexScreener pairs null",
+   "estimated_extractable_usd": 0.0,
+   "status": "no cross-chain deployment/pair evidenced (unindexed venues UNVERIFIED)",
+   "evidence": "evidence/state_eth_26740698.json external_apis; evidence/UNVERIFIED.md"
+  }
+ ],
+ "blockers": [
+  "Role gate: withdrawTokenfunction withdraws to msg.sender after reading Investors[msg.sender], addInvestorDetails writes Investors[_signer.userAddress], and EIP-712 hash binds userAddress; attacker must control an existing whitelisted investor address whose historical signature is public (e.g. ALICE 0x83A7...). Fresh-EOA fork negative control PASS (BOB cannot withdraw); campaign has no such investor key.",
+  "Economics: 1,256.079446045711112646 FIAS exit via only live pool (DODO DVM 0xde599d33b23231fcd144e53b87612d20ac6cca9e) quotes 0.000004481824847168 WETH = $0.00689 at ETH $1537.45; gas 3 proxies ~1.13M gas @107,642,725 wei = 0.0001216 ETH = $0.187; net if executed = -$0.1801; max realizable net $0; gross is 27x below gas and >700x below $5.",
+  "Liquidity/dossier correction: dossier missed DODO DVM pool (0.042915 WETH + 10.823M FIAS reserve, zero 24h trades; quote $0.0069 for all 1,256 FIAS); Uni V3 0.3%/1% pools liquidity=0, no Uni V2/Sushi pair, DexScreener pairs=null, DefiLlama price empty; no Uni/Sushi exit.",
+  "No time-accruing/loop stream: one-time drain capped at 1,256.079446 FIAS; other family proxies hold 0; no recurring protocol emission."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: proxy upgrade/fix or implementation change removes bug",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify impl slots/codehashes at fresh pin (0x0f85..., 0xa35c..., 0xd0b3...), fork positive PASS; abort if changed"
+  },
+  {
+   "risk": "Authorization: fresh EOA cannot receive; requires existing whitelisted investor key",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Fork negative control PASS; do not attempt without genuine investor key; this is a hard blocker (NO-GO)"
+  },
+  {
+   "risk": "Market: FIAS has only DODO PMM with $66 WETH reserve and zero 24h trades; exit quote $0.0069",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Treat as $0 realizable net; exact querySellQuote cap; never use oracle/NAV marks"
+  },
+  {
+   "risk": "Execution: gas/base fee, 6-tx ordering, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run default, env-only keys, Flashbots Protect/MEV Blocker, codehash/nonce/balance preflight"
+  },
+  {
+   "risk": "MEV/front-running: copycat overwrites Investors[ALICE] or races withdraw",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Private relay; payout always to msg.sender (ALICE), copycat cannot redirect funds; no principal at risk"
+  },
+  {
+   "risk": "Bridge: none required; no FIAS bridge",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Already on Ethereum treasury chain; do not attempt FIAS bridge"
+  },
+  {
+   "risk": "Regulatory/legal: unauthorized vesting custody theft; sanctions/AML",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Do not execute; disclosure-only; no signed/transferred funds"
+  },
+  {
+   "risk": "Counterparty/admin: owner can upgrade proxies or remove users; private signer backend",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Codehash/owner check; historical sig replay has no off-chain dependency; owner action only fixes (improves safety)"
+  },
+  {
+   "risk": "Token behavior: FIAS standard ERC20 but no Uni V2/V3 liquidity; DODO pool source verified and inactive",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exact on-chain querySellQuote; cap value at $0.0069; treat illiquid"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/FiasVestDrain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/FiasFresh.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/calculations.json",
+  "evidence/dodo_read.json",
+  "evidence/dodo_sellquote.json",
+  "evidence/fias_fresh_fork.log",
+  "evidence/proxy_params.json",
+  "evidence/sources/FiasDevvDropVesting.sol",
+  "evidence/sources/FiasPrivateVesting.sol",
+  "evidence/sources/FiasSAFTVesting.sol",
+  "evidence/state_eth_26740698.json",
+  "verdict.json"
+ ]
+}

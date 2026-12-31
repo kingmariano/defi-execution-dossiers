@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-253",
+  "protocol": "Panoptic V1",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0305,
+  "max_profit_usd": 0.4155,
+  "min_capital_usd": 0.28,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics far below $5 floor: total tracked s_poolAssets across all 167 Ethereum V1 pools is $0.81963; WAAC pool 2 WAAC = $0.6989 gross at live $0.3494455/WAAC; buy-exploit-sell cycle gross +$0.3044 minus measured gas 3,917,958 ($0.3061) = -$0.0017 net; Aave acquisition-only WETH flash net +$0.0305; max pre-existing-holder net +$0.4155. All < $5.",
+    "Direct WAAC flash impossible: sole Uniswap V3 WAAC/WETH pool 0xebA623e4F5c7735427a9EF491ecEE082DD4bF6CE flash(12 WAAC, fee 1 WAAC) reverts LOK in callback because mintOptions re-enters the same Uniswap pool; live WAAC balances in Aave Pool, Balancer Vault, Morpho Blue, Uniswap WETH/USDC pool are all 0; dossier's +$0.106 Uniswap flash route is wrong.",
+    "Untracked surplus unreachable: main pool 0x305b has ~$3.5k untracked protected by checked s_poolAssets subtraction (fresh negative control panic 0x11), and WAAC pool has 2 untracked WAAC protected likewise; remaining 166 pools are dust and cost >$0.27 gas each for <$0.12 aggregate gross.",
+    "Base/Unichain V1 tracked assets are ~$0.003/$0; new PoolDeployed events after dossier pin not enumerated on Base/Unichain due public RPC archive/range limits (UNVERIFIED, immaterial to $5 floor).",
+    "Gas/basefee variance: at pinned basefee 50,746,152 wei Aave flash net is +$0.0305; basefee above ~0.054 gwei makes even that route negative. Path is live but not economically viable."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,141 @@
+{
+ "ex_id": "EX-240",
+ "protocol": "Swing",
+ "chain": "Polygon PoS (chain id 137)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99925570,
+ "state_checked_at": "2026-12-30T01:24:51Z",
+ "min_capital_usd": 0.003946,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - unnecessary: swap called with amount=0, msg.value=0; attacker supplies zero token/native principal; only gas ~0.0728 MATIC ($0.00395); no lender/borrow needed, any flashloan adds fee with zero benefit",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0.05,
+ "max_profit_usd": 0.05,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Polygon PoS: LI.FI/Layerswap 0.01 ETH -> 284.578 POL (fees $0.0466, ~16s) or Polygon PoS Bridge 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 (L1 gas ~$1-5, 5-10 min) / CEX withdrawal; gas token POL; fixed funding cost exceeds the $0.054 gross",
+ "bridge_route_chain_to_eth": "USDC.e Polygon->ETH: LI.FI/Squid quote 0.053946 USDC.e -> 0.054116 USDC with $0.1539 gas-receiver fee (net ~-$0.10, 97s); Circle CCTP / Polygon PoS bridge L1 gas + checkpoint or CEX withdrawal also fixed-cost > value; net repatriated <= $0",
+ "private_mempool": "No canonical permissionless Flashbots/MEV-Blocker relay on Polygon PoS public Bor mempool; use own Bor node/direct validator RPC or bloXroute Protect Polygon enterprise endpoint (keys from env); default public tx acceptable only because copycat max gain is the same ~$0.054 and atomic; copycat worst case for sender is lost gas ~$0.003",
+ "siblings": [
+  {
+   "target": "Legacy Switch residual 1 MATIC",
+   "chain": "Polygon 137",
+   "address": "0xf663f00147b03487f94fD4a3DC4E76Fb6B2C7D85",
+   "tvl_or_liquidity": "1 MATIC = 0.053946 USDC.e output",
+   "estimated_extractable_usd": 0.05,
+   "status": "live one-time sweep; net <$5",
+   "evidence": "evidence/live_state_polygon.json; evidence/fork_fresh_polygon.log"
+  },
+  {
+   "target": "Legacy Switch dust",
+   "chain": "Polygon 137",
+   "address": "0xb49538d57199092dc893f8b62cff56a9c33da346; 0xdd30b5...; 0xf389fb...",
+   "tvl_or_liquidity": "0.000001 MATIC + 1e-6/2e-6 WPOL",
+   "estimated_extractable_usd": 2e-07,
+   "status": "negligible dust below gas",
+   "evidence": "evidence/siblings_scan.json"
+  },
+  {
+   "target": "v2+ Switch trapped residuals",
+   "chain": "Polygon/BSC/Ethereum",
+   "address": "0x851f...f6e8; 0xe38f...; 0x07f6...; 0x2e70...; 0x03bc...",
+   "tvl_or_liquidity": "32.3237 USDC.e Polygon + 2.013 USDC BSC + 0.2 MATIC + 0.00019 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "onlyOwner transferToken; swap(0) reverts; not unprivileged",
+   "evidence": "evidence/v2_source_verification.json; evidence/live_state_polygon.json"
+  },
+  {
+   "target": "Duplicate check 416 dossiers + EX-01..223",
+   "chain": "all",
+   "address": "pocs/INDEX.csv",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-240 matches Swing; no prior report duplicate",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Economic ceiling: fresh gross is 53,946 micro USDC.e ($0.053946); conservative gas 264,850 gas at 275 gwei = 0.07283375 MATIC ($0.003946); net on-chain $0.0500 << $5 GO threshold (absolute gross ceiling <$0.06).",
+  "One-time non-loopable: only 1 MATIC exists in the legacy contract; after swap contract balance is 0 and second call reverts UniswapV2: INSUFFICIENT_OUTPUT_AMOUNT; no other legacy contract holds >$0.000001, and v2+ residuals (32.32 USDC.e Polygon, 2.01 USDC BSC, etc.) revert swap(0) and are onlyOwner-trapped.",
+  "Repatriation destroys value: live LI.FI/Squid quote for 0.053946 USDC.e -> USDC Ethereum charges $0.1539 gas-receiver fee (2.87x input, net ~-$0.10); any bridge/CEX fixed cost >$0.054; net to ETH treasury <= $0.",
+  "Dossier errors: claimed net ~$0.056313 but own arithmetic gives 0.053416; fresh output dropped to 53,946 (-4.2%) and optimal distribution changed from [0,0,1,0,0,0] to [1,0,0,0,0,0]; live gas price includes 25 gwei priority fee (275 gwei total); 'zero capital' ignores ~0.073 MATIC gas.",
+  "What flips verdict: contract holds >= ~$5 equivalent of real tokens (e.g. >=90 MATIC/POL at live price), or POL price rises >~$5 per MATIC (~92x), or a new unprivileged bug exposes the trapped v2+ 32.32+ USDC.e; none exists now."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: legacy target code changed/upgraded or balance already swept/fixed",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Pin code keccak 0x8eac...c4ed5, require target balance >0 and quote >0 in preflight; single atomic call; residual: If state changed abort; gas only"
+  },
+  {
+   "risk": "Market/liquidity: USDC.e price or DEX depth changes; output below quote",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Deep QuickSwap/Sushi liquidity at 1 MATIC size; quote live; MIN_OUT_USDC6 guard; residual: Output drift <0.1%; value <$0.06"
+  },
+  {
+   "risk": "Execution: RPC failure/rate-limit, wrong network, gas spike, accidental second call",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Chain id 137 check, dry-run default, 0.06 MATIC gas guard, alternate RPC, loop only once; residual: Lost gas ~$0.004"
+  },
+  {
+   "risk": "MEV/front-running: copycat sweeps residual first from public mempool",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Private/own node optional; atomic tx; value tiny so rational MEV unlikely; residual: Sender loses gas only"
+  },
+  {
+   "risk": "Bridge/funding: fixed bridge/CEX fees exceed value or bridge failure",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Do not bridge for $0.05; live quote documents -$0.10; leave asset or abandon; residual: ETH treasury net $0 or negative"
+  },
+  {
+   "risk": "Regulatory/legal: taking third-party residual; disclosure/tax",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Authorized research only, no broadcast; disclose; tiny amount; residual: Minimal"
+  },
+  {
+   "risk": "Counterparty/admin: v2+ owner actions on trapped balances; no admin on legacy target",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Do not rely on v2+ funds; legacy target has no owner/pause; verify code each run; residual: Trapped balances unreachable anyway"
+  },
+  {
+   "risk": "Token behavior: USDC.e blacklist/pause or non-standard transfer",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "USDC.e is live standard bridged token; verify balance delta on-chain; small size; residual: Revert -> gas loss only"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "verdict.json",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "broadcast/script/EX240Sweep.s.sol",
+  "evidence/FreshSwing.t.sol",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_polygon.log",
+  "evidence/live_state_polygon.json",
+  "evidence/rpc_raw_calls.json",
+  "evidence/scan_siblings.py",
+  "evidence/siblings_scan.json",
+  "evidence/siblings_scan.log",
+  "evidence/v2_source_verification.json"
+ ]
+}

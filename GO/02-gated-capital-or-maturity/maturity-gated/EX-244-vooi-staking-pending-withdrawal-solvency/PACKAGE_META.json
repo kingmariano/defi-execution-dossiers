@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-244",
+  "protocol": "Vooi",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 6.33,
+  "max_profit_usd": 18.01,
+  "min_capital_usd": 305.51,
+  "loops": 1,
+  "maturity_days": 117,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity-gated: reward accrues linearly at 20% APR; withdraw sets 7-day cooldown (604800s); no shortcut (VS non-transferable, cancelWithdraw only removes request). Earliest net >=$5 at T=101.57d accrual +7d cooldown = 2027-04-17T17:46Z if entered 2026-12-30T04:00Z; recommended plan T=110d+7d matures 2027-04-26T04:00Z with net $6.33.",
+    "Market/price risk: VOOI acquired/exited via BSC pool (~$25k virtual depth); 117-day VOOI price move >~2% erases expected $6.33; exit quote losing further or pool change lowers net; max solvent-capped $18.01 (S=100, T~401d) bounded by true surplus 4,419.51 VOOI.",
+    "Counterparty/admin: owner EOA 0xa33b4737… (EIP-7702 delegator) and ProxyAdmin 0xaa853b84… can pause, upgrade, change APR/rewardBuffer/cooldown (MAX 90d); recoverERC20 blocks VOOI principal sweep but pause can lock exit/claim indefinitely.",
+    "Dossier error corrected: 'existing top staker immediate $58.21' path is not accessible (compound/exit credit msg.sender only); fresh attacker must stake own VOOI for 110d; 1M VOOI ($5k) dossier path exceeds $500 budget and pool liquidity.",
+    "Cross-chain externalities: CCIP end-to-end delivery and Relay fulfillment not broadcast-tested; BSC Kyber exact fill not fork-executed (live API quotes only), quotes snapshot 2026-12-30T03:10Z."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

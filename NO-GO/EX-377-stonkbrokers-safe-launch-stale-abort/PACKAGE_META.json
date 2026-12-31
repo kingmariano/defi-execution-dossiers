@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-377",
+  "protocol": "StonkBrokers Safe Launch",
+  "chain": "Robinhood Chain / Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.0126,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No live victim / armed external-token supply: all 16 unpatched pad launchCounts unchanged vs dossier pin; 5 pre-existing aborted launches have zero pad token balance and launchIdOfToken=0; active external launches have nonzero mapping (createLaunch reverts TokenInUse); no attacker-owned stale id exists; trigger (victim createLaunch+arm) cannot be manufactured or forced.",
+    "Permissionless strays are dust and net-negative: 28 reachable entries total $0.020625 gross at live DEX/v3-pool prices; best single entry $0.007858 < one sweep gas $0.012593; v1quoted adds $0.3889 launch fee; NVDA 25e18 fork-swept but no observable exit ($0); v1eth CLOCKIN blocked by 1e24 wei fee.",
+    "Profit path non-atomic and flashloan-impossible: requires separate future victim arm tx; standing squat costs 0 principal + ~$0.013 gas; no verified lender on 4663 (Aave/Morpho/Euler code 0; 0xBA12 not Balancer Vault).",
+    "Copycat race even if victim appears: pre-squat is public, no private mempool/relay on 4663, competing squatter can win TokenInUse; legal/regulatory risk of stealing victim supply.",
+    "What would flip verdict: a real third-party victim arming a valuable external token on an unpatched pad after observed pre-squat (or owner lowering v1eth fee / valuable liquid stray arriving)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

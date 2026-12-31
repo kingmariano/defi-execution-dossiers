@@ -1,0 +1,133 @@
+{
+ "ex_id": "EX-190",
+ "protocol": "White Protocol",
+ "chain": "opBNB",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 220139468,
+ "state_checked_at": "2026-12-24T22:42:50Z",
+ "min_capital_usd": 0.000421,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary \u2014 own capital dust 1e-10 USDT + ~9.01e-7 BNB gas ($0.00042); Pancake V3 USDT/WBNB pool 0xc4f981189558682f15f60513158b699354b30204 holds 2,640,242.80 USDT, flash() 0x490e6cbc, fee 500=0.05% (borrow 1e-10 costs 5e-14 USDT; technically feasible but not needed); no Aave V3/Balancer V2/Morpho/Euler on opBNB",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 1.11535,
+ "max_profit_usd": 1.14877,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH/USDT -> BSC via CEX (Binance/OKX) or bridge -> BSC->opBNB deposit via L1StandardBridge 0x6df37de57D50eC5a0600510eB8F563F538BDc403 / L2StandardBridge 0x4200000000000000000000000000000000000010 (minutes; BSC + opBNB gas). BNB gas token acquired on BSC/opBNB via CEX/bridge. Exact live fee/min UNVERIFIED; fixed leg ~$0.50-$5 exceeds ~$1.15 gross.",
+ "bridge_route_chain_to_eth": "opBNB->BSC official withdrawal via L2StandardBridge 0x420...0010 + L1CrossDomainMessenger/L1StandardBridge/L2OutputOracle proof after 7-day challenge (or third-party bridge/CEX ~5 min, fixed fee UNVERIFIED likely >=$1); first swap USDT->WBNB on CubiSwap pair 0xcbC14e02f03a19D275eF62f05e5DEb963859462c reserves 6.0130 WBNB/2770.08 USDT -> ~0.002476 WBNB (~$1.149 at BNB $464.03); repatriation net <=$0 after fixed bridge/CEX cost.",
+ "private_mempool": "none on opBNB (centralized sequencer; no Flashbots/MEV Blocker/bloXroute/Merkle/Titan private relay found). Direct sequencer/RPC submission; atomic single-tx helper computes outcome in-tx and sweeps to owner; simulate immediately pre-broadcast, use own/private RPC if available.",
+ "siblings": [
+  "Target USDT roulette 0x1e9a3601C468c4605a319e90E3A6f6d264d14792: 1.1448 USDT; outcome2 net $1.149, outcome1 net $1.115; live codehash 946fb7fe... unchanged",
+  "ETH roulette 0xcc65d17e63eb67d0d1154c7bb467562cc632d66a: 0.0004416 ETH ($0.690); outcome2 simulated live ~0.0004416 ETH",
+  "BTCB roulette 0xbd8d9f50b5615374cd2997e5857369d8741a29de: 0.0000038 BTCB ($0.187); outcome2 simulated live",
+  "XVS roulette 0xaf911330b54a936d6cbd10103e1de6f16869d35b: 0.0004 XVS ($0.00094); outcome2 simulated live",
+  "WTE roulette 0xa573b10cc1feacb06bb7d7bb6d70c40ad77573dd: 0.24 WTE ($0.000094 at live WTE/WBNB pool price $0.0003915); outcome2 simulated live",
+  "e651 BNB roulette 0xe651302bc4cb39de7dd27b429ad91febfa428b86: 0.000026 BNB ($0.012); prior-pin 220109988 AttackBNB outcome2 simulated 0.000026096 BNB",
+  "859c BNB roulette 0x859c2c86fdde0bb99daaa06f4c91502f6ea86ba3: 0.0009 BNB ($0.418); direct attack reverts No WhiteTokens staked (min bet 0.01 BNB) \u2014 dossier overstated; not proven drainable",
+  "All 27 White contracts total token+native holdings ceiling at fresh pin = $2.52537 (<$5) incl staking/Alchemist/blocked balances",
+  "Duplicate check: only EX-190 covers White Protocol across 223 dossiers; no overlap with EX-189 (Vara)"
+ ],
+ "blockers": [
+  "Below $5 GO threshold: max target net after CubiSwap exit+gas = $1.14877 (outcome2; typical outcome1 $1.11535); all 27 White deployer contracts' total token+native holdings ceiling = $2.52537 < $5 even including non-drainable staking/Alchemist/blocked 0x859c balances.",
+  "Exit/repatriation: only ~$1.15 USDT realizable via CubiSwap (~$1.149); ETH->opBNB funding and opBNB->ETH repatriation fixed bridge/CEX fees/minimums (~$1-$5, official withdrawal 7-day challenge) consume it; net to ETH treasury <=$0.",
+  "Non-loopable: one-shot drain of fixed 1.1448 USDT game balance to 0.0333 USDT jackpot; no refill; outcome0 helpers revert and retry costs dust gas only.",
+  "What would flip: new deposits pushing a drainable White roulette contract balance above ~$5 net, or a path draining owner EOA 292,344 WTE (no such path in deployed code)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: game code/state changed, paused or balance drained before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash 946fb7fe..., USDT balance >=1.1448e18, bettingToken=USDT, minRequired<=1e8; simulate immediately before broadcast; residual: Owner 0xFCED... can withdraw excess/change staking paths or copycat can race"
+  },
+  {
+   "risk": "Smart contract: helper reverts outcome0 or No rewards to claim",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Helper rejects outcome0; choose helper address/retry next block (~49.5% success per attempt); pre-simulate eth_call with state override; residual: Gas-only loss ~$0.00025 per failed attempt"
+  },
+  {
+   "risk": "Market/price: BNB/USDT fork price or exit pool reserves move",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh CubiSwap reserves and prices at pin; re-quote before broadcast; size is dust; residual: Profit varies by cents; max loss gas + 1e-10 USDT"
+  },
+  {
+   "risk": "Execution: gas price spike, RPC failure, L1 fee or nonce error",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "gasPrice 1e6 wei, fresh L1 fee 5.44e9 wei; dry-run estimateGas; keep dust BNB gas; residual: Wasted gas <$0.001 even at 10x gas"
+  },
+  {
+   "risk": "MEV/front-running: opBNB centralized sequencer censorship/reordering/copycat",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No private relay on opBNB; atomic in-tx outcome prevents reward redirection; simulate immediately, own RPC if available; residual: Sequencer can censor tx; cost gas dust only"
+  },
+  {
+   "risk": "Bridge: ETH->opBNB funding and opBNB->ETH repatriation fixed fee/minimum and 7-day official challenge",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not bridge for ~$1.15 position; use existing opBNB BNB/USDT if any; CEX/third-party alternatives checked but fixed costs >=$1; residual: Repatriation net <=$0; verdict already NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: roulette/gambling classification or jurisdiction restrictions",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Tiny personal on-chain interaction, no custody/KYC; verify local law; residual: Restricted in some jurisdictions; no significant funds at risk"
+  },
+  {
+   "risk": "Counterparty/admin: White owner controls admin paths; unverified source bytecode",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exact runtime bytecode simulation, selectors/storage checks, no owner action relied on, limited size; residual: Admin can change/drain game before execution; owner off-contract WTE not reachable"
+  },
+  {
+   "risk": "Token behavior: USDT blacklist/transfer behavior or WTE illiquidity",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "USDT live ERC20 slot-0 verified and simulated transfer works; helper has rescue(); WTE pool depth only $0.30; residual: USDT blacklist could revert; loss gas only"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX190.s.sol",
+  "broadcast/src/WhiteRouletteExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/dexscreener.json",
+  "evidence/dry_run_ex190.log",
+  "evidence/exit_pairs.json",
+  "evidence/extra_state.json",
+  "evidence/flashloan_proof.json",
+  "evidence/fresh_prices.json",
+  "evidence/fresh_state.json",
+  "evidence/gas_l1_fee.json",
+  "evidence/gecko.json",
+  "evidence/live_state.json",
+  "evidence/negative_controls.md",
+  "evidence/negative_zero_balance.json",
+  "evidence/pancake_v3_pool.json",
+  "evidence/prices.json",
+  "evidence/protocols_opbnb.json",
+  "evidence/selectors_1e9a.txt",
+  "evidence/sim_bnb.json",
+  "evidence/sim_main_attack.json",
+  "evidence/sim_minbet.json",
+  "evidence/sim_outcome2_and_controls.json",
+  "evidence/sim_siblings.json",
+  "verdict.json"
+ ]
+}

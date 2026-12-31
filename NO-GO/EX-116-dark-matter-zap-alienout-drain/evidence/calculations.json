@@ -1,0 +1,67 @@
+{
+ "ex_id": "EX-116",
+ "pinned_block": 124503754,
+ "pinned_hash": "0x000574da000009d63ea9fbbf4a51a3b5820407e9a1c9d07dfbc661dc2bc4d32b",
+ "prices": {
+  "ftm_coingecko_usd": 0.018409578449767986,
+  "wftm_defillama_usd": 0.02499021269522064,
+  "eth_usd": 1530.2157604,
+  "sources": "live_state.json prices_raw at 2026-12-24T19:5xZ"
+ },
+ "drained_assets": {
+  "native_FTM": "1.997357594596050927",
+  "DMD_wei": "2107452540187603953749",
+  "WETH_wei": "32869737984977"
+ },
+ "exit_quotes_FTM": {
+  "native_FTM": "1.997357594596050927",
+  "DMD_best_via_USDC_to_WFTM": "0.590349768301259227",
+  "DMD_direct_to_WFTM": "0.588896014279684612",
+  "DMD_via_DAI_to_WFTM": "0.587915724196767139",
+  "WETH_to_WFTM": "0.010818776566684831",
+  "total_FTM_equivalent": "2.598526139463994985"
+ },
+ "gross_usd": {
+  "base_ftm_price": "0.047837770818235162183042473917550210",
+  "upper_wftm_price": "0.06493772091929580677697467042849040",
+  "if_WETH_redeemed_at_ETH_mark_upper_bound": "0.097936392807130610069460124781929844"
+ },
+ "gas": {
+  "drainer_dry_run_estimate": 1282828,
+  "three_exit_swap_estimate": 300000,
+  "total_gas": 1582828,
+  "gas_price_wei": "1025017000",
+  "gas_FTM": "0.001622425608076",
+  "gas_usd": "0.000029868171510787650107167854936"
+ },
+ "net_in_chain_usd": {
+  "base": "0.047807902646724374532935306062614210",
+  "upper": "0.06490785274778501912686750257355440"
+ },
+ "dossier_reconciliation": {
+  "dossier_claim": "$0.122043 gross",
+  "dossier_claimed_components": {
+   "native": "$0.03938",
+   "DMD": "$0.03357",
+   "WETH": "$0.04908"
+  },
+  "live_actual_base_usd": "0.047837770818235162183042473917550210",
+  "overstatement_factor": "2.5511849300778607568623648211999916592016801582514",
+  "why": "DMD exit price is 0.000280 WFTM/DMD from live Spooky reserves/quotes (0.5903 WFTM for 2,107 DMD) not the dossier mark $0.00001593/DMD; WETH/Fantom AnyETH pool prices WETH at 329.7 WFTM (~$6.07) not ETH $1493, so 0.00003287 WETH exits for only 0.01082 WFTM (~$0.000199), not $0.049. Native FTM price also moved from $0.01972 to $0.01841."
+ },
+ "bridge_repatriation": {
+  "eth_l1_gas_price_wei": "278141518",
+  "eth_l1_200k_gas_usd": "0.08512330689303605744",
+  "eth_l1_21k_gas_usd": "0.0089379472237687860312",
+  "cex_min_withdraw_7.43_FTM_usd": "0.13678316788177613598",
+  "net_after_one_200k_L1_funding_tx_usd": "-0.037315404246311682907064693937385790",
+  "net_after_funding_plus_repatriation_usd": "negative (>= $0.17 L1 gas alone vs $0.0478 gross; CEX min 7.43 FTM > entire gross)",
+  "conclusion": "All-in ETH-treasury net negative/unrepatriable economically; local Fantom net $0.0478 still 100x below $5 floor."
+ },
+ "flashloan": {
+  "required_principal": "0 wei (alienOut amount=0; fake LP/router deployed by attacker)",
+  "native_gas_required_FTM": "0.001622425608076",
+  "native_gas_usd": "0.000029868171510787650107167854936",
+  "verdict": "unnecessary (zero token principal; gas cannot be flashloaned to pay its own tx)"
+ }
+}

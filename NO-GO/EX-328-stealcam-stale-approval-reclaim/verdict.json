@@ -1,0 +1,114 @@
+{
+  "ex_id": "EX-328",
+  "protocol": "Stealcam",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 537939499,
+  "state_checked_at": "2026-12-30T04:01:44Z",
+  "min_capital_usd": 186.16,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none usable (Aave V3 Arbitrum aWETH holds 14928.91 WETH at 5 bps, Balancer V2 Vault holds 106.12 WETH; atomic self-steal loses 0.006555 ETH plus 0.0000606 ETH premium, victim path is multi-block)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 9.04,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across Ethereum->Arbitrum ETH (live 0.122 ETH quote: fee 16030861181791 wei ~$0.0246, ~2s, minDeposit 0.000325 ETH); fallback Arbitrum canonical bridge (~minutes) or CEX; native gas token ETH",
+  "bridge_route_chain_to_eth": "Across Arbitrum->Ethereum ETH (live 0.0059 ETH quote: fee 13272820242371 wei ~$0.0204, ~6s; 0.12 ETH quote fee 0.00007206 ETH); fallback canonical 7-day Outbox or CEX; native ETH",
+  "private_mempool": "Arbitrum One has no public pending-tx mempool (Nitro centralized sequencer) and no documented Flashbots/MEV-Blocker builder relay for this app; submit via trusted RPC/own node (RPC_URL env only), ordering sequencer priority/FIFO",
+  "siblings": [
+    "Stealcam main 0x2f60c9cee6450a8090e17a79e3dd2615a1c419eb Arbitrum: 0.02255 ETH owner-only, 7404 B same code; last Stolen 429881019 (2026-02-08), no live per-token approval; extractable now $0",
+    "Stealcam v1 0x3ea91aea450ec50058609ba70bab05a6a32d2f45 Arbitrum: 0 ETH, 7381 B same bug, no live approvals/value; $0",
+    "Stealcam v0 test 0x40bb86987054b7e07db0f64d2fd4853f1addc56b and v0.5 0xc78c64dd3d07713292b4d3c525b9fb8f37a42fa7 Arbitrum: creation only, 0 ETH; $0",
+    "StealcamPeek 0xdc33a4a2c9d73029e9eaa8be50437649408f81ee Arbitrum: fee helper, no custody; $0",
+    "No other chains or siblings found; pocs/INDEX.csv has only EX-328 for Stealcam"
+  ],
+  "blockers": [
+    "Requires a victim buyer to voluntarily call steal(19280) in a later transaction; no permissionless way to force it and seller cannot manufacture the gate",
+    "No live stale per-token approval at pin: getApproved(39802)=0 and getApproved(19280)=0 (only historical Approval cleared; 180 ApprovalForAll not usable across steal)",
+    "Last Stolen event was block 429881019 at 2026-02-08T09:23:23Z (~325 days before pin); 0 Stolen logs in blocks 450,000,000-537,939,499",
+    "Current owner of token 19280 is 0xb146a64D0650A195dBFf4aF35e0753A2400a4F83, not the user; acquiring it costs 0.12109994 ETH ($186.13) and self-steal loses 0.0065549971 ETH ($10.07) before gas",
+    "Dossier's $175.52 seller receipt is gross for a zero-basis existing owner; fresh attacker net per min victim after acquisition/gas/bridge is only ~$9.04 and still needs a victim"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: steal/transferFrom behavior",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fork-proven at Arbitrum block 537942238 on exact deployed bytecode; stale approval and unchecked underflow asserted"
+    },
+    {
+      "risk": "Market: no victim buyer / illiquid NFT",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not acquire token until Stolen activity returns; monitor on-chain events; verdict NO-GO"
+    },
+    {
+      "risk": "Execution: wrong owner/alt, revert, nonce",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Script preflight ownerOf==sender, code size and approval checks; dry-run default; trusted RPC"
+    },
+    {
+      "risk": "MEV/front-running/copycat",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No public Arbitrum mempool; trusted/private RPC; buyer sees public getApproved and may avoid; copycat cannot redirect alt"
+    },
+    {
+      "risk": "Bridge: Across/canonical delay or failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across 2-6s with canonical 7-day/CEX fallback; native ETH no wrapped-asset risk"
+    },
+    {
+      "risk": "Regulatory/legal: adversarial NFT game action",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No contract KYC/allowlist; user should assess jurisdiction; no securities claim"
+    },
+    {
+      "risk": "Counterparty/admin: owner withdraw/metadata",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Owner-only withdraw/setBaseUri cannot alter token ownership path; contract non-upgradeable"
+    },
+    {
+      "risk": "Token/buyer behavior: public stale approval deters buyer",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Cannot hide getApproved; treat victim demand as unverifiable and dormant"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/StealcamTrap.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/StealcamLiveFork.t.sol",
+    "evidence/arbitrum_live_state_block.json",
+    "evidence/arbitrum_live_state_fresh_block.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/ethereum_approval_and_stolen_logs.json",
+    "evidence/fork_fresh.log",
+    "evidence/last_stolen_event.json",
+    "evidence/lender_liquidity.json",
+    "evidence/recent_activity_checks.json",
+    "evidence/state_summary.json",
+    "evidence/stolen_recent_ranges.json",
+    "verdict.json"
+  ]
+}

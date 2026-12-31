@@ -1,0 +1,55 @@
+{
+  "ex_id": "EX-409",
+  "dossier_pin": 76908532,
+  "fresh_pin": 77079925,
+  "differences": [
+    {
+      "item": "Pin/block",
+      "dossier": "Base block 76908532 (2026-12-29)",
+      "live": "Base block 77079925 hash 0x2ee833ff...afd15d at 2026-12-30T04:52:40Z; latest advanced to 77084419 during read",
+      "difference": "fresh pin +171,393 blocks; no state changes to wrapper"
+    },
+    {
+      "item": "Wrapper code",
+      "dossier": "13,681 B codehash 0x8db288fc56e06a70f3e51ad256769e4447ed261be1ad8ba856d6e31b31dc6c86",
+      "live": "13,681 B, identical codehash at fresh pin",
+      "difference": "none; no upgrade/proxy (immutable wrapper)"
+    },
+    {
+      "item": "Dependencies code",
+      "dossier": "AuthCaptureEscrow 0x06c98122..., Permit2PaymentCollector 0xcc32a5c2..., ERC20FeeProxy 0xfe7593c8...",
+      "live": "all identical codehashes at fresh pin; immutables commerceEscrow/erc20FeeProxy/collectorType/authCaptureEscrow/permit2 unchanged",
+      "difference": "none"
+    },
+    {
+      "item": "Wrapper activity/balance",
+      "dossier": "0 USDC, 0 native, 0 nonce events/logs/txs at 76908532",
+      "live": "0 USDC, 0 native, nonce=1 (contract creation), predicted TokenStore code empty/0 USDC; 4 chunks of eth_getLogs from 76908532..77079925 returned [] (0 logs); dossier Blockscout logs/txs []",
+      "difference": "none; still latent/zero usage"
+    },
+    {
+      "item": "Exploit path",
+      "dossier": "unbound merchant/operator in authorizePayment/chargePayment; Permit2 PaymentInfo hash excludes them; 7/7 tests at 76908532",
+      "live": "fresh fork at 77079925 PASS: charge front-run 100 USDC, authorize+capture, tiny 6 wei, controls wrong/no sig revert, legit path works; 200-run fuzz PASS (see evidence/fork logs)",
+      "difference": "none; path still live"
+    },
+    {
+      "item": "Live extractable value",
+      "dossier": "imply conditional value up to victim authorized amount (100 USDC example)",
+      "live": "0 live victim, 0 balance, no on-chain/pending signature; realizable value now = $0.00; 100 USDC was a synthetic vm.deal payer in the PoC, not live state",
+      "difference": "dossier overstates current value; conditional gate requires victim signature that cannot be manufactured"
+    },
+    {
+      "item": "Gas economics",
+      "dossier": "~2.05e12 wei (~$0.006 at $3000/ETH) L2 execution + small L1",
+      "live": "at pin baseFee 5,000,000 + priority 1,000,000 wei: inner gas 409,446 -> 2,456,676,000,000 wei L2 + L1 606,776,797 wei = 2,457,282,776,797 wei = $0.00379 at live ETH $1541.817; test gas 482,938 -> $0.00446",
+      "difference": "dossier ETH assumption $3000 vs live $1541.8; gas still dust ~$0.004"
+    }
+  ],
+  "dossier_claims_wrong": [
+    "Dossier headline implies stealable value up to 100 USDC, but 100 USDC is only a synthetic test payer/balance deal; live wrapper has zero balance/events and no victim signature. Current extractable value is $0.00."
+  ],
+  "unverified": [
+    "Whether any off-chain relayer/API has a pending payer signature (off-chain, unknowable from chain; no observed wrapper event/balance)."
+  ]
+}

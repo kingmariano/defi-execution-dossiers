@@ -1,0 +1,51 @@
+Compiling 3 files with Solc 0.8.28
+Solc 0.8.28 finished in 776.51ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EX64Fork.t.sol:90:5:
+   |
+90 |     function test_fork_state_pinned() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/EX64Fork.t.sol:EX64ForkTest
+[PASS] test_fork_state_pinned() (gas: 68871)
+Logs:
+  pinned_tick 409199
+  pinned_sqrtPriceX96 60827564770269157395104624433191723212
+  pinned_lpFee 0
+  pinned_protocolFee 0
+  pinned_liquidity 1302504264530229671
+  pinned_pending_low 56958626
+  pinned_pending_high 56958626
+
+[PASS] test_live_attack_optimal() (gas: 2451605)
+Logs:
+  live_optimal_profit_raw 1273341
+  live_optimal_gas 341647
+  attacker_usdc_after 1000001273341
+  attacker_birdie_after 0
+  hook_usdc_before 385075048
+  hook_usdc_after 281808293
+  pending_low_before 56958626
+  pending_low_after 54
+  pending_high_before 56958626
+  pending_high_after 320268
+  immediate_repeat_success false
+  immediate_repeat_revert_or_zero_selector 298959244
+
+[PASS] test_negative_compound_only() (gas: 242110)
+Logs:
+  negative_compound_only_caller_usdc_before 0
+  negative_compound_only_caller_usdc_after 0
+  negative_compound_only_pending_low_after 5673382
+  negative_compound_only_pending_high_after 6250455
+
+[PASS] test_negative_roundtrip_no_compound() (gas: 1368400)
+Logs:
+  negative_roundtrip_profit_raw -9749999
+  negative_roundtrip_usdc_after 999990250001
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 117.61ms (147.93ms CPU time)
+
+Ran 1 test suite in 117.94ms (117.61ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

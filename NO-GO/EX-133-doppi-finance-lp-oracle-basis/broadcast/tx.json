@@ -1,0 +1,86 @@
+{
+ "note": "EX-133 NO-GO. Unsigned example calldata on BSC chain id 56. Sequence is non-atomic across EOA transactions; the live on-chain net at D=1000 is ~$0.008 and D=500 is negative; theoretical gross ceiling ~$0.0814; cross-chain roundtrip fixed fees >$4.2. Never sign/broadcast without reading REPORT.md and broadcast/README.md.",
+ "chainId": 56,
+ "protocol": "Doppi Finance",
+ "verdict": "NO-GO",
+ "addresses": {
+  "LP": "0x9CaA7f14aafC28Ab6e3e2b47362211c1862D30C6",
+  "Router": "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+  "USDT": "0x55d398326f99059fF775485246999027B3197955",
+  "BTCB": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
+  "PancakeV3Router": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+  "PancakeV3Pool": "0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4"
+ },
+ "transactions": [
+  {
+   "step": 1,
+   "to": "0x55d398326f99059fF775485246999027B3197955",
+   "function": "approve(address,uint256)",
+   "args": [
+    "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+    "MAX_UINT256"
+   ],
+   "value": "0",
+   "data": "0x095ea7b3000000000000000000000000e3aa45a906e19ca2ce501eb6932f45832d30fc81ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "approve router for USDT deposit"
+  },
+  {
+   "step": 2,
+   "to": "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+   "function": "deposit(address,uint256)",
+   "args": [
+    "0x55d398326f99059fF775485246999027B3197955",
+    "1000000000000000000000"
+   ],
+   "value": "0",
+   "data": "0x47e7ef2400000000000000000000000055d398326f99059ff775485246999027b319795500000000000000000000000000000000000000000000003635c9adc5dea00000",
+   "note": "deposit 1000 USDT (example size; live fork net ~$0.008 after gas)"
+  },
+  {
+   "step": 3,
+   "to": "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+   "function": "approve(address,uint256)",
+   "args": [
+    "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+    "MAX_UINT256"
+   ],
+   "note": "LP share approval for router redeem",
+   "derived": "call approve on LP token 0x9CaA... for router"
+  },
+  {
+   "step": 4,
+   "to": "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+   "function": "getWithdrawableAmount(address)",
+   "args": [
+    "SIGNER"
+   ],
+   "note": "read max withdrawable shares; redeem(maxSh) in loop up to 6 times"
+  },
+  {
+   "step": 5,
+   "to": "0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81",
+   "function": "redeem(uint256)",
+   "args": [
+    "SHARES"
+   ],
+   "value": "0",
+   "data": "0xdb006a750000000000000000000000000000000000000000000000000000000000000001",
+   "note": "placeholder amount=1 raw share; use getWithdrawableAmount result in real script"
+  },
+  {
+   "step": 6,
+   "to": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+   "function": "exactInputSingle((address,address,uint24,address,uint256,uint256,uint160))",
+   "args": [
+    "BTCB",
+    "USDT",
+    500,
+    "SIGNER",
+    "BTCB_BALANCE",
+    0,
+    0
+   ],
+   "note": "swap redeemed BTCB to USDT on Pancake V3 fee 500 pool 0x46Cf..."
+  }
+ ]
+}

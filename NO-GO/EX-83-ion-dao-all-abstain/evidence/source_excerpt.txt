@@ -1,0 +1,25 @@
+Source: https://github.com/n0sn0de/ion-dao-contracts commit 344ead5322601b4553532a3d0ade1409ae73c424 (contracts/dao v0.0.2; compiled artifact sha256 37bb9845...f3e == live code_id 1900).
+contracts/dao/src/proposal.rs L182-193:
+    pub fn is_passed(&self) -> bool {
+        if self.votes.total() < votes_needed(self.total_weight, self.threshold.quorum) { return false; }
+        // remove abstain to calculate opinions
+        let opinions = self.votes.total() - self.votes.abstain;
+        let passed = self.votes.yes >= votes_needed(opinions, self.threshold.threshold);
+        let vetoed = self.is_vetoed();
+        !vetoed && passed
+    }
+votes_needed(weight, percentage) = ceil(percentage * 1e9 * weight / 1e9); Decimal::percent(50) on 0 = 0.
+contracts/dao/src/execute.rs:
+  propose(): rejects env.block.height <= LEGACY_DEPOSIT_CLAIM_CUTOFF_HEIGHT; requires received >= proposal_min_deposit;
+            retained = min(received, proposal_deposit); if retained == proposal_deposit -> activate_voting_period(env.block) immediately;
+            total_weight = get_total_staked_supply() = stake TotalPowerAtHeight{None}.
+  vote(): requires status Open; vote_power = get_voting_power_at_height(sender, prop.vote_starts_at.height); zero rejected.
+  execute(): permissionless; requires vote_ends_at expired and current_status == Passed; sets Executed; make_deposit_claimable; dispatch prop.msgs.
+  claim_deposit(): requires deposit_claimable; rejects quarantined pre-cutoff submissions; refunds deposit once.
+  pause_dao/update_config/update_staking_contract: require env.contract.address == info.sender (DAO proposal execution only).
+contracts/stake/src/contract.rs:
+  execute_stake(): amount_to_stake = staked_total * amount / balance (1:1 live since total_value == total_power == 1,722,266,657).
+  execute_unstake(): amount_to_claim = amount * balance / staked_total; if config.unstaking_duration is None -> immediate BankMsg::Send principal; else CLAIMS.create_claim(release = env.block + duration).
+  execute_update_config(): only config.admin (== DAO) may call; sets config.admin = admin; config.unstaking_duration = duration; Option::None allowed -> removes unbonding.
+contracts/stake/src/msg.rs:
+  UpdateConfig { admin: Option<Addr>, duration: Option<Duration> }; JSON: {"update_config":{"admin":null,"duration":null}}

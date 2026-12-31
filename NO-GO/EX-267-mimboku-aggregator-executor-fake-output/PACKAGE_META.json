@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-267",
+  "protocol": "Mimboku Aggregator",
+  "chain": "Story",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 9.45e-06,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Nominal residue only 0.009998 USDT + 1 wei WIP (~$0.009991), ~500x below $5 minimum; realizable value far below threshold even if liquid",
+    "No observable liquid exit on Story: Mimboku V2 factory getPair(USDT,WIP)=0 and getPair(USDT,USDC.e)=0; GeckoTerminal top_pools=[]/price null/volume 0; token not direct LayerZero OFT; fixed bridge fee exceeds $0.01 => realizable value $0",
+    "Static one-shot residue unchanged from dossier pin 26224404 through 26207995; no repeatable accrual/stream",
+    "Sibling executors' larger balances are access-controlled (fork tests prove unprivileged admin/withdraw/execute/reactorCallback revert); verdict flips only if executor accumulates >$5 stranded balance with a real exit"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-07",
+  "protocol": "Chamber Vaults (dHEDGE V2)",
+  "chain": "Optimism",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.049031905648501795,
+  "max_profit_usd": 0.00435726304916995,
+  "min_capital_usd": 0.0202,
+  "loops": 0,
+  "maturity_days": 1.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Extraction is dust: max gross $0.004357 (2.345314714706e-6 wstETH), far below the $5 NO-GO threshold and below all-in gas+funding.",
+    "One-shot, not loopable: first deposit permanently sets totalSupply>0; public gross across all 4 chains only $0.022806; ETH/Polygon instances gas-negative.",
+    "24h exit cooldown (86400s) prevents any atomic path; maturity 2026-12-23T00:23:37Z from pin.",
+    "All-in from ETH treasury is negative: standard bridge deposit $0.01733 + OP gas $0.00260 + swap $0.00027 vs $0.004357 gross = -$0.01584 one-way; round-trip with $0.03319 withdrawal = -$0.04903; profit asset cannot be repatriated economically.",
+    "Dossier gas arithmetic off 1000x: claimed ~$0.0000034 for ~2.3e12 wei; actual $0.002600; net in-kind $0.001757 not ~$0.0043.",
+    "Arbitrum private vault 0xb0db ($26.638) inaccessible (privatePool=true, membership=0); private OP/ETH vaults likewise.",
+    "Dossier PoolLogic hash citation 0xb226af6e... not reproducible; actual runtime hash 0x0d9579d3... (size 22926) at both pin blocks; bug still fork-proven."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

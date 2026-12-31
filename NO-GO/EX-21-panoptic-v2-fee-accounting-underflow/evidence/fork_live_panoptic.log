@@ -1,0 +1,57 @@
+# EX-21 live-state fork reproduction (read-only; no broadcast)
+# Pinned Ethereum mainnet block: 26682350 (hash 0x531042eae2484461b597501df6ebf2e7ee97b1596a5b26fda434c676de9c1f88, timestamp 1797899303 = 2026-12-22T00:28:23Z)
+# Command: cd /tmp/exwork/pan_live && forge test --match-path test/LivePanoptic.t.sol -vv
+# Compiler: solc 0.8.28, optimizer_runs=133, evm_version=cancun; fork RPC public Ethereum endpoint (no key)
+# Test source copy: evidence/fork_tests_panoptic.sol
+
+Compiling 20 files with Solc 0.8.28
+Solc 0.8.28 finished in 5.44s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/LivePanoptic.t.sol:159:9:
+    |
+159 |         uint256[] memory emptyFinal = new uint256[](0);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 6 tests for test/LivePanoptic.t.sol:LivePanopticTest
+[PASS] test_attacker_cannot_mint() (gas: 81305)
+Logs:
+  mint call ok? false
+  0x88cce429
+
+[PASS] test_attacker_cannot_settle_victim_via_dispatch() (gas: 92957)
+Logs:
+  attacker settle victim ok? false
+  0x88cce429
+
+[PASS] test_attacker_dispatchFrom_cannot_credit_attacker() (gas: 1118824)
+Logs:
+  attacker dispatchFrom ok? false
+  0xcdef092d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004
+  attacker CT0 assets 0
+  attacker CT1 assets 0
+
+[PASS] test_fresh_attacker_has_no_collateral_or_position() (gas: 107417)
+[PASS] test_live_state() (gas: 232670)
+Logs:
+  block 26682350
+  safeMode 3
+  CT0 totalAssets 85152725254
+  CT1 totalAssets 72067422697775154380
+  legs C084 5
+  legs D4E2 10
+  legs 236D 6
+  legs historical attacker 0
+  beacon impl 0x000000000000fb2D57fc55f94a69cFfD01d13268
+
+[PASS] test_owner_settle_under_lock_measures_premium_delta() (gas: 1837689)
+Logs:
+  C084 assets before settle 1000000000000000 1001591421388994597828
+  C084 assets after settle 999999997306797 1001590868079967365542
+  delta0 -2693203
+  delta1 -553309027232286
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 4.83s (10.11s CPU time)
+
+Ran 1 test suite in 4.84s (4.83s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

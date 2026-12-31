@@ -1,0 +1,65 @@
+{
+  "package": "EX-67-YFDAI-old-staking",
+  "warning": "UNSIGNED TEMPLATE ONLY. No private key, nonce, signature or key-bearing RPC URL. Canonical execution is run.sh (dry-run default). Do NOT broadcast from a public mempool on Ethereum mainnet. NO-GO economics: ceiling below $5 and >24h lock.",
+  "chainId": 1,
+  "pinned_block": 26682540,
+  "example_recipient": "0x000000000000000000000000000000000000bEEF",
+  "transactions": [
+    {
+      "step": "1_buy_exact_YFDAI",
+      "chainId": 1,
+      "to": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "value": "51779227907062900",
+      "data": "0xfb3bdb410000000000000000000000000000000000000000000000034e8b88cee2d400000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000f48657000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000f4cd3d3fda8d7fd6c5a500203e38640a70bf9577",
+      "note": "swapETHForExactTokens(61e18, path=[WETH,YFDAI], recipient, deadline=4102444800); value is live getAmountsIn at block 26682540; replace recipient and recompute value."
+    },
+    {
+      "step": "2_approve_staking",
+      "chainId": 1,
+      "to": "0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577",
+      "value": "0",
+      "data": "0x095ea7b3000000000000000000000000beb955a0af41c6553221daec9c9beb9b7ec216d9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "note": "YFDAI.approve(YfDAIstaking, max)"
+    },
+    {
+      "step": "3_deposit",
+      "chainId": 1,
+      "to": "0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9",
+      "value": "0",
+      "data": "0xb6b55f250000000000000000000000000000000000000000000000034e8b88cee2d40000",
+      "note": "deposit(61e18); charges 1.5% fee and credits 60.085 YFDAI; starts 72h cliff."
+    },
+    {
+      "step": "4_claimDivs_after_wait",
+      "chainId": 1,
+      "to": "0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9",
+      "value": "0",
+      "data": "0x19aa70e7",
+      "note": "claimDivs() after wait >72h; at 30d pending=3.555715068493150684 YFDAI; at ~30.43d pending reaches legacy L 3.606510658501163750 YFDAI."
+    },
+    {
+      "step": "5_withdraw",
+      "chainId": 1,
+      "to": "0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9",
+      "value": "0",
+      "data": "0x2e1a7d4d00000000000000000000000000000000000000000000000341d8cd27f1588000",
+      "note": "withdraw(60085000000000000000) for the 61 YFDAI deposit; 0.5% fee; use depositedTokens(sender)."
+    },
+    {
+      "step": "6_approve_router",
+      "chainId": 1,
+      "to": "0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577",
+      "value": "0",
+      "data": "0x095ea7b30000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "note": "YFDAI.approve(Uniswap V2 Router, max)"
+    },
+    {
+      "step": "7_sell_YFDAI_to_ETH",
+      "chainId": 1,
+      "to": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "value": "0",
+      "data": "0x18cbafe50000000000000000000000000000000000000000000000036f05ea39debca9dc000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000f48657000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000f4cd3d3fda8d7fd6c5a500203e38640a70bf9577000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "note": "swapExactTokensForETH(YFDAI balance, minOut=1, path=[YFDAI,WETH], recipient, deadline); example amountIn=63340290068493150684; dynamic at execution."
+    }
+  ]
+}

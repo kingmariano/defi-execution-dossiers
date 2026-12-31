@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-152",
+  "protocol": "PulseGun Farm",
+  "chain": "PulseChain (chain id 369)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 27.7,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Exit-liquidity cap: official Gun/WPLS pair holds 3,277.419227867111609486 WPLS = $0.016846 at fresh WPLS=$0.00000514003 (PulseX WPLS/DAI); all Gun pairs total ~$0.01864; even zero gas cannot reach the $5 GO floor.",
+    "Fresh fork max net after local gas at block 28391397: optimal 2,933,642 wei WPLS stake buys 3,809,569 wei PEPE -> 110,422,289,855,060,270,686,019,105,736 wei Gun -> 2,078.226926 WPLS gross ($0.010682) / 1,505.298078 WPLS net after 976,520 gas at base fee 586,704,673,463,498 ($0.007737); dust 1e6 wei route nets $0.006032. Dossier closed-form ~2,078 gross confirmed, but dossier omitted $5 floor and all-in bridge costs.",
+    "ETH-treasury all-in economics: PulseChain bridge docs min 0.018 ETH (~$27.69, exact on-chain min UNVERIFIED), live 0.30% return fee on 0.018 ETH = $0.08308, Ethereum gas ~$0.02379, Pulse gas ~$0.00295 => all-in net about -$0.099; realizable expected net now is $0.",
+    "Non-atomic/flashloan: reward only accrues on next block (same-block deposit+withdraw yields 0 Gun, fork negative control); PulseX V2 pair flash-swap works for WPLS (borrow 3,000,000 -> repay 3,009,028 wei, fork PASS) but cannot repay across block; Aave V3 Pool holds 0 bridged WPLS/PEPE/DAI/WETH, Balancer Vault 93.278 WPLS but 0 PEPE; own capital is dust ~$0.003 (fits $500).",
+    "Admin/state risk: single EOA owner/dev/marketing 0x861d683aD80144C8c2353F3A9154f07adD0EbE4b (code 0, nonce 354) can change GunPerBlock/tax/pools without timelock; public GunToken.pullTokens can brick official sells (no attacker gain)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

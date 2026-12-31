@@ -1,0 +1,103 @@
+{
+ "_comment": "Unsigned calldata templates for EX-203 GoldMiner (Sonic chain id 146). Sample attacker addresses A=0xA110...0001 and B=0xA110...0002; replace 'from' and regenerate data with your own A/B addresses (buyGold ref and approvals are address-specific only for ref; approvals/buys use sender implicitly). No key material. Use run.sh (recommended) for full 14-day cycle and state preflight.",
+ "chainId": "0x92",
+ "addresses": {
+  "USDC": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+  "USDC_MINER_A": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+  "USDC_MINER_B": "0xbb140C0698F526d10FC7De31DCc4370E60C83F95",
+  "NATIVE_MINER": "0x112ab27F55B30619AFc9Db89bEf89990627DeCd5",
+  "attacker_A": "0xA110000000000000000000000000000000000001",
+  "referral_B": "0xA110000000000000000000000000000000000002"
+ },
+ "gas_note": "Sonic baseFee 50 gwei at pin; ~100k gas per call; use cast estimate before each tx.",
+ "txs": [
+  {
+   "stage": "approve",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+   "value": "0x0",
+   "data": "0x095ea7b3000000000000000000000000463e7241a203d2e42c39f369ba13f7ae38c5c17cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "USDC approve USDC_MINER_A max"
+  },
+  {
+   "stage": "approve",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
+   "value": "0x0",
+   "data": "0x095ea7b3000000000000000000000000bb140c0698f526d10fc7de31dcc4370e60c83f95ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "USDC approve USDC_MINER_B max"
+  },
+  {
+   "stage": "open",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+   "value": "0x0",
+   "data": "0xa8615944000000000000000000000000a1100000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000020ced",
+   "note": "buy 0.134381 USDC, referral B"
+  },
+  {
+   "stage": "open",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0xbb140C0698F526d10FC7De31DCc4370E60C83F95",
+   "value": "0x0",
+   "data": "0xa8615944000000000000000000000000a1100000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000002158",
+   "note": "buy 0.008536 USDC, referral B"
+  },
+  {
+   "stage": "open",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x112ab27F55B30619AFc9Db89bEf89990627DeCd5",
+   "value": "0xd97426f3fbaab1",
+   "data": "0x0c431e93000000000000000000000000a110000000000000000000000000000000000002",
+   "note": "buy 0.061207780597148337 S, referral B"
+  },
+  {
+   "stage": "referral_sell",
+   "from": "0xA110000000000000000000000000000000000002",
+   "to": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+   "value": "0x0",
+   "data": "0x24cad2ec",
+   "note": "B sells initial referral gold"
+  },
+  {
+   "stage": "referral_sell",
+   "from": "0xA110000000000000000000000000000000000002",
+   "to": "0xbb140C0698F526d10FC7De31DCc4370E60C83F95",
+   "value": "0x0",
+   "data": "0x24cad2ec",
+   "note": "B sells initial referral gold"
+  },
+  {
+   "stage": "referral_sell",
+   "from": "0xA110000000000000000000000000000000000002",
+   "to": "0x112ab27F55B30619AFc9Db89bEf89990627DeCd5",
+   "value": "0x0",
+   "data": "0x24cad2ec",
+   "note": "B sells initial referral gold"
+  },
+  {
+   "stage": "hatch_day",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+   "value": "0x0",
+   "data": "0x086e479a000000000000000000000000a110000000000000000000000000000000000002",
+   "note": "Repeat once per 24h for 14 days (all 3 pools)"
+  },
+  {
+   "stage": "referral_sell_day",
+   "from": "0xA110000000000000000000000000000000000002",
+   "to": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+   "value": "0x0",
+   "data": "0x24cad2ec",
+   "note": "B sells referral gold daily after hatch"
+  },
+  {
+   "stage": "collect",
+   "from": "0xA110000000000000000000000000000000000001",
+   "to": "0x463e7241a203D2e42c39F369BA13F7AE38C5C17c",
+   "value": "0x0",
+   "data": "0x24cad2ec",
+   "note": "After 14 hatch days, sell daily on all 3 pools"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 845.10ms
+Compiler run successful!
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  snapshot(): replaced by `snapshotState`
+  revertTo(uint256): replaced by `revertToState`
+Ran 5 tests for test/DiamondLive.t.sol:DiamondLiveTest
+[PASS] test_exploit_drains_and_gas() (gas: 851719)
+Logs:
+  impl_deploy_gas: 280739
+  upgrade_and_drain_gas: 157139
+  attacker_arb: 719485966638750346
+  factory_arb_after: 0
+  victim_vault_arb_after: 0
+  usdce_drain_reverted: yes
+  usdce_drain_reason: Invalid factory
+
+[PASS] test_negative_existing_harvest_nothing() (gas: 62342)
+Logs:
+  harvest_call_ok: no
+  harvest_revert_return_len: 100
+
+[PASS] test_negative_insufficient_amount_reverts() (gas: 358719)
+Logs:
+  overdrain_reverted: yes
+  overdrain_reason: Balance not enough
+
+[PASS] test_negative_non_admin_upgrade_reverts() (gas: 324689)
+Logs:
+  non_admin_upgrade_reverted: yes
+  non_admin_reason: no-reason
+
+[PASS] test_state_live_matches() (gas: 207650)
+Logs:
+  chainid: 42161
+  evm_block_number_l1_view: 26682648
+  victim_vault_arb: 719485966638750346
+  victim_vault_usdce: 0
+  b3e2_vault_usdce: 519729143
+  factory_arb: 0
+  factory_mirth: 2098470739000000000000000000
+  pool65fe_cash: 0
+  pool65fe_borrows: 333440886
+  pool65fe_supply: 104280173
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 44.94ms (54.50ms CPU time)
+
+Ran 1 test suite in 47.07ms (44.94ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

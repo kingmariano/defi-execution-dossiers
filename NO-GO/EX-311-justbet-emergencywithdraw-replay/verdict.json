@@ -1,0 +1,162 @@
+{
+  "ex_id": "EX-311",
+  "protocol": "JustBet (WINR Protocol)",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 537910031,
+  "state_checked_at": "2026-12-30T01:38:03Z",
+  "min_capital_usd": 10.24,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (multi-epoch/off-chain settler root + Merkle proof; atomic flashloan impossible)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4898.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN ethereum(1)->arbitrum(42161) native ETH: 0.005 ETH request costs srcAmount 0.005029335649838662 ETH -> 0.0049960008 ETH (~$0.011 fee, seconds); env RPC_URL / own Arbitrum RPC for USDC.e WINR buy; native ETH is Arbitrum gas token; fallback canonical Arbitrum bridge L1->L2 (~minutes) or CEX ETH withdrawal.",
+  "bridge_route_chain_to_eth": "deBridge DLN arbitrum(42161)->ethereum(1) native ETH: 0.005 ETH request srcAmount 0.005036050410761762 ETH -> 0.0049960008 ETH (~$0.011); USDC.e->ETH deBridge quote 5 USDC.e request src 5.057511 USDC.e -> 0.003266326 ETH ($5.032); fallback canonical Arbitrum bridge withdrawal (~7 days), CEX deposit/KYC, or swap USDC.e->WETH->ETH.",
+  "private_mempool": "Arbitrum One centralized sequencer: no public pending-tx mempool and no verified canonical Flashbots Protect/MEV Blocker Arbitrum relay (rpc.flashbots.net/arbitrum returned Ethereum height, not Arbitrum); submit via own/private Arbitrum RPC or direct sequencer https://arb1.arbitrum.io/rpc (cast publish/forge --broadcast), optional Timeboost/priority fee; Merkle leaf binds msg.sender so copycat cannot reuse proof; decisive blocker is proof availability.",
+  "siblings": [
+    {
+      "target": "JustBet WINREscrow (this target)",
+      "chain": "Arbitrum",
+      "address": "0xD75a51364440dAF83B78B9888D2b8F28eaC0D280",
+      "tvl": "33,212,456.0164 WINR escrow; realizable exit $5,398.46 USDC.e",
+      "est_extractable_usd": 4898.0,
+      "status": "live vulnerable; NO-GO proof blocker",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "EX-382 WINR Protocol (duplicate)",
+      "chain": "Arbitrum",
+      "address": "0xD75a51364440dAF83B78B9888D2b8F28eaC0D280",
+      "tvl": "31,858,911 WINR at its pin 537569847",
+      "est_extractable_usd": 0,
+      "status": "same deployed contract/root cause as EX-311; dossier calls itself duplicate; parent must deduplicate",
+      "evidence": "extractables/conditional/EX-382-winr-protocol-emergencywithdraw-replay.md"
+    },
+    {
+      "target": "USDEscrow hardened fork",
+      "chain": "Arbitrum",
+      "address": "0xFA08f38FEC2a9037bcdA2043B92d8f585031aD38",
+      "tvl": "4,944.45 USDC",
+      "est_extractable_usd": 0,
+      "status": "fixed: snapshotEpoch, cumulative emergencyClaimed, 3-day delay",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "WINRBankroll",
+      "chain": "Arbitrum",
+      "address": "0x5eD22F7693fea5A0B45dB31771aa94E941b6df8a",
+      "tvl": "446,373,706 WINR",
+      "est_extractable_usd": 0,
+      "status": "share accounting reconciles; no unprivileged drain found",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "WINR token / legacy staking/OFT",
+      "chain": "Arbitrum",
+      "address": "0xD77B108d4f6cefaa0Cae9506A934e825BEccA46E; 0x248D...; 0x7fBA...; 0x9e1841...",
+      "tvl": "~26.9M WINR legacy + 2.5M OFT + 1,073 USDC",
+      "est_extractable_usd": 0,
+      "status": "token standard/mint gated; legacy sources unverified but no equal-or-higher path found",
+      "evidence": "dossier/address discovery"
+    }
+  ],
+  "blockers": [
+    "Decisive blocker: own-leaf Merkle proof is not permissionlessly obtainable. Leaf=keccak256(bytes.concat(keccak256(abi.encode(msg.sender,amount,epoch)))) bound to msg.sender; only merkleRoots[epoch] is on-chain; deployed frontend has no emergencyWithdraw selector 0xbc1b101b/UI/route (63 JS chunks, sitemap 66 URLs, /emergency /recover /proof /merkle /verify 404), no public proof API, 0 all-time EmergencyWithdrawal logs (Etherscan No records found).",
+    "Trigger requires off-chain settler 0x308a0f4Fd17a4c4d4c0f57796F5eD73F1Ce50bFA to include attacker balance in a future settle root AND disclose the sibling Merkle path; settle is onlySettler and cannot be forced; PoC cheats with vm.prank(settler) single-leaf root + empty proof, which real attacker cannot do.",
+    "Dossier economics overstated: 31.44M WINR headline $21,446.93 counted NAV as cash; live Kyber exit for full 33.21M WINR escrow is only $5,398.46 USDC.e (78.3% haircut). PoC B=1M WINR costs ~$775-780 (> $500 budget); at $500 budget k=2 theoretical net ~$428.02 before gas/bridge.",
+    "Proof-remediation flip: a public/verified operator proof API or emergency tree publication for any user's leaf would enable a triggerable_conditional candidate; also duplicate EX-382 must be deduplicated by parent (same contract/root cause).",
+    "UNVERIFIED: off-chain operator proof issuance policy; fallback bridge quotes (Wormhole/Mayan/CEX); WINRBankroll/legacy contracts not re-audited beyond dossier/state check."
+  ],
+  "risks": [
+    {
+      "risk": "Proof availability: no permissionless own-leaf Merkle proof (decisive)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not deposit; script aborts NO_PROOF_SUPPLIED; proceed only if operator publishes verifiable proof/tree against on-chain root"
+    },
+    {
+      "risk": "Smart contract: emergencyWithdraw accepts any historical epoch/per-epoch claims only",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live fork-proven vulnerable; only owner upgrade fixes; do not execute until proof exists"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can scheduleUpgrade+upgrade after 24h timelock; settler/backend can stop root posting or withhold proofs",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor ActionScheduled/Upgraded and roots; owner is single EOA; pause does not stop emergencyWithdraw"
+    },
+    {
+      "risk": "Market/exit liquidity: 33.21M WINR realizes only $5,398 USDC.e (78.3% haircut) in thin pools",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Size to <=$500 slice and quote Kyber live; bridge small USDC.e; do not count NAV as cash"
+    },
+    {
+      "risk": "Execution/RPC/gas failure after deposit; off-chain balance needs cooperative normal withdrawal",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run preflight, private RPC, gas headroom; do not deposit without proof"
+    },
+    {
+      "risk": "MEV/front-run/copycat",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Leaf bound to msg.sender prevents proof reuse by other addresses; private sequencer RPC and priority fee"
+    },
+    {
+      "risk": "Bridge failure (deBridge ETH/Arbitrum or USDC.e exit)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback canonical Arbitrum bridge (7d) or CEX; small ticket costs ~$0.011-0.03"
+    },
+    {
+      "risk": "Regulatory/legal: online casino/gambling and account terms",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No play/deposit in this audit; review jurisdiction/ToS before any off-chain account interaction"
+    },
+    {
+      "risk": "Token behavior: WINR standard ERC20 18-decimals, supply maxed and mint gated",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified token state; leaf units raw 1e18"
+    },
+    {
+      "risk": "Worst-case loss if NO-GO ignored: deposited B + gas + bridge (~$500.24 for $500 B) with no on-chain rescue",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not broadcast/deposit; script defaults dry-run and aborts without proof"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EmergencyWithdraw.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_template.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/economics_calculations.json",
+    "evidence/etherscan_deposits_recent.json",
+    "evidence/etherscan_emergencyWithdrawal_alltime.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/fork_test_fresh.sol",
+    "evidence/impl_emergencyWithdraw_excerpt.txt",
+    "evidence/kyber_exit_quotes.json",
+    "evidence/live_state_pin.json",
+    "evidence/proof_surface_findings.json",
+    "verdict.json"
+  ]
+}

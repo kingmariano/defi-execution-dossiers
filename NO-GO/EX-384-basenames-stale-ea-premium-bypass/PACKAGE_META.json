@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-384",
+  "protocol": "Basenames",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Eligibility proof gate (decisive): EA only exposes discountedRegister(); its sole active discount uses CBIdDiscountValidator 0x6E89... with root 0x6e991f8bf610d9b4bf3f711184fb8fd32c459b2fdbf4a4b7082ff1c9d1771685, verifying MerkleProofLib.verify(proof, root, keccak256(abi.encodePacked(msg.sender))). The dossier's historical proof validates false at the fresh pin (tested), no attacker-controlled leaf/proof exists, no on-chain way to obtain or forge a proof, and it is one use per address (cb.id pre-2024-08-09 / Coinbase verification off-chain credential). discountedRegister reverts InvalidDiscount without it.",
+    "No realizable cash exit: the exploit yields a Basenames ERC-721 name, not ETH; OpenSea snapshot shows floor ~0.00001 ETH (~$0.016), 24h volume $0.02, 3.46M total supply, 1262 listed; no observable bid for the live premium-window name 'cliche'; the ~95.56 ETH avoided protocol premium is not cash. Realizable value ~$0-0.02, far below $5 and below extraction/exit costs.",
+    "No permissionless trigger manufacture: current-root Merkle tree cannot be modified by an unprivileged actor; owner 0xF7F5... could remove EA controller or rotate oracle at any time; historical replay of block 18473572 proof fails at current root (root rotated since).",
+    "Dossier errors: BaseRegistrar address typo in dossier (missing 'A4' in 0x03c4738Ee98aE44591e1A4F3CaB6641d95DD9a; correct deployed address 0x03c4738Ee98aE44591e1A4A4F3CaB6641d95DD9a); dossier's ~100 ETH quote used vm.warp(2,518,736,050) (2049) on 'jesse' which is registered until expiry 2,510,960,049, not a live available name; live available 'cliche' verified with 95.556378720998221588 ETH URC quote at pin 77120635."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,115 @@
+{
+  "ex_id": "EX-165",
+  "protocol": "Quantum Unit",
+  "chain": "BNB Smart Chain (56)",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 141276394,
+  "state_checked_at": "2026-12-24T19:56:37Z",
+  "min_capital_usd": 7.67,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 non-atomic 186.3998-day / 5,368,314-period compounding gate (16,104,942 s); same-block withdraw recovers max 0.95*D (shortfall 0.05*D, fork-proven); Aave V3 BSC aWBNB 124,833.25650823342 WBNB, Venus vBNB 482,023.479686 BNB, Pancake V2 WBNB/USDT liquidity exist but cannot cover a multi-block time lock",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 21.96,
+  "max_profit_usd": 21.96,
+  "maturity_days": 186.4,
+  "maturity_date": "2027-06-29T05:32:19Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum L1 ETH -> BSC BNB via Relay intent bridge deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 on chain 1; live quote 2026-12-24: 0.005 ETH ($7.66609 Chainlink / $7.65122 Relay) -> 0.016596097018309576 BNB ($7.583681), impact $0.067539 (-0.88%), timeEstimate 1; fallback Binance CEX deposit ETH/USDT -> buy BNB -> withdraw BEP20 BNB to BSC (~2-5 min, venue fee/min) or layer-zero/Stargate route; BNB gas token received in same funding leg.",
+  "bridge_route_chain_to_eth": "BSC BNB -> Ethereum L1 ETH via Relay intent bridge deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 on chain 56; live quote for profit 0.048545194336038784 BNB ($22.183003) -> 0.014401595842498791 ETH ($22.037956), impact $0.145047 (-0.65%), timeEstimate 4; linear full-wallet estimate 0.06513129135434836 BNB -> 0.01932208836764335 ETH ($29.62499), net all-in $21.9589 vs $7.66609 funding; fallback Binance BEP20 BNB deposit -> sell -> ETH withdraw or hold BNB.",
+  "private_mempool": "BSC has a public mempool; use bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (chain 56 verified) via RPC_URL env, or 48 Club https://rpc.48.club, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance, BlockRazor https://bsc.blockrazor.xyz. Submit private via ./run.sh invest now and ./run.sh withdraw at maturity; deposit not secret-critical, withdrawal is sensitive (5 existing users can withdraw pooled BNB and owner can upgrade); atomic withdraw tx plus balance/impl monitoring.",
+  "siblings": [
+    "QuantumUnit staking proxy 0x81889aeC6fDC400EC9786516c3adC14D59fc361E (BSC) is the only value-holding staking deployment; DefiLlama protocol/quantum-unit chains: [Binance] only; impl 0x958c...C25e8 verified.",
+    "PancakeSwap V2 factory 0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73 getPair(QU,WBNB)=0x0 at fresh pin; QU/WBNB no pool; QU/USDT pair 0xC84Ec4b65b7BF2994592D7D3e13D18BEb5CA9e0F only market with 96 USDT/3 QU and last swap 2023-10-21; QU minted 0.003224733 QU -> 0.102823 USDT dust.",
+    "No other factory pools scanned (UNVERIFIED outside Pancake V2); QU total supply 10.15936566862 QU, owner holds 7.07589958594 QU, pair holds 3 QU; no other value-holding deployment found in dossier/address registry.",
+    "Duplicate/overlap: pocs/INDEX.csv contains only EX-165 for Quantum Unit; prior EX-01..EX-83 reports have no Quantum Unit; same unfunded-compounding/self-referral class as EX-20 NoxFund and EX-101 BNBMiner Finance but distinct contracts/addresses/pools.",
+    "Other chains: none per DefiLlama chains [Binance]; token address only bsc:0x7641...5f4d."
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Timing/compounding: 186.3998-day wait (5,368,314 periods) to full drain; shorter waits yield lower profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Exact min-period binary search in script; abort until payout==contract balance; alternatives 31d/0.15 BNB ($19.00) and 60d/0.1 BNB ($20.14) documented Residual: Funds exposed 6+ months to price/admin/other-user risk."
+    },
+    {
+      "risk": "Competing withdrawal by 5 existing users drains pooled 0.049 BNB before maturity",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor balance; abort if balance < 49,045,194,336,038,784 wei; private RPC; existing totalUsers/totals unchanged since pin; last-user date UNVERIFIED Residual: Pool may be emptied first; loss ~0.01 BNB deposit+gas ($4.58) + bridge fee."
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can UUPS-upgrade or change fees/rate/token anytime; no timelock",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks impl slot, proxy/impl/token hashes, owner, all params; abort on any change; owner nonce 51 unchanged; monitor during 186d Residual: Upgrade during 186d could block path; max loss ~$4.65 on-chain / $7.67 funding."
+    },
+    {
+      "risk": "Smart contract: code/math/guard bug or unexpected revert/insolvency behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Code hashes match dossier; fork-proven deposit/withdraw at exact periods; ABDK rounding verified; no pause/blacklist; contract balance guard Residual: Contract is insolvent by design; stranded accounting after drain."
+    },
+    {
+      "risk": "Market/price: BNB/USD moves over 186 days",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Profit in BNB (~0.048545 BNB); live Chainlink $457.3056; repatriate at maturity or hold; USD net ~$21.96 at pin Residual: BNB price decline reduces USD value; no stable asset in contract."
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce/key handling error",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "BSC gas 50,000,000 wei; ~200k total gas = $0.00457; private RPC; env-only PRIVATE_KEY; script preflight/abort gates Residual: Small gas loss ~$0.005."
+    },
+    {
+      "risk": "MEV/front-running/copycat at withdrawal on public BSC mempool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (or 48Club/Pancake MEV Guard/BlockRazor); atomic withdraw; accounting non-transferable; monitor balance before tx Residual: Existing users/owner can still race/withdraw; public submission could expose withdraw."
+    },
+    {
+      "risk": "Bridge/funding/repatriation: Relay 0.88% in / 0.65% out; BSC-L1 bridge failure or quote drift",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes froze in evidence; fallback Binance CEX BEP20 withdrawal or hold BNB; small position; funding 0.005 ETH leaves BNB buffer Residual: ~$0.21 modeled cost; route/counterparty delay risk."
+    },
+    {
+      "risk": "Regulatory/legal: exploiting insolvent Ponzi-style contract could be contested; no KYC/allowlist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only analysis; no agent signing/broadcast; user legal review; own wallet/env key only Residual: Legal/regulatory risk outside contract."
+    },
+    {
+      "risk": "Token behavior/exit: QU minted dust and QU/USDT pair stale since 2023-10-21",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not count QU in net; live router quote 0.102823 USDT for 0.003224733 QU; ignore if no exit Residual: Dust only; no impact on primary BNB profit."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX165.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_invest.json",
+    "broadcast/unsigned_tx_withdraw_template.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test.sol",
+    "evidence/rpc_raw.json",
+    "evidence/siblings_check.json",
+    "verdict.json"
+  ]
+}

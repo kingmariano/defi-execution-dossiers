@@ -1,0 +1,41 @@
+#pragma version 6
+txna ApplicationArgs 0
+pushbytes "close"
+==
+bz pay_branch
+txna ApplicationArgs 1
+btoi
+store 0
+itxn_begin
+pushint 4
+itxn_field TypeEnum
+pushint 0
+itxn_field Fee
+load 0
+itxn_field XferAsset
+pushint 0
+itxn_field AssetAmount
+txn Sender
+itxn_field AssetReceiver
+txn Sender
+itxn_field AssetCloseTo
+itxn_submit
+int 1
+return
+pay_branch:
+itxn_begin
+pushint 1
+itxn_field TypeEnum
+pushint 0
+itxn_field Fee
+txn Sender
+itxn_field Receiver
+global CurrentApplicationAddress
+acct_params_get AcctBalance
+pop
+pushint 100000
+-
+itxn_field Amount
+itxn_submit
+int 1
+return

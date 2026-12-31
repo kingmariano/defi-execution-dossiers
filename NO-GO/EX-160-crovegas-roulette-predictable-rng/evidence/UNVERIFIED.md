@@ -1,0 +1,5 @@
+# EX-160 UNVERIFIED items
+
+- **Crypto.com App centralized Bridge / CEX fallback exact minimum and withdrawal fee**: requires a KYC account; not verified. Exact amount is $0.48 net before bridge; any minimum/fee > $0.48 makes exit impossible; official Cronos IBC bridge only connects Cronos POS <-> Cronos EVM, not Ethereum. Symbiosis on-chain reverse quote returned HTTP 400 "Amount is too low to cover fees", verified at $0.50 size.
+- **Tectonic flashloan availability**: Tectonic is the largest Cronos lending protocol (DefiLlama TVL ~$6.15M, Compound-v2 fork) and has no documented flashLoan entrypoint; canonical Aave V3/Morpho/UniV3 addresses have no code on Cronos and the Balancer V2 deterministic address holds 0 WCRO / 0 KITTY. Flashloan is unnecessary because all-in capital is $0.12, so no lender fork test was required.
+- **Exact blocks for Symbiosis API quotes**: API quotes are off-chain aggregate quotes at 2026-12-24T20:52Z, not pinned to a block; on-chain Cronos router/gateway addresses were code-checked at pin 113839789.

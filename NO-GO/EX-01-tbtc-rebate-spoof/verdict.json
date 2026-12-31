@@ -1,0 +1,165 @@
+{
+  "ex_id": "EX-01",
+  "protocol": "tBTC (Threshold Network)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682323,
+  "state_checked_at": "2026-12-22T00:22:59Z",
+  "min_capital_usd": 8973,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (atomic impossible because BTC settlement is asynchronous; Aave V3 tBTC aToken liquidity 0 at pin)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -1796.69,
+  "max_profit_usd": 20.73,
+  "maturity_days": 26,
+  "maturity_date": "2027-01-17T00:23:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the target chain (no cross-chain bridge). ETH is native gas. ETH->WETH wrap -> Uniswap V3 WETH/WBTC 0.05% pool 0x4585FE77225b41b697C938B018E2Ac67Ac5a20c0 -> Curve WBTC/tBTC pool 0xB7ECB2AA52AA64a717180E030241bC75Cd946726 (get_dy 0->1); live slippage/impact ~0.05-0.22% at 0.5-12.4 BTC; gas ~$0.2-0.5 at pin. Minting tBTC from BTC costs 0.2% deposit fee (depositTreasuryFeeDivisor=500).",
+  "bridge_route_chain_to_eth": "Redemption pays BTC on Bitcoin to attacker output script. On-chain exit: BTC deposit to tBTC Bridge 0x5e4861a80B55f035D899f66772117F00FA0E8e7B (0.2% deposit fee, dust 1,000,000 sat, async sweep+SPV) -> mint tBTC -> Curve tBTC/WBTC -> Uni V3 WBTC/WETH 0.05% = ~0.25-0.4% (negative at all sizes). CEX exit: BTC->ETH sale 0.1%-0.6% + ETH withdrawal ~$0.45-$1.50 (account tier UNVERIFIED); optimizer best-case 0.1%+$1 fixed gives max +$20.73 at 1 BTC; at 0.2% all sizes negative. Thorchain/Chainflip quotes UNVERIFIED (empty/400).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (or MEV Blocker https://rpc.mevblocker.io). Exact command: PRIVATE_RPC_URL=REDACTED CONFIRM_BROADCAST=YES ./submit.sh --broadcast (equivalently forge script BroadcastRedeem.s.sol --rpc-url $PRIVATE_RPC_URL --broadcast). Never submit to public mempool.",
+  "siblings": [
+    {
+      "target": "EX-01 Bridge/RebateStaking callback redemption",
+      "chain": "Ethereum",
+      "address": "Bridge 0x5e4861a80B55f035D899f66772117F00FA0E8e7B; RebateStaking 0x0184739C32edc3471D3e4860c8E39a5f3Ff85A45",
+      "liquidity_or_cap": "2.4319228 BTC rebate cap over 56 stakers; Curve WBTC/tBTC ~$6M TVL; Uni V3 WBTC/WETH ~$30M",
+      "estimated_extractable": "gross peak +$109.6 at 2.5 BTC; net max +$20.73 at 1 BTC best-case 0.1% CEX exit; verifiable on-chain exit <=0",
+      "status": "LIVE, fork-proven at block 26682323",
+      "evidence": "evidence/block_and_state.json; evidence/staker_rebates_live.json; evidence/forge_live_verify.log"
+    },
+    {
+      "target": "TBTCVault.receiveApproval (approveAndCall) alternative entry point",
+      "chain": "Ethereum",
+      "address": "0x9C070027cdC9dc8F82416B2e5314E11DFb4FE3CD",
+      "liquidity_or_cap": "same 2.4319228 BTC cap",
+      "estimated_extractable": "same economics/constraints",
+      "status": "LIVE (same _unmintAndRedeem path)",
+      "evidence": "evidence/source_diff.md"
+    },
+    {
+      "target": "Other stakers: 0xa79a356b01ef805b3089b4fe67447b96c7e6dd4c 1.59576947 BTC; 0xc37704a457b1ee87eb657cae584a34961e86acac 0.5 BTC; 0x1b6f86419eafea1b4fcf395f716317359e7b1896 0.16 BTC; 0x0b51fd4f973e73884630726737856091d1bdf664 0.06310318 BTC; victim 0x161537090510614dB39D451c84916E7A111464bc 0.02720533 BTC",
+      "chain": "Ethereum",
+      "address": "RebateStaking 0x0184739C32edc3471D3e4860c8E39a5f3Ff85A45",
+      "liquidity_or_cap": "243,192,280 sat (2.4319228 BTC) total",
+      "estimated_extractable": "same per-slice negative/at-best marginal profit; none banned",
+      "status": "LIVE",
+      "evidence": "evidence/staker_rebates_live.json; evidence/watchtower_checks.json"
+    },
+    {
+      "target": "tBTC L2 gateways/tokens (Arbitrum/Optimism/Base/Polygon/BOB/Solana/Starknet/Sui)",
+      "chain": "L2/non-EVM",
+      "address": "campaign addresses deployments",
+      "liquidity_or_cap": "n/a",
+      "estimated_extractable": "0",
+      "status": "no RebateStaking/callback redemption on L2",
+      "evidence": "campaign addresses/tbtc.json sweep"
+    },
+    {
+      "target": "Legacy tBTC v1 token/vending machines",
+      "chain": "Ethereum",
+      "address": "0x8dAEBADE922dF735c38C80C7eBD708Af50815fAa",
+      "liquidity_or_cap": "~4 tBTC v1 supply; vending balances near 0",
+      "estimated_extractable": "0",
+      "status": "no redemption rebate path",
+      "evidence": "campaign addresses/tbtc.json sweep"
+    }
+  ],
+  "blockers": [
+    "NO-GO economics: under $500 budget max ~0.0112 BTC => fee waiver ~$1.01 gross, net negative after exit/gas and below $5 floor.",
+    "Dossier 12.4 BTC net (~$1,150-$1,200) is wrong on live state: WETH->WBTC(Uni 0.05%)->tBTC(Curve) acquisition costs $558,508 for 12.4 BTC output worth $557,269 even with fee waiver (gross -$1,238.42; net -$1,796.69 at 0.1% exit); dossier omitted acquisition slippage and BTC->ETH exit cost.",
+    "Optimized peak is only +$20.73 net at 1.0 BTC on ~$44,874 capital, and only with an unverified 0.1% CEX BTC->ETH exit tier; at 0.2% exit every size is negative; verifiable on-chain exit (tBTC deposit 0.2% + swaps ~0.25-0.4%) is negative.",
+    "Minimum profitable capital (best-case exit) ~$8,973 (0.2 BTC) = shortfall ~$8,473 vs $500.",
+    "Worst case loses full principal: pending redemption refund on timeout (2,246,400 s = 26 days) or watchtower veto goes to request.redeemer = victim staker, not attacker; risk-adjusted EV negative.",
+    "Bug itself is live and fork-proven; fix PR #965 absent from deployed Bridge/Redemption/RebateStaking/TBTCVault; NO-GO is economic/risk, not a false positive."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: watchtower veto/delay or 26-day redemption timeout refunds Bank balance to victim redeemer",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fresh output script, non-banned staker, private submission, monitor pendingRedemptions/watchtower; no cancel exists; treat principal as at risk"
+    },
+    {
+      "risk": "Smart contract: Bridge/RebateStaking/TBTCVault upgrade or PR #965 fix deployed before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Re-run code-hash/selector and fork preflight immediately before any broadcast"
+    },
+    {
+      "risk": "Smart contract: rebate cap already consumed/partial rebate, invalid/stale script or dust revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight getAvailableRebate>=fee, fresh standard P2WPKH script, amount>=dust"
+    },
+    {
+      "risk": "Market: tBTC/WBTC/ETH basis + DEX slippage exceeds 0.2% fee waiver",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Optimize/limit size; already negative at 12.4 BTC, only marginal bestcase at 1 BTC; re-quote live"
+    },
+    {
+      "risk": "Market: BTC price moves during async redemption; CEX spread/withdrawal fee on BTC->ETH exit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Hedge/short BTC or immediate CEX limit sale; exit sensitivity 0.1%-0.6%; account tier unverified"
+    },
+    {
+      "risk": "Execution: RPC failure, nonce/ordering, key handling, approve lands but redeem fails or vice versa",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run/simulation, submit.sh env and chain-id gates, private RPC, separate approve; reset allowance on partial failure"
+    },
+    {
+      "risk": "MEV/front-running: copycat consumes victim rebate cap from public mempool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Flashbots Protect or MEV Blocker; fresh output script; never public mempool"
+    },
+    {
+      "risk": "Bridge/BTC: off-chain wallet/SPV liveness, BTC fee spike up to 100,000 sat cap, SPV delay",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Active wallet Live with 2,020.9 BTC UTXO; monitor; timeout/refund risk remains to victim"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions/withdrawal freeze, tax reporting on BTC redemption",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use compliant CEX/self-custody; legal review; on-chain exit route is negative"
+    },
+    {
+      "risk": "Counterparty: BridgeGovernance/Council admin upgrade, tBTC wallet operators, CEX solvency",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Monitor code/slots; limit CEX exposure to exit window; preflight abort on changes"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/BroadcastRedeem.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/block_and_state.json",
+    "evidence/broadcast_script_dryrun.log",
+    "evidence/calculations.md",
+    "evidence/curve_pool_quotes.json",
+    "evidence/forge_live_verify.log",
+    "evidence/live_redeem_test.sol",
+    "evidence/market_liquidity.json",
+    "evidence/optimizer_quotes.json",
+    "evidence/source_diff.md",
+    "evidence/staker_rebates_live.json",
+    "evidence/unverified.md",
+    "evidence/watchtower_checks.json",
+    "verdict.json"
+  ]
+}

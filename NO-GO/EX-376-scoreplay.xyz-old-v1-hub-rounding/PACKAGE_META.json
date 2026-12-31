@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-376",
+  "protocol": "ScorePlay.xyz (old Base V1 LBC hub)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0705,
+  "max_profit_usd": 0.1313,
+  "min_capital_usd": 0.114,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic ceiling below $5: max gross extraction 118,511,250,000,000 wei = $0.18437 at live $1,555.72/ETH; even at zero gas/bridge cannot reach $5. Measured fresh fork 17 cycles PASS.",
+    "Corrected all-in net: gross $0.18437 - measured Base L2 gas $0.05304 (5,681,721 gas * 6,000,000 wei) - L1 data fee $0.000044 - Relay round-trip fixed fees $0.06076 = $0.07053 (or $0.13129 with Base gas pre-funded).",
+    "Not loopable / not time-accruing: one-time lbcs(kasd2).ethBalance bucket 124e12 wei yields 17 cycles then 2,450,000,000,000 wei unsellable dust; 18th sell reverts; cumulative terminates.",
+    "Siblings immaterial: 0xad83 max 0.0000011 ETH ($0.00171), 0xfcab empty, fixed contracts no unprivileged bug.",
+    "Flashloan unnecessary: 0 principal, gas ~$0.053; no lender needed. What would flip: reachable bucket >3000x larger or ETH >~$42,000."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

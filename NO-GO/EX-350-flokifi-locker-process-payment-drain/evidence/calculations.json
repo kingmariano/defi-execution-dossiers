@@ -1,0 +1,624 @@
+{
+ "ex_id": "EX-350",
+ "pinned_block": 142299710,
+ "block_hash": "0x5d1969ed532bfc3be4756a15e66453a18f8d5c4156578935ca42751275f8cbc7",
+ "block_timestamp": 1798603068,
+ "payment_id": 439,
+ "payer_scan": {
+  "decoded_users": 126,
+  "positive_allowance_count": 27,
+  "usdt_min_balance_allowance_sum": 0.03003418934882839,
+  "tokenfi_min_balance_allowance_sum": 6.387463398,
+  "tokenfi_usdt_pair": {
+   "address": "0xb58f64f6950ab0f006090eba0b00c0ccdaff43d9",
+   "reserve_tokenfi_raw": 21775921481917,
+   "reserve_usdt_raw": 22455460384922845117,
+   "tokenfi_float": 21775.921481917,
+   "usdt_float": 22.455460384922844,
+   "spot_price_usd": 0.001031205976912166
+  },
+  "tokenfi_sale_proceeds_all_victims_usd_via_pancake_0p25pct": 0.006568995925999399,
+  "victims_with_positive_min_balance_allowance": 12,
+  "gross_attacker_upper_bound_25pct_usd": 0.009150796318706949,
+  "usdt_upper_bound_25pct_usd": 0.007508547337207097,
+  "tokenfi_upper_bound_25pct_usd": 0.0016422489814998497
+ },
+ "gas": {
+  "bsc_gas_price_wei": 50000000,
+  "gas_price_gwei": 0.05,
+  "bnb_usd": 455.46523993336007,
+  "top_single_call_gas_used_fork_approx": 442601,
+  "top_single_call_gas_cost_bnb": 2.213005e-05,
+  "top_single_call_gas_cost_usd": 0.010079468532987254
+ },
+ "best_single_call": {
+  "victim": "0xC29db73d066A65B24Cf90a4e375CD674eC5C476E",
+  "platform": "LaunchPad Project 0x000...38c58ebcf6ac8a6c4f35402a96b58635da27d912d5",
+  "service_amount_units": 24,
+  "usdt_price_per_unit": 0.001,
+  "gross_charged_usdt": 0.024,
+  "referrer_bps": 2000,
+  "attacker_gross_usdt": 0.0048,
+  "gas_usd": 0.010079468532987254,
+  "net_usd": -0.005279468532987255
+ },
+ "dossier_victim_check": {
+  "victim": "0x6c7B74f1A4433f37b4605Ef43Fd0765F8b91a0f4",
+  "usdt_allowance": 4999.986,
+  "usdt_balance": 0.000322622444928701,
+  "discount_bps_locker": 9999,
+  "max_locker_25pct_attacker_now_usd": 8.065561123217525e-05
+ },
+ "flashloan": {
+  "atomic_usdt_loan": {
+   "hypothesis": "borrow USDT, top up victim, call processPayment as referrer",
+   "example_borrow_usdt": 5000,
+   "referrer_share_25pct": 1250,
+   "flashloan_fee_5bps_usdt": 2.5,
+   "attacker_net_after_repay_usdt": -3752.5,
+   "result": "impossible to repay; loss >= 75.05% of loan"
+  },
+  "atomic_usdt_loan_100pct_platform": {
+   "hypothesis": "create platform with 10000bps referrer ($50 create fee), borrow X, top up victim, pull back 100% as referrer",
+   "platform_creation_fee_usd": 50,
+   "attacker_net_even_at_zero_flashloan_fee_usd": -50,
+   "result": "negative for any live dust victim; net -$50 minus gas"
+  },
+  "acquisition_only": {
+   "result": "not applicable: exploit pulls victim allowance; attacker acquires no position"
+  },
+  "lp_receipt_pt_flashloan": {
+   "result": "not applicable: no LP/receipt/PT token involved"
+  },
+  "collateralized_loop": {
+   "result": "not applicable: victim allowance cannot be manufactured by collateral"
+  },
+  "cross_chain_nonatomic": {
+   "result": "not required; BSC and Base single-chain state"
+  },
+  "final_determination": "unnecessary (zero attacker principal; gas-only ~$0.010/call) and loan-funded top-up is value-destructive (-75% or -$50 fee)"
+ },
+ "bridge": {
+  "eth_to_bsc_0p01eth_quote": {
+   "pair": "1->56",
+   "fromToken": "0x0000000000000000000000000000000000000000",
+   "toToken": "0x0000000000000000000000000000000000000000",
+   "fromAmount": "10000000000000000",
+   "tool": "layerswap",
+   "toAmount": "33773710000000000",
+   "toAmountMin": "33604840000000000",
+   "approvalAddress": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+   "executionDuration": 23,
+   "fromAmountUSD": "15.4157",
+   "toAmountUSD": "15.3687",
+   "gasCosts": [
+    {
+     "type": "SEND",
+     "price": "73162829",
+     "estimate": "178078",
+     "limit": "231501",
+     "amount": "13028690262662",
+     "amountUSD": "0.0201",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 1,
+      "symbol": "ETH",
+      "decimals": 18,
+      "name": "ETH",
+      "coinKey": "ETH",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+      "priceUSD": "1541.57",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     }
+    }
+   ],
+   "feeCosts": [
+    {
+     "name": "LIFI Fixed Fee",
+     "description": "Fixed LIFI fee, independent of any other fee",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 1,
+      "symbol": "ETH",
+      "decimals": 18,
+      "name": "ETH",
+      "coinKey": "ETH",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+      "priceUSD": "1541.57",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "25000000000000",
+     "amountUSD": "0.0385",
+     "percentage": "0.0025",
+     "included": true,
+     "feeSplit": {
+      "lifiFee": "25000000000000",
+      "integratorFee": "0",
+      "recipients": [
+       {
+        "name": "lifi",
+        "type": "FIXED",
+        "fee": "25000000000000"
+       }
+      ]
+     }
+    },
+    {
+     "name": "LayerSwap fee",
+     "description": "LayerSwap bridge fee",
+     "percentage": "0.0006",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 1,
+      "symbol": "ETH",
+      "decimals": 18,
+      "name": "ETH",
+      "coinKey": "ETH",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+      "priceUSD": "1541.57",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "5750000000000",
+     "amountUSD": "0.008865",
+     "included": true
+    }
+   ],
+   "includedSteps": [
+    {
+     "tool": "feeCollection",
+     "type": "protocol",
+     "fromChainId": 1,
+     "toChainId": 1
+    },
+    {
+     "tool": "layerswap",
+     "type": "cross",
+     "fromChainId": 1,
+     "toChainId": 56
+    }
+   ]
+  },
+  "bsc_to_eth_0p01bnb_quote": {
+   "pair": "56->1",
+   "fromToken": "0x0000000000000000000000000000000000000000",
+   "toToken": "0x0000000000000000000000000000000000000000",
+   "fromAmount": "10000000000000000",
+   "tool": "relaydepository",
+   "toAmount": "2913968560148507",
+   "toAmountMin": "2899398717347765",
+   "approvalAddress": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+   "executionDuration": 4,
+   "fromAmountUSD": "4.5505",
+   "toAmountUSD": "4.4921",
+   "gasCosts": [
+    {
+     "type": "SEND",
+     "price": "50000000",
+     "estimate": "131125",
+     "limit": "196688",
+     "amount": "6556250000000",
+     "amountUSD": "0.0030",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 56,
+      "symbol": "BNB",
+      "decimals": 18,
+      "name": "BNB",
+      "coinKey": "BNB",
+      "logoURI": "https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png?1547034615",
+      "priceUSD": "455.05",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     }
+    }
+   ],
+   "feeCosts": [
+    {
+     "name": "LIFI Fixed Fee",
+     "description": "Fixed LIFI fee, independent of any other fee",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 56,
+      "symbol": "BNB",
+      "decimals": 18,
+      "name": "BNB",
+      "coinKey": "BNB",
+      "logoURI": "https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png?1547034615",
+      "priceUSD": "455.05",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "25000000000000",
+     "amountUSD": "0.0114",
+     "percentage": "0.0025",
+     "included": true,
+     "feeSplit": {
+      "lifiFee": "25000000000000",
+      "integratorFee": "0",
+      "recipients": [
+       {
+        "name": "lifi",
+        "type": "FIXED",
+        "fee": "25000000000000"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Relayer Gas fee",
+     "description": "Relay bridge gas fee",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 56,
+      "symbol": "BNB",
+      "decimals": 18,
+      "name": "BNB",
+      "coinKey": "BNB",
+      "logoURI": "https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png?1547034615",
+      "priceUSD": "455.05",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "12053395397613",
+     "amountUSD": "0.0055",
+     "percentage": "0.0012",
+     "included": true
+    },
+    {
+     "name": "Relayer Service fee",
+     "description": "Relay bridge service fee",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 56,
+      "symbol": "BNB",
+      "decimals": 18,
+      "name": "BNB",
+      "coinKey": "BNB",
+      "logoURI": "https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png?1547034615",
+      "priceUSD": "455.05",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "64861955514439",
+     "amountUSD": "0.0295",
+     "percentage": "0.0065",
+     "included": true
+    }
+   ],
+   "includedSteps": [
+    {
+     "tool": "feeCollection",
+     "type": "protocol",
+     "fromChainId": 56,
+     "toChainId": 56
+    },
+    {
+     "tool": "relaydepository",
+     "type": "cross",
+     "fromChainId": 56,
+     "toChainId": 1
+    }
+   ]
+  },
+  "bsc_usdt_to_eth_1usdt_quote": {
+   "pair": "56->1",
+   "fromToken": "0x55d398326f99059fF775485246999027B3197955",
+   "toToken": "0x0000000000000000000000000000000000000000",
+   "fromAmount": "1000000000000000000",
+   "tool": "relaydepository",
+   "toAmount": "627802416588005",
+   "toAmountMin": "624663404505065",
+   "approvalAddress": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+   "executionDuration": 4,
+   "fromAmountUSD": "0.9992",
+   "toAmountUSD": "0.9678",
+   "gasCosts": [
+    {
+     "type": "SEND",
+     "price": "50000000",
+     "estimate": "171642",
+     "limit": "257463",
+     "amount": "8582100000000",
+     "amountUSD": "0.0039",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 56,
+      "symbol": "BNB",
+      "decimals": 18,
+      "name": "BNB",
+      "coinKey": "BNB",
+      "logoURI": "https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png?1547034615",
+      "priceUSD": "455.05",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     }
+    }
+   ],
+   "feeCosts": [
+    {
+     "name": "LIFI Fixed Fee",
+     "description": "Fixed LIFI fee, independent of any other fee",
+     "token": {
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "chainId": 56,
+      "symbol": "USDT",
+      "decimals": 18,
+      "name": "USDT",
+      "coinKey": "USDT",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+      "priceUSD": "0.9992494419032764",
+      "tags": [
+       "stablecoin"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "2500000000000000",
+     "amountUSD": "0.0025",
+     "percentage": "0.0025",
+     "included": true,
+     "feeSplit": {
+      "lifiFee": "2500000000000000",
+      "integratorFee": "0",
+      "recipients": [
+       {
+        "name": "lifi",
+        "type": "FIXED",
+        "fee": "2500000000000000"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Relayer Gas fee",
+     "description": "Relay bridge gas fee",
+     "token": {
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "chainId": 56,
+      "symbol": "USDT",
+      "decimals": 18,
+      "name": "USDT",
+      "coinKey": "USDT",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+      "priceUSD": "0.9992494419032764",
+      "tags": [
+       "stablecoin"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "5490776417624476",
+     "amountUSD": "0.0055",
+     "percentage": "0.0055",
+     "included": true
+    },
+    {
+     "name": "Relayer Service fee",
+     "description": "Relay bridge service fee",
+     "token": {
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "chainId": 56,
+      "symbol": "USDT",
+      "decimals": 18,
+      "name": "USDT",
+      "coinKey": "USDT",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+      "priceUSD": "0.9992494419032764",
+      "tags": [
+       "stablecoin"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "21612762137106331",
+     "amountUSD": "0.0216",
+     "percentage": "0.0217",
+     "included": true
+    }
+   ],
+   "includedSteps": [
+    {
+     "tool": "feeCollection",
+     "type": "protocol",
+     "fromChainId": 56,
+     "toChainId": 56
+    },
+    {
+     "tool": "relaydepository",
+     "type": "cross",
+     "fromChainId": 56,
+     "toChainId": 1
+    }
+   ]
+  },
+  "min_funding_0p0001eth": {
+   "fromAmount": "100000000000000",
+   "tool": "layerswap",
+   "toAmount": "320740000000000",
+   "fromAmountUSD": "0.1543",
+   "toAmountUSD": "0.1460",
+   "executionDuration": 23,
+   "feeCosts": [
+    {
+     "name": "LIFI Fixed Fee",
+     "description": "Fixed LIFI fee, independent of any other fee",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 1,
+      "symbol": "ETH",
+      "decimals": 18,
+      "name": "ETH",
+      "coinKey": "ETH",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+      "priceUSD": "1542.54",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "250000000000",
+     "amountUSD": "0.0004",
+     "percentage": "0.0025",
+     "included": true,
+     "feeSplit": {
+      "lifiFee": "250000000000",
+      "integratorFee": "0",
+      "recipients": [
+       {
+        "name": "lifi",
+        "type": "FIXED",
+        "fee": "250000000000"
+       }
+      ]
+     }
+    },
+    {
+     "name": "LayerSwap fee",
+     "description": "LayerSwap bridge fee",
+     "percentage": "0.0493",
+     "token": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "chainId": 1,
+      "symbol": "ETH",
+      "decimals": 18,
+      "name": "ETH",
+      "coinKey": "ETH",
+      "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+      "priceUSD": "1542.54",
+      "tags": [
+       "major_asset"
+      ],
+      "verificationStatus": "verified",
+      "verificationStatusBreakdown": [
+       {
+        "provider": "hypernative",
+        "result": "verified",
+        "providerResult": "accept"
+       }
+      ]
+     },
+     "amount": "4920000000000",
+     "amountUSD": "0.007588",
+     "included": true
+    }
+   ]
+  }
+ },
+ "min_capital": {
+  "gas_only_if_bnb_held_usd": 0.010079468532987254,
+  "all_in_from_eth_treasury_min_quote_usd": "0.1543",
+  "all_in_from_eth_treasury_net_bnb_cost_approx": 0.018379468532987255
+ },
+ "max_profit_now": {
+  "gross_upper_bound_all_live_victims_usd": 0.009150796318706949,
+  "best_single_call_net_usd": -0.005279468532987255,
+  "max_net_usd": 0.0,
+  "reason": "gross dust upper bound $0.0092 < one-call gas $0.0101; single-call dust extraction is negative"
+ },
+ "base_sibling": {
+  "payment_id": 47,
+  "users": 18,
+  "positive_usdc_allowances": 0,
+  "facet_codehash": "0x5c32fc6a1c3a79c415edca94c2e2086eec1111e258e7d25e9613703647340835"
+ }
+}

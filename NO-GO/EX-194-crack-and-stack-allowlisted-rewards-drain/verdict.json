@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-194",
+  "protocol": "Crack And Stack",
+  "chain": "Taiko",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 15748594,
+  "state_checked_at": "2026-12-24T19:53:31Z",
+  "min_capital_usd": 0.0291,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 capital is dust: required principal is exactly 0 ETH (RewardsCrackAndStack msg.value=0); only Taiko gas 189,318 * 10,000,000 wei = 0.00000189318 ETH ($0.00291); no asset acquisition/collateral, flashloan unnecessary and native gas cannot be flash-borrowed",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.4407,
+  "max_profit_usd": 0.4407,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Taiko official canonical bridge: L1 Bridge 0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC sendMessage{value} (L2 Bridge 0x1670000000000000000000000000000000000001; L1 SignalService 0x9e0a24964e5397B566c1ed39258e21aB5E35C77C); native ETH -> native ETH on Taiko for gas. Fee ~150,000 L1 gas at 100,610,024 wei = 0.0000150915 ETH (~$0.0232) + optional relayer fee (0 self-relay) + tiny L2 gas; time minutes after L1 inclusion; min no protocol min (only ~0.000002 ETH gas needed), fixed L1 gas dominates; failure modes gas spike/relayer/bridge pause; fallback CEX ETH/TAIKO withdraw to Taiko (Bybit/Upbit/Bitget; availability/fee UNVERIFIED) or existing Taiko ETH.",
+  "bridge_route_chain_to_eth": "Sell 10 TAIKO on Ritsu WETH/TAIKO pool 0x3bebd0720f857def80af8dd44b5970a3749743bc for ~0.000288084 WETH (~$0.4426 at ETH $1536.235) then unwrap/bridge ETH L2->L1 via L2 Bridge 0x1670...0001 sendMessage + L1 processMessage Merkle proof; typical measured 8-33 min with relayer, proving-window target 4h; self-claim ~700,000 L1 gas (~$0.11 at 0.1 gwei) or relayer fee; ERC20Vault 0x1670...0002 solver fast withdrawal for TAIKO to L1 TaikoToken 0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800 then CEX (L1 liquidity/min UNVERIFIED); net costs exceed $0.4565 gross.",
+  "private_mempool": "Taiko has a public L2 mempool via public RPCs and based preconfirmations (whitelisted preconfers Nethermind/Chainbound/Gattaca); no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan/private sequencer endpoint exists on Taiko. Mitigation: single atomic tx directly to Rewards with msg.value=0, submit via own/trusted Taiko RPC, low-profile key, no approvals/split; copycat only another allowlisted EOA (100,230 all code=0) can replicate, loss capped at gas ~$0.003.",
+  "siblings": [
+    "CrackAndStackRewards 0x12689b6ddE632E69fBAA70d066f86aC9fDd33dd1 \u2014 sole value holder: 10 TAIKO + 650,157,696,790 wei ETH; live bug but $0.4565 gross and allowlisted-EOA gated",
+    "CrackAndStackFreeGamesRequester 0x009c32f03d6eea4f6da9dd3f8ec7dc85824ae0e6 \u2014 3,629,322,424,015 wei ETH onlyOwner withdraw; requestPrice=0 event only, no value path for attacker",
+    "All other 16 core deployments (BountySender V1/V2/V3, Items, ItemsShop V1/V2, Airdrop V1/V2, Friends, ReferralSender V1, Free/Super/ExtraFreeGames requesters, 3 Dispersers) \u2014 0 ETH, 0 TAIKO, 0 ERC1155 items at pin; BountySender V2/V3 same onlyAllowed arbitrary-call model but empty",
+    "No other chain deployment: Taiko-only 18 direct CREATE contracts, 18 unique codehashes, no factory/CREATE2 lineage; DefiLlama single chain Taiko",
+    "Duplicate/overlap check: pocs/INDEX.csv, extractables/, prior EX-01..EX-83 reports \u2014 only EX-194 for Crack & Stack/CrackAndStack; EX-207 1delta on Taiko is unrelated address/protocol"
+  ],
+  "blockers": [
+    "Decisive role gate: RewardsCrackAndStack is onlyAllowed; live allowlist re-derived from deployer's full txlist = 55 bulkAllowAndDisallowAccount txs (all allow=true), 108,230 entries, 100,230 unique EOAs; full eth_getCode scan at block 15748594 shows all 100,230 code=0x (0 errors); owner-only allowAndDisallowAccount reverts for unprivileged attacker; 11 sampled allowed=true nonce 34-184. We control no allowlisted key and no allowlisted contract exists to route through; cannot manufacture membership (dossier undercounted 15 txs/20,230 by 4.95x).",
+    "Decisive profit ceiling below $5: absolute maximum gross value is 10 TAIKO * $0.04555063 = $0.4555063 + 650,157,696,790 wei ETH * $1536.23515743 = $0.0009988 => $0.4565051 gross; Taiko gas 189,318 * 10,000,000 wei = 0.00000189318 ETH ($0.0029084) => net $0.4535967; DEX exit into Ritsu WETH/TAIKO pool yields 0.000288084 WETH ($0.4425647) + dust = $0.443564 gross / $0.440655 after gas \u2014 below $5 before any costs; no loop (balances drained to 0).",
+    "Cross-chain funding/repatriation economics: L1->Taiko funding gas ~$0.0232 + L2->L1 claim ~$0.07-$0.15 (700k-990k L1 gas) or CEX minimums exceed $0.4565 gross (~$0.32 net if bridged); minimum all-in capital $0.0291 from ETH treasury (or $0.0029 if Taiko gas pre-held) fits $500 but return is sub-$5. Owner EOA can withdraw/change allowlist first."
+  ],
+  "risks": [
+    {
+      "risk": "Role gate: signer not owner-allowlisted (decisive)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight/submit.sh checks allowedAccounts(signer); aborts before any tx; all 100,230 allowlisted addresses are EOAs (code=0) and owner-only add; no permissionless manufacture"
+    },
+    {
+      "risk": "Smart contract: code changed/upgraded or hidden guard",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Chain 167000 + codehash 0x573649da... + 5540 B checked in submit.sh and Solidity script; non-proxy Ownable; fork proof"
+    },
+    {
+      "risk": "Profit ceiling: absolute Rewards value only $0.4565 gross < $5",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live balances 10 TAIKO + 650157696790 wei ETH; no larger size; verdict NO-GO; what would flip requires >5.5 tokens equivalent"
+    },
+    {
+      "risk": "Market/exit: TAIKO price/liquidity or CEX minimums",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Ritsu pool ~$2,188 TVL absorbs 10 TAIKO -> ~$0.4426; other pools/CEX exist; price move alters sub-$5 edge only"
+    },
+    {
+      "risk": "Execution: gas spike, revert, nonce/RPC failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Taiko gas 0.01 gwei; 189,318 gas = $0.0029; preflight checks balances/codehash; retry; single atomic tx"
+    },
+    {
+      "risk": "MEV/front-running: Taiko public mempool, allowlisted copycat",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No private relay on Taiko; single atomic tx; loss capped at gas if copycat wins; no principal/approvals"
+    },
+    {
+      "risk": "Bridge/cross-chain: L1 funding gas ~$0.023 + L2->L1 claim ~$0.07-$0.15 exceeds gross; proof delay/quota",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Compare live bridge contracts/fees; avoid bridging if gas already on Taiko; net from ETH treasury ~$0.32 or negative; verdict NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorised drain, sanctions/KYC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "NO-GO; do not execute; lawful jurisdiction; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can withdraw/allowlist first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight reads live balances/owner; script aborts if drained; non-proxy immutable logic; owner could change allowlist onlyOwner"
+    },
+    {
+      "risk": "Token behaviour: TAIKO ERC20 standard 18 dp",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live symbol/decimals/balanceOf and fork transfer verified; no fee/rebase"
+    },
+    {
+      "risk": "Worst-case loss: gas only (0 principal)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single tx msg.value=0, no approvals; revert leaves Rewards untouched; max loss ~$0.003 Taiko gas or ~$0.03 if bridged gas"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/CrackStack.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/allowlist_verification.json",
+    "evidence/block_pin_raw.json",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_preflight.log",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_evidence.json",
+    "evidence/fresh_fork_test.log",
+    "evidence/fresh_fork_test.sol",
+    "evidence/live_state_raw.json",
+    "evidence/mempool.json",
+    "evidence/siblings.json",
+    "evidence/source_excerpts.md",
+    "verdict.json"
+  ]
+}

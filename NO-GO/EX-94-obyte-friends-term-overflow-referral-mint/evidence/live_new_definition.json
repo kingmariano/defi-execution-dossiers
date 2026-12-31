@@ -1,0 +1,203 @@
+{
+ "data": [
+  "autonomous agent",
+  {
+   "doc_url": "https://friends.obyte.org/friends.json",
+   "getters": "{\n\n\t\t/* nonce: 381562 */\n\n\t\t$matching_timeout = 600;\n\n\t//\t$seconds_in_day = 86400; // 24 * 3600;\n\t\t$year = 31536000; // 365 * 24 * 3600;\n\n\t\t$ghost_admin = '3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y';\n\n\n\t\t$get_deposited_supply = () => var['total_locked'];\n\t\t\n\n\t\t$get_variables = () => {\n\t\t\tvar['variables'] OTHERWISE {\n\t\t\t\trewards_aa: 'Y3RJ7A7S7QOY5CQNYWLIBU6J5F3HLGU7',\n\t\t\t\tmessaging_attestors: 'JBW7HT5CRBSF7J7RD26AYLQG6GZDPFPS:5KM36CFPBD2QJLVD65PHZG34WEM4RPY2',\n\t\t\t\treal_name_attestors: 'JFKWGRMXP3KHUAFMF4SJZVDXFL6ACC6P',\n\t\t\t\treferrer_frd_deposit_reward_share: 0.02,\n\t\t\t\treferrer_bytes_deposit_reward_share: 0.01,\n\t\t\t\treferrer_deposit_asset_deposit_reward_share: 0.01,\n\t\t\t\tfollowup_reward_share: 0.1,\n\t\t\t\tmin_balance_instead_of_real_name: 5e9,\n\t\t\t}\n\t\t};\n\n\t\t$get_followup_reward_days = () => {\n\t\t\t'60': true,  // +2 months\n\t\t\t'150': true, // +3 months\n\t\t\t'270': true, // +4 months\n\t\t\t'450': true, // +6 months\n\t\t\t'720': true, // +9 months\n\t\t\t'1080': true, // +12 months\n\t\t\t'1620': true, // +18 months\n\t\t};\n\n\t\t$get_ceiling_price = () => {\n\t\t\t$constants = var['constants'];\n\t\t\t2^((timestamp - $constants.launch_ts)/$year)\n\t\t};\n\n\t\t$is_eligible_for_infriends = ($address, $received_amount) => {\n\t\t\t$get_variables().rewards_aa#5.$is_eligible_for_infriends($address, var['user_'||$address], $get_ceiling_price(), $get_followup_reward_days(), $received_amount OTHERWISE 0)\n\t\t};\n\n\t\t$get_rewards_description = ($rewards, $address) => {\n\t\t\t$res = {\n\t\t\t\tdesc: \"liquid \" || $rewards.user1.liquid/1e9 || \" FRD, locked \" || $rewards.user1.locked/1e9 || \" FRD\"\n\t\t\t};\n\t\t\tif ($rewards.user1.new_user_reward)\n\t\t\t\t$res.desc = $res.desc || \", including new user reward \" || $rewards.user1.new_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.user1.referred_user_reward) // someone referred me and this is my first friendship\n\t\t\t\t$res.desc = $res.desc || \", including referred user reward \" || $rewards.user1.referred_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.referrers[$address]) // referrer reward is not included in .locked, that's why \"plus\"\n\t\t\t\t$res.desc = $res.desc || \", plus referrer reward \" || $rewards.referrers[$address]/1e9 || \" FRD\";\n\t\t\t$res.desc||\".\"\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates_on_aa = ($deposit_asset, $aa) => {\n\t\t\t$params = definition[$aa][1].params;\n\t\t\t$bX = $params.x_asset == $deposit_asset AND $params.y_asset == 'base';\n\t\t\t$bY = $params.x_asset == 'base' AND $params.y_asset == $deposit_asset;\n\t\t\trequire($bX OR $bY, \"deposit asset must be one of the pool's assets and the other asset must be GBYTE\");\n\t\t\t$recent = var[$aa]['recent'];\n\t\t\trequire($recent AND $recent.current AND $recent.prev, \"no recent state of the pool\");\n\t\t\t$pmax = max($recent.current.pmax, $recent.prev.pmax);\n\t\t\t$pmin = min($recent.current.pmin, $recent.prev.pmin);\n\t\t\trequire($pmin > 0 AND $pmax > 0, \"pmin and pmax must be > 0\");\n\t\t\t{min: ($bX ? $pmin : 1/$pmax) * 0.9, max: ($bX ? $pmax : 1/$pmin) * 1.1}\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates = ($deposit_asset) => {\n\t\t\t$aa = var['deposit_asset_'||$deposit_asset];\n\t\t\trequire($aa, \"unknown deposit asset\");\n\t\t\t$get_deposit_asset_exchange_rates_on_aa($deposit_asset, $aa)\n\t\t};\n\n\t}",
+   "init": "{\n\t\t\n\t\t$followup_claim_term = 10; // days\n\n\t\t$constants = var['constants'] OTHERWISE {};\n\n\t\t// FRD token\n\t\t$asset = $constants.asset;\n\n\t\t$governance_aa = $constants.governance_aa;\n\n\t\t$variables = $get_variables();\n\n\t\t$ceiling_price = 2^((timestamp - $constants.launch_ts)/$year);\n\n\t\t$min_unlock_date = timestamp_to_string(timestamp + $year, 'date');\n\t\t$today = timestamp_to_string(timestamp, 'date');\n\n\n\t\tif ($asset)\n\t\t\t$received_amount = trigger.output[[asset=$asset]];\n\t\t$received_bytes_amount = max(trigger.output[[asset=base]] - 10000, 0);\n\t\t$deposit_asset = trigger.data.deposit_asset;\n\t\tif ($deposit_asset AND trigger.address != $governance_aa){\n\t\t\t$received_deposit_asset_amount = trigger.output[[asset=$deposit_asset]];\n\t\t\t$exchange_rates = $get_deposit_asset_exchange_rates($deposit_asset);\n\t\t}\n\n\t\t$governance_base_aa = '4SIF2REV5VPDNL7V46Q6UQFBOHK4DOEE';\n\n\t}",
+   "messages": {
+    "cases": [
+     {
+      "if": "{ trigger.data.define AND !$asset }",
+      "messages": [
+       {
+        "app": "asset",
+        "payload": {
+         "is_private": false,
+         "is_transferrable": true,
+         "auto_destroy": false,
+         "fixed_denominations": false,
+         "issued_by_definer_only": true,
+         "cosigned_by_definer": false,
+         "spender_attested": false
+        }
+       },
+       {
+        "app": "definition",
+        "payload": {
+         "definition": [
+          "autonomous agent",
+          {
+           "base_aa": "{$governance_base_aa}",
+           "params": {
+            "friend_aa": "{this_address}"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\t$constants.asset = response_unit;\n\t\t\t\t\t\t\t$constants.governance_aa = unit[response_unit].messages[[.app='definition']].payload.address;\n\t\t\t\t\t\t\t$constants.launch_ts = timestamp;\n\t\t\t\t\t\t\tvar['constants'] = $constants;\n\t\t\t\t\t\t\tresponse['asset'] = response_unit;\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{ trigger.address == $governance_aa AND trigger.data.name }",
+      "messages": [
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\tif (trigger.data.name == 'deposit_asset')\n\t\t\t\t\t\t\t\tvar['deposit_asset_'||$deposit_asset] = trigger.data.value;\n\t\t\t\t\t\t\telse {\n\t\t\t\t\t\t\t\t$variables[trigger.data.name] = trigger.data.value;\n\t\t\t\t\t\t\t\tvar['variables'] = $variables;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{\n\t\t\t\t\t$ghost_name = trigger.data.ghost_name;\n\t\t\t\t\ttrigger.address == $ghost_admin AND trigger.data.add_ghost AND $ghost_name\n\t\t\t\t}",
+      "init": "{\n\t\t\t\t\trequire(!is_valid_address($ghost_name), \"ghost_name must not be a valid address\");\n\t\t\t\t\trequire(!var['user_'||$ghost_name], \"this ghost already exists\");\n\t\t\t\t}",
+      "messages": [
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\tvar['user_'||$ghost_name] = {\n\t\t\t\t\t\t\t\tbalances: {frd: 100e9}, // not included in total_locked\n\t\t\t\t\t\t\t\tunlock_date: false,\n\t\t\t\t\t\t\t\treg_date: $today,\n\t\t\t\t\t\t\t\tghost: true,\n\t\t\t\t\t\t\t\tlast_date: timestamp_to_string(timestamp, 'date'), // to make sure nobody gets new user rewards\n\t\t\t\t\t\t\t\tfirst_friend: '',\n\t\t\t\t\t\t\t};\n\t\t\t\t\t\t\tresponse['message'] = \"Added the new ghost account\";\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{\n\t\t\t\t\t($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount OR trigger.data.term) AND trigger.data.deposit\n\t\t\t\t}",
+      "init": "{\n\t\t\t\t\t$username = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].username;\n\t\t\t\t\trequire($username, \"your address must be attested on a messaging service\");\n\n\t\t\t\t\t$messagingUserId = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].userId OTHERWISE $username;\n\t\t\t\t\t$m_addr = var['m_address_'||$messagingUserId];\n\t\t\t\t\trequire(!$m_addr OR $m_addr == trigger.address, \"only one account per messaging user is allowed\");\n\n\t\t\t\t\trequire(!is_aa(trigger.address), \"AAs not allowed to participate\");\n\n\t\t\t\t\t$user = var['user_'||trigger.address] OTHERWISE {balances: {frd: 0, base: 0}, unlock_date: false, reg_date: $today, current_ghost_num: 1, last_deposit_date: '', last_date: ''};\n\t\t\t\t\t$bNewUser = !$user.unlock_date;\n\n\t\t\t\t\t// total_balance is without reducers\n\t\t\t\t\t$total_balance_for_threshold = $user.balances.frd + $received_amount + ($user.balances.base + $received_bytes_amount + ($deposit_asset ? ($user.balances[$deposit_asset] + $received_deposit_asset_amount) * $exchange_rates.min : 0))/$ceiling_price;\n\t\t\t\t\t$bBigDeposit = $total_balance_for_threshold >= $variables.min_balance_instead_of_real_name;\n\t\t\t\t\tif (!$bBigDeposit)\n\t\t\t\t\t\t$user_id = attestation[[attestors=$variables.real_name_attestors, address=trigger.address, ifnone=false]].user_id;\n\t\t\t\t\trequire($user_id OR $bBigDeposit, \"your address must be real-name attested or you should deposit at least \"||($variables.min_balance_instead_of_real_name/1e9)||\" FRD\");\n\t\t\t\t\tif ($user_id){\n\t\t\t\t\t\t$addr = var['rn_address_'||$user_id];\n\t\t\t\t\t\trequire(!$addr OR $addr == trigger.address, \"only one account per real user is allowed\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$ref = trigger.data.ref;\n\t\t\t\t\tif (exists($ref)){\n\t\t\t\t\t\trequire(is_valid_address($ref), \"referrer address not valid\");\n\t\t\t\t\t\trequire(var['user_'||$ref], \"referrer doesn't exist\");\n\t\t\t\t\t\tif ($bNewUser){\n\t\t\t\t\t\t\t$user.ref = $ref;\n\t\t\t\t\t\t\tif (trigger.data.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$user.no_referrer_deposit_reward = true;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['ref_ignored'] = \"Referrer can be set only with the first deposit\";\n\t\t\t\t\t}\n\n\t\t\t\t\tif ($user.ref){\n\t\t\t\t\t\t$referrer = var['user_'||$user.ref];\n\t\t\t\t\t\t$bReferrerEligible = $referrer.unlock_date >= $min_unlock_date;\n\t\t\t\t\t\tif ($bReferrerEligible){\n\t\t\t\t\t\t\tif (!$user.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$ref_reward = floor($received_amount * $variables.referrer_frd_deposit_reward_share + ($received_bytes_amount * $variables.referrer_bytes_deposit_reward_share + $received_deposit_asset_amount * $exchange_rates.min * $variables.referrer_deposit_asset_deposit_reward_share) / $ceiling_price);\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['warning'] = \"Referrer's unlock date is less than 1 year in the future and they are not eligible to receive the deposit reward\";\n\t\t\t\t\t}\n\n\t\t\t\t\t$term = trigger.data.term OTHERWISE 365;\n\t\t\t\t\trequire($term >= 365 AND $term <= 3650, \"minimum term is 365 days and maximum term is 3650 days\");\n\t\t\t\t\t$new_unlock_date = timestamp_to_string(timestamp + $term * 86400, 'date');\n\t\t\t\t\tif (!$bNewUser)\n\t\t\t\t\t\trequire($new_unlock_date >= $user.unlock_date, \"new unlock date must not go back\");\n\n\t\t\t\t}",
+      "messages": [
+       {
+        "if": "{$ref_reward}",
+        "app": "payment",
+        "payload": {
+         "asset": "{$asset}",
+         "outputs": [
+          {
+           "address": "{$user.ref}",
+           "amount": "{$ref_reward}"
+          }
+         ]
+        }
+       },
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base + $received_bytes_amount;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] + $received_deposit_asset_amount;\n\t\t\t\t\t\t\t\trequire(length($user.balances) <= 5, \"maximum 3 deposit assets allowed, remove some old ones before adding new assets\");\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.unlock_date = $new_unlock_date;\n\t\t\t\t\t\t\tif ($user.last_deposit_date != $today){\n\t\t\t\t\t\t\t\t$user.last_deposit_date = $today;\n\t\t\t\t\t\t\t\t$user.last_day_frd_deposits = 0;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.last_day_frd_deposits = $user.last_day_frd_deposits + $received_amount;\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t\tif ($bNewUser AND $user_id)\n\t\t\t\t\t\t\t\tvar['rn_address_'||$user_id] = trigger.address;\n\t\t\t\t\t\t\tvar['m_address_'||$messagingUserId] = trigger.address;\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] += $received_bytes_amount;\n\n\t\t\t\t\t\t\tif ($ref_reward){\n\t\t\t\t\t\t\t\t$referrer.referrer_deposit_rewards = $referrer.referrer_deposit_rewards + $ref_reward;\n\t\t\t\t\t\t\t\tif ($bNewUser)\n\t\t\t\t\t\t\t\t\t$referrer.referred_users = $referrer.referred_users + 1;\n\t\t\t\t\t\t\t\tvar['user_'||$user.ref] = $referrer;\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\tif ($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount)\n\t\t\t\t\t\t\t\tresponse['message'] = \"Deposited\";\n\t\t\t\t\t\t\tresponse['unlock_date'] = $new_unlock_date;\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'deposit', owner: trigger.address, amount: $received_amount, bytes_amount: $received_bytes_amount, asset_amount: $received_deposit_asset_amount, deposit_asset: $deposit_asset, total_balance_for_threshold: $total_balance_for_threshold, ref_reward: $ref_reward});\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{\n\t\t\t\t\t$friend = trigger.data.friend;\n\t\t\t\t\t$days = trigger.data.days;\n\t\t\t\t\t$bConnect = trigger.data.connect;\n\t\t\t\t\t($bConnect OR trigger.data.followup AND $days) AND $friend\n\t\t\t\t}",
+      "init": "{\n\t\t\t\t\t$user1 = var['user_'||trigger.address];\n\t\t\t\t\trequire($user1, \"please make a deposit first\");\n\t\t\t\t\trequire($user1.unlock_date >= $min_unlock_date, \"your unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\trequire($friend != trigger.address, \"you cannot become friends with yourself\");\n\t\t\t\t\t$user2 = var['user_'||$friend];\n\t\t\t\t\trequire($user2, \"your friend must make a deposit first\");\n\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t$required_streak = ($user1.current_ghost_num + 1)^2;\n\t\t\t\t\t\trequire($user1.current_streak >= $required_streak, \"you need a \"||$required_streak||\"-day streak to befriend the next ghost, your current streak length is only \"||$user1.current_streak);\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($user2.unlock_date >= $min_unlock_date, \"your friend's unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\trequire(!$days, \"don't send days for the initial connect\");\n\t\t\t\t\t\trequire(!var['friend_'||trigger.address||'_'||$today], \"you already made a friend today, try tomorrow\");\n\t\t\t\t\t\tif (!$user2.ghost){\n\t\t\t\t\t\t\trequire(!var['friend_'||$friend||'_'||$today], \"your friend already made a friend today, try tomorrow\");\n\t\t\t\t\t\t\t$eligibility = $variables.rewards_aa#5.$are_eligible(trigger.address, $friend, $user1, $user2, $ceiling_price, $get_followup_reward_days(), $received_amount);\n\t\t\t\t\t\t\trequire($eligibility.user1_eligible, \"you are not eligible to make in-friends today\");\n\t\t\t\t\t\t\trequire($eligibility.user2_eligible, \"your friend is not eligible to make in-friends today\");\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($get_followup_reward_days()[$days], \"no such follow-up\");\n\n\t\t\t\t\t$isAB = trigger.address < $friend AND !$user2.ghost; // alphabetically sorted, or the ghost comes first\n\t\t\t\t\t$key = 'friendship_'||($isAB ? trigger.address||'_'||$friend : $friend||'_'||trigger.address);\n\t\t\t\t\t$friendship = var[$key] OTHERWISE {followup_reward_share: $variables.followup_reward_share}; // the share is fixed for all future followups\n\t\t\t\t\tif (!$bConnect){ // followup\n\t\t\t\t\t\trequire($friendship.initial.accept_ts, \"you are not friends\");\n\t\t\t\t\t\t$elapsed_days = (timestamp - $friendship.initial.accept_ts)/86400;\n\t\t\t\t\t\trequire($elapsed_days >= +$days, \"too early\");\n\t\t\t\t\t\trequire($elapsed_days <= $days + $followup_claim_term, \"too late\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$rewards = $variables.rewards_aa#20.$get_rewards(trigger.address, $friend, $user1, $user2, var['user_'||$user1.ref], var['user_'||$user2.ref], $ceiling_price, this_address, !$bConnect);\n\t\t\t\t\tif (!$bConnect){ // followup, multiply all rewards by followup_reward_share\n\t\t\t\t\t\t$followup_reward_share = $friendship.followup_reward_share;\n\t\t\t\t\t\t$rewards.user1.locked = floor($rewards.user1.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user1.liquid = floor($rewards.user1.liquid * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.locked = floor($rewards.user2.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.liquid = floor($rewards.user2.liquid * $followup_reward_share);\n\t\t\t\t\t}\n\t\t\t\t\t$rewards_description = $get_rewards_description($rewards, trigger.address);\n\n\t\t\t\t\t$index = $bConnect ? 'initial' : 'followup_'||$days;\n\t\t\t\t\trequire(!$friendship[$index].accept_ts, $bConnect ? \"you are already friends\" : \"already paid\");\n\t\t\t\t\tif ($user2.ghost)\n\t\t\t\t\t\t$friendship[$index] = {first: $friend, ts: timestamp};\n\t\t\t\t\tif (!$friendship[$index]){\n\t\t\t\t\t\t$friendship[$index] = {first: trigger.address, ts: timestamp};\n\t\t\t\t\t\tresponse['message'] = \"Registered your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tif ($friendship[$index].first == trigger.address){\n\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\tresponse['message'] = \"Refreshed your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse{\n\t\t\t\t\t\t\t$bInTime = timestamp < $friendship[$index].ts + $matching_timeout;\n\t\t\t\t\t\t\tif (!$bInTime){\n\t\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\t\t$friendship[$index].first = trigger.address;\n\t\t\t\t\t\t\t\tresponse['message'] = \"Unfortunately, you are too late. Your friend has to send their request again within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\telse{ // pay rewards\n\t\t\t\t\t\t\t\t$friendship[$index].accept_ts = timestamp;\n\t\t\t\t\t\t\t\t$user1.balances.frd = $user1.balances.frd + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.balances.frd = $user2.balances.frd + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.locked_rewards = $user1.locked_rewards + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.locked_rewards = $user2.locked_rewards + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.liquid_rewards = $user1.liquid_rewards + $rewards.user1.liquid;\n\t\t\t\t\t\t\t\t$user2.liquid_rewards = $user2.liquid_rewards + $rewards.user2.liquid;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\t$yesterday = timestamp_to_string(timestamp - 86400, 'date');\n\t\t\t\t\t\t\t\t\t$bContinueStreak1 = $user1.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$bContinueStreak2 = $user2.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$user1.total_streak = $bContinueStreak1 ? $user1.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.total_streak = $bContinueStreak2 ? $user2.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user1.current_streak = $bContinueStreak1 ? $user1.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.current_streak = $bContinueStreak2 ? $user2.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t\t\t\t\t$user1.current_streak = 0; // reset the streak\n\t\t\t\t\t\t\t\t\t\t$user1.current_ghost_num = $user1.current_ghost_num + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t$user1.last_date = $today;\n\t\t\t\t\t\t\t\t\t$user2.last_date = $today;\n\t\t\t\t\t\t\t\t\tif ($rewards.user1.is_new){\n\t\t\t\t\t\t\t\t\t\t$user1.first_friend = $friend;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user2.new_user_rewards = $user2.new_user_rewards + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user2.new_users = $user2.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tif ($rewards.user2.is_new){\n\t\t\t\t\t\t\t\t\t\t$user2.first_friend = trigger.address;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user1.new_user_rewards = $user1.new_user_rewards + $rewards.user1.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user1.new_users = $user1.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t\tresponse['message'] = ($bConnect ? \"Now you've become friends and you've received the following rewards: \" : \"You've received followup rewards: \") || $rewards_description;\n\t\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'rewards', user1: trigger.address, user2: $friend, rewards: $rewards, followup: !$bConnect, days: $days, ghost: $user2.ghost});\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t}",
+      "messages": [
+       {
+        "if": "{$friendship[$index].accept_ts}",
+        "app": "payment",
+        "payload": {
+         "asset": "{$asset}",
+         "outputs": [
+          {
+           "address": "{trigger.address}",
+           "amount": "{$rewards.user1.liquid}"
+          },
+          {
+           "address": "{$friend}",
+           "amount": "{$rewards.user2.liquid}",
+           "if": "{!$user2.ghost}"
+          }
+         ]
+        }
+       },
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\tif ($friendship[$index].accept_ts){\n\t\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user1;\n\t\t\t\t\t\t\t\tvar['user_'||$friend] = $user2;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\tvar['friend_'||trigger.address||'_'||$today] = $friend;\n\t\t\t\t\t\t\t\t\tvar['friend_'||$friend||'_'||$today] = trigger.address;\n\t\t\t\t\t\t\t\t\tvar['total_new_user_rewards'] += $rewards.user1.new_user_reward + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\tif ($rewards.referrers){\n\t\t\t\t\t\t\t\t\t\t$referrer_totals = {total: 0};\n\t\t\t\t\t\t\t\t\t\tforeach($rewards.referrers, 2, ($addr, $reward) => {\n\t\t\t\t\t\t\t\t\t\t\t$user = var['user_'||$addr]; // it can be one of the connecting users whose var has already been updated\n\t\t\t\t\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.referral_rewards = $user.referral_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.locked_rewards = $user.locked_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\tvar['user_'||$addr] = $user;\n\t\t\t\t\t\t\t\t\t\t\t$referrer_totals.total = $referrer_totals.total + $reward;\n\t\t\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t\t\t\tvar['total_referral_rewards'] += 2 * $referrer_totals.total; // the same reward goes to the referred user\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t// users' locked rewards include the referred rewards but not the referrer rewards\n\t\t\t\t\t\t\t\tvar['total_locked'] += $rewards.user1.locked + ($user2.ghost ? 0 : $rewards.user2.locked) + $referrer_totals.total;\n\n\t\t\t\t\t\t\t\t// replace user1 and user2 with alphabetically sorted a and b\n\t\t\t\t\t\t\t\t$rewards.a = $isAB ? $rewards.user1 : $rewards.user2;\n\t\t\t\t\t\t\t\t$rewards.b = $isAB ? $rewards.user2 : $rewards.user1;\n\t\t\t\t\t\t\t\tdelete($rewards, 'user1');\n\t\t\t\t\t\t\t\tdelete($rewards, 'user2');\n\t\t\t\t\t\t\t\tdelete($rewards, 'total_balances');\n\t\t\t\t\t\t\t\t$friendship[$index].rewards = $rewards;\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'first'); // save storage space to make sure we don't exceed 1024 bytes\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'ts');\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar[$key] = $friendship;\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{trigger.data.withdraw}",
+      "init": "{\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\trequire(timestamp_to_string(timestamp, 'date') >= $user.unlock_date, \"your balance unlocks on \"||$user.unlock_date);\n\t\t\t\t\trequire($user.balances.frd OR $user.balances.base OR length($user.balances) > 2, \"you have no balance\");\n\t\t\t\t\t$asset_balances = filter($user.balances, 5, ($a, $balance) => $a != 'base' AND $a != 'frd');\n\t\t\t\t\t$payments = [];\n\t\t\t\t\tforeach($asset_balances, 3, ($a, $balance) => {\n\t\t\t\t\t\t$payments[] = {\n\t\t\t\t\t\t\tapp: 'payment',\n\t\t\t\t\t\t\tpayload: {\n\t\t\t\t\t\t\t\tasset: $a,\n\t\t\t\t\t\t\t\toutputs: [{address: trigger.address, amount: $balance}],\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t};\n\t\t\t\t\t});\n\t\t\t\t}",
+      "messages": [
+       "{$payments[0] OTHERWISE ''}",
+       "{$payments[1] OTHERWISE ''}",
+       "{$payments[2] OTHERWISE ''}",
+       {
+        "app": "payment",
+        "payload": {
+         "asset": "base",
+         "outputs": [
+          {
+           "address": "{trigger.address}",
+           "amount": "{$user.balances.base}"
+          },
+          {
+           "address": "{$governance_aa}",
+           "amount": 1000
+          }
+         ]
+        }
+       },
+       {
+        "app": "payment",
+        "payload": {
+         "asset": "{$asset}",
+         "outputs": [
+          {
+           "address": "{trigger.address}",
+           "amount": "{$user.balances.frd}"
+          }
+         ]
+        }
+       },
+       {
+        "app": "data",
+        "payload": {
+         "update_user_balance": 1,
+         "address": "{trigger.address}"
+        }
+       },
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Withdrawn';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'withdrawal', address: trigger.address, balances: $user.balances});\n\t\t\t\t\t\t\tvar['total_locked'] -= $user.balances.frd;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $user.balances.base;\n\t\t\t\t\t\t\t$user.balances = {frd: 0, base: 0};\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+       }
+      ]
+     },
+     {
+      "if": "{trigger.data.replace}",
+      "init": "{\n\t\t\t\t\trequire($received_amount, \"must send FRD\");\n\t\t\t\t\trequire(!$received_bytes_amount AND !$received_deposit_asset_amount, \"don't send other tokens\");\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t$out_deposit_asset = floor($received_amount * $ceiling_price / $exchange_rates.max);\n\t\t\t\t\t\trequire($user.balances[$deposit_asset] >= $out_deposit_asset, \"not enough deposit asset locked\");\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\t$out_bytes = floor($received_amount * $ceiling_price);\n\t\t\t\t\t\trequire($user.balances.base >= $out_bytes, \"not enough bytes locked\");\n\t\t\t\t\t}\n\t\t\t\t}",
+      "messages": [
+       {
+        "if": "{$out_bytes}",
+        "app": "payment",
+        "payload": {
+         "asset": "base",
+         "outputs": [
+          {
+           "address": "{trigger.address}",
+           "amount": "{$out_bytes}"
+          }
+         ]
+        }
+       },
+       {
+        "if": "{$out_deposit_asset}",
+        "app": "payment",
+        "payload": {
+         "asset": "{$deposit_asset}",
+         "outputs": [
+          {
+           "address": "{trigger.address}",
+           "amount": "{$out_deposit_asset}"
+          }
+         ]
+        }
+       },
+       {
+        "app": "state",
+        "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Replaced';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'replace', address: trigger.address, received_amount: $received_amount, out_bytes_amount: $out_bytes, out_deposit_asset_amount: $out_deposit_asset, deposit_asset: $deposit_asset});\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $out_bytes;\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base - $out_bytes;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] - $out_deposit_asset;\n\t\t\t\t\t\t\t\tif ($user.balances[$deposit_asset] == 0)\n\t\t\t\t\t\t\t\t\tdelete($user.balances, $deposit_asset);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

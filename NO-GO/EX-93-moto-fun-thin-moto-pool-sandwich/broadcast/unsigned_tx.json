@@ -1,0 +1,36 @@
+{
+ "chain_id": 1,
+ "pinned_block": 26702554,
+ "note": "UNSIGNED transaction templates ONLY. Current live state has ZERO Frozen tokens; preflight ABORTS. The atomic post-freeze action is a call to a deployed SandwichExecutor.execute(address,uint256) with msg.value=FRONT_WETH, after some third party makes a curve token Frozen. Foundry script BroadcastSandwich.s.sol deploys the executor and calls it atomically. Never store a key here; populate nonce/gas/fees from RPC and sign locally from env.",
+ "contracts": {
+  "LaunchpadCurve_proxy": "0xb65b67e986d7B097652920d72202F2c78319BC2C",
+  "LaunchpadCurve_impl": "0xbd0b76c22cb7e918a826d59a80faf366552b0a2c",
+  "WETH": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  "MOTO": "0xBd965230588EAA536dE6aA45E8ebbc01638535e0",
+  "FeeRouter": "0x9f846ef584FD44D075B5E8dF00dDB4416da61a80",
+  "MOTO_WETH_pair": "0x302C53B6176F750e5547D775645dc8778524fCc1"
+ },
+ "templates": [
+  {
+   "label": "atomic_postfreeze_sandwich_via_executor",
+   "to": "<deployed SandwichExecutor address>",
+   "function": "execute(address,uint256)",
+   "args": {
+    "token": "0x95F9203951D06abaB5EeEc516A8F526295Bc86Fe",
+    "frontWeth": "52200000000000000"
+   },
+   "value_wei": "52200000000000000",
+   "data": "0x3b89bb8600000000000000000000000095f9203951d06abab5eeec516a8f526295bc86fe00000000000000000000000000000000000000000000000000b9739f99468000"
+  },
+  {
+   "label": "graduate_only_not_sandwich",
+   "to": "0xb65b67e986d7B097652920d72202F2c78319BC2C",
+   "function": "graduate(address)",
+   "args": {
+    "token": "0x95F9203951D06abaB5EeEc516A8F526295Bc86Fe"
+   },
+   "value_wei": "0",
+   "data": "0xff6d8d0500000000000000000000000095f9203951d06abab5eeec516a8f526295bc86fe"
+  }
+ ]
+}

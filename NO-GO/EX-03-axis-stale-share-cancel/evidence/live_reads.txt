@@ -1,0 +1,54 @@
+EX-03 live state capture
+RPC provider: env BLOCKPI_RPC_URL (key not stored in file)
+Pinned Ethereum block: 26682367 (2026-12-22T00:31:47Z, hash 0x1eb27ed5865e4349e779ba3cd83bb15c10fd36345cc7077339e22df02508473f)
+Chain id: 1
+
+Code hashes (runtime keccak256):
+USDx proxy 0xa1fA7777974312f7d801A8880714a218F76233f8 size 1114 0x4da8b116f2f2eeb632f07b5be796cec51a5eef5616dba182611541eba05225d6
+USDx impl 0x7c4Ba7477F180b0370338F722C3717B3fbFDA1C6 size 7945 0x1009e2124baf17e4487eb8a75105dfac50f339ae78bf51845f9c925d3655c4fa
+StakedUSDx proxy 0xEB892628D1E58BC475A6dCB7F5dBC4F591632AA4 size 1114 0xea867571a008f6d067920e68522bae95f3301ee7484d4b8465bfc247b57f29df
+StakedUSDx impl 0x1D8191c20c06c5628f1a977bc6D6aFe7dD541cf2 size 23897 0x16a19f7582c45b67e1f16271cff626ba183e4c14c8f21ccb8698d649e00766b3
+
+Live vault getVaultState():
+totalSupply 33481305018939659982118937
+totalAssets 35617721797702975429620217
+accountedAssets 35617721797702975429620217
+pendingRedeemAssets 2490701421066271195649904
+claimableRedeemAssets 1427540018442203407306355
+redeemLiabilities 3918241439508474602956259
+requiredAssets 39542068182593773766625788
+assetBalance 39542068182593773766625788
+exchangeRate 1063809244518837902
+cooldown 604800
+solvent true
+
+Live rewardState():
+accountedAssets 35617721797702975429620217
+unvestedRewards 6104945382323734049312
+rewardRate 127441244620986428
+periodFinish 1797947411 (2026-12-22T13:50:11Z)
+lastUpdated timestamp 1797899507
+
+Live redemptionControls():
+cooldown 604800; maxServiceBatchShares 0; requestPaused false; claimPaused false; servicePaused false; cancelPaused false; serviceAuthority 0x12dDC1D11605A78761c1c8475F0B487e3375CE63; updatedAt 1796479535
+Default policy: cooldown 604800; maxRequestShares 0; enabled true
+depositPaused false; USDx paused false
+Safe roles: DEFAULT_ADMIN true; REWARD_MANAGER true; REDEMPTION_SERVICER true; attacker admin false
+USDx totalSupply 45586397449978912574693462; vault balance 39542068182593773766625788; outside vault 6044289267385138808067674
+
+Exit liquidity at pin:
+Curve sUSDx/USDx 0x1C9A0b9bFF066756c4586CB6711483Cfa9f281eE balances [430387835499337719665883, 466963606969969748581709], fee 1000000
+  get_dy(1 sUSDx -> USDx) 1063807162351558658
+  get_dy(1,000,000 sUSDx -> USDx) 466350806427057202311699
+  get_dy(3,000,000 sUSDx -> USDx) 466805349734654624842022
+Curve USDx/USDT 0xE521BA88837B2726E5343ccA91adA6f19F356C45 balances [1240583133981088247450936, 687030372191], fee 1000000
+  get_dy(1 USDx -> USDT) 999210
+  get_dy(500 USDx -> USDT) 499605058
+Curve USDT/WBTC/WETH 0x80466c64868E1ab14a1Ddf27A676C3fcBE638Fe5 500 USDT -> WETH 333898908162725793 wei
+
+Fork verification (evidence/fork_verify.log, 12 tests passed):
+- live state/bytecode assertions pass
+- 3M attacker / 12M victim: attacker gain +9.468765672183389069 USDx, victim loss 121.887386165339376747 USDx
+- 500 attacker / 12M victim: attacker gain 3.031348e-7 USDx
+- circulating-cap best (attacker 4M, victim 2,044,289): attacker gain 3.396076106412463442 USDx
+- negatives: no victim => exact same value as hold; after rewards finished => 0 gain/loss; donation no rate change; unprivileged admin/service reverts.

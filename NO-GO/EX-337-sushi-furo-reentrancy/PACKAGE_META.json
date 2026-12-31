@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-337",
+  "protocol": "Sushi Furo (FuroStream)",
+  "chain": "Ethereum/multi-chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.021181,
+  "max_profit_usd": 0.021181,
+  "min_capital_usd": 0.000619,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Live extractable value < $5 decisively: total readable residual shares gross $0.02193 (Core $0.01594, Moonriver $0.00450, Moonbeam $0.00146, BTTC $0.000027, Fantom $0.00000004, Optimism ~$0) at live prices; net after gas across positive chains $0.02118 (Core only $0.01532), ~236x below $5.",
+    "Ethereum already drained: BentoBox WETH shares 0, WETH balance 0, streamIds=1367 at block 26740906; historical txs 26259538/26259540 status 1 moved 0.570587388434290214 WETH to 0x97928...; no new streams/WETH deposits since.",
+    "All exits/bridges uneconomic or unavailable: Core Bridge fee/gas > $0.01594 gross; Optimism 2 wei; Moonbeam/Moonriver migrated to Base with 2026-07-31 deadline passed and RPCs frozen 2026-08-10; BTTC Bridge discontinued June 2026; Fantom Opera legacy/Stargate V1 deprecated; net to ETH treasury $0.",
+    "One-shot/no loop: each successful exploit zeroes that chain's FuroStream wrapped-native BentoBox shares; no time accrual; future value requires third-party victim streams (not permissionless; Ethereum streamIds stuck 1367); loops=0.",
+    "Flashloan unnecessary/impossible atomically: zero principal (gas only); updateStream sets startTime=block.timestamp and withdraw in same block sees recipientBalance=0, so requires later block; BentoBox shares are not ERC20; borrowing WETH cannot increase shares. Dossier vulnerability is correct; what would flip: accessible bridgeable chain FuroStream wrapped-native shares >= ~$5 net (e.g., new victim WETH/WCORE streams) and viable exit."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

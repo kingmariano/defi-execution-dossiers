@@ -1,0 +1,82 @@
+{
+ "pocs_index_search": {
+  "query": "marlin|mayfair|rewarddelegator|stakefor|clusterrewards|0xfb1f3ffa|0x5f54638d",
+  "matches": [
+   "EX-284 Marlin Protocol",
+   "EX-285 Mayfair Fund",
+   "EX-103 Kassandra DAO (different protocol, stakeFor bug class only)"
+  ],
+  "duplicate_target": false
+ },
+ "marlin_siblings": [
+  {
+   "target": "RewardDelegators 0xfb1f...a1c3 (Arbitrum)",
+   "status": "LIVE target; same bug affects all clusters",
+   "extractable": "per formula 0.45*R*S/(T+S)*ticket per profitable epoch"
+  },
+  {
+   "target": "zero-POND clusters with commission 10%",
+   "addresses": [
+    "0x1ae5bb4447fb609faefcbe73ec9345d40445643e",
+    "0x98de2a163628cf30402956499f98d8db4bff6530",
+    "0xba21c226a076f1edd85c8fd40addb66e9705f612"
+   ],
+   "status": "qualifying; appeared in 28/221 epochs",
+   "extractable": "same shared reward pool"
+  },
+  {
+   "target": "zero-POND clusters commission 100%",
+   "addresses": [
+    "0xbfcb5c05e27673f54a02c92edeaabbecdb0edbf0",
+    "0xd3ba0e2067e2399ca0db5b5f03f416d1464dd684",
+    "0xfd1594709aac5777a10a3bb18a4a177b78ef92f8"
+   ],
+   "status": "zero attacker profit (delegatorReward=0)",
+   "extractable": 0
+  },
+  {
+   "target": "other 42 clusters with existing POND delegation",
+   "status": "1-wei attack diluted to 1/(POND+1); example selected 134119 clusters have 200k-15.3M POND delegated",
+   "extractable": "negligible unless multi-million POND capital"
+  },
+  {
+   "target": "Marlin legacy Ethereum/BSC POND tokens",
+   "status": "legacy token only, no RewardDelegators/ReceiverStaking kernel deployed in address discovery; DefiLlama claims Arbitrum only",
+   "extractable": 0
+  },
+  {
+   "target": "Bridge 0x7cf8... POND->MPond (getMpond 1e6:1)",
+   "status": "permissionless but MPond has no Uniswap V3/Sushi/Camelot pair on Arbitrum; no exit",
+   "extractable": 0
+  }
+ ],
+ "mayfair_siblings": [
+  {
+   "target": "Staking v1b 0x5f54...00c1",
+   "status": "LIVE bug; MAY balance 53.281454; no MAY acquisition/exit",
+   "extractable_nominal_may": 53.281454420747906,
+   "realizable_usd": 0
+  },
+  {
+   "target": "Staking v1a 0xe401...8ffb",
+   "status": "same buggy code; MAY balance=0; pool1 WETH deposited=0",
+   "realizable_usd": 0
+  },
+  {
+   "target": "Staking v1c 0xf2a8...90ac",
+   "status": "same buggy code; MAY balance=0; 5 pools positive RPT but reward token MAY balance zero -> getReward reverts",
+   "realizable_usd": 0
+  },
+  {
+   "target": "Staking v2 0x3ad4...3068",
+   "status": "holds 161,522.3019 MAY but pool0 RPT=0/periodFinish=0/lastUpdateTime=0; pool1 empty; only owner could reactivate rewards",
+   "realizable_usd": 0
+  },
+  {
+   "target": "MAY UniV3 pool 0xc4cb...613c",
+   "status": "liquidity=0; balances 584,491 wei MAY / 3,051 wei WETH; no exit",
+   "realizable_usd": 0
+  }
+ ],
+ "known_batch_overlap_notes": "EX-400/401 vs EX-51 and EX-371 vs EX-150 unrelated to EX-284/285; no Marlin/Mayfair overlap found."
+}

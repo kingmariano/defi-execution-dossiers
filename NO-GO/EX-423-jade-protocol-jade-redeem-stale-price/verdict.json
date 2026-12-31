@@ -1,0 +1,147 @@
+{
+ "ex_id": "EX-423",
+ "protocol": "Jade Protocol",
+ "chain": "BSC (chain id 56)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 142463548,
+ "state_checked_at": "2026-12-31T00:35:33Z",
+ "min_capital_usd": 1.72,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary - capital is dust: on-chain working capital $0.01238 (0.00002638 BNB gas + 0.0000000764 BNB JADE); Aave V3 BSC WBNB flashloan feasible (aWBNB 124,893,903.35 WBNB liquidity, 5 bps, borrow 76,416,789,899 wei WBNB, fee 38,208,395 wei, repay 76,454,998,294 wei) and Pancake V2 JADE/WBNB flash-swap feasible (25 bps fee 9,585 raw JADE, repay 3,843,357 raw), but Aave BSC has no BUSD/JADE reserve (all-zero config) and gas BNB cannot be flash-borrowed; no LP/receipt/PT/collateral loop",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0.019551,
+ "max_profit_usd": 0.019551,
+ "maturity_days": 0,
+ "maturity_date": "N/A - immediate one-shot; residual dust no lock/epoch; 2nd redeem impossible (residual 1,184,412,537 wei < 8,350,000,000 wei unit payout)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->BSC via LI.FI Relay depository: 0.001 ETH -> 0.003397861963161137 BNB (~$1.587, 1s) or 0.005 ETH -> 0.017166633435525734 BNB (~$8.018); covers 0.0000264 BNB gas + JADE. Fallbacks: Layerswap/Stargate/deBridge/cBridge or CEX BEP20 BNB withdrawal (KYC).",
+ "bridge_route_chain_to_eth": "BSC->ETH via LI.FI: 0.032 USDT below route minimum (no quote); 1 USDT quote -> 0.000584816127010878 ETH (~$0.9520, min 0.000578967965740769) after ~$0.0472 fees (Relay, 5s); fixed fee $0.0472 > entire $0.03198 gross so net to ETH treasury <= $0. Fallbacks Relay/Layerswap/deBridge/Stargate/CEX.",
+ "private_mempool": "BSC EVM: no Flashbots/MEV Blocker; use private/direct BSC RPC via PRIVATE_RPC_URL (e.g. bloXroute BSC private tx endpoint https://bsc.rpc.blxrbdn.com or own node). Copycat can redeem residual first; atomicity optional, worst-case loss gas ~$0.009-0.012 + $0.000036 JADE; preflight residual check aborts if gone.",
+ "siblings": [
+  {
+   "target": "BSC JadeRedeem (this finding)",
+   "chain": "BSC",
+   "address": "0x169169A50d9a8fbF99EDacF9aA10297e2b3C92DD",
+   "tvl_or_liquidity": "0.032011997384412537 BUSD residual; JADE 0",
+   "estimated_extractable_usd": 0.01957,
+   "status": "LIVE, one-shot dust; fresh pin 142463548",
+   "evidence": "raw_state_fresh.json; fork_test_fresh.log"
+  },
+  {
+   "target": "AVAX JadeRedeem proxy",
+   "chain": "Avalanche C-Chain",
+   "address": "0xaeA6B4AAd5e315a40aFD77a1F794F61161499Fa5",
+   "tvl_or_liquidity": "7,953 USDC base units (6 decimals) = $0.007953; AVAX gas 20.73 gwei at block 104,492,215",
+   "estimated_extractable_usd": 0.007953,
+   "status": "LIVE but hard-capped at $0.007953 < $5 before any gas/bridge; no separate GO",
+   "evidence": "sibling_avax_state.json"
+  },
+  {
+   "target": "Other JadeRedeem deployments (Ethereum/Optimism/Arbitrum/Avalanche bonds)",
+   "chain": "multiple",
+   "address": "lineage addresses/jade-protocol.json",
+   "tvl_or_liquidity": "none: no JadeRedeem contract on other chains; AVAX bonds CLOSED with recoverLostToken owner-only",
+   "estimated_extractable_usd": 0,
+   "status": "no reachable residual; UNVERIFIED minor contract internals not re-derived because no permissionless path identified",
+   "evidence": "addresses/jade-protocol.json; sibling_avax_state.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv + 416 execution-campaign reports EX-01..EX-416",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-423 covers BSC Jade Protocol JadeRedeem; EX-310 is unrelated Solana 'Jade' CompoundYield; no prior report mentions JadeRedeem",
+   "evidence": "grep pocs/INDEX.csv; execution-campaign/reports"
+  }
+ ],
+ "blockers": [
+  "Hard <$5 cap: JadeRedeem holds only 32,011,997,384,412,537 wei BUSD = $0.032011997384412537; max redeem 32,011,996,200,000,000 wei = $0.0320119962 gross ($0.031979984 at live USDT price) -> 156.3x below $5 even at zero cost.",
+  "Non-loopable one-shot dust: after max redeem residual 1,184,412,537 wei BUSD < minimum payout 8,350,000,000 wei per 1 raw JADE unit; contract has no refill/accrual function; JADE balance 0 at REDEEM; loops=1, cumulative profit stays $0.01955, no maturity/time accrual.",
+  "All-in exit/funding economics: fresh fork exact 4-tx gas 527,545 at 0.05 gwei = $0.012357; BUSD/USDT exit 31,975,570,038,470,072 wei USDT = $0.03194359; net chain-level $0.019551. ETH->BSC funding minimum ~$1.72 > gross; BSC->ETH has no route at $0.032 and 1 USDT fixed fee ~$0.0472 > gross, so net to ETH treasury <= $0.",
+  "Sibling cap: AVAX JadeRedeem 0xaeA6B4... holds 7,953 USDC units (6 dec) = $0.007953 (live Avalanche block 104,492,215); sum with BSC = $0.03993 < $5; no other JadeRedeem deployment; code/config/residual unchanged at pins 142435000 and 142463548."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: proxy upgraded/paused or implementation/config altered by owner/proxy admin",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks proxy codehash 0x2a8f...3141, impl codehash 0xf250...38a1, EIP-1967 impl slot, config 835/2/10000 and residual; abort on any mismatch"
+  },
+  {
+   "risk": "Market/exit: BUSD depeg or BUSD/USDT fee/liquidity change reduces the $0.03198 gross exit",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live BUSD/USDT quote ($0.03194 USDT out) and pair reserves >1.35M each; gross ceiling already 156x below $5; NO-GO fixed"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/ordering, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run fork preflight; gas breakeven ~130+ gwei vs live 0.05 gwei; env-only PRIVATE_KEY; 4 small txs; abort on state mismatch"
+  },
+  {
+   "risk": "MEV/front-run/copycat: searcher redeems residual first with own JADE",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use private/direct BSC RPC (PRIVATE_RPC_URL), preflight residual immediately before send; loss bounded to gas ~$0.009-0.012 plus $0.000036 JADE; low value"
+  },
+  {
+   "risk": "Bridge: ETH->BSC funding minimum $1.72 > $0.032 value; BSC->ETH no route at $0.032 / fixed fee ~$0.06 > gross",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Fund only via Relay/Layerswap 0.001-0.005 ETH; never bridge $0.032 back; fallbacks CEX BEP20/Stargate/deBridge; net to ETH treasury <=$0; NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: abandoned protocol interaction, sanctions/AML/tax",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Read-only default; user legal review before broadcast; permissionless on-chain action; no KYC on-chain"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA 0x9448... / proxy admin 0x5731... can withdraw or upgrade residual",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight detects codehash/slot/config change; no off-chain keeper dependency; execute quickly if ever"
+  },
+  {
+   "risk": "Token behavior: JADE 9-dec legacy ERC20, BUSD 18-dec stable, burn vault/wallet path",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork PASS at two pins; negative controls over-max/no-approval revert; balances/allowances checked preflight"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/JadeRedeemDust.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/collect_state.py",
+  "evidence/compute_economics.py",
+  "evidence/dexscreener_jade.json",
+  "evidence/fetch_bridge_quotes.py",
+  "evidence/fetch_market.py",
+  "evidence/fork_test.sol",
+  "evidence/fork_test_fresh.log",
+  "evidence/fork_test_pin.log",
+  "evidence/negative_controls.json",
+  "evidence/prices.json",
+  "evidence/raw_state_fresh.json",
+  "evidence/raw_state_pin.json",
+  "evidence/rpclib.py",
+  "evidence/sibling_avax_state.json",
+  "evidence/siblings_overlap.json",
+  "verdict.json"
+ ]
+}

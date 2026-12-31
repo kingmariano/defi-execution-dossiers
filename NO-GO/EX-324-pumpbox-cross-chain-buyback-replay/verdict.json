@@ -1,0 +1,109 @@
+{
+  "ex_id": "EX-324",
+  "protocol": "PumpBox",
+  "chain": "Base/Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": "77053507/149515562",
+  "state_checked_at": "2026-12-30T03:24:37Z",
+  "min_capital_usd": 100.1,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (no flashloan needed; RH NFT acquisition is not flashloanable; no NFT lending venue verified on RH)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum->Base: canonical Base bridge (~3 min) or Relay/Across (seconds); ETH->Robinhood Chain: canonical Arbitrum bridge via L1 Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D / portal.arbitrum.io (~10 min) or Relay/Across/Stargate/Chainlink CCIP/LiFi (seconds-minutes, third-party risk); gas token ETH on both",
+  "bridge_route_chain_to_eth": "Robinhood Chain->Ethereum: canonical Arbitrum withdrawal ~7-day challenge + L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 claim, or Relay/Across/Stargate/LiFi fast exit (USDG support/quote UNVERIFIED); Base->Ethereum: canonical Base withdrawal 1-5 days or Relay/Across seconds; RH payment token is USDG (Global Dollar, 6 decimals), not USDC",
+  "private_mempool": "Robinhood Chain: no public mempool; single Arbitrum Nitro sequencer, submit directly to sequencer RPC https://rpc.mainnet.chain.robinhood.com; sequencer feed reveals ordered txs only; no Flashbots/MEV relay. Base: no public P2P mempool per Base docs; direct sequencer RPC ordered by priority fee; atomic seller-bound tx.",
+  "siblings": [
+    "Base Checkout 0x64FEeB41A17Dd29b9BAF6d45Ca2d359aE55d8C68 impl 0xdc52...: live buyback reserve 2,223.155052 USDC; same undomained digest; historical nonce already used on Base (true), tokenId 36286 burned; no second Base replay",
+    "Robinhood Checkout 0x641c14BB5DeBE0a5e22546f48292c388e42459db impl 0xe586...: live buyback reserve 2,575.040002 USDG; historical nonce unused but tokenId 36286 absent (totalSupply 11204, max tokenId 11316); fork replay reverts on real state, pays only with mocked ownership",
+    "Base legacy PumpBox v1 family 0x5561.../0xCF62.../0xdB2F...: dormant zero balances/supply per dossier; not re-exploited",
+    "No other PumpBox deployments/factory found; no overlap with 416 pocs/INDEX or EX-01..EX-323 reports; signature-domain bug class shared with EX-102 Fixes FRC20 but distinct protocol/contracts"
+  ],
+  "blockers": [
+    "Historical Base signature tokenId 36286 cannot execute on RH: RH PumpBoxNFT totalSupply 11204, max tokenId 11316, ownerOf(36286) reverts ERC721NonexistentToken (0x7e273289...8dbe); Base tokenId 36286 also burned; signature valid/signer same/expiry 2027-01-02T18:14:43Z but no paired token exists",
+    "Fresh oracle quote is behind authenticated PumpBox API: GET /api/box/buyback/estimate and POST /api/box/buyback/sign both return 401 missing authorization header; requires wallet-signed session; quote backend ownership-check behavior UNVERIFIED and not reproducible without signing",
+    "No profitable permissionless live acquisition path: RH active marketplace has only 14 orders priced $100-$8000; 9/14 Base counterpart tokens are burned and live counterparts have Base buyback upper bounds $1.791-$18.54, so best live gross margin is -$97.48 (token 1186 $100 cost vs $2.52 max quote); Base 6 active orders (tokenIds 3323/3804/4156/4157/4468/2407) all have ownerOf reverting on RH and none is listed on RH",
+    "Theoretical paired-mint path requires backend to sign a quote for an unowned Base tokenId (UNVERIFIED; normal flow expects owned token) plus sequential RH box minting; not a verified live path",
+    "Live buyback reserves corrected to 2,223.155052 USDC (Base) + 2,575.040002 USDG (RH) = 4,798.195054, not 5,822.815054 USDC; RH payment token symbol is USDG not USDC; fixed bridge/relay fees and 7-day canonical withdrawal further burden any small replay"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: UUPS upgrade/pause/admin withdraw of buyback fund",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify paused=false, impl slot and code hash before each tx; admin is 2-of-2 Safe on Base/RH"
+    },
+    {
+      "risk": "Market: RH NFT acquisition illiquidity; $100+ listings vs <=$18.54 Base buyback",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Checked all 14 live RH orders and Base owners/metadata; no positive pair exists"
+    },
+    {
+      "risk": "Execution: RPC/nonce/ordering failure, token absent",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Forked preflight plus on-chain abort checks; fresh fork tests 4/4 PASS"
+    },
+    {
+      "risk": "MEV/front-running: copycat racing paired-NFT purchase or signature reuse",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Signature bound to authorizedSeller; atomic call; direct sequencer RPC; no public mempool"
+    },
+    {
+      "risk": "Bridge: RH canonical 7-day withdrawal or fast-bridge counterparty failure; USDG not USDC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use canonical bridge for large value; test small transfer; verify USDG issuer/route"
+    },
+    {
+      "risk": "Regulatory/legal: RH/US jurisdictions, USDG issuer/stablecoin treatment, NFT/game rules",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Legal review; avoid restricted jurisdictions; small size"
+    },
+    {
+      "risk": "Counterparty: oracle signer EOA can rotate/refuse quotes; admin Safe can pause/withdraw",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live signer/slot checks; no bypass if oracle stops signing; execute quickly"
+    },
+    {
+      "risk": "Token behavior: USDG depeg/blacklist/bridge liquidity; NFT burn/mint roles",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Swap/redeem quickly; canonical bridge; verified 6 decimals and symbol"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Replay.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ReplayFreshFork.t.sol",
+    "broadcast/tx_historical_replay_rh_unsigned.json",
+    "evidence/PumpBoxCheckout_impl_source.sol",
+    "evidence/api_probe_raw.json",
+    "evidence/codehash_and_calldata_check.json",
+    "evidence/dry_run_script.log",
+    "evidence/etherscan_source_base.json",
+    "evidence/etherscan_source_rh.json",
+    "evidence/fork_replay_fresh.log",
+    "evidence/historical_tx_base.json",
+    "evidence/live_state_raw.json",
+    "evidence/rh_listing_pairing_analysis.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "ex_id": "EX-348",
+  "protocol": "FanVibe",
+  "chain": "X Layer (chain ID 196)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 79833659,
+  "state_checked_at": "2026-12-30T03:51:35Z",
+  "min_capital_usd": 0.0564,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 off-chain asynchronous refund; required X max 0.00064698 OKB (~$0.056) is dust and self-transfer returns principal in the same tx",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.0563,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official X Layer ZkEVMBridge 0x2a3DD3EB832aF982ec71669E178424b10Dca2EDe on Ethereum (code 2583B) and X Layer (code 2515B); L1->L2 deposit waits ~64 L1 confirmations (~15 min), gas-only fee; native OKB gas token via OKX withdrawal to X Layer (L1 OKB retired) or third-party LI.FI/Stargate ETH->OKB (~$0.37-$0.40 on $100, ~15-49s indicative; live LI.FI quote rate-limited HTTP 429).",
+  "bridge_route_chain_to_eth": "Official X Layer bridge L2 burn -> AggLayer/ZK proof -> L1 claim (~7-day optimistic window, gas only) or OKX exchange withdrawal (~1-5 min, flat fee); third-party LI.FI/Stargate fast exit with fixed/min fee. Any route costs > the $0.056 ceiling.",
+  "private_mempool": "X Layer OP Stack L2 with trusted OKX sequencer and no public mempool; no documented Flashbots/MEV Blocker endpoint. Submit directly to sequencer RPC https://rpc.xlayer.tech or own node. Exploit race is unauthenticated off-chain POST /stake/report (currently HTTP 404); refund keyed by txHash and pays tx.from so copycat cannot redirect funds.",
+  "siblings": [
+    {
+      "target": "FVB token (Eulr launchpad)",
+      "chain": "X Layer",
+      "address": "0x35a676Ca9347499f97819813a38ED14e6a7C5e3F",
+      "tvl_or_balance": "totalSupply 16,140,555.65 FVB; referee holds 54,555.58 FVB; hook/router 0",
+      "estimated_extractable_usd": 0,
+      "status": "owner/hook-gated mint/burn; no unprivileged path; no DEX pairs found on Dexscreener",
+      "evidence": "fanvibe_state_79833659.json"
+    },
+    {
+      "target": "FanVibe MatchdayHook",
+      "chain": "X Layer",
+      "address": "0x4B6612ca209f07db44f8A651E4217A75106C4080",
+      "tvl_or_balance": "0 OKB / 0 FVB",
+      "estimated_extractable_usd": 0,
+      "status": "owner-gated; no balance",
+      "evidence": "negative_controls.json"
+    },
+    {
+      "target": "FanVibe V4ProofRouter",
+      "chain": "X Layer",
+      "address": "0x1e950c0b870b974dF997D61C3dF0A6701C489720",
+      "tvl_or_balance": "0 OKB / 0 FVB",
+      "estimated_extractable_usd": 0,
+      "status": "owner-gated; no balance",
+      "evidence": "negative_controls.json"
+    },
+    {
+      "target": "Referee backend fallback EOA",
+      "chain": "X Layer/off-chain",
+      "address": "0x789e6fcb4f3061b918991f670b9906c9c8e0723a",
+      "tvl_or_balance": "0.000646976577595878 OKB ($0.056); backend HTTP 404",
+      "estimated_extractable_usd": 0,
+      "status": "NO-GO liveness+dust",
+      "evidence": "backend_liveness_2026-12-30.json + economics_calc.json"
+    }
+  ],
+  "blockers": [
+    "Decisive: production backend https://xcup-fanvibe-production.up.railway.app returns HTTP 404 Application not found on /health, /state, /fixtures and / (checked 2026-12-30); POST /stake/report cannot be delivered and Railway liveness cannot be manufactured by attacker.",
+    "Decisive: referee EOA 0x789e...0723a holds only 646,976,577,595,878 wei = 0.000646976577595878 OKB (~$0.0564 at $87.15/OKB) \u2014 below $5 GO threshold and below any ETH->X Layer bridge/CEX funding cost.",
+    "Dossier's X=B sweep is infeasible: referee must pay gas for its own refund tx out of the same balance; max refundable X = B - refund gas (max net ~$0.0563 at 0.02 gwei or ~$0.0527 at 1 gwei).",
+    "Refund is asynchronous off-chain walletClient.sendTransaction, so no atomic flashloan can repay in same transaction; capital is dust (<$0.06) so flashloan unnecessary anyway.",
+    "Referee EOA also holds 54,555.579483 FVB omitted by dossier; refundRejectedStake sends only native OKB, so FVB is not extractable via this bug; Dexscreener pairs=[] and Eulr API unreachable (value UNVERIFIED).",
+    "What would flip verdict: backend redeployed/reachable with HTTP 200 and referee funded >$5 OKB (plus gas reserve), with economic ETH->X Layer funding/repatriation route."
+  ],
+  "risks": [
+    {
+      "risk": "Counterparty/liveness: production Railway backend deleted/404; cannot manufacture redeploy",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verify GET /health 200 in run.sh; default dry-run; do not broadcast while 404"
+    },
+    {
+      "risk": "Market: referee OKB balance is dust ($0.056)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Read live balance; skip; max upside <$5 and below funding cost"
+    },
+    {
+      "risk": "Execution: async refund fails if referee lacks gas (X=B sweep)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Reserve 21,000 gwei gas in value; run.sh aborts if value+reserve>balance"
+    },
+    {
+      "risk": "Smart contract/off-chain code: reportStakeTx lacks tx.to/receipt checks",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Bug is real in source excerpts but backend is off-chain; no on-chain contract to exploit"
+    },
+    {
+      "risk": "MEV/front-run: copycat triggers same refund via unauthenticated HTTP",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Refund keyed by txHash and pays tx.from; copycat cannot steal; use fresh hashes"
+    },
+    {
+      "risk": "Bridge: ETH<->X Layer bridge/CEX fees and 7-day exit delay exceed upside",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Official bridge contract code verified; fallback OKX withdrawal; skip due negative net"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized backend exploit / ToS exposure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only audit and local fork simulation only; no broadcast"
+    },
+    {
+      "risk": "Token behavior: FVB token stuck/illiquid, no refund token path",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Exclude FVB from valuation; native OKB refund only; no DEX pairs found"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX348SelfTransfer.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/backend_liveness_2026-12-30.json",
+    "evidence/bridge_routes.json",
+    "evidence/economics_calc.json",
+    "evidence/fanvibe_frontend_bundle_excerpts.json",
+    "evidence/fanvibe_rpc_raw_79833659.json",
+    "evidence/fanvibe_state_79833659.json",
+    "evidence/negative_controls.json",
+    "evidence/price_sources.json",
+    "evidence/siblings_overlap.json",
+    "evidence/spoof_simulation_repro.json",
+    "evidence/xlayer_block_79833659.json",
+    "verdict.json"
+  ]
+}

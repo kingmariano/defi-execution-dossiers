@@ -1,0 +1,150 @@
+{
+  "ex_id": "EX-286",
+  "protocol": "NEKO (Good Fortune Felines legacy staking)",
+  "chain": "NEAR",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 231295805,
+  "state_checked_at": "2026-12-30T02:20:00Z",
+  "min_capital_usd": 90.95,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none/unnecessary - exploit needs no principal, only NEAR gas (~39.62 NEAR / $90.95 conservative for all 1,039 NFTs; ~0.14 NEAR / $0.31 for one sample pair); NEAR has no EVM-style atomic flashloan market and none is needed",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> NEAR: sell ETH -> withdraw native NEAR via CEX (Kraken/Coinbase/Binance; KYC; 5-30 min; fee/min UNVERIFIED) to attacker NEAR account; fallback NEAR Intents/1Click bridge (contract/fee/quote UNVERIFIED). NEAR is native gas token; ~0.04-0.14 NEAR ($0.09-0.31) covers sample exploit, ~40-80 NEAR ($90-178 conservative) for all 1,039 tokens.",
+  "bridge_route_chain_to_eth": "NEAR -> ETH: no observable GFF exit exists (no DEX pair, no standing bids/offers, zero recent marketplace sales); theoretical only if an OTC buyer pays NEAR/USDC -> CEX NEAR->ETH withdrawal (fixed fee ~$0.3-1 UNVERIFIED) or NEAR Intents swap (UNVERIFIED). NEKO legacy reserve 15.99M NEKO nominal $78.32 has no verified DEX/bridge exit and is not counted; realizable value now $0.",
+  "private_mempool": "NEAR has no EVM-style public mempool or private relay/Flashbots equivalent; transactions submit directly to block producers via RPC. Public exploit calls (set_nft_id/nft_on_transfer/nft_unstake) are copyable/front-runnable; mitigation: private/own RPC, pre-sign all txs, fast batch, per-token preflight; no private inclusion guarantee.",
+  "siblings": [
+    {
+      "target": "stake.nekotoken.near + ft.nekotoken.near (primary)",
+      "chain": "NEAR",
+      "address": "stake.nekotoken.near / ft.nekotoken.near",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "live vulnerable custody 844+195=1,039 GFF; nominal ask-floor mark $11,662 but asks only, zero bids/offers, zero recent sales -> realizable $0; NO-GO",
+      "evidence": "evidence/live_state_fresh.json; evidence/calculations.json"
+    },
+    {
+      "target": "nekonftstaking.near",
+      "chain": "NEAR",
+      "address": "nekonftstaking.near",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "newer contract code 2PGJxJP1X6q7BL6eqvs5R1oEcddDnZe3vAU8yzyCQtuz; 12 GFF; no public set_nft_id/direct nft_on_approve; not same bug",
+      "evidence": "evidence/siblings_overlap.json"
+    },
+    {
+      "target": "cookie.nekotoken.near / factory / ff.nekotoken.near",
+      "chain": "NEAR",
+      "address": "cookie.nekotoken.near / factory.nekotoken.near / ff.nekotoken.near",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "no same extractable path/value in scope (cookie modern staking; factory no value; ff separate collection)",
+      "evidence": "evidence/siblings_overlap.json"
+    },
+    {
+      "target": "other chains",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "NEKO/GFF family NEAR-only",
+      "evidence": "evidence/siblings_overlap.json"
+    }
+  ],
+  "blockers": [
+    "No observable exit liquidity for GFF: live Tradeport 19 asks (min 5 NEAR), Apollo42 10 asks (min 10.8 NEAR) with 0 GFF offers in state prefix 6, FewAndFar 17 stale 2022-2023 asks (20-54 NEAR) with bids={}; get_market_data bids=None; no DEX pair.",
+    "Zero marketplace sales in latest 100 GFF transfer events (block 218,368,592-230,771,022, 2026-10-03 to 2026-12-27); 6 non-staking transfers are direct nft_transfer or intents.near bridge transfers. Nominal ask-floor inventory $11,662 is not realizable cash; realizable value $0.",
+    "Exploit is live but finite one-shot with public copycat/owner-unstake race; gas dust ~$90.95 all-token / ~$0.31 sample pair under $500; expected net now $0 and max realizable $0.",
+    "UNVERIFIED: Tradeport offer enumeration blocked by >9 MB state (TOO_LARGE_CONTRACT_STATE); Apollo offers=0 and no public bid found. NEKO legacy reserve (~$78 nominal) has no verified exit. CEX/bridge exact fees/minimums unquoted.",
+    "What would flip to GO: a verified live standing bid or completed sale for GFF clearing gas/fees (>=0.03 NEAR/token gross) or credible OTC buyer with proof of funds."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: deployed code upgraded/fixed or pause/hidden guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live code hashes match exact WASM; dry-run preflight aborts on hash/custody drift; exploit rerun 20/20 PASS on exact WASM"
+    },
+    {
+      "risk": "Smart contract: sequence revert or record already overwritten",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight checks token owner and stake record per token; per-token isolation; abort on custody mismatch"
+    },
+    {
+      "risk": "Market/exit: asks only, no bids/offers, zero recent sales, 1,039 units illiquid",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified live marketplace scans and transfer history; realizable value $0; do not execute unless a bid appears"
+    },
+    {
+      "risk": "MEV/copycat: public set_nft_id/callbacks copied or owners unstake first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Private/own RPC, pre-sign, fast batch, monotonic checks; no private inclusion guarantee"
+    },
+    {
+      "risk": "Execution: RPC/nonce/key/broadcast error or key mishandling",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-contained Borsh/ed25519 selftest; env-only key; dry-run default; CONFIRM_BROADCAST gate; submit.sh refuses without env"
+    },
+    {
+      "risk": "Bridge/exit: ETH<->NEAR CEX/bridge fee, KYC, delay, no route",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "CEX fallback plus Intents bridge fallback; gas cost dust; no bridge used; exit is $0 anyway"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized NFT transfer, KYC/sanctions, stolen-asset provenance",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only analysis, no broadcast/sign/transfer; user decides jurisdiction; do not execute for illiquid asset"
+    },
+    {
+      "risk": "Counterparty/admin: owner/team sweeps custody or migrates contract; marketplace delist",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fresh custody verified; monitor supplies; race risk acknowledged"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Bounded to ~$90.95 all-token or ~$0.31 sample-pair gas plus ~$2 top-up; no principal/flashloan/collateral; expected net $0"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/near_exploit.js",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/broadcast_gate_without_confirm.log",
+    "evidence/calculations.json",
+    "evidence/codehash_verification.json",
+    "evidence/dry_run_preflight.json",
+    "evidence/external_reads_notes.md",
+    "evidence/fewandfar_gff_listings_live.json",
+    "evidence/gff_holders_live.json",
+    "evidence/gff_live_approvals_decoded.json",
+    "evidence/gff_recent_100_transfers.json",
+    "evidence/gff_recent_non_staking_transfers.json",
+    "evidence/live_state_fresh.json",
+    "evidence/poc_rerun.log",
+    "evidence/poc_rerun_result_2026-12-30.json",
+    "evidence/prices_live.json",
+    "evidence/siblings_overlap.json",
+    "evidence/tradeport_apollo_gff_listings_live.json",
+    "verdict.json"
+  ]
+}

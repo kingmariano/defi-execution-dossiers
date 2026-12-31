@@ -1,0 +1,69 @@
+{
+ "dossier_pin": 104254520,
+ "fresh_pin": 104428387,
+ "fresh_timestamp": 1798609248,
+ "fresh_time_utc": "2026-12-30T05:40:48Z",
+ "differences": [
+  {
+   "item": "vesting releasable",
+   "dossier": "201,128,803.765713963583065559 ACRE at block 104254520",
+   "live": "201,487,916.45526806 ACRE at block 104428387",
+   "reason": "linear accrual 1.8790988 ACRE/s over 174,528s; release() still uncalled (vesting balance 326,798,334.178927786233722307 and totalReleased 573,201,665.821072213766277693 unchanged)"
+  },
+  {
+   "item": "Farming pool0 reward at pin",
+   "dossier": "13,146,665.378523 ACRE",
+   "live": "13,170,138.567217886 ACRE",
+   "reason": "higher releasable; alloc 165/1093; Farming 42/97"
+  },
+  {
+   "item": "ACRE owner blacklist risk",
+   "dossier": "ACRE token has owner blacklist, deployer EOA could blacklist attacker",
+   "live": "ACRE.owner()=0x0000000000000000000000000000000000000000 (renounced); isBlacklisted checked false; setBlacklist onlyOwner can never be called",
+   "reason": "dossier caveat outdated; blacklist fixed false"
+  },
+  {
+   "item": "max strategy",
+   "dossier": "single-pool pool0 1.5212 WAVAX (~$8.67 gross) on 88 WAVAX; note both-pool optimization ~$17 gross unproven",
+   "live": "combined pool0+pool2 fork on 80.285 WAVAX yields 2.15907 WAVAX (~$12.04 gross); plan net after bridge/DEX/gas/opp $9.83; pool2 standalone also profitable (+1.187 WAVAX on 12.805 WAVAX)",
+   "reason": "live fork of combined pools; pool2 USDT.e-ACRE pool alloc 180 was not used in dossier PoC"
+  },
+  {
+   "item": "LP principal / min capital",
+   "dossier": "88 WAVAX ~$500 all-in, 14d lock",
+   "live": "recommended 448 USDC plan -> 80.2295 WAVAX, min capital ~$448.02, lock 14 days; capital fits $500 with $51.98 cushion",
+   "reason": "optimized combined size"
+  },
+  {
+   "item": "DStaking2 vector",
+   "dossier": "0.050604691399981443 WAVAX (~$0.29); lock 5s",
+   "live": "fork reproduces exactly 0.050604691399981443 WAVAX on 1 WAVAX; one-shot 362,931.759 ACRE; net after gas ~$0.16",
+   "reason": "confirmed"
+  },
+  {
+   "item": "pool1 AFT",
+   "dossier": "pool1 alloc 748, 5,000 AFT staked",
+   "live": "confirmed 5,000 AFT at Farming; total supply 25,000; 80% held by deployer 0x16A522...; no Pangolin/TraderJoe pair for AFT with WAVAX/USDC/USDT/USDT.e; DexScreener no pairs; GeckoTerminal 404",
+   "reason": "pool1 reward (59.70M ACRE) not accessible - no acquisition market"
+  },
+  {
+   "item": "ACRE liquidity",
+   "dossier": "~$100-$300 external ACRE liquidity",
+   "live": "pool0 reserves 45,068,657.478 ACRE + 8.4140467 WAVAX (~$92.5 at $5.575); pool2 22,447,459.296 ACRE + 24.676 USDT (~$51.6); total ~$144",
+   "reason": "consistent; pool2 included"
+  },
+  {
+   "item": "fork blocks",
+   "dossier": "104254520",
+   "live": "single-pool fork block 104430635 profit 1.52353 WAVAX (88 WAVAX); combined fork block 104431312 profit 2.159071685563768684 WAVAX (80.285 WAVAX); state pin 104428387 reserves/totalReleased identical",
+   "reason": "state frozen across blocks; fork runs later than pin"
+  }
+ ],
+ "confirmed": [
+  "vesting startTime 1644543693, totalAmount 900e24, startAmount 300e24, divider 3 numerator 2, paused false",
+  "Farming paused false, totalAllocPoint 1093, pools alloc 165/748/180/0/0, pool0 lock 1209600, pool2 lock 1209600",
+  "RootDistributor Farming allocation 42/97, releasable 0 before release, Root balance 1006 wei",
+  "DStaking2 lockupDuration 5s, commission 100/1000, StakingRoot 362,931.759134568564464305 ACRE allocated",
+  "Chainlink AVAX/USD 557,515,360/1e8 = $5.5751536 at pin"
+ ]
+}

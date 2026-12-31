@@ -1,0 +1,26 @@
+{
+ "eth_to_gnosis": {
+  "primary": "Canonical OmniBridge: Ethereum ForeignOmnibridge proxy 0x88ad09518695c6c3712AC10a214bE5109a655671 -> Gnosis HomeOmniBridge proxy 0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59; send native ETH, receive WETH on Gnosis (WETH 0x6A023CCd1ff6F2045C3309768eAd9E68F978f6e1); protocol fee 0% (verified ForeignOmnibridge source has no fee function/deduction), time ~5-15 min, min practical 0.0001 ETH, gas only on Ethereum to deposit",
+  "gas_token_acquisition": "Swap WETH -> WXDAI on SushiSwap V2 pair 0x8C0C36c85192204c8d782F763fF5a30f5bA0192F via Sushi router 0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506; live reserves 6.740804168156582779 WETH / 9,996.727636438752846291 WXDAI (~$9.9k/side, deep); 0.3% fee; then use native xDAI gas token (WXDAI withdraw or native xDAI; note xDAI is native)",
+  "fallback": "Relay (relay.link) or Across bridge aggregator to Gnosis xDAI/WETH; or bridge DAI->xDAI via canonical xDAI bridge; or CEX withdraw xDAI (KYC, UNVERIFIED exact availability)",
+  "failure_modes": "AMB message delay/failure (~minutes to hours; retry claim), bridge pause/upgrade, WETH depeg slippage on tiny amounts, Gnosis validator/RPC liveness",
+  "cost_at_0.0001_ETH": "~$0.15 notional + $0.01 L1 gas + 0.3% WETH->xDAI swap (~$0.0004) + Gnosis gas ~$0"
+ },
+ "gnosis_to_eth": {
+  "route": "Swap WXDAI -> WETH on same Sushi pair 0.3% fee; approve/use OmniBridge Gnosis proxy 0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59 to bridge WETH to Ethereum ForeignOmnibridge 0x88ad09518695c6c3712AC10a214bE5109a655671; receive WETH and unwrap WETH 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 -> ETH",
+  "fee": "0% OmniBridge protocol fee + 0.3% Sushi swap + Gnosis/Ethereum gas (~$0.2); time ~5-15 min; min practical 0.0001 ETH",
+  "fallback": "Relay/Across Gnosis->Ethereum; CEX (KYC, UNVERIFIED); for current profit $0 no repatriation executed"
+ },
+ "exit_liquidity_check": "All drained tokens return 0 pairs on DexScreener across Gnosis/Celo/Arbitrum; FantasyERC20 _transfer requires from==tokenManager || to==tokenManager (verified source + fork negative control); PTS transfer-role gating; no CEX/OTC verified; immediate USD = $0.",
+ "raw_checks": {
+  "omnibridge_eth_proxy": "0x88ad09518695c6c3712AC10a214bE5109a655671 code_size=992; ForeignOmnibridge impl 0x8eB3b7D8498a6716904577b2579e1c313d48E347; verified source has no fee fields/deduction -> protocol fee 0%",
+  "omnibridge_gnosis_proxy": "0x75Df5AF045d91108662D8080fD1FEFAd6aA0bb59 code_size=992; HomeOmniBridge impl 0xA033535983d1aBcc2648af730EDCb198909903D7",
+  "gnosis_weth": "0x6A023CCd1ff6F2045C3309768eAd9E68F978f6e1",
+  "gnosis_wxdai": "0xe91D153E0b41518A2Ce8Dd3D7944Fa863463a97d",
+  "sushi_v2_factory": "0xC35DADB65012eC5796536bD9864eD8773aBc74C4 code_size=11265",
+  "sushi_v2_router": "0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506 code_size=17763",
+  "sushi_weth_wxdai_pair": "0x8C0C36c85192204c8d782F763fF5a30f5bA0192F token0=WETH reserves=6740804168156582779 WETH / 9996727636438752846291 WXDAI (block timestamp 1797903255)",
+  "dex_pairs": "DexScreener 0 pairs for all 12 queried token addresses across Gnosis/Celo/Arbitrum (see sibling_checks.json dex_liquidity)",
+  "bridging_time_fee": "OmniBridge ETH route 0% protocol fee, ~5-15 min AMB finality, practical min 0.0001 ETH; fallback Relay/Across/CEX"
+ }
+}

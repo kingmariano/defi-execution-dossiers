@@ -1,0 +1,20 @@
+{
+ "chain": "Elysium (chainId 99901), Arbitrum Orbit L3 settling on HyperEVM 999, native gas HYPE",
+ "mempool": "Single sequencer; no public mempool; no Flashbots/MEV Blocker relay. Per EX-48 prior live research and chain architecture, transactions go directly to sequencer RPC; no pending tx visibility.",
+ "route": "Deploy BoxaV2Runner then send buyAll and claimAll directly to sequencer-backed RPC with priority fee; atomicity/ordering: buyAll/claimAll must be separate txs (fresh fork showed single call-frame buy+release+claim returns distribute status 2 / NothingToClaim; two external call frames/two txs succeed). Copycat cannot see pending buys.",
+ "gateway_live": {
+  "paused": true,
+  "minExit_hype": 0.01,
+  "instantFeeBps": 200,
+  "regularFeeBps": 30,
+  "instantCapacity": 0,
+  "hyperevm_reserve_hype": 0.016078577663574987,
+  "hyperevm_confirmPeriodBlocks": 86400,
+  "note": "Synthra ExitGateway paused at pin; instant/regular exits blocked at gateway; even if unpaused, minExit 0.01 HYPE > net 0.00364 HYPE. Canonical Orbit withdrawal via ArbSys 0x...64 + Outbox 0xec6b... on HyperEVM remains permissionless but needs HyperEVM gas and parent confirm; live Rollup confirmPeriodBlocks=86,400 HyperEVM blocks (docs had 483,840 earlier)."
+ },
+ "sources": [
+  "https://docs.synthra.org/docs/hype-bridge",
+  "https://docs.synthra.org/docs/contract-addresses",
+  "Elysium chain state reads at block 33384421"
+ ]
+}

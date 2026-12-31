@@ -1,0 +1,71 @@
+{
+  "pin_block": 14372353,
+  "pin_hash": "88a8b80fd34bae2770da1be0c422583fc690e56467404919a42ebd7e8c3ddc46",
+  "abs_slot": 206581633,
+  "pin_timestamp": 1798147924,
+  "block_time_utc": "2026-12-24T21:32:04Z",
+  "prices": {
+    "ada_usd_kraken_last": 0.128931,
+    "eth_usd_kraken_last": 1545.82,
+    "source": "Kraken public Ticker api saved evidence/kraken_prices.json"
+  },
+  "onchain": {
+    "gross_extracted_ada": 98.0,
+    "fee_ada": 0.591257,
+    "fee_source": "pycardano build with current protocol params: 155381 + 44*tx_size + PlutusV3 script fee (ex_units mem=1,600,000 steps=520,000,000); fee_lovelace=591257",
+    "net_onchain_ada": 97.408743,
+    "net_onchain_usd": 12.559007,
+    "gross_usd": 12.635238
+  },
+  "min_capital": {
+    "collateral_ada_utxo": 5.0,
+    "collateral_ada_usd": 0.6447,
+    "collateral_returned_on_success": true,
+    "fee_paid_from_protocol_surplus": true,
+    "cex_funding": {
+      "buy_ada": 6.0,
+      "kraken_withdraw_fee_ada": 1.0,
+      "receive_ada": 5.0,
+      "kraken_withdraw_min_ada": 5.0,
+      "initial_cost_usd": 0.7828
+    },
+    "all_in_min_capital_usd": 0.7828
+  },
+  "repatriation": {
+    "wallet_after_ada": 102.408743,
+    "cardano_send_fee_ada": 0.25,
+    "kraken_deposit_ada": 102.158743,
+    "kraken_taker_fee_pct": 0.8,
+    "sell_usd": 13.066057,
+    "kraken_eth_withdraw_fee_eth": 0.00014,
+    "eth_withdraw_fee_usd": 0.216415,
+    "final_usd": 12.849643,
+    "cex_roundtrip_cost_usd": 1.136794,
+    "kraken_ada_withdraw_fee_ada": 1.0,
+    "kraken_ada_min_withdraw_ada": 5.0,
+    "kraken_eth_min_withdraw_eth": 0.000168,
+    "kraken_confirmations_ada": 15,
+    "route": "Ethereum ETH -> Kraken deposit -> sell ETH/ADA -> withdraw ADA (1 ADA fee, 5 ADA min) -> Cardano exploit -> deposit ADA to Kraken (15 confs ~5 min) -> sell ADA/ETH (0.8% conservative taker) -> withdraw ETH to L1 (0.00014 ETH fee)",
+    "fallback": "If CEX unavailable: Wanchain/Rosen signer-based bridge to wrapped ADA on EVM (niche liquidity, fee/spread unknown; UNVERIFIED) or sell ADA on Cardano DEX for iUSD/USDM then bridge stablecoin if a supported route exists (UNVERIFIED)."
+  },
+  "net_scenarios": {
+    "onchain_net_usd": 12.559007,
+    "all_in_expected_net_now_usd": 12.066868,
+    "max_profit_optimized_min_ada_1.6ada_usd": 12.118028,
+    "absolute_min_utxo_1547290_lovelace_max_usd": 12.124769,
+    "max_profit_verdict_usd": 12.118028
+  },
+  "package_parameters": {
+    "new_min_ada_lovelace": 2000000,
+    "ledger_min_utxo_lovelace": 1547290,
+    "fee_lovelace": 591257,
+    "ex_mem": 1600000,
+    "ex_steps": 520000000,
+    "loopable": false,
+    "notes": "one-shot protocol UTxO; no loops; max could reach 1.6 ADA min-ADA output (+0.4 ADA gross) with same fee"
+  },
+  "flashloan": {
+    "determination": "unnecessary",
+    "reason": "no external principal or token acquisition; only 5 ADA collateral (returned on success) and fee is paid from protocol input surplus; all-in capital ~$0.9 << $500; Cardano has no EVM atomic flashloan and none is needed."
+  }
+}

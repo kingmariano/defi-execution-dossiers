@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-290",
+  "protocol": "Picnic (DeFi Basket)",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.64626,
+  "max_profit_usd": 0.65448,
+  "min_capital_usd": 0.02068,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 floor at every size: top victim net $0.64626 (667,061 USDC units *$0.999809 - $0.02068 gas), optimized top-3 net $0.65448, all-43 net $0.48902, ETH-treasury all-in ~$0.61; floor shortfall ~$4.35",
+    "Total live stealable across all 43 pairs is only $0.70990 (top victim $0.66760); attacker receives 99.9% minus gas; DeFiBasket holds 0 POL/USDC at pin and no other value-holding path exists (Wallet useBridges defibasketOnly; onlyNFTOwner guards deposit/edit/withdraw; owner EOA privileged)",
+    "Dossier gas arithmetic wrong by 1000x: claimed 1,038,391*280 gwei = 0.0002907 POL/$0.0000163; correct is 0.290749 POL/$0.01627; fresh fork measured 1,396,895 gas at 275 gwei = 0.384146 POL/$0.02068; aggregate gas 14.87M=$0.2202 (dossier claimed ~$0.7097 net after gas for all 43, actual $0.4890)",
+    "No new approvals/balances to DeFiBasket between block 99820218 and 99926447 (Etherscan V2 logs 0 records; method validated on historical range); 43 live pairs identical to dossier pin; verdict flips only if new approvals/balances push stealable value >~$5.1 after gas"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

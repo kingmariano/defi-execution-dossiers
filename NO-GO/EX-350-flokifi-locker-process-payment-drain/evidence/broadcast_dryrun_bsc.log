@@ -1,0 +1,52 @@
+DRY RUN / simulation only (no --broadcast). Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX350_NO_GO and use submit.sh to broadcast.
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.44s
+Compiler run successful!
+Traces:
+  [75274] EX350ProcessPayment::run()
+    ├─ [7325] 0xb8d8701589cE9cecbCEdc8DbDAdff30E987Ee0e8::paused() [staticcall]
+    │   ├─ [2377] 0x4797f04eC8FdB600ED336fe6e9AeB95682fa7fD1::paused() [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("VICTIM", 0xC29db73d066A65B24Cf90a4e375CD674eC5C476E)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("REFERRER", 0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SERVICE_AMOUNT", 24)
+    │   └─ ← [Return] <env var value>
+    ├─ [10876] 0xb8d8701589cE9cecbCEdc8DbDAdff30E987Ee0e8::getServiceByPlatformId(0x000000000000000000000038c58ebcf6ac8a6c4f35402a96b58635da27d912d5, 0) [staticcall]
+    │   ├─ [5904] 0xc6613e08DE33D0f48E101d792047dB23B8A92372::getServiceByPlatformId(0x000000000000000000000038c58ebcf6ac8a6c4f35402a96b58635da27d912d5, 0) [delegatecall]
+    │   │   └─ ← [Return] Service({ name: "buyTokens", usdPrice: 1000000000000000 [1e15] })
+    │   └─ ← [Return] Service({ name: "buyTokens", usdPrice: 1000000000000000 [1e15] })
+    ├─ [2531] 0x55d398326f99059fF775485246999027B3197955::balanceOf(0xC29db73d066A65B24Cf90a4e375CD674eC5C476E) [staticcall]
+    │   └─ ← [Return] 24277226873701750 [2.427e16]
+    ├─ [2638] 0x55d398326f99059fF775485246999027B3197955::allowance(0xC29db73d066A65B24Cf90a4e375CD674eC5C476E, 0xb8d8701589cE9cecbCEdc8DbDAdff30E987Ee0e8) [staticcall]
+    │   └─ ← [Return] 49500000000000000000 [4.95e19]
+    ├─ [0] console::log("EX-350 NO-GO preflight OK. Live victim USDT balance:", 24277226873701750 [2.427e16]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Victim USDT allowance:", 49500000000000000000 [4.95e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Computed charge (USDT wei):", 24000000000000000 [2.4e16]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Victim:", 0xC29db73d066A65B24Cf90a4e375CD674eC5C476E) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("DRY RUN - no broadcast unless CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX350_NO_GO + PRIVATE_KEY.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Live dust max attacker gross 0.0048 USDT < ~0.0101 USD gas; verdict NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  EX-350 NO-GO preflight OK. Live victim USDT balance: 24277226873701750
+  Victim USDT allowance: 49500000000000000000
+  Computed charge (USDT wei): 24000000000000000
+  Victim: 0xC29db73d066A65B24Cf90a4e375CD674eC5C476E
+  DRY RUN - no broadcast unless CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX350_NO_GO + PRIVATE_KEY.
+  Live dust max attacker gross 0.0048 USDT < ~0.0101 USD gas; verdict NO-GO.

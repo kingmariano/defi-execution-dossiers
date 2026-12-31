@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-49",
+  "protocol": "Lunos (UnoRe) RiskPoolUSDM",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0307,
+  "max_profit_usd": 0.0307,
+  "min_capital_usd": 0.0885,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: net extractable value is dust ~$0.0307 after full USDM->ETH exit ($0.10446 in-kind after drain gas), far below the $5 campaign NO-GO threshold.",
+    "One-shot/unloopable: after drain pools retain 10,000,001 / 10,000,000 wei; no repeatable loop and no assumption of future USDM deposits.",
+    "Source compiler equivalence UNVERIFIED: RiskPoolUSDM is unverified on Etherscan and no implementation source is local; behavior verified via runtime selector 0x42a19304, arbitrary-caller eth_call, fork transfers, and error strings.",
+    "Exit gas dominates: conservative 893,948 gas across 7 txs = $0.08848 at pinned base fee; high gas (>~0.5 gwei) makes full exit net-negative though drain-only in-kind remains positive.",
+    "No other drainable USDM RiskPoolUSDM siblings found on Ethereum/BSC/Rollux/Kava."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

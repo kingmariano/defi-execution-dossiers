@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-239",
+  "protocol": "SwapWizard (legacy v3 SwapWizardCore)",
+  "chain": "BSC/Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "BSC:142278764 / Polygon:99925746",
+  "state_checked_at": "2026-12-30T01:29:15Z",
+  "min_capital_usd": 5000,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Technically borrowable but economically infeasible: Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979A7e0cB WBNB aToken 0x9B00a09492a626678E5A3009982191586C444Df9 (124,924.075229197952093129 WBNB), Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD WPOL aToken 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97 (28,369,289.705529222031941296 WPOL), FLASHLOAN_PREMIUM_TOTAL=5 (5 bps); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 0.000435 WBNB / 877,599.5 WPOL 0% fee. Round-trip reverse AMM leg loses pool fee/spread and cannot repay principal+fee; no profitable path.",
+  "flashloan_fee_usd": 0.5,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->BSC via Relay (relay.link, deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31; prior live sample 0.15 ETH->0.4991 BNB, ~1s) or deBridge DLN DlnSource 0xeF4fB24aD0916217251F553c0596F8Edc630EB66 (flat 0.001 ETH + ~4 bps); Ethereum->Polygon via Relay/deBridge to native POL or USDC then swap to POL on QuickSwap; deliver native BNB/POL gas token. Fallback Stargate pools or CEX. Fresh quotes UNVERIFIED (Relay API 429 2026-12-30); fixed fees $1-$4 exceed max budget fee saving $0.50.",
+  "bridge_route_chain_to_eth": "Sell output token to USDT/USDC on Pancake V2 WBNB/USDT pair 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE (BSC) or QuickSwap V2 WPOL/USDC pair 0x6D9e8dbB2779853db00418D4DcF96F3987CFC9D2 (Polygon), then Relay/deBridge back to ETH (prior BSC->ETH flat 0.005 BNB + ~4 bps; Polygon comparable); fallback Stargate BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 or CEX. Fixed fees exceed any fee saving; net to ETH treasury $0/negative; fresh quote UNVERIFIED.",
+  "private_mempool": "BSC: bloXroute BSC Protect/BDN, 48Club validator, NodeReal private mempool or own node (no canonical Flashbots Protect). Polygon: Bor/Heimdall sequencer has no public mempool; use direct sequencer/own node or private RPC (bloXroute Polygon). Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_FEE_ONLY_0_USD_PROFIT PRIVATE_KEY=<env> PRIVATE_RPC_URL=<env> ./run.sh --broadcast. Copycat sees an ordinary swap; no secret/victim; worst case normal sandwich/slippage/gas.",
+  "siblings": [
+    "BSC old core 0x22E51c8090086502227a66D2A2E1335D7A5B1aEC (19,070 B, codehash 0x4ebae7...9046): LIVE exactOut bypass, affiliates(0x1EF0)=(0,0,true), affiliates(0x4BcB)=(0,0,true), treasuryFeeBps=10; fork-proven at block 142278764",
+    "Polygon old core 0xc1409502815C4274e2e4F0c5EE3a32d0ce76f2c9 (19,070 B, codehash 0x9d9195...a0b4): LIVE exactOut bypass, affiliates(0x1EF0)=(0,0,true), affiliates(0x4BcB)=(0,0,false); fork-proven at block 99925746",
+    "Ethereum old core 0x649A382ab2aecEc5c1B9ac956c4CdaCEDaC96c80 (19,070 B): affiliates(0x1EF0)=(0,0,false) live => not vulnerable via listed affiliate; fee2 UNVERIFIED (RPC 429)",
+    "Base old core 0xA2ae391D0740Cb8C8aA40dB7c076591A8b5A2A4d (19,070 B): affiliates(0x1EF0)=(0,0,false), affiliates(0x4BcB)=(0,0,false), quoteExactOut works => not vulnerable via listed affiliates",
+    "Other old cores on BSC/Polygon/ETH/Base/Arb have different runtime sizes (not 19,070-byte v3 core); not exhaustively audited",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-239 for SwapWizard; no prior EX-01..EX-223 report overlaps; no overlap with EX-238 Sushi"
+  ],
+  "blockers": [
+    "Not value extraction: bypass only avoids 10 bps treasury fee on caller own exactOut swap input; no victim/protocol balance moves; net economic profit $0 at every size because caller still pays AMM price/fees and holds swapped asset; round-trip loses AMM fee/spread.",
+    "$500 budget caps fee saving at ~$0.50 (10 bps * $500) < $5 floor; reaching $5 fee saving needs >=$5,000 notional (> $500 budget) and still $0 net profit (min_capital_usd=5000).",
+    "Live fork proof is real but does not create cash: BSC 1000 USDT bypass saves 0.002192072635595707 WBNB (~$0.9990 at $455.7487/BNB); Polygon 1000 USDC saves 18.766221139587693688 WPOL (~$1.0145 at $0.05406); new cores revert R2.",
+    "Flashloan cannot turn discount into profit: Aave V3 BSC WBNB aToken holds 124,924.075 WBNB and Polygon WPOL aToken 28,369,289.7 WPOL at 5 bps, but borrowing ~$1000 + fee and reversing swap yields less than borrowed principal after AMM fee/spread; cannot repay.",
+    "Cross-chain fixed fees ($1-$4 round-trip) exceed $0.50 budget saving; net to ETH treasury $0/negative; fresh bridge quotes UNVERIFIED (Relay 429). Dossier new-core affiliate note (0,0,true) differs from live new cores (0,1,true) though still R2 guarded. What would flip: a concrete cash flow from a victim/protocol funded by the bypass (none exists in verified code)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: old core upgraded/fixed, paused, or fee-exempt affiliate removed/admin changed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight codehash 0x4ebae7...9046 (BSC) / 0x9d9195...a0b4 (Polygon), treasuryFeeBps==10, affiliates(FEE_EXEMPT)==(0,0,true); abort on change"
+    },
+    {
+      "risk": "Smart contract: quote/execData mismatch, slippage revert or new-core R2 control",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Build execData from live quoteExactOut; 50 bps slippage; fork dry-run honest vs bypass; revert loses gas only (~$0.003-$0.01)"
+    },
+    {
+      "risk": "Market: AMM price impact/spread erases fee saving; output asset market risk; no profit at any size",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not treat fee saving as profit; net profit $0 at all sizes; $500 budget max saving $0.50; no round-trip/wash trades"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce/key handling; failed bridge or failed swap",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run fork; chain-id/codehash/affiliate preflight; private/sequencer RPC; keys from env only; worst-case gas ~$0.01"
+    },
+    {
+      "risk": "MEV/front-running: sandwiching of public swap on BSC/Polygon; public mempool on BSC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "BSC bloXroute BSC Protect/48Club/NodeReal/own node; Polygon Bor sequencer has no public mempool, use direct/own/private RPC; 50 bps slippage"
+    },
+    {
+      "risk": "Bridge/cross-chain: ETH<->BSC/Polygon fixed fees, delay, wrapped-asset/bridge failure > saving",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Avoid bridging for this finding; if used, Relay/deBridge with Stargate/CEX fallback; fixed fees $1-$4 exceed $0.50 budget saving"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions, KYC/tax on swaps",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Lawful venue and self-custody; ordinary swap not exploit proceeds; keep records"
+    },
+    {
+      "risk": "Counterparty/admin: admin can remove zero-fee affiliate or deprecate legacy cores; treasury control",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No admin cooperation required at execution; preflight affiliate/fee/codehash; monitor change"
+    },
+    {
+      "risk": "Token behavior: WBNB/WPOL wrap, USDT/USDC standard ERC20; no fee-on-transfer observed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests confirm exact amountOut received; approve standard ERC20; verify live balances/allowance"
+    },
+    {
+      "risk": "Worst-case loss: gas and slippage/price move on own swap; bridge fee if attempted",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not broadcast/bridge; no principal required for dry-run; worst-case on-chain gas ~$0.003-$0.01 per attempt"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exec239.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/dry_run_bsc.log",
+    "evidence/dry_run_polygon.log",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork_poc_fresh.log",
+    "evidence/live_state_bsc_pin.json",
+    "evidence/live_state_polygon_pin.json",
+    "evidence/siblings.json",
+    "evidence/unverified.md"
+  ]
+}

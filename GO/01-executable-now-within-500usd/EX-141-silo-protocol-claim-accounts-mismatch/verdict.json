@@ -1,0 +1,170 @@
+{
+  "ex_id": "EX-141",
+  "protocol": "Silo Protocol",
+  "chain": "Algorand (mainnet-v1.0)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 68191115,
+  "state_checked_at": "2026-12-24T19:58:45Z",
+  "min_capital_usd": 0.13,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (0.5 ALGO / $0.055 on-chain dust incl 0.3 ALGO refundable ASA opt-in MBR + 0.168 ALGO fees; no verified Algorand flashloan lender/interface used; claims are atomic 4-txn groups)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 145.1,
+  "max_profit_usd": 145.1,
+  "maturity_days": 0,
+  "maturity_date": "none (immediate)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH L1 treasury -> Algorand: primary CEX (Binance/OKX/Kraken/Coinbase): send ETH on Ethereum (~$0.01-2 L1 gas) to exchange, sell ETH->USDT/USDC (0.1-0.6%), withdraw 1 ALGO on Algorand network (~0.001-0.01 ALGO fee, min ~1 ALGO, minutes) or USDC ASA 31566704 (min ~1 USDC, ~0.1 USDC fee, 10 conf); 1 ALGO ($0.11) covers 0.1 base MBR + 0.1 USDC opt-in + optional 0.1 DEFLY opt-in + 0.168 ALGO claim fees + buffer. Fallback: another CEX; on-chain Allbridge Core/xChain Algorand route discontinued (docs warning Jul 2026) and Wormhole-wrapped USDC is not native ASA 31566704. Failure modes: CEX KYC/pause, min withdrawal/spread, wrong network.",
+  "bridge_route_chain_to_eth": "Algorand -> ETH L1 treasury: primary CEX: send 1,222.6 ALGO + 14.67 USDC ASA 31566704 to Binance/OKX/Kraken/Coinbase Algorand deposit (10 conf, seconds), sell ALGO/USDC->USDT/ETH (0.1-0.6% = $0.15-0.90), withdraw ETH ERC-20 on Ethereum (~$2-5, minutes-hours) or USDC ERC-20 (~$1-2+gas) then swap USDC->ETH on Uniswap/Curve (~0.05%+$1-3 gas); ~$5 conservative roundtrip total. Fallback: swap ALGO->USDC ASA on Tinyman v2 (0.25-0.3%; pools >$1M liquidity observed via analytics API, exact quote UNVERIFIED) then CEX USDC deposit. Failure modes: CEX freeze/sanctions, withdrawal pause, ETH gas spike, ALGO price move, no native Algorand CCTP/Allbridge route.",
+  "private_mempool": "Algorand non-EVM has no EVM-style public mempool, no Flashbots/MEV-Blocker/builder private relay and no sequencer private endpoint; txns gossip to relays/proposers (~2.9s rounds) before finality. Mitigation: run own algod node, pre-sign all 42 atomic 4-txn groups offline, submit immediately/sequentially; groups are atomic so a copycat either lands the whole claim for that pair first or fails; split across independent pairs so a race loses only that pair's unclaimed value (~$3 avg, max ~$60 U2CX) and only fee/gas if group rejected; no principal at risk.",
+  "siblings": [
+    {
+      "target": "Put vault U2CXZ top pair",
+      "chain": "Algorand",
+      "address": "app 956282323; W U2CXZRSZOJKIEEO7NQPSPANLAWO2KEZWJDVS52P62PV7QFG4PBO3WD2YHM",
+      "liquidity": "546.183198 ALGO + 1.744144 USDC payout; W balance 547.061199 ALGO/USDC 1.744145",
+      "estimated_extractable": "~$62.25 gross",
+      "status": "LIVE, algod simulate PASS, victim key deleted",
+      "evidence": "evidence/fresh_pairs.json; evidence/sim_put_u2.json"
+    },
+    {
+      "target": "Call vault QUSJR6 14 pairs",
+      "chain": "Algorand",
+      "address": "app 913906096; W QUSJR6VZLYDUBY5KOG2ELKUBMIUF4O5AJITS3F2M6LXLFFLZI3HH7YLZQM",
+      "liquidity": "218.891834 ALGO + 3.035279 USDC payout; W 219.814838 ALGO / 3.035285 USDC",
+      "estimated_extractable": "~$27.28 gross",
+      "status": "LIVE, top pair simulate PASS; 14 pairs included",
+      "evidence": "evidence/fresh_pairs.json; evidence/sim_call_qusj_top.json"
+    },
+    {
+      "target": "Call vault K6VJ 1 pair",
+      "chain": "Algorand",
+      "address": "app 956281863; W K6VJV6SBIRXBIZRBZRLAYF5HGZK6BYZ55SPLMHW2CLRDPD4TT2IPNDGZJU",
+      "liquidity": "200 ALGO payout; W balance 200.86 ALGO",
+      "estimated_extractable": "~$22.16 gross",
+      "status": "LIVE, algod simulate PASS, victim key deleted",
+      "evidence": "evidence/sim_call_k6.json"
+    },
+    {
+      "target": "Other 11 vaults / 26 pairs across 4 apps",
+      "chain": "Algorand",
+      "address": "apps 913906096, 913951447, 956281863, 956282323",
+      "liquidity": "257.550574 ALGO + 9.889534 USDC + 1 DEFLY; per-vault liquidity verified",
+      "estimated_extractable": "~$38.41 gross; included in 42-pair plan",
+      "status": "LIVE, same TEAL formulas, code hashes match",
+      "evidence": "evidence/fresh_pairs.json; evidence/app_code_hashes.json"
+    },
+    {
+      "target": "11 other positive-collateral vaults / 4 DAO apps",
+      "chain": "Algorand",
+      "address": "87 configured vault accounts total; DAO apps 1038097625/1038098184/1038099154/1038107555",
+      "liquidity": "no positive depositor local claim entries; DAO apps 0 accounts",
+      "estimated_extractable": "0",
+      "status": "no claimable state / unrelated",
+      "evidence": "evidence/indexer_scan_raw.json"
+    },
+    {
+      "target": "Cross-chain Silo clones / all 223 dossiers / prior reports",
+      "chain": "all",
+      "address": "no shared Silo contracts/addresses; Ethereum Silo Finance unrelated lending protocol",
+      "liquidity": "none shared",
+      "estimated_extractable": "0 overlap",
+      "status": "no duplicate/sibling; Algorand reports EX-02/EX-26/EX-155 use different apps",
+      "evidence": "pocs/INDEX.csv; extractables/; execution-campaign/reports"
+    }
+  ],
+  "blockers": [
+    "GO caveat: victim local state is first-come race on Algorand gossip (no private mempool); copycat can take individual pair(s) before our group lands; loss bounded to that unclaimed pair's value, no principal/tx fee if rejected.",
+    "GO caveat: CEX fee tier/withdrawal quote and DEX quote UNVERIFIED; $5 roundtrip assumed conservatively (net ~$140.1 even at $10 fee). Allbridge Algorand route discontinued; CEX primary, Tinyman fallback.",
+    "GO caveat: 2 DEFLY ASA pairs (1 DEFLY worth $0.00008 + 3,000 microUSDC worth $0.003) require 0.1 ALGO recoverable DEFLY opt-in; can be skipped at ~$0.003 cost if attacker does not opt in; script checks opt-ins and supports guarded --optin.",
+    "GO caveat: earlier Go AVM PoC was not recompiled; fresh proof uses exact live deployed approval binaries + verified LogicSig programs simulated via algod at round ~68192255/68192307 (all failure=None)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: app approval/LogicSig upgrade or code change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Algorand apps/LogicSig immutable; script verifies 4 used approval SHA256 hashes and 14 LogicSig->vault-address matches; aborts on mismatch"
+    },
+    {
+      "risk": "Smart contract: victim claim already consumed or state changes before group lands",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh live preflight and per-group victim state check; skip missing pairs; 42 independent groups; losing a pair loses only its unclaimed payout"
+    },
+    {
+      "risk": "Market: ALGO/USDC/DEFLY price move or stablecoin depeg during repatriation",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Prompt CEX/DEX sale/withdraw; brief ALGO exposure; USDC near peg observed $0.99977; net stays >$140 at $10 fees"
+    },
+    {
+      "risk": "Execution: algod rate limit/RPC failure, missing ASA opt-in, min-balance shortfall, wrong fee/params",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Env ALGOD_URL, read retries, preflight opt-in/MBR+fee check, guarded --optin, fresh suggested params/group, --max-claims staging; failed group atomic"
+    },
+    {
+      "risk": "MEV/front-run: copycat observes pending claim group and races same pair",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Own algod node, pre-sign offline, submit immediately; groups atomic; monitor; 42 independent pairs; race loses only unclaimed pair value (~$3 avg, max ~$60), no principal"
+    },
+    {
+      "risk": "Bridge/CEX: withdrawal/deposit pause, KYC/sanctions freeze, memo/network error, Allbridge unavailable",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "CEX primary with small test deposit and exact ASA 31566704 network; fallback second CEX/Tinyman->USDC; avoid discontinued Allbridge; brief dwell time"
+    },
+    {
+      "risk": "Regulatory/legal: KYC/sanctions freeze or tax reporting on ALGO/USDC/ETH conversions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use compliant exchange/jurisdiction; document disposals; on-chain DEX fallback where permitted; keep records"
+    },
+    {
+      "risk": "Counterparty: CEX custody during ~$150 sale/withdraw; no off-chain keeper/escrow dependency in protocol",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Limit CEX dwell time; multiple exchange fallbacks; vault LogicSig and app are sole authority, verified on-chain; no admin/counterparty gate"
+    },
+    {
+      "risk": "Token behavior: USDC/DEFLY ASA opt-in/freeze or DEFLY illiquidity (1 token ~$0.00008)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Script checks opt-ins, guarded --optin, DEFLY value immaterial (<$0.01), skip DEFLY pairs if not opted in; USDC ASA 31566704 verified"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/claims.py",
+    "broadcast/claims_plan.json",
+    "broadcast/run.sh",
+    "broadcast/vault_lsigs.json",
+    "evidence/algod_status.json",
+    "evidence/app_code_hashes.json",
+    "evidence/block_hash.json",
+    "evidence/block_pin.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_refusal.log",
+    "evidence/calculations.json",
+    "evidence/fresh_pairs.json",
+    "evidence/fresh_vaults.json",
+    "evidence/indexer_scan_raw.json",
+    "evidence/prices_raw.json",
+    "evidence/sim_call_k6.json",
+    "evidence/sim_call_qusj_top.json",
+    "evidence/sim_negative_control.json",
+    "evidence/sim_put_u2.json",
+    "evidence/simulation_summary.json",
+    "evidence/unverified.md",
+    "evidence/vault_lsigs.json",
+    "verdict.json"
+  ]
+}

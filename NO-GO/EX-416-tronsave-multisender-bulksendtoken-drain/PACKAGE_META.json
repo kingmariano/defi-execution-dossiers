@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-416",
+  "protocol": "TRONSAVE",
+  "chain": "Tron",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -1.5,
+  "max_profit_usd": 2.997,
+  "min_capital_usd": 4.48,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maximum gross extraction is 3,000,000 raw USDT = 3.0 USDT x live $0.999 = $2.997 at pinned block 89310946 (code sha256 2c118dab... unchanged, simulation confirmed Transfer(MultiSender->attacker,3000000)); $2.997 < $5 GO floor even with zero gas/energy/bridge/exit cost.",
+    "Live energy exceeds gross: triggerconstantcontract energy_used=177,885 (includes penalty 118,391); TronSave live 900s quote 65 SUN/energy = 11.562525 TRX = $3.3036 -> net -$0.3066 before exit; burn at getEnergyFee=100 SUN/energy = 17.7885 TRX = $5.0824 -> net -$2.086. Dossier 15-18 SUN market claim unverified/likely wrong; even 18 SUN net $2.082 < $5.",
+    "One-shot finite balance: successful bulksendToken([0,3_000_000]) sets contract balance to 0; replay same uniqueId guard-skipped; new uniqueId reverts insufficient balance; loops=0, no time-accruing stream, cumulative net never reaches $5.",
+    "All-in net negative: live TronSave exploit energy 11.562525 TRX + exit plain USDT transfer 64,285 energy=4.178525 TRX -> total $4.4974 vs $2.997 gross => -$1.5004 before any CEX/bridge fee; max on-Tron after SunSwap 0.3% = $2.9886 < $5.",
+    "No economic cross-chain exit: BTTC Bridge officially discontinued (live JS notice); CEX/bridge/NEAR Intents/Layerswap/SimpleSwap fixed costs >=~$1-3.8, contract bridge source gas 36-42 TRX ($10-12); 3 USDT below sane exit size; live small-amount quote UNVERIFIED.",
+    "Raceable with no private mempool on Tron; copycat can sweep 3 USDT first; example attacker T9y... is unactivated and needs an active funded account; contract balance can change with active bulk-send usage."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

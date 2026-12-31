@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-134",
+  "protocol": "TermiX",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.29,
+  "min_capital_usd": 0.03,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Value/access: vault USDC balance is 0.31 USDC total = 3x0.1 committed expired slots + 0.01 dust; fresh permissionless path on 0xd27c pays 10 raw (0.00001 USDC) per slot, max 1000 slots = $0.01 gross < $5 even at zero gas.",
+    "Fresh path gas-negative: measured register gas 111,269 + claim/submit/claim 284,811 = 396,080 gas at Base 6e6 wei = $0.003644/slot vs $0.00001 reward; all 1000 slots 284,922,269 gas = $2.62131 vs $0.01 reward => net -$2.61131.",
+    "Bound-provider path inaccessible: 0.098 USDC net per slot (3 slots = $0.294 gross / ~$0.289 net) is payable only to hardcoded slotBoundProvider EOAs 0x80d3A05D..., 0x482F6d9E..., 0x610A2d8d...; fresh attacker cannot impersonate ownerOf(agentId)==msg.sender; no flashloan can acquire identity.",
+    "Dossier omitted permissionless reclaimAbandonedSlot: at fresh pin 0x5661 and 0xcf68 are still Claimed(4), so anyone can call reclaimAbandonedSlot to refund the brand 100,000 raw and make provider submitSlot revert (fork-tested); only 0x2fdf Submitted(1 slot, 0.098 USDC) is guaranteed provider-claimable.",
+    "Cross-chain exit: fresh max gross $0.01 < CCTP+Uniswap exit cost ~$0.037 (or deBridge flat $1.537); bound 0.29 USDC is not attacker-accessible. Robinhood vault zero balance; BSC fixed impl (CampaignExpired present) with 478.9 USDC + 282.675 USDT excluded.",
+    "No lock/maturity gate (all expired Aug-Sep 2026; block.timestamp 1,798,141,973 > expiries); no new logs after dossier pin 74,115,000->74,757,991; governance/upgrade owner EOA 0x7E06... can fix anytime."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

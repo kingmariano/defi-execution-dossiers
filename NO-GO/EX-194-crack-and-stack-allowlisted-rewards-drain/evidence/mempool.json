@@ -1,0 +1,7 @@
+{
+ "chain": "Taiko Alethia (chain id 167000), based rollup (Shasta/Unzen)",
+ "private_mempool_exists": false,
+ "details": "Taiko uses a public L2 mempool via public RPCs (e.g. rpc.taiko.xyz) and based preconfirmations; preconfers are currently whitelisted partners (Nethermind, Chainbound, Gattaca) per docs; no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay endpoint exists for Taiko. Forced inclusion on L1 Inbox is a censorship-resistance fallback, not a private ordering service.",
+ "mitigation": "Single atomic transaction directly to Rewards; do not split. Submit via own/trusted Taiko RPC; no approval/swap steps; use low profile/fresh key; monitor inclusion. Copycat analysis: calldata visible in public mempool; only another allowlisted EOA (100,230 EOAs, all code=0) can replicate the call, and it drains the entire balance atomically in one tx. If an allowlisted copycat sees tx and bids higher priority, attacker may lose gas only (~$0.003) \u2014 no principal at risk because msg.value=0 and rewards go to receiver in the tx; not front-runnable by non-allowlisted actors. Block proposer/preconfer sees tx before inclusion but cannot redirect reward receiver without being allowlisted and crafting own job; could censor/delay.",
+ "source": "https://docs.taiko.xyz/protocol/preconfirmations ; https://docs.taiko.xyz/protocol/based-rollups"
+}

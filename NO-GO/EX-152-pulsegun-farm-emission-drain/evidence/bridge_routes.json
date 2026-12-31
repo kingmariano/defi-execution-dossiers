@@ -1,0 +1,50 @@
+{
+  "t1_seconds": 1798145875,
+  "fresh_block_number": 28391397,
+  "eth_to_pulsechain": {
+    "route": "Ethereum mainnet -> official PulseChain bridge (OmniBridge/mediator at bridge.pulsechain.com) -> WETH from Ethereum on PulseChain (0x02DcdD04e3F455D838cd1249292C58f3B79e3C3C) -> swap on PulseX WETH/WPLS pair 0x42AbdfDB63f3282033C766E72Cc4810738571609 -> WPLS (then wrap/unwrap native PLS for gas)",
+    "asset_in": "ETH",
+    "asset_out": "PLS/WPLS",
+    "bridge_fee": "0% Ethereum->PulseChain (live fee manager 0x91fd...&0xba86... getFee(FOREIGN_TO_HOME_FEE, token)=0 at block 28391397; Ethereum-side fee 0)",
+    "minimum": "0.018 ETH per crossing (docs.pulsechain/bridge facts verified 2026-10-19; on-chain minimum not directly re-read, see UNVERIFIED)",
+    "time": "~13-19 min (65 Ethereum blocks + 5/8 validator signatures; 369scanner live 14-19 min as of 2026-12-24)",
+    "failure_modes": "validator/relay delay or pause, Ethereum gas spike, admin upgrade/fee change, min 0.018 ETH; do not use WPLS bridge (min 50,000 WPLS)",
+    "fallback": "CEX supporting PulseChain (if any) or another Ethereum->Pulse bridge; or hold bridged WETH and execute only if already funded with PLS",
+    "live_weth_wpls_pair": {
+      "address": "0x42AbdfDB63f3282033C766E72Cc4810738571609",
+      "reserves_WETH_wei": "162095982110295369389",
+      "reserves_WPLS_wei": "48472368169953706301967900851",
+      "WPLS_per_WETH": "299036261.0",
+      "implied_WETH_usd": "1537.14 vs external ETH $1538.43",
+      "swap_fee": "0.3%"
+    }
+  },
+  "pulsechain_to_eth": {
+    "route": "WPLS -> swap on PulseX WETH/WPLS pair 0x42Ab... -> WETH-from-Ethereum -> official PulseChain bridge claim on Ethereum (0.3% fee) -> ETH",
+    "asset_in": "WPLS",
+    "asset_out": "ETH",
+    "bridge_fee": "0.30% (live fee manager HOME_TO_FOREIGN_FEE getFee=3000000000000000 per 1e18 = 0.3% at block 28391397)",
+    "minimum": "0.018 WETH per crossing (docs; WPLS PLS-mediator min 50,000 WPLS = ~$0.257); profit 2,078 WPLS / ~0.00000695 WETH is below both stand-alone minimums, so must bundle with the 0.018 ETH funding",
+    "time": "~11-16 min after 65 PulseChain blocks + signatures + Ethereum claim tx",
+    "failure_modes": "min amount, 0.3% fee, Ethereum claim gas, daily limits, validator/admin risk, swap slippage",
+    "fallback": "hold WETH/USDC on PulseChain; swap WPLS->WETH via PulseX or aggregate; do not count unbridged value as realized",
+    "cost_on_min_roundtrip": {
+      "bridge_minimum_ETH_usd_at_ETH_1538_43": "27.69174",
+      "0.3pct_bridge_fee_on_0.018_ETH_usd": "0.08307522",
+      "estimated_ethereum_gas_roundtrip_usd": "0.02378964",
+      "estimated_pulsechain_gas_pls_usd": "0.00294504",
+      "gross_local_profit_max_usd": "0.01068216",
+      "local_net_after_pulse_gas_usd": "0.00773728",
+      "all_in_net_after_bridge_and_eth_gas_usd": "-0.09918",
+      "note": "Even at zero bridge/ETH gas, local max net is $0.007737 < $5 floor; with mandatory 0.3% fee on 0.018 ETH minimum and Ethereum gas, repatriated net is about -$0.099. If user already holds PLS on PulseChain, local net is +$0.007737 (still <$5)."
+    }
+  },
+  "gas_token_acquisition": "Bridge ETH -> WETH-from-Ethereum on PulseChain, swap a tiny WETH amount (needed ~0.002-0.003 USD for ~600 PLS) to WPLS on PulseX 0x42Ab..., unwrap WPLS to native PLS (WPLS.withdraw) to pay gas. Minimum bridge 0.018 ETH ties up ~$27.69 capital.",
+  "fee_source_live": {
+    "block": 28391397,
+    "pls_fee_manager": "0x91fd47afcd18b1cc574e7a4bc9997beab11e6911",
+    "token_fee_manager": "0xba86ca0aeca30247f9e2fd8736879997bcd01dc4",
+    "HOME_TO_FOREIGN_FEE_bps": "3000 (0.3%)",
+    "FOREIGN_TO_HOME_FEE_bps": "0"
+  }
+}

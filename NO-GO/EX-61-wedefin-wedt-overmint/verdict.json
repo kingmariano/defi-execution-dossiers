@@ -1,0 +1,169 @@
+{
+  "ex_id": "EX-61",
+  "protocol": "WeDeFin (WEDXManager/WEDXTreasury WEDT stale totalRankSum over-mint)",
+  "chain": "Base mainnet (chain ID 8453); same defect on Ethereum and Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73555784,
+  "state_checked_at": "2026-12-22T01:35:10Z",
+  "min_capital_usd": 1.18,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.13215,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay live quote 1->8453 native ETH: 0.001 ETH -> 0.0009855900 ETH (fee 0.0000144100 ETH + L1 gas 0.0000037122 ETH = $0.0213, 1.44%, ~1s, minOut 0.0009489261 ETH); 0.01 ETH -> 0.0099792900 ETH (fee $0.0306, 0.21%, ~1s). Fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (minutes, L1 gas; withdrawal 7d via OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e); CEX fallback. Base gas token is ETH.",
+  "bridge_route_chain_to_eth": "Relay live quote 8453->1 native ETH: 0.001 ETH -> 0.0009829352 ETH (fee 0.0000170648 ETH + Base gas 0.0000002113 ETH = $0.0252, 1.71%, ~5s, minOut 0.0009463700 ETH); 0.00003 ETH -> 0.0000131292 ETH (fee $0.02496, 56.24%, ~5s). Fallback canonical L2StandardBridge/L1 withdrawal 7-day challenge via OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e or CEX. Bridge fee exceeds any possible profit.",
+  "private_mempool": "Base OP Stack L2: centralized sequencer, no public mempool; no documented Flashbots Protect/MEV Blocker Base endpoint. Submit directly to Base sequencer https://mainnet.base.org (BROADCAST_RPC_URL) or private RPC/own node via cast send/forge script --rpc-url; no public pending-tx front-run surface, but sequencer/RPC operator sees tx. depositRewardFee and redeem are two EOA txs; a competing ranked holder could redeem between them (atomicity requires 7702/4337 smart account). Ethereum sibling would use Flashbots Protect REDACTED or private builder.",
+  "siblings": [
+    {
+      "target": "WEDXTreasury/WEDT Base (primary)",
+      "chain": "Base",
+      "address": "0x9b2AE23A9693475f0588E09e814d6977821c1492",
+      "tvl_or_balance": "0.000036479117260974 ETH ($0.05395); totalRankSum 1,358,715 vs sum scores 5,947,942 (4.38x)",
+      "estimated_extractable_usd": 0.03233,
+      "status": "live bug; top-ranked EOA holder-only; fresh path net -$0.145; expected attacker net 0",
+      "evidence": "state_base_pin.json, rpc_reads.json, fork_base_tests.log, fork_base_fresh.log"
+    },
+    {
+      "target": "WEDXTreasury/WEDT Ethereum",
+      "chain": "Ethereum",
+      "address": "0x9CD8D94f69Ed3cA784231E162905745c436d22Bc",
+      "tvl_or_balance": "0.000038297739351608 ETH ($0.05664); totalRankSum 725,016 vs sum 3,708,012 (5.11x)",
+      "estimated_extractable_usd": 0,
+      "status": "live stale state; fresh fork gross $0.0388 vs gas $1.1747 -> net -$1.136",
+      "evidence": "state_other_chains.json, fork_ethereum.log"
+    },
+    {
+      "target": "WEDXTreasury/WEDT Arbitrum",
+      "chain": "Arbitrum",
+      "address": "0x5F2D9c9619807182a9C3353FF67fd695b6d1b892",
+      "tvl_or_balance": "0.000014578073164548 ETH ($0.02156); totalRankSum 680,593 vs sum 1,784,244 (2.62x)",
+      "estimated_extractable_usd": 0,
+      "status": "live stale state; fresh fork gross $0.00961 vs gas $0.4154 -> net -$0.406",
+      "evidence": "state_other_chains.json, fork_arbitrum.log"
+    },
+    {
+      "target": "Legacy V1 WeDeFin modules/vaults",
+      "chain": "Base/Ethereum/Arbitrum",
+      "address": "addresses/wedefin.json lineage (0x95affc.., 0x20838a.., 0x5a09ce.. etc)",
+      "tvl_or_balance": "legacy vaults; no WEDT depositRewardFee treasury",
+      "estimated_extractable_usd": 0,
+      "status": "no sibling over-mint treasury; selectors/lineage checked",
+      "evidence": "treasury_selectors.txt, addresses/wedefin.json"
+    },
+    {
+      "target": "Other EX dossiers overlap",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-61 covers WeDeFin/WEDT",
+      "evidence": "grep extractables/ and execution-campaign/reports"
+    }
+  ],
+  "blockers": [
+    "Root cause live at Base pin 73555784: totalRankSum=1,358,715 vs sum ranked scores=5,947,942 (4.38x), top score=4,181,242 (3.08x); code hashes unchanged from dossier pin; deposits/redeems public.",
+    "Economics decisively negative for unprivileged fresh attacker on all chains: Base fresh setup 19,737,590 + exec 266,178 = 20,003,768 gas at 6,000,000 wei = 120,022,608,000,000 wei ($0.17750) vs gross 21.86e12-22.27e12 wei ($0.0323-$0.0329) => net -$0.145; Ethereum net -$1.136; Arbitrum net -$0.406. Profit <$5; no loop.",
+    "Only positive path is holder-only: top-ranked EOA 0xCe700A0D5D4D423fcC1e7BE8faDd9025edFE45e3 nets ~$0.0317 on Base (gas 231,929=$0.00206, gross $0.0338); all 7 ranked addresses are 6 EOAs + 1 EIP-7702 delegated EOA 0x6ffd...AC31c; none attacker-controlled. Dossier 'already-ranked unprivileged account' is mischaracterized.",
+    "Fresh setup requires 10 timestamp-separated deposits (getNPoints=10); 9 points succeeds rankMe with score=0; cannot batch atomically or flashloan. Deposit 1 USDC also charges ~$0.001 ETH fee to treasury.",
+    "Total ETH behind all three WEDT treasuries is 89,354,929,777,130 wei = 0.0000893549 ETH = $0.13215 at ETH $1,478.93; even zero-gas full drain <$5. Bridge Base->ETH fee alone ~$0.025 fixed (Relay 0.00003 ETH quote 56.24% impact).",
+    "Dossier ETH price $3,000 stale; live Chainlink Base ETH/USD $1,478.93. Dossier 'top-ranked profit ~$0.063' double-counts ETH price; live top net $0.0317 holder-only.",
+    "UNVERIFIED: current V1.5 source not explorer-verified (heimdall decompile + live fork bytecode execution used); 1 USDC seed withdrawal mechanics not exhaustively verified; EIP-7702 delegate selectors not exhaustively audited (score share 169,972/1,358,715, tiny)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: stale-state over-mint may be upgraded/fixed; current modules unverified source; owner Safe 2/3",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh checks live chain id, runtime codehashes, topScore>totalRankSum and treasury balance; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: depositRewardFee/redeem non-atomic EOA txs; ranked holder copycat redeems between",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Base no public mempool; direct sequencer/private RPC; dry-run fork; do not broadcast NO-GO"
+    },
+    {
+      "risk": "Market: ETH/USD moves; WEDT backing already 593x undercollateralized; DEX/exit absent",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "live Chainlink ETH price used; treasury dust; exit only via treasury redeem"
+    },
+    {
+      "risk": "Execution: gas spike, RPC/archive failure, 10-block deposit timestamp reverts, wrong chain",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "per-action run.sh preflight; chain id and codehash checks; dry-run default; double confirmation"
+    },
+    {
+      "risk": "MEV/front-running: copycat ranked holders, sequencer/RPC visibility",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "private/direct Base sequencer, own node; low value; no public mempool"
+    },
+    {
+      "risk": "Bridge: Relay fee/slippage or canonical 7-day challenge, wrong asset/gas token",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "live Relay quotes saved; canonical bridge fallback; ETH is Base gas token; no bridge needed for assessment"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless accounting over-mint, no victim theft, sanctions/KYC if CEX route",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "read-only package, no broadcast/signing by agent; on-chain permissionless path; local keys only"
+    },
+    {
+      "risk": "Counterparty: ranked accounts are third-party EOAs; owner Safe controls upgrade; deposit-dust cannot access ranked score",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "fresh path modeled independently; do not rely on top EOA; abort if state changes"
+    },
+    {
+      "risk": "Worst-case loss: Base ~$1.18 (1 USDC + $0.1775 gas + ~$0.001 fee); Ethereum ~$2.17; Arbitrum ~$1.42; bridge ~$0.02-0.03 each way; no key exposure in dry-run",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "NO-GO double gate; default dry-run; no PRIVATE_KEY needed for dry-run"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX61WeDefinOvermint.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_headers.json",
+    "evidence/code_hashes.json",
+    "evidence/deposit_general_fee_tx.json",
+    "evidence/economics.json",
+    "evidence/fork_Detail61.t.sol",
+    "evidence/fork_Live61.t.sol",
+    "evidence/fork_LiveCross.t.sol",
+    "evidence/fork_arbitrum.log",
+    "evidence/fork_base_deposit_fee_log.log",
+    "evidence/fork_base_fresh.log",
+    "evidence/fork_base_tests.log",
+    "evidence/fork_ethereum.log",
+    "evidence/funding_exit_routes.md",
+    "evidence/rpc_reads.json",
+    "evidence/state_base_pin.json",
+    "evidence/state_other_chains.json",
+    "evidence/treasury_abi.json",
+    "evidence/treasury_decompiled.sol",
+    "evidence/treasury_logs_since_pin.json",
+    "evidence/treasury_selectors.txt",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "pinned_block": 26682715,
+  "pinned_timestamp_iso": "2026-12-22T01:41:47Z",
+  "ETH_USD": 1478.48854725,
+  "USDC_USD": 0.9998440504999999,
+  "conditional_fork_poc": {
+    "victim_deposit": "10 USDC + 0.01 WETH (10,000,000 raw USDC + 10,000,000,000,000,000 raw WETH desired)",
+    "seed_deposit": "1 USDC + 0.001 WETH (1,000,000 raw USDC + 1,000,000,000,000,000 raw WETH); addedLiquidity=26007193269 (> MIN_INITIAL_SHARES=1e9)",
+    "withdraw_all_but_1": "totalSupply=1, position liquidity=1 share unit=1",
+    "victim_addedLiquidity": 260071932695,
+    "donation_liquidity_D": 130035966347,
+    "victim_minted_shares": 1,
+    "totalSupply_after_victim": 2,
+    "attacker_USDC_delta_raw": 2499998,
+    "attacker_USDC_delta_usd": 2.499608000312,
+    "attacker_WETH_delta_raw": 1690935254377575,
+    "attacker_WETH_delta_usd": 2.50002840773851,
+    "attacker_gross_profit_usd": 4.99963640805051,
+    "victim_USDC_loss_raw": 10000000,
+    "victim_WETH_loss_raw": 6763741017588331,
+    "victim_loss_usd": 19.998553631069406,
+    "note": "Deterministic PoC reproduces at live pin with simulated victim; profit ~25% of victim deposit (~$5.00 for $20 victim). No live victim deposit exists -> expected profit now $0."
+  },
+  "min_capital_conditional": {
+    "seed_usdc": 1.0,
+    "seed_weth_approx": 0.0006763741017588331,
+    "seed_usd": 2.0000113631069407,
+    "donation_usdc_approx": 5.0,
+    "donation_weth_approx": 0.0033818705087941656,
+    "donation_usd": 10.000056815534705,
+    "gas_usd_est": "~0.15 at 64.7 Mwei base fee for txs",
+    "total_all_in_usd_approx": 12.150068178641646,
+    "note": "Seed principal mostly recovered after withdraw-to-1; donation D (liquidity half victim) is locked while armed but recoverable by withdrawing the sole 1 share if no victim appears (minus rounding/gas). Capital ~$12.15, under $500; victim gate decisive."
+  },
+  "budget_scaling_conditional": {
+    "budget_500_usd_max_victim_deposit_approx_usd": 900,
+    "max_profit_gross_approx_usd": 225,
+    "note": "Only if a victim deposit of ~$900 appears into attacker-armed totalSupply=1 token; official UI multicall/Zap sharesMin mitigates, no victim currently."
+  },
+  "current_state": {
+    "expected_profit_now_usd": 0,
+    "max_extractable_now_usd": 0,
+    "reason": "No victim deposit exists / cannot be manufactured permissionlessly; no existing zero-supply token with material liquidity; all 85 active ETH Bunni supply unchanged; events since dossier pin all zero."
+  },
+  "dossier_protocolFee_discrepancy": {
+    "dossier_evidence_json": "50000000000000000 (0.05e18)",
+    "live_onchain_at_26679894_and_26682715": "100000000000000000 (0.1e18)",
+    "impact": "No impact on deposit/withdraw first-depositor math; compound protocol fee only. Mark dossier evidence stale/wrong."
+  }
+}

@@ -1,0 +1,121 @@
+Compiling 3 files with Solc 0.8.23
+Solc 0.8.23 finished in 2.81s
+Compiler run successful with warnings:
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:106:129:
+    |
+106 |                 try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                                                 ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/BeracanaFresh2.t.sol:133:9:
+    |
+133 |         uint256 snap = vm.snapshotState();
+    |         ^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:82:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                  ^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:111:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                               ^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:125:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                                             ^^^^^^^^^^^^^
+
+
+Ran 1 test for test/SiblingTrace.t.sol:SiblingTraceTest
+[PASS] test_trace_1b0f_v3() (gas: 272844)
+Logs:
+  === BEFORE 1b0f_vCANA_V3 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051
+    vault iBGT 0
+    vault WBERA 0
+    reinvest gas 256705
+    vault iBGT after 0
+    vault WBERA after 0
+
+Traces:
+  [298344] SiblingTraceTest::test_trace_1b0f_v3()
+    ├─ [2602] 0xac03CABA51e17c86c921E1f6CBFBdC91F8BB2E6b::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2530] 0x6969696969696969696969696969696969696969::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("=== BEFORE", "1b0f_vCANA_V3", 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("  vault iBGT", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("  vault WBERA", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [253850] 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051::reinvest()
+    │   ├─ [214905] 0x75F3Be06b02E235f6d0E7EF2D462b29739168301::getReward()
+    │   │   ├─ [98915] 0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126::harvestVault(0xac03CABA51e17c86c921E1f6CBFBdC91F8BB2E6b)
+    │   │   │   ├─ [94031] 0xd9CE49e4b008c19818F9Fe4bd254a647607945EA::harvestVault(0xac03CABA51e17c86c921E1f6CBFBdC91F8BB2E6b) [delegatecall]
+    │   │   │   │   ├─ [79640] 0x073ef4ad858b04676ecAb258e223c12C5428B221::e5ec2102(ad12e6d08cc0150709acd6eed0bf697c60a83227922ab1d254d1ca4d3072ca0000000000000000000000000075f3be06b02e235f6d0e7ef2d462b29739168301000000000000000000000000656b95e550c07a9ffe548bd4085c72418ceb1dba000000000000000000000000ac03caba51e17c86c921e1f6cbfbdc91f8bb2e6b) [delegatecall]
+    │   │   │   │   │   ├─ [2944] 0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126::wbera() [staticcall]
+    │   │   │   │   │   │   ├─ [2560] 0xd9CE49e4b008c19818F9Fe4bd254a647607945EA::wbera() [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000006969696969696969696969696969696969696969
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000006969696969696969696969696969696969696969
+    │   │   │   │   │   ├─ [2965] 0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126::ibera() [staticcall]
+    │   │   │   │   │   │   ├─ [2581] 0xd9CE49e4b008c19818F9Fe4bd254a647607945EA::ibera() [delegatecall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000009b6761bf2397bb5a6624a856cc84a3a14dcd3fe5
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000009b6761bf2397bb5a6624a856cc84a3a14dcd3fe5
+    │   │   │   │   │   ├─ [3051] 0x656b95E550C07a9ffe548bd4085c72418Ceb1dba::balanceOf(0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 2326563434195191227702022 [2.326e24]
+    │   │   │   │   │   ├─ [2530] 0x6969696969696969696969696969696969696969::balanceOf(0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 8889221140344753586822 [8.889e21]
+    │   │   │   │   │   ├─ [305] 0x75F3Be06b02E235f6d0E7EF2D462b29739168301::rewardsVault() [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000009b45388fc442343de9959d710eb47da8c09ee2d9
+    │   │   │   │   │   ├─ [54125] 0x9b45388Fc442343dE9959D710eB47Da8c09eE2d9::getReward(0x75F3Be06b02E235f6d0E7EF2D462b29739168301, 0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126)
+    │   │   │   │   │   │   ├─ [2288] 0x9FD7541f6DAC6D2E706b2C98335A413C724538ed::implementation() [staticcall]
+    │   │   │   │   │   │   │   └─ ← [Return] 0x00000000000000000000000040cf72ec06b66b0454682e2ee07ab84022ea00d5
+    │   │   │   │   │   │   ├─ [44428] 0x40CF72ec06B66b0454682e2ee07Ab84022ea00d5::getReward(0x75F3Be06b02E235f6d0E7EF2D462b29739168301, 0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126) [delegatecall]
+    │   │   │   │   │   │   │   ├─ [7525] 0x94Ad6Ac84f6C6FbA8b8CCbD71d9f4f101def52a8::rewardVaultHelper() [staticcall]
+    │   │   │   │   │   │   │   │   ├─ [2736] 0xF96dB70f2F87dB141beEbCF4eDE97a3f13153E31::rewardVaultHelper() [delegatecall]
+    │   │   │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000ee233a69a36db7fc10e03e921d90dec52cdce6e2
+    │   │   │   │   │   │   │   │   └─ ← [Return] 0x000000000000000000000000ee233a69a36db7fc10e03e921d90dec52cdce6e2
+    │   │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   │   ├─ [1051] 0x656b95E550C07a9ffe548bd4085c72418Ceb1dba::balanceOf(0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 2326563434195191227702022 [2.326e24]
+    │   │   │   │   │   ├─ [530] 0x6969696969696969696969696969696969696969::balanceOf(0xb71b3DaEA39012Fb0f2B14D2a9C86da9292fC126) [staticcall]
+    │   │   │   │   │   │   └─ ← [Return] 8889221140344753586822 [8.889e21]
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   ├─  emit topic 0: 0x546659bfb7e6ea18193d3711c72bc25c799442cc60749bb9d98bd4c56ca36f27
+    │   │   │   │   │        topic 1: 0x000000000000000000000000ac03caba51e17c86c921e1f6cbfbdc91f8bb2e6b
+    │   │   │   │   │        topic 2: 0x00000000000000000000000075f3be06b02e235f6d0e7ef2d462b29739168301
+    │   │   │   │   │           data: 0x00000000000000000000000075f3be06b02e235f6d0e7ef2d462b297391683010000000000000000000000000000000000000000000000000000000000000000
+    │   │   │   │   └─ ← [Stop]
+    │   │   │   └─ ← [Return]
+    │   │   ├─ [12624] 0x4f3C10D2bC480638048Fa67a7D00237a33670C1B::transfer(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051, 2459357922240326662470 [2.459e21])
+    │   │   │   ├─ emit Transfer(from: 0x75F3Be06b02E235f6d0E7EF2D462b29739168301, to: 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051, amount: 2459357922240326662470 [2.459e21])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit RewardPaid(param0: 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051, param1: 0x4f3C10D2bC480638048Fa67a7D00237a33670C1B, param2: 2459357922240326662470 [2.459e21])
+    │   │   └─ ← [Stop]
+    │   ├─ [7615] 0xFCBD14DC51f0A4d49d5E53C2E0950e0bC26d0Dce::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   │   ├─ [2823] 0x33260B0b0A81DBB6D23509dcDc5F321CB585F22a::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [delegatecall]
+    │   │   │   └─ ← [Return] 0
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [0] console::log("  reinvest gas", 256705 [2.567e5]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2602] 0xac03CABA51e17c86c921E1f6CBFBdC91F8BB2E6b::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("  vault iBGT after", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2530] 0x6969696969696969696969696969696969696969::balanceOf(0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("  vault WBERA after", 0) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 190.35ms (174.47ms CPU time)
+
+Ran 1 test suite in 309.67ms (190.35ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

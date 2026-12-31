@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-334",
+  "protocol": "Helio",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Stored-recipient signature gate: fresh simulation at slot 487659341 with non-recipient signer 9xQeWv... returns UnauthorizedSigner 6015 at withdraw.rs:15; stored recipient DyhwMPB6pi1br7XAoio5xJS56DPLXG5BfE8G8n3aw6w5 is an ordinary system-owned wallet (lamports 999,941,668, data_len 0), not attacker-controlled",
+    "Holder-only fee saving: baseFee=0 saves 15.75 USDC (0.35% of 4,500) only for the stored recipient on their own stream; attacker receives $0; 57,832 USDC P1 escrow and ~202.41 USDC intended fees belong to senders/recipients, not attacker",
+    "No acquisition/transfer path: PaymentAccount is a P1-owned PDA and decoded IDL has no transfer/recipient-change instruction; no receipt/PT/LP token; ed25519 signature cannot be forged by flashloan or any capital",
+    "No permissionless trigger or time-accruing stream: stream expired 2024-12-08; recipient-only withdrawal; requires recipient key/action which cannot be forced; not maturity_gated and not loopable",
+    "Dossier mischaracterization: dossier calls it unprivileged extraction, but caller must be stored recipient; 57,832-account aggregate claim not re-summed and immaterial to $0 attacker value"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,157 @@
+{
+  "ex_id": "EX-354",
+  "protocol": "bow.fun",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 149526321,
+  "state_checked_at": "2026-12-30T03:48:43Z",
+  "min_capital_usd": 49.45,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none; atomic impossible (profit requires holding front position across external victim tx; v4 PM 0x8366...0951 holds 17,875.373 ETH same-tx flash custody only, no external lenders on Robinhood Chain: Aave/Morpho code=0, Balancer/UniV3 canonical stubs)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 66.05,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "LI.FI live quote 0.3 ETH -> 0.29923761 ETH (0.258% incl gas, Layerswap, ~10s); 0.06 ETH -> 0.05984134 ETH (Across ~2s); 1 ETH -> 0.99745968 ETH (0.255%). Fallback canonical Arbitrum Orbit bridge: L1 Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D, L1 Bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3, deposit ~10 min + L1 gas. ETH is native gas token on Robinhood Chain 4663.",
+  "bridge_route_chain_to_eth": "LI.FI live quote 0.3 ETH -> 0.29917297 ETH (0.277%, Layerswap, ~22s); 0.025 ETH -> 0.02492905 ETH; 1 ETH -> 0.99725703 ETH (LI.FI Intents ~18s). Fallback canonical withdrawal via L2 ArbSys 0x...64 + L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 after ~7-day challenge + L1 claim gas.",
+  "private_mempool": "Robinhood Chain is an Arbitrum Orbit Nitro L2 with a private sequencer mempool and PGA tip ordering (live since 2026-12-17; waiting list/priority queue private; public/Fast sequencer feeds publish after ordering/execution). No Flashbots Protect/MEV Blocker/builder relay exists. Submit EIP-1559 tx with maxPriorityFeePerGas tip directly to sequencer-backed RPC; cannot observe/reorder victim pending tx.",
+  "siblings": [
+    {
+      "target": "bow.fun FactoryHub slot-3 dev-buy helper 0x3f3E64...BFa7",
+      "chain": "Robinhood Chain 4663",
+      "address": "0x3f3E64A488F9642768Cb82e05120F4484cebBFa7",
+      "tvl_liquidity": "ETH/NVDA V4 pool ~1.56 ETH virtual depth",
+      "estimated_extractable_usd": 0,
+      "status": "live vulnerable, fork-proven at 149526321; no victim/no launch since 2026-12-12; expected now $0; conditional max net $66.05 at 1.5 ETH front"
+    },
+    {
+      "target": "slot-4 seed helper selector 0x8f853750",
+      "chain": "Robinhood Chain 4663",
+      "address": "0x3f3E64A488F9642768Cb82e05120F4484cebBFa7",
+      "tvl_liquidity": "same pool",
+      "estimated_extractable_usd": 0,
+      "status": "same missing minOut but slot4 whitelist enabled (whitelister 0x4FEb...04f6); attacker not whitelisted"
+    },
+    {
+      "target": "legacy slots 0-2 helpers",
+      "chain": "Robinhood Chain 4663",
+      "address": "0x229Faa919ABf14279E2461Dba53F039c5B4C7E29",
+      "tvl_liquidity": "active hub configs",
+      "estimated_extractable_usd": 0,
+      "status": "different helpers; no caller gain in prior fuzz/invariant suite"
+    },
+    {
+      "target": "bow.fun Hub/helper on Ethereum/HyperEVM",
+      "chain": "Ethereum/HyperEVM",
+      "address": "0x229F...7E29 / 0x3f3E...BFa7",
+      "tvl_liquidity": "none",
+      "estimated_extractable_usd": 0,
+      "status": "no code on other chains; Robinhood-only deployment"
+    },
+    {
+      "target": "helper 0x6426... selector 0x752528d6 dust",
+      "chain": "Robinhood Chain 4663",
+      "address": "0x6426... (per dossier)",
+      "tvl_liquidity": "launch dust only",
+      "estimated_extractable_usd": 0,
+      "status": "not re-derived; UNVERIFIED valuation, dust per dossier"
+    }
+  ],
+  "blockers": [
+    "Victim dependency unobservable/absent: Hub.launchCount()=204 unchanged from dossier pin 148486000; last launch block 136400885 at 2026-12-12T15:01:58Z = 17.53 days with 0 launches. Exploit requires an external launcher tx with buyEth>0 and ineffective devBuyMinTokens.",
+    "Private sequencer mempool: Robinhood Chain orders by PGA tip with private waiting list; no public pending-tx feed and no Flashbots/MEV relay; feeds publish after ordering/execution. Cannot observe a pending victim tx to buy before/sell after it.",
+    "Self-trigger is value-negative: fresh fork self-launch only loses 0.003904425710156 ETH; full self-sandwich loses 0.004809563747201 ETH ($7.42); no-victim NVDA roundtrip loses 0.001076569495580756 ETH. No permissionless trigger exists.",
+    "Dossier PM address typo: 0x8366a39C670B4001A1121B8F6A443A643e40951 has 41 hex digits (invalid); correct deployed PoolManager from Hub slot3 config is 0x8366a39CC670B4001A1121B8F6A443A643e40951.",
+    "Dossier block-148486000 'launch trace' is the PoC's own simulated fork launch, not a historical user transaction (launchCount 204 already reached at block 136400885).",
+    "Conditional economics (if a victim existed): documented 0.1 ETH victim/0.05 ETH front = $8.24 gross/$7.75 all-in net; optimized budget 0.30 front = $36.22 net on ~$463; unconstrained max 1.50 front = $66.05 net on ~$2,314. Expected now $0.",
+    "What would flip: public/orderable mempool or guaranteed observable victim launch flow with buyEth>0 and no effective minOut."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Hub proxy/impl, helper, PM or NVDA code upgrade/change",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exact code size/codehash and EIP-1967 impl-slot checks in SandwichScript; preflight re-reads slot3 config"
+    },
+    {
+      "risk": "Market: NVDA/ETH price move between front and back on shallow V4 pool",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Requires same/next-block victim; optimize size vs live fork; never pre-position without victim; unwind via sellAll"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure, base fee spike, partial tx",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, chain-id + codehash guards, EIP-1559 tip, unwind sellAll; L2 gas ~$0.05"
+    },
+    {
+      "risk": "MEV/front-run and ordering: private sequencer mempool makes victim unobservable; copycats/PGA tips",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No public/private relay can reveal pending victim; do not broadcast; self-trigger negative; monitor launch activity"
+    },
+    {
+      "risk": "Bridge/funding: LI.FI or canonical bridge delay/failure; 0.25-0.28% fees; 7-day canonical withdrawal",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes, fallback canonical Relay/Across; bridge only needed capital; worst case principal recoverable on L2"
+    },
+    {
+      "risk": "Regulatory/legal: sandwiching/MEV, Robinhood sequencer compliance filtering",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Standard EOA/DEX calls, no mixer; accept compliance filter risk; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: Hub owner pause/upgrade/fee changes; treasury/helper",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Re-verify at broadcast; no admin cooperation required; checks in script"
+    },
+    {
+      "risk": "Token behavior: NVDA ERC-20 transfer restrictions/fees; launched token behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-tested actual NVDA and PM at fresh pin; no approvals; sellAll unwinds"
+    },
+    {
+      "risk": "Self-trigger/no-victim inventory loss if front-buy lands alone",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not broadcast absent observed victim; unwind sellAll; worst-case no-victim loss ~$1.66+bridge"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sandwich.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes_lifi.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_OptimizeTest.t.sol",
+    "evidence/fork_SelfTest.t.sol",
+    "evidence/fork_optimize_front_large_a.log",
+    "evidence/fork_optimize_front_large_b.log",
+    "evidence/fork_optimize_front_small.log",
+    "evidence/fork_sandwich_fresh.log",
+    "evidence/fork_self_launch_negative.log",
+    "evidence/lenders_robinhood.json",
+    "evidence/mempool_chain.json",
+    "evidence/prices.json",
+    "evidence/raw_robinhood_fresh.json",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

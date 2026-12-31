@@ -1,0 +1,15 @@
+== EX-403 FemboyDAO Polygon governance drain demo (NO-GO; dry-run default) ==
+Preflight OK: chain=137 FemErecter=0x0e71c6F851C03d0a920097c66d704F6cAC0AAe66 size=3257 codehash=0x607287b3c6d8abb0fe509e2b2fd8231adbd150af3d675675f524bda11e234635 balanceWei=1200000000000000000 state=4(FAILURE) ethClaimed=false gasPriceWei=280000000000
+NOTE: VERDICT NO-GO — gross 1.2 POL = 0.0645 USD; net after gas 0.0461 USD pre-bridge; all-in negative after bridge; under 5 USD. Maturity if run: ~2.34 days (vote ~8.18h + timelock 48h).
+DRY-RUN mode (default). No transaction will be sent.
+Stage order: 1 setters+deposit+delegate; 2 FUNDS_PENDING+activate+propose; 3 castVote (after snapshot); 4 queue (after ~8.18h voting); 5 execute (after 48h timelock).
+To broadcast after reading REPORT.md: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX403_NO_GO PRIVATE_KEY=<env> STAGE=<1..5> bash submit.sh
+Compiling 1 files with Solc 0.8.25
+Solc 0.8.25 finished in 378.88ms
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN: preflight OK. Polygon FemErecter live with 1.2 POL in FAILURE(4); exploit path verified on fresh fork.
+  VERDICT NO-GO: gross 1.2 POL = $0.0645; net after gas $0.0461 pre-bridge; bridge roundtrip >=$0.0616 and gas $0.0184 -> all-in negative; maturity 2.34d.
+  Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX403_NO_GO, PRIVATE_KEY and STAGE=1..5 only for auditable demo stages.

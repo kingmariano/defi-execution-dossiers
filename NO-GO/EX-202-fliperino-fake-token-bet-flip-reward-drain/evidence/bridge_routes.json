@@ -1,0 +1,33 @@
+{
+  "chain": "ethereumpow",
+  "chain_id": 10001,
+  "treasury_chain": "ethereum",
+  "chain_id_treasury": 1,
+  "eth_to_ethw": {
+    "trustless_bridge": "None found live. LI.FI /chains supports 64 chains including Ethereum (1) and Kaia (8217) but NOT EthereumPoW (10001). Official 2022 BridgeTech URL app.bridgetech.network fails DNS (NXDOMAIN); Multichain is defunct/compromised (multichain.org HTTP 522; app JS shell only).",
+    "primary_cex": {
+      "route": "ETH -> CEX (OKX/Bybit/Gate/MEXC/HTX) -> sell ETH to USDT -> buy ETHW/USDT -> withdraw ETHW on ETHW mainnet (chain 10001)",
+      "venues": "OKX, Bybit, Gate, MEXC, HTX list ETHW spot (CoinLore/CEXQA snapshot 2026-12-24; KuCoin delisted Oct-2026; BIT delisted Apr-2026; Digest/others suspended)",
+      "fee_example": "CEXQA publishes ETHEREUMPOW/ETHW network withdrawal fee 0.00036 ETHW (OKX, min 0.01 ETHW) up to 1 ETHW/min 2 ETHW at other venues; Gate 0.01 ETHW; check venue before transfer",
+      "time": "5-30 min (CEX confirmations + ETHW PoW blocks ~9-13s)",
+      "minimum": "0.01-2 ETHW depending venue/network",
+      "risk": "CEX KYC/custody, delisting/withdrawal suspension, ETHW market spread/thin liquidity",
+      "source": "https://cexqa.com/coin/ethw/ ; https://www.coinlore.com/coin/ethereumpow/exchanges"
+    },
+    "instant_swap_fallback": {
+      "route": "ETH -> ETHW via non-custodial instant swap service (ChangeNOW / Changelly / SwapSpace) to ETHW address",
+      "fee": "embedded spread + network fee; KYC-free but counterparty/AML risk; quote changes every few minutes",
+      "time": "5-30 min",
+      "minimum": "service minimum varies; not suitable for <$1 profit",
+      "source": "https://changenow.io/currencies/ethereum/ethereum-pow ; https://swapspace.co/cross-chain/ethw-eth-bridge"
+    }
+  },
+  "ethw_to_eth": {
+    "primary_cex": "ETHW -> CEX deposit on ETHW mainnet -> sell ETHW/USDT -> ETH -> withdraw ETH on Ethereum",
+    "fallback_instant_swap": "ETHW -> ETH via Changelly/ChangeNOW/SwapSpace (10-30 min, embedded spread, third-party custody)",
+    "trustless_bridge": "None live found (same as above; LI.FI excludes 10001)",
+    "fees_min": "CEX withdrawal/deposit minimums 0.01-2 ETHW; conversion spread/fee ~0.1-2% + fixed network fee; $0.52 best-case gross ETHW profit is below $5 threshold and economically marginal after fixed CEX costs"
+  },
+  "gas_token_acquisition": "ETHW is native gas on EthereumPoW. Acquire ETHW via CEX withdrawal on ETHW mainnet or instant swap; then fund attacker EOA. One call costs ~0.000359 ETHW (~$0.000047) at pin gasPrice 1.1333311 gwei; per-address total ~0.000358 ETHW.",
+  "net_repatriated": "Best-case gross mapped ETHW = 5.6335608 ETHW ($0.740 at $0.13135); gas = 1.6969 ETHW ($0.223); net = 3.9367 ETHW ($0.517) before CEX withdrawal fee 0.00036 ETHW (~$0.00005) and conversion spread. FLIP inventory has no observable exit (DexScreener 0 pairs) so $0."
+}

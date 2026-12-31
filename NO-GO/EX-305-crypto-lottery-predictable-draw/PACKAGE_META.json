@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-305",
+  "protocol": "Crypto Lottery",
+  "chain": "Polygon (137) / Celo (42220) / Avalanche (43114)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.66,
+  "max_profit_usd": 0.92,
+  "min_capital_usd": 3.08,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisively: gross across all three funded chains is 5.84 POL*$0.053927 + 1 CELO*$0.04939245 + 0.10 AVAX*$5.51 = $0.915326; max gross shortfall to $5 = $4.0847.",
+    "Live gas at pins (~1.45-1.48M gas each; Polygon 275 gwei, Celo 202.57 gwei, Avalanche 20 gwei) = $0.199110 -> net after gas $0.716217; after estimated $0.06 bridge/DEX cost expected net now ~$0.6562.",
+    "BSC/KCC siblings same code hold 0 native; 17 other EVM chains no code; CL token minted by nextGame/tier7 has 0 Dexscreener pairs on all chains (no extra realizable value).",
+    "Not loopable/no maturity: each pwn drains contract balance to 0 and nextGame creates an empty new round; no repeat stream, no lock/time gate (round endTimes 2023 and earlier; block.timestamp > endTime).",
+    "Native-route live bridge quotes UNVERIFIED (LiFi HTTP 429 'retry in 1 hour'; Relay /quote HTTP 429 requires /quote/v3 API key); Across USDC route quotes saved; even zero-cost bridges leave net $0.7162 < $5 so verdict does not depend on quote.",
+    "What would flip the verdict: contract balance/top-up lifting total gross to >= ~$5.2 (e.g., Polygon alone >= ~93.2 POL pre-existing, Avalanche >= ~0.94 AVAX, Celo >= ~101.5 CELO) or a material native-price/gas shift (5-11x gap); re-run status/calculations."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

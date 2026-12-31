@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-98",
+  "protocol": "Jackson Protocol",
+  "chain": "Sui",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.64,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No realizable exit: all 9 live distributors have is_redeem_open=false; disassembled b54d::distributor::redeem_bond only checks distributor_id/is_redeem_open, emits BondRedeem, destroys JacksonBond, and performs NO Coin/token payout; there is no on-chain redemption cashflow.",
+    "Legacy JacksonBond certificates are non-fungible NFTs with no DEX pair/pool, no observable order-book bid and no observable marketplace bid; on-chain realizable value is $0 (dossier $121k and live-market $115,929.73 are paper face value only, not cash).",
+    "Off-chain issuer settlement is unverified/unenforceable and may reject legacy 0xb54d or amount=0 certificates; final 0x9000 package is sold out (counter==max at both distributors); minting more free NFTs yields $0 realizable profit.",
+    "Expected net now $0.00; one call gas $0.004678 (0.008209628 SUI); minimum CEX funding $0.64; flashloan unnecessary (0 MIST payment)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

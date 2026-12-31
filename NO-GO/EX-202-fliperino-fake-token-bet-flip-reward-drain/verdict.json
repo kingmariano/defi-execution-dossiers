@@ -1,0 +1,162 @@
+{
+ "ex_id": "EX-202",
+ "protocol": "Fliperino",
+ "chain": "EthereumPoW (chain id 10001)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 25723591,
+ "state_checked_at": "2026-12-24T20:06:48Z",
+ "min_capital_usd": 0.23,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - unnecessary: zero external principal required; attacker deploys MockTokenFresh and pays only gas (~0.000545 ETHW single call; 1.6969 ETHW gas budget for full 4,737-address loop); no verified lending flashloan venue on EthereumPoW; flashloan fee $0",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 4737,
+ "expected_profit_now_usd": 0.517,
+ "max_profit_usd": 0.517,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->ETHW: no live trustless bridge (LI.FI /chains 64 chains excludes 10001; BridgeTech DNS NXDOMAIN; Multichain defunct). CEX: OKX/Bybit/Gate/MEXC/HTX ETHW spot, withdraw ETHW on ETHW mainnet (OKX ETHEREUMPOW fee 0.00036 ETHW min 0.01 ETHW; other venues up to 1 ETHW/min 2); fallback instant swap ChangeNOW/Changelly/SwapSpace; ETHW is gas token",
+ "bridge_route_chain_to_eth": "ETHW->ETH: CEX deposit ETHW on ETHW mainnet -> sell ETHW/USDT -> ETH withdraw; or instant swap ETHW->ETH via ChangeNOW/Changelly/SwapSpace; no on-chain bridge route (LI.FI excludes 10001; BridgeTech dead; Multichain dead). Fixed fees/KYC dwarf $0.52 profit",
+ "private_mempool": "No private mempool/relay on EthereumPoW chain 10001 (no Flashbots Protect/MEV Blocker). Submit raw tx via own ETHW node/mining-pool RPC if available; otherwise public PoW mempool. Per-tx atomic caller-scoped reward mapping; copycat can dilute rewardPerToken or race finite E124 tank; worst case gas loss ~0.00036 ETHW/tx",
+ "siblings": [
+  {
+   "target": "Current V2 game",
+   "chain": "EthereumPoW 10001",
+   "address": "0x877929914e9854066FC4f1d4B1db2f8b029FeB79",
+   "tvl_or_liquidity": "0.869718453 ETHW native + 852915.084687 FLIP inventory",
+   "estimated_extractable_usd": 0.517,
+   "status": "live bug; fake-token bet pays 99.9 FLIP net; E124 reward leg limited to ~$0.52 net total",
+   "evidence": "evidence/live_state_ethw.json; evidence/fork_fresh_ethw.log"
+  },
+  {
+   "target": "Current E124 rewarder",
+   "chain": "EthereumPoW 10001",
+   "address": "0xE124E2f50CdCcccEe8Ec30eF9408Ab6638cB1F9c",
+   "tvl_or_liquidity": "6.2085062418 ETHW reward tank; totalIssued 147084.915313; integer rpt=floor(100000*ETH/totalIssued)",
+   "estimated_extractable_usd": 0.74,
+   "status": "max mapped 5.6335608 ETHW gross; net 3.9366559 ETHW=$0.517 after gas; balance not fully drainable due rpt floor",
+   "evidence": "evidence/calculations.json; evidence/local_loop_quantization.log"
+  },
+  {
+   "target": "Current FLIP token",
+   "chain": "EthereumPoW 10001",
+   "address": "0x82C0280AE03417c1dFa685a798c9Db193C922F7c",
+   "tvl_or_liquidity": "1,000,000 totalSupply; ~85.29% in V2; no observable DEX pair/CEX",
+   "estimated_extractable_usd": 0,
+   "status": "DexScreener 0 pairs; DefiLlama TVL 0; no exit -> $0 realized",
+   "evidence": "evidence/market_prices_and_venues.json"
+  },
+  {
+   "target": "Old Fliperino generations",
+   "chain": "EthereumPoW 10001",
+   "address": "V0a 0x4c8d...; V0b 0x8a61...; V1 0x1A25...; gen2/gen3 games/rewarders",
+   "tvl_or_liquidity": "native residual total ~0.00105 ETHW (V0a 0.001, Rewarder gen1 0.00001, Game gen2 0.00098, Rewarder gen2a 0.00006); 0 current FLIP",
+   "estimated_extractable_usd": 0.00014,
+   "status": "live balances fresh; no custody/approvals; not worth gas; no FLIP inventory",
+   "evidence": "evidence/siblings_ethw.json"
+  },
+  {
+   "target": "Manager/feeCollector balances",
+   "chain": "EthereumPoW 10001",
+   "address": "0xAed4A197fcB6ea399836a2C07477bA733a621AEd / 0x0FBb4797213eeb03567977Ff16e549c9473766bf",
+   "tvl_or_liquidity": "manager 615.27411 FLIP + 0.182638 ETHW; feeCollector 91949.190915 FLIP + 0.929433 ETHW",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged path; FLIP illiquid",
+   "evidence": "evidence/siblings_ethw.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all 223 dossiers",
+   "address": "pocs/INDEX.csv",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "no duplicate EX for Fliperino/ETHW",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Decisive economic ceiling: absolute ETHW-only ceiling is E124 6.2085062418 + V2 native 0.869718453 = 7.078224695 ETHW = $0.930 at live ETHW $0.131348 even with zero gas; best actual net 3.9366559 ETHW = $0.517 (gross mapped 5.6335608 ETHW minus 1.6969049 ETHW gas at 1.1333311 gwei). Both far below $5 GO threshold.",
+  "FLIP has no observable exit: V2 holds 852,915.084687 FLIP (~85.29% supply) but DexScreener returns 0 pairs, no CEX/redemption market found, DefiLlama TVL 0; FLIP inventory valued at $0. Even selling it is unverified.",
+  "Dossier economics wrong: actual E124 formula is integer rpt=floor(100000*E124.balance/totalIssued) (4 initially), reward=(10000-2000)*FLIP_balance*rpt/10000/100000; constant 0.0031968 ETHW while rpt=4, stepping to 0.0023976/0.0015984/0.0007992/0; max mapped 5.6335608 ETHW at 4,737 fresh addresses (rpt=4 for 81, 3 for 517, 2 for 1035, 1 for 3104), then 0. Dossier harmonic decay/estimate $0.30 and MockToken ~100k gas (measured 169,345 execution) were wrong; corrected live net $0.517 still <$5.",
+  "State/fixture discrepancy: dossier PoC fixture had feeCollector FLIP 91,950.190915; live fresh pin feeCollector = 91,949.190915312721138410 (1 FLIP less); 0 FLIP transfer logs in blocks 25,700,000-25,723,591; irrelevant to exploit. Gas price live 1.1333311 gwei vs dossier 4.234 gwei.",
+  "Funding/repatriation: no trustless bridge to/from ETHW (LI.FI excludes chain 10001; BridgeTech DNS dead; Multichain defunct); only CEX (OKX/Bybit/Gate/MEXC/HTX; KYC, delistings KuCoin/BIT, withdrawal fee 0.00036-1 ETHW, minimums) or instant swap (spread/counterparty). Fixed costs/KYC/ops exceed/dominate $0.52 net; minimum capital for full loop $0.23 (fits $500).",
+  "What flips verdict: FLIP obtains a credible DEX/CEX exit with enough depth to value drained inventory, or ETHW price rises to >=~$1.27 (or E124/V2 inventory grows ~10x) so net >=$5, or another code path drains full E124 at higher reward. Re-verify live codehash/state before any execution."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: V2/E124 fixed, paused, upgraded, FLIP paused, reward cap/state changed",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fresh pin codehash/owner/storage checks; run.sh V2 FLIP>=100e18 and E124>0 preflight; re-verify each batch"
+  },
+  {
+   "risk": "Market/liquidity: FLIP no exit; ETHW price/CEX delisting/thin liquidity; E124 reward pool not fully drainable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Value FLIP $0; compute ETHW-only absolute ceiling $0.93; sensitivity table; tiny capital at risk"
+  },
+  {
+   "risk": "Execution/gas: public ETHW RPC 1015/rate limits, wrong chain, gas spike, revert/funding dispersion",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "run.sh chain 10001/preflight, dry-run default, CONFIRM_BROADCAST gate, batch funding, own node/alternate RPC; gas budget $0.223"
+  },
+  {
+   "risk": "MEV/front-running: copycat races public mempool fresh-address calls, dilutes rpt or drains E124 tank",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Own node/mining-pool RPC; atomic per-tx; caller-scoped rewards; low value <$1 incentive; worst-case gas loss"
+  },
+  {
+   "risk": "Bridge/CEX funding: no trustless bridge; CEX KYC/delisting/withdrawal suspension/minimums; instant-swap counterparty spread",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Use only reputable CEX/instant swap with tested ETHW mainnet withdrawal; budget 0.00036 ETHW fee; abort if route unavailable"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting live gambling bug; AML/sanctions/tax/disclosure; gambling regulation",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Authorized research only; do not broadcast; coordinate disclosure; comply with sanctions/tax; no KYC-free large cashout"
+  },
+  {
+   "risk": "Counterparty/admin: owner/manager EOA can change fees/pause/withdraw/migrate; E124 reward liabilities over-committed",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Live owner/manager/code checks; no admin key needed; abort if state changes; atomic execution"
+  },
+  {
+   "risk": "Token behavior: mock token returns true no value; FLIP 0.1% fee-on-transfer; E124 2300-gas ETH transfer to EOA",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh fork test exact balances; plain EOA; assert payout >=99.9%; claim only to EOA"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX202Drain.s.sol",
+  "broadcast/src/MockTokenFresh.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/FreshEthw.t.sol",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/decompiled_E124_panoramix.txt",
+  "evidence/ethw_protocols.json",
+  "evidence/fork_fresh_ethw.log",
+  "evidence/live_state_ethw.json",
+  "evidence/local_controls_and_invariant.log",
+  "evidence/local_loop_quantization.log",
+  "evidence/market_prices_and_venues.json",
+  "evidence/siblings_ethw.json",
+  "verdict.json"
+ ]
+}

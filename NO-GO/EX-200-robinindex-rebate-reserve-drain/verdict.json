@@ -1,0 +1,123 @@
+{
+  "ex_id": "EX-200",
+  "protocol": "RobinIndex",
+  "chain": "Robinhood Chain (chain id 4663)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145890649,
+  "state_checked_at": "2026-12-24T20:08:51Z",
+  "min_capital_usd": 0.1098,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Uniswap v4 PoolManager 0x8366a39CC670B4001A1121B8F6A443A643e40951 (Robinhood Chain) unlock/take/settle; borrow 27,832,886,614,366,085 raw MSFT against live PM MSFT balance 917,825,053,273,604,435,094 raw, repay same amount same tx, fee 0; fork-proven at block 145890649",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.0068,
+  "max_profit_usd": 0.001,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Arbitrum Nitro bridge for Robinhood Chain: L1 Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth(address) (selector 0x439370b1) + Bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3, Rollup 0x23A19d23e89166adedbDcB432518AB01e4272D94; deposit ~10 min, L1 gas only, ETH native gas token no swap; live Across 0.01 ETH 1->4663 output 0.009994610136290975 ETH fee 0.000005389863709025 ETH (~$0.0083) 2 s minDeposit 0.000325262486826869 ETH (~$0.50); 0.0002 ETH fails Sent amount is too low relative to fees; Relay quote 0.01 ETH gas+relayer ~$0.043; fallbacks LayerZero/CCIP/LiFi/CEX",
+  "bridge_route_chain_to_eth": "Canonical ArbSys 0x0000000000000000000000000000000000000064 withdrawEth -> L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 claim after ~7-day challenge period + L1 claim gas; live Across 0.0002 ETH 4663->1 fails Sent amount is too low relative to fees (minDeposit 0.000325262486826869 ETH ~$0.50), 0.01 ETH output 0.009969402224098734 ETH fee 0.000030597775901266 ETH (~$0.047) 6 s; $0.103 gross cannot be repatriated economically; fallback Relay/CEX/leave dust on Robinhood Chain",
+  "private_mempool": "Robinhood Chain is Arbitrum Nitro sequencer-FIFO with no public mempool/txpool and no Flashbots/MEV Blocker; submit atomic helper tx directly to official sequencer RPC https://rpc.mainnet.chain.robinhood.com or direct/private provider; exploit is single atomic run tx so no intra-tx front-run/sandwich surface; preflight aborts if vault already drained; L1 Delayed Inbox forced inclusion fallback not needed",
+  "siblings": [
+    "RBDXVault 0xc3ce9C84E9E012A32dFf7B7B0E2d44A30A96477e single core vault, runtime hash 0x76e8fb0b... unchanged; NAV $0.1296006, MSFT 278,051,190,384,815 raw, rebateReserve $1.048537 (8.09x NAV); only vault holding value in protocol",
+    "AssetRegistry 0x6b61Aa9576Eb6Cbb19ac6aB350519Ac37f9CCE79 lists 27 Stock Tokens at pin; vault heldTokensList only MSFT and NVDA balance 0 before exploit; all other 26 assets vault balance 0; no sibling vault/asset with unbacked reserve found",
+    "Deployer 0xe7Ed117fd5a77030AA17Eeec749e9f9b0669e9e5 live nonce 50, code size 0; dossier records initial CREATE nonces 1/2/3 for RBDX/Registry/Vault only; no other RBDXVault deployment in dossier/lineage",
+    "Single-chain protocol: RobinIndex DefiLlama TVL on Robinhood Chain only; no cross-chain vault sibling found",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-200 for RobinIndex/RBDXVault/RBDX; grep EX-01..EX-198 reports found no other RobinIndex report (EX-169 Factor V1 unrelated)"
+  ],
+  "blockers": [
+    "Decisive: maximum gross extraction $0.103438 (fork proof profitUsdSigned 103,437,946,841,044,576; leftover MSFT 222,135,198,852,313 raw sells for 103,023 raw USDG = $0.103023) is ~48x below $5 minimum-profit threshold even before gas; vault NAV $0.1296006",
+    "Live gas kills or exceeds profit: atomic helper 3,310,823 gas \u00d7 20,020,000 wei = 0.0000662 ETH = $0.10192 at ETH $1537.62; best prepared attacker net +$0.0010, fresh attacker buying NVDA dust and selling MSFT net -$0.0068; EOA own-capital/swap path 3,792,897 gas = $0.11676, net -$0.0784; dossier 0.6-0.9M gas / +$0.05-0.08 net is wrong because targetWeightOf loops 27 assets (~0.9M first mint, ~0.25M warm)",
+    "Flashloan feasible and zero fee via Uniswap v4 PoolManager (borrow 27,832,886,614,366,085 raw MSFT, repaid same unlock, PM balance 917,825,053,273,604,435,094 unchanged, vault MSFT 278,051,190,384,815 -> 0) but does not overcome economics; min capital $0.102 prepared / $0.1098 fresh (gas + dust + swaps), under $500",
+    "One-shot non-loopable: after run vault MSFT = 0, NAV ~$0.0001 (NVDA dust), rebateReserve decremented by ~$0.1295; no repeat; cooldown 900s bypassed atomically by fresh Redeemer",
+    "ETH treasury repatriation uneconomic: Across minDeposit 0.000325 ETH (~$0.50) and 0.0002 ETH quote fails Sent amount is too low relative to fees; canonical withdrawal ~7-day challenge + L1 claim gas; profit dust must remain on Robinhood Chain",
+    "Dossier state changed: NAV $0.128588 at block 145312334 -> $0.1296006 at block 145890649 due MSFT price 462.462 -> 466.103; profit $0.102572 -> $0.103438; reserve invariant still live (8.09x NAV)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: vault/registry/token upgrade (none proxy) or state changed/drained/paused",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks codehashes, paused, rebateReserve>nav, vault MSFT>0, feeds fresh; abort on change"
+    },
+    {
+      "risk": "Smart contract: mint/redeem/v4 unlock callback revert or dust pull failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven helper at pin 145890649; fresh Redeemer; revert costs gas only and rolls back flash borrow"
+    },
+    {
+      "risk": "Market: MSFT/NVDA price move or DEX exit basis/slippage/fee erodes profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live QuoterV2 exit quote 103,023 raw USDG; pool $136k liquidity vs $0.10 trade; exit immediately"
+    },
+    {
+      "risk": "Execution/gas: targetWeightOf 27-asset loop gas, gas price spike, or ETH price move consumes gross",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live measured 3,310,823 gas incl L1; abort if gasPrice >0.025 gwei or simulate net<=0; gas already ~99% of gross"
+    },
+    {
+      "risk": "MEV/front-run: copycat drains vault first or sequencer reorders",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic single-tx run; no public mempool; direct sequencer RPC; preflight abort if drained; no sandwich target"
+    },
+    {
+      "risk": "Bridge/funding: min deposit $0.50 and 7-day canonical exit exceed entire profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge dust; keep on Robinhood Chain or combine with larger treasury transfer"
+    },
+    {
+      "risk": "Token acquisition/dust: need ~$0.0001 listed NVDA dust; stock-token compliance/blocklist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "NVDA is listed, feeds fresh, Stock Token not paused/blocked in fork; acquire via swap or pre-held dust"
+    },
+    {
+      "risk": "Regulatory/legal: tokenized equities/unauthorized extraction jurisdiction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Small unauthorized value; legal review before action; no public promotion"
+    },
+    {
+      "risk": "Counterparty/admin: Safe 2-of-3 can pause/change devFeeBps/maxWeightFeeBps",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify state immediately before run; accept one-shot; no admin role held by attacker"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/preflight.py",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/ExploitHelper.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ExploitHelper.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridges_raw.json",
+    "evidence/calculations.json",
+    "evidence/collect_bridges.py",
+    "evidence/collect_economics.py",
+    "evidence/collect_live.py",
+    "evidence/dryrun.log",
+    "evidence/economics_raw.json",
+    "evidence/fork_control_no_dust.log",
+    "evidence/fork_gas_measure.log",
+    "evidence/fork_proof_dossier_poc.log",
+    "evidence/fork_proof_exploit_helper.log",
+    "evidence/fork_proof_flashloan_raw.log",
+    "evidence/live_state_pinned.json",
+    "evidence/siblings_extra.json",
+    "verdict.json"
+  ]
+}

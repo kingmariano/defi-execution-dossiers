@@ -1,0 +1,98 @@
+{
+ "captured_at": "2026-12-24T21:37:46Z",
+ "chain": "Cronos",
+ "chain_id": 25,
+ "pinned_block": 113835014,
+ "pinned_timestamp": 1798142743,
+ "pinned_block_hash": "0xfbb0d11a7caba824fe45ba1d33791bb386ec290eb25bb885e89a9d96ce6eeda8",
+ "dossier_pinned_block": 113698423,
+ "prices_live": {
+  "CRO_USD": 0.032816617521712284,
+  "BNB_USD": 459.11774874830405,
+  "ETH_USD": 1545.8049184000001
+ },
+ "pool_state": {
+  "P1": {
+   "address": "0x1C5759dAc17e8ebac77a43dBBBF1D5BeF476B78b",
+   "balance_wei": 112105000000000000000,
+   "balance_cro": 112.105,
+   "paused": false,
+   "minPoolBalance_wei": 1000000000000000000,
+   "registered_games": [
+    "fde47e023bfb76c2cde4e732cab4466743c86b5e"
+   ]
+  },
+  "P2": {
+   "address": "0x9Cf9Bb2526e23783002bd5d774987268c2Ddc115",
+   "balance_wei": 60448305132938069652,
+   "balance_cro": 60.44830513293807,
+   "paused": true,
+   "unpause_from_attacker_reverts": true
+  },
+  "NEW_POOL": {
+   "address": "0xdF697B906AE26a5dB263517c3d1CAf52d19bD8Ac",
+   "balance_wei": 54360529000000000000,
+   "balance_cro": 54.360529,
+   "minPoolBalance_wei": 18000000000000000000000,
+   "maxPayoutRatio_bps": 1000,
+   "test_10CRO_bet_payout": 0
+  },
+  "game": {
+   "address": "0xFde47E023BfB76C2cdE4e732Cab4466743C86b5e",
+   "minBet_wei": 10000000000000000,
+   "maxBet_wei": 1000000000000000000,
+   "houseEdge_bps": 500,
+   "enabled": 1,
+   "winRate_bps": 5000,
+   "payoutMultiplier_bps": 19500
+  }
+ },
+ "full_drain_fork": {
+  "pool_before_wei": 112105000000000000000,
+  "pool_after_wei": 942973454379960687,
+  "pool_loss_gross_wei": 111162026545620039313,
+  "gross_cro": 111.16202654562004,
+  "payout_cap": "min(1.95*x, 10% of (poolBalance+x)); max 1 CRO bet while B>=18.5 CRO, then x~B/18.5, residual ~0.9 CRO due minPoolBalance=1 CRO and 10% cap",
+  "wins": 155,
+  "attempts": 407,
+  "measured_gas_units_package_dryrun": 42771600,
+  "gas_for_broadcast_incl_2_tx_bases": 42813600,
+  "gas_price_wei": 378750000000,
+  "gas_cost_wei": 16215651000000000000,
+  "gas_cost_cro": 16.215651,
+  "flash_fee_cro": 0.003009027081243732,
+  "profit_after_flash_repay_before_gas_cro": 111.1590175185388,
+  "net_cro": 94.9433665185388,
+  "net_usd": 3.1157201452626317,
+  "gross_usd_zero_gas": 3.6479617080860405,
+  "upper_bound_usd_with_zero_gas": 3.6479617080860405,
+  "zero_gas_still_below_5": true,
+  "price_needed_for_5usd_gross": 0.04497938869392633,
+  "price_needed_for_5usd_net": 0.05266297355301481
+ },
+ "flashloan": {
+  "provider": "VVS Finance WCRO/VVS pair",
+  "pair": "0xbf62c67eA509E86F07c8c69d0286C0636C50270b",
+  "pair_reserves_live_wei": {
+   "VVS": 16293480868356681387287426358708,
+   "WCRO": 257509676083606810727335788
+  },
+  "interface": "swap(uint256 amount0Out,uint256 amount1Out,address to,bytes data) callback vvsCall(address,uint256,uint256,bytes)",
+  "asset": "WCRO (unwrap to native CRO)",
+  "amount_wei": 1000000000000000000,
+  "repayment_wei": 1003009027081243732,
+  "fee_wei": 3009027081243732,
+  "fee_bps": 30.09,
+  "fork_proof": "test_flashswap_atomic_one_win PASS: 1 CRO borrowed, one win repays 1.003009027081243732 CRO, contract profit 0.946990972918756268 CRO before gas; pair liquidity 257.5M CRO",
+  "fee_usd": 9.874609083764983e-05,
+  "determination": "FEASIBLE but unnecessary: 1 CRO own float is $0.033; flash fee $0.000098 lowers net; atomic flashloan does not raise max because pool gross $3.65 < $5."
+ },
+ "timing": {
+  "gate": "none (atomic, permissionless; helper scans gas 120k-500k step 2k)",
+  "maturity_days": 0,
+  "maturity_date": ""
+ },
+ "notes": [
+  "Earlier separate helper fork run at same pin used 28,473,324 gas / 187 attempts / 155 wins giving net 100.37 CRO=$3.27 at older CRO price; retry count is block/hash-dependent. Package dryrun at same pin used 407 attempts / 42,771,600 gas. Even zero gas gross 111.162 CRO=$3.65 < $5."
+ ]
+}

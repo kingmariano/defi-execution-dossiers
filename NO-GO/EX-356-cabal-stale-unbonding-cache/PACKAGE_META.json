@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-356",
+  "protocol": "Cabal",
+  "chain": "Initia",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 5.42,
+  "loops": 0,
+  "maturity_days": 25,
+  "confidence": "MEDIUM",
+  "live": false,
+  "blockers": [
+    "Initia L1 halted: latest block 24693849 at 2026-12-29T14:14:31.608612604Z is 56,339+ s stale at check (>15.6h) after a 13-day halt; rpc status catching_up=true; no tx can be included and 25-day unbond/release cannot mature.",
+    "2026-12-29T14:09:51Z Initia Foundation sunset/migration proposal: L1 and all six rollups remain halted; L1 snapshot is block 24692814 (2026-12-16) before any new attacker position, claims on Ethereum target end Jan 2027; fresh Cabal position cannot be created/claimed.",
+    "Cache-race: edge requires zero LP cache refreshes/public claims for 25 days while existing holders of 2,723,835,118,736 release shares (~$1.68M) have matured pool-1 entries; any single public claim or permissionless update_all_unbonding_delegation_cache(LP_META) drops completed O=4,957,707,895,735 from cache, and attacker cannot repopulate O after completion.",
+    "Fresh attacker needs 25-day lock (release_time=block_time+2,160,000s; Cosmos unbonding 21d); pre-existing matured entries belong to other signers' CabalStore and cannot be claimed by us.",
+    "Live economics: dossier's max $1,428,825.76 assumed cache containing O plus attacker p3 (impossible now) and old LP price $0.288066; fresh LP price $0.338081 -> no-refresh max $804,970.64 on $1,743,866 capital; refreshed-cache max $800.73 on $1,743,866 (uneconomic); $500 small path ~$461 gross only if cache never refreshes 25 days.",
+    "ETH treasury -> Initia funding/repatriation unavailable/unverified while L1 halted; no live bridge quote; gas token INIT unacquirable; no real exit for LP profit now -> expected net now $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

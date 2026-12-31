@@ -1,0 +1,59 @@
+{
+ "malicious_checks": {
+  "owner_transferred_to_buyer": true,
+  "seller_recipient_accepted_despite_not_owner": true,
+  "proceeds_paid_to_bob_not_alice": true,
+  "alice_proceeds_zero": true,
+  "fee_to_vault_125m": true,
+  "marketplace_escrow_zero": true
+ },
+ "malicious_payouts": [
+  {
+   "source": "d8c003e0788548cb78ae029f0d7cfeb91aebc992a9ab200b31ac8967e35842b8",
+   "account_hex": "85cd58a5a16946ec8c938885e58d454773ebfc329ed674361a8d64a9488ae1e309e7baf6554e50dddcde75898835eaaa0fc0e240b1c19b1634e0230a771832b52c4d523d333929082a8214d06fb839400e1be80f0c08e357cddd9d8ec5ff7873",
+   "value_lux": "4875000000"
+  }
+ ],
+ "malicious_owner": true,
+ "clean_checks": {
+  "owner_transferred_to_buyer": true,
+  "seller_recipient_accepted_despite_not_owner": false,
+  "proceeds_paid_to_bob_not_alice": false,
+  "alice_proceeds_zero": false,
+  "fee_to_vault_125m": true,
+  "marketplace_escrow_zero": true
+ },
+ "clean_payouts": [
+  {
+   "source": "d8c003e0788548cb78ae029f0d7cfeb91aebc992a9ab200b31ac8967e35842b8",
+   "account_hex": "86f5c07ed1f439109f505a3270864d859698b97f5ec7106bfcef161d06864d276294e4a6ce3c8723bfd1763c0040819b056c480ca00e036858345c80f191222c5581520dd8528607339f63e210f503878c071bc9010f0958012668e942db64d3",
+   "value_lux": "4875000000"
+  }
+ ],
+ "boundary": {
+  "seller_is_buyer": {
+   "ok": false,
+   "error": "panic: DuskDS:v1:InvalidArgument"
+  },
+  "seller_manager_is_buyer": {
+   "ok": false,
+   "error": "panic: DuskDS:v1:Stale"
+  },
+  "seller_recipient_is_attacker": {
+   "ok": true,
+   "error": null
+  }
+ },
+ "known_positive_control": {
+  "baseline_invariants": "pass",
+  "injected_marketplace_balance_fault_detected": "INV marketplace held mismatch at injected_fault: held=0 actual=1",
+  "restored_invariants": "pass",
+  "clean_control_mispayment_detected": false,
+  "malicious_scenario_mispayment_detected": true
+ },
+ "assertions": {
+  "malicious_all_checks": true,
+  "clean_control_payout_to_alice": true
+ },
+ "verdict": "CONFIRMED: place_offer accepts seller_recipient != seller owner; acceptance via store.transfer_and_call pays attacker(Bob) 4,875,000,000 lux and transfers Alice's docs.dusk to Bob; fee 125,000,000 lux to vault; Alice receives 0"
+}

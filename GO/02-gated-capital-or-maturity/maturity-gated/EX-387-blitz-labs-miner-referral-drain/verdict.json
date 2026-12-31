@@ -1,0 +1,142 @@
+{
+ "ex_id": "EX-387",
+ "protocol": "Blitz Labs (BlitzMiner)",
+ "chain": "BSC (chain id 56)",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 142306078,
+ "state_checked_at": "2026-12-30T04:45:33Z",
+ "min_capital_usd": 6.43,
+ "flashloan_feasible": false,
+ "flashloan_provider": "Feasible lenders exist but atomic repayment impossible / unnecessary: Pinned Pancake V2 BUSD/WBNB pair 0x58F876857a02D6762E0101bb5C46A8c1ED44dC16 holds 7,772.034884 WBNB / 3,533,163.445 BUSD (0.25% flash swap); WBNB/USDT pair 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE holds 13,574.067188 WBNB / 6,182,667.359 USDT (0.25%); Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB flashLoanPremiumTotal=5 bps, aWBNB 0x9b00a09492a626678E5A3009982191586C444DF9 holds 124,921.890197 WBNB; Venus vBNB 0xA07c5b74C9B40447a954e1466938b865b6BBea36 holds 481,556.480477 BNB. On 5 BUSD: Aave fee 0.0025 BUSD, Pancake 0.0125 BUSD, but getQubicSinceLastCompound caps at 86,400s and requires 25+ days; same-block Sell has 0 qubic, 1-day Buy+Sell fork final 0.618141873135420620 BUSD vs 5 deposited (loss 4.381858, 87.6%). Capital is dust $6.43 (<$500), so flashloan unnecessary and atomically impossible.",
+ "flashloan_fee_usd": 0.0,
+ "loopable": true,
+ "loops": 52,
+ "expected_profit_now_usd": 6.33,
+ "max_profit_usd": 41.89,
+ "maturity_days": 27,
+ "maturity_date": "2027-01-26T04:45:33Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Relay deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 on Ethereum: live quote 0.004 ETH ($6.28) -> 0.013529570769157557 BNB, total impact -1.04% (-$0.0653), source gas quote 0.000087447 ETH (maxFee 2.696 gwei; basefee ~0.99 gwei actual ~0.0000324 ETH), ETA ~1s. On BSC swap exact 0.010904691294235082 BNB -> 5 BUSD via Pancake V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E path [WBNB,BUSD] pair 0x58F876857a02D6762E0101bb5C46A8c1ED44dC16; leftover BNB ~0.00229 pays gas/returns. Fallback: Binance CEX ETH->BNB (KYC/fee UNVERIFIED), Stargate/LayerZero, or bridge USDT then swap.",
+ "bridge_route_chain_to_eth": "Final BUSD -> WBNB/BNB via Pancake V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E path [BUSD,WBNB] (0.25% fee, pair reserves 7,772 WBNB / 3.53M BUSD): exact day27 11.9115927839 BUSD -> 0.025848595725763437 BNB; plus leftover BNB 0.002266 = 0.0281141367 BNB total. Relay BNB->ETH deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31 on BSC: live quote 0.0281202104 BNB -> 0.008115927647073872 ETH (impact -1.13%, gas 0.000001623 BNB, ETA ~4s). Max plan: 0.105825 BNB -> 0.030728025363678212 ETH (impact -0.59%). Fallback: Binance CEX BNB/USDT (fees UNVERIFIED), Stargate, or swap BUSD->USDT 0.25% then Relay USDT->ETH (live 10.073 USDT ->9.8166 USDT, -2.55%, worse).",
+ "private_mempool": "BSC has a public mempool; use bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (API auth; set PRIVATE_RPC_URL), 48 Club https://rpc.48.club, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance, BlockRazor https://bsc.blockrazor.xyz, or own BSC node. Multi-day Buy/Compound/Sell sequence is non-atomic: copycats/other users can drain the shared 46.175 BUSD pool first; mitigation private RPC, prompt untaxed sells at day7,9,...,25,27, daily pool monitor/abort, cap risk $6.43.",
+ "siblings": [
+  "BlitzMiner 0xa03a23450662Bdb4A37fCe0d5910a17EB9512e12 + Timer 0x27b68Da124A01b1d633e7F5DA196e12Fc0644BCa BSC: 28.840898637807191730 + 17.334261345030489875 = 46.175160 BUSD live pool at pin; max net $41.89 at day145; day27 $6.33; day25 $5.13",
+  "BlitzStaking BLITZ 0x8a6297D1DF7d0c84F0d5f600fe601b6D9Ce32f53 BSC: holds 10,467,260.6449 BLITZ but reward period bonusEndBlock 22,046,896 ended long ago; withdraw own stake only; $0 unprivileged",
+  "BlitzStaking LP 0xAfCEe27282dFC68Eb4b7aEcbFdFfa1Fa8A04dbf7 BSC: 227,037.8716 BLITZ + 47,259.8487 LP; reward period ended; $0",
+  "Redemption vault 0x91960F075F55C02E6522B1bbBa9e4A16182459D2 BSC: 149,571,484.52 BLITZ but only 0.000476383860475510 USDT backing; owner-only manage/endAll; \u2264$0.000476 own-token conversion; no unprivileged drain",
+  "Team Finance LockToken proxy 0x0C89C0407775dd89B12918B9c0Aa42Bf96518820 BSC: 22.797 BNB, 0 BLITZ, 0 LP; shared third-party; owner 0x1500...; no unprivileged recover/withdraw",
+  "BLITZ token 0xF376807DcdbAa0d7FA86E7c9EAcC58d11ad710E4 BSC: 270M fixed supply, no mint; owner-only tax/pair/exclude; not a path; BUSD/BLITZ pair 949,210.87 BUSD / 8.238B BLITZ",
+  "No other chain deployments/siblings: deployer 0x3E3f226455119d58574D7C4b9F0Fdaa25209dd46 23 creations inspected in dossier; DefiLlama Blitz Labs BSC only; duplicate check pocs/INDEX.csv only EX-387, no EX-01..EX-386 report shares Miner/Timer/BLITZ addresses"
+ ],
+ "blockers": [
+  "Maturity/time gate: getQubicSinceLastCompound caps at 86,400s and dailyCompoundBonus threshold live=2 with COMPOUND_STEP 43,200s; earliest cumulative net >=$5 is day 25 (2027-01-24T04:45:33Z, net $5.13 at 0.05 gwei BSC gas + maxFee source gas; tight margin), recommended maturity day 27 (2027-01-26T04:45:33Z, net $6.33). No permissionless acceleration.",
+  "Live parameter difference/dossier error: COMPOUND_FOR_NO_TAX_WITHDRAWAL is 2 at storage slot 19/getter, not source default 11; dossier's 60-day 30+30 path reproduces +20.130936 gross/+19.9049 net but is suboptimal; live optimal max net $41.89 at day145 (gross +43.356256 BUSD; gross asymptote ~43.45 BUSD); day25/day27 cumulative curve in evidence/calculations.json.",
+  "Owner/admin and pool competition risk during 25-day wait: owner EOA 0x3E3f... can change threshold/params/ownership; other users/copycats can call Buy/Sell and drain finite 46.175160 BUSD pool; preflight checks owner/codehash/threshold and each op; abort if changed/drained; worst-case loss ~$6.43 all-in (0.004 ETH + source gas; 5 BUSD deposit + gas).",
+  "Cross-chain/quote liveness: Relay ETH->BNB and BNB->ETH quotes/gas vary (source gas quote 0.0000174-0.0000874 ETH across live samples; budgeted maxFee 0.000087447 ETH); fallbacks CEX (fee/KYC UNVERIFIED), Stargate, Pancake BUSD/USDT; BUSD/USDT pair \u22480.9982 live; all handled in economics with live quotes."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract/admin: owner EOA can change COMPOUND_FOR_NO_TAX_WITHDRAWAL (live 2), tax/fee/ownership; no proxy/upgrade; codehash could differ if owner deploys? contract immutable",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "run.sh and script verify Miner/Timer/BUSD codehashes, owner 0x3E3f..., enabled/started, threshold==2, WITHDRAWAL_TAX==600 each op; abort on mismatch"
+  },
+  {
+   "risk": "Pool/competition: other users or copycats Buy/Sell and drain shared 46.175 BUSD pool during 25+ day schedule",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Private RPC; prompt sells at untaxed windows; monitor getBalance/totalWithdrawn daily; abort if pool drops; cap exposure $6.43"
+  },
+  {
+   "risk": "Timing/accrual: 86,400s cap and 12h compound spacing; missed window or sell before bonus>=2/24h loses 60% tax or accrual",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Script enforces >=12h compound, >=24h sell, bonus>=2; calendar/dates in README; automated 12h/48h calls"
+  },
+  {
+   "risk": "Execution/gas: Ethereum source gas spike (0.000017-0.000087 ETH observed), BSC gas/RPC/nonce failure, out-of-gas",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Budget maxFee source gas; BSC gas ~$0.16; measured gas; private/low-latency RPC; retry once; abort if gas cap exceeded"
+  },
+  {
+   "risk": "MEV/front-run: BSC public mempool exposes Buy/Compound/Sell; copycat can compete for finite pool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "bloXroute BSC Protect/48 Club/Pancake MEV Guard/BlockRazor/own node via PRIVATE_RPC_URL; small size; atomic per-call; prompt sells"
+  },
+  {
+   "risk": "Bridge/funding: Relay outage/delay/spread (~1.04% in, 1.13% out), CEX fallback fee/KYC unverified, BSC stuck funds",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live quotes saved and min output; tiny 0.004 ETH; fallbacks CEX/Stargate/Pancake; funds recoverable on BSC"
+  },
+  {
+   "risk": "Market/token: BUSD depeg or blacklist, BNB/ETH price move over 25-145 days, exit pair slippage",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "BUSD/USDT and BUSD/WBNB pairs deep (>1.3M each side); live quotes/slippage bounds; small notional; exit promptly at maturity"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting insolvent Ponzi-style miner; jurisdiction/sanctions/KYC on off-ramp",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Legal review before broadcast; self-custody; abort if prohibited in jurisdiction"
+  },
+  {
+   "risk": "Counterparty/oracle: none needed; BUSD issuer peg; owner EOA privileged; no oracle in path",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "BUSD canonical token codehash checked; owner checks; no oracle dependency; abort on owner change"
+  },
+  {
+   "risk": "Worst-case loss: $6.43 all-in capital (0.004 ETH + source gas; 5 BUSD deposit + ~0.00034 BNB gas); pool drained/copycat or owner change before exit can lose deposit + gas; bridge ~$0.01-0.2 at risk if stuck",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Cap at $6.43; preflight/abort; private RPC; partial sells recover BUSD; no leverage/flashloan"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX387BlitzMiner.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX387Fork.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/BlitzRecheck.t.sol",
+  "evidence/UNVERIFIED.md",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/fork_recheck.log",
+  "evidence/lenders_bsc.json",
+  "evidence/prices_and_reserves.json",
+  "evidence/raw_reads_bsc.json",
+  "evidence/relay_bnb_to_eth_0.005.json",
+  "evidence/relay_bnb_to_eth_0.02.json",
+  "evidence/relay_bnb_to_eth_0.022.json",
+  "evidence/relay_bnb_to_eth_0.024.json",
+  "evidence/relay_bnb_to_eth_0.024186.json",
+  "evidence/relay_bnb_to_eth_0.025.json",
+  "evidence/relay_bnb_to_eth_0.025495.json",
+  "evidence/relay_bnb_to_eth_0.028120.json",
+  "evidence/relay_bnb_to_eth_0.03.json",
+  "evidence/relay_bnb_to_eth_0.05.json",
+  "evidence/relay_bnb_to_eth_0.1.json",
+  "evidence/relay_bnb_to_eth_0.105825.json",
+  "evidence/relay_bsc_usdt_to_eth_usdc_10.073.json",
+  "evidence/relay_bsc_usdt_to_eth_usdt_10.073.json",
+  "evidence/relay_eth_to_bnb_0.003.json",
+  "evidence/relay_eth_to_bnb_0.0035.json",
+  "evidence/relay_eth_to_bnb_0.0038.json",
+  "evidence/relay_eth_to_bnb_0.004.json",
+  "evidence/relay_eth_to_bnb_0.0042.json",
+  "evidence/relay_eth_to_bnb_0.005.json",
+  "evidence/relay_eth_to_bsc_usdt_0.005.json",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,32 @@
+== EX-222 HelmSwap v1.6 fee-floor demo (NO-GO; dry-run default) ==
+Preflight OK: chain=8453 router=0xB8da0dc565232632281738Bc0237409673D91487 size=18736 minFeeBps=3 treasury=0xF0932924BFefb6405823D27fc1E53AF0986Ef237
+NOTE: published API fee is 25 bps; this router accepts 3 bps. NO-GO because absolute PnL is negative.
+DRY-RUN mode (default). No transaction will be sent.
+To broadcast the demo after reading REPORT.md: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX222_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 468.78ms
+Compiler run successful!
+Traces:
+  [22182] HelmFeeBypassDemo::run()
+    ├─ [160] 0xB8da0dc565232632281738Bc0237409673D91487::minFeeBps() [staticcall]
+    │   └─ ← [Return] 3
+    ├─ [677] 0xB8da0dc565232632281738Bc0237409673D91487::MAX_FEE_BPS() [staticcall]
+    │   └─ ← [Return] 100
+    ├─ [423] 0xB8da0dc565232632281738Bc0237409673D91487::treasury() [staticcall]
+    │   └─ ← [Return] 0xF0932924BFefb6405823D27fc1E53AF0986Ef237
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("DRY_RUN: preflight OK (Base 8453, v1.6 minFeeBps=3, treasury fixed). VERDICT NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX222_NO_GO and PRIVATE_KEY only to broadcast demo.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN: preflight OK (Base 8453, v1.6 minFeeBps=3, treasury fixed). VERDICT NO-GO.
+  Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX222_NO_GO and PRIVATE_KEY only to broadcast demo.

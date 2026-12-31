@@ -1,0 +1,29 @@
+PREFLIGHT chain=8453 block=77087631 vault=0x7301AA3ED915BEBd446048bB775DeBE09aEE2f3B escrow_credited_wei=5049687570557984 accPerShare=0 circulating=3087778771858359165212 vault_eth_wei=0 sink_credited_wei=5049687570558000
+PREFLIGHT vault_codehash=0xdbb2a73dd43ccb3d15230efa7caa988c8b2f0217b6a51d01fbc3eb179a1d8946 router_codehash=0x03645fb8894ff78deebcaeaf37c45d86adcf55c18ee90692bb5bf0cd6c5ea5b8
+EX-366 GO (executable_within_budget): seed 0.0000049 ETH; expected net on Base ~$7.79 after Base gas/L1 fee
+and ~$7.75 after Across Base->Ethereum repatriation (live quotes in ../evidence/bridge_quotes.json).
+Private mempool: Base has no public pending-tx mempool (single sequencer). Use Merkle Base private RPC
+https://base.merkle.io as PRIVATE_RPC_URL (or direct Base sequencer / bloXroute Base private tx);
+never submit to a gossip mempool. Default dry-run performs no signing and no broadcast.
+DRY-RUN (no signing, no broadcast): fork simulation at pinned Base block 77072284.
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.35s
+Compiler run successful!
+
+Ran 2 tests for test/Ex366Fork.t.sol:Ex366ForkTest
+[PASS] testFinalExploit() (gas: 1323573)
+Logs:
+  gas: 1453930
+  net_wei: 5082325038575340
+  sniper: 1405310203571408291950365054053061012934685786634
+
+[PASS] testSinkAlreadyEmptyStillProfitable() (gas: 1034561)
+Logs:
+  sink_empty_gas: 841584
+  sink_empty_net_wei: 5086112018380269
+  sniper2: 511347974759188522659820409854212399244223280809
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 462.20ms (43.27ms CPU time)
+
+Ran 1 test suite in 462.70ms (462.20ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+DRY-RUN complete: no transaction signed or broadcast.

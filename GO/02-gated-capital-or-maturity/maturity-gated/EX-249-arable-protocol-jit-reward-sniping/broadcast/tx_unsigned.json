@@ -1,0 +1,45 @@
+{
+ "note": "UNSIGNED planning template for EX-249 (GO maturity_gated). No keys/secrets. Actual unsigned txs are produced by forge script --broadcast only after CONFIRM_BROADCAST and PRIVATE_KEY are set; deployment bytecode is compiled from src/ArableJit.sol.",
+ "chainId": 43114,
+ "from": "0x1111111111111111111111111111111111111111",
+ "phases": [
+  {
+   "phase": "ATTACK",
+   "description": "Deploy ArableJit helper, approve helper for 80.229497670250896057 WAVAX, call attack(wavaxAmount,buyX,swapU,minRelease,minReward). Ends with LP0+LP2 locked in TokenLocker for 1,209,600s.",
+   "value": "0",
+   "gas_estimate": "2767954",
+   "params": {
+    "wavaxAmount": "80507823748442030080",
+    "buyX": "30694852119070019584",
+    "swapU": "4774811146743015424",
+    "minRelease": "200000000000000000000000000",
+    "minReward": "15000000000000000000000000"
+   }
+  },
+  {
+   "phase": "EXIT",
+   "description": "After unlockTime (T0 + 1209600s) call ArableJit.exit(); burns LP0/LP2, sells ACRE into Pangolin pool0, swaps USDT.e -> WAVAX on TraderJoe, sends all WAVAX to owner.",
+   "to": "<ArableJit address deployed in ATTACK>",
+   "value": "0",
+   "gas_estimate": "893730",
+   "function": "exit()"
+  },
+  {
+   "phase": "REPATRIATE",
+   "description": "Swap owner WAVAX -> USDC (Paraswap quote ~373-459 USDC depending plan size), bridge USDC Avalanche -> Ethereum via Across SpokePool 0xFE9D541c92E4e90437C7152A00244886dE37a658 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5.",
+   "to": "0xFE9D541c92E4e90437C7152A00244886dE37a658",
+   "value": "0"
+  }
+ ],
+ "expected_plan": {
+  "pinned_block": 104428387,
+  "state_pin_utc": "2026-12-30T05:40:48Z",
+  "maturity_utc": "2027-01-13T05:40:48Z",
+  "input_usdc_ethereum": 448.0,
+  "net_usd_after_all": 8.678,
+  "min_capital_usd": 448.02,
+  "fork_profit_wavax_combined": 2.1597816218046657,
+  "plan_wavax": 80.50782374844204
+ },
+ "private_mempool_note": "Avalanche C-Chain has no canonical Flashbots Protect; use trusted/direct validator RPC or own node; atomic attack tx with minReward guard reverts whole tx if front-run/diluted, loss only gas."
+}

@@ -1,0 +1,34 @@
+{
+ "chain": "bsc",
+ "pin_block": 142305078,
+ "required_asset": "NONE: govMint/govMintBatch pull 0 USDT (0 token acquisition); only gas 0.00001540845 BNB (~$0.007).",
+ "atomic_flashloan_required_asset": {
+  "provider_asset_amount_fee": "not applicable: required principal=0; attacker USDT balance unchanged in fork test (17,475,777,989,545,457 wei before and after); no transferFrom executed in govMintBatch path.",
+  "lender_probes_at_pin": [
+   {
+    "provider": "Balancer V2 Vault canonical",
+    "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "code_len_bytes": 24512,
+    "result": "exists but unused (no asset needed)"
+   },
+   {
+    "provider": "Aave V3 candidate probe",
+    "address": "0x6807dc923806fE8Fd134338EABCA509979a7e0cB",
+    "code_len_bytes": 1933,
+    "result": "code exists; unused (no asset needed)"
+   },
+   {
+    "provider": "Venus Comptroller probe",
+    "address": "0xfD36E2c2a6789Db23113685031d7F16329158384",
+    "code_len_bytes": 1508,
+    "result": "exists; unused"
+   }
+  ],
+  "result": "unnecessary"
+ },
+ "acquisition_only_flashloan": "not applicable: no token/position acquisition; 0 USDT spent; gas cannot be flash-borrowed as native BNB (must be pre-funded).",
+ "lp_receipt_pt_flashloan": "not applicable: exploit mints ERC-1155 boxes directly; no LP/receipt/PT token needed or useful.",
+ "collateralized_loop": "not applicable: no principal or collateral; result is non-fungible dead-game boxes with $0 observable exit.",
+ "cross_chain_non_atomic": "Bridge BNB gas from ETH via LI.FI/Layerswap (0.001 ETH -> 0.00335657 BNB, $0.0318 overhead) or Stargate V2 USDT; or CEX withdraw BNB; non-atomic only.",
+ "final_determination": "unnecessary (principal $0; gas $0.007; no flashloan provider needed); flashloan_feasible=false, provider='', fee=0"
+}

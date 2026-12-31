@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-177",
+  "protocol": "DumpEX",
+  "chain": "Multi-chain (Gnosis primary; Ethereum, Arbitrum, Optimism, Base, BSC, Polygon, Avalanche, Fantom, Linea, Cronos)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.99847,
+  "max_profit_usd": 1.77512,
+  "min_capital_usd": 1.03,
+  "loops": 111,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisively: best single-chain net +$0.99847 (Gnosis optimized k=991); sum of positive net across all 6 profitable chains is $1.77512 (before L1 data fees/bridge costs); total incl negative chains $1.6055. Live balances are all native dust.",
+    "No profitable exit/repatriation: every bridge/CEX fixed cost (~$0.5-5) exceeds each chain profit (max $0.9985) -> net repatriated value $0; LiFi live quote UNVERIFIED (HTTP 429) but canonical bridge code verified.",
+    "Atomic flashloan impossible: exploit requires multi-block wait k>=1 between prime and strike; fresh Gnosis same-block negative control loses 30,100,000,000,000,001 wei (0.0301 xDAI), 0 reentries. Gnosis lenders exist (Aave V3 aWXDAI 242,063.12 @0.05% = ~121 xDAI fee at full size; Balancer 157,589.96 WXDAI @0%) but cannot span blocks; capital is dust and fee > profit.",
+    "Linea/Ethereum/Avalanche paths are net negative after live gas (Linea -$0.0014 at 0.045 gwei, Ethereum -$0.096 at 0.0997 gwei, Avalanche -$0.072 at 20 gwei); Optimism/Polygon balances 100 wei cannot pay prime fee.",
+    "Not repeatable: once a chain's DumpEX balance is drained, it is dust/0 and protocol dormant (no new deposits expected); recursive reentrancy payout loop capped at 112 payouts practically (k>=992 OOG-cascades on Gnosis 17M block limit and yields less).",
+    "Dossier differences: Gnosis optimized max is ~$0.03 higher than dossier k=1; fresh gas prices flip Linea from -$0.37 to ~-$0.0014 and Ethereum to -$0.096; flashloanability proven impossible/dust with live lender numbers. Would flip verdict: any chain native balance rising above ~$5 equivalent at current gas/prices or a negligible-fee exit/bridge."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,98 @@
+{
+  "ex_id": "EX-333",
+  "protocol": "Fantasy.top (Base V3 Exchange/ExecutionDelegate/FantasyCards)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77053130,
+  "state_checked_at": "2026-12-30T03:23:21Z",
+  "min_capital_usd": 0.0017218,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary/impossible to create profit: exploit requires zero token principal (price=0 ETH order, msg.value=0); only ~185,420 L2 gas + 411,846,627 wei L1 data fee = 1,112,931,846,627 wei = 0.00000111293 ETH (~$0.00172). No flashloan can create positive attacker revenue because attacker receives no asset; live Base lenders (Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5, Balancer Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8, Uniswap V3) could lend but add fee/gas with zero revenue; no flashloan improves outcome.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.0017218,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base gas token: Across V3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64, asset ETH, instant relay ~2s, minimum deposit ~0.0003 ETH, relayer fee ~0.1-0.25% + Ethereum L1 tx gas; fallbacks Base L1StandardBridge 0x3154Cf16ccdb4C6D922629664174b904d80F2C35 depositETH (minutes), Coinbase ETH withdrawal, Relay/LI.FI. Live quote UNVERIFIED (LI.FI/Base quote endpoint 404/rate-limited this run); not decision-relevant because gross profit $0.",
+  "bridge_route_chain_to_eth": "ZERO realizable profit asset: bug burns a victim ERC-721 and pays attacker 0 ETH/ERC-20/NFT; no exit, no token to swap/bridge. If hypothetically repatriating residual Base ETH: Across Base SpokePool 0x09aea4... -> Ethereum SpokePool 0x5c7BCd6E..., or Base USDC -> CCTP/Across -> Ethereum; realizable value $0.",
+  "private_mempool": "Base is an OP-stack L2 with centralized Coinbase sequencer and no public p2p mempool; submit raw tx directly to sequencer RPC https://mainnet.base.org or own/private RPC (PRIVATE_RPC_URL); no permissionless Flashbots Protect/MEV Blocker/Titan relay verified on Base at pin (bloXroute private tx if subscribed or own sequencer-forwarding RPC). Command: RPC_URL=<Base read RPC> PRIVATE_RPC_URL=<private/own RPC> CONFIRM_BROADCAST=YES_BROADCAST_EX333 PRIVATE_KEY=\"$PRIVATE_KEY\" ./submit.sh --broadcast. Copycat steals nothing because attacker gain is $0.",
+  "siblings": [
+    "Base V3 Exchange 0x944477131278F358285e1750c278342BE42DEc35 / ExecutionDelegate 0xEDf7FEd543af7925Aa6417b2e0C91Ba35d64f103 / FantasyCards 0x806aB8Efb6b0Db382A76972AD97Fa830EEd1274E: same bug live at pin 77053130; any existing token ID can be burned; attacker gain $0.",
+    "Old Base ExecutionDelegate 0x869b8A7fD9821a88906Eb0aE7A4255C044806526 has same bytecode but contracts(Exchange)=false and no FantasyCards EXECUTION_DELEGATE_ROLE at pin -> not exploitable.",
+    "Blast V1 deployment (FantasyCards 0x0AAADC..., ExecutionDelegate 0xA11B..., Minter 0x86b5...) on dead Blast chain (RPC/explorer fail, DefiLlama TVL 0) -> not live.",
+    "Duplicate/overlap check: pocs/INDEX.csv contains only EX-333 for Fantasy.top/FantasyCards/Exchange addresses; no prior EX-01..EX-223 report overlaps; Base deployer 0x20E94456... nonce sweep found no other live family."
+  ],
+  "blockers": [
+    "DECISIVE ECONOMIC BLOCKER: attacker receives ZERO value. ExecutionDelegate.burnFantasyCard calls FantasyCards.burn(tokenId) which _burn()s victim's ERC-721 with no transfer to attacker and no payment; attacker pays 0 ETH for order but loses gas (measured 185,420 gas + 411,846,627 wei L1 fee = 0.0000011129 ETH = $0.00172 at Base pin 77053130). No asset to exit/repatriate; max profit $0.00; expected net -$0.00172.",
+    "No monetization path: no short/borrow market for FantasyCards, no burn bounty, no on-chain rarity payout; burning another holder's NFT only destroys victim value (griefing), not attacker gain. Even burning self-owned cards yields $0 and costs gas.",
+    "Bug is live/fork-proven (fresh fork pin 77053130: burn PASS 185,420 gas; non-burn transfer control reverts; nonexistent-token control reverts) and dossier's technical claims verified, but dossier itself states attacker gain <=0; that is a NO-GO under campaign rules (profit <$5).",
+    "What would flip: a verified attacker-paid bounty/insurance or liquid short/borrow market enabling profit >$5 net after gas/bridge; none exists at pin."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin pauses ExecutionDelegate / removes Exchange contract / revokes EXECUTION_DELEGATE_ROLE / unwhitelists FantasyCards",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks all five live flags + codehashes at pin; abort on change"
+    },
+    {
+      "risk": "Market: no attacker revenue from burn; victim NFT value destroyed, no exit liquidity for attacker",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Decisive NO-GO: do not execute; value to attacker is $0 and gas is lost"
+    },
+    {
+      "risk": "Execution: gas/RPC failure or nonce/order-hash reuse",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run fork simulation, fresh salt>100000, preflight checks, gas loss <=~$0.002"
+    },
+    {
+      "risk": "MEV/front-running: copycat burns same token first or sequencer censors",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No economic profit to steal; Base sequencer no public mempool; no harm beyond gas"
+    },
+    {
+      "risk": "Bridge/funding: ETH->Base bridge delay/fee/minimum on gas token funding",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only needed if not already funded on Base; Across relay ~2s fallback L1StandardBridge; cost > profit so NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized destruction of third-party NFT could be tortious/illegal in some jurisdictions",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; no lawful economic purpose; additional reason for NO-GO"
+    },
+    {
+      "risk": "Counterparty/admin: 2/4 Safe owner upgrade/role control; no attacker privilege",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Roles checked live; immutable codehash verified; admin cannot be bypassed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/build_unsigned_tx.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/FantasyBurnFresh.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/dryrun_execute_script.log",
+    "evidence/fork_test_pin77053130.log",
+    "evidence/gas_and_price_pin77053130.json",
+    "evidence/live_state_pin_77053130.json",
+    "evidence/overlap_check.json",
+    "verdict.json"
+  ]
+}

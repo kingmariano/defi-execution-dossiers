@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-278",
+  "protocol": "Moca Network",
+  "chain": "Moca Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 39467530,
+  "state_checked_at": "2026-12-30T02:48:32Z",
+  "min_capital_usd": 1.28,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (no lending venue on Moca Chain among 410 verified contracts; gas is dust $0.00000053; no value asset to finance or repay; unnecessary/impossible to profit)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base (Across native ETH) -> buy MOCA -> Base MocaOFT 0x2B11834Ed1FeAEd4b4b3a86A6F571315E25A884D LayerZero send to Moca Chain EID 30404 peer MocaNativeAdapter 0xF944e35f95E819E752f3cCB5Faf40957d311e8c5; live quoteSend for 1 MOCA nativeFee 0.000818658 ETH (~$1.261) + 1 MOCA $0.00433 + Base gas = ~$1.28; arrives minutes, daily limits reset 00:00 UTC; fallback CEX MOCA withdrawal to Moca Chain.",
+  "bridge_route_chain_to_eth": "Moca Chain -> Base/ETH via MocaNativeAdapter 0xF944e35f95E819E752f3cCB5Faf40957d311e8c5 quoteSend to Base EID 30184 peer 0x2B11834Ed1FeAEd4b4b3a86A6F571315E25A884D; live quote for 0.1 MOCA nativeFee 281.743 MOCA (~$1.220) paid in MOCA; fallback Stargate UI/LayerZero to Base then swap MOCA->ETH on Base DEX or CEX. No profit asset exists to repatriate (forged credential status has no market/exit).",
+  "private_mempool": "Moca Chain is a CometBFT/EVM L1 (~1s blocks) with no public Flashbots-style relay/private mempool; submit directly to Moca RPC (https://rpc.mocachain.org or https://moca.drpc.org) or own validator RPC; single atomic state write, zero transferable value to front-run/copy.",
+  "siblings": [
+    "Legacy UniversalVerifier 0xFc04E0911dfEf420fF9c6a1e70D7Be72eD5A387F: owner 0, 0 requests, no value",
+    "VerifierLib 0x0f972e8c3c3EfB8e6f80D8D52F81d8119F84105c: library only",
+    "State proxy 0xbaBF424Ed21BD1d36215D82915CC80B6efF066F8 -> 0x3013c289887a4e0f86C0BE7247706Ddfd10b3d18: no proof-status consumer/reward",
+    "PaymentsController 0x306ef5...,0x7d3Fb3...,0x01DaE5...: all zero fee totals, paused false, frozen 0; no proof-status check",
+    "MocaNativeAdapter 0xF944e35f95E819E752f3cCB5Faf40957d311e8c5 / MocaOFT Base 0x2B11834Ed1FeAEd4b4b3a86A6F571315E25A884D: bridge custody, unrelated to credential forgery",
+    "No other Moca UniversalVerifier deployment found; Moca proof-status AP/ all 410 verified contracts scanned, no value-bearing consumer"
+  ],
+  "blockers": [
+    "No on-chain value-bearing consumer: all 410 verified Moca Chain contracts scanned; only UniversalVerifier proxy/impl, legacy UV (no requests), and VerifierLib contain isProofVerified/getProofStatus/crossUploadStatus; no reward/vault/Points/Airdrop/relayer consumes proof status. Direct on-chain USD = $0.",
+    "No observable exit/market: forged credential status is non-transferable and has no DEX/order-book/marketplace; realizable value $0, below the $5 floor.",
+    "All 3 PaymentsController contracts have TOTAL_CLAIMED_VERIFICATION_FEES=0, TOTAL_PROTOCOL_FEES_UNCLAIMED=0, TOTAL_VOTING_FEES_UNCLAIMED=0; AIR docs state credential fees disabled (410) and verifier incentive endpoints retired (404).",
+    "Off-chain realization requires a third-party relying app to honor forged KYC/identity status: not permissionless, not verifiable read-only, and dominated by legal/regulatory risk. Secondary emitCrossChainEvent has zero VCCrossChainPackage events and no on-chain relayer consumer.",
+    "Attack gas is only $0.00000053 (122,756 gas * 1 gwei MOCA @$0.00433349), but min capital from ETH treasury ~$1.28 via Base MocaOFT LayerZero quote (0.000818658 ETH fee) recovers $0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified contract or future deployment consumes isProofVerified and pays rewards",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Scanned all 410 verified sources/bytecode patterns; no consumer/reward found; monitor new deployments; residual 1,037 unverified contracts not individually scanned"
+    },
+    {
+      "risk": "Smart contract: owner EOA 0x195A upgrades/fixes public crossUploadStatus",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No funds at risk; bug may be patched anytime; NO-GO regardless"
+    },
+    {
+      "risk": "Market/off-chain: relying app honors forged credential and pays rewards",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No observable on-chain/off-chain payout path; do not pursue identity fraud; legal risk dominates"
+    },
+    {
+      "risk": "Execution: Moca RPC rate-limit/403 or chain halt",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use alternate RPC moca.drpc.org/rpc.mocachain.org; gas dust $0.0000005; atomic tx"
+    },
+    {
+      "risk": "MEV/front-run/copycat",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No value transfer to steal; state write idempotent; direct RPC; single atomic tx"
+    },
+    {
+      "risk": "Bridge: LayerZero/Stargate delay, daily limits, fee ~$1.26 in and ~$1.22 out",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use already-held MOCA dust if available; fallback CEX/stargate UI; no profit so do not bridge"
+    },
+    {
+      "risk": "Regulatory/legal: forging KYC/identity verification status for gated services",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not use status; NO-GO; only audit reproduction; disclosure to Moca; jurisdiction/ToS review"
+    },
+    {
+      "risk": "Counterparty: Moca/AIR operator allowlists relying apps or ignores forged status",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No on-chain consumer; operator off-chain discretion eliminates any hypothesized realization"
+    },
+    {
+      "risk": "Token behavior: MOCA gas price/chain availability (1 gwei observed), MOCA price $0.00433349",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas cost is $0.0000005; no MOCA custody/value at risk except bridge fee"
+    },
+    {
+      "risk": "Time-accrual/loop: repeatable state writes accumulate no value",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Cumulative profit curve is $0 across all blocks/epochs; no staking/farm/epoch reward exists"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/CrossUpload.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/MocaFork.t.sol",
+    "evidence/calculations.json",
+    "evidence/consumer_scan_hits.json",
+    "evidence/consumer_scan_summary.json",
+    "evidence/external_quotes.json",
+    "evidence/fork_measurements.json",
+    "evidence/fork_test.log",
+    "evidence/live_state_pin.json",
+    "evidence/overlap_check.json",
+    "evidence/payments_controllers_pin.json",
+    "evidence/src/PaymentsController.sol",
+    "evidence/src/UniversalVerifier.sol",
+    "evidence/src/ZKPVerifierBase.sol",
+    "evidence/unverified.json",
+    "evidence/uv_logs.json",
+    "evidence/uv_transactions.json",
+    "evidence/verified_contracts_410.json",
+    "verdict.json"
+  ]
+}

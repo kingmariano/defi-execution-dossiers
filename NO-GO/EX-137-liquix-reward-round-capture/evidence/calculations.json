@@ -1,0 +1,105 @@
+{
+ "pin_for_fork": 536385081,
+ "pin_for_live_reads": 536392870,
+ "state_checked_at": "2026-12-24T20:51:39Z",
+ "linked_assets": {
+  "underlying": "WETH",
+  "chain": "Arbitrum One",
+  "chain_id": 42161
+ },
+ "required_state": {
+  "currentInfoIndex": 93,
+  "lastCalculateTime": 1791129908,
+  "blockTimestamp_fork": 1798143206,
+  "stale_by_seconds": 7013298,
+  "calculateInterval": 259200,
+  "bonusRate": 30000,
+  "offset": 100000
+ },
+ "reward_round_93": {
+  "weth_pool_wei": 223778787554896446,
+  "rt_weth_balance_wei": 1278579369099529,
+  "min_paid_fee_wei": 4,
+  "reward_amount_credited_wei": 1,
+  "topup_wei": 222500208185796913,
+  "profit_wei": 1278579369099529,
+  "profit_weth": 0.001278579369099529
+ },
+ "valuation": {
+  "chainlink_eth_usd": 1541.36144487,
+  "gross_usd_chainlink": 1.970752943736223,
+  "uniswap_v3_fee100_quote_usdc": 1970907,
+  "uniswap_v3_fee100_quote_usd": 1.970907,
+  "uniswap_v3_fee500_quote_usdc": 1969567,
+  "uniswap_v3_fee3000_quote_usdc": 1962210,
+  "note": "Quotes from Uniswap V3 QuoterV2 at live block 536392870 for 1,278,579,369,099,529 wei WETH -> USDC; fee100 best exit."
+ },
+ "all_in_costs": {
+  "l2_exploit_gas_600k_at_20082000wei_usd": 0.018572172321527605,
+  "l1_data_fee_buffer_usd": 0.01,
+  "eth_to_arbitrum_l1_deposit_gas_usd": 0.01810707606197904,
+  "arbitrum_to_eth_l1_claim_gas_usd": 0.01810707606197904,
+  "l2_bridge_mint_withdraw_gas_usd": 0.004643043080381901,
+  "total_costs_usd": 0.06942936752586758,
+  "net_after_all_in_usd": 1.9014776324741325,
+  "note": "Bridge round trip uses canonical Arbitrum Delayed Inbox depositEth and ArbSys.withdrawEth + L1 Outbox executeTransaction; L1 data fee buffer UNVERIFIED but non-decisive; 6.4-day challenge period on native exit."
+ },
+ "flashloan": {
+  "aave_v3": {
+   "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+   "asset": "WETH",
+   "aToken": "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8",
+   "premium_bps": 5,
+   "aToken_weth_liquidity_wei": 14853256590528008278427,
+   "borrow_amount_wei": 222500208185796917,
+   "premium_wei": 111250104092899,
+   "premium_usd": 0.1714766211865687,
+   "repayment_wei": 222611458289889816,
+   "net_profit_wei": 1167329265006630,
+   "net_profit_usd": 1.7992763225496544,
+   "fork_proven": true
+  },
+  "balancer_v2": {
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "weth_balance_wei": 107356680108790724737,
+   "fee_pct_raw": 0,
+   "fee_usd": 0.0,
+   "note": "Zero-fee flashloan available; not fork-tested separately because Aave path already fork-proven and zero-fee path equals own-capital gross."
+  },
+  "uniswap_v3_pool": {
+   "pool": "0xC6962004f452bE9203591991D15f6b388e09E8D0",
+   "weth_balance_wei": 10378126820047268312295,
+   "fee_bps": 5,
+   "note": "Alternative ERC20 flash swap at 0.05%."
+  }
+ },
+ "minimum_capital": {
+  "own_capital": {
+   "principal_weth": 0.2225002081857969,
+   "principal_usd": 342.9532423731357,
+   "gas_and_bridge_usd": 0.05942936752586547,
+   "total_usd": 343.0126717406616
+  },
+  "flashloan_route": {
+   "upfront_principal_usd": 0,
+   "upfront_gas_usd": 0.018572172321527605,
+   "note": "Aave route borrows 0.222500208185796917 WETH; fee 0.000111250104092899 WETH repaid from payout."
+  },
+  "budget_usd": 500,
+  "fits_budget": true
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 0,
+  "reason": "After payTradingFee advances round 93->94, RT WETH balance becomes 0 and round-94 current WETH=1 wei (sole fee reward); userLastClaimIndex set to 94; next capture requires 3-day interval and new fee funding. No repeat loop now."
+ },
+ "max_profit": {
+  "strategies_tested": {
+   "weth_choice_own_capital_usd": 1.9014776324741325,
+   "link_choice_wei": 60343304640714241,
+   "link_note": "LINK pool 60,343,304,640,714,245 wei/0.0603433 LINK (~$0.8), smaller than WETH.",
+   "other_tokens": "all pools either zero or RT balance dust / unsupported; claimReward only paid WETH (fork all-token balance log)."
+  },
+  "max_usd": 1.9
+ }
+}

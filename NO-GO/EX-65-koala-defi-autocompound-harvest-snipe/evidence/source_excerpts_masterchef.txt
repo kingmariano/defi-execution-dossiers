@@ -1,0 +1,133 @@
+Source: research/campaigns/remaining-defi-categories/waves/wave_13/work/koala-defi/src/bsc/bsc_masterchef__MasterChef.sol (deposit/payOrLockupPendingNalis)
+Deployed runtime keccak 0x9de38c0d898950de8565826220e81a4b3d36696f693928140f285be8d6d7cdfa
+    function deposit(uint256 _pid, uint256 _amount, address _referrer, bool _lyptusFee) public nonReentrant {
+        PoolInfo storage pool = poolInfo[_pid];
+        UserInfo storage user = userInfo[_pid][msg.sender];
+        
+        uint256 dynamicDepositFee = 0;
+        
+        // Dynamic deposit fee are only applied if deposit fee are set > 0
+        // dynamic fee type
+        if (_amount > 0 && _lyptusFee==true && pool.dynamicDepositFeeBP>0 && pool.depositFeeBP > 0) {
+            // A Type Fee : part of the fee is payed in LYPTUS token
+            
+            require(lyptusPriceMA7 > 0, "lyptus price not valid");
+            require(pool.lpPriceMA7 > 0, "lp price not valid");
+            require(lyptusDiscountFeeBP > 0, "lyptuDiscountFeeBP not valid");
+            
+            uint256 lyptusAmount = 0;
+            uint256 lyptusFee =  pool.dynamicDepositFeeBP.mul(lyptusDiscountFeeBP).div(10000);
+
+            uint256 amountMulByPrice = _amount.mul(pool.lpPriceMA7);
+            lyptusAmount = ((amountMulByPrice.mul(lyptusFee).div(10000)).mul(1e18)).div(lyptusPriceMA7);
+            lyptusAmount = lyptusAmount.div(1e18);
+            
+            emit BurnLyptus(msg.sender,BURN_ADDRESS, lyptusAmount);
+            
+            lyptus.transferFrom(msg.sender,BURN_ADDRESS,lyptusAmount);
+            dynamicDepositFee = 0;
+        }    
+        else if (_amount > 0 && _lyptusFee==false && pool.dynamicDepositFeeBP>0 && pool.depositFeeBP > 0) {
+            // B Type Fee : all fee is payed in deposit token
+
+            dynamicDepositFee = _amount.mul(pool.dynamicDepositFeeBP).div(10000);
+            // The part which is not payed in LYPTUS will serve for buyback and burn LYPTUS
+            uint256 buybackBurnDepFee = dynamicDepositFee.mul(lyptusDiscountFeeBP).div(10000);
+            pool.totalBuybackBurnDepFee = pool.totalBuybackBurnDepFee.add(buybackBurnDepFee);
+        }
+        
+        updatePool(_pid);
+        
+        if (_amount > 0 && address(nalisReferral) != address(0) && _referrer != address(0) && _referrer != BURN_ADDRESS && _referrer != msg.sender) {
+            nalisReferral.recordReferral(msg.sender, _referrer);
+        }
+        payOrLockupPendingNalis(_pid,false);
+        if (_amount > 0) {
+            pool.lpToken.safeTransferFrom(address(msg.sender), address(this), _amount);
+            if (address(pool.lpToken) == address(nalis)) {
+                uint256 burnTax = _amount.mul(nalis.burnRateTax()).div(10000);
+                _amount = _amount.sub(burnTax);
+            }
+            if (pool.depositFeeBP > 0) {
+                if (charityFeeBP > 0) {
+                    uint256 depositFee = _amount.mul(pool.depositFeeBP).div(10000);
+                    uint256 charityFee = depositFee.mul(charityFeeBP).div(10000);
+                    user.amount = user.amount.add(_amount).sub(depositFee).sub(dynamicDepositFee);
+                    pool.lpToken.safeTransfer(feeAddress, depositFee.sub(charityFee).add(dynamicDepositFee));
+                    pool.lpToken.safeTransfer(charityAddress, charityFee);
+                } else {
+                    uint256 depositFee = _amount.mul(pool.depositFeeBP).div(10000);
+                    user.amount = user.amount.add(_amount).sub(depositFee).sub(dynamicDepositFee);
+                    pool.lpToken.safeTransfer(feeAddress, depositFee.add(dynamicDepositFee));
+                }  
+            } else {
+                user.amount = user.amount.add(_amount);
+            }
+        }
+        user.rewardDebt = user.amount.mul(pool.accNalisPerShare).div(1e12);
+        emit Deposit(msg.sender, _pid, _amount);
+    }
+
+    // Withdraw LP tokens from MasterChef.
+    function withdraw(uint256 _pid, uint256 _amount) public nonReentrant {
+        PoolInfo storage pool = poolInfo[_pid];
+        UserInfo storage user = userInfo[_pid][msg.sender];
+        require(user.amount >= _amount, "withdraw: not good");
+        updatePool(_pid);
+        payOrLockupPendingNalis(_pid,true);
+        if (_amount > 0) {
+            user.amount = user.amount.sub(_amount);
+            pool.lpToken.safeTransfer(address(msg.sender), _amount);
+        }
+        user.rewardDebt = user.amount.mul(pool.accNalisPerShare).div(1e12);
+        emit Withdraw(msg.sender, _pid, _amount);
+    }
+
+    // Withdraw without caring about rewards. EMERGENCY ONLY.
+    function emergencyWithdraw(uint256 _pid) public nonReentrant {
+        PoolInfo storage pool = poolInfo[_pid];
+        UserInfo storage user = userInfo[_pid][msg.sender];
+        uint256 amount = user.amount;
+        user.amount = 0;
+        user.rewardDebt = 0;
+        user.rewardLockedUp = 0;
+        user.nextHarvestUntil = 0;
+        user.noWithdrawalFeeAfter = 0;
+        pool.lpToken.safeTransfer(address(msg.sender), amount);
+        emit EmergencyWithdraw(msg.sender, _pid, amount);
+    }
+
+    // Pay or lockup pending NALISs.
+    function payOrLockupPendingNalis(uint256 _pid, bool _isWithdrawal) internal {
+        PoolInfo storage pool = poolInfo[_pid];
+        UserInfo storage user = userInfo[_pid][msg.sender];
+
+        if (user.nextHarvestUntil == 0) {
+            user.nextHarvestUntil = block.timestamp.add(pool.harvestInterval);
+        }
+        
+        if (user.noWithdrawalFeeAfter == 0) {
+            user.noWithdrawalFeeAfter = block.timestamp.add(pool.withdrawalFeeInterval);
+        }        
+
+        // pending reward for user
+        uint256 pending = user.amount.mul(pool.accNalisPerShare).div(1e12).sub(user.rewardDebt);
+        
+        if (_isWithdrawal) {
+             // if user withdrawal before the interval, user get X% less of pending reward               
+            if (noWithdrawFee(_pid, msg.sender)==false) {
+                uint256 withdrawalfeeamount = pending.mul(pool.withdrawalFeeBP).div(10000);
+                pending = pending.sub(withdrawalfeeamount);
+                // tax on withdrawal is send to the burn address
+                safeNalisTransfer(BURN_ADDRESS, withdrawalfeeamount);     
+            }
+            // reset timer at each withdrawal
+            user.noWithdrawalFeeAfter = block.timestamp.add(pool.withdrawalFeeInterval);                
+        }
+        
+        if (canHarvest(_pid, msg.sender)) {
+            if (pending > 0 || user.rewardLockedUp > 0) {
+                uint256 totalRewards = pending.add(user.rewardLockedUp);
+
+                // reset lockup
+                totalLockedUpRewards = totalLockedUpRewards.sub(user.rewardLockedUp);

@@ -1,0 +1,109 @@
+{
+  "ex_id": "EX-249",
+  "protocol": "Arable Protocol",
+  "chain": "Avalanche C-Chain (43114)",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 104428387,
+  "state_checked_at": "2026-12-30T05:40:48Z",
+  "min_capital_usd": 448.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none: atomic flashloan impossible - 14-day TokenLocker lock (1,209,600s) blocks repayment (at W=88 reward sale 18.58 WAVAX vs 88.044 WAVAX owed incl 5 bps; combined W=80.51 sale 36.5 WAVAX vs 80.51 principal); Aave V3 Avalanche Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD getConfiguration(PGL0/PGL2/ACRE/AFT)=0 unlisted; no Morpho/Euler market; own capital ~$448 via Across+Paraswap required",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 8.68,
+  "max_profit_usd": 8.88,
+  "maturity_days": 14.0,
+  "maturity_date": "2027-01-13T05:40:48Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Avalanche SpokePool 0xFE9D541c92E4e90437C7152A00244886dE37a658: 448 USDC quote relayFeeTotal 66,164 units ($0.066164), output 447.933836 USDC, ~3s, isAmountTooLow=false; Avalanche Paraswap/Velora 447.133836 USDC -> 80.50782374844203 WAVAX; 0.8 USDC -> 0.144097 WAVAX unwrapped to AVAX for gas; pool depths Pharaoh $2.07M, Uniswap V3 $964k; fallbacks CCTP/Stargate/LiFi/Mayan/CEX",
+  "bridge_route_chain_to_eth": "Paraswap 82.6676 WAVAX -> 458.83986 USDC; Across V3 Avalanche SpokePool 0xFE9D... -> Ethereum SpokePool 0x5c7B...: quote relayFeeTotal ~1,283,730 units ($1.28373), output ~457.5561 USDC, ~7s, isAmountTooLow=false; fallbacks CCTP/Stargate/LiFi/Layerswap/CEX; net after ETH L1 gas $0.02 and 14-day 5% opportunity cost $0.85918 = $8.68 (range $8.68-$9.83 across quote snapshots)",
+  "private_mempool": "Avalanche C-Chain has no canonical Flashbots Protect/MEV Blocker; validator gossip only. Use trusted/private RPC, own node, or validator-direct/relay endpoint (bloXroute Protect Avalanche availability UNVERIFIED); submit single atomic ArableJit attack tx via forge script --broadcast --rpc-url $PRIVATE_RPC_URL; minReward/minRelease guards revert entire tx if diluted/front-run (loss gas ~$0.25); never split deposit and release() into public txs.",
+  "siblings": [
+    "Pool0 Pangolin ACRE/WAVAX 0x64694FC8dFCA286bF1A15b0903FAC98217dC3AD7 / Farming pid0 alloc 165: reserves 45,068,657.478 ACRE + 8.414047 WAVAX, reward 13,170,138.567 ACRE, fork single-pool +1.52358 WAVAX on 88 WAVAX; LIVE included in combined strategy",
+    "Pool2 Pangolin ACRE/USDT.e 0xB448A6772648DA6d16Ab0167484242e07AbF644E / Farming pid2 alloc 180: reserves 22,447,459.296 ACRE + 24.676129 USDT.e, reward 14,367,423.892 ACRE; half-pool standalone +1.1868 WAVAX on 12.805 WAVAX capital (positive sibling); LIVE included in combined strategy (dossier omitted it)",
+    "Pool1 AFT 0xe76a54d67259970A6956ff7ae0Dd79B1B3655cb3 / Farming pid1 alloc 748: 5,000 AFT staked; total 25,000 (20,000 at deployer 0x16A522067b5D88a803dD43F64deA23D28a5d3CC9); Pangolin/TraderJoe getPair(AFT,WAVAX/USDC/USDT/USDT.e)=0, DexScreener no pairs, GeckoTerminal 404 -> unacquirable, 59.70M ACRE reward unreachable",
+    "DStaking2 0x2B49D8320a98f0e44415455e462701c6ed79CBeC / StakingRoot 0xfBBd365BCb6eC0485036F3223717927d99EEDFAf: 362,931.759 ACRE allocated, 5s lock, 10% commission; fork +0.0506046914 WAVAX on 1 WAVAX gross (~$0.28; net ~$0.16 after gas); one-shot optional add-on",
+    "Duplicates/overlap: pocs/INDEX.csv 416 rows and prior EX-01..EX-223 reports contain only EX-249 for Arable/ACRE; grep of ArableVesting/Farming/ACRE addresses hits no other dossier/report; no duplicate GO"
+  ],
+  "blockers": [
+    "Maturity gate: both pool0 and pool2 LP principals locked 14 days (TokenLocker lockupDuration=1,209,600s, no admin early release); maturity 2027-01-13T05:40:48Z from state pin 2026-12-30T05:40:48Z (if executed later add elapsed time).",
+    "Quote variance: latest live fee snapshot net $8.68; earlier snapshot $9.83; net stays >$5 but depends on AVAX price/DEX slippage/bridge fees ($0.07-$1.28 observed).",
+    "14-day price risk: $448 locked principal; ACRE->0 at constant AVAX gives ~$371 survival vs ~$447 principal (loss ~$76); AVAX drawdown adds mark-to-market loss; 5% APY opportunity cost $0.859 deducted.",
+    "Counterparty/admin: Arable deployer/ProxyAdmin controls Vesting/Farming/proxies and can pause/upgrade/change alloc/emissions during lock; ACRE ownership is renounced so blacklist cannot change (fixes dossier caveat).",
+    "UNVERIFIED: Avalanche private mempool/bloXroute Protect availability; live bridge/DEX quotes move; AFT market absence checked via Pangolin/TraderJoe factories + DexScreener/GeckoTerminal/Routescan, not exhaustive all-DEX scan."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (Vesting/Farming/TokenLocker proxy upgrade, pause, or accounting bug)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight checks paused=false/code/balances/release math; dry-run and 6/6 fork tests; abort conditions; atomic minReward guard"
+    },
+    {
+      "risk": "Market (AVAX/WAVAX 14-day price move; ACRE collapse/impermanent loss)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Small 80.5 WAVAX size; exit immediately at unlock; optional AVAX hedge; worst-case quantified ~$76 if ACRE->0 at constant AVAX"
+    },
+    {
+      "risk": "Execution (RPC/nonce revert, gas token shortfall, swap/bridge failure)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run run.sh; 0.144 AVAX gas buffer; minReward/minRelease guards; fallback RPC/DEX/bridge; retry exit after lock"
+    },
+    {
+      "risk": "MEV/front-running (public mempool copycat dilution, front-run release/claim)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Single atomic tx with minReward guard reverts on dilution (loss gas only); trusted/private RPC or own node; never split bare release; 14-day lock blocks flashloan copycats"
+    },
+    {
+      "risk": "Bridge (Across relayer contract/delay, USDC liquidity, fee variance $0.07-$1.28)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes both ways isAmountTooLow=false, min $5; fallbacks CCTP/Stargate/LiFi/Layerswap/CEX; modest $448 size"
+    },
+    {
+      "risk": "Regulatory/legal (permissionless extraction from prior stakers; jurisdiction/sanctions)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only analysis; user must obtain legal advice and decide; not executed by agent"
+    },
+    {
+      "risk": "Counterparty/admin (Arable deployer/ProxyAdmin pause/upgrade/alloc changes; ACRE owner renounced)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live owner state checked; ACRE owner=0 renounced; preflight state guards; monitor during lock"
+    },
+    {
+      "risk": "Token behavior (ACRE shallow exit ~$144 total liquidity, USDT.e freeze, standard ERC20 verified)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live reserves/quotes; cap size 80.5 WAVAX; sell split through pool0/pool2; USDT via deep TraderJoe pair"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ArableJitScript.s.sol",
+    "broadcast/src/ArableJit.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/avax_live_state.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_ArableFresh.t.sol",
+    "evidence/fork_arable_fresh.log",
+    "evidence/funding_plan_quotes.json",
+    "evidence/reconciliation.json",
+    "evidence/source_excerpts.md",
+    "verdict.json"
+  ]
+}

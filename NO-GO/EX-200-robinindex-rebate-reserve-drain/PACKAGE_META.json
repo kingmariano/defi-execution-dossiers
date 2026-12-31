@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-200",
+  "protocol": "RobinIndex",
+  "chain": "Robinhood Chain (chain id 4663)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.0068,
+  "max_profit_usd": 0.001,
+  "min_capital_usd": 0.1098,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: maximum gross extraction $0.103438 (fork proof profitUsdSigned 103,437,946,841,044,576; leftover MSFT 222,135,198,852,313 raw sells for 103,023 raw USDG = $0.103023) is ~48x below $5 minimum-profit threshold even before gas; vault NAV $0.1296006",
+    "Live gas kills or exceeds profit: atomic helper 3,310,823 gas × 20,020,000 wei = 0.0000662 ETH = $0.10192 at ETH $1537.62; best prepared attacker net +$0.0010, fresh attacker buying NVDA dust and selling MSFT net -$0.0068; EOA own-capital/swap path 3,792,897 gas = $0.11676, net -$0.0784; dossier 0.6-0.9M gas / +$0.05-0.08 net is wrong because targetWeightOf loops 27 assets (~0.9M first mint, ~0.25M warm)",
+    "Flashloan feasible and zero fee via Uniswap v4 PoolManager (borrow 27,832,886,614,366,085 raw MSFT, repaid same unlock, PM balance 917,825,053,273,604,435,094 unchanged, vault MSFT 278,051,190,384,815 -> 0) but does not overcome economics; min capital $0.102 prepared / $0.1098 fresh (gas + dust + swaps), under $500",
+    "One-shot non-loopable: after run vault MSFT = 0, NAV ~$0.0001 (NVDA dust), rebateReserve decremented by ~$0.1295; no repeat; cooldown 900s bypassed atomically by fresh Redeemer",
+    "ETH treasury repatriation uneconomic: Across minDeposit 0.000325 ETH (~$0.50) and 0.0002 ETH quote fails Sent amount is too low relative to fees; canonical withdrawal ~7-day challenge + L1 claim gas; profit dust must remain on Robinhood Chain",
+    "Dossier state changed: NAV $0.128588 at block 145312334 -> $0.1296006 at block 145890649 due MSFT price 462.462 -> 466.103; profit $0.102572 -> $0.103438; reserve invariant still live (8.09x NAV)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

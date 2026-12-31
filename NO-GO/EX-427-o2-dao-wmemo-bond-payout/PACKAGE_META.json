@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-427",
+  "protocol": "O2 DAO",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.35,
+  "max_profit_usd": 0.38,
+  "min_capital_usd": 0.14,
+  "loops": 0,
+  "maturity_days": 5.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: hard cap TreasuryV2.excessReserves=851,710 raw OTWO -> max clean payout 851,708 raw OTWO (payoutFor(212928)=851,712 reverts over cap); fresh fork gross 0.091467683600326582 AVAX = $0.5149, net after 25 gwei gas $0.3529 (at 20.35 gwei $0.3830), below $5 threshold; break-even gas 79.47 gwei",
+    "Decisive: ETH->AVAX funding via LI.FI/LayerSwap costs $0.436 on 0.01 ETH (fees $0.098 + L1 gas $0.338), exceeding entire gross $0.515 and net $0.353; AVAX->ETH direct quote 404 UNVERIFIED; all-in from ETH treasury negative",
+    "5-day vesting lock (432,000s) and single-use excess drain; not loopable; no other bond/Distributor can replenish excess; atomic flashloan impossible (zero wMEMO/OTWO lender liquidity + 5-day lock)",
+    "What flips verdict: excessReserves rises to >=~17M raw OTWO (~$5/price*4) while 0x350c remains 4x mis-scaled, or a new sibling bond with same mis-scale and >$5 cap, plus gas <=79 gwei and cheap ETH<->AVAX route"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

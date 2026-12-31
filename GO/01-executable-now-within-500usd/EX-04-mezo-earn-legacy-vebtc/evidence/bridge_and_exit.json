@@ -1,0 +1,65 @@
+{
+  "mezo_bridge_precompile": {
+    "address": "0x7b7c000000000000000000000000000000000012",
+    "sourceBTCToken": "0x18084fbA666a33d37592fA2633fD49a74DD93a88",
+    "minBridgeOutBTC": 200000000000000,
+    "minBridgeOutBitcoinChain": 9027000000000000,
+    "outflowLimitBTC": 4000000000000000000,
+    "outflowCapacityBTC": 3974104000000000000,
+    "chains": "[0, 1]",
+    "sequenceTip": 36003
+  },
+  "ethereum_mezo_bridge": {
+    "proxy": "0xF6680EA3b480cA2b72D96ea13cCAF2cFd8e6908c",
+    "impl": "0x58d28da13cb18d1560d3eb0f992d58a1d773a625",
+    "impl_size": 22569,
+    "impl_keccak": "0x8dc1827b6641e178fe9127739e56e94d068da3cde91ce13be8858bf18f318099",
+    "minTBTCAmount": 100000000000000,
+    "btcDepositInitializationDisabled": true,
+    "withdrawalFee_bps": 0,
+    "flatWithdrawalFees_tBTC": 27000000000000,
+    "tbtcToken": "0x18084fbA666a33d37592fA2633fD49a74DD93a88",
+    "tbtcVault": "0x9C070027cdC9dc8F82416B2e5314E11DFb4FE3CD",
+    "owner": "0x98D8899c3030741925BE630C710A98B57F397C7a",
+    "attestationThreshold": 7,
+    "bridgeValidatorsCount": 10,
+    "sequence": 36003,
+    "tbtc_balance": 83754421148119963196
+  },
+  "tbtc_curve_2btc": {
+    "pool": "0xB7ECB2AA52AA64a717180E030241bC75Cd946726",
+    "coins": {
+      "0": "WBTC 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+      "1": "tBTC 0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+    },
+    "fee": 1000000,
+    "balances": [
+      "4402097569",
+      "89553078601804500064"
+    ],
+    "quotes": {
+      "tbtc_to_wbtc_0.0009": "89730 [8.973e4]",
+      "tbtc_wbtc_1e18": "99691122 [9.969e7]"
+    }
+  },
+  "docs_checked": {
+    "bridges": "https://mezo.org/docs/users/mainnet/bridges",
+    "contracts_reference": "https://mezo.org/docs/users/resources/contracts-reference",
+    "mezo_bridge_overview": "https://mezo.org/docs/developers/bridge/mezo-bridge"
+  },
+  "route_eth_to_mezo_gas": {
+    "path": "ETH --(Uniswap V3 WBTC/WETH 0.05% pool 0x4585fe77225b41b697c938b018e2ac67ac5a20c0)--> WBTC --(Curve 2BTC 0xB7ECB2AA... WBTC->tBTC)--> tBTC --(approve + MezoBridge 0xF6680EA3... bridgeTBTC(amount,recipient))--> BTC on Mezo",
+    "minimum_tbtc": "0.0001 tBTC (100000000000000 wei) from MezoBridge.minTBTCAmount() at pin",
+    "min_check": "btcDepositInitializationDisabled()=true only disables native BTC deposit init, not bridgeTBTC",
+    "time": "minutes for tBTC deposit; 30-60 min total including swap/bridge",
+    "fallback": "CEX/buy tBTC then bridgeTBTC (or any existing Mezo BTC gas balance); native BTC deposit-in is closed since 2026-10-13"
+  },
+  "route_mezo_to_eth": {
+    "path": "BTC on Mezo --(approve AssetsBridge.precompile 0x7b7c...0012; bridgeOut(BTC,amount,0,abi.encode(ethRecipient)))--> attestation 7/10 validators --(MezoBridge 0xF6680EA3... releases tBTC on Ethereum minus flat fee)--> tBTC --(Curve 2BTC tBTC->WBTC)--> WBTC --(Uniswap V3 WBTC/WETH 0.05%)--> WETH -> ETH",
+    "minimum_btc": "0.0002 BTC (200000000000000 wei) from getMinBridgeOutAmount(BTC)",
+    "outflow_capacity": "3.974104 BTC at pin > 0.00096 BTC",
+    "flat_fee": "0.000027 tBTC (27000000000000 wei) from flatWithdrawalFees(tBTC); percent fee 0 bps; docs quote ~$3 flat for USD tokens; BTC flat fee live is 0.000027 tBTC (~$1.21)",
+    "time": "30-60 minutes attestation + release",
+    "fallback": "Bitcoin L1 minimum 0.01 BTC not met by 0.00096 BTC; alternative hold tBTC or swap via Curve crvUSD/tBTC 0xf1F4... then crvUSD/USDC; if bridge paused, wait/retry"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-75",
+  "protocol": "Peeps",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.4850098738043649,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.4858523810223649,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Dossier mispriced A913 by ~600x: 0xA913 is an 18-dec Global Dollar/USDG symbol clone with top-pool price $0.000123 (FDV $123,112; total pool reserve ~$5.06; V3 A913/WETH pool liquidity()=0; V4 A913/USDG6 pool ~$2.10 reserve), while canonical USDG is 6-dec 0x5fc5360D... at ~$1.00026 with $8.04M pool; fee router does not hold canonical USDG6 (balance=0).",
+    "Net now negative at current state: 0.5e18 A913 claimable (fork PASS at block 143752595 and 143000000) is worth at most $0.000843 at stale V3 spot $0.001685 (or $0.000062 at top-pool $0.000123) vs creation fee $0.369858 + core gas $0.098964 = $0.468822 (core net -$0.467979); all-in incl helper deploy $0.008883 + L1 funding gas $0.008148 = $0.485852 -> expected net now -$0.485010.",
+    "No repatriation path for profit asset: Across rejects A913 (Unsupported token on given origin chain); V3 pool zero liquidity; V4 reserve $2.10; 0.5 A913 below canonical Across minDeposit 0.500120 USDG even if swapped; proceeds stranded.",
+    "One-shot non-loopable: after notifyFees, reserved(A913)=3e18 and free=0; second notify is no-op (fork-proven); only free A913=3e18 exists (WETH/FS901 fully reserved; canonical USDG6=0; ETH=0).",
+    "Dossier codehash metadata mismatch: stated f16b79cd... does not equal cast keccak(eth_getCode)=0x905ae1... (same 8,563-byte runtime at blocks 143000000/143614000/143752595); source-bytecode compile equivalence UNVERIFIED although fork behavior matches recovered source.",
+    "Sibling D6B9 DividendDistributor verified non-positive: all 11 configured tokens pendingWeth=pendingMeme=0 and its 0.0003399 WETH equals existing holders' withdrawable WETH; no past-dividend theft via syncShare; 0xeE1A empty; no cross-chain Peeps.",
+    "Flip: A913 would need real $1 redemption or DEX depth for >=3-4 tokens, OR fee router free canonical USDG6/WETH value >= ~$2.9 (1/6 share >= ~$0.48), OR creation fee cut below 1/6 free value; none present now."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

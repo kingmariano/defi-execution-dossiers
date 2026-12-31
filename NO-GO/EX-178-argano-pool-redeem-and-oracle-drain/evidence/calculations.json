@@ -1,0 +1,64 @@
+{
+ "pin": 99629000,
+ "prices": {
+  "ETH": 1562.02,
+  "POL": 0.05703033635,
+  "USDT": 0.9993,
+  "WBTC": 49002.8193545
+ },
+ "profit_raw": {
+  "bugA_usdt": 343352,
+  "bugB_usdt": 332671,
+  "bugB_wbtc_sats": 1026
+ },
+ "gross_profit": {
+  "USDT": 0.676023,
+  "WBTC": 1.026e-05,
+  "usd": 1.17831871047717
+ },
+ "gas": {
+  "units": 8250000,
+  "gas_price_wei": 280000000000,
+  "pol": 2.31,
+  "usd": 0.13174007696850001
+ },
+ "funding": {
+  "route": "Relay 0.0002 ETH -> 4.940989866625717386 POL",
+  "eth_cost_usd": 0.312404,
+  "source_gas_usd": 0.009176,
+  "pol_received": 4.940989866625717,
+  "pol_value_usd": 0.2817863139956063,
+  "total_cost_usd": 0.32158000000000003,
+  "loss_usd": 0.03979368600439376
+ },
+ "token_acquisition_pol": 2.21,
+ "leftover_pol": 0.420989866625717,
+ "leftover_usdt_raw": 23725,
+ "final_usdt_raw": 1315426,
+ "exit": {
+  "swap_wbtc_to_usdt_raw": 612666,
+  "exit_route": "QuickSwap WBTC->USDT, consolidate, LiFi USDT->ETH",
+  "lifi_reference_quote": "1,323,500 raw USDT -> 0.000824198434433059 ETH",
+  "est_eth": 0.0008191704192010132,
+  "est_usd": 1.2795605782003667
+ },
+ "net_usd": 0.9579805782003668,
+ "max_usd": 0.9579805782003668,
+ "min_capital": {
+  "onchain_working_capital_usd": 0.24430058993416,
+  "eth_ticket_total_usd": 0.32158000000000003
+ },
+ "dossier_reconciliation": {
+  "dossier_pin": 99577324,
+  "fresh_pin": 99629000,
+  "dossier_claim": "gross ~$1.158, net ~$1.04 after gas only; Bug A profit 343,351 raw at dossier pin",
+  "fresh_values": "gross $1.17832 (USDT 0.676023*$0.9993 + WBTC 0.00001026*$49,002.82); Bug A profit 343,352 raw due fresh P=999,400 vs dossier 998,900; BugB USDT 332,671 raw and WBTC 1,026 sats unchanged; all-in net $0.958 after gas+bridge+exit",
+  "differences": [
+   "Dossier line 48/87 reported BugA profit 343,351 raw / pool end 1,398 at pin 99577324; fresh pin gives claim 343,353 and profit 343,352 (higher USDT oracle P 999,400 vs 998,900).",
+   "Dossier line 5 timestamp 1798071553 differs from live block 99577324 header timestamp 1798071514 (39 s).",
+   "Dossier net ~$1.04 omitted cross-chain funding/exit fixed fees (~$0.06) and consolidation swap costs; all-in net is ~$0.96.",
+   "Dossier gross ~$1.158 used lower WBTC price ~$46,980; fresh WBTC $49,002.82 raises gross to $1.178."
+  ]
+ },
+ "flashloan_determination": "impossible atomically (1-block collect delay + two 601s oracle windows); unnecessary because capital is dust ($0.1245 tokens + $0.132 gas); fee if feasible <$0.001"
+}

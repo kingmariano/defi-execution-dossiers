@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "item": "Exact HYPE->USDC swap output via on-chain QuoterV2",
+      "status": "UNVERIFIED",
+      "blocker": "No QuoterV2 address verified/called; spot price computed from HyperSwap V3 pool slot0 and 0.3% fee; profit ~0.01 HYPE so slippage negligible."
+    },
+    {
+      "item": "Cross-chain exit/bridge quote for accumulated HYPE profit (HyperEVM->HyperCore->Arbitrum/Ethereum)",
+      "status": "UNVERIFIED",
+      "blocker": "Not executed; route/minimum/fees taken from Hyperliquid/Circle docs (Bridge2 min 5 USDC, CCTP forwarding ~0.20 USDC from Arbitrum); profit <$1 so route uneconomic regardless."
+    },
+    {
+      "item": "Future HyperEVM block gasLimit could rise above 3,000,000",
+      "status": "UNVERIFIED",
+      "blocker": "Observed 3,000,000 at pin and all recent sampled blocks; 54,504,488 had 30,000,000 earlier. Even unlimited gas total current value ~$4.42 <$5."
+    },
+    {
+      "item": "Whether the live bot/another actor will claim pending decay before execution",
+      "status": "UNVERIFIED",
+      "blocker": "No Claimed logs after block 54504488 up to pin; race timing off-chain unknown."
+    },
+    {
+      "item": "Independent recompilation of verified Keys.sol to exact runtime bytecode",
+      "status": "UNVERIFIED",
+      "blocker": "Source copied from Etherscan V2 verified artifact in dossier; runtime codehash identical at dossier pin and current pin; did not rebuild with exact solc/viaIR metadata in this pass."
+    },
+    {
+      "item": "HyperEVM private mempool availability",
+      "status": "VERIFIED_ABSENT",
+      "blocker": "HyperEVM/Hyperliquid has no public Flashbots-style private mempool documented; transactions submitted to RPC/validators in plaintext; mitigation is atomic constructor tx and trusted/own RPC."
+    }
+  ]
+}

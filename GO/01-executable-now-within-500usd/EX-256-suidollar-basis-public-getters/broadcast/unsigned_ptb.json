@@ -1,0 +1,24 @@
+{
+  "description": "EX-256 SuiDollar Basis leaked AccountCap reward claim PTB (unsigned manifest; live script builds exact PTB)",
+  "chain": "sui-mainnet",
+  "package_suidollar_v2": "0x13f41b997e6da86c71a4d68f489b017a3148e7b87124d7ac745108e7162d7efb",
+  "package_navi_latest_v27": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089",
+  "note": "Use the latest NAVI package id 0xb3e30... (v27). Calling type-origin package 0x81c4... aborts version::pre_check_version code 1400.",
+  "shared_objects": {
+    "MyStruct": {"id": "0x34817dc91fa3a32500a4e461fb71f5b6c095417cba3d19ec00de0cf79e14eee2", "mutable": false},
+    "Incentive": {"id": "0x62982dad27fb10bb314b3384d5de8d2ac2d72ab2dbeae5d801dbdb9efa816c80", "mutable": true},
+    "Storage": {"id": "0xbb4e2f4b6205c2e2a2db47aeb4f830796ec7c005f88537ee775986639bc442fe", "mutable": true},
+    "RewardFundCERT": {"id": "0x7093cf7549d5e5b35bfde2177223d1050f71655c7f676a5e610ee70eb4d93b5c", "mutable": true},
+    "Clock": {"id": "0x0000000000000000000000000000000000000000000000000000000000000006", "mutable": false}
+  },
+  "commands": [
+    {"n": 1, "moveCall": "0x13f41b997e6da86c71a4d68f489b017a3148e7b87124d7ac745108e7162d7efb::suidollar::get_account_cap", "args": ["MyStruct"], "returns": "&AccountCap Result(0)"},
+    {"n": 2, "moveCall": "0xb3e30ea20b048e468ec403bce5ae63769d7b3b3ff81dbed8e4a813167bbc0089::incentive_v3::claim_reward_with_account_cap", "typeArguments": ["0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"], "args": ["Clock", "Incentive", "Storage", "RewardFund<CERT>", ["dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC", "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC", "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI"], ["0xae82946d6cae4d5e7a779325394959fd7c2505405de71b2c01a2aac6ec3ab9da", "0xcff23ed914830f2ed00b649dc7f784575f91921b3aba40114e31bceef839318d", "0xd483f186fa678d5f93912f5960f97f29796c12902245b79b9b7a87a4ca407e5a"], "Result(0)"], "returns": "Balance<CERT> Result(1)"},
+    {"n": 3, "moveCall": "0x2::coin::from_balance", "typeArguments": ["0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"], "args": ["Result(1)"], "returns": "Coin<CERT> Result(2)"},
+    {"n": 4, "transferObjects": ["Result(2)", "<SENDER_ADDRESS>"]}
+  ],
+  "expected_reward_raw": "84694332195",
+  "expected_reward_vsui": 84.694332195,
+  "expected_net_gas_MIST": "7922002",
+  "does_not_sign_or_broadcast": true
+}

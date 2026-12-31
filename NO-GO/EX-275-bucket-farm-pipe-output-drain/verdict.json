@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-275",
+  "protocol": "Bucket Farm / BucketProtocol V1 (Pond pipe-output drain)",
+  "chain": "Sui",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 361449745,
+  "state_checked_at": "2026-12-30T03:45:18Z",
+  "min_capital_usd": 0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none applicable/needed: attack is a zero-principal PTB (gas only); flash borrow of vSUI/SUI cannot bypass buck::assert_valid_package_version abort 99; buck v28 flash_borrow itself requires package_version 8 and still cannot call old Pond v22/v24; current path impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "No value transfer needed now (NO-GO, $0). Re-arm only: official Sui Bridge ETH/WETH Ethereum->Sui (exact Ethereum contract UNVERIFIED); fallback Wormhole Portal TokenBridge Ethereum 0x3ee18B2214AFF97000D974cf647E7C347E8fa585 -> Sui Token Bridge package 0x26efee2b51c911237888e5dc6702868abca3c7ac12c53f76ef8eba0697695e3d (fee/time UNVERIFIED); or CCTP V2 USDC -> Cetus USDC/SUI 0x51e883ba7b0b566a26cbc8a94cd33eb0abd418a77cc1e60ad22fd9b1f29cd2ab for SUI gas; CEX fallback",
+  "bridge_route_chain_to_eth": "No proceeds now ($0). Re-arm only: swap vSUI->SUI on Cetus vSUI/SUI 0.01% pool 0x6c545e78638c8c1db7a48b282bb8ca79da107993fcb185f75cedc1f5adb2f535 (FDV/liquidity ~$19.65M, price $0.585), swap SUI->USDC on Cetus 0x51e883... (~$518K TVL), then Sui Bridge/Wormhole Portal/CCTP V2 or CEX to Ethereum (live fee/time UNVERIFIED)",
+  "private_mempool": "Sui has no public pending-tx mempool or Flashbots-style bundle relay; submit via trusted/own fullnode/validator; current path blocked anyway; on future re-arm use fresh ephemeral key, atomic PTB where possible, do not pre-announce package/objects",
+  "siblings": [
+    "Bucket<vSUI> 0xf8cdc2b3f4a7129f784c280f1025fd874764380d81b6a6f3709dfb63e84d9d90: collateral_vault 1,295.780874831 vSUI (~$757.87 at $0.584873); BLOCKED abort 99; realizable $0",
+    "Other Bucket<T> collateral vaults with admin-created Pipe<T,PondType>: all equally blocked by BucketProtocol.version=8 vs Pond-linked package_version 7; not individually enumerated",
+    "PointCenter<DROP> 0xc60fb413...: 33 DegenPools with total_stake SUI 1,367,250.74, HASUI 3,025,909.20, stSUI 873,686.04, TYPUS 904,003.83, USDC 15,939.04 etc.; flow_rate=0, claimable=false; policy change 2026-12-28 removed SUI witness rule so stake works, but no value-extraction path",
+    "Pond SCALLOP v15 0x94f42ba0cea3c5fd80dd997a9a2be86c3d7afffb9a3641587738b33a61a4391c links buck v22 (pkg_version 7); Pond NAVI/NAVI_UNI v23 0x305dff5dc30b066ae01ede65508b4531dc9d42ced211ab6f42f858b90aeb2e4e links buck v24 (pkg_version 7); NO Pond package links buck v28 (full 15/23/23/28 version scans)",
+    "BucketProtocol v28 0xeb1e424a...: normal liquidation/redeem/flash_borrow works for v28 package; create_pipe/update_protocol_version/add_test_version/remove_test_version all AdminCap-gated; no permissionless re-arm",
+    "Bucket<vSUI> historical exploit 2026-10-14 drained 15,000 vSUI (tx FSEazak... + Gq59k... SUCCESS; current mark $8,773.10); duplicate check: only EX-275 in pocs/INDEX.csv, no EX-01..EX-223 overlap"
+  ],
+  "blockers": [
+    "Live package-version gate: BucketProtocol.version='8' at fresh checkpoint 361449745 (and 361452274); all existing Pond packages link buck v22/v24 whose package_version=7; exact historical PTB pond::deposit_to_center<ATTACK,vSUI>(1,295,780,874,831) simulates to FailedTransaction MoveAbort code 99 in 0x0b6ba988...::buck::assert_valid_package_version (instruction 45)",
+    "No Pond package linked to buck v28 exists: full scans show SCALLOP 15 versions latest v15 -> buck v22; NAVI 23 latest v23 -> buck v24; NAVI_UNI 23 latest v23 -> buck v24; max buck linkage 24",
+    "Re-arm is privileged/admin-only: requires publishing a Pond package linked to buck v28 (package_version 8) or BucketProtocol admin (buck AdminCap) calling update_protocol_version/remove_test_version/add_test_version to 7; create_pipe also requires AdminCap; no unprivileged path",
+    "PointCenter<DROP> remains claimable=false; 2026-12-28 admin tx 98DhbSQy removed only the SUI witness rule from stake/unstake policies; fresh fuzz shows stake succeeds 5/5 but claim abort 2 and unstake without own account abort 4 / pool balance abort 1; flow_rate=0 on all 33 pools; no value extraction opened",
+    "Flashloan/funding cannot bypass gate: exploit is zero-principal PTB; buck v28 flash_borrow calls assert_valid_package_version and cannot invoke old Pond v22/v24 code; any deposit_to_center path aborts before value transfer",
+    "Remaining Bucket<vSUI>.collateral_vault 1,295.780874831 vSUI (~$757.87) is not realizable now; realizable value = $0; historical 15,000 vSUI drain already occurred and vault reduced from 16,295.780874831 to 1,295.780874831"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: BucketProtocol version gate stays active (current blocker)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live GraphQL simulation confirms abort 99; package is read-only/dry-run; refuses broadcast on failed simulation; no funds at risk"
+    },
+    {
+      "risk": "Smart contract: admin re-arms by publishing Pond linked to buck v28 or rolling protocol version/test_version to 7",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Monitor BucketProtocol.version and Pond package versions; re-run run.mjs gate probe; treat only after fresh exit quote and new package as new finding"
+    },
+    {
+      "risk": "Smart contract: hidden unprivileged bypass in buck v28/point/Pond v15-v23 (e.g., loan_by_stake_res -> deposit_to_surplus)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Disassembly shows every Bucket vault/Pipe accessor calls assert_valid_package_version; consume Loan via Pond calls buck::deposit_surplus_with_strap -> borrow_bucket_mut gated; sheet::receive needs private Pond witness; 25-run fresh PTB fuzz all blocked"
+    },
+    {
+      "risk": "Market: vSUI price/liquidity drop reduces re-arm value from $757.87 mark",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live vSUI $0.584873 (DefiLlama 0.99) and Cetus pool $0.5850 ~$19.65M FDV/liquidity; no current revenue; mark only for re-arm scenario"
+    },
+    {
+      "risk": "Execution: Sui RPC/GraphQL outage, gas spike, wrong object version/key if broadcasting",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run simulation first; atomic PTB reverts all on abort; gas <0.1 SUI; never send with non-owner AdminCap key; own/trusted fullnode"
+    },
+    {
+      "risk": "MEV/front-running: copycat on future re-arm; validator mempool visibility",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No public Sui mempool; use fresh ephemeral key/package, keep critical PTB atomic, no pre-announcement; race remains permissionless"
+    },
+    {
+      "risk": "Bridge: Sui Bridge/Wormhole/CCTP failure or fee uncertainty on re-arm repatriation",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Multiple routes documented (Sui Bridge, Wormhole Portal, CCTP V2, CEX); no bridge needed at current NO-GO; live quote UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions, KYC, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless DeFi path with no KYC/allowlist in vulnerable contracts; self-custody; assess jurisdiction before any future use"
+    },
+    {
+      "risk": "Counterparty/admin: Bucket admin can patch, pause, upgrade, freeze, or withdraw via AdminCap; PointCenter admin can change policies/claimable",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No reliance on admin for current verdict; monitor admin txs; read-only probe; policy change already caused dossier-state mismatch (stake policy no longer frozen)"
+    },
+    {
+      "risk": "Token behavior: vSUI standard Sui coin; DROP claimable false; PointCenter policy changes; object version changes",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "vSUI CERT standard 9-dec coin; fresh fuzz and state reads; monitor PointCenter version/claimable and Bucket object versions before any future attempt"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/package.json",
+    "broadcast/run.mjs",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_and_funding.json",
+    "evidence/buck_v28_gate_disasm_excerpt.txt",
+    "evidence/calculations.json",
+    "evidence/dryrun_probe_output.json",
+    "evidence/exit_liquidity.json",
+    "evidence/fresh_fuzz_and_gate.log",
+    "evidence/gated_and_control_sim_fresh.json",
+    "evidence/geckoterminal_vsui_pool_raw.json",
+    "evidence/historical_and_recent_txs.json",
+    "evidence/package_lineage_and_gate.json",
+    "evidence/policy_change_tx.json",
+    "evidence/sibling_scan.json",
+    "evidence/sui_fresh_state.json",
+    "evidence/sui_sim_fresh_out.json",
+    "evidence/vsui_price_raw.json",
+    "verdict.json"
+  ]
+}

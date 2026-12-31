@@ -1,0 +1,9 @@
+Negative controls / liveness checks (Canto, checked 2026-12-31):
+1. eth_blockNumber -> 0x14f5365 = 21975909 (repeated calls same, including >4 months after block timestamp 2026-08-10T14:50:24Z).
+2. eth_getBlockByNumber(21975910) -> null (no next block).
+3. eth_getBlockByNumber(21975909) gasUsed = 0, baseFeePerGas = 50 gwei, chainId 7700.
+4. On frozen state: bond 0xb6Fd... available() = 1, assetPrice() = 73599700 ($0.735997) vs NOTE/WCANTO spot 0.0012946 NOTE (~$0.0012959) and USDC/WCANTO spot $0.0013042; stale oracle persists.
+5. Fork test test_bond_poc_deal_canto confirms deposit(200e18) returns 7359976448 raw MNF and pulls 400 WCANTO (double transferFrom); redeem only after warp 259,201s.
+6. Fork test test_bond_from_market_pair buys 400 WCANTO through live NOTE/WCANTO pair; cost 1.073251267210254321 NOTE (not dossier linear 0.51785), net 14.197633748046814938 NOTE.
+7. Fork test test_jit_rebase_2 reproduces flash-swap JIT profit 578929487 raw MNF / 2.495765703821262558 NOTE; epoch 14->17; epoch.distribute 0 after; no further backlog.
+8. Other bonds checked in manifesto addresses: active ETH bond 0x5B3E... bondPriceInUSD $180/MNF vs market $4.78 (loss); active USDC bond 0x46D6... dust payout; WCANTO inactive bond 0x589... available=false.

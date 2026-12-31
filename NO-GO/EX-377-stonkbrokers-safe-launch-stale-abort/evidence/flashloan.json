@@ -1,0 +1,27 @@
+{
+  "required_asset": "none (V2orig launch fee 0 + ~400k gas ~$0.013); 0.00025 ETH ($0.389) optional on v1quoted pads",
+  "hypotheses": {
+    "atomic_flashloan_required_asset": {
+      "feasible": false,
+      "needed": false,
+      "reason": "Standing squat cost is 0 principal on V2orig pads (launchFeeWei=0) plus ~$0.013 gas, far under the $500 budget; no loan needed. No verified lender on Robinhood Chain: Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 code 0, Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb code 0, Euler 0x27182842E098f60e3D576794A5bFFb0777E025d3 code 0; 0xBA12222222228d8Ba445958a75a0704d566BF2C8 has 2,109 B code but getAuthorizer() returns empty (not the Balancer Vault). In any case, the victim-theft payout requires the victim's createLaunch+arm in a separate later transaction; an atomic flashloan cannot supply or repay victim supply."
+    },
+    "acquisition_only_flashloan": {
+      "feasible": false,
+      "reason": "No token acquisition is required: the attacker only calls public createLaunch + abort. On V1quoted pads the 0.00025 ETH fee ($0.389) is dust and can be self-funded; flashloaning it would add fee/repayment complexity for no reason."
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "feasible": false,
+      "reason": "Not applicable: no LP/receipt/PT token is needed and no lending market for launchpad positions exists on Robinhood Chain."
+    },
+    "flashloan_plus_collateralized_loop": {
+      "feasible": false,
+      "reason": "Not applicable: no verified lender/loop/yield; the bug transfers a latent pad token balance, not a collateralized position. Self-arming with borrowed tokens returns only the attacker's own tokens."
+    },
+    "cross_chain_or_non_atomic": {
+      "feasible": false,
+      "reason": "The victim-dependent exploit is inherently non-atomic: attacker must create+abort a stale id (T0), then a victim must independently createLaunch+arm X (future tx), then attacker stale-aborts (T2). No atomic flashloan can force the victim tx. Best non-atomic funding is own gas ETH bridged via Relay/Across (~$0.03 fixed fee) or already held on Robinhood Chain."
+    }
+  },
+  "final_determination": "unnecessary/impossible — squat principal is dust (0 launch fee + ~$0.013 gas) and the profit requires a non-atomic third-party victim tx; no verified lender on 4663. flashloan_feasible=false, provider=none, fee_usd=0"
+}

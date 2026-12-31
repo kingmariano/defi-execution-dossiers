@@ -1,0 +1,168 @@
+{
+  "ex_id": "EX-294",
+  "protocol": "SunflowerSwap",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26739863,
+  "state_checked_at": "2026-12-30T01:32:59Z",
+  "min_capital_usd": 0.1,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 Pool WETH (5 bps, 405,054.6 WETH liquidity); Uniswap V2 PCC/WETH pair flash swap (0.3%)",
+  "flashloan_fee_usd": 0.000385,
+  "loopable": true,
+  "loops": 0,
+  "expected_profit_now_usd": -0.0266,
+  "max_profit_usd": 0.4086,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "N/A - Ethereum mainnet (chain 1) is the ETH treasury chain; no bridge. Fund sender with native ETH for gas and SWEEP_ETH (default 0.00025 ETH); WETH only inside router swaps.",
+  "bridge_route_chain_to_eth": "N/A - profit exits as native ETH on Ethereum mainnet in the same atomic tx (SFR->WETH->ETH via V2 router 0xB9Ae...); no bridge fee; fallback keep WETH.",
+  "private_mempool": "Flashbots Protect RPC REDACTED (alt MEV Blocker https://rpc.mevblocker.io); forge script ... --rpc-url \"$PRIVATE_RPC_URL\" --broadcast; submit.sh requires PRIVATE_RPC_URL and CONFIRM_BROADCAST=YES. Two copycat bots already sweep every ~41-125 blocks.",
+  "siblings": [
+    {
+      "target": "V2 MasterChef pool3 (primary)",
+      "chain": "Ethereum",
+      "address": "0x8E678b655A6b6e7f31747557a6a90A529B67A990",
+      "tvl_or_liquidity": "~$84.4k V2 LP/PCC; SFR/WETH pair 28,845 SFR / 19.8309 WETH",
+      "estimated_extractable_usd": 0.41,
+      "status": "live bug actively swept by 2 bots; net now -$0.0266; max single observed gap $0.41; theoretical no-bot 100k blocks $87.62",
+      "evidence": "evidence/live_state_eth_26739863.json; evidence/competitor_sweeps_eth_26736935_26739935.json; evidence/fork_test_eth_26739863.log"
+    },
+    {
+      "target": "V1 MasterChef pool3 / SFR_V1",
+      "chain": "Ethereum",
+      "address": "0x85FfB40D73759E7268C1ddE27E02AdC53BeE6873 / 0xe05eA68a9F757c72aCDCBAf061a2206ba9A63F0b",
+      "tvl_or_liquidity": "422,249.27 PCC staked; 25,893.44 SFR_V1 held; no DEX pair",
+      "estimated_extractable_usd": 0,
+      "status": "no exit: getPair(SFR_V1,WETH/PCC)=0 on both factories",
+      "evidence": "evidence/v1_factory_and_sfrv1_pairs_eth_26739863.json"
+    },
+    {
+      "target": "V2 pools 0,2,4,6,7 rewards",
+      "chain": "Ethereum",
+      "address": "same V2 MasterChef",
+      "tvl_or_liquidity": "active alloc 12,250/25,500; 0.000844 SFR/block to MasterChef",
+      "estimated_extractable_usd": 0,
+      "status": "minted to same MasterChef balance and swept in same deposit(3,0); no separate bug",
+      "evidence": "evidence/live_state_eth_26739863.json"
+    },
+    {
+      "target": "Moonbeam Sunflower/SolarBeam",
+      "chain": "Moonbeam 1284",
+      "address": "0x1b9df08EF60800D2B7b8a909589246e18E809797 / 0xE3434D4D7Fa39B9e1a004C0e53fa3b565aEE493D",
+      "tvl_or_liquidity": "frozen at block 16,796,699",
+      "estimated_extractable_usd": 0,
+      "status": "chain halted 2026-08-10; no tx possible (UNVERIFIED fresh RPC; dossier artifact)",
+      "evidence": "dossier final_state.json"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "all",
+      "address": "n/a",
+      "tvl_or_liquidity": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "pocs/INDEX.csv only EX-294 for SunflowerSwap; no EX-01..223 report overlaps",
+      "evidence": "pocs/INDEX.csv; reports grep"
+    }
+  ],
+  "blockers": [
+    "Live automated competition already consumes the stream: V2 MasterChef SFR balance=0 at block 26739863 (lastRewardBlock=26739845, 18 blocks earlier); 2 bots (0xf393...527f, 0xd3cb...e20e) made 28 sweeps in 10.09h taking 2.68828 SFR ($2.845 gross) vs $2.690 measured gas -> $0.155 combined net.",
+    "Net now negative: mintable 0.0151989 SFR ($0.0160) vs full-cycle gas $0.0424 (525,331 gas @0.05247 gwei) + PCC roundtrip $0.0002 = -$0.0266.",
+    "No viable maturity/loop: break-even 47.5 blocks vs live bot gaps 41-513 (median 88; last 10 gaps 41-108); max single observed-gap net $0.4086 (<$5); theoretical no-competition 100k-block net $87.62 over 13.9 days is unreachable while bots reset every ~41-125 blocks.",
+    "What would flip verdict: sustained bot-free accrual of >=~5.04 SFR net after gas (>=5,644 blocks / ~18.8h at 0.000844 SFR/block) allowing one sweeper >=$5; or bots stop and gas stays low."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: live V2/V1 bug path changes, pool3 allocPoint/owner disables pool or code is altered",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Script preflight checks bytecode hashes, pool3 lpToken/allocPoint/lock, halfPeriod, getBlockRewardNow and live MasterChef balance; abort on change."
+    },
+    {
+      "risk": "Smart contract: sweep reverts/transfers 0 SFR because competitor resets lastRewardBlock first",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Atomic helper requires sfrSwept>0; revert returns all funds to sender and costs only gas (~$0.04)."
+    },
+    {
+      "risk": "Market: SFR/WETH exit depth/price declines or SFR illiquidity",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exit size is tiny (0.015 SFR now); full sale routed through live pair with minEthBack guard; SFR/WETH holds 19.83 WETH."
+    },
+    {
+      "risk": "Market: PCC/WETH round-trip loss or slippage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Minimal PCC size 10.86 PCC for current accrual; measured round-trip loss $0.0002; helper returns 99% min ETH."
+    },
+    {
+      "risk": "Execution: Ethereum gas spike makes sweep more negative",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Current base fee 0.047 gwei; guard SWEEP_ETH<=0.01 ETH; abort if gas outweighs accrued SFR; do not run at all (NO-GO)."
+    },
+    {
+      "risk": "MEV/front-running: two live bots already sweep every 41-125 blocks; copycats see public tx",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use Flashbots Protect/MEV Blocker private RPC; atomic helper; but bots already monitor state and zero-tip base-fee sweep, so economics remain negative."
+    },
+    {
+      "risk": "Bridge/cross-chain: none required (Ethereum target is treasury chain)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Profit stays native ETH/WETH on Ethereum; no bridge exposure."
+    },
+    {
+      "risk": "Regulatory/legal: exploitation of public DeFi contract may be restricted in some jurisdictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No KYC/allowlist in contracts; small value; assess local law before any action; this package is NO-GO."
+    },
+    {
+      "risk": "Counterparty/admin: V2 owner EOA or devaddr changes pool3/allocations; V1 owner migrates LP",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight re-reads ownership/state; owner is EOA 0xdd5b...; no pause but owner can set allocPoint or migrate; monitor before execution."
+    },
+    {
+      "risk": "Token behavior: PCC/SFR unexpected transfer fees/hooks or zero-transfer failure in emergencyWithdraw(3)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested actual bytecode at pin; PCC.transfer(0) succeeded; no proxy/upgrade on tokens."
+    },
+    {
+      "risk": "Worst-case loss: gas burned on failed race plus helper SWEEP_ETH exposure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Helper atomic; default SWEEP_ETH 0.00025 ETH ($0.385); worst-case loss ~$0.43 incl gas; no bridge/lock."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sweep294.s.sol",
+    "broadcast/src/SunflowerSweeper.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/SunflowerMainV1_deployed.sol",
+    "evidence/SunflowerMainV2_deployed.sol",
+    "evidence/block_header_eth_26739863.json",
+    "evidence/calculations.json",
+    "evidence/competitor_sweeps_eth_26736935_26739935.json",
+    "evidence/extra_reads_eth_26739863.json",
+    "evidence/fork_test_eth_26739863.log",
+    "evidence/live_state_eth_26739863.json",
+    "evidence/negative_controls.json",
+    "evidence/source_verification.json",
+    "evidence/v1_factory_and_sfrv1_pairs_eth_26739863.json",
+    "verdict.json"
+  ]
+}

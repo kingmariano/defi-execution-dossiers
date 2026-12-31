@@ -1,0 +1,111 @@
+{
+  "ex_id": "EX-125",
+  "protocol": "Klondike Finance",
+  "chain": "ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26702431,
+  "state_checked_at": "2026-12-24T19:51:11Z",
+  "min_capital_usd": 5896.91,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 3.4,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the treasury chain; no bridge needed; ETH native for gas",
+  "bridge_route_chain_to_eth": "Same chain; WBTC profit -> WETH/ETH on Uniswap V2 WBTC/WETH pair 0xBb2b8038a1640196FbE3e38816F3e67Cba72D940 (55.299 WBTC live liquidity) via router 0x7a25..., or CEX fallback",
+  "private_mempool": "Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; forge script --broadcast --rpc-url $BROADCAST_RPC_URL; private submission mandatory because first post-expiry staker consumes stale window",
+  "siblings": [
+    "Target KlonPool 0xDE8fBa1447f7c29F31Bd4aa0b9b1b51Eb6348148 Ethereum: live stale window, current A=S net $1.73, max theoretical $3.40, capital-gated",
+    "KLON/WBTC exit pair 0x734e48A1FfEA1cdF4F5172210C322f3990d6D760: 79,227 sats WBTC + 12,416.455 KLON, caps all-pool exit at $20.96",
+    "KLON/WETH dust pair 0x36D849601feF67448EBFB1bF35aA2E93683d0136: 0.000136 WETH ($0.21), economically irrelevant",
+    "Old REN/WBTC pools 0x4110.../0xa705...: different bytecode without checkhalve, no stale accrual",
+    "KXUSD RewardsPool 0xE301... codehash 0x3859... no checkhalve; roundtrip yields zero; Boardroom/BondManager/StabFund/Emissions permissioned or zero",
+    "No Klondike deployment on other chains; no duplicate/overlap in pocs/INDEX.csv or EX-01..EX-83 reports"
+  ],
+  "blockers": [
+    "No permissionless LP acquisition: no LP DEX or flashloan lender (LP balances at Aave/Balancer/Morpho/UniV2/V3 all 0); min A=S LP capital $5,896.91 exceeds $500 by $5,396.91",
+    "Current-state max extractable for any pre-held LP holder is A=S net $1.73, absolute A->infinity max $3.40 net; below $5 GO threshold; $500 budget now yields 97.99 KLON = $0.299 gross, net -$1.30 after acquisition fee/gas",
+    "Even waiting 359.6 days to exhaust the 15,007.99 KLON pool caps a $500 actor at $3.30 gross / $1.70 net; waiting requires >330-day lock and first-caller race",
+    "Flashloan impossible/unprofitable: KBTC has zero liquidity at every major lender; Aave V3 WBTC-only flashloan fork test at pinned block loses $19.57 before gas ($19.71 incl gas); current reward yield 0.0059% of LP value < 0.6% round-trip swap fee",
+    "Timing race: stale window is open but any existing LP holder can consume it first; private mempool required; no guaranteed first inclusion"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: checkhalve updates rewardRate/periodFinish without resetting lastUpdateTime (verified live bytecode)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fresh preflight reads periodFinish/lastUpdateTime and codehash; abort if window closed; fixed bytecode no proxy"
+    },
+    {
+      "risk": "Market/liquidity: sole KLON/WBTC pool has only 79,227 sats WBTC (~$38); price impact caps reward realization",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Small size only; exact Uniswap V2 output math; cap max at $3.40 current state"
+    },
+    {
+      "risk": "Capital/acquisition: no LP flashloan; KBTC lender balances zero; buying WBTC+KBTC pays 0.6% round-trip fee; min A=S $5,897 > $500 budget",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not acquire LP from treasury; only pre-held LP is viable but still <$5 net"
+    },
+    {
+      "risk": "Execution: multi-call sequence, gas spikes, approval or swap failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Private atomic bundle; preflight fork simulation; ~671k gas at 0.11 gwei (~$0.10-0.22)"
+    },
+    {
+      "risk": "MEV/front-running: existing LP holder calls stake first and consumes stale window",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker; private submission; monitor lastUpdateTime; cannot eliminate race"
+    },
+    {
+      "risk": "Bridge/regulatory: none needed on Ethereum; CEX off-ramp KYC uneconomic for $1.84 profit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use same-chain Uniswap V2 WBTC->WETH exit or hold WBTC; no bridge exposure"
+    },
+    {
+      "risk": "Counterparty/admin: owner=operator=2-of-5 multisig 0x901f... can reset rewards/set decayRate/withdraw leftover",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor owner/operator events; exploit path is permissionless and immutable bytecode"
+    },
+    {
+      "risk": "Token behavior: standard ERC20 KLON/WBTC/KBTC no fee-on-transfer observed; KLON source verified",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use live reserves and exact balance deltas from fork tests"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/README.md",
+    "evidence/calculations.json",
+    "evidence/fork_tests.log",
+    "evidence/fork_tests/FlashTest.t.sol",
+    "evidence/fork_tests/FreshCheck.t.sol",
+    "evidence/fork_tests/KlondikeOther.t.sol",
+    "evidence/liquidity_raw.json",
+    "evidence/pool_src.txt",
+    "evidence/prices.json",
+    "evidence/raw_core.json",
+    "evidence/siblings_raw.json",
+    "verdict.json"
+  ]
+}

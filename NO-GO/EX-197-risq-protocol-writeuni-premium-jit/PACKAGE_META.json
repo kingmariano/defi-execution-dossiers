@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-197",
+  "protocol": "Risq Protocol",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.248,
+  "max_profit_usd": 0.514,
+  "min_capital_usd": 4.45,
+  "loops": 0,
+  "maturity_days": 14,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics far below $5 GO floor: entire extractable premium is 0.148590471161417012 UNI = $0.6509 gross; local BSC net after gas + 14-day 4% opportunity cost max $0.514 at x=8.8 UNI; all-in from ETH treasury after PancakeSwap V2 fees+impact and LI.FI bridge quotes max $0.248 at x=2.6 UNI.",
+    "14-day lockup (1,209,600 s): lastProvideTimestamp+lockupPeriod enforced in withdraw and propagated on share transfers; capital locked >24h until 2027-01-07T20:04:33Z if entered at pin; at larger x (114 UNI ~$500) 14-day opportunity cost $0.766 exceeds gross profit $0.645.",
+    "Atomic flashloan impossible (fork-proven): withdraw requires lastProvideTimestamp+1209600 <= block.timestamp; PCS V2 1 UNI flashloan + provide + unlock leaves 1000e18 writeUNI shares locked and withdraw reverts; repayment 1.002506265664160402 UNI only from external prefund; no writeUNI lending market; Aave V3 BSC UNI unlisted; Balancer V2 UNI balance 0; PCS V2 100 UNI flash fee 0.2506 UNI exceeds the whole premium.",
+    "Not loopable: single lockedPremium unlock event; after unlock(0) pool totalBalance includes premium and all future provides are fair NAV; other 28 BSC and 8 Polygon/Avalanche pools have lockedPremium=0.",
+    "Dossier max claim corrected: dossier x=98.07 UNI/$0.628 net was fuzz-sampled and gas-only; live within-budget x=114 UNI profit is 0.147298 UNI ($0.645 gross) but omits DEX/bridge round-trip and 14-day opportunity cost; true local net after all costs $0.514 and all-in $0.248, still far below $5."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,24 @@
+== EX-249 Arable Protocol combined pool0+pool2 JIT capture (GO maturity_gated; dry-run default) ==
+Preflight: chain=43114 vestingPaused=false farmingPaused=false farmingDistributable=0 vestingACRE=326798334178927786233722307
+Plan: 448 USDC -> Across -> Paraswap WAVAX -> combined attack; 14-day LP lock; expected net ~$8.68 (range $8.68-$9.83; see ../REPORT.md).
+DRY-RUN mode (default). No key read, no tx. Running read-only preflight script.
+Compiling 2 files with Solc 0.8.20
+Solc 0.8.20 finished in 8.55s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  chainid: 43114
+  vesting.paused: 0
+  vesting.releasable_estimate: 201496567826070616532311101
+  root.releasableFarming: 0
+  farming.distributable: 0
+  farming.paused: 0
+  farming.totalAllocPoint: 1093
+  ACRE.vestingBalance: 326798334178927786233722307
+  plan.wavax_wei: 80507823748442030080
+  plan.buyX_wei: 30694852119070019584
+  plan.swapU_wei: 4774811146743015424
+  note: Dry-run preflight only. 14-day LP lock via TokenLocker; expected net ~$8.68 (range $8.68-$9.83 across quote snapshots; evidence/calculations.json).
+To broadcast after review: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX249_GO_MATURITY_GATED PRIVATE_KEY=<env> EX249_MODE=ATTACK bash submit.sh
+After 14 days: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX249_GO_MATURITY_GATED PRIVATE_KEY=<env> EX249_MODE=EXIT ARABLE_JIT=<helper> bash submit.sh

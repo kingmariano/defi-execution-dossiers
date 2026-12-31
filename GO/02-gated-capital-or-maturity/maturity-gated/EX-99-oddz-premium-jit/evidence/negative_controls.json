@@ -1,0 +1,33 @@
+{
+  "fork_pin_block": 104003727,
+  "tests": [
+    {
+      "name": "same_day_add_unlock_withdraw",
+      "result": "PASS negative control: same_day_profit=0; premium_left_in_pool1=15918480; principal returned, no premium"
+    },
+    {
+      "name": "repeat_unlock_1125",
+      "result": "PASS negative control: second unlock reverts (option state Expired=2 after first unlock)"
+    },
+    {
+      "name": "pool2_500usdc_share",
+      "result": "calculated 376,067 micro = 0.376067 USDC < backfill gas cost ~$2.96"
+    },
+    {
+      "name": "pool4_500usdc_share",
+      "result": "calculated 1,677,799 micro = 1.677799 USDC < backfill gas cost ~$2.96"
+    },
+    {
+      "name": "original_100usdc_pool1_repro",
+      "result": "PASS profit 13,222,571 micro = dossier 13,222,571 exact; matches dossier"
+    },
+    {
+      "name": "zero_profit_without_unlock",
+      "result": "removeLiquidity only returns principal; premium comes solely from permissionless unlock of 3 expired Active options"
+    },
+    {
+      "name": "lockup_check",
+      "result": "collectPremium by LP manager passes _lockupDuration=1209600; removeLiquidity before day14 forfeits/returns no premium; earliest claim day14 00:00 UTC=1799280000"
+    }
+  ]
+}

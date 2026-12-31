@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-242",
+ "protocol": "uDEX (legacy SpotSwapRouter / SpotLimitOrderRouter)",
+ "chain": "Polygon",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99925701,
+ "state_checked_at": "2026-12-30T01:28:07Z",
+ "min_capital_usd": 0.03711,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (principal $0: safeTransferFrom spends victim allowance; attacker starts with 0 tokens; fork-proven; fee $0)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.443958,
+ "max_profit_usd": 0.504846,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Polygon: live LI.FI quote 0.01 ETH -> 285.20280665 POL (min 281.43873503 POL), tool layerswap via LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE, fees $0.0387 LI.FI + $0.006745 LayerSwap + source gas $0.0157, ~18s; fallback CEX/own POL. Min funding 0.01 ETH ~$15.47 arrives as recoverable POL.",
+ "bridge_route_chain_to_eth": "Polygon -> Ethereum: live LI.FI quote 0.5 native USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359 -> 0.000307898223779552 ETH (min 0.000303833967225662), tool relaydepository via LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE, fees $0.0012 fixed + $0.0039 relayer gas + $0.0203 service = 4.74% cost, ~4s; fallback LI.FI USDC->USDC (469172/500000) or Circle CCTP/CEX; USDC.e via Polygon PoS bridge 30m-3h.",
+ "private_mempool": "Polygon PoS has no Flashbots Protect/MEV Blocker endpoint; use bloXroute BDN private Polygon tx (blxr_submit_tx) or own/private node/direct validator-adjacent RPC; single atomic tx; public mempool lets copycat replace msg.sender and steal ~$0.50; worst loss gas $0.037.",
+ "siblings": [
+  "Polygon old SpotSwapRouter 0xc6C4013D6f7D4313634798D6E516ef72D1912915: 18 active approvals, $0.3199 gross, live fork-drained",
+  "Polygon old SpotLimitOrderRouter-family 0x34fF34C39DE27Cabf1Ed8976C3C7D4E2d6bb7C3F: 8 active approvals, adds $0.1849 gross, live fork-drained",
+  "Polygon old SpotLimitOrderRouter 0xedebfa40113748b2a3b4b7f5ba509550411b1bb0: 0 approvals, $0",
+  "BSC old SpotSwapRouter 0x15Fa1b705D85Cf35b625d0Afa3Ab4360b92D019a: identical keccak 0x911e...; historical sample 26101 Approval logs/2829 pairs in 39.5M-40M; live funded approvals UNVERIFIED",
+  "BSC old SpotLimitOrderRouter 0x0bC749D2561aFBAa474A6398cc599331b44a5eA6 and 0x65Bea5beC4110CeC14EbfA93b905D48bF75a6D60: same 15581/15624B legacy code; approvals UNVERIFIED",
+  "Base old SpotLimitOrderRouter 0x5647B8af249d704C6F49eE5c0A5F264cBB06097a: 15624B legacy code, top token balances 0; approvals UNVERIFIED",
+  "Current routers ETH/Polygon/BSC/Base/opBNB (0x9556/0x4645/0xfCD5/0x334F/0x8A3e) fixed and reject direct callback"
+ ],
+ "blockers": [
+  "Profit < $5: fresh pin 99925701 gross drainable $0.504846 across 23 deduped pairs; after 2.5M gas ($0.037110), 0.30% non-stable swap fee ($0.000062), and 4.74% LI.FI bridge cost ($0.023716) all-in net = $0.443958 (<$5).",
+  "One-shot mutable state, not loopable: 18 active approvals on old swap + 8 on old limit-family; after sweeping, victim balances/allowances are 0; no permissionless way to create new funded approvals. loops=0.",
+  "Dossier understated value and missed 0x34fF34C39DE27Cabf1Ed8976C3C7D4E2d6bb7C3F (8 active approvals, fork-proven callback) and understated gas by ~40x; corrected live gross $0.504846 vs dossier ~$0.327, net $0.443958.",
+  "BSC/Base legacy router live funded approvals UNVERIFIED: Etherscan V2 free tier returns NOTOK for BSC/Base logs/token transfers; public RPC eth_getLogs range caps/403/429; top token balances of legacy contracts are 0; no verified funded pair found (could flip verdict if live funded approvals >~$5).",
+  "Contract-held tokens on old routers are spam tokens with no DEX pair (realizable $0); SWCH live pool liquidity $1.87 so SWCH dust counted $0."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: legacy callback behavior/code changed or unexpected revert",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fresh fork test 4/4 PASS at pin 99925701; preflight codehash 0x911e... and size 15581; abort on mismatch; revert loses gas only"
+  },
+  {
+   "risk": "Smart contract: fixed current router confused with legacy target",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Targets only 0xc6C4... and 0x34fF...; current 0x4645... tested and rejects direct callback (negative control)"
+  },
+  {
+   "risk": "Market: exit liquidity/slippage for WPOL/WETH/SWCH",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Deep USDC/USDC.e/DAI/WPOL/WETH pools (>= $0.9M); SWCH pool $1.87 counted $0; 0.30% exit fee included; total value $0.505"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, wrong chain/nonce",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "chain-id 137 check; 2.5M gas buffer; private RPC; dry-run default; worst gas loss $0.037"
+  },
+  {
+   "risk": "MEV/front-running: copycat steals callback from public mempool",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use bloXroute BDN/own node/private RPC and single atomic tx; never public mempool; worst-case loss gas only $0.037"
+  },
+  {
+   "risk": "Bridge/repatriation: LI.FI/Relay failure, 4.74% cost, funding bridge min 0.01 ETH locked",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Raw live quotes saved; fallback CCTP/USDC.e PoS bridge/CEX; retain on Polygon if bridge fails; worst locked ~$15.47 if funding fails"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/KYC/off-ramp constraints",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless self-custody on-chain path; no KYC contract call; user confirms jurisdiction; tiny notional"
+  },
+  {
+   "risk": "Counterparty/admin: router admin upgrade/pause",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Legacy contracts used via user callbacks with no admin dependency; codehash/size preflight; current routers fixed"
+  },
+  {
+   "risk": "Token behavior: fee-on-transfer/blacklist/rebase on drained tokens",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Only standard USDC/USDC.e/DAI/WPOL/WETH/USDT0 counted; balances re-read at execution; skip unsupported pairs"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/calldata.txt",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX242Drain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX242Fresh.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/bsc_base_contract_top_token_balances.json",
+  "evidence/calculations.json",
+  "evidence/code_hash_scan_all_chains.json",
+  "evidence/duplicate_check.json",
+  "evidence/fork_test_fresh.log",
+  "evidence/live_state_fresh.json",
+  "evidence/negative_controls.json",
+  "evidence/pin_header_gas.json",
+  "evidence/prices_dexscreener.json",
+  "evidence/prices_llama.json",
+  "verdict.json"
+ ]
+}

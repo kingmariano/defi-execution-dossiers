@@ -1,0 +1,68 @@
+{
+  "note": "Unsigned templates only; no keys/signatures. Solana mainnet-beta. Use titan_sponsor_execute.py to build/simulate/sign transactions; user must be an onboarded wallet with SponsorshipTracker quota > 1.",
+  "genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "programs": {
+    "sponsor": "sponsorKDrY6B1TXJQ5GKUdvGNSbSKRsW8UxGp82Q5Q",
+    "system": "11111111111111111111111111111111",
+    "compute_budget": "ComputeBudget111111111111111111111111111111"
+  },
+  "accounts": {
+    "sponsor_vault": "HSNvdhAEvXtNfMjE5h6qyVSQmqQ1weEhg8LFi8Z11vMn",
+    "instructions_sysvar": "Sysvar1nstructions1111111111111111111111111",
+    "allowlisted_tip": "TJzUUoKA3ngRDkgf6g42r2tv4uUNnf2S2mngawi61fi"
+  },
+  "pair_instructions": [
+    {
+      "program": "sponsorKDrY6B1TXJQ5GKUdvGNSbSKRsW8UxGp82Q5Q",
+      "data_hex": "03",
+      "accounts": [
+        "user (signer, writable)",
+        "sponsor_vault HSNvdhAEvXtNfMjE5h6qyVSQmqQ1weEhg8LFi8Z11vMn (writable)",
+        "sponsorship_tracker PDA([\"sponsorship_tracker\", user]) (writable)",
+        "Sysvar1nstructions1111111111111111111111111 (readonly)"
+      ]
+    },
+    {
+      "program": "11111111111111111111111111111111",
+      "data_hex": "0200000040420f0000000000",
+      "decoded": "SystemInstruction::Transfer { lamports: 1000000 }",
+      "accounts": [
+        "user (signer, writable)",
+        "TJzUUoKA3ngRDkgf6g42r2tv4uUNnf2S2mngawi61fi (writable)"
+      ]
+    }
+  ],
+  "transaction_shapes": {
+    "typical_quota25": {
+      "pairs": 25,
+      "instructions": 50,
+      "tx_bytes_no_compute": 951,
+      "fee_lamports": 5000,
+      "net_lamports": 120000,
+      "sim_units": 107700
+    },
+    "max_quota128_batch": {
+      "pairs": 32,
+      "instructions": 64,
+      "tx_bytes_no_compute": 1126,
+      "fee_lamports": 5000,
+      "net_lamports": 155000,
+      "sim_units": 137856,
+      "batches_for_quota128": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "total_net_lamports": 620000
+    }
+  },
+  "limits": {
+    "max_instructions_per_tx": 64,
+    "max_pairs_per_tx_no_compute_budget": 32,
+    "max_pairs_per_tx_with_priority_fee_compute_instructions": 31,
+    "tx_packet_limit_bytes": 1232,
+    "default_compute_limit_units": 200000
+  },
+  "signing_note": "Generate fresh blockhash, sign with the onboarded wallet in env only (run.sh --broadcast), never store keys here."
+}

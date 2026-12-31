@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-60",
+  "protocol": "GlazeCorp Launchpad (current V2 Auction family)",
+  "chain": "Robinhood Chain (chain ID 4663)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 652.1725,
+  "max_profit_usd": 3547.2849,
+  "min_capital_usd": 1.4856,
+  "loops": 7,
+  "maturity_days": 1.5142,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No USDG is extractable at the pinned instant: 128 zero-price current auctions hold 0 USDG; 18 value-bearing auctions are pre-zero with next zero windows 6.10h..36.34h (maturity 2026-12-23T13:37:15Z, 1.514d); no permissionless way to advance block.timestamp/epoch.",
+    "ACTIVE COMPETITION (high likelihood): 12/146 epochs reset between dossier pin 143545800 and live pin 143745762 \u2014 exactly the dossier's top-12 list \u2014 by 6 senders at small positive spreads (e.g., 0xFe44 epoch 38->39, buy tx 0xd51c92... paid ~0.0653 WETH/128.22 LP for 96.865 USDG). They may preempt remaining 18 before zero; zero-price capture not guaranteed and realized net could be $0 if all preempted.",
+    "Fork sweep values (653.787032 USDG next-zero / 3,552.376611 USDG full-vest) are unopposed (no-preemption) values; active bots/private orderflow make realized capture UNVERIFIED; PGA tip competition may consume part of spread.",
+    "Zero-price/no-minimum fill is an acknowledged GlazeCorp audit/design risk (Veridise/Cyfrin per dossier), not an undisclosed 0-day; legal/ToS characterization UNVERIFIED.",
+    "Full-vest max assumes one buy per auction after ~5.93-7 day stream vest with no competition; +366d fork sweep gives 3,552.376611 USDG; exact per-resonance vest end times and exact L1 data fee for 18 txs UNVERIFIED.",
+    "Any broadcast before zeroAt reverts (currentPrice>0, maximumPayment=0); a preempted epoch/price change reverts; worst-case loss gas+tip ~$0.11/tx plus funding fee $0.007 (no principal/payment token at risk)."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

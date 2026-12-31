@@ -1,0 +1,87 @@
+{
+  "state_checked_at": "2026-12-22T00:50:00Z",
+  "block": 26682328,
+  "cUSDC_mint_paused": true,
+  "cUSDC_redeem_exit_test": "PASS: 1 cUSDC (1e8 raw) redeemed for 25,323 raw USDC (0.025323 USDC) at block 26682328",
+  "flashloan_sources_cUSDC": [
+    {
+      "provider": "Balancer V2 Vault",
+      "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+      "cUSDC_raw": "3935875069106",
+      "cUSDC_tokens": 39358.75069106,
+      "usd": 996.6939621208759
+    },
+    {
+      "provider": "Uniswap V4 PoolManager",
+      "address": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+      "cUSDC_raw": "21802383827",
+      "cUSDC_tokens": 218.02383827
+    },
+    {
+      "provider": "Aave V3 Pool",
+      "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+      "cUSDC_raw": "0"
+    },
+    {
+      "provider": "Aave V2 LendingPool",
+      "address": "0x7d2768dE32b0b80b7a3454c06BdAc94A69DdC7A9",
+      "cUSDC_raw": "0"
+    },
+    {
+      "provider": "Morpho Blue",
+      "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "cUSDC_raw": "0"
+    },
+    {
+      "provider": "Maker DssFlash",
+      "address": "0x60744434d6339a6B27d73d9Eda62b6F66a0a04FA",
+      "cUSDC_raw": "0"
+    },
+    {
+      "provider": "dYdX SoloMargin",
+      "address": "0x1E0447b19BB6EcFdAe1e4AE1694b0C3659614e4e",
+      "cUSDC_raw": "0"
+    }
+  ],
+  "balancer_flashloan_fee_percentage": "0 (ProtocolFeesCollector 0xce88686553686DA562CE7Cea497CE749DA109f9F getFlashLoanFeePercentage=0)",
+  "dex_cUSDC_inventory": [
+    {
+      "venue": "Uniswap V2 cUSDC/WETH pair",
+      "address": "0x477fA5406598f8eb1945291867E1654C4d931659",
+      "cUSDC_raw": "2144584488779",
+      "cUSDC_tokens": 21445.84488779,
+      "reserves": [
+        2144584488779,
+        366183962431066609
+      ]
+    },
+    {
+      "venue": "Uniswap V3 cUSDC/USDC fee=500",
+      "address": "0x3D61c8C42d6cdA9CeFBEbe6e322597DDC37692Ff",
+      "cUSDC_raw": "153973394550",
+      "cUSDC_tokens": 1539.7339455,
+      "liquidity": "1012064708853"
+    },
+    {
+      "venue": "Uniswap V2 cUSDC/USDC pair",
+      "address": "0xa2a118303AD63B255E72130bc7242093856176eD",
+      "cUSDC_raw": "222506",
+      "cUSDC_tokens": 2.22506,
+      "reserves": [
+        222506,
+        51
+      ]
+    }
+  ],
+  "total_dex_cUSDC_tokens": 22987.80389329,
+  "total_dex_cUSDC_usd": 582.127352636351,
+  "accessible_capital_combo": {
+    "components": "$500 own cUSDC + Balancer flashloan 39,358.75 cUSDC + all DEX cUSDC 22,987.80 cUSDC",
+    "cUSDC_tokens": 82088.98,
+    "usd": 2078.76,
+    "gross_profit_usd": 0.0,
+    "net_after_gas_usd": -0.3158,
+    "note": "capital just above break-even $1,436.04, profit 0.063 baseSet wei (0 units) -> not redeemable; gas makes it a loss"
+  },
+  "conclusion": "Atomic cUSDC flashloan cannot supply enough capital: max zero-fee Balancer cUSDC 39,358.75 tokens ($996.69) is below break-even $1,436.04 before gas; even combined with all DEX cUSDC and $500 own, gross profit is 0 baseSet units and net negative. LP/receipt/PT flashloan N/A (cUSDC itself is the needed receipt token). Collateralized loop requires cUSDC mint (paused) or DEX acquisition at 0.05%-0.3% fee vs 5.36 ppm profit (loss). Cross-chain/non-atomic substitutes require cUSDC inventory; none economic."
+}

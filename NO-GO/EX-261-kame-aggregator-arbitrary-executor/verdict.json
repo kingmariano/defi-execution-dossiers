@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-261",
+  "protocol": "Kame Aggregator (AggregationRouter v1/v2/v2-alt)",
+  "chain": "Sei (chain 1329)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 251600573,
+  "state_checked_at": "2026-12-30T02:15:00Z",
+  "min_capital_usd": 0.000579,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary: zero token principal (gas-only ~$0.000579 for six calls at 55 gwei); residual victim balances are 0; no token acquisition or loop",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH treasury -> Sei (1329): Stargate v2 (LayerZero) ETH/WETH route or Circle CCTP v2 native USDC to Sei native USDC 0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392 then DragonSwap USDC->SEI for gas; fallback CEX (Binance SEI/USDT). Exact live fee/time UNVERIFIED: Relay returns 400 Destination chain 1329 not supported; LI.FI 429 rate-limited (earlier filtered path 1:ETH-stargateV2-1329:WETH and Symbiosis USDC->SEI). 0.01 ETH ~ $15.41 funding, far above $0 current profit.",
+  "bridge_route_chain_to_eth": "Sei -> Ethereum ETH treasury: swap WETH/WSEI to native USDC on DragonSwap pools (WSEI/USDC 0xcca2352200a63ebAaba2D40BA69b1d321174F285 TVL ~$4.05M; WETH/USDC 0x1E7ADE0350e9435cEDF0A9A87a8983bBBACaBF2a TVL ~$39.7k) then Circle CCTP v2 native USDC to Ethereum or Stargate v2; fallback CEX. YAKA/WSEI pool TVL only ~$32.87 so YAKA realizable ~$0; MILLI 0x95597... has no DEX pair. Fixed bridge/CEX fees exceed historical $0.0579 gross; current value $0.",
+  "private_mempool": "Sei is an EVM L1 with ~400ms blocks/single-block finality and no documented Flashbots Protect/MEV Blocker/bloXroute private endpoint for chain 1329. Mitigation: own/private RPC or direct validator endpoint, local fork simulation, single atomic swap() tx, do not publicize calldata. Copycat can copy the exact swap and steal victim tokens; worst-case loss gas only (~$0.0002-0.0006).",
+  "siblings": [
+    "Kame AggregationRouter v1 0x1415E8eeC45DAE07E7bBdf57A88ea0a309233617 (2111 B, keccak 0x228d5175...93d514d): same arbitrary-executor bug, live victims all drained to 0 at pin 251600573; extractable $0 now (historical max ~$0.0579 gross).",
+    "Kame AggregationRouter v2 0x14bb98581Ac1F1a43fD148db7d7D793308Dc4d80 (2097 B, keccak 0x39f39338...90900a): vulnerable on synthetic fresh-pin fork; no live victim allowance/balance; locked native 12.395875736223585727 SEI owner=Arachnid unreachable; extractable $0.",
+    "Kame AggregationRouter v2 alt 0x9B3Efd04E573cC674AaDb32679d6cCeE24502917 (2097 B, keccak 0xa55b11e2...3f0c2590): byte-diff from v2 only metadata hash; owner Arachnid; extractable $0.",
+    "Kame executors 0x508e...,0xaa98...,0xca5c...,0xaf49...,0x2ea4...,0xe8bf...,0xe162...,0xC9c2... are not needed for exploit (caller chooses token as executor); no sealed native balances reachable.",
+    "Other chains: DefiLlama lists Kame Aggregator on Sei only; deployer 0x7d20... created only 11 Sei contracts; no cross-chain sibling deployment found.",
+    "Duplicate/overlap: pocs/INDEX.csv contains only EX-261 for Kame; no other EX report targets Kame; same bug class as EX-219 GlueX/other arbitrary-executor aggregators but distinct protocol/contracts, no duplicate GO."
+  ],
+  "blockers": [
+    "All six dossier residual victims have balance 0 at fresh pin 251600573 (WETH, YAKA, WSEI x2, MILLI x2) and were drained together in tx 0x6e847c89a096e10191c05b81f215dc91c9b7e1d46d34baa21ef05ac05f39a35b at block 251419354 via Multicall3 0xca11bde05977b3631167028862be2a173976ca11 to 0xa0b97e96b2bf1aa1829c1dda949714a01de3bf53; current extractable value $0.",
+    "Approval log scan for routers v1/v2 from dossier pin 251195029 to fresh pin 251600573 returned 0 new Approval events across 406 chunks, so no new victim approvals since the dossier.",
+    "Even at the pre-drain dossier pin the six residual balances were only ~$0.057923 gross / $0.057344 net after ~$0.000579 gas at live prices, far below the $5 GO threshold; dossier's $0.0596 gross was also < $5.",
+    "Protocol native balance 12.395875736223585727 SEI in router v2 is locked: swap forwards only msg.value and rescueFunds is onlyOwner with owner=Arachnid; not extractable.",
+    "No loop/stream: one-shot victim balances/allowances are now zero; new approvals require external victim action; loopable=false, loops=0.",
+    "UNVERIFIED: full historical Approval log scan from deployment block 153007439 not possible under 2,000-block eth_getLogs cap (49k chunks), so an undiscovered older allowance with residual balance is not strictly excluded; MILLI balanceOf uses Sei precompile 0x1004 (verified via live eth_call/receipt, not local fork); exact Sei bridge quote unavailable (Relay unsupported, LI.FI rate-limited)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: router upgrade/code change, hidden guard, revert on swap",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight verifies chain 1329, code sizes/keccak and owner=Arachnid; fresh fork test proves path; revert loses gas only"
+    },
+    {
+      "risk": "Smart contract: encoding/selector mismatch or zero victim balance causes no-op/revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork test at pin 251600573 with synthetic victim; exact ABI encode; script/run.sh abort when victim balance is 0"
+    },
+    {
+      "risk": "Market: WETH/WSEI/YAKA/MILLI price and exit liquidity; YAKA pool only ~$32.87; MILLI no DEX pair",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use deep WETH/USDC $39.7k and WSEI/USDC $4.05M DragonSwap pools; treat illiquid YAKA/MILLI as $0; historical max <$0.06 anyway"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong chain/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh chain-id/owner/balance checks, dry-run default, PRIVATE_KEY env only in Forge, recipient forced to vm.addr(pk); worst loss gas ~$0.0006"
+    },
+    {
+      "risk": "MEV/front-running: copycat copies public swap and steals victim tokens",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use own/private Sei RPC or direct validator endpoint, single atomic tx, pre-simulate, do not publicize calldata; worst loss gas only"
+    },
+    {
+      "risk": "Bridge/repatriation: unsupported/rate-limited quotes, bridge fee/minimum, failed bridge, L1 mint gas",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Documented Stargate v2 / CCTP v2 native USDC + DragonSwap route with CEX fallback; do not fund for $0 profit; keep proceeds on Sei if ever needed"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions/KYC on CEX off-ramp",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain self-custody; user confirms jurisdiction; no KYC contract path; small notional; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: third-party drainer already swept known victims to 0xa0b97e...; owner Arachnid locked",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live state and drain tx checked at pin; no reliance on admin or third party; no secrets in package"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC20/fee-on-transfer/blacklist/paused token; MILLI precompile dependency",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "WETH/WSEI standard tested in fork; MILLI checked via live eth_call and receipt logs; re-verify token balanceOf/transfer before any future attempt"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge: gas ~$0.0006 per attempt if using pre-held SEI; if user bridges 0.01 ETH (~$15.4) to fund gas and bridge fails/locks, up to ~$15.4 at risk vs $0 current profit; no principal posted",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast/fund for zero residual; run.sh dry-run abort on zero balance; use pre-held gas only if a genuine new victim is verified"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX261Drain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX261FreshFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/approval_events_recent.json",
+    "evidence/bridge_and_inj_config.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/drain_block_251419354.json",
+    "evidence/drain_tx_analysis.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/historical_transition.json",
+    "evidence/live_state_fresh.json",
+    "evidence/prices_and_exit.json",
+    "evidence/raw_block_and_params.json",
+    "verdict.json"
+  ]
+}

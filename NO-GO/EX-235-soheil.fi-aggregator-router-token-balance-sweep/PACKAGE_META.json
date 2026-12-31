@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-235",
+  "protocol": "Soheil.fi Aggregator (SoheilRouter)",
+  "chain": "Polygon (137) + Base (8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.03255,
+  "max_profit_usd": 0.03255,
+  "min_capital_usd": 0.059014,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Profit gate: fresh pins 99927685/77033463 hold 21 Polygon dust tokens + 11 CLAUDE Base, all 21+CLAUDE sweeps fork-proven; real exits: 17/18 Polygon tokens sell on Uni V3 for 1.8906026 WPOL = $0.102356 gross (SANTA pool active liquidity 0 -> sell reverts $0; GENESIS-aaa/CES/GAMEN no pair $0); Base CLAUDE sole V3 pool yields only 9,844,817,467 wei WETH = $0.0000152 (dossier $0.010677 overstated ~700x; 10.98 CLAUDE unsellable).",
+    "All-in local economics: per token full cycle = 127.5k gas exactOutput acquisition + 139.5k approve+sweep + 163.7k approve+sell (~430.7k gas); all 17 tokens gross $0.102356 - gas 7,408,843 ($0.110305) = -$0.007949; optimized 9-token subset gross $0.091563 - 3,963,747 gas ($0.059014) = +$0.032550 local net, 153x below $5 (shortfall $4.9675); Base net ~-$0.00550.",
+    "Bridge gate: fixed funding/repatriation costs >= $0.024 (Polygon->ETH 0.03 USDC fees+gas $0.0283; 0.6 WPOL fees+gas $0.2105; ETH->Polygon fees+gas $0.0329) and Across Base minDeposit $0.499; ETH-treasury net <= $0. Even all DEX gross $0.10237 is 49x below $5.",
+    "One-shot stranded dust not loopable (loopable=false, loops=0), no epoch/reward stream; owner-only sweep() can remove balances first; unprivileged admin paths revert at pin; permissionless trade() only.",
+    "UNVERIFIED: arbitrary ERC20 inventory on other 25 chains not exhaustively re-enumerated this session (Blockscout 403, Alchemy 429, GoldRush 402); all 27 chains code 8304 B/native 0 fresh; Polygon canonical PoS bridge exact deposit/withdraw fee not live-quoted (LI.FI quotes used); Base exact per-tx L1 data fee not measured (sub-cent, gross already $0.000015)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

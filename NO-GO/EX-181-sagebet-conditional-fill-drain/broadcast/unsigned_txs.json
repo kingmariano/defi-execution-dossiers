@@ -1,0 +1,33 @@
+{
+  "note": "Unsigned calldata templates for EX-181 (Arbitrum One chainId 42161). NO-GO package; never put keys here. Script must be run from sender with >=464,000 raw USDC.e (0.464 USDC) + ETH gas; default run.sh dry-run executes fork proof.",
+  "chain_id": 42161,
+  "USDC_e": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8",
+  "CTF": "0x4D47db23E76c529C0651646633eef69FCe202Ef1",
+  "markets": {
+    "M0": "0x7a67A8d70F3316F608519F5AAC3fAfd52e41BE7A",
+    "M1": "0x5fddE22b3a6a5B15059f47844f04424D7d981915",
+    "M2": "0x77da7f75A998c0Bba3dDe2507393cBAE9B56f20d",
+    "M3": "0x6Cf33B87D9818a6135751646c553a8D5F59b13eF"
+  },
+  "transactions_in_order": [
+    {"stage": "approve", "to": "USDC_e", "method": "approve(address,uint256)", "selector": "0x095ea7b3", "args": ["CTF", "max"]},
+    {"stage": "approve", "to": "USDC_e", "method": "approve(address,uint256)", "selector": "0x095ea7b3", "args": ["M0", "max"]},
+    {"stage": "approval", "to": "CTF", "method": "setApprovalForAll(address,bool)", "selector": "0xa22cb465", "args": ["M0", true]},
+    {"stage": "approval", "to": "CTF", "method": "setApprovalForAll(address,bool)", "selector": "0xa22cb465", "args": ["M1", true]},
+    {"stage": "approval", "to": "CTF", "method": "setApprovalForAll(address,bool)", "selector": "0xa22cb465", "args": ["M2", true]},
+    {"stage": "approval", "to": "CTF", "method": "setApprovalForAll(address,bool)", "selector": "0xa22cb465", "args": ["M3", true]},
+    {"stage": "M0", "to": "M0", "method": "marketBuy(uint256,uint256,uint256)", "selector": "0x3c8e5d44", "args": [0, 10001, 1000000]},
+    {"stage": "M0", "to": "CTF", "method": "splitPosition(address,bytes32,bytes32,uint256[],uint256)", "selector": "0x72ce4275", "args": ["USDC_e", "0x0", "conditionId(M0)", [1,2], 454000]},
+    {"stage": "M0", "to": "M0", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [0, 100001, 454000]},
+    {"stage": "M0", "to": "M0", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [1, 899999, 454000]},
+    {"stage": "M1", "to": "CTF", "method": "splitPosition(address,bytes32,bytes32,uint256[],uint256)", "selector": "0x72ce4275", "args": ["USDC_e", "0x0", "conditionId(M1)", [1,2], 973000]},
+    {"stage": "M1", "to": "M1", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [1, 800001, 973000]},
+    {"stage": "M1", "to": "M1", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [0, 199999, 973000]},
+    {"stage": "M2", "to": "CTF", "method": "splitPosition(address,bytes32,bytes32,uint256[],uint256)", "selector": "0x72ce4275", "args": ["USDC_e", "0x0", "conditionId(M2)", [1,2], 973000]},
+    {"stage": "M2", "to": "M2", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [1, 100001, 973000]},
+    {"stage": "M2", "to": "M2", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [0, 899999, 973000]},
+    {"stage": "M3", "to": "CTF", "method": "splitPosition(address,bytes32,bytes32,uint256[],uint256)", "selector": "0x72ce4275", "args": ["USDC_e", "0x0", "conditionId(M3)", [1,2], 973000]},
+    {"stage": "M3", "to": "M3", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [1, 100001, 973000]},
+    {"stage": "M3", "to": "M3", "method": "limitOrderSell(uint256,uint256,uint256)", "selector": "0x6b4663ff", "args": [0, 899999, 973000]}
+  ]
+}

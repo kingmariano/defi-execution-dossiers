@@ -1,0 +1,165 @@
+{
+  "ex_id": "EX-393",
+  "protocol": "CreateDAO",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77078364,
+  "state_checked_at": "2026-12-30T04:47:28Z",
+  "min_capital_usd": 0.03,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 on Base; flashLoan WETH 0x4200000000000000000000000000000000000006; borrow 1.270221594142851660-1.4 WETH; fee 0 bps (ProtocolFeesCollector 0xce88686553686da562ce7cea497ce749da109f9f getFlashLoanFeePercentage()=0); Vault WETH liquidity 20,977.164630998647636 WETH at block 77078364; repaid atomically inside the callback from presale DFT sell-back; fork-tested 2/2 at fresh block.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.29,
+  "max_profit_usd": 0.29,
+  "maturity_days": 3,
+  "maturity_date": "2027-01-02T04:47:28Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum treasury -> Base: canonical Base bridge L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e, deposit native ETH (~1-5 min, L1 gas only, no meaningful minimum; send ~0.001 ETH ~$1.54 gas buffer); fallbacks Across/Relay/LiFi instant bridge (live quote UNVERIFIED) or CEX ETH withdrawal on Base. Gas token is native ETH.",
+  "bridge_route_chain_to_eth": "Profit is 0.00045 ETH on Base. Canonical Base->Ethereum withdrawal via OptimismPortal requires L2 burn tx + L1 prove/finalize after 7-day challenge; ~350k L1 gas at observed Ethereum 0.686 gwei = 0.000240 ETH (~$0.37; at 5 gwei $2.70 > profit). Instant relay Across/Relay/LiFi has fixed/min fees likely > $0.69 dust (live quote UNVERIFIED). Fallback CEX ETH withdrawal. Net repatriated estimate ~$0.29 (on-Base net ~$0.66); gross $0.6934.",
+  "private_mempool": "Base Coinbase-operated FCFS sequencer; no canonical permissionless Flashbots-Protect/MEV-Blocker builder relay. Submit directly to https://mainnet.base.org, own node, or commercial protected RPC (bloXroute Protect if supported) via PRIVATE_RPC_URL. Phase 1 is atomic flashloan; copycats cannot redirect the proposal recipient (recipient fixed to signer); phase 2 execute is permissionless and recipient-fixed; worst-case MEV loss ~gas $0.03.",
+  "siblings": [
+    {
+      "target": "Base DAOForum v1 presale (target)",
+      "chain": "Base",
+      "address": "0x2aA298C4CEe1f388228372a74675E242A570d236",
+      "liquidity_or_cap": "0.00045 ETH (450,000,000,000,000 wei) + 499,550 DFT; DFT DEX liquidity 0",
+      "estimated_extractable": "$0.6934 gross; ~$0.66 net on Base; ~$0.29 net repatriated",
+      "status": "LIVE double-vote bug; 3-day voting gate; 0.00045 ETH",
+      "evidence": "evidence/live_state_probe.json; evidence/flashloan_fork_test.log"
+    },
+    {
+      "target": "Base DAOForum v1 treasury/DAO/staking/token",
+      "chain": "Base",
+      "address": "0xbd8DFA2Aa2EC5C9b452569cF0F9a76069ADaFAa3; 0x2FE3973e226269a83aC17bEeE782af7AfEf05407; 0x2479ae09301D6e31538A45EF5126d8A5fE0E45bc; 0xde076c66eAd84c962248E19CD0099cE36B9B5b38",
+      "liquidity_or_cap": "treasury 0 ETH/USDC/USDT/WETH; 94,499,999 DFT illiquid",
+      "estimated_extractable": "$0",
+      "status": "no external value; DFT zero DEX pairs",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "ShillDAO v1 presale + 8 other Base v1 DAOs",
+      "chain": "Base",
+      "address": "0xee5cac0450edb2a267557c4109eee40dfabbf05b + 8 bases",
+      "liquidity_or_cap": "all treasuries 0 ETH/USDC/USDT/WETH; Shill presale 0 ETH",
+      "estimated_extractable": "$0",
+      "status": "no value",
+      "evidence": "evidence/multichain_v1_state.json"
+    },
+    {
+      "target": "Arbitrum/Polygon/Gnosis/Unichain/World Chain v1 DAOs",
+      "chain": "multiple",
+      "address": "same 9 treasury addresses across chains",
+      "liquidity_or_cap": "all 0 ETH/USDC/USDT/WETH; factory nonces Arb 21, Polygon 21, Gnosis 9, Unichain 5, World 17 (4 DAOs)",
+      "estimated_extractable": "$0",
+      "status": "no value; dossier undercounted World Chain (4 not 1)",
+      "evidence": "evidence/multichain_v1_state.json"
+    },
+    {
+      "target": "Ethereum v2 Zenland timelocks",
+      "chain": "Ethereum",
+      "address": "0xcF3f26F73AEc469dfc5a0940b157214fD730B0FB; 0xA9790aC657BD38C8Ef2568c1642b02d2B96F20dD",
+      "liquidity_or_cap": "4.555 USDC+5.93 USDT; 26.84 USDC+216.72 USDT (~$254.05)",
+      "estimated_extractable": "$0 permissionless",
+      "status": "v2 ERC20Votes snapshots + timelock (minDelay 1d/3h)",
+      "evidence": "evidence/v2_siblings_live.json"
+    },
+    {
+      "target": "Arbitrum v2 DAOForum timelock",
+      "chain": "Arbitrum",
+      "address": "0x27c58eeF1f6442b03864c67B08143a067Fa525E8",
+      "liquidity_or_cap": "9,300,000 DFR of 10,000,000 supply; minDelay 3h; dossier LP position ~$1,119",
+      "estimated_extractable": "$0 permissionless",
+      "status": "v2 Governor/Timelock protected; no 100k DFR threshold reachable",
+      "evidence": "evidence/v2_siblings_live.json"
+    }
+  ],
+  "blockers": [
+    "Live gross value is 0.00045 ETH = $0.6934 at Base Chainlink ETH/USD $1,540.95 (pin block 77078364), below the $5 threshold before any cost; dossier assumed ~$3,100/ETH (~2.0x overstatement). After exploit gas ~$0.028 and estimated repatriation L1 gas ~$0.37, net is ~$0.29 on Base ~$0.66 - both far below $5.",
+    "All other 26 total v1 DAOs across Base/Arbitrum/Polygon/Gnosis/Unichain/World Chain have 0 ETH/USDC/USDT/WETH in their treasuries and no funded presales (only Base DAOForum presale has 0.00045 ETH; ShillDAO presale 0); DFT has zero DEX liquidity (Uniswap V2/V3/Sushi pairs 0, Aerodrome no pair), so 94.5M treasury DFT has no cash exit.",
+    "No permissionless repeatable stream: staking pays no rewards (only voting-power multipliers 1x/1.25x/1.5x/2x requiring 7/30/90 days, whose opportunity cost > profit); presale ETH is static 0.00045; buy/sell rounding dust totals bounded by the same 0.00045 ETH and max observed gain ~100,001 wei per loop vs ~1.8e9 wei gas (~18,000x loss); cannot manufacture external inflows.",
+    "3-day voting period maturity gate (T0=2026-12-30T04:47:28Z -> endTime 2027-01-02T04:47:28Z) is real, but with gross $0.69 it is NO-GO rather than maturity_gated. Capital gate is solved by Balancer 0-fee flashloan (fork-tested); own-capital minimum 1.270221594142851660 ETH = $1,957.35 > $500.",
+    "v2 family holds real assets (~$254 Ethereum USDC/USDT in Zenland timelocks; 9.3M DFR + LP on Arbitrum) but uses ERC20Votes checkpoints + OZ Governor/Timelock and is not permissionlessly reachable; only v1 is vulnerable and v1 is dust."
+  ],
+  "risks": [
+    {
+      "risk": "Market/value: live presale ETH only 0.00045 ETH ($0.69 at $1,540.95); ETH price fell ~50% vs dossier's $3,100 assumption; no other v1 value",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight reads live presale balance and Chainlink ETH/USD; script aborts when gross <$5 unless explicit override"
+    },
+    {
+      "risk": "Execution: gas/L1 fee or RPC failure; phase 1 revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic Balancer zero-fee flashloan; env-only key; dry-run default preflight; abort on chain/oracle/stale state"
+    },
+    {
+      "risk": "Smart contract: DAO/staking/token readable state changes, pause, tax, or upgrade by governance",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks code hashes, paused, taxRate=0, presale not paused, totalStaked; phase1 reverts atomically"
+    },
+    {
+      "risk": "MEV/front-run: copycat sees phase 1, creates its own proposals, or executes phase 2 first",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Phase 1 atomic; recipient fixed to signer; phase 2 execution is permissionless and pays fixed recipient; no pending proposals at pin"
+    },
+    {
+      "risk": "Bridge/repatriation: canonical Base->Ethereum 7-day challenge and L1 prove/finalize gas ~$0.37 (or relay min fee) exceeds/consumes profit; at 5 gwei L1 gas cost $2.70 > cheap",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not bridge dust; keep on Base or require larger gross; fallback relay/CEX; live quote UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: governance exploit/DAO theft; tax; jurisdiction restrictions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Legal review; self-custody; low value; no sanction exposure"
+    },
+    {
+      "risk": "Timing/maturity: 3-day voting period; presale ETH could be swept by another governance action before execution",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No pending proposals at pin (count=2 both executed); permissionless execution immediately after endTime; capital recovered in phase 1"
+    },
+    {
+      "risk": "Token behavior: DFT transfer tax/whitelist/ownership could change, blocking sell-back or voting",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live taxRate=0, token owner=DAO, DFT transfers verified; phase1 atomic revert on change"
+    },
+    {
+      "risk": "Time-accruing/loop: staking multiplier or buy/sell rounding dust could be looped",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Compute costs: 2x multiplier needs 90 days (~$24 opportunity cost vs $0.69); dust max ~100,001 wei/loop vs ~1.8e9 wei gas; total dust bounded by presale ETH"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/CreateDAOExploit.s.sol",
+    "broadcast/ExecuteProposals.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/economics.json",
+    "evidence/flashloan_fork_test.log",
+    "evidence/historical_fork_test.log",
+    "evidence/live_state_probe.json",
+    "evidence/multichain_v1_state.json",
+    "evidence/negative_controls.json",
+    "evidence/preflight_dryrun.log",
+    "evidence/providers_base.json",
+    "evidence/rpc_raw_key_calls.json",
+    "evidence/v2_siblings_live.json",
+    "verdict.json"
+  ]
+}

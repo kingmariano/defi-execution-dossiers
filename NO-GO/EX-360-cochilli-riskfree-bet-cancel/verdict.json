@@ -1,0 +1,132 @@
+{
+  "ex_id": "EX-360",
+  "protocol": "CoChilli (CochilliGameBeta)",
+  "chain": "Base (8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77062031,
+  "state_checked_at": "2026-12-30T05:15:00Z",
+  "min_capital_usd": 0.12,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic repayment impossible: Uniswap V3 pool 0x5F0a153A64fD734c111b770da11de2C385Ca8042 holds 714,616,244.1 old TOSHI at fee tier 10000 (1%); fork test borrowed 10M TOSHI and repaid 10.1M (100k fee), but placeBet endTime=now+60s and executeBet requires endTime<now while cancelBet requires endTime+cancelBuffer(86400s)<now; same-block execute and cancel both revert InvalidTimestamp (0xb7d09497). Aave V3 Pool Base 0xA238Dd80... old TOSHI balance 0 / not an active reserve (getReserveTokensAddresses reverts), Balancer V2 Vault 0xBA122222... 0, Morpho Blue 0xBBBB... 0. Non-atomic capital is dust ($0.023 for 1.4M tokens, $0.1675 for 10M); flashloan unnecessary.",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 20,
+  "expected_profit_now_usd": 0.04,
+  "max_profit_usd": 0.89,
+  "maturity_days": 1.0,
+  "maturity_date": "2026-12-31T03:54:02Z (first round cancel/unlock; full drain ~2027-01-19T04:13:21Z; cumulative net capped at $0.89 and never reaches $5)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base 8453: canonical OP Stack Base bridge L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35.depositETH(uint32 minGasLimit, bytes extraData) payable on Ethereum -> Base L2StandardBridge 0x4200000000000000000000000000000000000010; native gas token ETH; ~1-5 min, min any; live estimate 659,419 gas * 78,574,007 wei = 0.0000518 ETH = $0.0797 at ETH $1539.00 plus L2 execution; failure low L2 gas limit recoverable/replay; fallback Relay/Across/LiFi (Relay 429/LiFi 403, live quotes UNVERIFIED) or CEX. On-Base start capital ~$0.030; from ETH treasury ~$0.12 all-in.",
+  "bridge_route_chain_to_eth": "Base -> Ethereum: profit asset old TOSHI has no bridge; swap 73.98M old TOSHI across 8 WETH/TOSHI pools to 0.00077182 WETH = $1.1878 gross (net $0.89 after buy $0.1675 and gas $0.1254), unwrap WETH to ETH; canonical withdrawal via L2ToL1MessagePasser 0x4200000000000000000000000000000000000016 -> OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e after 7-day challenge + L1 gas; fallback Relay/Across/LiFi (quotes UNVERIFIED) or CEX (KYC UNVERIFIED). Fast-bridge fixed fees/7-day delay consume a <$1 profit; net repatriated <= $0.89, likely near $0.",
+  "private_mempool": "Base is an OP Stack L2 with a centralized Coinbase-operated sequencer; transactions are submitted via RPC and ordered by priority fee, with no Ethereum-style public pending-tx gossip mempool; no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay endpoint verified for Base at pin. Mitigation: submit directly to official/private Base RPC or own node with modest priority fee; exploit is non-atomic across >1 day (place -> wait interval -> execute winner -> wait 86400s -> cancel loser), a copycat can copy the paired pattern but contract bet ownership prevents stealing, worst-case loss gas + swap spread ~$0.12.",
+  "siblings": [
+    "Primary CochilliGameBeta 0x119C8F1a2A05304ba5A2C0507D3192A539000F94 Base: 64,219,736.9 old TOSHI (~$1.07) + 64.2M new TOSHI stranded; max net extractable $0.89; unpaused, fork exploit PASS",
+    "Clone 0x8D5b64b8D8904E4aEc79F10468F347534D2A1b79 Base: paused=true, 10.5 USDbC + locked 10.5; $0 now, $10.5 only if admin unpauses (admin-only unPause)",
+    "Clone 0x9DbcD42F4c5881CCc87885aD05B060029C3FF6fB Base: USDC 1.0 vs lockedLiquidity 195.5; unpaused but insolvent for payout; max $1 token, $0 extractable",
+    "Clones 0x0F95aeFE...563c1 (USDC, paused=false) and 0x3D0524a5...02e46D (USDbC, paused=false): balances 0 -> $0",
+    "Clones 0xc765cEa5...C147e (Test TOSHI 96.28M) and 0xe46673A3...B0720 (Test Token USDC 102,777): mock tokens, no DexScreener pairs -> $0",
+    "Paused clones 0xb2Dd3df0...C265 (old TOSHI 795,632.3 locked 795,632.3), 0xcE42C112...Fdbc, 0xEA6CEC09...C3a5E, 0x4eceF1CD...E9a7: paused/admin-gated; $0",
+    "Duplicate/overlap check vs all 416 pocs/INDEX.csv and prior reports: only EX-360 for CoChilli; no prior report/address overlap; not EX-400/401 vs EX-51 or EX-371 vs EX-150"
+  ],
+  "blockers": [
+    "Max extractable net after all costs is $0.89, below $5: game holds 64,219,736.9 old TOSHI whose live spot value 64.2M*$1.673e-8=$1.074; fork aggregate exit for 73.9758M TOSHI across all 8 live WETH/TOSHI pools returns 0.000771819763 WETH=$1.18783; minus 10M acquisition 0.00010883 WETH=$0.16749 and 20-round gas $0.12539 leaves $0.89495 ($0.89). Absolute cap <$5 at any loop count/time.",
+    "No unpaused same-family clone with >$5 real extractable value: 0x9Dbc holds 1.0 USDC vs 195.5 locked liabilities; 0x8D5b holds 10.5 USDbC but is paused=true with admin-only unPause; 0x0F95/0x3D05 balances 0; mock-token clones 0xc765/0xe466 have no DEX pairs; new TOSHI 64.2M (~$4,386) is stranded because game has no arbitrary-token sweep.",
+    "Timing/gas: each paired round needs at least endTime=now+60s then cancelBuffer 86400s; first round earliest unlock 2026-12-31T03:54:02Z; gas-optimized full drain 18 max+2 min rounds ~20.01 days; overlapping min pairs drain in ~9.8 days but gas per token ~7x worse. Cumulative net never reaches $5.",
+    "UNVERIFIED: live Pyth PNAU/VAA payload acquisition for a real executeBet. Receiver proxy impl 0x30dc... validates update data (dummy/historical VAA reverts InvalidUpdateData 0xe69ffece; Hermes API HTTP 401 unauthorized). Fork PoC mocks external Pyth only; if no valid live payload, winner execute fails and both bets are refundable after buffer (net 0 minus gas), reinforcing NO-GO.",
+    "What would flip verdict: old TOSHI exit price/liquidity rises above ~$7.8e-8/token (~4.7x live $1.673e-8) making 64.2M tokens >$5 gross/net, or admin unpauses 0x8D5b enabling 10.5 USDbC extraction (~$10.5), or a new unpaused clone with >$5 real stable token/liquidity."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: immutable non-proxy game verified codehash; bug path live; Pyth parser may reject update data; no arbitrary-token sweep",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash/param checks and fork tests; use valid live PNAU payload before execute; if unavailable cancel both bets after buffer"
+    },
+    {
+      "risk": "Market/exit: old TOSHI is dead migration token, spot value ~$1.07 and fork exit ~$1.03 across thin 8-pool liquidity; fees/slippage 0.3-1.3%",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; fork-simulated aggregate exit; do not count stranded new TOSHI or spot marks as cash"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce, multi-day multi-stage flow, manual BET_ID/Pyth payload handling, L1 data fee",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Separate STAGE runs, dry-run preflight, measured Base gas $0.006/round, retry cancel, low gas price"
+    },
+    {
+      "risk": "MEV/front-run/copycat: non-atomic paired placement visible on Base; copycats consume maxUtilizedLiquidity capacity; exit swaps sandwichable",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Direct Base RPC (no public pending mempool), bet ownership checks, split exit swaps; submit privately/own node"
+    },
+    {
+      "risk": "Bridge: canonical ETH->Base L1 gas ~$0.08, Base->ETH 7-day challenge or fast-bridge quotes unavailable; old TOSHI must swap to WETH before bridge",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Canonical contracts verified; fund only ~$0.12; fallback Relay/Across/CEX (UNVERIFIED); do not bridge for <$1 profit"
+    },
+    {
+      "risk": "Regulatory/legal: dead memecoin prediction game, CEX KYC/jurisdiction/sanctions for exit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "NO-GO; no funds move; legal review before any execution/exit"
+    },
+    {
+      "risk": "Counterparty/admin: deployer 0xEbdb... holds DEFAULT_ADMIN_ROLE and LP_ROLE; can pause/unPause/set params/withdraw unlocked liquidity; Pyth upgrade control",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "NO-GO; preflight checks paused/params/codehash each stage; admin can kill 20-day drain anytime"
+    },
+    {
+      "risk": "Token behavior: old TOSHI plain ERC20 no fees; new TOSHI stranded with no sweep; mock tokens zero market; USDbC clone paused",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verified token code/balances; excluded mock/new TOSHI; only primary old TOSHI counted"
+    },
+    {
+      "risk": "Time/opportunity: ~20 days looping for <$1; competition/gas erode; Pyth payload unverified; $5 unreachable",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; monitor old-TOSHI price/exit > ~$7.8e-8 or clone 0x8D5b unpause before reconsidering"
+    },
+    {
+      "risk": "Oracle/Pyth: upgraded receiver rejects old VAA; valid live PNAU update for exact 5-second windows may be unavailable (Hermes 401 at check)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fetch valid PNAU update covering windows before execute; abort and cancel both bets if fee/payload invalid"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/CochilliRiskFree.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/ExitSim.t.sol",
+    "evidence/FlashloanProof.t.sol",
+    "evidence/FreshCochilli.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicate_check.json",
+    "evidence/exit_liquidity_sim.log",
+    "evidence/flashloan_proof.log",
+    "evidence/fresh_fork.log",
+    "evidence/live_state_raw.json",
+    "evidence/negative_controls.md",
+    "evidence/siblings.json",
+    "evidence/source/CochilliGameBeta_0x119C.sol",
+    "evidence/source/ToshiTokenV1_0x8544.sol",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

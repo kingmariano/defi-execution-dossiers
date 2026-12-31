@@ -1,0 +1,6 @@
+# UNVERIFIED / residual limits — EX-342
+
+- Fresh fork test at block 26740698 re-executed the drain on `FiasPrivateVestingProxy` (`test_existingInvestorDrainStillWorks` PASS) and the fresh-EOA negative control (`test_freshEOBCannotWithdraw` PASS). The identical SAft and DevvDrop proxy drains were NOT re-executed at 26740698 because public archive RPCs began returning 429/archive-token errors; their deployed implementations are unchanged (codehashes below), their balances are byte-identical to the dossier pin, and the dossier CI fork test (run 52329364556) passed all three. Low risk; label these two re-executions UNVERIFIED at the fresh pin.
+- Cross-chain DevvE/FIAS deployments: DefiLlama `/protocol/devve` lists only Ethereum; DexScreener returned `pairs: null` for FIAS across indexed chains. Any unindexed private/OTC market for FIAS is UNVERIFIED; only observable on-chain exit is the DODO DVM pool quoted in `dodo_sellquote.json`.
+- Proxy parameter getters other than those in `proxy_params.json` were rate-limited on public RPC at the fresh pin; the deployed verified source + fork execution + unchanged bytecode/state carry the proof.
+- The DODO exit was quoted with `querySellQuote` on live state, not executed via a sold-mainnet transaction (read-only mandate); DODO pool source was verified on Etherscan. No broadcast/sign/transfer was performed.

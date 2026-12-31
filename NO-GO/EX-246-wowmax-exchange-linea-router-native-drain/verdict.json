@@ -1,0 +1,107 @@
+{
+  "ex_id": "EX-246",
+  "protocol": "WOWMAX Exchange",
+  "chain": "Linea",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 33034443,
+  "state_checked_at": "2026-12-30T01:36:36Z",
+  "min_capital_usd": 0.32,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (gas-only, principal $0; no lender/asset/fee/repayment)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.04,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Linea SpokePool 0x7E63A5f1a8F0B4d0934B2f2327DAED3F6bb2ee75: 0.01 WETH quote relayFeeTotal 0.000011288959863878 WETH (~$0.017), ~2s, isAmountTooLow=false; unwrap destination WETH to native Linea ETH gas token; fallback canonical Linea bridge/Relay/LiFi/CEX",
+  "bridge_route_chain_to_eth": "Across V3 Linea SpokePool 0x7E63A5f1a8F0B4d0934B2f2327DAED3F6bb2ee75 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: 0.01 WETH quote fee 0.000011068432180151 WETH (~$0.017), ~6s, minDeposit ~0.000324 WETH; 0.0001 WETH quote returns AMOUNT_TOO_LOW; fallback canonical Linea bridge (~hours)/Relay/LiFi/CEX",
+  "private_mempool": "Linea zk rollup centralized sequencer; no documented Flashbots Protect/MEV-Blocker/builder relay or public bundle API; submit via trusted direct RPC (RPC_URL, own node/provider) after dry-run; single atomic helper-creation tx; copycat risk immaterial for $0.15 dust",
+  "siblings": [
+    "Linea router 0x2532527F0c091F4aEbbE55847D16e3F4C6797F6C: 100,000,000,000,000 wei (0.0001 ETH), marker yes, live fork drain PASS at 33034443, gross $0.154, NO-GO <$5",
+    "Soneium old router 0x2539100fAA6D9A304c5d87Ad8131644559B08450: 1,100,000,262,259 wei (0.0000011 ETH), marker yes, gross $0.0017, dust",
+    "Manta old router 0xDC876a48c4cb34ec889d8fe678e46593ad72da0f: 2,000,000,100,000 wei (0.000002 ETH), live bytecode lacks WRAPPED_NATIVE marker (dossier claim contradicted), not proven ($0.003 immaterial)",
+    "Scroll old router 0x2c33ff94b51d43028bdb98429619744481488075: 1,200,000,000,000,000 wei stuck, marker absent, not drainable",
+    "Ethereum 0xb0367bf5..., Arbitrum 0x6bb07337..., Base 0x12F28c27.../0xE6aB1BA4..., BSC 0x7761fdc9..., HyperEVM 0xCfC1EF36..., Cronos old/new, Metis, XLayer, 0G: all 0 wei; total vulnerable family <$0.16",
+    "Overlap check: pocs/INDEX.csv (416) and 223 prior EX reports contain only EX-246 for WOWMAX; no duplicate"
+  ],
+  "blockers": [
+    "Live extractable value at Linea block 33034443 is exactly 100,000,000,000,000 wei = 0.0001 ETH = $0.154179 gross at ETH $1,541.79: far below $5 GO threshold",
+    "Gas 423,605: at latest eth_gasPrice 486,475,214 wei cost 0.0002060 ETH = $0.318 -> net -$0.164; at low observed 171,900,007 wei cost 0.0000728 ETH = $0.112 -> best net $0.0419; recording gas cost $0.32",
+    "All vulnerable sibling routers total <$0.16 (Linea 0.0001 ETH + Soneium 0.000001109 ETH + Base 0; Manta/Scroll markers absent); no sibling reaches $5",
+    "One-shot residual, not loopable/time-accruing; bridge/repatriation fixed fees exceed gross and Across Linea->ETH at 0.0001 WETH returns AMOUNT_TOO_LOW below minDeposit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (router upgrade/owner withdraw, WETH/path changed)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight code length/owner/treasury/WETH checks and fresh fork proof at block 33034443"
+    },
+    {
+      "risk": "Market (ETH price, Linea gas spike)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Gross capped at $0.154; gas variance flips net negative at 486M wei; do not execute for profit"
+    },
+    {
+      "risk": "Execution (RPC failure, revert, nonce, helper deploy)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, atomic contract-creation helper, preflight abort conditions, trusted RPC"
+    },
+    {
+      "risk": "MEV/front-running (copycat takes dust first)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic single tx, trusted direct RPC; no Linea private relay documented; value is dust"
+    },
+    {
+      "risk": "Bridge (Across minimum amount, fixed fee, failure)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live Across quotes captured; 0.0001 WETH below min; fallback canonical bridge/Relay/CEX; NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal (protocol dust extraction)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Read-only/demo package, no broadcast; user responsibility/jurisdiction review"
+    },
+    {
+      "risk": "Counterparty/admin (single owner EOA 0xBD4a...60a71 controls router)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No privilege used; owner can withdraw/upgrade; treat as trust boundary"
+    },
+    {
+      "risk": "Token behavior (FakeToken deploy/transfer)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard minimal ERC20 deployed inside constructor; fork tested PASS including negative control"
+    }
+  ],
+  "files": [
+    "verdict.json",
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/WowmaxDrainDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_WowmaxNativeDrain_fresh.t.sol",
+    "evidence/fork_wowmax_fresh_33034443.log",
+    "evidence/raw_linea_state_33034443.json",
+    "evidence/reconciliation.json",
+    "evidence/sibling_balances.json"
+  ]
+}

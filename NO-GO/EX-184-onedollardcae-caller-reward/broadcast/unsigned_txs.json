@@ -1,0 +1,31 @@
+{
+  "chain_id": 42161,
+  "chain": "Arbitrum One",
+  "note": "Unsigned calldata templates. Do not broadcast unless a funded third-party batch 1 exists; no keys/signatures in this file.",
+  "transactions": [
+    {
+      "step": "executeInvestment(1) as zero-capital caller",
+      "to": "0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e",
+      "value_wei": "0",
+      "data": "0x69d9479c0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "step": "withdrawWETH() caller WETH credit",
+      "to": "0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e",
+      "value_wei": "0",
+      "data": "0x4c02f62e"
+    },
+    {
+      "step": "approve DCAE to main for immediate burnForFee (optional recovery of contract cut)",
+      "to": "0x0c083720131a22F576815EE6a691c7Ed94E86Ab3",
+      "value_wei": "0",
+      "data": "0x095ea7b3000000000000000000000000a87619defaa9b63f5d78ea69a4fbadea7341347effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "step": "burnForFee() on caller DCAE (burnTime=0 -> 112% multiplier immediately)",
+      "to": "0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e",
+      "value_wei": "0",
+      "data": "0xb8d614ab"
+    }
+  ]
+}

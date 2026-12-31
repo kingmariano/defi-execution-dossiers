@@ -1,0 +1,103 @@
+{
+ "dossier_pin": {
+  "number": 536111000,
+  "hash": "0x68c5c99993a54d4aa45d0b4fab9bb49d48021d458192b08093776a91d69d87f2",
+  "timestamp": 1798066560
+ },
+ "fresh_pin": {
+  "number": 536405237,
+  "hash": "0xd56f069519d609413d017d17aa9477a1b94598e38e4573f97151f1d57eab48f8",
+  "timestamp": 1798149329,
+  "iso": "2026-12-24T21:55:29+00:00",
+  "baseFeePerGas": 20142000,
+  "gasPrice_hex": null,
+  "number_hex": "0x1ff8e4f5"
+ },
+ "archive_note": "Historical state eth_call at dossier pin 536111000 failed on public Arbitrum RPC with code -32000 \"historical state ... is not available\"; all live state was re-read at fresh pin 536405237. Historical events/txs were verified from logs/receipts.",
+ "reconciliation": [
+  {
+   "item": "implementation address",
+   "dossier": "0xF19893332D51481733DEd86363b0e9e9070a2A55B (41 hex chars, invalid)",
+   "live": "0xf19893332d51481733de86363b0e9e9070a2a55b (40 hex chars from EIP-1967 slot)",
+   "match": false,
+   "note": "dossier typo; code size 20,077? see decoded"
+  },
+  {
+   "item": "stakeAmount",
+   "dossier": "2200000000000000",
+   "live": 2200000000000000,
+   "match": true
+  },
+  {
+   "item": "contract balance",
+   "dossier": "5379833333333336",
+   "live": 5379833333333336,
+   "match": true
+  },
+  {
+   "item": "game115 state/depositCount",
+   "dossier": "Cancelled (2), depositCount 1, endedAt 451829168 block/1776025191 ts",
+   "live": "state 2, depositCount 1, endedAt 1776025191, createdAt 1776025009",
+   "match": true
+  },
+  {
+   "item": "depositor deposit status / refundClaimed",
+   "dossier": "true / false",
+   "live": "true / false at fresh pin",
+   "match": true
+  },
+  {
+   "item": "historical deposit event",
+   "dossier": "GameDeposit(115, 0xFb08..., 700000000000000) at block 451828477 tx 0xf660d9...",
+   "live": "log verified: block 0x1aee5afd=451828477, tx 0xf660d9..., topic amount 0x27ca57357c000=700000000000000",
+   "match": true
+  },
+  {
+   "item": "cancellation tx",
+   "dossier": "tx 0xe4d1... block 451829168 by backend 0x85a6...",
+   "live": "receipt block 0x1aee5db0=451829168 from 0x85a6faf0ae7f9464267e1461bc290024d807f886",
+   "match": true
+  },
+  {
+   "item": "stakeAmount changes",
+   "dossier": "4 changes 0.05->0.025->0.002->0.0007->0.0022 at blocks 369320523,386454320,420906724,460974504",
+   "live": "all 4 StakeAmountSet logs verified at exact blocks; latest old=700000000000000 new=2200000000000000",
+   "match": true
+  },
+  {
+   "item": "actor restriction",
+   "dossier": "only registered depositor can call; arbitrary attacker reverts",
+   "live": "fork-proven: attacker requestRefund reverts 0xbb8a5fa2 NoDepositFoundForRefund; permissionlessTimeoutRefund reverts 0x919142bc GameAlreadyEnded; depositor eth_call succeeds",
+   "match": true
+  },
+  {
+   "item": "ETH/USD",
+   "dossier": "$1,519.03",
+   "live": "$1,547.39284921 (Chainlink 0x639Fe6ab... latestRoundData at pin 536405237)",
+   "match": "different price/time"
+  },
+  {
+   "item": "gross over-refund USD",
+   "dossier": "$2.28 gross / ~$2.27 net",
+   "live": "gross $2.321089 over-refund; net over historical deposit $2.262870 after all costs",
+   "match": "small difference from ETH price and bridge quote"
+  },
+  {
+   "item": "depositor gas",
+   "dossier": "not mentioned; says gas ~$0.0055",
+   "live": "depositor balance 304,773,000,000 wei < conservative forge max-fee gas estimate 4,691,646,187,866 wei (115,866 gas * 0.040492001 gwei); shortfall 4,386,873,187,866 wei (~$0.00679); needs top-up",
+   "match": false
+  },
+  {
+   "item": "other chains",
+   "dossier": "Ethereum and Base zero value at pin",
+   "live": "Ethereum proxy 0x7c01a2a7... balance 0 at block 26703132; Base proxy 0xEDA... balance 0 at block 74799733",
+   "match": true
+  }
+ ],
+ "dossier_claims_found_wrong": [
+  "Implementation address contains an extra hex digit (invalid 41 hex chars).",
+  "Dossier omits that the specific depositor 0xFb08... has only 304,773,000,000 wei at pin, insufficient to pay the ~4.692e12 wei conservative max-fee gas estimate for requestRefund; a top-up of ~4.387e12 wei (~$0.00679) is needed even if the depositor key is controlled.",
+  "Dossier net ~$2.27 omitted current bridge costs; rigorous all-in net over the historical deposit is $2.2629 at fresh pin and fresh quotes (still < $5)."
+ ]
+}

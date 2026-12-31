@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-153",
+  "protocol": "P2PFlip",
+  "chain": "Matchain (chain id 698)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.001,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No live victim flip: fresh block 190099567 activeFlipCount()=0, nextFlipId()=460 unchanged from dossier pin 189735117 => zero flips created in 364,450 blocks (~25.3 h); last flip #459 createdAt=1751984249 (2025-07-08T14:17:29Z) is 534 days before fresh and resolved (0.1 MAT). No permissionless function can create a third-party flip; requires victim action that is neither present nor forceable.",
+    "Selective-revert bug verified live on deployed proxy/implementation in fork tests with synthetic flips: losing attempt reverts and rolls back stake; winning attempt pays 2X - fee where fee=0.01X -> own-capital net +0.99X; current realizable value is $0 because no open flip exists.",
+    "Even at minimum live stake, 1 USDT flip nets $0.99 (<$5 floor) and min native 0.0001 BNB nets $0.0453 (<$5); needs victim stake >=5.0505 USDT or >=0.011039 BNB to clear $5 before bridge costs. Dossier 10 USDT example (net $9.9 own / $9.869909 flash) is conditional only.",
+    "Historical flips 450-459 are all 0.1 MAT resolved and MSwap getPair returns zero for MAT/USDT, MAT/WBNB, MAT/WETH -> MAT has no observable DEX exit, value $0. DEX USDT exits are severely imbalanced: USDT/WBNB implied $10,910/BNB (1 USDT->~$0.041), USDT/WETH 1 USDT->~$0.66; direct USDT Hyperlane bridge fee/min is UNVERIFIED.",
+    "Cross-chain ETH treasury: Matchain native BNB bridge via BSC requires 7-day challenge for withdrawals; Router Nitro/Hyperlane token routes documented but exact live fee/minimum/time UNVERIFIED (wallet/JS-gated quote); no victim now so funding would only add cost/risk."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

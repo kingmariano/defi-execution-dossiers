@@ -1,0 +1,31 @@
+{
+  "package": "EX-364-mint-club-v1-zap-stranded-token-sweep",
+  "verdict": "NO-GO",
+  "warning": "UNSIGNED TEMPLATE ONLY. No key, nonce, signature or broadcast. Live net on BSC is ~$0.0333 USD, far below $5; ETH bridge round-trip costs more than gross. Use script/Sweep.s.sol via run.sh --dry-run for canonical fork simulation.",
+  "chainId": 56,
+  "pinnedBlock": 142303103,
+  "pinnedBlockHash": "0x745649e14d7acf557ad50bce608be2c23cd18cf349fba953f21a7a3d7be33959",
+  "addresses": {
+    "MINT": "0x1f3Af095CDa17d63cad238358837321e95FC5915",
+    "WBNB": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+    "USDT": "0x55d398326f99059fF775485246999027B3197955",
+    "MintClubBond": "0x8BBac0C7583Cc146244a18863E708bFFbbF19975",
+    "MintClubZapV2": "0x5d1f0031eC952761294D6326A41f123AE7785546",
+    "MintClubZapV5": "0x35A358F72024ac7ca040CAAE314296E5377E6157",
+    "BUIDLER": "0x5b46362b26B97c7acC40e5FFF67B502B4f247653",
+    "ECW": "0xD5612b54A7Ce0e463fc394692c55858b1fDE6F18",
+    "PancakeRouterV2": "0x10ED43C718714eb63d5aA57B78B54704E256024E"
+  },
+  "transactions": [
+    {"step": 1, "to": "0x10ED43C718714eb63d5aA57B78B54704E256024E", "function": "swapExactETHForTokens(uint256,address[],address,uint256)", "value": "10000000000000", "note": "Buy MINT with 0.00001 BNB via path [WBNB,MINT]; gives ~57,899 MINT >> 2,000 wei needed."},
+    {"step": 2, "to": "0x1f3Af095CDa17d63cad238358837321e95FC5915", "function": "approve(address,uint256)", "args": ["0x5d1f0031eC952761294D6326A41f123AE7785546", "1000"], "value": "0"},
+    {"step": 3, "to": "0x5d1f0031eC952761294D6326A41f123AE7785546", "function": "zapIn(address,address,uint256,uint256,address)", "selector": "0xb487c54a", "args": ["0x1f3Af095CDa17d63cad238358837321e95FC5915", "0x5b46362b26B97c7acC40e5FFF67B502B4f247653", "1000", "0", "0x0000000000000000000000000000000000000000"], "value": "0", "note": "Mints 1 wei BUIDLER then transfers ZapV2 full 550 BUIDLER + 1 wei to caller."},
+    {"step": 4, "to": "0x5b46362b26B97c7acC40e5FFF67B502B4f247653", "function": "approve(address,uint256)", "args": ["0x8BBac0C7583Cc146244a18863E708bFFbbF19975", "<swept BUIDLER amount>"], "value": "0"},
+    {"step": 5, "to": "0x8BBac0C7583Cc146244a18863E708bFFbbF19975", "function": "sell(address,uint256,uint256,address)", "args": ["0x5b46362b26B97c7acC40e5FFF67B502B4f247653", "<swept BUIDLER amount>", "0", "0x0"], "value": "0"},
+    {"step": 6, "to": "0x1f3Af095CDa17d63cad238358837321e95FC5915", "function": "approve(address,uint256)", "args": ["0x35A358F72024ac7ca040CAAE314296E5377E6157", "1000"], "value": "0"},
+    {"step": 7, "to": "0x35A358F72024ac7ca040CAAE314296E5377E6157", "function": "zapIn(address,address,uint256,uint256,address)", "args": ["0x1f3Af095CDa17d63cad238358837321e95FC5915", "0xD5612b54A7Ce0e463fc394692c55858b1fDE6F18", "1000", "0", "0x0"], "value": "0"},
+    {"step": 8, "to": "0xD5612b54A7Ce0e463fc394692c55858b1fDE6F18", "function": "approve(address,uint256)", "args": ["0x8BBac0C7583Cc146244a18863E708bFFbbF19975", "<swept ECW amount>"], "value": "0"},
+    {"step": 9, "to": "0x8BBac0C7583Cc146244a18863E708bFFbbF19975", "function": "sell(address,uint256,uint256,address)", "args": ["0xD5612b54A7Ce0e463fc394692c55858b1fDE6F18", "<swept ECW amount>", "0", "0x0"], "value": "0"},
+    {"step": 10, "to": "0x10ED43C718714eb63d5aA57B78B54704E256024E", "function": "swapExactTokensForTokens(uint256,uint256,address[],address,uint256)", "args": ["<all MINT balance>", "0", "[0x1f3Af095CDa17d63cad238358837321e95FC5915,0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c,0x55d398326f99059fF775485246999027B3197955]", "<signer>", "<deadline>"], "value": "0", "note": "Canonical script encodes approvals and router swaps; expected USDT out ~0.068193 USD on 0.00001 BNB input, net ~0.03328 USD after 0.004547 USD BNB input and ~0.03036 USD gas."}
+  ]
+}

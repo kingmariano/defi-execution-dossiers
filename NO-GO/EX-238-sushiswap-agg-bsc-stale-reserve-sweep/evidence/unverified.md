@@ -1,0 +1,6 @@
+# EX-238 UNVERIFIED notes
+
+- **Fresh ETH↔BSC bridge quotes:** Relay API (`api.relay.link/quote`) returned HTTP 429 on 2026-12-30; prior live-campaign samples (EX-101/EX-133, 2026-12-24) are cited for relay/deBridge fixed fees. Fixed-fee floor (~$1+ per bridge leg) is still orders of magnitude above the $0.22229 gross, so this does not change the NO-GO.
+- **Ethereum full token re-scan:** batch RPC attempts hit HTTP 429/403 during this run; prior dossier evidence `eth_reserve_gaps.json` (ETH block 26724788) and fresh spot checks (RP12 stETH gap ~0.00001666 stETH, stLINK ~0.00000197 stLINK) show sub-dollar dust only. No fresh full 458-token Ethereum scan was completed.
+- **Other-chain full token-list scan:** native balances/reserves were freshly checked on Base, Arbitrum, Optimism, Polygon, Avalanche (all native gaps = 0 because reserve == balance); only major tokens (WETH/WPOL/WAVAX/USDC/USDT) were spot-checked (all gaps ≤1 wei). Exhaustive full token-list scanning on those chains was not performed.
+- **Sushi deployer/admin upgradeability:** RP12 runtime codehash unchanged at fresh pin; no verified upgrade path examined beyond live code. Owner rescue of stranded tokens could remove the dust gap at any time.

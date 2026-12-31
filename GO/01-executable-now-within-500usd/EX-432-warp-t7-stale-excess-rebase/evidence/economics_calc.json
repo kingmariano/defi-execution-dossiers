@@ -1,0 +1,95 @@
+{
+ "as_of_utc": "2026-12-31T00:44:15Z",
+ "pin_block": 99980754,
+ "prices": {
+  "DAI_usd": "1.0000216539144335",
+  "POL_usd_defillama": "0.05764646068239869",
+  "POL_usd_coingecko": "0.057915",
+  "ETH_usd_from_lifi_quote": "1614.11",
+  "ETH_gasPrice_gwei": "0.708409119"
+ },
+ "protocol": {
+  "attack_x_t7_raw": 16880000000,
+  "attack_x_t7": "16.88 t7",
+  "pair_t7_reserve_raw": 16890980373,
+  "pair_dai_reserve_raw": "10339504370826661345",
+  "pair_dai_drained_raw": "7150529248625628018",
+  "pair_dai_drained": "7.150529248625628018",
+  "setup_cost_dai_raw": "251000000000000000",
+  "setup_breakdown": {
+   "ship_list_price_dai": "0.25 (0.025 seller + 0.225 marketplace royalty per trace)",
+   "fuel_parts": "10 x 0.0001 = 0.001 DAI",
+   "ship_seller_raw": "25000000000000000",
+   "ship_royalty_raw": "225000000000000000",
+   "parts_pay_each_raw": "100000000000000",
+   "parts_count": 10
+  },
+  "gross_gain_dai": "6.899529248625628018",
+  "gross_gain_usd": "6.8996786504416091878965769721978030",
+  "t7_minted_raw": "45839785683",
+  "excess_remaining_raw": "392044884",
+  "flashswap_repayment_raw": "16930792379",
+  "flashswap_fee_raw": "50792379",
+  "flashswap_fee_t7": "0.050792379",
+  "flashswap_fee_usd_at_pool_price": "0.0310922980798761628516589573632910285117405186153074929039230"
+ },
+ "gas": {
+  "phase1_deploy_transfer_setup_gas": "6234764",
+  "phase2_attackAndSell_gas": "5547260",
+  "venv_swap_gas_estimate": "400000",
+  "total_gas_expected": "12182024",
+  "gas_price_wei": "280000000000",
+  "gas_cost_pol": "3.41096672",
+  "gas_cost_usd": "0.1966301589134504213615968",
+  "forge_setup_script_estimate_gas": "7112870 (with 15% buffer; max fee 540 gwei -> 3.8409498 POL)",
+  "l1_data_fee": "0 on Polygon PoS legacy gas model; no EIP-4844 L1 data fee in tx"
+ },
+ "target_chain_only": {
+  "net_after_setup_and_gas_dai": "6.70290334743261743991502931232556325790631860508456650971877",
+  "net_after_setup_and_gas_usd": "6.7030484915281587665349801721978030",
+  "min_capital_target_chain": {
+   "DAI": "0.251",
+   "POL_for_gas": "3.41096672",
+   "USD": "0.4476355940459732298615968"
+  }
+ },
+ "eth_treasury_full_cycle": {
+  "funding_bridge": {
+   "route": "Ethereum ETH -> Polygon native POL via LiFi/Relay (relaydepository)",
+   "input_eth": "0.001",
+   "input_usd": "1.61411",
+   "output_pol": "27.230835390570424122",
+   "output_pol_usd": "1.56976128169138872946280389359720018",
+   "bridge_fee_usd": "0.04434871830861127053719610640279982",
+   "l1_gas_estimate_gas": "131149",
+   "l1_gas_eth": "0.000092907147547731",
+   "l1_gas_usd": "0.14996235592826808441",
+   "execution_seconds_quote": 1,
+   "quote_timestamp": 1798677011
+  },
+  "polygon_swaps": {
+   "swap1_pol_to_dai_via": "QuickSwap V2 pair 0xeef611894ceae652979c9d0dae1deb597790c6ee (WPOL/DAI), reserves 41976.325180223958783020 WPOL / 2413.682443199891305148 DAI",
+   "swap1_pol": "4.6",
+   "swap1_dai_out": "0.263682470367185427",
+   "dai_after_setup": "0.012682470367185427",
+   "swap2_pol_input_after_gas_and_exit_gas_reserve": "19.034550950570424122",
+   "swap2_dai_out": "1.090729879137390997",
+   "total_dai_before_exit": "8.253941598130204442"
+  },
+  "exit_bridge": {
+   "route": "Polygon DAI -> Ethereum DAI via LiFi/Relay (relaydepository)",
+   "quote_input_dai": "7.2",
+   "quote_output_dai": "7.075926954559911637",
+   "quote_ratio": "0.982767632577765505138888888888888888888888888888888888888889",
+   "quote_fee_pct": "1.72323674222344948611111111111111111111111111111111111111110",
+   "quote_polygon_gas": "661,849 gas = 0.0111 USD at 290 gwei",
+   "applied_output_dai": "8.11170664382955938397080674670345716027777777777777777777778",
+   "applied_output_usd": "8.11188229403113452271046525752421224144732506567286930555556",
+   "large_amount_quote_note": "LiFi API rate-limited for a second 8.3 DAI quote; proportional application of live 7.2 DAI quote ratio (fee mostly fixed+service); small-amount quote UNVERIFIED but conservative"
+  },
+  "net_profit_usd": "6.347809938102866438300465258",
+  "min_capital_eth_treasury_usd": "1.76407235592826808441"
+ },
+ "max_profit_usd_note": "max = target-chain-only net after gas (6.70) if working capital already on Polygon; gross before gas 6.90; setup ship NFT not valued as recoverable",
+ "expected_profit_now_usd": "6.347809938102866438300465258"
+}

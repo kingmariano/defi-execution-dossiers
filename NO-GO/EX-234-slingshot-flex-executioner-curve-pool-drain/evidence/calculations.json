@@ -1,0 +1,132 @@
+{
+ "ex_id": "EX-234",
+ "pinned_block": 537905263,
+ "pinned_block_hash": "0x1c1b926761f7d6e707cf470a95c60a80559170853824e046d7f6981cda0b68be",
+ "pinned_time_utc": "2026-12-30T01:14:44Z",
+ "chain": "Arbitrum One (42161)",
+ "live_state": {
+  "executioner": "0x3C6A4e49Ef7584033A0956eac0e5DE3feEDf69E0",
+  "fUSDC_balance_raw": 91328,
+  "fUSDC_decimals": 6,
+  "fUSDC_amount": 0.091328,
+  "old_executioner_fUSDC_raw": 851,
+  "old_executioner_USDCe_raw": 1555,
+  "core_native": "0",
+  "exec_native": "0",
+  "exec_WETH": "0",
+  "exec_USDC": "0",
+  "old_core_native_wei": "28100000000000000",
+  "old_core_DAI_raw": "13000000000000000000",
+  "registry_isModule": true,
+  "core_executioner_matches": true,
+  "code_keccak": {
+   "core": "0x05c5599649521bfe7511106c67d257af604005cd21cc491c3ad5a353fc2eff28",
+   "executioner": "0x72e40ac860f3450cff92f516daf596b11b28eb855a0e99313bfde29361a3102a",
+   "module": "0xe6196cf0bdccb3a5fbe28f8decd352fc2ede57133c3cf638d6391eaab523fcbc"
+  }
+ },
+ "prices": {
+  "ETH_USD": 1534.0075613,
+  "USDC_USD": 0.99981312,
+  "chainlink_ETH_updatedAt": 1798593037,
+  "chainlink_USDC_updatedAt": 1798593179
+ },
+ "gas": {
+  "gasPrice_wei": 20104000,
+  "baseFee_wei": 20004000,
+  "usd_per_gas": 3.0839688012375194e-08
+ },
+ "exit_liquidity": {
+  "best_channel": "Uniswap V3 fUSDC/USDC fee=500 pool 0x6D6E11ee57b784AB0B0E5738AD142016d0aC083a",
+  "fUSDC_in_raw": 91328,
+  "usdc_out_raw_fee500": 23399,
+  "usdc_out_usd_fee500": 0.02339462719488,
+  "fee100_usdc_out_raw": 1758,
+  "fee3000_usdc_out_raw": 13,
+  "fluid_erc20Out": "REVERTS NotEnoughAvailableUserBalance (0x47bc4b2c) for 91328 and probes 10000/30000/32500/32700/32734; LP aUSDC balance raw=182 (0.000182 USDC), USDC idle raw=32552 but Aave withdraw path has only 0.000182 aUSDC",
+  "coingecko_mark_usd": 0.898297,
+  "coingecko_implied_gross_usd": 0.08203,
+  "dexscreener_pairs": 0,
+  "reconciliation": "Dossier valued 91328 raw fUSDC at $0.898297 (CoinGecko mark) = $0.08203 gross; live DEX exit at pin is only 23,399 raw USDC = $0.023395 (0.2562 USD/fUSDC). Fluid NAV parity is not redeemable because Fluid LP lacks Aave USDC liquidity for this size."
+ },
+ "gas_breakdown": {
+  "fork_deploy_gas": 623265,
+  "fork_attack_gas": 313186,
+  "deploy_tx_calldata_bytes": 2356,
+  "deploy_calldata_gas_estimate": 37444,
+  "deploy_intrinsic": 21000,
+  "attack_tx_calldata_gas_estimate": 64,
+  "attack_intrinsic": 21000,
+  "drain_tx_gas_estimate": 1015959,
+  "drain_gas_cost_usd": 0.031331858593364695,
+  "exit_approve_gas_estimate": 46000,
+  "exit_swap_internal_gas": 167819,
+  "exit_tx_intrinsic": 21000,
+  "exit_calldata_gas_estimate": 4096,
+  "exit_tx_gas_estimate": 239491,
+  "exit_gas_cost_usd": 0.0073858277217717485,
+  "all_in_gas_cost_usd": 0.038717686315136446
+ },
+ "economics": {
+  "gross_exit_usd": 0.02339462719488,
+  "net_after_all_gas_usd": -0.015323059120256444,
+  "net_if_fUSDC_valued_at_exit_without_swap_gas": -0.007937230945045696,
+  "max_extractable_gross_upper_bound_usd": 0.02339462719488,
+  "min_capital_local_usd": 0.038717686315136446,
+  "min_capital_note": "Local Arbitrum gas+1 wei; from L1 treasury Across minDeposit 0.000323951692323640 ETH = $0.49694 plus L1 send gas",
+  "five_dollar_shortfall_usd": 4.961282313684864,
+  "gross_below_5_by_x": 213.72,
+  "repatriation": "Across Arbitrum->Ethereum live quote 0.001 ETH -> 0.000991123721754911 ETH, total relay fee 0.000008876278245089 ETH (~$0.01362), minDeposit 0.000323951692323640 ETH (~$0.497), ~6s; 0.023 USDC ~0.0000152 ETH is below min deposit; fixed bridge/CEX costs exceed gross."
+ },
+ "flashloan": {
+  "determination": "unnecessary (capital is 1 wei ETH + gas)",
+  "aave_v3_provider": "0x794a61358D6845594F94dc1DB02A252b5b4814aD; WETH reserve aToken 0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8 holds 14746.8374768208 WETH; FLASHLOAN_PREMIUM_TOTAL=5 bps",
+  "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 106.28801445776257 WETH; 0 fee",
+  "amount_needed": "1 wei WETH principal (0.000000000000000001 WETH); fee at 5 bps on 1 wei=0/1 wei",
+  "repayment": "would repay 1 wei (or 2 wei if rounded up) + callback overhead; flashloan strictly worse because it adds pool call+callback gas and cannot finance gas itself",
+  "acquisition_only": "not needed; fromToken is attacker-deployed contract with self-minted 1 atomic unit; flashloan of fUSDC cannot create fromToken allowance/fake pool",
+  "lp_receipt_pt": "fUSDC itself is a Fluid BeaconProxy receipt token but cannot be borrowed to drain itself; direct redemption fails; no helpful LP/PT flashloan",
+  "collateralized_loop": "not applicable; one-shot 0.091328 fUSDC balance, no collateral/loop market",
+  "cross_chain_non_atomic": "not needed; exploit is atomic within one Arbitrum transaction"
+ },
+ "siblings": [
+  {
+   "target": "Arbitrum new Executioner 0x3C6A...F69E0",
+   "balance_usd": "0.023395 exit",
+   "status": "primary, fork-proven"
+  },
+  {
+   "target": "Arbitrum old Executioner 0x6385...C6FD",
+   "balance": "851 raw fUSDC + 1555 raw USDC.e",
+   "balance_usd": "~0.0023",
+   "status": "dust; separate deploy/tx gas > value"
+  },
+  {
+   "target": "Polygon Executioner 0x706c...CAF9",
+   "balance": "0.238513080675618015 POL native + 166 raw USDT",
+   "balance_usd": "~0.0129 POL + $0.000166 at POL $0.0541",
+   "status": "native not shown reachable via ERC20 Curve module; dust"
+  },
+  {
+   "target": "Base Executioner 0x7659...A695",
+   "balance": "149 raw USDC",
+   "balance_usd": "0.000149",
+   "status": "dust; not worth tx"
+  },
+  {
+   "target": "Base core 0xe633...FEE1",
+   "balance": "0.120791 ETH native ($185.94)",
+   "status": "PROTECTED: rescueTokens reverts Adminable: not a SLINGSHOT_ADMIN_ROLE (hasRole DEFAULT_ADMIN false); same for Polygon/BSC/Optimism/Arbitrum cores"
+  },
+  {
+   "target": "Optimism/BSC/Ethereum executors",
+   "balance": "0 native; 0 USDC/WETH checked",
+   "status": "dust/zero"
+  },
+  {
+   "target": "Ethereum/Polygon/etc core admin balances",
+   "balance": "e.g. Polygon core 30.61 POL, BSC 0.0145 BNB, Optimism 0.0209 ETH",
+   "status": "admin-only rescue (SLINGSHOT_ADMIN_ROLE); attacker hasRole=false eth_call revert"
+  }
+ ]
+}

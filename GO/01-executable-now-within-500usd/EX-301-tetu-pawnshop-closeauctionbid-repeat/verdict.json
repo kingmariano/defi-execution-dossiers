@@ -1,0 +1,125 @@
+{
+ "ex_id": "EX-301",
+ "protocol": "Tetu Pawnshop",
+ "chain": "Polygon (chain id 137)",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 99932161,
+ "state_checked_at": "2026-12-30T04:09:37Z",
+ "min_capital_usd": 0.3242664581408725,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 flashLoan (fee 0% live; fork-proven at block 99932975: WPOL 1, USDC.e 13.473, DAI 0.0016, UNI 1.1, USDT 3.10001; live Vault balances ample at block 99932101); TETU 999.7532 bought inside tx from borrowed USDC.e via QuickSwap V2; Aave V3 Polygon 0x794a61358D6845594F94dc1DB02A252b5b4814aD fallback (5 bps, aUSDC.e 1,731,266.68 USDC.e at block 99932101)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 21.3,
+ "max_profit_usd": 21.3,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE (Layerswap) native ETH Ethereum -> native POL Polygon: send 0.0002 ETH (~$0.308) -> 5.5803962 POL, ~17 s, fixed+LayerSwap fee ~$0.006-0.009 + L1 gas 178,042 gas ~$0.0162 (quote evidence/funding_quote_lifi.json). Fallback: Across Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 ETH->WETH min 0.000324 ETH (~2 s) then WETH->POL if POL gas seeded; or CEX POL withdrawal (~$1-2, KYC).",
+ "bridge_route_chain_to_eth": "After exploit exit swaps (Uniswap V3 USDT->native USDC 0.01%, UNI->USDC.e 0.3%, WPOL->USDC.e 0.05%, QuickSwap TETU->USDC.e, all USDC.e->native USDC 0.01%) yield 21.557188 native USDC; approve Polygon Across SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 and depositV3 native USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359 -> Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48: output 21.541993 USDC, fee 0.015195 USDC, ~7 s, min 0.500140 / max 562,336.88 USDC (evidence/repatriation_quote_across.json). Fallback Across USDT route or Polygon PoS bridge; optional USDC->ETH on Ethereum Uniswap V3.",
+ "private_mempool": "Polygon Private Mempool (official Polygon, launched 2026-04-02; write-RPC endpoint with free/paid tiers via request/access) via env POLYGON_PRIVATE_RPC_URL in submit.sh, OR bloXroute BDN polygon_private_tx at https://api.blxrbdn.com/ with Authorization: $BLXR_AUTH (prepaid balance). Single atomic contract-creation tx; public mempool lets a copycat re-send the deploy bytecode with higher gas, so submit privately; fallback own/trusted RPC with high priority and no pre-published signed tx.",
+ "siblings": [
+  "v1.0.5b 0xDeABAd6Cf2Ffc7357651D0C52739536e89870532 (codehash 0x847e73dd...e39aa): DRAINED in package; USDC.e 8.36, USDT 1.10, UNI 1.1, TETU 591.75, WPOL 1, tetuBAL 0.1",
+  "v1.0.2a 0xe57527957CC0DF30D9B102AAdbB9Ff7d04469279 (0x416452b7...6551e): DRAINED; USDC.e 5.00, USDT 1.00001, DAI 0.0016, TETU 11.0022",
+  "v1.0.3b 0x77E3012dD1d768B4897AB20062722c078B388297 (0x80697e3b...2f7f0): DRAINED; USDC.e 0.113, USDT 1.00, TETU 397.001",
+  "main v1.0.6 0x0c9FA52D7Ed12a6316d3738c80931eCbC6C49907 (0x9814a6fa...e60e7): open; tetuBAL 0.11 NAV ~$0.015, AVA 1M no liquidity; excluded (no DEX pair for tetuBAL acquired/exit via SmartVault+Balancer)",
+  "v1.0.5c 0xfc401021F98eab05Ed6680d212dcAF700ac82Dcc: open; SACRA 1 no DEX pair; $0",
+  "v1.0.1a/b/c, v1.0.2b, v1.0.3a/c/d, v1.0.5a: open but empty ($0)",
+  "v1.1.0 0x603cd28b7feb303b980462Fd80BD2D1A516a642e and v1.0.0a 0xbDE91d7aC25379BEB975b063c6D31A04d3bA9B82, v1.0.0b 0xDE9aeB389A74b32a66D960b38c1B453A4ff4bDC0, v1.0.0c 0x3CA8A3f92410e0AcCeDA9d587055d908375D4930: restricted via controller 0x6678814c273d5088114b6e40cc49c8db04f9bc29; sample EOA isAllowedUser=false; not permissionless",
+  "Deployer 0xbbbbb8c4364ec2ce52c59d2ed3e56f307e529a94: nonce 18,947 live, 0 code-bearing contracts in nonces 18,812-18,960; 17-shop family complete",
+  "Duplicate/overlap: pocs/INDEX.csv line 302 only EX-301 for Tetu Pawnshop; grep of 416 dossiers and EX-01..EX-223 reports shows no other Tetu Pawnshop/shop target; no overlap with EX-400/401 (Keys) or EX-371/EX-150"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: shop code upgraded/paused or hidden guard/state change",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight 4 codehashes + 12 exact balances + deposit configs; contract _checkState reverts StateChanged; single atomic tx; fork-tested deployed bytecode"
+  },
+  {
+   "risk": "Smart contract: non-standard token behavior (USDT approve/transfer/fee-on-transfer)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "approve(0)+max; fork test executes exact transfers for USDC.e/USDT/DAI/UNI/WPOL/TETU; skip spam/illiquid tokens"
+  },
+  {
+   "risk": "Market: DEX price/slippage moves during exit swaps",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Exit in same/next block via deep Uniswap V3/QuickSwap pools; fork exit 21.557188 USDC; ~$21 notional; stabels/UNI/WPOL deep, TETU dust"
+  },
+  {
+   "risk": "Execution: gas spike, RPC outage, nonce/order, deploy revert",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "13,568,416 gas measured; 16M limit; 36% POL buffer (5.58 POL vs 4.095 POL need); atomic all-or-nothing; alternate RPC; L1 gas ~$0.016"
+  },
+  {
+   "risk": "MEV/front-run: copycat sees deploy bytecode in public mempool and re-sends with higher gas",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Submit via Polygon Private Mempool or bloXroute polygon_private_tx; submit.sh never prints raw tx; single atomic tx; never use public mempool"
+  },
+  {
+   "risk": "Bridge: LI.FI/Layerswap funding unavailable or Across paused/delayed/fee changes",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live quotes saved; fallback Across ETH->WETH with seeded POL or CEX POL; Across min/max/fill checked; fallback Across USDT/PoS bridge or hold USDC on Polygon"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/AML, bridge KYC, token characterization",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless contract calls, no KYC in exploit path, small size; CEX fallback requires KYC"
+  },
+  {
+   "risk": "Counterparty/admin: Tetu owner/controller upgrades or restricts shop first; another searcher drains",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Execute promptly; codehash/balance preflight; atomic single tx; no admin action dependency; if state changes abort"
+  },
+  {
+   "risk": "Token behavior: QuickSwap TETU pool thin liquidity ($106 TVL) or swap fails",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Only 999.7532 TETU (~$0.021) needed; buy exact via swapTokensForExactTokens max 0.10 USDC.e; actual fork cost 0.020741 USDC.e; 2,564,996 TETU / 53.03 USDC.e reserves"
+  },
+  {
+   "risk": "Key handling / operational security",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "PRIVATE_KEY env only; never printed/stored; unsigned tx JSON uses throwaway sender; private mempool submission; no keys in files"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/TetuDrain.s.sol",
+  "broadcast/src/TetuPawnshopDrain.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/TetuFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/across_quotes.json",
+  "evidence/calculations.json",
+  "evidence/contract_sizes.log",
+  "evidence/dexscreener_pools.json",
+  "evidence/dry_run.log",
+  "evidence/fork_verify.log",
+  "evidence/fresh_live_state.json",
+  "evidence/funding_quote_lifi.json",
+  "evidence/lender_liquidity_live.json",
+  "evidence/lifi_funding_low_probe.json",
+  "evidence/prices.json",
+  "evidence/repatriation_quote_across.json",
+  "evidence/restricted_gate_checks.json",
+  "verdict.json"
+ ]
+}

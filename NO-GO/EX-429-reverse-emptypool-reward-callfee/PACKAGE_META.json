@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-429",
+  "protocol": "Reverse",
+  "chain": "Harmony",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.064284,
+  "min_capital_usd": 4.2e-05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": false,
+  "blockers": [
+    "DECISIVE: Harmony shard-0 L1 permanently halted at final block 93624315 (hash 0xfe561c86…7c90, 2026-09-10T14:41:43Z); api.harmony.one, rpc.s0.t.hmny.io and harmony-0.drpc.org all return head 0x59497fb; block 93624316 returns null; net_peerCount=1; web/sunset sources confirm chain ceased and ONE migrated to ERC-20 on Ethereum. No tx can be mined; realizable value now $0; requires chain resume/fork (none planned).",
+    "Dossier valuation error 277.5x: true historical gross is $0.064326 not $17.84. Dossier assumed Harmony bridged 1USDC=$1 from WONE/1USDC pair (0.179626 1USDC per WONE); WONE market price at final block timestamp is $0.0006472708969276761 (DefiLlama historical; CoinGecko 2026-09-10 close $0.0006455836), implying 1USDC=$0.0036034 (depegged) and 1.344599 WONE from UST swap. True gross 98.0358 WONE*$0.00064727 + 1.3446 WONE*$0.00064727 = $0.064326; gas 645,790*100 gwei=0.064579 ONE=$0.0000418; net $0.064284.",
+    "True historical value <$5 by ~78x even if chain were live; max exit is capped by dead pools (98.064115 WONE + 1.384891 UST reserves); no loop/stream reaching $5 and no live bridge/exit; liquidity is frozen/stranded and cannot migrate.",
+    "Dossier UST/WONE pair address 0x4dab… has no code (size 0); official Reverse map pair 0x61356c852632813f3d71d57559b06cdff70e538b has 68,380.5266 UST / 66,693.9326 WONE (0.97533 WONE/UST). Dossier ratio close but address wrong; not used in PoC. PoC gas 645,790 matches; IIS 647,810 test/639,944 exploit slice.",
+    "What would change verdict: only an official resumed/forked Harmony chain with this state (still <$0.07 => still NO-GO on economics), or a deep real exit for T2 making value >=$5 (no such market exists)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

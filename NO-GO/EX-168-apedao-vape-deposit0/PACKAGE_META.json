@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-168",
+  "protocol": "ApeDAO (vAPE MasterChef MC3)",
+  "chain": "Fantom Opera (chain id 250)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 3.8979,
+  "max_profit_usd": 3.8979,
+  "min_capital_usd": 0.0023,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Existing-staker key gate (decisive): caller must be one of 20 unique active staker EOAs with pending rewards (42 active positions, 34 pending>0, 16 unique pending addresses; all eth_getCode=0). Fresh wallet deposit accrues 0 pending after emissions ended 1643104800 (fork negative control); no transferable stake/receipt token and no permitted way to manufacture the gate.",
+    "Profit < $5 (decisive): gross exit 3.900211 USDC; gas 0.00399699 FTM = $0.00228; net $3.89793. Family max = $3.89793 (MC2 old vAPE has no DEX pair; MC1 token supply 0).",
+    "Cross-chain/repatriation unverified/no route (decisive): Across unsupported chain 250, deBridge excludes 250, Relay chains exclude 250, LiFi HTTP 429, Binance FTMUSDT/FTMUSDC/FTMETH status BREAK; Fantom USDC cannot be economically moved to ETH treasury.",
+    "Ordering/public mempool risk: 38 sequential deposit(1,0) calls from an EOA cannot be batched atomically; 19 other staker EOAs can drain the same vAPE after first call; public Fantom mempool/gossip increases race risk.",
+    "What flips verdict: user proves control of an existing staker EOA, a verified Fantom->ETH route with fee keeping net >= $5 exists, and higher realizable exit liquidity emerges; current maximum $3.90 and stale thin pair make this NO-GO."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

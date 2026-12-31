@@ -1,0 +1,13 @@
+EX-189 preflight: finalized_block=38794309 head=0x1e8ed7b632971a83199d2e2977d424dbd1d71cdce5ca022c52dae44facfe8b28
+  code ids match dossier for old SuperToken and old StreamCore
+  supertoken free=76.000000 VARA frozen=1.000000 spendable=75.000000 VARA
+  streamcore free=1.000000 VARA; attacker A=0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa free=0.000000; receiver B=0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb free=0.000000
+  IsPaused=00 (expect 00)
+  GetSuperToken(wVARA)=0171de1ef1f4dec1a4fe862aa6c92747c8499bbf1af128625749027392709f4a72 (expect 01+71de...)
+  IsFlowController(old StreamCore)=01 (expect 01)
+  sim CreateStream(A->B): 0400000000000000 (expect 0400000000000000 stream id 4)
+  sim UpdateFlow(from controller): 00 (expect 00)
+  sim UnwrapNative(75 VARA) from inflated admin: 00 (expect 00)
+  control UnwrapNative from zero-balance A: 014c496e73756666696369656e7442616c616e6365 (expect 014c...InsufficientBalance)
+DRY-RUN OK: path live; expected net ~74.715 VARA (~$0.025); bridge/CEX repatriation UNECONOMIC (2250 VARA fee > 30x gross); verdict NO-GO.
+No transaction signed or broadcast. Broadcast only with explicit env gates.

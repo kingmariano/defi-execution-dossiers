@@ -1,0 +1,120 @@
+{
+ "ex_id": "EX-298",
+ "protocol": "Weld Finance",
+ "chain": "Kava",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 24177607,
+ "state_checked_at": "2026-12-30T01:28:35Z",
+ "min_capital_usd": 0.54,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Equilibre Solidly pair 0xB65D7381686A7829dC238AbF785BB2dEE313fB20 (MAI/MultiUSDC) hook() flash swap, 4 bps fee, 71,616.612243 token liquidity",
+ "flashloan_fee_usd": 0.94,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 6.54,
+ "max_profit_usd": 7.49,
+ "maturity_days": 31,
+ "maturity_date": "2027-01-30T01:28:35Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum USDC -> SquidRouter 0xce16F69375520ab01377ce7B88f5BA8C48F8D666 bridgeCall('USDC',0.5e6,'kava',...,payload64) via Axelar (~0.0000074 ETH ~$0.011, 2-5 min) -> Kava axlUSDC; swap 0.15 axlUSDC -> 0.135763 USDt (Equilibre 0x4a18...) -> 5.037438 WKAVA (0xbe87...) -> unwrap KAVA for gas + exit bridge fee",
+ "bridge_route_chain_to_eth": "Drained MultiUSDC 0xfA93... -> Equilibre 0x7a08708E06A118F2B22C9000A990155bdEdC31d1 (341.345628 -> 6.702106 axlUSDC) -> SquidRouter Kava 0xce16F... bridgeCall('axlUSDC','Ethereum','0xce16F...',payload64(recipient)) with 4 KAVA msg.value (~$0.107) -> Ethereum native USDC in ~2-10 min; fallback axlUSDC->USDt (5.7845) + Stargate V2 Kava USDT pool 0x41A5... (quoteSend ETH fee 112.65 KAVA too high) or CEX",
+ "private_mempool": "None on Kava EVM (no Flashbots/private relay); submit directly to Kava RPC; drain tx is atomic, pre-age early/privately; copycat race possible; worst-case loss gas + ~$0.54 funding",
+ "siblings": [
+  "Weld pool 24 kBRISE 0xEA616011E5AC9a5b91e22CaC59b4eC6f562b83f9: 14,703,213,629.047445 kBRISE, no DEX market/exit -> $0",
+  "Weld pool 32 USDk 0x472402d47Da0587C1cf515DAfbAFc7bcE6223106: 229.997 USDk, no DEX market/exit -> $0",
+  "Weld sibling MasterChef clusters 0x97827f..., 0x3d15e1..., 0xe7bb99..., 0x5a40c3..., 0x6ce884..., 0x7b3e8a...: kBRISE dust $0",
+  "Verified Credits MasterChef (EX-297), CatsApes (EX-304), Rising Undead (EX-326): same Kava interest-model family, distinct contracts, handled separately; not duplicates",
+  "KnitToken mint family EX-138/EX-205: separate token issue, not counted"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract/state change over 31-day wait (owner/victim/pool balance or code state changes)",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Re-check codehash, MasterChef pool balance, owner and pair liquidity at maturity; abort if changed; fork simulation before broadcast"
+  },
+  {
+   "risk": "Flash lender liquidity/fee: Equilibre pair 0xb65d MultiUSDC balance falls below X1/X2 or fee changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Needs 63.2k tokens vs pin 71.6k; re-quote at maturity; split loops; fee 4 bps fork-proven"
+  },
+  {
+   "risk": "Market/token: Multichain-bridged MultiUSDC depeg worsens or axlUSDC exit quote falls",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Exit quote checked at maturity; net >=$5 requires axlOut >~$5.17 vs current $6.70; fallback DEX routes and immediate axlUSDC bridge"
+  },
+  {
+   "risk": "Execution/ordering: no private mempool on Kava; competitor with pre-aged account drains first",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Pre-age early/privately, atomic drain tx, direct RPC, tight fee; if front-run only gas lost"
+  },
+  {
+   "risk": "MEV/copycat at maturity block",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Atomic tx; do not disclose pre-age accounts; direct low-latency RPC; worst-case gas loss only"
+  },
+  {
+   "risk": "Bridge: Axelar/Squid relay delay, pause, or destination delivery failure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "paused()=false live; source bridgeCall fork-tested; fallback axlUSDC->USDt->Stargate V2 or CEX; amounts small (<$7)"
+  },
+  {
+   "risk": "Funding bridge ETH->Kava fee/limit or gas-token acquisition failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "0.5 USDC SquidRouter funding fork-tested; live fee $0.0114; alternate bridge/CEX KAVA fallback"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless exploit and jurisdiction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain contract, no KYC; user confirms jurisdiction compliance"
+  },
+  {
+   "risk": "Token behavior: MultiUSDC is unbacked Multichain asset; blacklist/pause or WKAVA unwrap",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exit immediately at maturity via axlUSDC; never hold MultiUSDC; WKAVA standard unwrap tested"
+  },
+  {
+   "risk": "KAVA gas/Axelar fee volatility",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "4 KAVA budget; live quote check; KAVA price $0.0269 makes gas negligible"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/script/PreAge.s.sol",
+  "broadcast/src/WeldDrainer.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/WeldDrainer.t.sol",
+  "broadcast/tx_unsigned.json",
+  "evidence/KavaFeeProbe.t.sol",
+  "evidence/WeldDrainer.t.sol",
+  "evidence/axelar_fees.json",
+  "evidence/calculations.json",
+  "evidence/forge_kava_fee_probe.log",
+  "evidence/forge_weld_final.log",
+  "evidence/kava_live_state.json",
+  "evidence/kava_usdc_market.json",
+  "evidence/pins.json",
+  "evidence/siblings_overlap.json",
+  "evidence/squid_funding_test.log",
+  "evidence/weld_exit_and_bridge.json",
+  "verdict.json"
+ ]
+}

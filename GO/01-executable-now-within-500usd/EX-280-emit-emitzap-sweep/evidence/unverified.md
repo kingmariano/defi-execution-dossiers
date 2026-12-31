@@ -1,0 +1,6 @@
+# EX-280 UNVERIFIED items (all immaterial to GO)
+
+- Official PulseChain bridge live quotes/status/timing were not called via an API; fee schedule (0% Ethereum→PulseChain, 0.30% PulseChain→Ethereum, min 0.018 ETH / 50,000 WPLS, 65-block wait) is from published docs (cryptospecting.com / hexbonds.com / bridge.pulsechain.com, fetched 2026-12-30) and on-chain bridge mediator/fee-manager code presence was verified at pins (Ethereum latest, PulseChain 28435178). Materiality: even a $5 bridge fee leaves net > $49 vs $5 GO threshold. Live bridge quotes remain UNVERIFIED.
+- PulseChain private RPC BlockFerret (`https://rpc.blockferret.win`) reachability/uptime not tested; it is documented by blockferret.win as a private transaction path via Vouch Orderflow Hub. Fallback direct/own node/MEV-Boost fork documented. Materiality: worst-case front-run loss bounded by gas + ~$3.8 EMIT roundtrip.
+- Prior campaign repository/archive not present locally; earlier-campaign duplicate search is limited to the 416 pocs/INDEX.csv and local execution-campaign/reports (all EX-01..EX-223 plus current wave reports). Target is unique in available corpus.
+- RHINO token ~2% transfer tax inferred from fork sweep behavior (2,469 WPLS residual on first sweep); broadcast contract adds 2.5% buffer and fork dry-run passes.

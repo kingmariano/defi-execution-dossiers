@@ -1,0 +1,47 @@
+{
+  "chain_id": 685689,
+  "network": "Gensyn Mainnet",
+  "explorer": "https://explorer-gensyn-mainnet.t.conduit.xyz",
+  "warning": "Unsigned calldata only. Nonce/gas price are assigned by the wallet. Never paste private keys into files.",
+  "approval_target_token": "0x5b32c997211621d55a89Cc5abAF1cC21F3A6ddF5",
+  "market": "0xd8AEa125276F27CeB868962E55dF6cEDf83D36ac",
+  "gateway": "0x7fd914D05D1FE4Fa3EC84E2Cd1D81be6CBe03747",
+  "transactions": [
+    {
+      "step": "approve-usdc",
+      "when": "T0, before tradingDeadline 1802592000 (2027-02-14 08:00 UTC)",
+      "to": "0x5b32c997211621d55a89Cc5abAF1cC21F3A6ddF5",
+      "value": "0x0",
+      "data": "0x095ea7b3000000000000000000000000d8aea125276f27ceb868962e55df6cedf83d36ac0000000000000000000000000000000000000000000000000000000005270c49",
+      "gas_limit": 60000,
+      "expected": "allowance(depositor, market) == 86445129 micro USDC"
+    },
+    {
+      "step": "buyExactOut-outcome0-121-shares",
+      "when": "T0, before tradingDeadline 1802592000; simulated quote at block 19943033 = 86445129 micro USDC",
+      "to": "0x7fd914D05D1FE4Fa3EC84E2Cd1D81be6CBe03747",
+      "value": "0x0",
+      "data": "0xbbf562ea000000000000000000000000d8aea125276f27ceb868962e55df6cedf83d36ac00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000068f365aea1e4400000000000000000000000000000000000000000000000000000000000005270c49",
+      "gas_limit": 300000,
+      "expected": "tokensIn 86445129, shares 121e18, outcomeNewExp 5119517958876393589415, newExpSum 5131498310068875114381"
+    },
+    {
+      "step": "resolveMarket-permissionless",
+      "when": "at/after earliestResolveTime 1802620800 (2027-02-14 16:00 UTC), before settlementDeadline 1803225600",
+      "to": "0x7fd914D05D1FE4Fa3EC84E2Cd1D81be6CBe03747",
+      "value": "0x0",
+      "data": "0x7859f410000000000000000000000000d8aea125276f27ceb868962e55df6cedf83d36ac",
+      "gas_limit": 250000,
+      "expected": "marketStatus 0 -> 1 AWAITING_SETTLEMENT, settlementLocked true; off-chain relayer fails market because Super Bowl LXI has not been played (status -> 4 FAILED)"
+    },
+    {
+      "step": "liquidate-outcome0",
+      "when": "after relayer sets marketStatus == 4 FAILED (or status == 3 EXPIRED after settlementDeadline)",
+      "to": "0x7fd914D05D1FE4Fa3EC84E2Cd1D81be6CBe03747",
+      "value": "0x0",
+      "data": "0x5e4250b4000000000000000000000000d8aea125276f27ceb868962e55df6cedf83d36ac000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+      "gas_limit": 300000,
+      "expected": "payout 120717505 micro USDC for 121e18 shares (on-chain net +34272376 micro USDC before bridge costs)"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+ "ex_id": "EX-235",
+ "protocol": "Soheil.fi Aggregator (SoheilRouter)",
+ "chain": "Polygon (137) + Base (8453)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": "99927685 (Polygon), 77033463 (Base)",
+ "state_checked_at": "2026-12-30T02:17:43Z",
+ "min_capital_usd": 0.059014,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (capital is dust): optimized Polygon 9-token subset needs only 2 wei WPOL per token exactOutput acquisition input (18 wei total = $1e-18) + 3,963,747 gas = 1.0900 POL = $0.059014 at 275 gwei / POL $0.05413936; Base CLAUDE acquisition negligible + ~$0.005516 gas. Aave V3 5 bps on 2 wei WPOL rounds to 0 but callback adds gas > entire gross $0.102; no LP/receipt/PT token needed; no collateralized loop; each sweep is already atomic (cross-chain non-atomic not needed).",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.03255,
+ "max_profit_usd": 0.03255,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum->Polygon: LI.FI/LayerSwap live quote 0.001 ETH -> 28.41095067 POL (min 28.16281155), fees LIFI fixed $0.0039 + LayerSwap $0.006943 + SEND gas $0.0221, ~17s; fallback canonical Polygon PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 depositEtherFor (~5-30min, L1 gas). Ethereum->Base: Across 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 live 0.001 ETH -> 0.000998031169472066 ETH, fee 0.000001968830527934 ETH ($0.00303), ~2s, minDeposit 0.000323951692323640 ETH ($0.499); fallback Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35. POL is Polygon gas token (swap bridged ETH->POL), ETH is Base gas token.",
+ "bridge_route_chain_to_eth": "Polygon->Ethereum: LI.FI live 0.03 USDC -> 0.000003554969 ETH (fees fixed $0.0001 + relayer gas $0.0044 + service $0.0200 + SEND $0.0038, ~4s Relay) or 0.6 WPOL -> 0.000021483118 ETH (fees $0.1805 + SEND $0.0300, ~97s Squid); fixed costs $0.024-$0.21 exceed optimized local net $0.03255; canonical PoS withdrawal checkpoint ~1-3h + L1 claim gas. Base->Ethereum: Across 0.001 ETH -> 0.000990995867695995 ETH, fee $0.01387, ~6s, minDeposit $0.499 >> Base gross $0.0000152; canonical 7-day. ETH-treasury net negative.",
+ "private_mempool": "Polygon PoS has a public Bor mempool with MEV and no Flashbots Protect endpoint: use private/own RPC or MEV-protected RPC and single atomic trade() per token. Base is an OP Stack L2 with centralized sequencer and no public pending-tx mempool; no documented Flashbots Protect/MEV Blocker endpoint for Base; submit direct via private Base RPC/own node (e.g. https://base.merkle.io, verify). A copycat seeing the trade can front-run with 1 atomic unit of the token and take the dust; worst-case loss is gas (~$0.0015/trade) + 1 atomic unit input, no large principal.",
+ "siblings": [
+  "Polygon 137 router 0x54EbB98508978fdF2464345f21594162617CDFa1: code 8,304 B keccak 0x2797a104e3fca6f3be0038fcc32624293cb2bebf885691081b7567134f47d386, native 0, 21 stranded tokens; fork sweep all 21 PASS; 17 sell on Uni V3 for 1.8906026 WPOL = $0.102356 gross; optimized 9-token net +$0.032550",
+  "Base 8453 same router/code: native 0, CLAUDE 11.0e18; fork sweep PASS but sole CLAUDE/WETH fee-10000 pool 0xa12C331DB3e109B1656e214123b663D8160a6d00 yields only 9,844,817,467 wei WETH = $0.0000152, 10.9835 CLAUDE unsellable; net ~-$0.00550",
+  "Ethereum 1, Arbitrum 42161, Optimism 10, Unichain 130, Plasma 9745: same 8304 B code, native 0, dossier mainnet-token checks 0; Arbitrum/Ethereum known USDC/WETH checked 0",
+  "Cronos, BSC, Gnosis, Monad, Sonic, X Layer, World Chain, HyperEVM, Soneium, MegaETH, Robinhood, Mantle, Arc, Celo, Avalanche, Ink, Linea, Berachain, Scroll, Zora: same 8304 B code and native 0 freshly; arbitrary-token holdings not re-enumerated due indexer blocks (UNVERIFIED likely $0 per dossier)",
+  "Duplicates: only EX-235 in all 416 pocs/INDEX rows; no other EX report/extractable matches router address or Soheil protocol; EX-266/267 only mention Soheil comparatively, different targets"
+ ],
+ "blockers": [
+  "Profit gate: fresh pins 99927685/77033463 hold 21 Polygon dust tokens + 11 CLAUDE Base, all 21+CLAUDE sweeps fork-proven; real exits: 17/18 Polygon tokens sell on Uni V3 for 1.8906026 WPOL = $0.102356 gross (SANTA pool active liquidity 0 -> sell reverts $0; GENESIS-aaa/CES/GAMEN no pair $0); Base CLAUDE sole V3 pool yields only 9,844,817,467 wei WETH = $0.0000152 (dossier $0.010677 overstated ~700x; 10.98 CLAUDE unsellable).",
+  "All-in local economics: per token full cycle = 127.5k gas exactOutput acquisition + 139.5k approve+sweep + 163.7k approve+sell (~430.7k gas); all 17 tokens gross $0.102356 - gas 7,408,843 ($0.110305) = -$0.007949; optimized 9-token subset gross $0.091563 - 3,963,747 gas ($0.059014) = +$0.032550 local net, 153x below $5 (shortfall $4.9675); Base net ~-$0.00550.",
+  "Bridge gate: fixed funding/repatriation costs >= $0.024 (Polygon->ETH 0.03 USDC fees+gas $0.0283; 0.6 WPOL fees+gas $0.2105; ETH->Polygon fees+gas $0.0329) and Across Base minDeposit $0.499; ETH-treasury net <= $0. Even all DEX gross $0.10237 is 49x below $5.",
+  "One-shot stranded dust not loopable (loopable=false, loops=0), no epoch/reward stream; owner-only sweep() can remove balances first; unprivileged admin paths revert at pin; permissionless trade() only.",
+  "UNVERIFIED: arbitrary ERC20 inventory on other 25 chains not exhaustively re-enumerated this session (Blockscout 403, Alchemy 429, GoldRush 402); all 27 chains code 8304 B/native 0 fresh; Polygon canonical PoS bridge exact deposit/withdraw fee not live-quoted (LI.FI quotes used); Base exact per-tx L1 data fee not measured (sub-cent, gross already $0.000015)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: router upgraded/paused/allowlist changes or no-op call fails",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "run.sh verifies chain id 137/8453, codehash 0x2797a1...d386, owner/fee/bps/paused; fork tests admin revert + disallowed target revert; abort on mismatch"
+  },
+  {
+   "risk": "Market: dust token prices/slippage/honeypot/no liquidity; DEXscreener marks stale",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "fork-sold all 17 on live Uni V3 pools; excluded SANTA L=0 and 3 no-pair; optimized 9-token subset; live WPOL output not oracle mark; gross $0.102 <$5 even at zero gas"
+  },
+  {
+   "risk": "Execution: Polygon/Base gas spike, RPC failure, archive limit, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "dry-run default; explicit env confirmations; key only from env; per-token gas measured; chain-id/codehash preflight; max local loss ~$0.06 Polygon / $0.0055 Base"
+  },
+  {
+   "risk": "MEV/front-running: public Polygon mempool copycat sweeps dust first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "private/own or MEV-protected RPC; atomic single trade() per token; no third-party approvals; dust value not worth priority race; loss gas+1 atomic unit"
+  },
+  {
+   "risk": "Bridge/repatriation: fixed fees/min deposit, canonical wait, USDC relay fee $0.02+",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "live LI.FI/Across quotes captured; hold WPOL/USDC locally; do not bridge dust; canonical bridges documented; ETH-treasury net negative"
+  },
+  {
+   "risk": "Regulatory/legal: token classification/sanctions/KYC/airdrop spam",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "permissionless self-custody; no KYC/CEX path; tiny notional; user confirms jurisdiction; not legal advice"
+  },
+  {
+   "risk": "Counterparty/token behavior: token blacklist/fee-on-transfer/proxy admin; owner sweep() first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "fork-proven transfers/sells for exact amounts; admin paths revert for attacker; owner could sweep first; 1-unit input only; worst-case loss gas+small input"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX235Sweep.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX235LiveState.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/SoheilRouter_ref.sol",
+  "evidence/UNVERIFIED.md",
+  "evidence/all_chains_live_scan.json",
+  "evidence/bridge_quotes_live.json",
+  "evidence/broadcast_dryrun_base.log",
+  "evidence/broadcast_dryrun_polygon.log",
+  "evidence/calculations.json",
+  "evidence/dossier_pairs_live_probe.json",
+  "evidence/fork_test_base_fresh.log",
+  "evidence/fork_test_polygon_all.log",
+  "evidence/gas_and_prices_pinned.json",
+  "evidence/live_state_raw.json",
+  "evidence/v3_pools_live.json",
+  "verdict.json"
+ ]
+}

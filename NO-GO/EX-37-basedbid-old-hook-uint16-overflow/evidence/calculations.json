@@ -1,0 +1,73 @@
+{
+  "eth_usd": 1485.28,
+  "price_quote_file": "price_quote.json",
+  "pinned_block": 26682336,
+  "latest_recheck_block": 26682467,
+  "gas_price_assumptions": {
+    "pin_base_fee_wei": 57150810,
+    "latest_recheck_base_fee_wei": 83904188,
+    "note": "expected net uses latest base fee at recheck block 26682467; sensitivity at pin base fee shown"
+  },
+  "hook_claims_wei_before": "1204111561594564",
+  "formula": {
+    "totalFee": "floor(X*9950/10000)",
+    "adminAmount": "floor(totalFee*50/9950)",
+    "A": "totalFee-adminAmount",
+    "reward": "floor(A*65535/10000)",
+    "profit": "reward-totalFee (hook claims drained; liquidity round-trip returns principal minus totalFee)",
+    "solvency": "reward <= C + totalFee; max safe X ratio ~0.18205104165*C"
+  },
+  "script_execution": {
+    "X_wei": "219208509788290",
+    "X_ratio": "0.18205*C",
+    "liquidity_L": 1000000000000,
+    "claims_after_wei": "6889625330",
+    "attack_profit_wei": "1204104671969233",
+    "attack_profit_eth": 0.001204104671969233,
+    "theoretical_max_profit_wei": "1204111561594564",
+    "theoretical_optimal_X_wei": "219209764051757",
+    "gas_units_forge_dry_run": 4113894,
+    "seed_wei": "221208509788290",
+    "seed_usd": 0.32855657541835137
+  },
+  "economics_at_latest_base_fee": {
+    "gas_price_wei": 83904188,
+    "gas_units": 4113894,
+    "gas_cost_wei": 345172935588072,
+    "gas_cost_eth": 0.000345172935588072,
+    "gas_cost_usd": 0.5126784577702516,
+    "gross_profit_wei": 1204104671969233,
+    "gross_profit_eth": 0.001204104671969233,
+    "gross_profit_usd": 1.7884325871824622,
+    "net_profit_eth": 0.000858931736381161,
+    "net_profit_usd": 1.2757541294122108
+  },
+  "economics_at_pin_base_fee": {
+    "gas_price_wei": 57150810,
+    "gas_units": 4113894,
+    "gas_cost_wei": 235112374354140,
+    "gas_cost_eth": 0.00023511237435414,
+    "gas_cost_usd": 0.34920770738071705,
+    "gross_profit_wei": 1204104671969233,
+    "gross_profit_eth": 0.001204104671969233,
+    "gross_profit_usd": 1.7884325871824622,
+    "net_profit_eth": 0.000968992297615093,
+    "net_profit_usd": 1.439224879801745
+  },
+  "min_capital_usd": 0.8412350331886029,
+  "thresholds_for_5_usd": {
+    "min_eth_usd_at_current_claims_and_gas": 5821.184371491417,
+    "min_claims_wei_at_current_eth_and_gas": 3711541566418622.5,
+    "min_claims_multiple": 3.082390108025833,
+    "note": "NO-GO while net < $5"
+  },
+  "loop_analysis": {
+    "loopable": false,
+    "loops": 0,
+    "remaining_claims_after_one_run_wei": "6889625330",
+    "remaining_claims_usd": 1.02330227101424e-05,
+    "second_loop_estimated_profit_wei": "~6889625330",
+    "second_loop_gas_usd": 0.5126784577702516,
+    "conclusion": "one-shot; residual claims ~$0.01 are far below gas; repeat only after new external fees accrue"
+  }
+}

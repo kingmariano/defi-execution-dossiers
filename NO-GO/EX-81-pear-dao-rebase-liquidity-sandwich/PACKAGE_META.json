@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-81",
+  "protocol": "Pear DAO (PEX)",
+  "chain": "BNB Smart Chain (BSC), chain id 56",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 162.5,
+  "min_capital_usd": 2226.05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Capital gate vs $500: minimum all-in for >= $5 net is ~$2,226.05 (X=1,156,405.79 PEX; shortfall $1,726.05); absolute break-even X=852,790 PEX (~$1,642); optimized max X=3,487,284.98 PEX (~$6,712.66 all-in, shortfall $6,212.66); under-$500 fork control at 250,000 PEX loses 930.4727 PEX.",
+    "Token/inventory not permissionlessly acquirable: only material PEX pool is the target pair itself ($60.7k reserve; other pools <$1.11; Aave V3 BSC Pool/Balancer V2 Vault PEX balance 0; no active CEX listing verified). Buying 1.16M-3.49M PEX from the target pair raises pair WBNB above Vault WBNB, breaks rebase precondition, and full WBNB-only buy/sell simulation is negative (best -0.001217 BNB over 0.25-30 BNB spend); only existing PEX holders or private OTC sellers can execute.",
+    "No flashloan escape: no external PEX lender/liquidity; same-pair Pancake V2 flash swap trying Vault.rebase() reverts Pancake: LOCKED (fork-verified); acquisition-only WBNB flashloan breaks precondition/loses.",
+    "One-shot / not loopable: max cycle consumes Mine allowance to 234,483 wei and leaves pair WBNB 83.201 > Vault WBNB 70.654; no positive 2-cycle path found; any third party can call rebase() first and spoil the opportunity.",
+    "Dossier USD profit overstated: 3.4M PoC reproduces exact 85,029.864 PEX but selling that profit slice yields only 0.348596 WBNB ($153.32) before bridge/gas, not $163.6; optimized max profit slice is 0.371722 WBNB = $163.49, net to ETH ~$162.50 after gas/funding/exit.",
+    "Off-chain steps UNVERIFIED: BSC private RPC auth/availability, Relay fill/min/latency, fallback CEX/Stargate routes; no live broadcast/sign performed.",
+    "What flips: executor already holds >=1,156,406 PEX (or sources OTC without touching pair) -> GO capital_gated (min ~$2,226 for ~$5, max $162.50 net at 3,487,285 PEX); or genuine third-party PEX flash lender with fee < profit; Vault upgrade/pause/allowance consumption fixes bug."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

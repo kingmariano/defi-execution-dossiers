@@ -1,0 +1,166 @@
+{
+  "ex_id": "EX-54",
+  "protocol": "Single Finance \u2014 legacy SmartChef p40 (SINGLE-SINGLE-Accelerator-0115-2027)",
+  "chain": "Cronos EVM mainnet (chain id 25)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 113361692,
+  "state_checked_at": "2026-12-22T01:19:35Z",
+  "min_capital_usd": 492.17,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic flashloan impossible: stake must be held ~24.46 days (4,830,308 blocks) until bonusEndBlock 118,192,000 to accrue rewards; acquisition-only flashloan cannot repay same tx; no LP/receipt token for userInfo; non-atomic borrow of ~18.6M SINGLE not viable/needed under $500 budget; own $490 capital fits $500.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 7.2249,
+  "max_profit_usd": 8.16,
+  "maturity_days": 24.46,
+  "maturity_date": "2027-01-15T12:45:06Z at pool-life avg 0.43772s/block (block gate 118,192,000); 2027-01-19T00:12:09Z if recent 0.5s/block persists",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH mainnet -> Uniswap V3 0.05% WETH/USDC 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 exactOutput 490 USDC = 0.3315983356 ETH ($490.64) -> Circle CCTP V2 Standard Ethereum TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d (domain 0) to Cronos domain 32 MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64, native USDC 0x3D7F2C478aAfdB65542BCB44bCeeC05849999d2D (free protocol fee, ~13-19 min, min none) -> VVS V3 fee100 pool 0xE3842941fEA3Ea1490696ab74640E263101da629/router 0x88d6757C6303f94B11Bfd23087383e871B938780 native USDC->bridged USDC.e 0xc21223249CA28397B4B6541dfFaEcC539BfF0c59 (fork: 500 native->500.290536 bridged). Gas CRO: Relay native ETH 0x000...0 -> CRO 0x000...0: 0.001 ETH -> 43.965544 CRO (out $1.429584, fee $0.023248 relayer + $0.005332 gas, impact -3.27%, min 41.767 CRO, 1s). Fallbacks: Relay ETH->Cronos USDC.e (~0.1-0.2% fee, 1s), Crypto.com App Bridge (KYC; supports ETH/USDC/DAI/CRO/WBTC/LINK; deposit fee 0%, min USDC Cronos 0.36); Symbiosis listed by Cronos docs but live quote API returned 400 (UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Bridged USDC.e -> native USDC via VVS V3 fee100 pool 0xE3842941fEA3Ea1490696ab74640E263101da629 (fork: 500 bridged->499.900003 native, round-trip -$0.10) -> Circle CCTP V2 Standard Cronos domain 32 TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d -> Ethereum domain 0 native USDC (free, source Fast N/A, ~13-19 min attestation, claim ~$0.01 gas) -> Uniswap V3 0.05% USDC/WETH 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640: 497.835211 USDC -> 0.3365449680 WETH ($497.96) -> unwrap ETH. Net after CRO acquisition/swap-back $0.0543 + CCTP/L1 gas $0.04: $7.2249 before carry; $5.5829 after 5%/yr 24.46d carry; $4.598 at 8% carry. Fallbacks: Crypto.com App/CeX ETH withdraw, keep USDC on Ethereum, Relay USDC->ETH. Bridge/repatriation not the blocker.",
+  "private_mempool": "No Flashbots Protect/MEV Blocker on Cronos EVM; CometBFT FIFO mempool (no priority-fee jump queue; v1.8 optional app-side mempool). BlockPi MEV protection and 1inch Tx Gateway advertise Cronos private broadcast; use own/private RPC via BROADCAST_RPC_URL or those services. ENTER is buy+stake txs (copycat can copy buy/deposit before us); EXIT at block 118,192,000 is a first-claim race with existing 25.82M SINGLE stakers in an insolvent pool (shortfall ~1.157M SINGLE ~$24.86 if they exit first; full withdraw can revert). Submit promptly at bonusEnd via low-latency FIFO RPC; never pre-publish signed txs. Economic blocker is 24.5-day market/arb risk, not ordering.",
+  "siblings": [
+    {
+      "target": "SmartChef p40 SINGLE-SINGLE-Accelerator-0115-2027",
+      "chain": "Cronos",
+      "address": "0xc3c0E4CD5aA51090bd73cC07E6ecC48Aca6d8c68",
+      "tvl_or_balance": "SINGLE balance=totalStaked=25,817,185.389679556822926061 (zero surplus); 4,830,308 blocks*0.239463=1,156,680.044604 SINGLE unfunded (~$24.86)",
+      "estimated_extractable_usd": 7.2249,
+      "status": "LIVE bug; fork gross +$7.835 at 490 spend, net $7.2249 before carry; NO-GO due 24.46d lock and arb-normalised -$151.32 on 500 spend",
+      "evidence": "EX54Live/Route/Arb + broadcast fork tests"
+    },
+    {
+      "target": "Ended insolvent SmartChef 0x4d8a065610d6ddd24d282ee11047cd86ed6a462a",
+      "chain": "Cronos",
+      "address": "0x4d8a065610d6ddd24d282ee11047cd86ed6a462a",
+      "tvl_or_balance": "totalStaked 2,055,622.048687984721374819 vs balance 2,471.544348107302146820 SINGLE; shortfall 2,053,150.50434 SINGLE",
+      "estimated_extractable_usd": 0,
+      "status": "bonusEndBlock 19,529,137 (ended); no active emissions, existing stakers only; userInfo non-transferable",
+      "evidence": "evidence/allpools_scan.json"
+    },
+    {
+      "target": "Other 66 Cronos SmartChef pools",
+      "chain": "Cronos",
+      "address": "68 pools scanned (see allpools_scan.json)",
+      "tvl_or_balance": "0 active besides p40",
+      "estimated_extractable_usd": 0,
+      "status": "only p40 has bonusEnd>pin and totalStaked>0",
+      "evidence": "evidence/allpools_scan.json"
+    },
+    {
+      "target": "Single Finance Arbitrum/Fantom core",
+      "chain": "Arbitrum/Fantom",
+      "address": "per contracts_42161/250 recon",
+      "tvl_or_balance": "no SmartChef pools; vaults/strategies only",
+      "estimated_extractable_usd": 0,
+      "status": "core fuzzed clean in dossier wave_12 (reviewed read-only); no active legacy pool",
+      "evidence": "research wave_12 logs"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no other EX dossier targets Single Finance p40/SmartChef; no overlap with EX-53",
+      "evidence": "grep extractables/ pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Decisive: profit is a forced 24.46-day long, not an arbitrage. Fork net $7.2249 (490 USDC) before carry / $5.5829 after 5%/yr carry / $4.598 at 8% carry; forced-lock maturity until Cronos block 118,192,000 (~2027-01-15T12:45Z).",
+    "Decisive market risk: buying 18.59M SINGLE pumps the $4,367-TVL VVS pair ~50%; independent price-normalising arbitrage negative control gives -$151.32 on 500 USDC spend; mark-to-market at pre-trade spot after rewards is -$83.75; break-even requires +48.4% SINGLE appreciation or zero arbitrage for 24.46 days.",
+    "First-claim race at bonusEndBlock: existing 25.82M SINGLE stakers can withdraw first; pool shortfall ~1.157M SINGLE (~$24.86) vs attacker full claim, full withdraw can revert/under-recover.",
+    "Lock: withdraw/withdrawAll/emergencyWithdraw all revert 'not yet' before block 118,192,000; depositing 1 block before end earns 0.06685 SINGLE for 10M stake (~$0.0000014), no economic shortening.",
+    "Flashloan impossible for lifecycle (must hold stake across 4.83M blocks); no LP/receipt token; non-atomic SINGLE borrow not viable under $500; own capital fits budget so capital is not blocker.",
+    "Thin liquidity: VVS SINGLE/USDC.e TVL $4,367, 24h volume $4.2; other SINGLE pools $541/$17; no CEX/hedge verified.",
+    "SmartChef source not verified on public explorer; exit path fork-verified only via vm.roll/vm.warp to bonusEnd; maturity timestamp \u00b13.5d depending future block time; CRO Relay/CEX fees dynamic."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: pool insolvent, owner rescue/emergencyRewardWithdraw, hidden guard, unverified source",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight exact codehashes and state (balance==totalStaked, bonusEnd, rpb, pair reserves); fork 4/4 broadcast tests; abort on change; prompt exit at bonusEnd. Residual M from unverified source/owner actions."
+    },
+    {
+      "risk": "Market: SINGLE price collapse or arbitrage normalising the +50% pumped pool over 24.46 days",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No hedge/short market proven; size capped at 490 USDC; arb negative control quantified -$151.32 on 500 spend; break-even +48.4% / zero arb; accept loss or NO-GO. Residual H decisive."
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce, 2-phase timing over 24.5d, swap failure, wallet key exposure over lock",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Guarded PHASE=ENTER/EXIT script, min-out envs, chain-id/codehash/state gates, dry-run default, private RPC, hardware wallet; Cronos gas tiny (~$0.02). Residual M."
+    },
+    {
+      "risk": "MEV/front-running: copycat entry deposit, existing-staker first-claim at bonusEnd, FIFO ordering",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private/own RPC; enter early; exit promptly at block 118,192,000; min-out; no atomic entry helper included; accept race risk. Residual H."
+    },
+    {
+      "risk": "Bridge: CCTP attestation delay, VVS V3 native/bridged pool issue, Relay CRO failure, Crypto.com KYC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "CCTP Standard free canonical native USDC; VVS V3 deep $990k pool; Relay 0.001 ETH->CRO quote ~$0.05; Crypto.com App fallback; re-quote/recheck. Residual L-M."
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized reward extraction characterization, securities/tax, KYC/sanctions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permissionless public DeFi, DEX/CCTP path no KYC; small size; jurisdiction counsel; responsible disclosure option. Residual outside technical scope."
+    },
+    {
+      "risk": "Counterparty/admin: pool owner emergencyRewardWithdraw after end, protocol upgrade, CEX/bridge counterparty",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Owner only after bonusEnd; withdraw promptly; CCTP canonical permissionless native USDC; no CEX dependency in primary route. Residual M."
+    },
+    {
+      "risk": "Token/exit liquidity: SINGLE thin liquidity ($4,367 TVL, $4.2 24h vol) and 50% price impact at 490 USDC size",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cap size at 490; but impact still ~50%; alternative pools tiny; sell after rewards into same pool; risk dominates. Residual H."
+    },
+    {
+      "risk": "Key handling/operational: private key compromise over 24.5-day holding period",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Env-only key, never files; dry-run; hardware wallet; separate holding account; monitor. Residual L; loss up to $490 principal."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX54SingleFinance.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX54Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/allpools_scan.json",
+    "evidence/block_113361692.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run.log",
+    "evidence/fork_tests.log",
+    "evidence/fork_tests_src/EX54Arb.t.sol",
+    "evidence/fork_tests_src/EX54Live.t.sol",
+    "evidence/fork_tests_src/EX54Route.t.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/liveness.json",
+    "evidence/negative_controls.json",
+    "evidence/rpc_reads.json",
+    "evidence/siblings.json",
+    "evidence/state_snapshot.json",
+    "verdict.json"
+  ]
+}

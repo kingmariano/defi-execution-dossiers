@@ -1,0 +1,14 @@
+# UNVERIFIED items (EX-35)
+
+1. NFT sale proceeds: external floor quotes (GoT 0.001-0.002 ETH, XRC 0.0009444 ETH, Merge 0.00025 ETH, Escher 0.0002 ETH) are third-party snapshots, not live executable on-chain bids; no marketplace API key available to verify live floor/bid depth (OpenSea API v2 key in .env returns Invalid API key; public stats only worked for limited legacy slugs). Exit fill/fee is UNVERIFIED; base case applies 5% exit discount.
+2. Gods Unchained 1,421 tradable L1 cards on victim 0xb8effe: on-chain `isTradable=true` verified for all 1,421 and token 101452356/101452355 drained on fork; USD value and L1→Immutable zkEVM deposit/sale route not verified (metadata API 404, cheapest Immutable listing 0.000001 ETH below gas). Value NOT counted in expected net; upside only.
+3. The remaining 2,218 live approved NFTs in the 41 survivor pairs (1,421 tradable GU cards + 195 sampled non-tradable GU + 602 other tokens: Womenoid 197, troll-town 105, TOOT 74, JRNYERS 62, etc.) were not individually floor-tested; some may be transferable and worth >0 (upside) or zero. Max extractable beyond the 9 verified-floor tokens is UNVERIFIED.
+4. Cross-chain siblings: Base/Polygon/Arbitrum PPv2 source verified same length/name and forwarder trusted/signer=0; Base/Aribtrum live victim approvals not enumerated; Polygon 10 recent AcceptOffer events observed; ApeChain PPv3 code not verified in this run. Cross-chain profits not counted.
+5. Block/timestamp: raw reads were re-queried at latest block ~26,682,673 because DRPC free pruned state at 26682333 for eth_call with explicit block; fork tests themselves ran against block 26682333 state (DRPC fork supported it). Pinned block header saved; state values match fork outputs (seller balance etc.).
+6. Active drainer bot profitability per NFT is unknown (0x844c... has 1.30 ETH, 3,048 incoming NFTs, no on-chain outgoing sales); its behavior is observed but not proof of profit.
+
+
+## Follow-up marketplace verification (2026-12-22)
+- Live OpenSea public data verified: GoT floor 0.0008399 ETH, 24h $0 / 7d $3.61 (8 sales), 30d 19 sales / 0.00472991 ETH (avg 0.000249 ETH), 6% royalty; XRC floor 0.0009444 ETH, 7d $0; Merge page no floor, 7d $0; Escher floor 0.0002 ETH, 7d $0, 0.5% royalty.
+- No live public bids/exact-token sales could be verified; OpenSea offers/listings/search endpoints require a working API key (configured key invalid); Reservoir/LooksRare fetch failed; OpenSea llms pages do not expose top-offer values. No-bid conclusion inferred from $0 7d volume + gated API, not an exhaustive orderbook read.
+- Expected net revised: conservative $2.52 (50% illiquidity haircut on zero-volume XRC/Merge/Escher + GoT actual 30d sale avg, fees/royalties, 9-tx gas) and best evidence-based $4.82 (asks/reference for others, no haircut), both <$5 → NO-GO.

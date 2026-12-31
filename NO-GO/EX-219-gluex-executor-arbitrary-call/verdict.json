@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-219",
+  "protocol": "GlueX (GluexExecutor v0.5, verified source exact match)",
+  "chain": "Base (chain id 8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 74767176,
+  "state_checked_at": "2026-12-24T20:20:00Z",
+  "min_capital_usd": 0.004676,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (capital is dust): required token principal = 0 because all 12 tokens already sit in executor; gas-only $0.004676 (504,065 gas x 6,009,149 wei L2 + 14,650,298,206 wei L1 = 0.00000304365 ETH). Live lenders at Base 74767176: Aave V3 USDC aToken 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB holds 24,161,045.95 USDC (5 bps premium); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 52,071.998588 USDC + 21.317217 WETH; borrowing not needed, zero fee/repayment",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.186908,
+  "max_profit_usd": 0.186908,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH treasury -> Base: Relay live quote 0.01 ETH -> 0.00997984124052434 ETH, impact -$0.031021 (-0.20%), ~1s, deposit tx to Relay contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~minutes, L1 gas) or Across SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64. Base ETH is gas token; 0.01 ETH min quote ~$15.38 > profit.",
+  "bridge_route_chain_to_eth": "Base -> Ethereum treasury: swap residual tokens on Base DEXes to USDC/WETH (live pools: USDT/USDC Uni 0xD56da2B74bA826f19015E6B7Dd9Dae1903E85DA1 $510,924 liquidity; USDC/WETH Uni 0x6c561B446416E1A00E8E93E221854d6eA4171372 $71.6M; cbBTC/WETH 0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1 $24.7M; etc.), then Across/Relay or Circle CCTP v2 native USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (~seconds) to Ethereum. Exact $0.19 quote UNVERIFIED (Relay 429); live 0.01 ETH funding quote ~0.20% + fixed, and Ethereum CCTP mint L1 gas ~$0.10 eats >50% of $0.1869 net; net ETH-repatriated <=$0.1869 (likely $0.08-$0.15); fallback hold USDC on Base or canonical 7-day bridge.",
+  "private_mempool": "Base is an OP Stack L2 with centralized sequencer and no public pending-tx mempool; no documented Flashbots Protect/MEV Blocker endpoint for Base. Submit via private Base RPC or own node forwarding directly to sequencer (e.g. https://base.merkle.io, verify before use) not shared public RPC. Single atomic executeRoute tx; copycat can only race after observing or sequencer ordering; worst-case loss gas $0.0047; no approvals/principal at risk.",
+  "siblings": [
+    "Base 8453 primary GluexExecutor v0.5 0x6A5eFa07ba90C4E218185ad54E099C070B11e386: runtime 3,441 B sha256 b982b3bf4ec9c384791637884461a4372f29dd8c1ffafe7df4ef4d6fc1b03191 keccak a4c027ed...59ed37d, exact Sourcify match; 12 tokens gross $0.204416, realizable $0.192160 (YOBTC no pair=$0), net $0.186908; fork+trace proven at 74767176.",
+    "Optimism 10 same executor address: runtime 3,441 B sha256 b982b3bf...; sampled live 0.000003425822984528 WETH + 425 raw USDC + 32 raw USDT (~$0.005 sampled; dossier ~$0.053 unenumerated); dust, not fork-swept.",
+    "Ethereum 1 same executor address: runtime 3,441 B sha256 b9cdb59a...; sampled live 0.000000544346549919 WETH + 0.002345 USDT (~$0.003 sampled; dossier ~$0.227 unenumerated); dust, not fork-swept.",
+    "Arbitrum 42161 same executor address: runtime 3,441 B sha256 5d3f18ef...; USDT/USDC/WETH checked zero; dossier ~$0.103 unenumerated; dust.",
+    "Gnosis 100 same executor address: runtime 3,441 B sha256 3dd3d9fa...; dust unenumerated; Polygon RPC 401 (UNVERIFIED); Unichain ~$0.006 dossier; legacy executor v0.1/v0.3/v1.1.4 all public executeRoute remain per dossier (not individually re-swept).",
+    "Blast dead chain excluded (TVL $0, endpoints fail per dossier); duplicate check pocs/INDEX.csv/all 223 dossiers/prior EX-01..EX-83 found no other GlueX finding; no overlap with EX-218."
+  ],
+  "blockers": [
+    "Profit gate: live 12-token gross is $0.204416; YOBTC has 0 Dexscreener pairs so realizable gross is $0.192160; after fresh gas $0.004676 and 0.30% exit fees $0.000576, in-chain net is $0.186908, far below $5 GO minimum (shortfall >$4.81).",
+    "Repatriation gate: exact Base->Ethereum quote for $0.19 UNVERIFIED (Relay 429), but live funding quote shows ~0.20% + fixed cost and CCTP v2 Ethereum mint gas ~$0.10 self-claim; ETH-repatriated net <=$0.1869 and likely $0.08-$0.15; funding from ETH requires 0.01 ETH ~$15.38 > profit.",
+    "One-shot mutable residual: executor balances are public stranded dust; any caller can call executeRoute first; after sweep balances=0; loopable=false, loops=0, max=expected=$0.186908; no principal/lock/role.",
+    "Remaining 191 of 203 dossier tokens not re-enumerated due Blockscout Cloudflare, Etherscan V2 Base unsupported, Alchemy 429 capacity, GoldRush 402 credits, public RPC log range limit; dossier total for 203 tokens was ~$0.248 (<$5); sibling chain totals dossier ~$0.8+ still <$5.",
+    "YOBTC 25 raw (8dp, $0.012255 at $49,020/BTC) has no observable DEX pair, realizable $0; excluded from net."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: executor runtime/source altered, upgraded/paused, or one token transfer reverts blocking loop",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh verifies Base chain id and executor keccak a4c027...59ed37d; fork test all 12 transfers + negative underflow control; pre-simulate; abort on mismatch; revert loses gas only"
+    },
+    {
+      "risk": "Market: dust prices/slippage/liquidity, YOBTC or illiquid tokens no exit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Exclude YOBTC (0 pairs) as $0; use deep listed Base pools; 0.30% fee cap; fixed raw amounts cannot be upsized; verdict already NO-GO"
+    },
+    {
+      "risk": "Execution: Base gas/L1 fee spike, RPC failure, wrong chain/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh chain-id/codehash/balance preflight; dry-run default; private RPC; key only from env in Forge; abort; max loss gas $0.0047"
+    },
+    {
+      "risk": "MEV/front-running: searcher copies executeRoute after seeing public RPC tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No Base public mempool; use private/own-node RPC directly to sequencer; single atomic tx; low-profile prompt execution; no principal at risk, worst loss gas"
+    },
+    {
+      "risk": "Bridge/repatriation: Across/Relay/CCTP failure/delay/min amount, L1 mint gas ~$0.10, 7-day canonical fallback",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live Relay funding quote 0.20%; CCTP v2 USDC; hold USDC on Base; do not bridge if fee>=leg; net ETH <=$0.1869 anyway <$5"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions, CEX KYC/off-ramp",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain self-custody; no KYC contract path; user confirms jurisdiction; tiny notional; not legal advice"
+    },
+    {
+      "risk": "Counterparty/token behavior: fee-on-transfer/rebase/blacklist/paused token, admin setGasLimit, worst-case loss including bridge funding",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "All 12 tokens traced/transfer-tested; no approvals; sweep current balances; if bridging 0.01 ETH ($15.38) funding could be at risk on bridge failure vs max gain $0.187; do not bridge new funds for dust"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX219Drain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX219LiveState.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/Executor.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/base_RouterStructs.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/exit_pairs_filtered.json",
+    "evidence/flashloan_providers_live.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/gas_estimate.json",
+    "evidence/interfaces_IDaiLikePermit.sol",
+    "evidence/interfaces_IERC20.sol",
+    "evidence/interfaces_IERC20Permit.sol",
+    "evidence/interfaces_IExecutor.sol",
+    "evidence/interfaces_IPermit2.sol",
+    "evidence/interfaces_IWrappedNativeToken.sol",
+    "evidence/lib_RevertReasonForwarder.sol",
+    "evidence/lib_SafeERC20.sol",
+    "evidence/live_state_fresh.json",
+    "evidence/live_trace_pin.log",
+    "evidence/negative_control.json",
+    "evidence/prices_defillama.json",
+    "evidence/siblings_live_gluex_v05.json",
+    "evidence/sourcify_contract.json",
+    "evidence/utils_EthReceiver.sol",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-71",
+  "protocol": "Drops (NFTLiquidationG1 / ComptrollerG3LiquidationMain extraRepayAmount)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682631,
+  "state_checked_at": "2026-12-22T01:24:55Z",
+  "min_capital_usd": 0.2213,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 unnecessary (1 wei ETH + gas $0.2213); no atomic lender can unlock D1-ETH cash (8 wei) because self-supplied cash is circular/washes out; Aave V3 5 bps / Balancer V2 0 / Uniswap V3 rejected as useless",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.7775,
+  "max_profit_usd": 0.7775,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 Ethereum mainnet (chain id 1) is the treasury chain; native ETH is principal (1 wei) and gas token; 0 bridge fee, instant, no minimum",
+  "bridge_route_chain_to_eth": "none \u2014 liquid profit is 1 USDT already on Ethereum mainnet; optional USDT->WETH via Uniswap V3 fee100 0xc7bBeC68d12a0d1830360F8Ec58fA599bA1b0e9b (0.01%) or fee500 0x11b815efB8f581194ae79006d24E0d814B7697F6 (0.05%) then WETH.withdraw 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2; gas exceeds fee on $1 so retain USDT; no bridge",
+  "private_mempool": "Flashbots Protect REDACTED (alt MEV Blocker https://rpc.mevblocker.io; explicit eth_sendBundle to https://relay.flashbots.net); single-tx runner; never submit to public mempool",
+  "siblings": [
+    "Pool1 D1-ETH 0xD72929e284E8bc2f7458A6302bE961B91bccB339 / victim 0xAc9d7336eC3DF01596bD3bF20Ff53ACc66bb4761: live, cash 8 wei, victim cETH 422,236,280 (claim 0.1575 ETH), seize 401,124,466 cETH paper $221.36, liquid 1 USDT borrow net $0.7775",
+    "Pool2 proxy 0xfaD844e28b309269bF7D11A7BC6B2ed993175598 / D2-ETH 0x0a1EF7feD1B691253F9367daf682BA08A9D2fD9C: cash 173,501,011,006,345 wei (0.0001735 ETH), 1 shortfall borrower 0x5f90dc... with 0 cETH, 0 extractable",
+    "Pool3 proxy 0x17A78cEA1aBAd58A4F6d87DC94A4a748f2965b20 / D3-ETH 0x05231980914B702083B9Ac08002325654F6eb95B: cash 46,554,570,280,728,612 wei (0.04655 ETH), 0 shortfall borrowers/0 cETH collateral, 0 extractable",
+    "Pool4 proxy 0x6b724474f3DE82FE4D37001bbe7235eEC1dE6035 / D4-ETH 0x588C13e685e44B22DC6647937481C816E5FeE086: cash 0.7765255 ETH but seizeGuardianPaused=true; 2 cETH holders not shortfall; 0 extractable",
+    "Pool5 proxy 0xAa95c2d1B3F78e86C41b22f3d202D15200a23E23 / D5-ETH 0x777ECcD3fCf4FfA3b12f45a384852608DF2619a0: cash 1 wei; 1 shortfall borrower 0x5d5acc... with 0 cETH; 0 extractable",
+    "Legacy old proxy 0xdcbf673b01d80cace11699bb1511ee285ed62041 holds 1.126278822974814 ETH admin-only emergencyWithdraw; legacy cTokens (250 USDC/0.01436 WBTC/0.1 ETH/125.397 ENJ) trapped behind reverting deprecated Unitroller; DOP/veDOP/vesting owner-gated",
+    "No duplicate EX dossier or prior report covers Drops; only EX-71 in extractables/, pocs/INDEX.csv, execution-campaign/reports"
+  ],
+  "blockers": [
+    "Live expected net now is $0.7775 = 1 USDT gross ($0.9988) borrowed against seized cETH minus gas $0.2213 (2,405,097 gas at pinned basefee 62,185,528 wei); below $5 threshold",
+    "D1-ETH getCash()=8 wei at block 26682631 vs seized cETH claim 149,626,622,228,254,040 wei (0.149626622228254040 ETH = $221.36); redeem reverts error 14 TOKEN_INSUFFICIENT_CASH without debt, error 3 with 1 USDT debt",
+    "Self-supply trigger is circular: fork negative control with 0.2 ETH self-deposit ends at -321,495,291 wei before gas; no permissionless profitable trigger",
+    "D1-USDT cash caps only liquid route at 1,000,000 units (1 USDT); all other Pool1 markets have 0 cash except 1 wei dust; pools 2-5 have no shortfall borrower with ETH collateral",
+    "Paper value $221.36 requires a third-party D1-ETH repayment/new supplier inflow >= claim; timing/occurrence UNVERIFIED and not attacker-manufacturable"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin Safe 0xCF67... pauses/upgrades proxy or fixes extraRepayAmount before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Hardcoded codehash guards in run.sh/script, preflight extraRepay=0/isNFT/seizeGuardianPaused checks, abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: exploit/borrow reverts or rounding/seize <90%",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork tests at pin 26682631; require seized>90% and extraRepay cleared; constructor tx reverts atomically on failure"
+    },
+    {
+      "risk": "Market: D1-ETH insolvent/bad debt with cash 8 wei; cETH claim never becomes liquid",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Count only 1 USDT liquid; treat paper $221.36 as gated; self-supply negative control; NO-GO verdict"
+    },
+    {
+      "risk": "Market: D1-USDT cash withdrawn or borrowGuardianPaused flips true before tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight reads D1-USDT getCash and borrowGuardianPaused; script requires borrowAmount<=cash and borrow err==0; abort if changed"
+    },
+    {
+      "risk": "Execution: gas/basefee spike turns net negative, RPC failure, nonce/ordering error",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, chain-id/balance/gas checks, Forge simulation, private RPC, abort if cost>gross"
+    },
+    {
+      "risk": "MEV/front-running: copycat seizes victim 0xAc9d... before inclusion",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Flashbots Protect/MEV Blocker private submission; single atomic deployment+exploit+borrow tx; no public mempool"
+    },
+    {
+      "risk": "Bridge: none in base path (Ethereum treasury and target same chain)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge used; native ETH gas; optional same-chain USDT exit"
+    },
+    {
+      "risk": "Regulatory/legal: USDT/DeFi lending interaction and user jurisdiction/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain contracts; no KYC; user confirms own jurisdiction; small size"
+    },
+    {
+      "risk": "Counterparty: Drops admin Safe, oracle feeds, USDT issuer blacklist/freeze",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify codehash/state at pin; USDT freeze risk limited to $1; no keys/custody; worst-case loss gas $0.2213"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex71Drops.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex71Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/exit_and_bridge_checks.json",
+    "evidence/fork_tests_26682631.log",
+    "evidence/live_state_26682631.json",
+    "evidence/liveness.json",
+    "evidence/sibling_checks.json",
+    "evidence/source_ComptrollerG3LiquidationMain.json",
+    "evidence/source_D1_ETH_cToken.json",
+    "evidence/source_NFTLiquidationG1.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

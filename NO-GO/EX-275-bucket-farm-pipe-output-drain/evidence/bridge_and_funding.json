@@ -1,0 +1,16 @@
+{
+ "now_expected_profit_usd": 0,
+ "note": "No value is currently extractable, so no bridge transaction is needed at current state. Routes below are documented for the re-armed scenario (admin publishes Pond linked to buck v28) and satisfy the ETH-treasury mandate.",
+ "eth_to_sui": {
+  "primary": "Official Sui Bridge (Ethereum -> Sui) supports ETH/WETH; deposit ETH on Ethereum Sui Bridge contract, receive native/wrapped ETH on Sui. Exact Ethereum contract address must be re-verified from docs.sui.io/onchain-finance/fungible-tokens/sui-bridging before use (UNVERIFIED address here).",
+  "fallback1": "Wormhole Portal Token Bridge: Ethereum TokenBridge 0x3ee18B2214AFF97000D974cf647E7C347E8fa585 (impl 0x381752f5458282d317d12C30D2Bd4D6E1FD8841e) locks ETH/wETH and mints on Sui; Sui Token Bridge package 0x26efee2b51c911237888e5dc6702868abca3c7ac12c53f76ef8eba0697695e3d; fee/time live quote not fetched (UNVERIFIED).",
+  "fallback2": "Circle CCTP V2 USDC: swap ETH->USDC on Ethereum, burn USDC via CCTP V2 on Ethereum, mint native USDC on Sui (CCTP V1 disabled 2026-12-01; use V2 package IDs; Sui CCTP domain 8 per Circle docs); then swap USDC->SUI on Cetus pool 0x51e883ba7b0b566a26cbc8a94cd33eb0abd418a77cc1e60ad22fd9b1f29cd2ab (TVL ~$518K per Suiscan) for gas.",
+  "fallback3": "CEX: deposit ETH/USDT on Ethereum, withdraw SUI on Sui (KYC/allowlist, fees)."
+ },
+ "sui_to_eth": {
+  "profit_asset": "vSUI",
+  "swap": "vSUI -> SUI on Cetus vSUI/SUI 0.01% pool 0x6c545e78638c8c1db7a48b282bb8ca79da107993fcb185f75cedc1f5adb2f535 (price $0.585, TVL ~$19.7M, 24h volume ~$59K); or vSUI -> USDC via Cetus/7K aggregator.",
+  "bridge": "SUI/USDC -> Ethereum via official Sui Bridge or Wormhole Portal (reverse of above) or CCTP V2 for USDC; fallback CEX. Exact live fee/min/time UNVERIFIED because path is gated."
+ },
+ "gas_token": "SUI on Sui; acquire by swapping a small USDC/ETH amount on Cetus USDC/SUI pool 0x51e883ba7b0b566a26cbc8a94cd33eb0abd418a77cc1e60ad22fd9b1f29cd2ab; ~11 historic txs cost <0.1 SUI per dossier, current gas ~0.05 SUI (~$0.03 at SUI $0.55)."
+}

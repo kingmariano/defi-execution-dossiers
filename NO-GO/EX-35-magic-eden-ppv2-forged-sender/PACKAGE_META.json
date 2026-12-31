@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-35",
+  "protocol": "Magic Eden / Limit Break Payment Processor V2",
+  "chain": "Ethereum mainnet (chain id 1); siblings on Base/Polygon/Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.52,
+  "max_profit_usd": 4.82,
+  "min_capital_usd": 0.02,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Live public marketplace verification (2026-12-22, block 26682799): GoT floor ask 0.0008399 ETH but 30d 19 sales avg 0.000249 ETH and 6% on-chain royalty; XRC floor 0.0009444 ETH with $0 7d volume; Merge no live OpenSea floor and $0 7d volume; Escher floor 0.0002 ETH with $0 7d volume and 0.5% royalty; no live public bids or exact-token sales verified (OpenSea offers/listings/search gated, configured API key invalid)",
+    "Best evidence-based net $4.82 (GoT at actual 30d avg sale + other 8 tokens at asking/reference floors after fees/royalties and 9-tx gas) and conservative expected net $2.52 (50% illiquidity haircut on zero-volume collections) both below $5; previous $5.86 GO relied on stale/unverified floor quotes, omitted GoT royalty, and ignored zero recent liquidity",
+    "If no buyer materializes, immediate realizable exit value is ~$0 (only GoT has recent sale history, ~$0.34 net); all 9 tokens remain owned/approved at block 26682799 and drain mechanism works but profit <$5",
+    "Balanced live surface: WETH/USDC/DAI allowances dust/zero; 30 blue-chip scans zero live transferable approvals except Terraforms blocked by fallback() royaltyInfo decode; ENS names expired; GU 1,421 tradable cards below gas at cheapest listing (UNVERIFIED upside)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

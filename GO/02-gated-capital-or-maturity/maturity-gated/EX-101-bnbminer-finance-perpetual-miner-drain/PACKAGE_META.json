@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-101",
+  "protocol": "BNBMiner Finance",
+  "chain": "BSC (chain id 56)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 43.1,
+  "max_profit_usd": 401.19,
+  "min_capital_usd": 151.31,
+  "loops": 12,
+  "maturity_days": 60,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maturity/time gate (why maturity_gated, not executable now): each sellEggs requires block.timestamp-lastHatch >= 2,592,000 s (30 days); first profitable exit after 2 cycles = 60 days, exact maturity 2027-02-22T20:04:23Z from pin 2026-12-24T20:04:23Z. Cannot shorten/bypass; no atomic flashloan possible (immediate sell reverts).",
+    "Capital fits $500: min all-in capital $151.31 for optimized 2-cycle (0.329 BNB principal $150.32 + live gas $0.008 + ETH->BNB Relay impact/fee $0.985); shortfall $0. 5-cycle min capital $312.28; 12-cycle $350.93.",
+    "Profit >= $5: 2-cycle live fork profit 0.098589821469643494 BNB = $45.05 gross, $43.10 net to ETH treasury after Relay entry/exit + gas; 5-cycle net $227.49; 12-cycle net $401.19 (used max_profit_usd).",
+    "Active pool competition risk: contract balance fell 1.525884447 -> 1.498067847 BNB over 1.39 days (and marketEggs rose); pool is finite 1.498 BNB and other miners can drain/decay it during the 60-day lock. Worst-case loss locked principal ~$150.35 + ~$2 costs.",
+    "Fallback bridge quotes (Stargate/CEX) and full deployer nonce sweep 0..2577 were not rerun live (UNVERIFIED); primary Relay ETH<->BNB quotes captured live. Gas price 0.05 gwei at pin; even 60x gas spike <$0.50.",
+    "GooseFarmFinance sibling pool only 0.001584925 BNB ($0.724) and 2-cycle profit $0.050 (<$5) -> excluded; no other siblings/duplicates across 223 dossiers/prior reports."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

@@ -1,0 +1,149 @@
+{
+  "ex_id": "EX-138",
+  "protocol": "Punk.Coffee (PredictionMarket)",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 141283748,
+  "state_checked_at": "2026-12-24T20:51:47Z",
+  "min_capital_usd": 0.0069,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (required stale ERC1155 shares held by EOA 0x8eA73656A890F600d1116028B29CfA9ba2AC169f; no ERC20 flashloan can acquire/move them; claimWinningsFor is ACLManager-gated)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 5.58,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH (Ethereum mainnet) -> BSC via CEX Binance (ETH deposit on Ethereum -> BNB BEP20/USDT BEP20 withdrawal, KYC, fees/time UNVERIFIED) or third-party bridge Stargate/LayerZero/Relay (live quote UNVERIFIED: Relay 429, Across 404); BNB gas via CEX or PancakeSwap V2 USDT/WBNB pair 0x16b9a82891338f9bA80E2d6970FDDa79D1eb0dAE (router 0x10ED43C718714eb63d5aA57B78B54704E256024E).",
+  "bridge_route_chain_to_eth": "BSC USDT -> PancakeSwap V2 USDT/WBNB pair 0x16b9a82891338f9bA80E2d6970FDDa79D1eb0dAE -> BNB/USDT BEP20 -> Binance withdrawal to Ethereum ETH/USDT or Stargate/LayerZero/Relay bridge; CEX KYC/fees/minimum and bridge quote UNVERIFIED; BSC gas 0.05 gwei, ~$0.0069 for 300k gas.",
+  "private_mempool": "BSC has no private mempool; public validators/RPCs; no verified private relay. Mitigation: direct/own RPC, holder transfer and fresh claim back-to-back same block, exact gas, low value; exact commands in broadcast/README.md.",
+  "siblings": [
+    {
+      "target": "Market 41 outcome 1",
+      "chain": "BSC",
+      "address": "0xbF47883c111f42E5709651aFA1c027503Ec0B237",
+      "liquidity_or_cap": "market USDT balance 18.247816901408450705 USDT; stale holder 0x8eA73656A890F600d1116028B29CfA9ba2AC169f holds 5e18 winning shares with hasUserClaimed=true; duplicate payout 5.575880281690140845 USDT",
+      "estimated_extractable": "0 permissionless (requires stale holder transfer/claim signature); conditional gross 5.57588 USDT on this market",
+      "status": "LIVE, fork-proven at block 141283298; fresh reads at 141283748"
+    },
+    {
+      "target": "Market 845 aborted",
+      "chain": "BSC",
+      "address": "0x4465D78a8098474D185348d029876dd5925c5A8B",
+      "liquidity_or_cap": "USDT balance 2000e18 (2000 USDT), totalSharesByOutcome(1)=2000e18, aborted",
+      "estimated_extractable": "0 via legacy stale-share bug: code absent at upgrade block 71685205 (0x) and present at 80,000,000 (332-byte BeaconProxy), so created after upgrade -> no pre-upgrade stale shares.",
+      "status": "LIVE but NOT legacy-vulnerable"
+    },
+    {
+      "target": "Other pre-upgrade markets from Factory",
+      "chain": "BSC",
+      "address": "factory 0xF7262C7eb1737f7701130C0151C0697Ad7c7A94D",
+      "liquidity_or_cap": "marketCount=885; dossier reports 296 resolved and 11 aborted pre-upgrade; individual cash balances vary",
+      "estimated_extractable": "each requires a pre-upgrade claimer to transfer/reclaim stale shares; no permissionless aggregate path. Total UNVERIFIED.",
+      "status": "same implementation family; holder-gated"
+    },
+    {
+      "target": "Legacy impl vs current impl",
+      "chain": "BSC",
+      "address": "Beacon 0x0d5D1685c82E933fF0cB50454B2E10b32e40a157; legacy 0xc33CF3279620564a01dEFE195E27916707C67216; current 0x5164352870eAb3076e92afCcce7F3526a2a14A5e",
+      "liquidity_or_cap": "upgrade at block 71685205",
+      "estimated_extractable": "current impl burns shares on claim; legacy did not burn -> root cause is pre-upgrade claimed shares retained",
+      "status": "confirmed via archive reads: beacon implementation at 71685204 = 0xc33C; latest = 0x5164"
+    }
+  ],
+  "blockers": [
+    "NO-GO access/counterparty: duplicate payout requires stale pre-upgrade holder 0x8eA73656A890F600d1116028B29CfA9ba2AC169f (EOA, 0 bytes code, no attacker-controlled approval) to sign safeTransferFrom or claimWinnings; attacker safeTransferFrom reverts and claimWinningsFor(address) is ACLManager-restricted. Permissionless expected profit=$0.",
+    "Conditional single-market gross only 5,575,880,281,690,140,845 wei USDT (5.575880281690140845 USDT) against market balance 18,247,816,901,408,450,705 wei; requires holder cooperation/payment, BSC gas and cross-chain repatriation; market already undercollateralized for all remaining legitimate claims; below $5 after realistic holder/bridge costs and not permissionless.",
+    "Dossier nuance: current implementation claimWinnings() does not enforce hasUserClaimed, so STALE can reclaim directly as well as transfer to fresh address; both routes require STALE holder signature (fork-proven).",
+    "Sibling market 845 (0x4465D78a8098474D185348d029876dd5925c5A8B, 2000 USDT aborted) is NOT legacy-vulnerable: code absent at upgrade block 71685205 and present at 80,000,000 (332-byte proxy), deployed post-upgrade; aggregate stale exposure across other pre-upgrade markets UNVERIFIED and holder-gated.",
+    "Cross-chain ETH<->BSC bridge/CEX quotes UNVERIFIED (Relay HTTP 429 no key, Across HTTP 404); BSC gas at pin 50,000,000 wei (0.05 gwei), ~300k gas=$0.00686; bridge/CEX fees and holder payment erode the single-market conditional payout further."
+  ],
+  "risks": [
+    {
+      "risk": "Counterparty/victim dependency: stale holder EOA 0x8eA7... does not sign transfer/claim or demands more than payout",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No permissionless mitigation; only OTC negotiation with holder (UNVERIFIED); do not broadcast or pay before confirmed on-chain transfer."
+    },
+    {
+      "risk": "Smart contract: market USDT becomes insolvent as other legitimate winners claim before any duplicate claim",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Preflight market USDT balance >= claimable; claim immediately if shares ever received; market currently 18.2478 USDT vs larger outstanding valid claims."
+    },
+    {
+      "risk": "Smart contract: beacon implementation upgrade/fix removes claim path or pauses market",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight beacon implementation()==0x5164..., codehash, market resolved/not aborted."
+    },
+    {
+      "risk": "Smart contract: attacker attempts claimWinningsFor or safeTransferFrom without holding/approval",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Fork negative controls prove revert; only holder/authorized ACL router can act; do not spend gas on impossible calls."
+    },
+    {
+      "risk": "Execution: wrong fresh recipient, signer has no shares, wrong chain_id, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight balanceOf(fresh,1)>0, hasUserClaimed(fresh)==false, chain id 56; env-only keys; dry-run default with explicit CONFIRM_BROADCAST=YES."
+    },
+    {
+      "risk": "MEV/front-running: BSC public mempool/validator observes holder transfer; no private mempool verified",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use private/direct RPC if available, submit holder transfer and fresh claim back-to-back in same block; recipient private key held by attacker."
+    },
+    {
+      "risk": "Bridge/CEX: ETH<->BSC funding/repatriation fees, KYC, withdrawal freeze, minimum; live quotes unavailable",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Prefer existing BSC balance; use PancakeSwap USDT/WBNB pair for gas/exit; quote UNVERIFIED; avoid moving >$1.9 profit through costly CEX rail."
+    },
+    {
+      "risk": "Token behavior: BSC USDT 18 decimals, Tether admin/blacklist or fee changes",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verify balanceOf/decimals=18 at preflight; use official USDT address 0x55d3...7955; small size."
+    },
+    {
+      "risk": "Regulatory/legal: prediction-market participation / KYC/sanctions if CEX route used",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Self-custody on-chain path; avoid CEX if possible; legal review for prediction-market exposure."
+    },
+    {
+      "risk": "Market/price: USDT depeg/slippage when swapping to BNB on exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "PancakeSwap V2 USDT/WBNB reserves 6.2M USDT / 13.5k WBNB; size 5.58 USDT negligible impact."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/PunkCooperative.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/PunkFork.t.sol",
+    "evidence/archive_pin_reads.json",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/decompiled_summary.md",
+    "evidence/fork_test.log",
+    "evidence/live_state.json",
+    "evidence/siblings_dupes.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

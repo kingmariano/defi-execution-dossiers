@@ -1,0 +1,8 @@
+# EX-70 UNVERIFIED / residual items
+
+- **Verified live / fork:** all 53 vulnerable non-AI pools, facet codehashes, balances/allFunds, owner-voter status (53/53), 2h dispute window, fork claims (USDT, RAIN, live), fork disputes (owner dispute causes attacker loss -10 USDT / -56,202.0775 RAIN / -13 USDT), and bundle PnL/gas for the optimal 10-pool set.
+- **UNVERIFIED (non-blocking for NO-GO):** whether any specific owner/voter will actually call `openDispute()` in the 2h window. This uncertainty is the core blocker: the attack requires all 53 owners/voters to remain inactive; cannot be assumed or manufactured. Even one dispute on a high-profit target turns EV negative.
+- **UNVERIFIED:** exact future RAIN oracle quote / bond may drift from 56,202.077502644738819929 RAIN between pin and execution (oracle-based `getQuoteIn`); package defaults to exact pinned amount and supports `EX70_RAIN_IN` buffer (e.g. 57,000 RAIN); if bond rises and buffer insufficient, `closePool` reverts atomically (gas only).
+- **UNVERIFIED:** exact USD value of frozen 95% winningPoolShare / protocol legal characterization; report conservatively states ~$2.9k user principal frozen (USDT + RAIN allFunds) and notes griefing/regulatory risk.
+- **UNVERIFIED:** future Arms/Relay solver liquidity and fee; live quotes captured at 2026-12-22 ~01:55 UTC (`evidence/bridge_quotes.json`); official Arbitrum bridge fallback exists (L1 gas only, ~7-day withdrawal).
+- **UNVERIFIED:** exact 1-hour/1-day RAIN/USDT price impact at size if targeting all RAIN pools; our selected-set quote is live at pin (0.3% pool `0x12A4…A20e`, $49.6k liquidity) and shows buying 56,202 RAIN costs 94.3158 USDT, selling 58,794.52 RAIN returns 96.991408 USDT.

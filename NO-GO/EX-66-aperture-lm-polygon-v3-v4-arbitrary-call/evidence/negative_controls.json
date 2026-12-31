@@ -1,0 +1,17 @@
+{
+ "independent_negative_controls": [
+  {
+   "test": "test_neg_revoked_allowance_reverts",
+   "result": "PASS",
+   "observation": "After victim calls SHIB.approve(D83d, 0), the same 0x67b34120 calldata reverts (revert selector 0x5c961e8d) and victim balance stays 807,849.86269988 SHIB. Confirms profit depends on live allowance, not a token/contract balance leak."
+  },
+  {
+   "test": "test_neg_no_allowance_fresh_address_reverts",
+   "result": "PASS",
+   "observation": "Same calldata targeting fresh address 0xF00D with zero allowance reverts; no SHIB transferred."
+  },
+  {
+   "positive_vs_aux": "test_live_aux_sushi_and_wbtc_drains PASS only when live positive allowance+balance exist, drains exact 454,367,535,670,007,115 SUSHI wei and 76 WBTC sat."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 564.04ms
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/FreshDrain.t.sol:22:34:
+   |
+22 |             vm.prank(ATTACKER); (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0x84c8a0b5), a)); require(ok);
+   |                                  ^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/FreshDrain.t.sol:25:30:
+   |
+25 |         vm.prank(ATTACKER); (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0xde0e9a3e), xb)); require(ok);
+   |                              ^^^^^^^
+
+
+Ran 7 tests for test/FreshDrain.t.sol:FreshDrain
+[FAIL: EvmError: Revert] test_fresh_drain_1x1400() (block: 26702457) (gas: 6457262)
+[FAIL: EvmError: Revert] test_fresh_drain_1x3000() (block: 26702457) (gas: 7297450)
+[PASS] test_fresh_drain_1x500() (gas: 5889163)
+Logs:
+  n: 500
+  batches: 1
+  attacker_start: 1000000000
+  attacker_final: 339635617703060464287
+  profit_wei: 339635617702060464287
+  xMiner_supply_after: 243033963293453601246097
+  xMiner_underlying_after: 867785324478582105440
+  xMiner_miner_bal_after: 880643032394792422142
+
+[FAIL: EvmError: Revert] test_fresh_drain_3x1400() (block: 26702457) (gas: 6457208)
+[FAIL: EvmError: Revert] test_fresh_drain_5x3000() (block: 26702457) (gas: 7297472)
+[PASS] test_fresh_drain_dust_exact() (gas: 33023590)
+Logs:
+  n: 1400
+  batches: 3
+  attacker_start: 5000000000
+  attacker_final: 1052161680380729421314
+  profit_wei: 1052161680375729421314
+  xMiner_supply_after: 243033963293453601246097
+  xMiner_underlying_after: 146405126983122599521
+  xMiner_miner_bal_after: 168116969721123465115
+
+[PASS] test_fresh_state_read() (gas: 29674)
+Logs:
+  block: 26702457
+  xMiner_supply: 243033963293453601246097
+  xMiner_underlying: 1209114076094321264551
+  xMiner_miner_bal: 1220278650096852886429
+
+Suite result: FAILED. 3 passed; 4 failed; 0 skipped; finished in 2.94s (6.82s CPU time)
+
+Ran 1 test suite in 2.95s (2.94s CPU time): 3 tests passed, 4 failed, 0 skipped (7 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/FreshDrain.t.sol:FreshDrain
+[FAIL: EvmError: Revert] test_fresh_drain_1x1400() (block: 26702457) (gas: 6457262)
+[FAIL: EvmError: Revert] test_fresh_drain_1x3000() (block: 26702457) (gas: 7297450)
+[FAIL: EvmError: Revert] test_fresh_drain_3x1400() (block: 26702457) (gas: 6457208)
+[FAIL: EvmError: Revert] test_fresh_drain_5x3000() (block: 26702457) (gas: 7297472)
+
+Encountered a total of 4 failing tests, 3 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

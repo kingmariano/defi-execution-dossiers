@@ -1,0 +1,42 @@
+{
+  "hypotheses": [
+    {
+      "id": 1,
+      "name": "Atomic flashloan of required asset",
+      "result": "not applicable / impossible to change gate",
+      "note": "The exploit requires zero principal: verifyRollup -> verifyBurn -> executeBurn transfers USDC from bridge to caller-supplied burn_addr. Only gas (ETH) is needed (~$0.005 for reverted attempt). No flashloan can change provers[msg.sender] or forge validator signature."
+    },
+    {
+      "id": 2,
+      "name": "Acquisition-only flashloan",
+      "result": "not applicable",
+      "note": "No token/position to acquire; bridge holds 710.762302 USDC; attack is a pure proof-call path gated by onlyProver."
+    },
+    {
+      "id": 3,
+      "name": "LP/receipt/PT token flashloan",
+      "result": "not applicable",
+      "note": "No LP/receipt/PT token at bridge; USDC is raw ERC20 custody."
+    },
+    {
+      "id": 4,
+      "name": "Flashloan + collateralized loop",
+      "result": "not applicable",
+      "note": "No collateral/vault/loop; onlyProver gate blocks entry regardless of capital."
+    },
+    {
+      "id": 5,
+      "name": "Cross-chain / non-atomic variant",
+      "result": "no permissionless substitute",
+      "note": "Legacy Ethereum test bridge 0x883f... (1.083428 USDC) and 35 Polygon legacy rollups (14 hold 608.299222 USDC) are separate dormant deployments with owner/prover gates; no cross-chain bridge lets attacker call verifyRollup; no permissionless path."
+    },
+    {
+      "id": 6,
+      "name": "Final determination",
+      "result": "impossible \u2014 privileged onlyProver + validator gate; flashloan not the blocker; zero capital benefit"
+    }
+  ],
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (zero principal; onlyProver gate cannot be bypassed by flashloan)",
+  "flashloan_fee_usd": 0
+}

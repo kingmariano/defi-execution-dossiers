@@ -1,0 +1,155 @@
+{
+  "ex_id": "EX-355",
+  "protocol": "Boxa V2",
+  "chain": "Elysium",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 33384421,
+  "state_checked_at": "2026-12-30T03:48:44Z",
+  "min_capital_usd": 1.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (capital is dust: 3e11 wei HYPE = $0.0000195; Elysium Aave/Balancer/UniV3/Morpho probes all 0 code; official v4 PM 77,613 HYPE flash custody unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.24,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->HyperEVM via LI.FI Relay Deposit live quote 1 ETH -> 23.5133876 HYPE (fees ~$6.95 = 0.45% + gas $0.015, ~2s) or 0.06 ETH -> 1.4088326 HYPE; then HyperEVM official Inbox 0xce59f8b65ad41c9dae4c07a0571a39824bd92cff depositEth() payable (selector 0x439370b1) credits same EOA on Elysium ~1-3 min; HYPE native gas on both. Fallback Relay/Symbiosis/CEX.",
+  "bridge_route_chain_to_eth": "Elysium->HyperEVM Synthra ExitGateway 0x84169F9aDF4F5F0e483BfC350498a85b1d7eC638 is live paused=true, instantCapacity=0, minExit=0.01 HYPE (> net 0.003645 HYPE), instant fee 2% / regular 0.3%, HyperEVM reserve 0x18a70381030a90A46c8B8E4363d2732545827945 holds 0.01608 HYPE; fallback canonical ArbSys 0x...64 withdrawal + HyperEVM Outbox 0xec6b106dfa14428fe5eec2a4065a7be599f02728 after live confirmPeriodBlocks=86,400 HyperEVM blocks; then HyperEVM->ETH LI.FI 1 HYPE -> 0.0418040144 ETH (~0.58%, fixed 0.0025 HYPE fee). All-in realizable USD = $0.",
+  "private_mempool": "Elysium is a single-sequencer Arbitrum Orbit L3 with no public mempool and no Flashbots/MEV Blocker relay; submit directly to sequencer-backed RPC with priority fee. Copycats cannot see pending buyAll; pending is one-shot and releaseHolderRewards by another actor routes it to buyback. Use separate txs deploy -> buyAll -> claimAll (single call-frame reverts NothingToClaim).",
+  "siblings": [
+    {
+      "target": "Boxa V2 zero-holder native pools CHUTORO/NONONO/AMU",
+      "chain": "Elysium 99901",
+      "address": "hook 0x5125Be1752dE3c7dC16D68Fa10b2D6236697eAeC",
+      "tvl_liquidity": "PM holds ~99.9999999% token supply; pending 4.610475e15 wei HYPE",
+      "estimated_extractable_usd": 0.237,
+      "status": "live, fork-proven at 33384421; gross $0.299, net on-chain $0.237, realizable $0; unchanged 1.491 days"
+    },
+    {
+      "target": "27 other zero-holder Boxa V2 pools",
+      "chain": "Elysium 99901",
+      "address": "same hook",
+      "tvl_liquidity": "0 pending",
+      "estimated_extractable_usd": 0,
+      "status": "live read: zero pending; 46 pools total, 30 zero-holder"
+    },
+    {
+      "target": "E existing-holder pool",
+      "chain": "Elysium 99901",
+      "address": "0xe1070e03babfaee64ab9c0864bd6656e4d8159a5",
+      "tvl_liquidity": "earningSupply 53,938.7 tokens; pending 1.21176e12 wei HYPE",
+      "estimated_extractable_usd": 8e-05,
+      "status": "negligible pro-rata pending; not worth acquisition"
+    },
+    {
+      "target": "LLM/UNBOX existing-holder pools pending in BOXA",
+      "chain": "Elysium 99901",
+      "address": "0xb3998c0fe95c53c940b5bfa941d6c802c340c346 / 0x491ec31610f40f1855cf191e3d2f32c9fbd5306d",
+      "tvl_liquidity": "pending 60.7 / 3,799.9 BOXA (non-native quote)",
+      "estimated_extractable_usd": 0,
+      "status": "BOXA not HYPE; EX-48 valued BOXA ~7.87e-7 HYPE; exit UNVERIFIED, immaterial"
+    },
+    {
+      "target": "Boxa V1 hooks (EX-48)",
+      "chain": "Elysium 99901",
+      "address": "0xBCc1f22d... / 0xB3E25cDF... / 0xD2F8e16b... / 0x00c002cd...",
+      "tvl_liquidity": "separate V1 pools; EX-48 total $5.38 gross",
+      "estimated_extractable_usd": 0,
+      "status": "prior report EX-48 NO-GO; same-family overlap only; V2 audited hook fixed only for atomic transient path"
+    },
+    {
+      "target": "Boxa V2 hook/launcher on HyperEVM/Robinhood/Ethereum",
+      "chain": "HyperEVM 999 / Robinhood 4663 / Ethereum 1",
+      "address": "same addresses",
+      "tvl_liquidity": "0 code",
+      "estimated_extractable_usd": 0,
+      "status": "cross-chain probes codesize 0"
+    }
+  ],
+  "blockers": [
+    "Prize < $5 decisively: total zero-holder pending across all 46 pools is 4,610,475,000,000,000 wei = 0.004610475 HYPE = $0.299 gross at $64.9535/HYPE; minus 3e11 wei dust and 1.93M gas (0.000965 HYPE) on-chain net is 0.003644756 HYPE = $0.2367, 21x below $5 net and 16.7x below $5 gross.",
+    "No exit: Synthra ElysiumExitGateway 0x84169F...C638 is live paused=true, instantCapacity=0, minExit=0.01 HYPE (> 0.003645 holding), HyperEVM reserve 0.01608 HYPE; canonical Orbit exit requires 86,400 parent blocks + HyperEVM gas; HyperEVM->ETH fixed 0.0025 HYPE fee alone exceeds net. All-in realizable from ETH treasury = $0.",
+    "No loop/stream: all 3 zero-holder pending values unchanged to the wei over 1.491 days (32783000->33384421), 0 PoolManager Swap logs on the 3 pools, 0 new launch logs; self-trading loses 0.55% fee share (or 0.18% buyback + price impact with own LP) and to earn $5 needs ~17.11 HYPE (~$1,111) third-party volume.",
+    "Dossier omitted USD materiality and undercounted gas: 0.00461 HYPE is ~$0.30, not a $5+ opportunity; Dossier gas ~0.00053 HYPE omitted deploy 848,835 gas and used lower per-pool gas; corrected 1.93M total gas => net $0.237 vs dossier implied $0.265.",
+    "Dossier precision: claimRewards alone already calls token.distribute(pending); releaseHolderRewards is redundant but harmless, and release with no holder routes pending to buyback (not stolen). Same-call-frame buy+claim reverts NothingToClaim (separate txs required).",
+    "What would flip: zero-holder pending >= ~0.08 HYPE (~$5 net after gas/exit; ~$1,111 cumulative third-party volume) with gateway unpaused/min exit compatible, or a pool with large pending in liquid native quote."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hook/token/PM upgrade or distribute status 2",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehash/size checks; earningSupply==0 and pending>0 preflight; separate txs; fork-tested"
+    },
+    {
+      "risk": "Market: tiny/no volume prize and HYPE price; prize <$0.30",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Measured live USD; NO-GO; no position taken"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce across 3 txs; deployment cost",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default; chain-id/codehash guards; gas envelope; max loss ~$0.06"
+    },
+    {
+      "risk": "MEV/copycat: competitor releases pending to buyback or buys dust first",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Private mempool; direct RPC priority fee; prompt txs; preflight pending re-check"
+    },
+    {
+      "risk": "Bridge/exit: gateway paused, minExit 0.01 HYPE, reserve 0.0161 HYPE, 86,400-block canonical withdrawal",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge/exit for $0.24; keep HYPE on Elysium as gas; monitor unpause"
+    },
+    {
+      "risk": "Regulatory/legal: launchpad token/reward accounting; compliance filtering",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard DEX/holder flow, no mixer; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: Boxa/Uniswap/HyperEVM liveness; timelock fee changes",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Immutable hook/PM; exploit does not depend on gateway; no admin role needed"
+    },
+    {
+      "risk": "Token behavior: dust token restrictions; BOXA non-native sibling valuation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested actual tokens; BOXA excluded from HYPE valuation"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Capture.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes_lifi.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_BoxaFresh.t.sol",
+    "evidence/fork_BoxaFresh2.t.sol",
+    "evidence/fork_boxa_fresh_1.log",
+    "evidence/fork_boxa_fresh_2.log",
+    "evidence/lenders_elysium.json",
+    "evidence/mempool_chain.json",
+    "evidence/prices.json",
+    "evidence/raw_elysium_boxa_v2_fresh.json",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

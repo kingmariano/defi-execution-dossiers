@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-89",
+  "protocol": "Cozy V2",
+  "chain": "Optimism",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "All 12 Cozy Sets are PAUSED at pin 161275521 (setState()==1); deposit(uint256,address) and purchase(uint16,uint256,address) revert on every Set with selector 0xbaf3f0f7 = InvalidState() (live eth_call + fresh fork test 3/3), so CPT protection cannot be acquired and the UMA fake-YES path cannot start.",
+    "Full pending-redemption scan all 12 Sets ids 0..399 via real getter redemptions(uint256) selector 0xbeb65893 finds 9 pending only on main Set (ids 11,18,43,56,59,63,70,81,87), every one receiver==owner EOA, 0 with receiver==connector; connector USDC.e balance 0; fresh fork test completeRedeem(11) pays owner 0.058375 USDC.e and attacker 0; Router aggregate(completeWithdraw+unwrap) pays attacker 0.",
+    "Both gates require privileged/victim action that cannot be manufactured permissionlessly: Set owner must unpause (owner-only) for UMA path, or a victim must queue a Router redemption with receiver==connector; neither exists at pin.",
+    "Even if a Set were unpaused, UMA path is non-atomic with 432,000 s (5-day) liveness and 500 USDC.e bond per proposal (+ ~$67 premium on main Set $4,168.13 => ~$566.69 peak capital > $500 budget), so it would be capital_gated/maturity_gated, not executable within budget now."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

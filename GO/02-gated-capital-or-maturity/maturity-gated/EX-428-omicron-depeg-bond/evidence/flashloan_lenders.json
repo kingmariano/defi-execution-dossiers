@@ -1,0 +1,32 @@
+{
+ "chain": "arbitrum",
+ "providers_checked": {
+  "AaveV3Pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "AaveV3_aToken_WETH": "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8",
+  "WETH_liquidity_on_aToken_raw": 14455190719518971187726,
+  "WETH_liquidity_on_aToken": 14455.19071951897,
+  "AaveV3_aToken_USDC": "0x625e7708f30ca75bfd92586e17077590c60eb4cd",
+  "USDC_liquidity_on_aToken_raw": 429518955664,
+  "USDC_liquidity_on_aToken": 429518.955664,
+  "AaveV3_flashloan_premium_bps": 5,
+  "AaveV3_WETH_reserve_listed": true,
+  "AaveV3_USDC_reserve_listed": true,
+  "AaveV3_MIM_reserve_listed": false,
+  "AaveV3_OMIC_reserve_listed": false,
+  "BalancerVault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "Balancer_WETH_balance": 105.0227108904725,
+  "Balancer_MIM_balance": 216.29847576309206,
+  "Balancer_USDC_balance": 126467.852749,
+  "Balancer_flashloan_fee_bps": 0,
+  "Balancer_OMIC_balance": 0,
+  "UniV3_OMIC_WETH_USDC_MIM_pools": "all fee tiers return 0x0 (no UniV3 pool)"
+ },
+ "hypotheses": {
+  "atomic_flashloan_required_asset": "IMPOSSIBLE: Aave V3 Arbitrum has 14,455.19 WETH and 429,518.96 USDC liquidity (5 bps fee), Balancer Vault 105.02 WETH/126,467.85 USDC/216.30 MIM (0 bps), but OMIC/MIM not listed on Aave and no Balancer OMIC. Even flash-borrowing WETH+USDC+MIM cannot repay in same tx: deposit locks payout for vesting=432000s; fork-proven redeem immediately after deposit returns 0 while full payout stays in bondInfo (test_negative_controls_and_sameblock_redeem).",
+  "acquisition_only_flashloan": "IMPOSSIBLE for full path because exit (redeem) is only after 432000s; same-tx repayment impossible. Atomic acquisition alone could buy LP/MIM but cannot unlock payout to repay.",
+  "LP_receipt_PT_token": "NOT APPLICABLE: no lender lists Sushi OMIC/MIM LP or OMIC; Balancer/Aave OMIC balance 0; LP token not borrowable. Even if borrowed, depositing LP into bond locks payout for 432000s so LP cannot be repaid.",
+  "collateralized_loop": "NOT APPLICABLE/IMPOSSIBLE: deposit sends collateral to Treasury permanently and mints payout only locked in bondInfo; no borrow/loop venue for OMIC, no way to recover collateral same block.",
+  "cross_chain_nonatomic": "REQUIRED: keep own capital on Arbitrum; funding ETH->Arbitrum 0.023 ETH via LI.FI Across costs $0.398 (0.1038 fees + 0.294 L1 gas), delivers 0.02293576 ETH; working capital 0.02228415 ETH + ~0.0001 ETH gas fits budget $500. No atomic substitute."
+ },
+ "conclusion": "flashloan impossible (5-day vesting lock prevents same-tx repayment); non-atomic capital required ~$37.47 all-in, fits $500; loopable."
+}

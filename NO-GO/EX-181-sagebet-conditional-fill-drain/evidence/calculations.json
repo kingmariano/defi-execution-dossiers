@@ -1,0 +1,99 @@
+{
+ "ex_id": "EX-181",
+ "pin": 536389736,
+ "pin_timestamp_utc": "2026-12-24T20:36:00Z",
+ "eth_price_usd_at_pin": "1537.77",
+ "active_collateral": {
+  "M0_raw": 1749647,
+  "M1_raw": 58372,
+  "M2_raw": 56641,
+  "M3_raw": 56223,
+  "M0_M3_total_raw": 1920883,
+  "other_active_usdc_dust_raw": 16,
+  "all_active_usdc_raw": 1920899,
+  "usd": "1.920899",
+  "hard_ceiling_note": "all active USDC.e collateral is $1.920899; inactive 0xe8FB ($14.793106) and 0xD0fB ($1.846155) are owner-gated"
+ },
+ "fork_profit": {
+  "gross_raw": 1823602,
+  "gross_usd": "1.823602",
+  "per_market": {
+   "M0": 1705604,
+   "M1": 39332,
+   "M2": 39333,
+   "M3": 39333
+  },
+  "test_gas": 3561108,
+  "aave_flash_gas_measured": 2060411,
+  "fork_block_test": 536389736,
+  "aave_fork_block": 536391977
+ },
+ "optimized_boundary": {
+  "F_M0": 453829,
+  "F_M1": 971240,
+  "F_M2": 972080,
+  "F_M3": 972283,
+  "gross_raw": 1831528,
+  "gross_usd": "1.831528",
+  "note": "computed from exact payout formula; not needed for NO-GO"
+ },
+ "exit_and_bridge": {
+  "usdce_to_usdc_pool": "0x8e295789c9465487074a65b1ae9Ce0351172393f",
+  "pool_fee_bps": 1,
+  "swap_out_for_1831528_raw": 1831338,
+  "swap_loss_raw_for_1823602_est": 190,
+  "across_native_usdc_arb_to_ethusdc_quote": {
+   "amount_in_raw": 1823412,
+   "fee_raw": 19698,
+   "output_raw": 1803714,
+   "fill_sec": 7,
+   "min_deposit_raw": 500118
+  },
+  "across_eth_funding_quote": {
+   "eth_mainnet_to_arb_0.0005": {
+    "fee_eth": "0.000004498097563865",
+    "fee_usd": "0.00691703949078468105",
+    "min_deposit_eth": 0.000323792254889263
+   },
+   "usdc_eth_to_usdce_arb_0.6_quote": {
+    "fee_raw": 5809,
+    "output_raw": 594191,
+    "min_deposit_raw": 500118
+   }
+  },
+  "source_l1_gas_assumption": {
+   "price_wei": 96724874,
+   "gas_per_bridge_tx": 150000,
+   "n_txs": 2,
+   "eth": "0.0000290174622",
+   "usd": "0.044622182847294"
+  }
+ },
+ "execution_gas": {
+  "gas": 3561108,
+  "gas_price_wei": 20098000,
+  "eth": "0.000071571148584",
+  "usd": "0.11005996515801768"
+ },
+ "fee_components_usd": {
+  "swap_loss": "0.00019",
+  "across_exit_fee": "0.019698",
+  "target_gas": "0.11005996515801768",
+  "funding_bridge_fees_and_l1_gas": "0.05734822233807868105",
+  "aave_premium_if_used": "0.0005"
+ },
+ "expected_net_direct_script_usd": "1.63630581250390363895",
+ "expected_net_flashloan_route_usd": "1.66392590392755063895",
+ "max_optimal_gross_net_usd": "1.64423181250390363895",
+ "min_capital": {
+  "direct_working_usdc_e_usd": 0.464,
+  "target_gas_usd": "0.11005996515801768",
+  "approx_total_on_arbitrum_usd": 0.6,
+  "from_eth_treasury_with_min_bridge_deposits_usd": 1.27,
+  "with_aave_flashloan_min_bridge_usd": 0.54,
+  "all_fit_500_budget": true
+ },
+ "worst_case_loss_usd": "~$0.60 direct (gas ~$0.110 + funding ~$0.057 + possible stranded 0.464 USDC.e working capital, recoverable via cancel/marketSell)",
+ "max_profit_best_case_flash_optimized_usd": "1.6718619",
+ "max_profit_note": "expected_profit_now_usd=1.636 (direct script at pin, including funding); max_profit_usd=1.67 (optimized boundary F + Aave flashloan + best live fee quote); both far below $5 GO floor"
+}

@@ -1,0 +1,177 @@
+{
+  "ex_id": "EX-99",
+  "protocol": "Oddz",
+  "chain": "Avalanche",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104003727,
+  "state_checked_at": "2026-12-24T20:07:32Z",
+  "min_capital_usd": 499.94,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (atomic impossible: 14-day premiumLockupDuration; Aave V3 Avalanche USDC.e reserve inactive config=0/aToken=0; Balancer V2 Vault USDC.e 0.099113; capital $499.94 <= $500 so flashloan unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 11.48,
+  "max_profit_usd": 11.53,
+  "maturity_days": 13.16,
+  "maturity_date": "2027-01-07T00:00:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH USDC -> Avalanche native USDC via Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (Ethereum) -> 0xFE9D541c92E4e90437c7152A00244886dE37a658 (Avalanche): live quote 495.30 USDC fee 0.072274 USDC (1.4592 bps), ETA ~2s, minDeposit 0.500096 USDC; then Kyber/Pharaoh LB pool 0x6f740481974a5a9ed561247aaa097ee4a3cb683f native USDC -> USDC.e 495.30 -> 496.132249 (+0.168%, gas 338,937); AVAX gas separately via Relay 4.30 USDC -> 0.714801 AVAX (fee 0.085026 USDC, ETH gas 0.000013). Fallbacks: Circle CCTP (domain 1, 0 fee, ~15 min), Avalanche Bridge (0.02% min $3), CEX.",
+  "bridge_route_chain_to_eth": "Swap USDC.e -> native USDC via Kyber (quote 512.90 -> 511.954757, 0.184% incl fee, gas 986,540) then Across Avalanche SpokePool 0xFE9D541c92E4e90437c7152A00244886dE37a658 -> Ethereum USDC: live quote 511.90 USDC fee 0.074101 USDC (1.4476 bps), ETA ~8s. Fallbacks: Circle CCTP Avalanche->Ethereum (0 fee, ~15 min), Avalanche Bridge offboard 0.1% min $12 (uneconomic), CEX. Optional Ethereum USDC->ETH UniV3 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (~$0.26+gas); keep USDC to avoid.",
+  "private_mempool": "Avalanche C-Chain has no canonical Flashbots Protect/MEV Blocker/builder relay; use own/trusted private RPC or validator-proximate endpoint, single atomic OddzJitExecutor.attack tx (add Pool1+Pool3+unlock 1125/1126/1127), execute near 00:00 UTC day end to minimize same-day dilution; Ethereum funding txs via Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io.",
+  "siblings": [
+    {
+      "target": "Oddz Pool1 AVAX call USD Black-Scholes unlimited",
+      "chain": "Avalanche",
+      "address": "0x968C496267214368ca654315473e207269094d2d",
+      "liquidity_or_cap": "premium 15.918480 USDC; active liquidity 20.388688; LP manager 721.98 USDC",
+      "estimated_extractable": "~14.86 USDC gross share in recommended plan",
+      "status": "LIVE, fork PASS, selected",
+      "evidence": "evidence/fork_proof_final.log; evidence/sibling_checks.json"
+    },
+    {
+      "target": "Oddz Pool3 All Tiers USD put 7d",
+      "chain": "Avalanche",
+      "address": "0x24e2f34C2266A7A383175C27CF1452d83Ba7aBb9",
+      "liquidity_or_cap": "premium 3.030570 USDC; active liquidity 107.007802",
+      "estimated_extractable": "~2.00 USDC gross share; incremental net +~$1.4",
+      "status": "LIVE, fork PASS, selected",
+      "evidence": "evidence/fork_proof_final.log"
+    },
+    {
+      "target": "Oddz Pool2 ALL default",
+      "chain": "Avalanche",
+      "address": "0x173CA11Fe27CA84F30A16528Ecd17781d3AaB987",
+      "liquidity_or_cap": "premium 18.949051 USDC; active liquidity 24,693.700565",
+      "estimated_extractable": "0.376067 USDC at 500 USDC deposit < $2.96 backfill gas",
+      "status": "LIVE, rejected economic",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Oddz Pool4 AVAX put USD Black-Scholes unlimited",
+      "chain": "Avalanche",
+      "address": "0xb6Ff69c7446C3e5C85A54DCA2cD76ba559C70318",
+      "liquidity_or_cap": "premium 3.030570 USDC; active liquidity 403.138076",
+      "estimated_extractable": "1.677799 USDC at 500 USDC deposit < $2.96 gas",
+      "status": "LIVE, rejected economic",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Oddz legacy BSC suite",
+      "chain": "BSC",
+      "address": "0x99f29c537c70897f60c9774d3f13bd081d423467 (LP oUSD); 0x55212636bceec4d3ef2a4934b8126a5e6ec69b31",
+      "liquidity_or_cap": "6.351220 USDC LP balance; oUSD supply 64,401.71; no optionStorage selector",
+      "estimated_extractable": "0 / UNVERIFIED",
+      "status": "dormant legacy, below gas/effort",
+      "evidence": "evidence/sibling_checks.json"
+    }
+  ],
+  "blockers": [
+    "Maturity/lock: 14-day premiumLockupDuration (1,209,600 s); provider._date is UTC day start, so earliest claim is 2027-01-07T00:00:00Z (13.16 days from pin 104003727); no early-withdraw path that keeps premium.",
+    "One-shot: only 3 Active expired options (1125/1126/1127); unlock makes them Expired and repeat reverts; IV oracle stale (lastUpdatedAt 1,782,865,896, delay 604,800, age 176.8 days) blocks new premium inflow.",
+    "Gas backfill is material not negligible: first Pool1 addLiquidity ~25,166,742 gas (historical day loop from 1,702,425,600); full 2-pool cycle ~33.4M gas = $3.93 at 20 gwei & AVAX $5.89; requires >=32M gas limit and reliable RPC.",
+    "Principal risk during lock: LP manager holds only 721.98 USDC against 57,234.02 oUSD supply; another oUSD holder could withdraw LP USDC during the 13-day lock (worst-case loses ~$496.30 principal).",
+    "Private ordering: Avalanche C-Chain has no canonical Flashbots/MEV-Blocker; use own/private RPC, atomic executor, execute near UTC day end to avoid same-day dilution/copycat; dry-run needs reliable RPC for ~1,100-slot backfill.",
+    "BSC legacy Oddz suite same stale-option path UNVERIFIED (6.351220 USDC LP balance, no optionStorage selector); no other chains."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: options already unlocked/state or active-liquidity changed before attack tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic executor preflight reverts if options not Active or premiums/lockup/active-liquidity values changed; re-check immediately before broadcast"
+    },
+    {
+      "risk": "Smart contract: LP manager insolvency/other oUSD holders withdraw LP USDC during 13-day lock (oUSD supply 57,234 vs 721.98 USDC backing)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Private submission, deposit only needed amount, monitor LP manager USDC; exit immediately at day14; worst-case principal risk disclosed"
+    },
+    {
+      "risk": "Smart contract: admin/timelocker changes premiumLockupDuration, pool mapping, or pauses/reverts path",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks lockup==1209600 and code hashes; execute promptly; abort on any mismatch"
+    },
+    {
+      "risk": "Smart contract: token behavior/reentrancy (USDC.e standard; oUSD burn after pool transfer)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork proof demonstrated sequential path; no ERC777 hooks; atomic executor only calls known APIs"
+    },
+    {
+      "risk": "Market: AVAX price/gas spike raises 33.4M-gas backfill cost above $3.93 estimate",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Acquire 0.7148 AVAX upfront with 4.30 USDC (0.668 needed); reduce deposit size if budget tight; net remains >$5 at <$7 gas"
+    },
+    {
+      "risk": "Market/DEX: USDC.e/USDC depeg or Kyber/Pharaoh route slippage worse than live quote",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Kyber quotes used (0.168%/0.184%); deep Pharaoh LB and TraderJoe V1/Pangolin fallbacks; keep USDC option avoids final ETH swap"
+    },
+    {
+      "risk": "Execution: RPC rate limit/timeout on 1,100-slot backfill, nonce/gas-limit issues, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use own/paid RPC; set gas limit >=32M for 25.2M-gas Pool1 add; single atomic executor; keys only from env; dry-run first"
+    },
+    {
+      "risk": "MEV/front-running: same-day copycat dilutes premium or earlier unlock steals day0 attribution; Avalanche has no canonical private relay",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Own/trusted private RPC or validator endpoint; atomic add+unlock; execute near 23:59 UTC; abort on state change"
+    },
+    {
+      "risk": "Bridge: Across/CCTP delay/failure, Avalanche Bridge minimum $12 offboard, wrapped-asset mismatch",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across live quote 0.07 USDC; CCTP 0-fee fallback (~15min); keep USDC.e on Avalanche and retry; CEX fallback"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/AML/KYC, tax reporting on premium capture and cross-chain swaps",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use compliant self-custody wallets/jurisdiction, avoid sanctioned addresses, document transactions, legal review if required"
+    },
+    {
+      "risk": "Counterparty: 2/4 Safe/timelocker roles control protocol contracts; off-chain keeper not needed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Core contracts non-proxy with unchanged code hashes; execute promptly and verify state at broadcast"
+    },
+    {
+      "risk": "Token/liquidity: oUSD claim non-transferable/illiquid; LP manager only holds 721.98 USDC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Size deposit 496.30 <= live balance; exit at day14 boundary; do not leave capital beyond needed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX99Oddz.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/OddzFork.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/flashloan_analysis.json",
+    "evidence/fork_proof_final.log",
+    "evidence/negative_controls.json",
+    "evidence/raw_state_calls_pin_104003727.json",
+    "evidence/raw_state_dossier_pin_103893133.json",
+    "evidence/raw_state_market_pin_104003727.json",
+    "evidence/sibling_checks.json",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

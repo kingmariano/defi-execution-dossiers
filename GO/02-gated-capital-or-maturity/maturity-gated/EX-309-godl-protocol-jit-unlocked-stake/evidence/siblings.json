@@ -1,0 +1,42 @@
+{
+  "duplicate_check": {
+    "pocs_index_csv": "grep -i godl pocs/INDEX.csv returned only EX-309",
+    "prior_reports_EX_01_223": "no GODL protocol report",
+    "wave3_overlaps": "none; EX-309 unique"
+  },
+  "siblings": [
+    {
+      "target": "GODL program + StakeV2 (current)",
+      "chain": "Solana",
+      "address": "mineWsRs2Rmw2jPMkVbgAbDjV1E23yQ8TEodaX3iza4",
+      "tvl": "Treasury GODL ATA 762,097.48 GODL + GoldVault 2.174843 XAUT0 + Treasury 0.1936 SOL",
+      "estimated_extractable": "$12.55 net recommended 90d / $141.08 max within $500 at 365d horizon",
+      "status": "LIVE, vulnerable unlocked StakeV2"
+    },
+    {
+      "target": "OtcTreasury",
+      "chain": "Solana",
+      "address": "qud6NY96dzx3uspubuwgbU7fuEGR1U8cTWixHwrLtT2",
+      "tvl": "40 SOL + 4,260.85 GODL",
+      "estimated_extractable": "0 via this bug",
+      "status": "OTC trade requires OTC_ORACLE_SIGNER co-sign and creates 1-month locked stake; not permissionless"
+    },
+    {
+      "target": "GoldVault unclaimed miner XAUT0",
+      "chain": "Solana",
+      "address": "gold_vault_xaut ATA 3ZDjTFDqN4a67PGmCA2tjziysjC1A6E8aj9yZtNyJM6u",
+      "tvl": "2.174843 XAUT0 (of which 0.074401 staker outstanding, remainder miner unclaimed)",
+      "estimated_extractable": "0 via staker JIT alone; miner ClaimGold requires accrued miner rewards",
+      "status": "live, separate accounting"
+    },
+    {
+      "target": "Other chains",
+      "chain": "all",
+      "address": "n/a",
+      "tvl": "0",
+      "estimated_extractable": "0",
+      "status": "verify.osec.io lists Solana mainnet program; no cross-chain GODL deployment identified"
+    }
+  ],
+  "caps": "Stream is open-ended but capped by operator continuity; within $500 budget optimal 90d net $12.55 (C300); 365d horizon best within budget C498 net $141.08; larger capital is capital_gated (C>500 costs >$500 but can earn more)"
+}

@@ -1,0 +1,43 @@
+{
+  "note": "Template unsigned intent; broadcast script builds and signs from env. No private key or signature is present.",
+  "chain": "Neo N3 mainnet",
+  "rpc_env": "NEO_RPC_URL",
+  "key_env": "NEO_PRIVATE_KEY",
+  "pinned_block": 16135635,
+  "pinned_block_hash": "0x48bb50095f7dc7c8e1f84d7b8125c4bd16b3ce82c957c4d85e91b8a33df61fc6",
+  "contracts": {
+    "incentives": "0x77ea91034026654ba85ab0042dcc43b91ac6e442",
+    "gm": "0x9b049f1283515eef1d3f6ac610e1595ed25ca3e9",
+    "flm": "0xf0151f528127558851b39c2cd8aa47da7418ab28",
+    "gas": "0xd2a4cff31913016155e38e474a2c06d08be276cf",
+    "router": "0xf970f4ccecd765b63732b821775dc38c25d74f23",
+    "pair_gm_flm": "0xf23221a92c29beffbea6e46c681c8380d9794579",
+    "pair_flm_gas": "0x171d791c0301c332cfe95c6371ee32965e34b606"
+  },
+  "step_drain": {
+    "contract": "0x77ea91034026654ba85ab0042dcc43b91ac6e442",
+    "method": "nep17Transfer",
+    "args": [
+      "Hash160 0x9b049f1283515eef1d3f6ac610e1595ed25ca3e9",
+      "Hash160 0x77ea91034026654ba85ab0042dcc43b91ac6e442",
+      "Hash160 <NEO_RECIPIENT>",
+      "Integer 150427956327",
+      "ByteArray ''"
+    ],
+    "expected_notifications": "GM Transfer(from=Incentives,to=recipient,amount=150427956327), HALT true",
+    "gasconsumed_datoshi": 168777
+  },
+  "step_swap1": {
+    "contract": "0xf970f4ccecd765b63732b821775dc38c25d74f23",
+    "method": "swapTokenInForTokenOut",
+    "args": ["sender", "amountIn=150427956327", "amountOutMin (99% of 1291694256978)", "paths=[GM,FLM]", "deadLine=blockTime+600"],
+    "expected_out_flm_raw": 1291694256978
+  },
+  "step_swap2": {
+    "contract": "0xf970f4ccecd765b63732b821775dc38c25d74f23",
+    "method": "swapTokenInForTokenOut",
+    "args": ["sender", "amountIn=1291694256978", "amountOutMin (99% of 870063627)", "paths=[FLM,GAS]", "deadLine=blockTime+600"],
+    "expected_out_gas_raw": 870063627
+  },
+  "expected_net_usd": 6.52
+}

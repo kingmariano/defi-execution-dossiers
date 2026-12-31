@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-207",
+  "protocol": "1delta (CallForwarder legacy/current)",
+  "chain": "Taiko Alethia (167000) / Mantle (5000)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Taiko 15752276 / Mantle 105009533",
+  "state_checked_at": "2026-12-24T21:56:18Z",
+  "min_capital_usd": 0.21,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.756512,
+  "max_profit_usd": 1.411051,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Taiko L1 bridge 0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC -> L2 0x1670000000000000000000000000000000000001 (ETH native gas token; L1 gas ~$0.02, minutes; practical min ~0.001 ETH) and canonical Mantle L1StandardBridge 0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012 -> L2 0x4200000000000000000000000000000000000010 (deposit MNT 0x3c3a81e81dc49A522A592e7622A7E711c06bf354 or ETH->MNT for ~0.0113 MNT gas; ~2-12 min; L1 gas ~$0.02).",
+  "bridge_route_chain_to_eth": "Taiko: L2 bridge sendMessage + L1 Bridge.processMessage with MPT proof (4h proving target, 30-40min observed, L1 gas ~$0.02; failed messages cannot be recalled). Mantle: L2StandardBridge withdrawal + L1 prove/finalize with ~7-day challenge lock (600k L1 gas ~$0.08). Fast-bridge quote UNVERIFIED (Relay key-gated/Across unsupported/deBridge 404) and uneconomic vs ~$0.21 Mantle gross.",
+  "private_mempool": "No verified general private relay on Taiko or Mantle at pin; submit one atomic tx directly to the sequencer RPC (preferred/private endpoint if available). Flashbots Protect/MEV Blocker are Ethereum-mainnet only; Relay quote API is key-gated. Copycat can only sweep first, cannot redirect our tx; worst case gas loss ~$0.0335 on-chain (~$0.18-0.20 all-in).",
+  "siblings": [
+    "Taiko legacy forwarder 0xfCa1154C643C32638AEe9a43eeE7f377f515c801: 3 tokens (173915 USDC, 42188298021007 WETH, 17724832930207 M-BTC), conservative gross $0.756461, live/fork-proven at block 15752276",
+    "Mantle legacy 0xfCa1154...c801 + current 0xfCa11b85...e506: 0.4 MNT, 107075 USDT, 11504752344717 WETH, 4529655789133 cmETH, 1311851559205904 sUSDe, gross $0.213547, live/fork-proven at block 105009533",
+    "Optimism legacy 0xfCa1154...c801: 1161725732871 wei ETH (~$0.0018 gross, gas dominates), live at block 161275303",
+    "Arbitrum current 0xfCa11b85...e506: 5 base units WBTC (~$0.000002 gross, gas dominates), live at block 536405412",
+    "Polygon legacy 0xfCa1154...c801: 1000000 raw FishW (6 dp, $0 no observable exit), live at block 99629234",
+    "Ethereum both forwarders: 0 native, 0 USDC/WETH, $0, live at block 26703053",
+    "Other ~25/40 chains: dossier wave_29 scan found only dust/spam (<$0.01 total), UNVERIFIED fresh"
+  ],
+  "blockers": [
+    "Profit < $5 decisively: fresh gross $0.970008 conservative ($1.624546 at DefiLlama M-BTC mark; $0.452708 excluding M-BTC), on-chain net after gas $0.936512 conservative ($1.591051 at mark), all-in from ETH treasury ~$0.756512 conservative (~$1.411051 at mark) after ~$0.18 canonical bridge cost vs $5 GO floor",
+    "One-shot fixed dust: all eight forwarder balances become zero after sweep; no loop, no repeatable flow, max extractable capped by balances",
+    "M-BTC exit is thin/stale: iZiSwap pool 0x79a9ea667437e457d3b1deee2bce272a3263f910 reserve ~$827.89, $0 24h volume, pool price $29185 vs DefiLlama mark $66113; even at full mark total gross <$5",
+    "Bridge/exit fixed costs dominate: Mantle canonical withdrawal locks ~7 days; fast bridge unquoted and would exceed gross; net realizable from ETH treasury ~$0.76",
+    "No flashloan needed (zero principal required, gas only $0.033495); capital is dust/under budget but profit fails threshold"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: forwarder code/selector changes or sweep reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Assert exact runtime keccak (fe64...94f4/7cd8...401e) and pinned balances in script; fresh fork test; atomic tx; revert costs gas only"
+    },
+    {
+      "risk": "Smart contract: deltaForwardCompose op semantics or hidden guard",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh fork executed exact 0x40/0x01 SWEEP with receiver deltas; 0xdeadbeef negative control reverts"
+    },
+    {
+      "risk": "Market: M-BTC pool stale/zero volume, price $29185 pool vs $66113 mark",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use conservative pool price; even full mark nets $1.59 on-chain < $5; excluding M-BTC still positive $0.419 net"
+    },
+    {
+      "risk": "Market: token depeg/spam/sUSDe/cmETH/USDT liquidity",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dust only; deep Mantle pools verified live; re-quote before swap; no principal bought"
+    },
+    {
+      "risk": "Execution: RPC failure, nonce/gas misestimate, wrong chain id",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain-id gate, dry-run default, explicit CONFIRM_BROADCAST env, fresh hot wallet, exact balance/codehash guard"
+    },
+    {
+      "risk": "MEV/front-running: copycat sweeps forwarder first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic tx via direct sequencer RPC/preferred private RPC; no approvals to revoke; worst case gas loss ~$0.0335"
+    },
+    {
+      "risk": "Bridge: canonical bridge pause/liveness, Mantle 7-day lock, failed message no recall",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not bridge for profit; if executing use small test, self-claim, keep ETH for retry; verdict already NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC if CEX fallback",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Canonical on-chain route only; no KYC needed for permissionless sweep; legal review if scaling"
+    },
+    {
+      "risk": "Counterparty/admin: bridge admin pause/upgrade, sequencer censorship",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify bridge status before funding; canonical routes; no admin keys held"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "On-chain max loss gas $0.0335; all-in from ETH treasury ~$0.18-0.25 (more only if bridge stalls/locks); no principal exposure"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/Sweep.s.sol",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/dossier_reconcile.md",
+    "evidence/exit_pools_live.json",
+    "evidence/fork_fresh.log",
+    "evidence/live_reads.json",
+    "evidence/onchain_pools.json",
+    "evidence/prices_and_exit_liquidity.json",
+    "evidence/script_mantle_dryrun.log",
+    "evidence/script_taiko_dryrun.log",
+    "evidence/siblings_live.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-33",
+  "protocol": "SatLayer (Cube LST Staking Hub)",
+  "chain": "Babylon Genesis (bbn-1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 5400983,
+  "state_checked_at": "2026-12-22T00:42:37Z",
+  "min_capital_usd": 0.5394,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.3107,
+  "max_profit_usd": 0.5369,
+  "maturity_days": 2.125,
+  "maturity_date": "2026-12-24T03:42:37Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Binance ETH deposit (~$0.0019 gas, dust 0.0000003 ETH) -> trade ETH/USDT to BABY (0.1%) -> withdraw BABY on BABY/Babylon network (fee 0.01 BABY=$0.000044, min 10 BABY, minConfirm 1, enabled) -> bbn1 address; ~5-15 min. Fallback: IBC Noble/Osmosis (Babylon channel-3 <-> Osmosis channel-101635; shallow BABY pools #3535 1,238.65 BABY/4.63 USDC and #2921 1,953.08 BABY/4.80 ATOM) or OKX BABY-BABYLON (fee 0.0014 BABY, min 0.0001; web listing, UNVERIFIED raw API).",
+  "bridge_route_chain_to_eth": "BABY -> Binance BABY deposit (1 conf, no deposit fee) -> sell BABY/USDT to ETH (0.1%) -> withdraw ETH on Ethereum (fee 0.00015 ETH=$0.2226, min 0.001 ETH=$1.4839; proceeds $1.0738 below min, needs extra exchange balance); USDC Ethereum min 3 USDC/fee 0.7. Fallback: IBC Babylon channel-3 -> Osmosis channel-101635 -> BABY/allUSDC pool #3535 (~1,238.65 BABY/4.63 USDC, shallow 5-20% slippage for 245 BABY) -> Noble/CCTP to Ethereum.",
+  "private_mempool": "Non-EVM Babylon Genesis has NO private mempool (Cosmos SDK validator gossip; no Flashbots-style private relay). Mitigation: sign offline, submit directly to own/trusted validator RPC via BBN_RPC_URL, keep setup timing private, submit mature duplicate withdraw at earliest eligible block; withdraw is sender-bound (UNSTAKE_WAIT_LIST[(sender,batch)]) so a copycat cannot replay exact tx, but a competing released batch could drain shared unclaimed pool first.",
+  "siblings": [
+    "Babylon Genesis Cube LST Hub bbn1tng5u7fls4lyg356zkh2g32e80a286m8p2n0hqugc5467n9y6nksamehyj: only live target, unclaimed_unstaked_balance 122,852,493 ubbn = 122.852493 BABY = $0.5369; exact deployed wasm code_id 142 replayed",
+    "Babylon BVS cBABY vault bbn1aexzn458dzh0lnuqdtzjtacq6tacnluz9ky643xdvw67en2yh97swjzht5 (534,074,836,513 cBABY) and uniBTC vault bbn199v5hkf0c4rwqg0ce7ts5xqay30jtkw3akerrduvn8jadz2h4zjs4wmz4t: no duplicate batch selector, holdings reconcile, 0 extractable",
+    "SatLayer EVM SatlayerPool v1/v2 pools on Ethereum/BSC/Berachain/Bitlayer/Base/BOB/TAC: balances equal receipt totalSupply per dossier inventory, no duplicate_batch_ids analogue, not siblings",
+    "SatLayer Sui vaults satLBTC/satXBTC/satYBTC: balance = receipt supply + pending withdraw, no duplicate path",
+    "No other EX dossier covers SatLayer/Cube/baby-lst (grep over extractables/ shows only EX-33)"
+  ],
+  "blockers": [
+    "Dust profit: max extractable 122.852493 BABY = $0.536879 gross at $0.00437011/BABY (< $5 threshold; $5 needs 1,144.136 BABY unclaimed, 9.31x current)",
+    "Maturity/lock: unstaking_period=183,600 s (51 h = 2.125 d), non-atomic across blocks; earliest 2026-12-24T03:42:37Z at pinned head; no permissionless shortcut",
+    "ETH repatriation: full CEX round-trip net +$0.3107 after $0.2226 ETH withdrawal fee; total proceeds $1.0738 below Binance min 0.001 ETH=$1.4839 and 3 USDC min",
+    "No atomic flashloan possible (51 h lock, no Babylon lender); flashloan unnecessary because all-in capital $0.5394 is dust",
+    "Not loopable now: one-shot drains unclaimed to 0; further loops depend on other users' future unstake accrual"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hub admin upgrade/migrate/pause or code hash change blocks withdrawal",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight code_id/data_hash/SHA-256/paused; abort on mismatch; exposure ~$0.54; owner UNVERIFIED multisig/EOA"
+    },
+    {
+      "risk": "Smart contract/rate: exchange-rate drift over 51 h pushes X*new_rate above old unclaimed and duplicate withdraw reverts",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "1% SAFETY_BPS buffer; fallback safe single WithdrawUnstaked {} returns principal at maturity"
+    },
+    {
+      "risk": "Execution/timing: another Unstake before attacker resets current batch so wait-list history delayed up to epoch_length 36,000 s (10 h), extending lock up to ~61 h",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Submit Unstake immediately after preflight; monitor last_unbonded_time/current_batch; bounded delay"
+    },
+    {
+      "risk": "MEV: competing released batch drains shared unclaimed before mature tx (no private mempool on Cosmos)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Submit at earliest eligible block to trusted validator RPC; sender-bound wait-list prevents calldata replay; dust pool discourages competitors; fallback single withdraw recovers principal"
+    },
+    {
+      "risk": "Market: BABY price falls / CEX spread during 51 h lock",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Small $0.54 size; price monitor; cannot hedge dust"
+    },
+    {
+      "risk": "Execution: gas/fee below min, account sequence/nonce error, RPC/LCD outage, empty balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fee 2000 ubbn = 2x min for 500k gas; preflight balance/chain checks; retry with same sequence"
+    },
+    {
+      "risk": "Bridge/CEX: Binance suspends Babylon deposit/withdraw (paused Dec 2-7 2026), region/KYC block, account freeze",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Check live status; fallback OKX/IBC Osmosis; hold self-custody after withdrawal"
+    },
+    {
+      "risk": "Liquidity/exit: Osmosis BABY pools shallow (pool #3535 1,238.65 BABY / 4.63 USDC; #2921 1,953 BABY / 4.80 ATOM); selling 245 BABY moves price",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Binance BABY/USDT listed market (depth not measured); avoid shallow DEX for size; CEX min withdrawal still blocks proceeds alone"
+    },
+    {
+      "risk": "Regulatory/legal: KYC/regional restrictions, BABY Seed Tag/listing status, token classification",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use lawful jurisdiction/venue, self-custody, small amount; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: single owner bbn1txux...lch3h controls config/validators/rewards; migration could reprice cBABY",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify owner nature (UNVERIFIED); abort on code change; limited capital"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/tx.cjs",
+    "broadcast/messages.json",
+    "evidence/pinned_state.json",
+    "evidence/hub142_wasm_sha256.txt",
+    "evidence/hub142_wasm_poc.log",
+    "evidence/hub142_poc_main.rs",
+    "evidence/routes_prices_fees.json",
+    "evidence/broadcast_preflight.log",
+    "evidence/broadcast_plan.log",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.md"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-434",
+  "protocol": "Tokamak Network Staking",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26746640,
+  "state_checked_at": "2026-12-31T00:18:11Z",
+  "min_capital_usd": 101.52,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none feasible (structural 93,046-block withdrawal lock makes atomic repayment impossible; live Aave V3 data provider returns zero addresses for TON/WTON and Aave Pool holds 0 of each; Balancer V2 Vault holds 0 TON/0 WTON; no Uniswap V2/V3 TON pairs; no receipt/LP/PT token for non-transferable coinage; own capital $101.52-$482.25 is within the $500 budget so flashloan unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 28,
+  "expected_profit_now_usd": 28.68,
+  "max_profit_usd": 31.8,
+  "maturity_days": 12.92,
+  "maturity_date": "2027-01-12T22:27:23Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Same chain: target is Ethereum mainnet (treasury chain), no bridge required; ETH pays gas directly (2,470,109 gas first cycle: deploy 1,271,574 + approve 46,000 + attack 921,674 + claim 230,861; ~$1.19 at live 0.3 gwei, $3.95 conservative at 1 gwei, ETH $1600). TON ERC-20 acquired on CEX with USDT/KRW: XT.COM TOKAMAK/USDT ($0.1929, $18.5k/24h) or Upbit KRW-TOKAMAK ($0.1945, $52.3k/24h, Korean KYC) or Bithumb; withdraw ERC-20 TON to attacker wallet.",
+  "bridge_route_chain_to_eth": "Profit asset TON ERC-20 0x2be5e8c109e2197D077D13A82dAead6a9b3433C5 has ZERO Ethereum DEX pools (DexScreener 0 pairs, GeckoTerminal [], Uniswap V2/Sushi/Uniswap V3 factory getPair/getPool=0x0 vs WETH/USDC/USDT/DAI). Exit: send TON ERC-20 to XT.COM deposit address -> sell TOKAMAK/USDT -> withdraw/sell USDT for ETH on Ethereum/CEX; fallback Upbit/Bithumb KRW (Korean account). Budget 0.2% taker each side (2.08 on 482+38.7) + $4 fixed withdrawal/off-ramp; TON ERC-20 withdrawal fee/minimum UNVERIFIED. If XT.COM deposit/withdrawal unavailable, do not execute (NO-GO).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io via PRIVATE_RPC_URL in run.sh --broadcast; fallback cast send --rpc-url REDACTED --private-key \"$PRIVATE_KEY\". Atomic helper tx (deposit+updateSeigniorage+requestWithdrawal) prevents interleaving; public mempool copycat could front-run by committing U first or depositing larger, leaving ~0 backlog and locking capital 12.9d. U uncommitted since block 25,909,662 (~115d), no active keeper observed.",
+  "siblings": [
+    "0x06D34f65869Ec94B3BA8c0E08BCEb532f65005E2 (Ethereum): S=1,313.43 WTON, U=241.513 WTON, comm 0%, small-A ratio 18.39%; fork-tested +66.9999 TON on 500 TON; best minimum-capital target ($101.52 all-in for >=$5 net)",
+    "0x36101b31e74c5E8f9a9cec378407Bbb776287761 (Ethereum): S=1,587.80 WTON, U=196.773 WTON, comm 0%; operator balance 1 raw WTON unit below 1000 WTON minimum -> permissionless 1,000,000 raw WTON gift unlocks; fork-tested +47.5204 TON on 500 TON",
+    "0xC42cCb12515b52B59c02eEc303c887C8658f5854 (Ethereum): S=2,956.26 WTON, U=295.576 WTON, comm 0%; fork-tested +43.1521 TON on 500 TON",
+    "0x0F42D1C40b95DF7A1478639918fc358B4aF5298D (Ethereum): S=11.81M WTON, U=412.396 WTON, comm 0%, ratio 3.49% -> below top-4 optimizer; not fork-tested",
+    "0x2B67... (U 545.95, 10% comm, ratio 1.66%), 0xbc60... (85.12, 1.86%), 0xf3CF... (76.30, 1.86%), 0x44e3... (46.98, 0.97%): lower-value layers; 0x2c25 U negative (-2736 raw); 0xd584/0x9628/Eda0/C50A/d7bf operator 0-far-below-min (gift 1000 WTON not economic for <0.01-0.35 WTON U)",
+    "Max extractable with $500 budget on top-4 optimized allocation (1067.9 tokamak1 + 680.6 0x06D3 + 393.4 0x3610 + 358.2 0xC42C TON): 240.30 TON = $46.35 gross, net $31.80 at 1 gwei gas + CEX costs",
+    "Overlap check: pocs/INDEX.csv has only EX-434 for Tokamak Network Staking; no EX-01..EX-416 report overlaps; sibling layers are same root cause documented here, no duplicate GO"
+  ],
+  "blockers": [
+    "Material caveat (not verdict-blocking): exit is CEX-only (no Ethereum DEX pools for TON); TON ERC-20 withdrawal fee/minimum and KYC/venue availability at XT.COM ($18.5k/24h USDT market) / Upbit KRW ($52.3k/24h) are UNVERIFIED without an account; if unavailable, verdict flips to NO-GO.",
+    "Maturity gate: 93,046-block withdrawal delay (~12.923 days at 12s blocks); requestWithdrawal burns coinage, cannot shorten or transfer; maturity from pin 2026-12-31T00:18:11Z is 2027-01-12T22:27:23Z.",
+    "Competition/MEV: U has been uncommitted since block 25,909,662; if attack sent to public mempool a searcher can front-run with updateSeigniorage or larger deposit; use Flashbots Protect/MEV Blocker private submission.",
+    "Price exposure: ~$482 principal held as TON for 12.9 days; live TON price $0.1929-$0.1945, no on-chain DEX hedge/market; CEX price could move before exit.",
+    "Gas sensitivity: modeled $3.95 at 1 gwei (live basefee 0.229 gwei -> $0.90-1.19); at >5 gwei gas rises ~$15 but expected net $28.68 remains positive."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgrade/pause or hidden guard blocks commit/claim",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "codehashes/selector routing verified at pin; paused=false; verified source; fresh fork executes deployed bytecode; preflight aborts on state/routing change; 12.9-day window only"
+    },
+    {
+      "risk": "Smart contract: operator collateral below minimumAmount 1000 WTON reverts updateSeigniorage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "tokamak1 operator 566,875 WTON; script pre-checks opBal>=minimumAmount; 0x3610 sibling requires explicit 1e6 raw WTON dust top-up"
+    },
+    {
+      "risk": "Market: TON price drop during 12.9-day lock / CEX spread / USDT depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "1:1 TON/WTON redemption preserves token amount; spread ~0.9%; size at 2,500 TON ($482); accept or reduce size; monitor CEX price"
+    },
+    {
+      "risk": "Execution: missed claim, wrong helper address, RPC/nonce failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "pending withdrawal persists indefinitely and can be claimed anytime after block N+93,046; helper address logged; separate stages deploy/attack/claim; private RPC"
+    },
+    {
+      "risk": "MEV/front-run: public-mempool copycat consumes U before our tx or front-runs larger deposit",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Use Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io (public mempool raises likelihood to M); atomic deposit+update+request; preflight aborts if lastCommitBlock changes; worst case principal remains 1:1 redeemable"
+    },
+    {
+      "risk": "Bridge/exit: NO on-chain DEX pool; CEX-only XT.COM/Upbit/Bithumb; withdrawal fee/KYC unverified",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "live CEX prices/volumes verified; budget 0.2%x2 + $4; Upbit/Bithumb fallback; abort if CEX unavailable; confidence MEDIUM"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML, Korean residency for Upbit/Bithumb, token classification",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "use compliant KYC venue (XT.COM global/USDT); non-custodial protocol interaction; document on-chain tx"
+    },
+    {
+      "risk": "Counterparty/admin: Tokamak governance upgrades/pauses SeigManager or changes reward rate",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "12.9-day exposure; monitor proxy/ownership events; no pause at pin; preflight checks paused/impl routing"
+    },
+    {
+      "risk": "Token behavior: TON/WTON transfer/swap failure or blacklist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "TON standard ERC20; WTON.swapToTONAndTransfer 1:1 verified in fork tests"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/TokamakJit.s.sol",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/JitFresh.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_fresh_test.log",
+    "evidence/fork_loop_test.log",
+    "evidence/layers_decoded.json",
+    "evidence/prices_markets.json",
+    "evidence/raw_block_and_code.json",
+    "evidence/raw_calls_26746640.json",
+    "evidence/raw_registry_and_routing.json",
+    "evidence/reconciliation.json",
+    "evidence/source_snippets.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-100",
+  "protocol": "Payy",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.0048,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "OnlyProver gate: RollupV1.verifyRollup has modifier onlyProver requiring provers[msg.sender]==1 ('You are not a prover'); live eth_call from unprivileged 0x...bEEF at block 26702791 reverts 'You are not a prover'. Only prover EOA 0x5343B904Bf837Befb2f5A256B0CD5fbF30503D38 is authorized; no code/added provers.",
+    "Validator signature gate: verifyValidatorSignatures requires signature from validator set [0x41582701CB3117680687Df80bD5a2ca971bDA964] (quorum 1); cannot forge; no permissionless trigger.",
+    "Off-chain prover service offline/paused since Sep-24-2026 exploit: max RollupVerified block 26,046,439; after it only 16 Burned + 2 MintAdded, last proxy log block 26,058,633; zero VerifierAdded/Removed, ProverAdded/Removed or Upgraded logs through pin 26702791. 710.762302 USDC at proxy is frozen to unprivileged callers.",
+    "Verifier soundness bug is real (verifier 0x14DACD... codehash 0xda23a6ab... unchanged; impl 0x4d0ae128...; historical exploit 0xf43a.../0xda88... paid 1,918,792.198148 USDC direct to attacker using prover service) but fresh forged Noir/Barretenberg proof was not rebuilt and requires off-chain acceptance.",
+    "Owner Safe 0x230Dfb... (2/4, no timelock) is the only authority that can add prover/remove verifier/upgrade; we lack keys. Legacy Ethereum test bridge 1.083428 USDC and 14/35 Polygon rollups 608.299222 USDC are separate dormant privileged deployments.",
+    "Realizable value to unprivileged attacker now = $0; worst-case loss is attempted-call gas ~$0.0048; conditional 710.762302 USDC only if prover/settlement resumes and accepts forged proof while verifier remains enabled."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

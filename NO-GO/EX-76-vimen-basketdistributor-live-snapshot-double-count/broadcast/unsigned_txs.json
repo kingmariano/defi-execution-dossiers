@@ -1,0 +1,51 @@
+{
+  "chain_id": 4663,
+  "network": "Robinhood Chain",
+  "pinned_block": 143752595,
+  "note": "Unsigned transaction templates only; no keys/signatures. NO-GO NOW: VMAG distributor pot is 145,571 raw ($0.145571) vs ~$1.45 fee-only break-even; requires future agent-only rebalance sweep to >=~$3. Deploy VimenAttack() first; then approve the 7 VMAG constituents and call attack(<MIN_PROFIT_USDG_raw>, <MIN_POT_USDG_raw>).",
+  "transactions": [
+    {
+      "step": "deploy_vimen_attack",
+      "from": "<SENDER_ADDRESS>",
+      "to": null,
+      "value": "0",
+      "decoded": "new VimenAttack() (deploys L and B fresh VimenHolder contracts in constructor)",
+      "note": "compile broadcast/src/VimenAttack.sol; no constructor args"
+    },
+    {
+      "step": "approve_constituents_to_attack",
+      "from": "<SENDER_ADDRESS>",
+      "to": "<CONSTITUENT_TOKEN_i>",
+      "value": "0",
+      "data_selector": "0x095ea7b3",
+      "decoded": "IERC20(constituent_i).approve(<VIMEN_ATTACK>, requiredUnits_i)",
+      "constituents": [
+        ["AAPL", "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9"],
+        ["AMZN", "0x12f190a9F9d7D37a250758b26824B97CE941bF54"],
+        ["MSFT", "0xe93237C50D904957Cf27E7B1133b510C669c2e74"],
+        ["NVDA", "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC"],
+        ["GOOGL", "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3"],
+        ["TSLA", "0x322F0929c4625eD5bAd873c95208D54E1c003b2d"],
+        ["META", "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35"]
+      ],
+      "note": "7 approval txs; amounts from VMAG.getRequiredUnits(3009027081243731194)"
+    },
+    {
+      "step": "attack_atomic_sequence",
+      "from": "<SENDER_ADDRESS>",
+      "to": "<VIMEN_ATTACK>",
+      "value": "0",
+      "data_selector": "0xe1fa7638",
+      "decoded": "VimenAttack.attack(minProfitUsdg, minPotUsdg)",
+      "note": "single tx does mint -> transfer L -> startCycle -> snapshot H,A -> transfer A to B -> snapshot B -> distribute -> redeem B,L -> forward USDG; reverts atomically unless pot>=minPotUsdg and profit>=minProfitUsdg"
+    },
+    {
+      "step": "trigger_observation_only",
+      "from": null,
+      "to": "0x6B67aa113f9668F926FFE1AcD63E25F32B80Ee93",
+      "value": "0",
+      "decoded": "USDG6.balanceOf(distributor) / VMAG Rebalanced events (agent-only BasketToken2.rebalance sweep)",
+      "note": "NOT broadcastable by attacker: rebalance() is onlyAgent; monitor distributor USDG balance / canStart() before executing"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "ex_id": "EX-58",
+  "protocol": "Rujira Liquidations (rujira-ghost-credit)",
+  "chain": "THORChain mainnet (thorchain-1, CosmWasm)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 29200458,
+  "state_checked_at": "2026-12-22T01:16:41Z",
+  "min_capital_usd": 1.0446,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "THORChain native swap (non-custodial): send ETH on Ethereum to live ETH inbound router 0xD37BbE5744D730a1d98d8DC97c42F0Ca46aD7146 / vault 0xefe6e355bb28a53668fd3a835f82a7b4ce3bc205 (halted=false, trading not paused, observed_fee_rate=10, gas_rate=15 gwei, outbound_tx_size=100000, outbound_fee=16910) with memo =:THOR.RUNE:<thor1destination>; output native RUNE on THORChain. Network native_tx_fee_rune=native_outbound_fee_rune=2000000 (0.02 RUNE), outbound_fee_multiplier=100; ETH pool Available; typical ~20-40 min; exact liquidity fee/minimum UNVERIFIED. Fallback: CEX (Binance/OKX) ETH->RUNE withdrawn on THORChain network (KYC/fees UNVERIFIED). RUNE is the gas token; observed wasm execute tx fee 0 rune at gas_limit 100000 in block 29200458, budget ~0.02-0.1 RUNE ($0.009-0.045) for setup transactions.",
+  "bridge_route_chain_to_eth": "Only if proceeds existed (none positive here): native RUNE MsgDeposit/cross-chain swap with memo =:ETH.ETH:<eth_address> to THORChain native vault, or CEX RUNE->ETH withdrawal. Cost native_tx_fee 0.02 RUNE + ETH outbound fee/gas (gas_rate=15 gwei, outbound_tx_size=100000, outbound_fee=16910; exact ETH fee UNVERIFIED) + pool liquidity fee; time ~20-60 min. Fallback CEX (Ethereum withdrawal minimum/fee exchange-dependent, UNVERIFIED). No positive proceeds exist; minimum capital for a dust test account from ETH ~$1 dollar collateral + ~0.08-0.1 RUNE gas (~$0.036-0.045) = ~$1.04-1.05; worst-case loss gas + collateral (~$0.37 per $1 dust default).",
+  "private_mempool": "Non-EVM THORChain (Cosmos SDK CosmWasm): NO private mempool (validators gossip txs; no Flashbots-style private relay/bundle). Mitigation: sign offline with ex58_preference.py, submit directly to your own/trusted THOR node/LCD via THOR_RPC_URL/THOR_API_URL, keep tx/mnemonic private, preflight owner/LTV/prefs immediately before broadcast, fee 0/0.02 RUNE and gas_limit 400k. Copycat analysis: SetPreferenceMsgs is owner-only and changes only your own account preference; no other actor can replay/alter it and liquidators revert while preference active, so there is no profitable MEV to steal (no theft vector; only account privacy/validator ordering residual).",
+  "siblings": [
+    {
+      "target": "rujira-ghost-credit (this bug, code_id 211)",
+      "chain": "THORChain",
+      "address": "thor1ekkt8wfls055t7f7yznj07j0s4mtndkq546swutzv2de7sfcxptq27duyt",
+      "tvl_or_balance": "505 accounts (180 non-empty); aggregate debt $384,666.64; collateral $775,682.39; 3 liquidatable ($68.4650 debt/$69.1284 coll); 30 ghost-vaults debt pool 38.49e12 raw",
+      "estimated_extractable_usd": 0,
+      "status": "exact wasm live (hash aeeee4ce...), 0/505 accounts with preferences, 3 liquidatable accounts all unsafe/not attacker-owned; owner-only DoS, no positive-net extraction",
+      "evidence": "pinned height 29200458 raw state + fresh cargo PoC tests/control"
+    },
+    {
+      "target": "3 live liquidatable ghost-credit accounts",
+      "chain": "THORChain",
+      "address": "owners thor1ha4trp43nxv20twj3naexd2pm4glrspe55mvcd / thor1md82lmgpzwlc5hu3fnuzr9gg0h4ncgexcjekgg / thor1fm2h9mp4xrrumdrjk2w97hltnrt2u2twpdc202; accounts thor18v35... / thor1y5t... / thor19yw7...",
+      "tvl_or_balance": "debt $68.4650, full collateral $69.1284, LTV 1.5751 / 1.5473 / 1.4099, prefs empty",
+      "estimated_extractable_usd": 0,
+      "status": "already adjusted_ltv >= 1 so SetPreferenceMsgs via Account would revert CheckAccount (<0.9); not attacker-owned; normal liquidation only (0.5% fee ~$0.34 gross before solver/gas, not this bug)",
+      "evidence": "fresh_state_29200458.json, difference_table.json, preflight_abort_liquidatable_account.log"
+    },
+    {
+      "target": "30 rujira-ghost-vault lending pools",
+      "chain": "THORChain",
+      "address": "30 registry addresses (code_id 216, e.g. thor1qyt... sol-sol, thor1pku... eth-dai)",
+      "tvl_or_balance": "aggregate deposit_pool size 69,670,115,943,518 raw units; debt_pool size 38,493,713,709,169 raw units",
+      "estimated_extractable_usd": 0,
+      "status": "no preference path of their own; only lender bad-debt tail if a borrower arms own account and defaults; no attacker gain",
+      "evidence": "fresh_vaults_29200458.json"
+    },
+    {
+      "target": "Other Rujira families (69 rujira-fin FIN markets, 505 rujira-accounts, etc.)",
+      "chain": "THORChain",
+      "address": "registry /thorchain/contracts at height 29200458",
+      "tvl_or_balance": "69 rujira-fin, 505 rujira-account, 1 ghost-credit",
+      "estimated_extractable_usd": 0,
+      "status": "only one ghost-credit contract; no sibling code_id 211 deployment",
+      "evidence": "registry counts + lineage.json"
+    },
+    {
+      "target": "Other chains / duplicate EX check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83; Rujira deployments only THORChain per registry/dossier",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate EX dossier/report; no other chain Rujira ghost-credit deployment found",
+      "evidence": "grep extractables/ and execution-campaign/reports; registry"
+    }
+  ],
+  "blockers": [
+    "Decisive: no positive-net unprivileged extraction exists. SetPreferenceMsgs is owner-only; attacker can only arm their own overcollateralized account while adjusted_ltv < 0.9; max safe borrow ~0.63C vs threshold collateral ~0.9C > debt, so abandoning loses ~0.37C and forfeits residual equity; DoS harms lenders/liquidators, not attacker profit.",
+    "No live armed state / no permissionless trigger: 0/505 accounts have preferences; 3 liquidatable accounts are already unsafe (LTV 1.41-1.58) so Account CheckAccount (<0.9) reverts if armed now; none attacker-owned. Trigger requires future ~10% collateral decline or interest accrual against THORChain enshrined oracle (not attacker-manipulable).",
+    "Dossier economic claim wrong: it says borrower net gain equals debt shortfall/lost recovery; actual borrower has overcollateralized collateral > debt at threshold (collateral ratio 0.7, adjustment 0.9) and loses collateral on default; 23 liquidatable in dossier became 3 live (20 below threshold) with all prefs empty.",
+    "Dossier pinned state stale: 23 liquidatable (dossier) -> 3 live; 181 -> 180 non-empty; debt $389,842.58 -> $384,666.64; collateral $779,334.97 -> $775,682.39; code hashes unchanged.",
+    "Flashloan impossible (non-atomic persistent preference state + multi-block price/interest gate; no THORChain flash lender) and unnecessary (capital ~$1.04 dust); loops=0; no maturity lock but event-gated indefinite wait."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin migration/sudo changes config/clears preferences; hidden guard or code change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Code_id 211 hash pinned and rechecked in preflight; fresh cargo PoC + control pass; abort on code/config change; no privileged path used; admin thor1hmf... trusted only for upgrade."
+    },
+    {
+      "risk": "Smart contract: arming fails because account adjusted_ltv >= 0.9 (CheckAccount) or preference already set",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Preflight requires owner match, empty preferences, ltv < 0.9; abort on unsafe accounts (3 live liquidatable accounts abort); script read-only by default."
+    },
+    {
+      "risk": "Market: collateral price moves up / never reaches LTV 1 or recovers after arming; oracle enshrined",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Only dust capital at risk; preflight/plan; cannot force trigger; do not arm if no economic edge; recognize no positive ROI regardless."
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce/key handling, fee/gas too low, public gateway limitations",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default; chain-id/codehash/owner/LTV checks; fee 0/0.02 RUNE gas 400k; key only from env; pure-Python signer validated with node decode + real tx SignDoc verification."
+    },
+    {
+      "risk": "MEV/front-running: non-EVM has no private mempool; validator ordering/censorship",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Owner-only preference cannot be copied to steal; offline signing, trusted node submission, no profitable MEV; no third-party funds at stake from own account."
+    },
+    {
+      "risk": "Bridge/CEX: THORChain swap/outbound failure, pause, bad memo, CEX KYC/fee, RUNE depeg",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Small dust test capital; verify inbound halted=false; fallback CEX or hold native RUNE; exact fees/min UNVERIFIED; no positive proceeds to repatriate anyway."
+    },
+    {
+      "risk": "Regulatory/legal: intentional liquidation-freeze/bad-debt griefing characterization, KYC/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Do not broadcast for material gain; bug is public but griefing lenders could be hostile; use lawful jurisdiction/venue; not legal advice; legal risk dominates any negative economic payoff."
+    },
+    {
+      "risk": "Counterparty/admin: admin thor1hmf... can sudo/migrate/update config; ghost-vault lenders/oracle dependence",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No privileged path needed/used; admin could clear preference or change thresholds; live state values pinned; no attacker upside."
+    },
+    {
+      "risk": "Oracle/interest: enshrined THORChain oracle print move or interest accrual timing uncertain",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Only dust collateral; event gate is the blocker, not a feature; no oracle manipulation; abort/exit if no move; maturity indefinite."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/ex58_preference.py",
+    "broadcast/messages.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_29200458.json",
+    "evidence/broadcast_abort_gate.log",
+    "evidence/broadcast_plan.log",
+    "evidence/broadcast_preflight_safe_account.log",
+    "evidence/broadcast_simulate.log",
+    "evidence/calculations.md",
+    "evidence/cargo_negative_control.log",
+    "evidence/cargo_poc_tests.log",
+    "evidence/difference_table.json",
+    "evidence/fresh_state_29200458.json",
+    "evidence/fresh_vaults_29200458.json",
+    "evidence/funding_exit_routes.md",
+    "evidence/liveness.json",
+    "evidence/preflight_abort_liquidatable_account.log",
+    "evidence/routes_prices_fees.json",
+    "evidence/rpc_reads.json",
+    "evidence/run_sh_dry_run.log",
+    "evidence/source/README.md",
+    "evidence/source/account.rs",
+    "evidence/source/contract.rs",
+    "evidence/source/interface.rs",
+    "evidence/tx_decode_validation.json"
+  ]
+}

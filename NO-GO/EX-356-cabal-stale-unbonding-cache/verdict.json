@@ -1,0 +1,112 @@
+{
+  "ex_id": "EX-356",
+  "protocol": "Cabal",
+  "chain": "Initia",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": false,
+  "pinned_block": 24693849,
+  "state_checked_at": "2026-12-30T05:55:00Z",
+  "min_capital_usd": 5.42,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 25,
+  "maturity_date": "indefinite (25d after L1 resume; 2027-01-24T05:15Z if resumed 2026-12-30T05:15Z)",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "UNVERIFIED/UNAVAILABLE: Initia Bridge (Skip Go aggregation: Ethereum USDC -> CCTP/IBC via Noble or Injective -> Initia; LayerZero ETH -> Initia; Initia DEX swap to USDC-INIT LP). Initia L1 halted since 2026-12-16, briefly 1,034 empty blocks 2026-12-29 then halted at block 24693849; Noble USDC route closed 2026-11-26; no live quote/settlement.",
+  "bridge_route_chain_to_eth": "UNVERIFIED/UNAVAILABLE: reverse INIT/USDC -> IBC/cross-chain bridge to Ethereum/Injective/Noble -> ETH; L1 halted and 2026-12-29 sunset proposal snapshots L1 at block 24692814 (2026-12-16) before any fresh attacker position, so post-snapshot exploit proceeds not included in proposed Ethereum migration claims.",
+  "private_mempool": "Non-EVM Initia L1: no documented private mempool/MEV relay; ordering via validators/own node, batching/timing mitigation; cache-refresh front-running risk H because anyone can call permissionless update_all_unbonding_delegation_cache(LP_META) during the 25-day wait.",
+  "siblings": [
+    "Cabal pool 0 xINIT entries: internal function pays entry.amount exactly, no double count ($0)",
+    "Cabal-1 EVM L2 vaults 0x5Eb1A2e8218a0140151ce3445A3799d6C4433f46 / 0x69fdf919612Ef40e89e56282C6891aca41640204: halted/unreadable, excluded",
+    "Strat-1 MiniMove L2 modules 0x9a838c8d805e885481f594efee110d6f5b407d530866f4973955afae88941733 / 0xd49daa8a8c1294b98fcb119ae3bdc1cf697ac2b42d63caed608b07941ce111: halted/unreadable, excluded",
+    "No duplicate in 416 pocs/INDEX.csv; only EX-356 mentions Cabal; no prior EX report targets 0x53c3..."
+  ],
+  "blockers": [
+    "Initia L1 halted: latest block 24693849 at 2026-12-29T14:14:31.608612604Z is 56,339+ s stale at check (>15.6h) after a 13-day halt; rpc status catching_up=true; no tx can be included and 25-day unbond/release cannot mature.",
+    "2026-12-29T14:09:51Z Initia Foundation sunset/migration proposal: L1 and all six rollups remain halted; L1 snapshot is block 24692814 (2026-12-16) before any new attacker position, claims on Ethereum target end Jan 2027; fresh Cabal position cannot be created/claimed.",
+    "Cache-race: edge requires zero LP cache refreshes/public claims for 25 days while existing holders of 2,723,835,118,736 release shares (~$1.68M) have matured pool-1 entries; any single public claim or permissionless update_all_unbonding_delegation_cache(LP_META) drops completed O=4,957,707,895,735 from cache, and attacker cannot repopulate O after completion.",
+    "Fresh attacker needs 25-day lock (release_time=block_time+2,160,000s; Cosmos unbonding 21d); pre-existing matured entries belong to other signers' CabalStore and cannot be claimed by us.",
+    "Live economics: dossier's max $1,428,825.76 assumed cache containing O plus attacker p3 (impossible now) and old LP price $0.288066; fresh LP price $0.338081 -> no-refresh max $804,970.64 on $1,743,866 capital; refreshed-cache max $800.73 on $1,743,866 (uneconomic); $500 small path ~$461 gross only if cache never refreshes 25 days.",
+    "ETH treasury -> Initia funding/repatriation unavailable/unverified while L1 halted; no live bridge quote; gas token INIT unacquirable; no real exit for LP profit now -> expected net now $0."
+  ],
+  "risks": [
+    {
+      "risk": "Chain liveness: Initia L1 halted/sunset migration; no block production",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor L1 status/governance; abort while stale; no broadcast until live with verified funding; current verdict NO-GO"
+    },
+    {
+      "risk": "Cache race: any LP claim/wrapper or permissionless update during 25d destroys stale O double count",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor get_real_total_unbonding(LP)==4,957,707,895,735; abort on change; no way to prevent others; small size if attempted"
+    },
+    {
+      "risk": "Smart contract: private entry callability via Initia MoveVM not tx-verified while halted; upgradeable COMPATIBLE package",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fresh ABI confirms private+is_entry; module sha256 preflight each stage; manager multisig upgrade risk noted"
+    },
+    {
+      "risk": "Market: DEX LP price/depeg/slippage on $1.74M max size; LP acquisition 42% of LP supply",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Size <=$500; exact pool reserves recorded; do not attempt max size; path not recommended"
+    },
+    {
+      "risk": "Execution: unavailable ETH<->Initia bridge and INIT gas token; wallet capital locked 25d",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No fallback while L1 halted; wait for official migration claim/live bridge; do not fund"
+    },
+    {
+      "risk": "MEV/ordering: validator/anyone can refresh cache or front-run entry",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Own node/direct RPC, batch/timing; cache refresh cannot be prevented"
+    },
+    {
+      "risk": "Counterparty/admin: existing holders claim first; manager pause/upgrade; 2026-12-16 L1 exploit context",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight pause/hash checks; governance monitoring; no role held by attacker"
+    },
+    {
+      "risk": "Regulatory/legal: sunset migration claims/KYC/sanctions; post-snapshot position excluded",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Legal review; do not rely on proposed migration for post-snapshot exploit proceeds"
+    },
+    {
+      "risk": "Token behaviour: cbl share rounding/decimals; flexUSD-like edge not present; truncation favors protocol",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Model uses exact truncation; min $5 path verified arithmetic; dust tolerance"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/initia_claim.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/calculations.md",
+    "evidence/chain_liveness.json",
+    "evidence/exploit_model_fresh.json",
+    "evidence/initia_claim_dryrun.log",
+    "evidence/initia_latest_block_raw.json",
+    "evidence/initia_state.json",
+    "evidence/initia_sunset_forum_post.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

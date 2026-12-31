@@ -1,0 +1,20 @@
+{
+ "unverified": [
+  {
+   "item": "Exact on-chain gas of each separate EOA tx (register/5 fulfill/requestUnstake/withdrawStake)",
+   "blocker": "Measured only on fork with gasleft (918,250 internal); added 8\u00d721k intrinsic + 20k calldata estimate. Any variance \u00b120% changes net by ~$0.02; far below $5."
+  },
+  {
+   "item": "Whether official bridge deposit (Ethereum->BOT) enforces getMinAmountUsd=10 on deposits",
+   "blocker": "Live contract getMinAmountUsd()=10; docs only explicitly state outbound amount must be >10 USDT. Even if deposit allowed any amount, bridge out still requires >10 USDT and min 1 USDT fee, so ETH treasury remains $0; local net ~$0.20 regardless."
+  },
+  {
+   "item": "Exact BOT/USD execution quote at size for 0.081 BOT",
+   "blocker": "BDEX V2 getAmountsOut 0.081 WBOT->USDT = 282,056 raw USDT; BOTScan price $3.38283 implies $0.274 gross. Both <$0.30; no verdict impact."
+  },
+  {
+   "item": "Owner/keeper future action or new oracle requests could create new stale escrow",
+   "blocker": "nextRequestId=147 unchanged for 2.08 days, owner inactive; no observable recurring request stream. If new requests accumulated and went stale, attacker could repeat after 1h unbonding, but current state supports only finite 5 one-shot requests."
+  }
+ ]
+}

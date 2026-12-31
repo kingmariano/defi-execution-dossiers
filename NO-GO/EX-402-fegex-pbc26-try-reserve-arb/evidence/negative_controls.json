@@ -1,0 +1,22 @@
+{
+ "source_verification": {
+  "contract": "FEGexV2 0xbc26Fac021Ee15dEE618c5B67c17a2Fc6eFA430D",
+  "source_artifact": "research/campaigns/remaining-defi-categories/waves/wave_56/work/fegex/recon/src_56_0xbc26Fac021Ee15dEE618c5B67c17a2Fc6eFA430D.json",
+  "codehash_matches_deployed": "0x96982ea9fe7b660077cc57ef16a0e069d1240231fa3b17024a524bada6ee8c34",
+  "key_guards": "noContract requires extcodehash(msg.sender)==0 or whitelisted; MAX_IN_RATIO=0.5; MAX_SELL_RATIO=0.1; SELL/BUY update records from actual balance - _totalSupply; saveLostTokens requires _controller and unbound token; receive() empty (no native sweep)."
+ },
+ "negative_controls": [
+  "Fresh fork test_dirA: dossier direction (Pancake buy TRY -> Fegex SELL) now reverts on first SELL with ERR_MATH_APPROX (trace in sell_revert_trace.log); 0.0002 BNB input never returned (delta -0.0002 BNB).",
+  "Fresh fork test_multi: reverse direction max gross +19,202,048,166,693 wei at 0.00015 BNB input; execution gas 533,425; gross < gas at live 50,000,000 wei even before 21k intrinsic.",
+  "Registry/pool state unchanged records: recToken 707951832946855948 and recWrap 995814709563578 equal dossier pin exactly; actualWrap drifted +1.1512e11 wei causing SELL spotPriceAfter revert.",
+  "Aave V3 BSC Pool 0x6807...0cB premium 5 bps, aWBNB holds 124,921.077596402567545822 WBNB at pin; Balancer V2 Vault holds 0.000435 WBNB and 6.3379 native BNB; lenders live but capital is dust ($0.081) and max gross < gas.",
+  "No contract callers allowed (noContract); fork-proven constructor bypass works (deployment succeeds) but requires whole exploit in CREATE tx.",
+  "Stuck native balances (P_bc26 0.001000000000003057 BNB, P_314e 0.002795 BNB, P_f1e47 0.331191 ETH) not sweepable: only receive(), saveLostTokens controller-only/unbound token.",
+  "P_baa SELL bricked: actualWrap 79.04 fUSDT < _totalSupply2 233.17 fUSDT; dossier fork confirms revert; no path to free fUSDT."
+ ],
+ "dossier_errors": [
+  "Dossier pin 142184222 had Pancake TRY/WBNB reserves 0.004296 WBNB / 7.018 TRY (0.0006121 BNB/TRY). At fresh pin 142304660 reserves are 0.007709 WBNB / 3.9228 TRY (0.0019652 BNB/TRY), 3.21x higher. The SELL arb direction is now unprofitable and reverts ERR_MATH_APPROX; the dossier profit $0.0248 is stale and not realizable.",
+  "The dossier already showed net < $5 (~$0.0248) yet labeled executable_now; per campaign bar this is dust.",
+  "Opposite direction (Fegex BUY -> Pancake sell) exists at fresh pin but max gross $0.00873 < gas $0.0127 (incl intrinsic) and < $5."
+ ]
+}

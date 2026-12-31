@@ -1,0 +1,22 @@
+{
+  "note": "Flashloan hypotheses for EX-176. Required principal is 0: claimUnlocked(bytes32[]) transfers existing SYX to msg.sender with no token/ETH input. Reads are raw in lender_liquidity_arbitrum.json and live_state_arbitrum.json.",
+  "atomic_flashloan_required_asset": {
+    "required_asset": "none (0 principal; only msg.sender + gas)",
+    "feasible": false,
+    "why": "No asset needs to be borrowed; a flashloan would only add lender callback and contract-deployment gas."
+  },
+  "flashloan_of_profit_asset_SYX": {
+    "feasible": false,
+    "balancer_v2_vault_arbitrum": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "balancer_vault_SYX_balance_wei": 0,
+    "aave_v3_pool_arbitrum": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+    "aave_v3_SYX_reserve": "inactive (getReserveData(SYX) returns all-zero aTokenAddress/debt tokens)",
+    "aave_v3_flashloan_premium_bps": 5,
+    "dex_pool_liquidity": "zero: Uni V3 fees 100/500/3000/10000 pools = 0x0; Uni V2, Sushi V2, Camelot V2 pairs = 0x0"
+  },
+  "acquisition_only_flashloan": {"applicable": false, "why": "No acquisition/position purchase is required; attacker only needs an EOA/contract to call claimUnlocked with an existing requestId."},
+  "lp_receipt_pt_token_flashloan": {"applicable": false, "why": "esSYX is the escrow receipt token and is non-transferable except by AUTHORIZED_SENDER; claiming does not require holding esSYX or LP tokens. No PT token exists."},
+  "flashloan_plus_collateralized_loop": {"applicable": false, "why": "No collateral loop; claim is a one-shot transfer of 10,000 SYX from the escrow contract; no SYX market exists to convert it."},
+  "non_atomic_variant": {"needed": false, "why": "claimUnlocked is single-transaction atomic; no lock/wait after maturity. Maturity already satisfied (requestTime 1695435176 + 15552000 = 1710987176 << pin timestamp 1798142744)."},
+  "final": {"flashloan_feasible": false, "flashloan_provider": "none (unnecessary: 0 principal)", "flashloan_fee_usd": 0}
+}

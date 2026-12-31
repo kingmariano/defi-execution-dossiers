@@ -1,0 +1,41 @@
+DRY-RUN mode: no transaction signed or sent.
+{
+  "mode": "dry-run",
+  "preflight": {
+    "slot": 487677941,
+    "epoch": 1128,
+    "program": "9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6",
+    "programdata": "EaQ6fQFEabtVYMYvbnToKVpUxaZHbQvaTDyewLKALPzo",
+    "program_hash": {
+      "ok": true,
+      "elf_len": 381504,
+      "elf_sha256_raw": "a07cf0c3da70c0df9d36cc0ea63057f38f8abf59d9adc83ed6c82ada80fdd36e",
+      "elf_sha256_trimmed": "c061dcad27c23f341c4c784d37c2e41f7533e0f2edf1d8ddbed7f1994b0e4e5a",
+      "expected_trimmed": "c061dcad27c23f341c4c784d37c2e41f7533e0f2edf1d8ddbed7f1994b0e4e5a",
+      "upgrade_slot": 465269564,
+      "upgrade_authority_opt": 1
+    },
+    "pasta_tradability": {
+      "pasta_to_sol": {
+        "status": 200,
+        "body": "{\"inputMint\":\"39kMeX4HVRW9qbbiHSPbRQ9xeXUF18GrNP6gL61Ppump\",\"inAmount\":\"1000000\",\"outputMint\":\"So11111111111111111111111111111111111111112\",\"outAmount\":\"34\",\"otherAmountThreshold\":\"34\",\"swapMode\":\"ExactIn\",\"slippageBps\":50,\"platformFee\":null,\"priceImpactPct\":\"0.0996745546138151716219959082\",\"routePlan\":[{\"swapInfo\":{\"ammKey\":\"5o5JBdWZd3zKE3JC8Tb81D3bph7bwxftvwLLRoZ1EqL5\",\"label\":\"Pump.fun Amm\",\"inputMint\":\"39kMeX4HVRW9qbbiHSPbRQ9xeXUF18GrNP6gL61Ppump\",\"outputMint\":\"So11111111111111111111111111111111111111112\",\"inAmount\":\"1000000\",\"outAmount\":\"34\"},\"percent\":100,\"bps\":null}],\"contextSlot\":487677943,\"timeTaken\":0.000084324,\"swapUsdValue\":\"0.000002043385721377782\",\"mostReliableAmmsQuoteReport\":{\"info\":{\"Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE\":\"Not used RG: FullLiquidIntermediate, contains ALT: true\",\"5o5JBdWZd3zKE3JC8Tb81D3bph7bwxftvwLLRoZ1EqL5\":\"34\"}},\"longtailMarketQuoteReport\":{\"info\":{\"5o5JBdWZd3zKE3JC8Tb81D3bph7bwxftvwLLRoZ1EqL5\":\"34\",\"9RTD1Es749sYfaz4gNQGd9iQi2ougzRcvmzzYvEqskXN\":\"0\",\"75o21FUrPcGX5ePmCkTvSVfBZyfYfC9s2X8UqkSaYKT3\":\"Bonding curve is complete\"}},\"useIncurredSlippageForQuoting\":null,\"useRewards\":null,\"loadedLongtailToken\":false,\"instructionVersion\":null,\"transactionVersion\":0}"
+      },
+      "sol_to_pasta": {
+        "status": 400,
+        "body": "{\"error\":\"The token 39kMeX4HVRW9qbbiHSPbRQ9xeXUF18GrNP6gL61Ppump is not tradable\",\"errorCode\":\"TOKEN_NOT_TRADABLE\"}"
+      },
+      "dexscreener_pairs": 0,
+      "tradable": false
+    },
+    "economics": {
+      "gross_external_extraction_usd": 0.0,
+      "note": "Actor locks own tokens and recovers own principal (98% + 2% fee via own LP); no external value transfer. Costs: >=1 PASTA burned (unpriced/non-tradable), pool setup/rent, AMM fee, tx fees. Net <= 0."
+    }
+  },
+  "verdict": "NO-GO",
+  "blockers": [
+    "No external value transfer: attacker is depositor of own lock and recovers at most own principal; gross profit $0",
+    "PASTA is not tradable (Jupiter TOKEN_NOT_TRADABLE) and has 0 DexScreener pairs; 1 PASTA burned cannot be acquired/valued",
+    "Victim locks cannot be claimed: depositor signer + lock depositor constraint verified by exact-ELF LiteSVM test"
+  ]
+}

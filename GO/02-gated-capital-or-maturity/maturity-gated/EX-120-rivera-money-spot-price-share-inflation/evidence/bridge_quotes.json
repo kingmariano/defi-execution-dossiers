@@ -1,0 +1,42 @@
+{
+ "captured_utc": "2026-12-24T20:15:00Z approx",
+ "lifi_forward_quote": {
+  "request": "GET https://li.quest/v1/quote?fromChain=1&toChain=40&fromToken=0x0000000000000000000000000000000000000000&toToken=0xF1815bd50389c46847f0Bda824eC8da914045D14&fromAmount=300000000000000000&fromAddress=<redacted>&slippage=0.005",
+  "response_summary": {
+   "tool": "stargateV2",
+   "fromAmount": "300000000000000000",
+   "fromAmountUSD": "459.2760",
+   "toAmount": "458491129",
+   "toAmountUSD": "458.3688",
+   "feeCosts": [
+    {
+     "name": "LIFI Fixed Fee",
+     "amountUSD": "1.1482",
+     "percentage": "0.0025",
+     "included": true
+    },
+    {
+     "name": "LayerZero native fee",
+     "amountUSD": "0.5194",
+     "amount": "458491129000000000000",
+     "included": false
+    }
+   ],
+   "gasCosts": [
+    {
+     "amountUSD": "0.19"
+    }
+   ],
+   "executionDuration": 3,
+   "steps": [
+    "ETH->USDC Paraswap",
+    "Stargate V2 USDC->USDCe Telos"
+   ]
+  }
+ },
+ "lifi_reverse_quote": {
+  "status": "UNVERIFIED HTTP 429 rate limit exceeded, retry in 1h",
+  "fallback_estimate_used_usd": 1.9568
+ },
+ "min_capital_caveat": "Reverse bridge fee exact quote is UNVERIFIED due rate limit; conservative estimate based on observed forward Stargate/LiFi fee structure ($1.96 on $495). Even worst-case $5 bridge roundtrip leaves net > $60."
+}

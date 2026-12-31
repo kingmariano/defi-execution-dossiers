@@ -1,0 +1,172 @@
+{
+  "ex_id": "EX-162",
+  "protocol": "Vaultfire (AIAccountabilityBondsV2)",
+  "chain": "Polygon (primary); Arbitrum (top-up variant); Base/Avalanche latent",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99624650,
+  "state_checked_at": "2026-12-24T20:02:40Z",
+  "min_capital_usd": 4.04,
+  "flashloan_feasible": false,
+  "flashloan_provider": "atomic impossible: 7-day DISTRIBUTION_TIMELOCK 604800s; tested Aave V3 Polygon WPOL aToken 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97 (28,307,951.58 WPOL, 5 bps) and Balancer V2 Vault (869,775 WPOL, 0%), Uniswap V3 WPOL pools; Arbitrum Aave aWETH 0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8 (14,853.26 WETH, 5 bps), Balancer 107.36 WETH; capital dust ($4.04) so non-atomic own funds",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.126,
+  "max_profit_usd": 0.22,
+  "maturity_days": 7,
+  "maturity_date": "2026-12-31T21:10:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Polygon: Relay (quote 0.00017 ETH -> 4.080647119950945513 POL, min 3.887224 POL, ~1-4s, ETH deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31; spread ~$0.032); fallback Across WETH->Polygon SpokePool (WETH output, not POL) + Uniswap V3 WETH/WPOL 0.05% pool 0x86f1d8390222a3691c28938ec7404a1661e618e0, or official Polygon bridge (slow). ETH->Arbitrum: Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A (quote 0.00245 ETH -> 0.002445307142123637 ETH, fee 0.000004692858 ETH, ~2-6s). Gas tokens POL/ETH delivered natively; fallback buy via Uniswap V3 or CEX.",
+  "bridge_route_chain_to_eth": "Polygon->ETH: Relay (quote 5.8 POL -> 0.000193177895702071 ETH, min 0.000184137170183214 ETH, ~4s, Polygon deposit 0x0729e2a4716d9f7dd17858d5d504426d228697f7; actual 5.420751466617612179 POL -> 0.000180546441628466 ETH; spread ~$0.027); fallback swap POL->WETH on Uniswap V3 pool 0x86f1d8390222a3691c28938ec7404a1661e618e0 then Across WETH->ETH or official PoS bridge (7-day class). Arbitrum->ETH: Across SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A -> L1 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (quote 0.00254 ETH -> 0.002525331332522800 ETH, fee 0.0000146687 ETH); fallback Hop/Stargate/CEX. All-in net both ~$0.126 vs local $0.215.",
+  "private_mempool": "Polygon PoS has no public permissionless Flashbots/MEV Blocker; use private/validator-direct RPC via RPC_URL (bloXroute Polygon private RPC or own node) and never public mempool. Arbitrum: sequencer/direct private RPC via RPC_URL, no public Flashbots. Ethereum L1 leg: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io. Copycat can see pending requestDistribution and create its own bond to consume yieldPool during the 7-day pending window; non-atomic, so private submission is mandatory.",
+  "siblings": [
+    {
+      "target": "AIAccountabilityBondsV2 primary",
+      "chain": "Polygon",
+      "address": "0xdB54B8925664816187646174bdBb6Ac658A55a5F",
+      "liquidity_or_cap": "yieldPool 10 POL, balance 13.101 POL, min 10 POL",
+      "estimated_extractable": "gross 1.666666666666666666 POL ($0.0941); local net $0.0756; all-in $0.0163",
+      "status": "LIVE, fork-proven at block 99624650",
+      "evidence": "evidence/vaultfire_live_state.json; evidence/fork_polygon_fresh.log"
+    },
+    {
+      "target": "AIAccountabilityBondsV2 top-up variant",
+      "chain": "Arbitrum",
+      "address": "0xef3A944f4d7bb376699C83A29d7Cb42C90D9B6F0",
+      "liquidity_or_cap": "yieldPool 0.004285622698880810 ETH < min 0.005; topup 0.000714377301119190 ETH",
+      "estimated_extractable": "gross 0.000118956032214143 ETH ($0.1836); local net $0.1395; all-in $0.1096; 7-day lock",
+      "status": "LIVE, fork-proven at block 536382850",
+      "evidence": "evidence/vaultfire_live_state.json; evidence/fork_arbitrum_fresh.log"
+    },
+    {
+      "target": "AIAccountabilityBondsV2",
+      "chain": "Base",
+      "address": "0x6750D28865434344e04e1D0a6044394b726C3dfE",
+      "liquidity_or_cap": "yieldPool 2 wei, min 0.005 ETH",
+      "estimated_extractable": "negative: topup 0.004999999999999998 ETH vs max aiShare 0.0025 ETH (-$6.43)",
+      "status": "latent negative; excluded",
+      "evidence": "evidence/vaultfire_live_state.json"
+    },
+    {
+      "target": "AIAccountabilityBondsV2",
+      "chain": "Avalanche",
+      "address": "0x376831fB2457E34559891c32bEb61c442053C066",
+      "liquidity_or_cap": "yieldPool 0.005 AVAX, min 0.005 AVAX",
+      "estimated_extractable": "gross 0.000833 AVAX $0.0049; gas 0.0233 AVAX $0.1375 -> net -$0.133",
+      "status": "live but gas-negative; excluded",
+      "evidence": "evidence/vaultfire_live_state.json"
+    },
+    {
+      "target": "AIPartnershipBondsV2 current + legacy AIAccountabilityBondsV2 old builds",
+      "chain": "Polygon/Arbitrum/Base/Avalanche",
+      "address": "0x83dd216449B3F0574E39043ECFE275946fa492e9; 0xdB54B8925664816187646174bdBb6Ac658A55a5F; 0x01C479F0c039fEC40c0Cf1c5C921bab457d57441; 0xDC8447c66fE9D9c7D54607A98346A15324b7985D; legacy 0xfddd2b1597c87577543176ab7f49d587876563d2, 0xf92baef9523bc264144f80f9c31d5c5c017c6da8, 0xaefea985e0c52f92f73606657b9da60db2798af3, 0x0e777878c5b5248e1b52b09ab5cdeb2ed6e7da58, 0xc574cf2a09b0b470933f0c6a3ef422e3fb25b4b4, 0xea6b504827a746d781f867441364c7a732aa4b07",
+      "liquidity_or_cap": "native balances up to 4.1 POL / 0.7 ETH / 0.22 AVAX; yieldPool=0 on all, minimum 10 native units",
+      "estimated_extractable": "0 (distribution reverts; top-up 10 for <=1.67 return negative)",
+      "status": "verified live",
+      "evidence": "evidence/vaultfire_siblings.json"
+    }
+  ],
+  "blockers": [
+    "Economics: max gross across live positive targets is only 0.0941+0.1836=$0.278; local net after gas $0.215; all-in ETH-treasury net after bridge spreads is $0.126 (Polygon $0.0163 + Arbitrum $0.1096), far below the $5 GO floor.",
+    "7-day DISTRIBUTION_TIMELOCK (604800s) makes the path non-atomic; atomic flashloan impossible despite ample Aave/Balancer/Uniswap liquidity (Polygon 28.3M WPOL, Arbitrum 14.85k WETH). Capital $4.04 under $500 is not binding.",
+    "Copycat race: pending distribution is public for 7 days and any rival bond can consume yieldPool via _trackPendingDistribution; no public private-mempool relay on Polygon/Arbitrum; worst-case loss stake+topup+gas ~$4.0.",
+    "Dossier overstated usability: per-chain gross ~$0.28 total is dust; Base negative (-$6.43) and Avalanche gas-negative; legacy/current AIPartnership yieldPool=0; no loopability (one-shot drain per pool).",
+    "Not a false positive: deployed code hash unchanged and fresh fork test at Polygon 99624650 drains 10 POL pool to 1 wei (net 1,666,666,666,666,666,666 wei) and Arbitrum 536382850 matches 118,956,032,214,143 wei."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner pauses or changes minimumYieldPoolBalance/yieldPoolEnforced before stage 2",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight reads paused/yieldPoolEnforced/yieldPool/minimum; abort on mismatch; retry/wait; no upgrade proxy"
+    },
+    {
+      "risk": "Smart contract: copycat creates rival bond and consumes yieldPool via requestDistribution",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private/validator RPC, verify totalPendingDistributions=0 immediately before stage 1, submit early, monitor"
+    },
+    {
+      "risk": "Smart contract: rounding/reentrancy/transfer failure in distributeBond",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests at exact pin; CEI order in source; nonReentrant; assert expectedNet>0 and yieldPool after <=2 wei"
+    },
+    {
+      "risk": "Market: POL/ETH or AVAX price moves during 7-day lock, bridge spreads fluctuate",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Size fixed by yieldPool/6; no leverage; treat position as dust; re-quote bridge live; re-run calculations"
+    },
+    {
+      "risk": "Execution: gas spike, nonce/order, RPC failure or partial stage-1 calls (3 txs)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "--slow, dry-run simulation, preflight balance/state, retry Stage2 after timelock; avoid peak times"
+    },
+    {
+      "risk": "MEV/front-running: copycat/validator orders rival distribution first",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private submission; no public mempool; use direct/private RPC; atomic single-tx stage1 where possible"
+    },
+    {
+      "risk": "Bridge: Relay/Across outage or refund delay; token mismatch (Across WETH not native POL/BNB)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use native Relay route; verify min out and recipient; fallback WETH swap on Uniswap V3 or official bridge; small size"
+    },
+    {
+      "risk": "Regulatory/legal: internal bond/yield legal characterization, jurisdiction, tax",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody, small size, no marketing; legal review before scaling; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA humanTreasury/admin keys; humanTreasury captures 50% of payout",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Verified owner/humanTreasury addresses; no attacker dependency on admin; model 50% humanShare as cost"
+    },
+    {
+      "risk": "Token behavior: native POL/ETH transfer to humanTreasury/aiCompany; no ERC20",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Native call checks in distributeBond; fork tests pass; gas token native"
+    },
+    {
+      "risk": "Worst-case loss: stake S + top-up D + gas + bridge fees if copycat/pause/partial failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast; if attempted limit to one target and private RPC; bound ~$4.04 capital; abort on any preflight mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Stage1CreateAndRequest.s.sol",
+    "broadcast/script/Stage2Distribute.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/fork_arbitrum_fresh.log",
+    "evidence/fork_polygon_control.log",
+    "evidence/fork_polygon_fresh.log",
+    "evidence/lender_liquidity_summary.json",
+    "evidence/pinned_headers.json",
+    "evidence/prices.json",
+    "evidence/script_stage1_dryrun.log",
+    "evidence/unverified.md",
+    "evidence/vaultfire_lender_liquidity.json",
+    "evidence/vaultfire_live_state.json",
+    "evidence/vaultfire_siblings.json",
+    "verdict.json"
+  ]
+}

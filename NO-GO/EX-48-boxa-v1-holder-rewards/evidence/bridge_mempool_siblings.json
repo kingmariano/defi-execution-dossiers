@@ -1,0 +1,68 @@
+{
+ "funding_eth_to_elysium": {
+  "route": "Ethereum -> HyperEVM (chain 999) via Relay swap/bridge (step.exchange measured 0.7073 ETH -> 16.25 HYPE, ~$4.62 fee on $1000 ~0.46%, ~2s; fallbacks LiFi/deBridge/Symbiosis or Hyperliquid route) -> bridge HYPE to Elysium via official Inbox 0xce59f8b65ad41c9dae4c07a0571a39824bd92cff depositEth() payable on HyperEVM (1-3 min, no Synthra fee, pays HyperEVM gas + retryable submission; retryable valid 7 days; recipient same address unless contract alias).",
+  "gas_token": "HYPE native gas on both HyperEVM and Elysium (18 decimals); Elysium gas price live 0.5 gwei; practical funding minimum > gas (~$0.5-2).",
+  "sources": [
+   "https://docs.synthra.org/docs/hype-bridge",
+   "https://elysa.trade/bridge",
+   "https://projectelysium.xyz/bridge"
+  ]
+ },
+ "repatriation_elysium_to_eth": {
+  "instant": "Synthra ElysiumExitGateway 0x84169F9aDF4F5F0e483BfC350498a85b1d7eC638 exit(recipient, instant=true, gross): 2% fee, min 0.01 HYPE, max 3 HYPE/exit, 10 HYPE rolling 24h, ~1 min to HyperEVM reserve 0x18a70381030a90A46c8B8E4363d2732545827945; not audited; 1-of-1 ISM validator; reserve shortfall falls back to regular. Then HyperEVM -> Ethereum via Symbiosis/Relay (~$0.64 on $100, ~44s) or Hyperliquid HYPE->USDC withdraw to Arbitrum ($1 flat) then bridge.",
+  "regular": "Official Orbit withdrawal ArbSys 0x...0064 withdrawEth; Synthra regular 0.3% or direct official; challenge 483,840 HyperEVM blocks (~5.6 days); execute via Outbox 0xec6b106d... on HyperEVM; permissionless.",
+  "sources": [
+   "https://docs.synthra.org/docs/hype-bridge",
+   "https://triport.io/docs/elysium/bridge",
+   "https://step.exchange/swap/hype-to-eth"
+  ]
+ },
+ "private_mempool": {
+  "fact": "Elysium single sequencer, no public mempool; ordered by priority fee within block, no privileged lanes (Timeboost planned); no Flashbots/MEV Blocker/private relay exists.",
+  "mitigation": "Single atomic tx (constructor-deploy+attack), submit directly to sequencer RPC with priority tip; pending not visible; do not split approve/attack txs. Sources: elyscreener/Chainstack/QuickNode/Elysium launch docs."
+ },
+ "siblings": [
+  {
+   "target": "BOXAV4Hook 0xBCc1 all 1915 launch pools",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 0.0375054,
+   "estimated_usd": 2.43,
+   "status": "live vulnerable (own-PM unlock/take); fork-verified"
+  },
+  {
+   "target": "BOXAV4PairsHook 0xB3E2 823 active of 43,439 pools",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 0.042205099999999995,
+   "estimated_usd": 2.7305,
+   "status": "live vulnerable; pays currency0 (native HYPE only native pools; wNVDAx in 20+ pools; KNTQ in 1)"
+  },
+  {
+   "target": "BOXAV4MemePairsHook 0xD2F8 pool 0xd47a...",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 1.95e-06,
+   "estimated_usd": 0.00013,
+   "status": "live vulnerable but payout 2.481593 BOXA not HYPE"
+  },
+  {
+   "target": "BoxaUniHookV1 0x00c0 official PM 0xe2e1 657 pools",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 2.358e-05,
+   "estimated_usd": 0.0015,
+   "status": "live vulnerable on official PM; PRATA fork-confirmed"
+  },
+  {
+   "target": "BoxaUniHookV2gen/V3/V4 0x10f1/0x22d6/0x5125",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 0,
+   "estimated_usd": 0,
+   "status": "fixed guard checks unlocked state and reverts; no exploit"
+  },
+  {
+   "target": "Boxa V3 family / other chains",
+   "chain": "Elysium",
+   "estimated_extractable_hype": 0,
+   "estimated_usd": 0,
+   "status": "different V3 AMM, no releaseHolderRewards/earningSupply primitive; Boxa only Elysium"
+  }
+ ]
+}

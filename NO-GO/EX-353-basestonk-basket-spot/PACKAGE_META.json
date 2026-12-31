@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-353",
+  "protocol": "BaseStonk",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.2324,
+  "max_profit_usd": 0.2884,
+  "min_capital_usd": 0.04,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Target max gross extractable is only 195,090,901,688,071 wei WETH = $0.300997 at live Chainlink ETH/USD $1542.85486348; optimal MIGGLES cost $0.012551 => net before gas $0.288446; max-fee gas $0.03949 and Across fee $0.016534 => all-in net $0.2324, ~21x below $5 threshold (ceiling $0.301 even at zero costs).",
+    "Single-use slot: fillableFor(0) equals entire contract WETH balance 195090901688071; once filled, balance becomes 0; no loop, epoch, stream or time accrual; loops=0.",
+    "Repatriation uneconomic at this size: Across API at exact profit amount returns AMOUNT_TOO_LOW (min ~0.0004 WETH); canonical bridge needs 7 days + L1 gas; CEX min withdrawal >$5.",
+    "Sibling scan of 959 Base rewards (90 basket-enabled) finds largest fills blocked (COBIECAP $41.09 / JEWELS $2.09 EmptyRoute) and PAYD $1.558 BSTONK <$5; no verified >=$5 target."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

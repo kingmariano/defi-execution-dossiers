@@ -1,0 +1,105 @@
+{
+ "ex_id": "EX-183",
+ "protocol": "ApplePie",
+ "chain": "BNB Smart Chain (56)",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 141277633,
+ "state_checked_at": "2026-12-24T20:05:55Z",
+ "min_capital_usd": 7.76,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none usable atomically \u2014 PancakeSwap V2 BUSD/USDT pair 0x7EFaEf62fDdCCa950418312c6C91Aef321375A00 holds 1,359,121.737 BUSD and offers 0.25% flash swaps (fork-tested 1 BUSD repay 1.0026+; 1.0025 fails), but PIES_TO_OVEN_1MINERS=86400s locks credited pies: same-block deposit loses 77.65% of principal and same-block sellPies reverts (zero accrual), so flash repayment is impossible; own capital $7.76 used",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 90,
+ "expected_profit_now_usd": 6.47,
+ "max_profit_usd": 7.45,
+ "maturity_days": 90,
+ "maturity_date": "2027-03-24T20:05:55Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH -> BSC BNB via deBridge DLN: 0.005 ETH -> 0.016558846053832204 BNB (live quote 2026-12-24T21:32Z, prependOperatingExpenses=false, ETA ~3 min; Ethereum tx ~0.11 gwei). Then Pancake V2 router swaps 0.0017 BNB -> BUSD and 0.0018 BNB -> CAKE to vault. Fallback: deBridge prepend=true 0.0050505 ETH -> 0.016790876 BNB; Stargate/aggregator; Binance CEX BNB withdrawal (KYC).",
+ "bridge_route_chain_to_eth": "BSC -> Ethereum: swap all BUSD/CAKE/BNB -> USDT on Pancake V2 (fork-tested deep pools BUSD/USDT 1.36M, CAKE/USDT 254k CAKE, USDT/WBNB 6.2M), then deBridge DLN BSC USDT -> Ethereum USDC: 15.067059133306072 USDT -> 14.974412 USDC (cost $0.089, ETA ~12 min; live quote). Optional Uniswap V3 USDC->ETH 0.05% on Ethereum. Fallback: Stargate USDT/USDC or Binance CEX USDT->ETH withdrawal (KYC).",
+ "private_mempool": "BSC public mempool is front-runnable: use bloXroute BSC Protect, 48Club validator-direct RPC, or NodeReal MegaNode private tx via RPC_URL/BSC_PRIVATE_RPC_URL env (never key-bearing URLs in files); submit forge script ... --rpc-url \"$BSC_PRIVATE_RPC_URL\" --broadcast --slow or ./run.sh. Copycat cannot profit atomically (deposit loses 77.65% same block) but can race the same finite pool over 90 days; monitor daily and use private RPC for deposit/claims/exit.",
+ "siblings": [],
+ "blockers": [
+  "90-day wall-clock maturity: PIES_TO_OVEN_1MINERS=86400s accrual cap, no permissionless shortcut; atomic flashloan impossible (same-block deposit loses 77.65% and sellPies reverts at zero accrual); maturity date 2027-03-24T20:05:55Z from fresh pin timestamp 1798142755; 90 daily claims required",
+  "Thin absolute edge vs $5 floor: 90-day optimized gross $7.516, net $6.472 at saved prices; max net $7.452 at 210 days; a >~25% drop in BUSD/CAKE/BNB or sustained BSC gas >~0.18 gwei can push net near/below $5",
+  "Pool competition/micro-TVL: liquid TVL only ~$12.1 across eight miners (Pie/Burger illiquid); other historical miners can sellPies during the 90 days (balances unchanged across 147k blocks/18h to fresh pin); owner EOAs can setAcceptingToken (strand, not steal) or transfer ownership"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: hidden guard/upgrade/pause, transfer failure, reentrancy or source mismatch",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verified source + fresh code hashes/slot decode; no owner sweep/pause; full fork deposit/claim/exit at fresh pin; zero-accrual sells revert"
+  },
+  {
+   "risk": "Market: pool drained by competitors or BUSD/CAKE/BNB price drop / exit slippage",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Pools unchanged 18h; 36% deposits; deep Pancake exit pools; daily monitoring; exit early if drained; worst-case loss bounded by deposits"
+  },
+  {
+   "risk": "Execution: 90 daily transactions, gas spike, missed day forfeits accrual, RPC/nonce/key failure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Scripted batched claimAll; gas budget $0.74 at 0.05 gwei; state file stores only addresses; env-only keys; dry-run before broadcast; retry failed tx"
+  },
+  {
+   "risk": "MEV/front-run: copycat races pool or sandwiches exit swaps",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "bloXroute BSC Protect/48Club/NodeReal private RPC; no atomic copy profit; private exit with slippage limit 0.5%; small $15 exit"
+  },
+  {
+   "risk": "Bridge: deBridge contract/delay/quote slippage, ETH->BSC or BSC->ETH failure; CEX fallback KYC",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Live quotes 3/12 min; native ETH in and USDC out; fallback Stargate/Binance CEX; amounts small and can retry"
+  },
+  {
+   "risk": "Regulatory/legal: participation in Ponzi-style miner, gambling/lottery features, CEX KYC/sanctions",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Self-custody contract calls; no on-chain KYC; small size; legal review before CEX off-ramp"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOAs can setAcceptingToken/transfer ownership; recAdd gets 3-4% fees",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Owners cannot withdraw existing balances; storage slot0/5 checked; monitor acceptingToken daily; exit if changed"
+  },
+  {
+   "risk": "Token behavior: legacy BUSD deprecation/blacklist, CAKE standard, Pie/Burger illiquid",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exclude Pie/Burger/dust; BUSD/USDT pair 1.36M deep; fork-tested transfers; monitor BUSD/USDT exit liquidity"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/ApplePieExecute.s.sol",
+  "broadcast/src/ApplePieVault.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/DryRun.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes_bsc.json",
+  "evidence/bsc_dex_live.json",
+  "evidence/calculations_applepie.json",
+  "evidence/contract_manifest_and_storage.json",
+  "evidence/fork_90d_broadcast_vault_dryrun.log",
+  "evidence/fork_90d_direct_strategy.log",
+  "evidence/fork_fresh_reproductions_part1.log",
+  "evidence/fork_fresh_reproductions_part2.log",
+  "evidence/fork_pancake_flashswap_liquidity.log",
+  "evidence/prices_live.json",
+  "evidence/raw_rpc_bsc_pin_141277633.json",
+  "evidence/siblings_deployer_create_scan.json",
+  "verdict.json"
+ ]
+}

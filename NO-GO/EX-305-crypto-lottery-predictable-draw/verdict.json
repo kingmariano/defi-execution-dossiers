@@ -1,0 +1,130 @@
+{
+ "ex_id": "EX-305",
+ "protocol": "Crypto Lottery",
+ "chain": "Polygon (137) / Celo (42220) / Avalanche (43114)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99926046,
+ "state_checked_at": "2026-12-30T01:36:45Z",
+ "min_capital_usd": 3.08,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (capital dust): upfront work capital 4.16 POL ($0.224)+9 CELO ($0.445)+0.40 AVAX ($2.204)=$2.873 + gas $0.199 = $3.08 << $500; Polygon Aave V3 aWPOL liquidity 28,370,178.27 WPOL (5bps) and Balancer 877,379.84 WPOL (0%); Avalanche Aave V3 aWAVAX 10,142,671.25 WAVAX (5bps); Celo no Aave, Balancer wrapped CELO 0.000429 < 9 needed; no flashloan used",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.66,
+ "max_profit_usd": 0.92,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH -> Polygon/Celo/Avalanche via Relay/LiFi native bridge (or Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 USDC routes; live Across 1 USDC quote ETH->Polygon totalRelayFee 4,843 units=$0.004843, ETH->Avalanche 21,233=$0.021233); Celo Across route disabled -> Relay/LiFi/Squid/CEX fallback; acquire native POL/CELO/AVAX gas in same bridge/swap; native live quotes UNVERIFIED (LiFi 429, Relay /quote 429 needs /quote/v3 key); fallback Squid/Stargate/CEX.",
+ "bridge_route_chain_to_eth": "Swap POL/CELO/AVAX -> USDC on QuickSwap/Uniswap V3/Ubeswap/Trader Joe, bridge USDC via Across (Polygon spoke 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 or Avalanche spoke 0xFE9D541c92E4e90437C7152A00244886dE37a658; live 1 USDC quote 11,378 units=$0.011378, ~7s) or Relay/LiFi/Squid; fallback CEX native deposit; estimated round-trip bridge/DEX cost ~$0.06 vs gross $0.915.",
+ "private_mempool": "Polygon: no canonical Flashbots/MEV-Blocker; use bloXroute Protect Polygon https://polygon.rpc.blxrbdn.com or private validator RPC via PRIVATE_RPC_URL. Celo: OP-stack sequencer, no canonical public private relay; submit direct sequencer/private provider. Avalanche: no canonical Flashbots relay; private provider RPC via PRIVATE_RPC_URL or direct validator. All: single atomic pwn tx; copycat can read slot30/public block fields and front-run nextGame if public mempool, but worst-case loss = gas+deployment (~$0.02-0.17).",
+ "siblings": [
+  "Polygon 137 0x80b313Be000c42f1f123C7FBd74654544818Ba7c: 5.84 POL, fork-proven drain, net after gas $0.2933.",
+  "Celo 42220 0x80b313Be000c42f1f123C7FBd74654544818Ba7c: 1 CELO, fork-proven drain, net after gas $0.0349.",
+  "Avalanche 43114 0x80b313Be000c42f1f123C7FBd74654544818Ba7c: 0.10 AVAX, fork-proven drain, net after gas $0.3880.",
+  "BSC 56 0xbB183c396392d08B5f4b19909C7Ce58f9c86F637: same code 23,577 B, 0 BNB at block 142282296; KCC 321 0xED6aDb0d3340005C24B90B810b47bd8648E20199: same code, 0 KCS at block 58683186; not profitable.",
+  "17 other EVM chains scanned at scaled address: no code/no deployment; Ethereum mainnet 0x code/0 balance; CL token 0 DEX pairs on all chains.",
+  "Overlap check: EX-92 ZoomSwap (IoTeX), EX-320 PancakeSwap Lottery (BSC), EX-362 LoTerra (Terra Classic), EX-410 Revoluzion (BSC) are distinct protocols/contracts; no duplicate of 0x80b313... in 416 INDEX rows or existing reports."
+ ],
+ "blockers": [
+  "Profit < $5 decisively: gross across all three funded chains is 5.84 POL*$0.053927 + 1 CELO*$0.04939245 + 0.10 AVAX*$5.51 = $0.915326; max gross shortfall to $5 = $4.0847.",
+  "Live gas at pins (~1.45-1.48M gas each; Polygon 275 gwei, Celo 202.57 gwei, Avalanche 20 gwei) = $0.199110 -> net after gas $0.716217; after estimated $0.06 bridge/DEX cost expected net now ~$0.6562.",
+  "BSC/KCC siblings same code hold 0 native; 17 other EVM chains no code; CL token minted by nextGame/tier7 has 0 Dexscreener pairs on all chains (no extra realizable value).",
+  "Not loopable/no maturity: each pwn drains contract balance to 0 and nextGame creates an empty new round; no repeat stream, no lock/time gate (round endTimes 2023 and earlier; block.timestamp > endTime).",
+  "Native-route live bridge quotes UNVERIFIED (LiFi HTTP 429 'retry in 1 hour'; Relay /quote HTTP 429 requires /quote/v3 API key); Across USDC route quotes saved; even zero-cost bridges leave net $0.7162 < $5 so verdict does not depend on quote.",
+  "What would flip the verdict: contract balance/top-up lifting total gross to >= ~$5.2 (e.g., Polygon alone >= ~93.2 POL pre-existing, Avalanche >= ~0.94 AVAX, Celo >= ~101.5 CELO) or a material native-price/gas shift (5-11x gap); re-run status/calculations."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: lottery implementation/codehash changed or key layout differs",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks per-chain codehash equals fresh pin and source-identical exec keccak 0x07dc9852...d9f4; aborts on mismatch"
+  },
+  {
+   "risk": "Smart contract: nextGame/buyTicket/claim reverts (status not Start, expiry or logic change)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight reads last round status/endTime; fork simulations pass all three chains; atomic revert loses only gas"
+  },
+  {
+   "risk": "Market: POL/CELO/AVAX price falls; CL token has no value",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live CoinGecko prices used; profit already <$1; CL token ignored (0 DEX pairs verified)"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce mismatch, key handling",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Gas/budget abort thresholds; env-only PRIVATE_KEY; guarded run.sh dry-run; direct/private RPC; working capital ~$3.08"
+  },
+  {
+   "risk": "MEV/front-run: copycat sees public mempool pwn and front-runs nextGame/claim",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Private/sequencer RPC submission; single atomic pwn tx; value at risk only gas+deployment (~$0.02-0.17)"
+  },
+  {
+   "risk": "Bridge: Relay/LiFi/Celo route failure, delay or fixed fees exceeding tiny profit",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Across USDC routes for Poly/Avax with saved live quotes; Relay/LiFi/CEX fallback; gross $0.915 < $5 -> NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/AML/KYC on bridge/CEX; gaming/lottery jurisdiction rules",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain functions; no KYC on-chain; user handles jurisdiction and tax; no public solicitation"
+  },
+  {
+   "risk": "Counterparty/admin: owner can change ticket price, reward, percent or pause/withdraw",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight reads live _ticket_price/_percent; execute atomically and promptly; current owner inactive; value already dust"
+  },
+  {
+   "risk": "Token behavior: native/token transfer quirks; topup via receive() and payout via transfer()",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork tests prove receive() and claim transfer() work on deployed bytecode; script sim validates; CL token not relied on"
+  },
+  {
+   "risk": "Time/lock/flashloan: no seed time gate, no cross-chain atomicity needed",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Rounds expired years ago; immediate atomic execution per chain; self-funded $3.08 << $500; flashloan unnecessary"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/CryptoLotteryAttacker.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/across_quotes.json",
+  "evidence/bridge_and_mempool_notes.md",
+  "evidence/broadcast_simulate_avalanche.log",
+  "evidence/broadcast_simulate_celo.log",
+  "evidence/broadcast_simulate_polygon.log",
+  "evidence/calculations.json",
+  "evidence/calculations.py",
+  "evidence/dexscreener_cl_token.json",
+  "evidence/duplicate_check.txt",
+  "evidence/fork_test_fresh_pins.log",
+  "evidence/lender_liquidity_reads.txt",
+  "evidence/lottery_chain_scan.json",
+  "evidence/lottery_fresh_state.json",
+  "evidence/lottery_lastround_fresh.json",
+  "evidence/prices_coingecko.json",
+  "evidence/source_compile_match.txt",
+  "verdict.json"
+ ]
+}

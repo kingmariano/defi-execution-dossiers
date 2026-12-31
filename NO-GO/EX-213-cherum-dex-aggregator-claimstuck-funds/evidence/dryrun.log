@@ -1,0 +1,27 @@
+PREFLIGHT chain=137 block=99627003 step=open fanout=0x925A2EdA850f786fc40BEF6AFb42c2B36631d391 owner=0x3271Bd563cD39cAa67EC8944f2Dc7e67a81543B0 paused=false maxBatchLegs=12 relayerEnabled=false
+PREFLIGHT usdc_stray=30000 refundReserved=106660048 allowedTargetRelay=true allowedSelector_f9e4bab4=true bridgeKilled=false relayCodeBytes=7746
+PREFLIGHT fanout_runtime_hash=0x8710a9ec90bb352dd0bb259b3ea56de9762ccfe943d9bf5dcbc6262c2650120c
+WARNING (NO-GO): EX-213 gross is 30,000 raw USDC = $0.03. Local net after ~$0.0068 gas is ~$0.0232;
+max local exit-to-POL net ~$0.0209; ETH-treasury repatriation is uneconomic (Across AMOUNT_TOO_LOW
+at 0.03 USDC; 1 USDC quote fee 29,835 raw; min ~0.50 USDC), so treasury net = $0.00.
+Sequential two-phase path: STEP=open now, wait > 1 hour past the stored deadline, then STEP=claim.
+DRY-RUN (no signing, no broadcast): running fork simulation at pinned Polygon block 99625185.
+Compiling 21 files with Solc 0.8.35
+Solc 0.8.35 finished in 4.08s
+Compiler run successful!
+
+Ran 1 test for test/Ex213Fork.t.sol:Ex213ForkTest
+[PASS] test_EX213_Polygon_claimStuckFunds() (gas: 811282)
+Logs:
+  fork block 99625185
+  attacker 0xd696Dc0B15a96AA0C8d301d050F39548Eb93aC99
+  stray USDC 30000
+  refundReserved 106660048
+  open callGas 303455
+  claim callGas 69055
+  attacker final USDC 60000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 246.88ms (246.63ms CPU time)
+
+Ran 1 test suite in 249.32ms (246.88ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+DRY-RUN complete: no transaction signed or broadcast.

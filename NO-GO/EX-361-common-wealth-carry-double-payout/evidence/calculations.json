@@ -1,0 +1,59 @@
+{
+ "as_of": "2026-12-30T05:15:54Z",
+ "pinned_block": 77062031,
+ "live_state": {
+  "fund_usdc_balance_raw": 140030123129,
+  "fund_usdc_balance": 140030.123129,
+  "dossier_pin_fund_balance": 141217.693656,
+  "delta_since_dossier_usd": -1187.570527,
+  "holder_stake_amount_wlth": 69950.924,
+  "holder_stake_value_usdc": 456.849484,
+  "holder_stake_end_ts": 1795678805,
+  "block_timestamp": 1798602781,
+  "stake_ended": true,
+  "holder_nft_value_usdc": 1012.0,
+  "holder_avail_before_usdc": 1262.376219,
+  "holder_user_next_payout": 6,
+  "global_next_payout_unlock": 8,
+  "discount_before_bps": 633,
+  "discount_after_unstake_bps": 1995,
+  "avail_after_unstake_usdc": 1461.53716,
+  "extra_holder_payout_usdc": 199.160941,
+  "carryCollected_4_7": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "payoutInvestorCount_4_7": [
+   281,
+   281,
+   281,
+   281
+  ]
+ },
+ "exploit_economics": {
+  "extra_paid_usdc": 199.160941,
+  "new_capital_for_holder": 0,
+  "gas_tx_estimate_usd": 0.005,
+  "holder_net_if_controls_account_usd": 199.155941,
+  "unprivileged_attacker_realizable_usd": 0,
+  "reason": "unstake and withdraw use msg.sender; only account with stake + past payout entitlement (0xA6e5... or another existing qualifying investor) can call; no permissionless acquisition of historical investment checkpoint/account stake"
+ },
+ "flashloan": {
+  "atomic": false,
+  "provider": "none",
+  "fee_usd": 0,
+  "reason": "no borrowed asset can create past-block accountValueHistory or an account-bound ended stake; WLTH stake min duration 6 months >24h; holder path needs zero capital (gas only)"
+ },
+ "min_capital_usd": 0.01,
+ "exit": {
+  "asset": "USDC",
+  "route": "direct USDC transfer from fund; canonical Base USDC; no DEX slippage; if ETH desired swap USDC/WETH on Base then canonical bridge"
+ },
+ "verdict_checks": {
+  "permissionless_attacker_profit_usd": 0,
+  "below_5": true,
+  "holder_only": true
+ }
+}

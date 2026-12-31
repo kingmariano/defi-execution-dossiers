@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-435",
+  "protocol": "xApp",
+  "chain": "CrossFi",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4.030293,
+  "min_capital_usd": 6.86,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": false,
+  "blockers": [
+    "CrossFi Mainnet is halted: fresh Tendermint/LCD latest height 10,748,935 at block time 2026-09-15T22:00:11.471677161Z unchanged for 106.1 days (2026-12-31 check), catching_up=false; rpc.mainnet.ms HTTP 525, xfiscan.com 403, thirdweb -32603, official bridge hosts 521. No tx can be included; realizable value now is $0 (live=false).",
+    "Max gross extraction 145.502950933771649672 XFI (T=2,357,113,441,022 LP raw; residual 13,431,966 wei) is below the $5 floor: external spot mark $0.672159 at $0.00461955/XFI; best USDC-realizable xSwap exit at pinned reserves $4.030293 (direct $3.971877, two-hop WXFI->XUSD->USDC $4.001493); even WETH/WXFI mark at ETH $1603.67 upper bound is $4.416662 before bridge cost.",
+    "One-shot finite reward pool, no loop/stream: periodFinish=1753784611 < timestamp 1789509611, rewardPerToken()==rewardPerTokenStored (dt=0), reward never accrues; residual 13,431,966 wei < one LP-unit step RPT/1e18=61,729,294 wei and T+1 would exceed contract balance so getReward reverts; splitting T cannot beat floor(T*RPT/1e18); cumulative never reaches $5.",
+    "No economic exit/repatriation: official CrossFi bridge dead (521), DLN supported-chains API omits CrossFi, IBC empty; CEX/live bridge quote unverified and fixed fees likely >$4 exit; max net to ETH treasury $0. Dossier's $0.6718 spot mark ignores exit liquidity and its '<$0.001 gas' is understated (500 gwei, 1.5M gas = 0.75 XFI = $0.003465), though still negligible.",
+    "Flashloan unnecessary/not helpful: on-chain min capital $6.86 (USDC 6.851132 + round-trip loss $0.01995 + gas $0.003465 + 1 XFI buffer $0.00462) << $500; xSwap flash-swap fee ~$0.0156-$0.0206 exists in principle but no lender/market can fix the chain halt or sub-$5 exit. Owner can pause stake (currently unpaused) and there is no private mempool."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

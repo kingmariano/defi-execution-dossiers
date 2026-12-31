@@ -1,0 +1,115 @@
+{
+ "ex_id": "EX-92",
+ "pinned_block_primary": 55810915,
+ "pinned_hash": "0x0c2cdc8038ac23c1791dbd8a3128438a9133ea9a4553fec0f8890790c5709c7f",
+ "prices": {
+  "iotx_usd": 0.0027020801599999997,
+  "zm_defillama_usd": 0.0007831530328701597,
+  "eth_usd": 1530.02589245,
+  "timestamp": 1798144465
+ },
+ "claim_state": {
+  "lottery_zm_balance_wei": "17670029868639837598721",
+  "lottery_zm_balance": 17670.02986863984,
+  "unclaimed_winning_tickets": 119,
+  "unclaimed_owners": 39,
+  "all_owners_eoa": true,
+  "total_unclaimed_reward_zm": 6514.29945247875,
+  "ticket527_reward_zm": 440.7083333315705,
+  "ticket527_kmax": 40,
+  "ticket527_max_zm": 17628.33333326282,
+  "max_single_owner_extract_zm": 17669.377425947303,
+  "max_single_owner": "0x6fe8863a453c2153b7f5f62b4a1b98311a8905fb"
+ },
+ "dossier_claims_vs_live": {
+  "dossier_zm_price_usd": 0.0015635467365157979,
+  "live_zm_price_usd": 0.0007831530328701597,
+  "ratio_dossier_over_live": 1.9964766410794466,
+  "dossier_gas_iotx": 0.000851,
+  "live_gas_iotx_k40": 0.851084,
+  "note": "dossier mislabeled 0.851084 IOTX as 0.000851 IOTX; its USD estimate ~$0.0022 matched 0.851 IOTX at $0.00258",
+  "dossier_max_gross_usd": 27.56272305343574,
+  "live_max_nominal_usd": 13.837826520058165,
+  "live_ticket527_nominal_usd": 13.80568271439091
+ },
+ "dex_exit": {
+  "pair": "0x3396d2ec0dd33e6a86bd201208aec8415b0b2991",
+  "pair_type": "ZM/WIOTX ZoomSwap V2 0.30% fee",
+  "reserves": {
+   "WIOTX": 608150.1093501934,
+   "ZM": 2091028.6111941233
+  },
+  "implied_fee_bps": 30,
+  "quotes": {
+   "max_all_zm": {
+    "zm_in": 17670.02986863984,
+    "wiotx_out": 5080.888105461084,
+    "usd_value": 13.72896694494638
+   },
+   "ticket527_k40": {
+    "zm_in": 17628.33333326282,
+    "wiotx_out": 5068.998505176104,
+    "usd_value": 13.696840291906007
+   },
+   "max_owner_0x6fe8": {
+    "zm_in": 17669.377425947303,
+    "wiotx_out": 5080.70206764732,
+    "usd_value": 13.7284642558608
+   }
+  },
+  "note": "Single WIOTX pair used; 19 ZM pairs exist but ~30 BUSD-bsc/ZM pool pricing feed inconsistent ($2.43 DefiLlama vs ~$1 implied by mimo TVL); direct WIOTX exit is conservative observable exit."
+ },
+ "gas": {
+  "estimate_gas_k40": 851084,
+  "gas_price_wei": 1000000000000,
+  "cost_iotx": 0.851084,
+  "cost_usd": 0.00229969719089344,
+  "top_owner_gas_est_note": "approx linear from k40 for array length ~349; exact not estimated",
+  "top_owner_gas_est_iotx": 7.340084,
+  "top_owner_gas_est_usd": 0.019833495349133437
+ },
+ "bridge": {
+  "route_iotex_to_eth": "Sell ZM->WIOTX (pair 0x3396... 0.30%), unwrap WIOTX->IOTX, bridge via ioTube IoTeX->Ethereum (CIOTX/ETH) or CEX.",
+  "conservative_fee_500_IOTX": {
+   "iotx": 500,
+   "usd": 1.3510400799999998,
+   "source": "ioTube historical fee schedule / 2023 community docs; current dynamic fee UNVERIFIED"
+  },
+  "alternative_0.1pct_whitepaper": {
+   "fee_usd": 0.01372896694494638,
+   "source": "IoTeX 2025 whitepaper flat 0.1% service charge"
+  },
+  "dest_eth_gas_422525_at_basefee": {
+   "eth": 0.0001045165124331,
+   "usd": 0.15991297021121534,
+   "base_fee_gwei": 0.247361724
+  },
+  "time": "~2-5 minutes after source finality; reported Feb 2026 ioTube Ethereum-side exploit",
+  "eth_to_iotex": "Ethereum Uniswap CIOTX 0x9F90B457... -> ioTube -> IoTeX WIOTX -> unwrap IOTX; or CEX IOTX withdrawal to IoTeX; gas-token acquisition needed for fresh wallet; dynamic fee/min UNVERIFIED"
+ },
+ "net_values_usd": {
+  "max_exit_gross_usd": 13.7284642558608,
+  "max_owner_gas_est_usd": 0.019833495349133437,
+  "max_net_500iotx_fee_usd": 12.197677710300452,
+  "max_net_0.1pct_fee_usd": 13.534989326044592,
+  "ticket527_exit_gross_usd": 13.696840291906007,
+  "ticket527_net_500iotx_fee_usd": 12.183587544503897,
+  "nominal_max_zm_usd": 13.837826520058165
+ },
+ "min_capital": {
+  "onchain_gas_only_iotx": 0.851084,
+  "onchain_gas_only_usd": 0.00229969719089344,
+  "note": "Ticket ownership is not acquirable permissionlessly; if obtained, min on-chain capital is gas only; ETH->IoTeX funding overhead adds fixed bridge/CEX cost."
+ },
+ "access_gate": {
+  "owners_total": 39,
+  "owners_eoa": 39,
+  "contracts": 0,
+  "ticket_getApproved_nonzero": 0,
+  "buy_from_funded_admin": "reverted",
+  "multiBuy_from_funded_admin": "reverted",
+  "multiClaim_from_random": "execution reverted: not from owner",
+  "claimReward_from_random": "execution reverted: not from owner",
+  "conclusion": "No permissionless acquisition: buy/multiBuy reverts at issue 113 drawed=1; no approvals on 119 winning tickets; all owners EOAs; only current owner can call."
+ }
+}

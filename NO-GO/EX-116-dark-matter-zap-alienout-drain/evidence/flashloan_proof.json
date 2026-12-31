@@ -1,0 +1,17 @@
+{
+ "required_asset": "none (principal zero)",
+ "atomic_flashloan_of_required_asset": {
+  "tested": "no token loan needed; alienOut(amount=0) uses only attacker-created FakeLP/FakeRouter",
+  "provider_checks": {
+   "AaveV3Pool_canonical_0x87870B...": "no code on Fantom at pin (code_size=0)",
+   "UniswapV3Factory_canonical_0x1F9843...": "no code at pin (code_size=0)",
+   "BalancerV2Vault_canonical_0xBA1222...": "1,456-byte code but getProtocolFeesCollector() returns 0x (no usable flashloan interface verified)"
+  },
+  "feasible_flash_source_if_desired": "SpookySwap V2 pairs: DMD/WFTM 0x14? no 0xF10f... holds 3,696.044976 WFTM; WETH/WFTM 0xf070... holds 239,856.571 WFTM (token0). Pair flash swaps exist but no principal is needed and native gas cannot be borrowed to pay its own tx."
+ },
+ "acquisition_only_flashloan": "not applicable: no token/position acquisition before exploit; attacker only deploys tiny FakeLP/FakeRouter contracts (~gas only)",
+ "lp_receipt_pt_flashloan": "not applicable: exploit needs no LP/receipt/PT token; fake LP is attacker-deployed",
+ "flashloan_plus_collateralized_loop": "not applicable: no collateral/borrow/loop; single atomic call drains existing custody",
+ "cross_chain_non_atomic": "not applicable: exploit is single-transaction atomic on Fantom; only cross-chain need is funding/repatriation of $0.048 which is uneconomic",
+ "verdict": "unnecessary (zero token principal; gas only 0.001622 FTM = $0.0000299); flashloan_fee_usd=0"
+}

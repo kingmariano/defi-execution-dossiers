@@ -1,0 +1,60 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 652.00ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/BoxaFresh.t.sol:113:26:
+    |
+113 |             (uint256 p1, uint256 b1) = pending(pids[i]);
+    |                          ^^^^^^^^^^
+
+
+Ran 3 tests for test/BoxaFresh.t.sol:BoxaFreshTest
+[PASS] testFork_fresh_three_pools_and_gas() (gas: 2090374)
+Logs:
+  pending_before: 4410000000000000
+  buyback_before: 8064000000000000
+  pending_after: 0
+  claim_received: 4410000449999999
+  net_after_buy: 4409900449999999
+  gas_used_two_tx_equiv: 377298
+  pending_before: 178200000000000
+  buyback_before: 0
+  pending_after: 0
+  claim_received: 178199999999999
+  net_after_buy: 178099999999999
+  gas_used_two_tx_equiv: 369345
+  pending_before: 22275000000000
+  buyback_before: 0
+  pending_after: 0
+  claim_received: 22274999999999
+  net_after_buy: 22174999999999
+  gas_used_two_tx_equiv: 369345
+  total_pending_before: 4610475000000000
+  total_spent: 300000000000
+  total_received: 4610475449999997
+  net_profit_wei_before_gas: 4610175449999997
+
+[FAIL: custom error 0x969bf728] testFork_negative_controls() (block: 33384421) (gas: 1637419)
+Logs:
+  claim_only_success: 0
+  claim_only_attacker_balance: 0
+  claim_only_net_delta: 0
+  buy_claim_no_release_success: 1
+  buy_claim_no_release_net_delta: 22274999999999
+  buy_claim_no_release_pending_after: 0
+  inside_unlock_call_success: 0
+
+[FAIL: custom error 0x969bf728] testFork_single_tx_attackOneTx() (block: 33384421) (gas: 1102084)
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 12.40s (23.36s CPU time)
+
+Ran 1 test suite in 12.40s (12.40s CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/BoxaFresh.t.sol:BoxaFreshTest
+[FAIL: custom error 0x969bf728] testFork_negative_controls() (block: 33384421) (gas: 1637419)
+[FAIL: custom error 0x969bf728] testFork_single_tx_attackOneTx() (block: 33384421) (gas: 1102084)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

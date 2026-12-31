@@ -1,0 +1,150 @@
+{
+ "ex_id": "EX-292",
+ "protocol": "StrategyX Finance (StayZap)",
+ "chain": "Fantom Opera (chain id 250)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 124560387,
+ "state_checked_at": "2026-12-30T01:28:31Z",
+ "min_capital_usd": 1e-05,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary (no principal; gas-only ~0.000461 FTM = $0.00001 at pinned 1.025007 gwei; no flashloan fee)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0683,
+ "max_profit_usd": 0.0683,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "UNVERIFIED/no active route: LiFi chains (64) excludes 250; Relay chains (59) excludes 250; Across available-routes excludes 250; deBridge supported-chains excludes 250; Binance FTMUSDT status BREAK. Gas-token funding for a fresh wallet unverified; if wallet already holds FTM gas is 0.000461 FTM (~$0.00001).",
+ "bridge_route_chain_to_eth": "UNVERIFIED/no active route: same providers exclude chain 250; profit is multichain-bridged Fantom USDC 0x04068DA6... (CoinGecko $0.04326, GeckoTerminal $0.06763, DefiLlama $0) with no verified bridge/redemption to ETH; fixed bridge/CEX fees exceed ~$0.068 gross.",
+ "private_mempool": "Fantom Opera (chain 250): no private mempool/MEV relay found (no confirmed Flashbots Protect/MEV Blocker/bloXroute support); txs gossip publicly. Mitigation: single atomic helper-contract tx submitted via own/trusted validator RPC; copycat risk high once visible; worst-case loss gas-only.",
+ "siblings": [
+  {
+   "target": "StayZap v4 current",
+   "chain": "Fantom",
+   "address": "0x6D44b4391a814b1F7cB285667e6a2DEba6c4a66d / impl 0x7ca9a3bD5bEFEC115B10C3CF18Cd4afF53683fb3",
+   "tvl_or_liquidity": "owner 794.807M STAY; pair 1.564312 USDC; dust 0.012145 USDC + 0.005814 BOO",
+   "estimated_extractable_usd": 0.0683,
+   "status": "LIVE bug; one-shot; NO-GO <$5",
+   "evidence": "evidence/live_state_fantom.json; evidence/fork_fresh_pin.log"
+  },
+  {
+   "target": "StayZap v1/v2/v3 proxies",
+   "chain": "Fantom",
+   "address": "0x1ddb..., 0x28e1..., 0x528b...",
+   "tvl_or_liquidity": "0 balances; 0 allowances",
+   "estimated_extractable_usd": 0,
+   "status": "empty/no allowance",
+   "evidence": "evidence/live_state_fantom.json"
+  },
+  {
+   "target": "Owner other approved tokens/LPs",
+   "chain": "Fantom",
+   "address": "WFTM,fUSDT,USDC,BOO,DAI,TOMB; LP_STAY 0x1ee8...; LP13 0xec71...; LP15 0x5965...",
+   "tvl_or_liquidity": "owner and StayZap balances all 0",
+   "estimated_extractable_usd": 0,
+   "status": "no value",
+   "evidence": "evidence/all_approvals_to_stayzap.json; live_state_fantom.json"
+  },
+  {
+   "target": "Second approver 0x9651406C...",
+   "chain": "Fantom",
+   "address": "0x9651406C462Ab29B15AfC3BFDA75E8d0Bb644AF8",
+   "tvl_or_liquidity": "STAY max allowance to StayZap; STAY balance 0",
+   "estimated_extractable_usd": 0,
+   "status": "no value",
+   "evidence": "evidence/fork_fresh_pin.log; live_state_fantom.json"
+  },
+  {
+   "target": "DAO/vesting locks/old tokens",
+   "chain": "Fantom",
+   "address": "0x3F3b...2dFb; 0x97c4/0x79ce/0x403e; 0x84f4/0x0ae0",
+   "tvl_or_liquidity": "118.08M/80.3M STAY locked; old tokens no pair",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged path; no exit",
+   "evidence": "evidence/prices_liquidity_raw.json; live_state_fantom.json"
+  }
+ ],
+ "blockers": [
+  "Profit < $5 (decisive): live realizable gross $0.06831 (net $0.06830 after gas) because Fantom USDC 0x04068... is multichain-bridged and depegged (CoinGecko $0.04325744; GeckoTerminal $0.06763; DefiLlama $0); even at face-value $1/USDC the one-shot gross is only $1.579 < $5.",
+  "One-shot / no loop: sole STAY/USDC pair reserve 1,564,312 raw USDC caps extraction; second call gets ~0; no epoch/time stream; owner STAY fully consumed first call.",
+  "Cross-chain funding/repatriation unverified or uneconomic (decisive): LiFi(64 chains), Relay(59), Across(954 routes), deBridge(18) all exclude chain 250; Binance FTMUSDT status BREAK; multichain USDC has no verified redemption/bridge to ETH; fixed costs exceed gross.",
+  "Ordering/front-running: public Fantom gossip and permissionless aggregate; copycat can take the sweep first; no private mempool.",
+  "What flips verdict: verified low-fee ETH<->Fantom route AND a deep STAY exit market returning >=$5 net, or multichain USDC regains $1 parity plus >$5 exit liquidity, or new holders with >=$5 approved balances (only owner and zero-balance 0x965... at pin)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: proxy upgrade/allowance revocation/state change makes aggregate or transferFrom revert",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight chain id, proxy+impl codehash, EIP-1967 slot, owner, allowance>=balance, dust>0, pair order/reserves; abort on mismatch"
+  },
+  {
+   "risk": "Market/exit: sole STAY/USDC pair has 1.56 USDC; multichain USDC depegged; slippage drains reserve",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Exact live reserve math; one-shot swap; value at $0.043-$0.068; accepted NO-GO"
+  },
+  {
+   "risk": "Execution: Fantom gas/RPC failure or partial EOA sequence",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Single atomic helper tx or simulate at fresh pin; gas-only loss ~$0.00001; check chain id"
+  },
+  {
+   "risk": "MEV/front-running: public gossip; permissionless aggregate visible to copycats",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Own/trusted validator RPC; single tx; abort if pair drained; low absolute value"
+  },
+  {
+   "risk": "Bridge: no verified ETH<->Fantom route; Binance FTMUSDT BREAK; no USDC redemption",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not fund from ETH treasury; gas-only if FTM already held; treat as UNVERIFIED/no-go"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting live protocol; jurisdiction/sanctions/disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized research, permitted jurisdiction, coordinate disclosure; value <$5"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA/ProxyAdmin can revoke/upgrade; no admin dependency in path",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight bytecode/slot/allowance each run; execute immediately"
+  },
+  {
+   "risk": "Token behavior: non-standard ERC20/transfer fee/blacklist could reduce output or revert",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verified standard tokens/decimals; fork test asserts balances and swap output"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/FreshPin.t.sol",
+  "evidence/StayZap_impl_source.sol",
+  "evidence/all_approvals_to_stayzap.json",
+  "evidence/block_fantom_raw.json",
+  "evidence/bridge_routes_fantom.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_pin.log",
+  "evidence/live_state_fantom.json",
+  "evidence/prices_liquidity_raw.json",
+  "verdict.json"
+ ]
+}

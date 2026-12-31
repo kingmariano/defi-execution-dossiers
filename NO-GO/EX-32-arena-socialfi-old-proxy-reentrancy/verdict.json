@@ -1,0 +1,178 @@
+{
+  "ex_id": "EX-32",
+  "protocol": "Arena SocialFi (StarsArena legacy proxy)",
+  "chain": "Avalanche C-Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 103755248,
+  "state_checked_at": "2026-12-22T00:25:48Z",
+  "min_capital_usd": 1.14,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not needed (capital dust ~0.17 AVAX; no flashloan)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 4.1,
+  "max_profit_usd": 4.15,
+  "maturity_days": 0,
+  "maturity_date": "n/a (atomic; no lock)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Avalanche native AVAX via LI.FI: 0.0008 ETH ($1.1883) -> 0.20420074 AVAX ($1.1660) via LayerSwap 17s, fees $0.02219 + source gas $0.0637; or 0.0007 ETH ($1.0398) -> 0.17352274 AVAX via MayanFastMCTP 35s, fees $0.0445 + gas $0.0997; fallback canonical Avalanche Bridge (Core) ETH/WETH->WETH.e 0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB, 0.025% min $3, 96 ETH confirmations ~20 min, no AVAX gas below $75; or CEX AVAX withdrawal (fee/time UNVERIFIED).",
+  "bridge_route_chain_to_eth": "AVAX->ETH via LI.FI: 0.760706155952824776 AVAX ($4.3436) -> 0.00283529 ETH ($4.2116) via LayerSwap 25s, fees $0.130088 + source gas $0.0224; or 0.930706155952824776 AVAX -> 0.00351962 ETH ($5.2281) via Near Intents 44s, fees $0.0716 + gas $0.0224; fallback canonical Avalanche Bridge WETH.e/ETH out 0.1% min $12, ~20 min + destination gas; CEX fallback (fee/time UNVERIFIED).",
+  "private_mempool": "No canonical private mempool/builder/Flashbots-Protect RPC on Avalanche C-Chain; AvalancheGo gossips C-Chain tx in public push/pull mempool. Single-tx ArenaRunner deployment bundles child deployment+attack (no deploy->call gap) and makes all-or-nothing tx, but public-mempool copycat/frontrun risk remains HIGH; use own/local AvalancheGo RPC or verified private relay if available; no guaranteed private route.",
+  "siblings": [
+    {
+      "target": "EX-32 legacy proxy 0x7aac...",
+      "chain": "Avalanche 43114",
+      "address": "0x7aacf52EA985a98220D395DD162194521704bd82",
+      "tvl_or_stake": "0.81 AVAX (contract balance; impl 0xef2e)",
+      "estimated_extractable_usd": 4.34,
+      "status": "live exploitable; measured net 0.760706155952824776 AVAX on Avalanche ($4.34135); all-in ETH net $4.07-$4.15; one-shot",
+      "evidence": "evidence/live_state.json; evidence/anvil_fork_receipt.json; evidence/fork_grid_optimized.log"
+    },
+    {
+      "target": "Legacy proxy 0xa481",
+      "chain": "Avalanche",
+      "address": "0xa481b139a1a654ca19d2074f174f17d7534e8cec",
+      "tvl_or_stake": "0.01277 AVAX (impl 0x44c3 has weight setter selector)",
+      "estimated_extractable_usd": 0,
+      "status": "buySharesWithReferrer and buyShares revert Ownable: caller is not the owner for non-owner; not exploitable",
+      "evidence": "evidence/fork_sibling_a481.log; evidence/implementation_selectors.txt"
+    },
+    {
+      "target": "Legacy proxy 0x1b59 / 0x8b9d",
+      "chain": "Avalanche",
+      "address": "0x1b59355e4a9dd923a29f09cff74908f706b7e336",
+      "tvl_or_stake": "0.48728 AVAX (impl 0xd97a)",
+      "estimated_extractable_usd": 0,
+      "status": "no 0x5632b2e4 weight setter selector; fair curve; no unprivileged path",
+      "evidence": "evidence/implementation_selectors.txt"
+    },
+    {
+      "target": "Legacy proxy 0x1fe1",
+      "chain": "Avalanche",
+      "address": "0x1fe12f036a9c3bab5e85ac5d9f4a190f4c7abc3c",
+      "tvl_or_stake": "0.15625 AVAX (impl 0x7a74)",
+      "estimated_extractable_usd": 0,
+      "status": "no weight setter selector; fair curve; no unprivileged path",
+      "evidence": "evidence/implementation_selectors.txt"
+    },
+    {
+      "target": "Helpers 0x4cee / 0x9948",
+      "chain": "Avalanche",
+      "address": "0x4ceeaea5992ac3ef5d98ffd8e5463d92c29245df / 0x9948d9b918e49c7f2aae2d237dd8601dce6dda7f",
+      "tvl_or_stake": "0.265776 / 0.086016 AVAX",
+      "estimated_extractable_usd": 0,
+      "status": "decompiled withdrawMoney hardcodes owner/executor 0x66122c...; owner-only",
+      "evidence": "decompiled.sol wave-9 evidence"
+    },
+    {
+      "target": "Active main proxy",
+      "chain": "Avalanche",
+      "address": "0xC605C2cf66ee98eA925B1bb4FeA584b71C00cC4C",
+      "tvl_or_stake": "15,942.225 AVAX (impl 0x478e)",
+      "estimated_extractable_usd": 0,
+      "status": "fixed curve constants + nonReentrant; no weight setter selector; prior 1000-run fuzz no path (source/hash unchanged)",
+      "evidence": "evidence/implementation_selectors.txt; evidence/live_state.json"
+    },
+    {
+      "target": "Cross-chain siblings",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_or_stake": "0",
+      "estimated_extractable_usd": 0,
+      "status": "Avalanche-only StarsArena lineage; no cross-chain deployment found",
+      "evidence": "evidence/source_hashes_and_sibling_check.md"
+    }
+  ],
+  "blockers": [
+    "Profit below $5: absolute victim balance ceiling 0.81 AVAX = $4.62267 at $5.707 even with zero fees/gas; measured optimized on-chain net 0.760706155952824776 AVAX = $4.34135 after gas; all-in ETH round-trip net ~$4.07-$4.15; AVAX would need >$6.1728 to reach $5 gross.",
+    "One-shot no loop: victim drained to 173,149,993,200 wei; siblings not vulnerable (0x1b59/0x1fe1 no weight setter; 0xa481 buy owner-gated Ownable; helpers owner-only; active 0xC605 fixed constants+nonReentrant).",
+    "Threshold flip requires AVAX >$6.1728 or a new vulnerable sibling with >=~$0.38 additional extractable value; neither exists at pin 103755248 (AVAX $5.707).",
+    "Public Avalanche C-Chain mempool has no canonical private relay; any broadcast can be copied/front-run by a searcher (single-tx runner removes deploy->call gap only)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: victim upgraded/paused/impl changed before tx",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight checks EIP-1967 impl 0xef2e..., victim balance >=0.81 AVAX, code exists; abort on change [Residual: M]"
+    },
+    {
+      "risk": "Smart contract: optimized weight math/reentrancy reverts or victim already drained",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fixed W=1624337000 from fork grid; preflight balance; dry-run simulation; exact_165 tested [Residual: L]"
+    },
+    {
+      "risk": "Market: AVAX price falls or fails to exceed $6.17 threshold",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Already priced at $5.707; proceeds native AVAX; bridge immediately; verdict NO-GO regardless [Residual: M]"
+    },
+    {
+      "risk": "Execution: gas spike, wrong chain/RPC, nonce/key error",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "chain-id 43114, gas price cap/maxFee, env-only key, dry-run default, preflight [Residual: L]"
+    },
+    {
+      "risk": "MEV/front-run: public mempool copycat drains 0.81 AVAX or races our tx",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Single-tx ArenaRunner constructor; own/local AvalancheGo RPC or verified private relay; immediate check of victim balance; no canonical private mempool on C-Chain [Residual: H]"
+    },
+    {
+      "risk": "Bridge: LI.FI solver/path failure or slippage; canonical bridge $3 in/$12 out minimum erases profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use min-size LI.FI quote, slippage 0.5%; avoid canonical bridge for ~$1-$5; fallback CEX/other bridge; keep capital small [Residual: M]"
+    },
+    {
+      "risk": "Bridge/counterparty: canonical Avalanche Bridge wardens (3-of-4) or LI.FI solver counterparty",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small amount, short duration; split path; fallback CEX; verify quote; no custody of large funds [Residual: L]"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML fallback; token characterization",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "On-chain DEX/LI.FI path; small size; no securities offering; CEX fallback requires user KYC [Residual: L]"
+    },
+    {
+      "risk": "Counterparty/admin: proxy admin 0x87a6... or owner 0xA2a9... upgrades victim; helper key compromise",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Check impl slot each run; one-shot tiny profit; do not pre-fund contract [Residual: M]"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/create_bytecode.hex",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ArenaExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/anvil_fork_receipt.json",
+    "evidence/anvil_fork_receipt_raw.json",
+    "evidence/anvil_fork_summary.txt",
+    "evidence/broadcast_dryrun_anvil.log",
+    "evidence/broadcast_dryrun_anvil_tail.log",
+    "evidence/calculations.md",
+    "evidence/fork_baseline.log",
+    "evidence/fork_commands_and_results.md",
+    "evidence/fork_grid_optimized.log",
+    "evidence/fork_sibling_a481.log",
+    "evidence/implementation_selectors.txt",
+    "evidence/live_state.json",
+    "evidence/post_pin_recheck.txt",
+    "evidence/prices_and_quotes.json",
+    "evidence/source_hashes_and_sibling_check.md",
+    "verdict.json"
+  ]
+}

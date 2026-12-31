@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-434",
+  "protocol": "Tokamak Network Staking",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 28.68,
+  "max_profit_usd": 31.8,
+  "min_capital_usd": 101.52,
+  "loops": 28,
+  "maturity_days": 12.92,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Material caveat (not verdict-blocking): exit is CEX-only (no Ethereum DEX pools for TON); TON ERC-20 withdrawal fee/minimum and KYC/venue availability at XT.COM ($18.5k/24h USDT market) / Upbit KRW ($52.3k/24h) are UNVERIFIED without an account; if unavailable, verdict flips to NO-GO.",
+    "Maturity gate: 93,046-block withdrawal delay (~12.923 days at 12s blocks); requestWithdrawal burns coinage, cannot shorten or transfer; maturity from pin 2026-12-31T00:18:11Z is 2027-01-12T22:27:23Z.",
+    "Competition/MEV: U has been uncommitted since block 25,909,662; if attack sent to public mempool a searcher can front-run with updateSeigniorage or larger deposit; use Flashbots Protect/MEV Blocker private submission.",
+    "Price exposure: ~$482 principal held as TON for 12.9 days; live TON price $0.1929-$0.1945, no on-chain DEX hedge/market; CEX price could move before exit.",
+    "Gas sensitivity: modeled $3.95 at 1 gwei (live basefee 0.229 gwei -> $0.90-1.19); at >5 gwei gas rises ~$15 but expected net $28.68 remains positive."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

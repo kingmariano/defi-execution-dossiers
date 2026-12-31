@@ -1,0 +1,15 @@
+{
+ "treasury_chain": "Ethereum mainnet (chain id 1)",
+ "eth_to_target_chain": "NONE REQUIRED \u2014 target chain is Ethereum mainnet itself. Fund attacker EOA with native ETH from treasury wallet on mainnet; gas token is ETH (no bridge, no L1 data fee beyond mainnet gas).",
+ "target_chain_to_eth": "NONE REQUIRED \u2014 all proceeds realized as native ETH on Ethereum mainnet via Uniswap V2 router swapExactTokensForETH (CHI->WETH->ETH) and removeLiquidityETH; no bridge. If WETH dust retained, unwrap via WETH.withdraw.",
+ "minimum_amount": "No bridge minimum. Operational minimum: phase1 capital 0.02584185 ETH (~$39.70) + gas ~0.000795 ETH (~$1.22) = 0.026637 ETH (~$40.92); phase2 gas ~est. included in total 7.90M test gas.",
+ "time": "phase1 immediate; phase2 only after LockingManager epoch 747 starts 2026-12-24T22:20:02Z (wait 2h26m39s at pin; <=24h to next daily boundary); phase2 immediate after boundary.",
+ "failure_modes": [
+  "epoch boundary missed in phase1 -> wait next daily boundary (~24h max)",
+  "base fee spike raises gas; breakeven base fee 0.2904 gwei at pin",
+  "owner/upgrade/pause kills StakingManager/LockingManager (Safe admin 3/8, ProxyAdmin owner)",
+  "CHI/WETH liquidity changes/removal reduces sale proceeds"
+ ],
+ "fallback": "None needed for cross-chain; profit is native ETH mainnet. If pool liquidity changes, do not execute (max gross already < $5).",
+ "repatriation_net": "0 bridge cost; swap fee 0.3% + price impact already included in V2 formula; net after gas $2.30 at pin."
+}

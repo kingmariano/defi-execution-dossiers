@@ -1,0 +1,558 @@
+{
+ "pin": {
+  "block": 77071914,
+  "block_hex": "0x498062a",
+  "timestamp": 1798604758,
+  "hash": "0x039f3b597c65167052ffab4a6eef7fc5798d0d1176dfc9d6a0a7174e1c5506a4",
+  "baseFeePerGas": 5000000,
+  "gasLimit": 40000000,
+  "gasUsed": 2880697,
+  "gasPrice": 6000000,
+  "chainId": 8453
+ },
+ "eth_usd_chainlink": {
+  "answer": "154353136076",
+  "decimals": 8,
+  "usd": 1543.53136076,
+  "updated_at": 1798604526
+ },
+ "live_state": {
+  "vulnerable_impl": "0x39eFc394Bfd63391172B59a43A1C613a05de6EfB",
+  "impl_codehash": "0xd199a6d6d1680d3eb87ee66798095ae6a7120b2ba1a46a534ababf9c2691d9df",
+  "impl_code_bytes": 12175,
+  "clones_total": 472,
+  "clones_vulnerable_impl": 468,
+  "clones_unbricked": 449,
+  "clones_bricked_unitDecimals_max": 19,
+  "funded_unbricked_clones": 180,
+  "funded_all_including_bricked": 199,
+  "top_clone": "0x24e9FCf09B6Db5406b65208bfB446158bCebbB7d",
+  "top_clone_underlying_TF5": 1970935.0384399965,
+  "top_clone_totalSupply_stTF5": 3941869.722423955,
+  "lockDuration_s": 2592000,
+  "unitDecimals": 18,
+  "TF5_gda_pool": "0xe709B411c42BC9D8bb2A7D168216Cd3e72c53dFA",
+  "TF5_totalUnits": 5003941870,
+  "TF5_factory_valve_units": 5000000000,
+  "TF5_flowRate_per_s": 158.54895991184938,
+  "TF5_factory_reward_bal": 5063854.591437921,
+  "TF5_pool_reward_bal": 2724800.6694227965,
+  "vault_admin": "0x06F14CFaB34C2Dc83DA022987D9d8BA3b999A144",
+  "vault": "0xDa902C1F73160daDE69AB3c3355110442359EB70",
+  "LETS_alloc_total": 27000000000,
+  "LETS_alloc_claimed": 27000000000,
+  "LETS_alloc_available": 0,
+  "LETS_pool_flow_rate": 0,
+  "LETS_pool_units": 874764,
+  "vault_admin_LETS_balance": 0,
+  "vault_admin_WETH_balance": 0
+ },
+ "dossier_errors": [
+  {
+   "claim": "vuln_staked_values_corrected.json total spot value 1.93e-6 WETH ($0.0027) and TF5 top clone $0.00205",
+   "live_fact": "Actual TF5 top clone swap output 0.000195468992559262 WETH (~$0.3017); total 180 funded unbricked clone spot value using live Uniswap V3 sqrtPrice ~0.00075-0.00124 WETH (~$1.15-1.91). The corrected file used pool token balance ratio, ignoring Uniswap V3 slot0 sqrtPrice; wrong by ~133x.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "Reward flow 0.00979 WETH ($13.7) valve-gated / uneconomic",
+   "live_fact": "Reward tokens are TF5-like SuperTokens priced ~1e-10 WETH each; 3 pools each hold ~5B reward tokens and ~$13-46 WETH sell-side liquidity. Permissionless free-mint of 50% GDA units (300 calls/pool) unlocks ~$46 WETH max extraction over 20d; net all-in ~$43.5. Dossier used token reserve ratio ~7.4e-13 WETH/TF5 instead of live sqrtPrice 1.0019e-10.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "vault admin exploit currently zero-value",
+   "live_fact": "Confirmed live at fresh pin: 0x06F1 initialize() still callable, takeover succeeds on fork; LETS allocation fully claimed (27B/27B), amountAvailableToClaim=0, pool flow rate 0, GDA claimAll pays 0 LETS; LETS pool holds 27.028B LETS but not seizable via admin role. Zero current value confirmed.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "180 funded unbricked clones; 468 vulnerable impl clones; 449 unbricked; 19 bricked; 472 total",
+   "live_fact": "Matches live scan exactly: 472 code-bearing EIP-1167 clones; 468 to impl 0x39eFc; 449 unitDecimals=18; 19 unitDecimals=max; 180 unbricked funded; 199 all funded.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "Top clone TF5 balance 1,970,935.037927800878032653",
+   "live_fact": "Live balance 1,970,935.038439996479485890 (+0.000512 TF5 accrued since old pin)",
+   "live_pin": 77071914
+  }
+ ],
+ "economics": {
+  "plan_N300": {
+   "calls_per_pool": 300,
+   "total_calls": 900,
+   "units_per_call": {
+    "A": 16666667,
+    "B": 16679807,
+    "C": 16666667
+   },
+   "share_per_pool": "~50%",
+   "donation_weth_spent": 0.004855062873129256,
+   "donation_usd": 7.493941803136556,
+   "gas": {
+    "deploy": 653052,
+    "buys_transfers": 1649330,
+    "stake_900_calls": 220081184,
+    "claim_swap_max": 3010655,
+    "tx_base_est": 399000,
+    "total_gas_units": 225333221,
+    "gas_price_wei": 6000000,
+    "l2_gas_eth": 0.001351999326,
+    "l2_gas_usd": 2.086853359407383
+   },
+   "l1_data_fee_usd_est": 0.01,
+   "bridge_roundtrip_usd_est": 0.34,
+   "net_after_donation_curve_weth": {
+    "108h": 0.004295909555778438,
+    "114h": 0.004803268101089382,
+    "117h": 0.005056906847092576,
+    "120h": 0.00531051858108226,
+    "408h": 0.028001623270696992,
+    "420h": 0.028336975446550262,
+    "432h": 0.028672185398690753,
+    "444h": 0.02900725321757544,
+    "456h": 0.029342178993584607,
+    "468h": 0.029676962817021924,
+    "480h": 0.02979453794167866
+   },
+   "net_after_donation_120h_usd": 8.196951971799166,
+   "net_all_in_120h_usd": 5.760098612391783,
+   "net_after_donation_max_usd": 45.98880369233472,
+   "net_all_in_max_usd": 43.55195033292733,
+   "full_harvest_hours": 480,
+   "earliest_net_5_usd_hours": 114.7
+  },
+  "optimized_N100": {
+   "calls_per_pool": 100,
+   "total_calls": 300,
+   "units_per_call": {
+    "A": 50000001,
+    "B": 50039419,
+    "C": 50000001
+   },
+   "share_per_pool": "~50%",
+   "donation_weth_spent": 0.014995960723829634,
+   "gas_units_est": 78560000,
+   "gas_usd": 0.7275589422078336,
+   "bridge_usd_est": 0.36,
+   "net_after_donation_max_usd": 45.832275753746515,
+   "net_all_in_max_usd": 44.73471681153868,
+   "full_harvest_hours": 600
+  },
+  "exit_curves_weth": {
+   "A_0x3eb289": {
+    "5M": 0.000494207283054476,
+    "10M": 0.000988107171696028,
+    "20M": 0.001974985912213815,
+    "40M": 0.003945067251572669,
+    "60M": 0.005910262265044969,
+    "100M": 0.009270625363633312,
+    "150M+cap": 0.009270625363633312
+   },
+   "B_TF5": {
+    "5M": 0.000495785226165101,
+    "10M": 0.000991261584763744,
+    "20M": 0.001981288853065029,
+    "40M": 0.003957649650618287,
+    "60M": 0.005929100756134902,
+    "100M": 0.009857346889902195,
+    "150M+cap": 0.011805116904478425
+   },
+   "C_0x02aa": {
+    "5M": 0.000493894246935189,
+    "10M": 0.000987481391426128,
+    "20M": 0.001973735518097354,
+    "40M": 0.003942571117453797,
+    "60M": 0.005906525021968811,
+    "100M+cap": 0.008767346302298218
+   }
+  },
+  "flashloan_providers": {
+   "pin": {
+    "block": 77071914
+   },
+   "aave_aWETH_weth_balance_wei": 20981623604708681744169,
+   "balancer_vault_weth_balance_wei": 20977164630998647636,
+   "univ3_tf5_pool_weth_balance_wei": 11808116904478431,
+   "univ3_A_pool_weth_balance_wei": 29565625363633313,
+   "univ3_C_pool_weth_balance_wei": 8775136102298225,
+   "aave_premium_bps": 5,
+   "balancer_flash_fee_pct": 0,
+   "univ3_tf5_fee": 10000,
+   "univ3_A_fee": 10000,
+   "univ3_C_fee": 10000,
+   "notes": "live reads at pinned Base block; Aave aWETH/balance = WETH liquidity supplied; Balancer fee 0; Uniswap V3 pools flash fee = pool fee (1% for 10000, formula fee=amount*fee/(1e6-fee))"
+  },
+  "bridge_quotes": {
+   "eth_to_base_0.012": {
+    "amount_eth": 0.012,
+    "quote": {
+     "estimatedFillTimeSec": 2,
+     "capitalFeePct": "99500000000083",
+     "capitalFeeTotal": "1194000000000",
+     "relayGasFeePct": "158497832739000",
+     "relayGasFeeTotal": "1901973992868",
+     "relayFeePct": "257997832739083",
+     "relayFeeTotal": "3095973992868",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x394311A6Aaa0D8E3411D8b62DE4578D41322d1bD",
+     "exclusivityDeadline": 1798612179,
+     "spokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "destinationSpokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "totalRelayFee": {
+      "pct": "257997832739083",
+      "total": "3095973992868"
+     },
+     "relayerCapitalFee": {
+      "pct": "99500000000083",
+      "total": "1194000000000"
+     },
+     "relayerGasFee": {
+      "pct": "158497832739000",
+      "total": "1901973992868"
+     },
+     "lpFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "317220639643697",
+      "maxDeposit": "857015171703310564232",
+      "maxDepositInstant": "144210895204862930321",
+      "maxDepositShortDelay": "857015171703310564232",
+      "recommendedDepositInstant": "144210895204862930321"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "11996904026007132",
+     "inputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "outputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "id": "wc4d9-1798612170617-67faa448b080"
+    }
+   },
+   "eth_to_base_0.01": {
+    "amount_eth": 0.01,
+    "quote": {
+     "estimatedFillTimeSec": 2,
+     "capitalFeePct": "99583333333400",
+     "capitalFeeTotal": "995833333334",
+     "relayGasFeePct": "190725672941600",
+     "relayGasFeeTotal": "1907256729416",
+     "relayFeePct": "290309006275000",
+     "relayFeeTotal": "2903090062750",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x394311A6Aaa0D8E3411D8b62DE4578D41322d1bD",
+     "exclusivityDeadline": 1798612191,
+     "spokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "destinationSpokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "totalRelayFee": {
+      "pct": "290309006275000",
+      "total": "2903090062750"
+     },
+     "relayerCapitalFee": {
+      "pct": "99583333333400",
+      "total": "995833333334"
+     },
+     "relayerGasFee": {
+      "pct": "190725672941600",
+      "total": "1907256729416"
+     },
+     "lpFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "317220639643697",
+      "maxDeposit": "857015171703310564232",
+      "maxDepositInstant": "144210895204862930321",
+      "maxDepositShortDelay": "857015171703310564232",
+      "recommendedDepositInstant": "144210895204862930321"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "9997096909937250",
+     "inputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "outputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "id": "nd5nm-1798612170953-40ec75a8160e"
+    }
+   },
+   "base_to_eth_0.01": {
+    "amount_eth": 0.01,
+    "quote": {
+     "estimatedFillTimeSec": 6,
+     "capitalFeePct": "300500000000000",
+     "capitalFeeTotal": "3005000000000",
+     "relayGasFeePct": "24082764505556700",
+     "relayGasFeeTotal": "240827645055567",
+     "relayFeePct": "24534656005181055",
+     "relayFeeTotal": "245346560051810",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x0000000000000000000000000000000000000000",
+     "exclusivityDeadline": 0,
+     "spokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "destinationSpokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "totalRelayFee": {
+      "pct": "24534656005181055",
+      "total": "245346560051810"
+     },
+     "relayerCapitalFee": {
+      "pct": "300500000000000",
+      "total": "3005000000000"
+     },
+     "relayerGasFee": {
+      "pct": "24082764505556700",
+      "total": "240827645055567"
+     },
+     "lpFee": {
+      "pct": "151391499624355",
+      "total": "1513914996243"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "964469873009625",
+      "maxDeposit": "712804276498447633910",
+      "maxDepositInstant": "712804276498447633910",
+      "maxDepositShortDelay": "712804276498447633910",
+      "recommendedDepositInstant": "712804276498447633910"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "9754653439948190",
+     "inputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "outputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "id": "7jc8g-1798612171223-5839f42b6ab6"
+    }
+   },
+   "base_to_eth_0.02": {
+    "amount_eth": 0.02,
+    "quote": {
+     "estimatedFillTimeSec": 6,
+     "capitalFeePct": "301000000000000",
+     "capitalFeeTotal": "6020000000000",
+     "relayGasFeePct": "11157594229262950",
+     "relayGasFeeTotal": "223151884585259",
+     "relayFeePct": "11609985954177486",
+     "relayFeeTotal": "232199719083549",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x394311A6Aaa0D8E3411D8b62DE4578D41322d1bD",
+     "exclusivityDeadline": 12,
+     "spokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "destinationSpokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "totalRelayFee": {
+      "pct": "11609985954177486",
+      "total": "232199719083549"
+     },
+     "relayerCapitalFee": {
+      "pct": "301000000000000",
+      "total": "6020000000000"
+     },
+     "relayerGasFee": {
+      "pct": "11157594229262950",
+      "total": "223151884585259"
+     },
+     "lpFee": {
+      "pct": "151391724914536",
+      "total": "3027834498290"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "893683533315147",
+      "maxDeposit": "712804276498447633910",
+      "maxDepositInstant": "712804276498447633910",
+      "maxDepositShortDelay": "712804276498447633910",
+      "recommendedDepositInstant": "712804276498447633910"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "19767800280916451",
+     "inputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "outputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "id": "f98jz-1798612171405-c04cac9a6f51"
+    }
+   },
+   "base_to_eth_0.035": {
+    "amount_eth": 0.035,
+    "quote": {
+     "estimatedFillTimeSec": 6,
+     "capitalFeePct": "301749999999999",
+     "capitalFeeTotal": "10561249999999",
+     "relayGasFeePct": "6375768131007399",
+     "relayGasFeeTotal": "223151884585258",
+     "relayFeePct": "6828910193858845",
+     "relayFeeTotal": "239011856785057",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x394311A6Aaa0D8E3411D8b62DE4578D41322d1bD",
+     "exclusivityDeadline": 12,
+     "spokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "destinationSpokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "totalRelayFee": {
+      "pct": "6828910193858845",
+      "total": "239011856785057"
+     },
+     "relayerCapitalFee": {
+      "pct": "301749999999999",
+      "total": "10561249999999"
+     },
+     "relayerGasFee": {
+      "pct": "6375768131007399",
+      "total": "223151884585258"
+     },
+     "lpFee": {
+      "pct": "151392062851447",
+      "total": "5298722199800"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "893686217605682",
+      "maxDeposit": "712804276498447633910",
+      "maxDepositInstant": "712804276498447633910",
+      "maxDepositShortDelay": "712804276498447633910",
+      "recommendedDepositInstant": "712804276498447633910"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "34760988143214947",
+     "inputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "outputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "id": "5tvhg-1798612171642-b1b5360a9688"
+    }
+   },
+   "base_to_eth_0.04": {
+    "amount_eth": 0.04,
+    "quote": {
+     "estimatedFillTimeSec": 6,
+     "capitalFeePct": "302000000000000",
+     "capitalFeeTotal": "12080000000000",
+     "relayGasFeePct": "5578797114631475",
+     "relayGasFeeTotal": "223151884585259",
+     "relayFeePct": "6032189290128918",
+     "relayFeeTotal": "241287571605156",
+     "lpFeePct": "0",
+     "timestamp": "1798612007",
+     "isAmountTooLow": false,
+     "quoteBlock": "26741320",
+     "exclusiveRelayer": "0x394311A6Aaa0D8E3411D8b62DE4578D41322d1bD",
+     "exclusivityDeadline": 12,
+     "spokePoolAddress": "0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+     "destinationSpokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+     "totalRelayFee": {
+      "pct": "6032189290128918",
+      "total": "241287571605156"
+     },
+     "relayerCapitalFee": {
+      "pct": "302000000000000",
+      "total": "12080000000000"
+     },
+     "relayerGasFee": {
+      "pct": "5578797114631475",
+      "total": "223151884585259"
+     },
+     "lpFee": {
+      "pct": "151392175497443",
+      "total": "6055687019897"
+     },
+     "internalizedSwapFee": {
+      "pct": "0",
+      "total": "0"
+     },
+     "limits": {
+      "minDeposit": "893687112372782",
+      "maxDeposit": "712804276498447633910",
+      "maxDepositInstant": "712804276498447633910",
+      "maxDepositShortDelay": "712804276498447633910",
+      "recommendedDepositInstant": "712804276498447633910"
+     },
+     "fillDeadline": "1798619207",
+     "outputAmount": "39758712428394844",
+     "inputToken": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 8453
+     },
+     "outputToken": {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "symbol": "ETH",
+      "decimals": 18,
+      "chainId": 1
+     },
+     "id": "fnbpb-1798612171892-0b3844461733"
+    }
+   }
+  }
+ }
+}

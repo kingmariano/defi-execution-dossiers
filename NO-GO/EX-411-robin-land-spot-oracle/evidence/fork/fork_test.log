@@ -1,0 +1,346 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.44s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:220:14:
+    |
+220 |             (uint256 ethIn, uint256 want) = abi.decode(data, (uint256, uint256));
+    |              ^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:258:10:
+    |
+258 |         (uint256 ethIn, uint256 want) = abi.decode(data, (uint256, uint256));
+    |          ^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:220:29:
+    |
+220 |             (uint256 ethIn, uint256 want) = abi.decode(data, (uint256, uint256));
+    |                             ^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:258:25:
+    |
+258 |         (uint256 ethIn, uint256 want) = abi.decode(data, (uint256, uint256));
+    |                         ^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:223:13:
+    |
+223 |             int256 d1 = pm.swap(
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:259:9:
+    |
+259 |         int256 d1 = pm.swap(
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:228:13:
+    |
+228 |             int128 a0 = _amount0(d1);
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:264:9:
+    |
+264 |         int128 a0 = _amount0(d1);
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:229:13:
+    |
+229 |             int128 a1 = _amount1(d1);
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:265:9:
+    |
+265 |         int128 a1 = _amount1(d1);
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:231:13:
+    |
+231 |             uint256 robinOut = uint256(int256(a1));
+    |             ^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:268:9:
+    |
+268 |         uint256 robinOut = uint256(int256(a1));
+    |         ^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:235:13:
+    |
+235 |             uint256 rem = robin.balanceOf(address(this));
+    |             ^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:274:9:
+    |
+274 |         uint256 rem = robin.balanceOf(address(this));
+    |         ^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:237:13:
+    |
+237 |             int256 d2 = pm.swap(
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:276:9:
+    |
+276 |         int256 d2 = pm.swap(
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:242:13:
+    |
+242 |             int128 b0 = _amount0(d2);
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:281:9:
+    |
+281 |         int128 b0 = _amount0(d2);
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:243:13:
+    |
+243 |             int128 b1 = _amount1(d2);
+    |             ^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:282:9:
+    |
+282 |         int128 b1 = _amount1(d2);
+    |         ^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:245:13:
+    |
+245 |             uint256 robinOwed = uint256(int256(-b1));
+    |             ^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:284:9:
+    |
+284 |         uint256 robinOwed = uint256(int256(-b1));
+    |         ^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> RobinExploitFresh.t.sol:246:13:
+    |
+246 |             uint256 ethOut = uint256(int256(b0));
+    |             ^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> RobinExploitFresh.t.sol:288:9:
+    |
+288 |         uint256 ethOut = uint256(int256(b0));
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 7 tests for RobinExploitFresh.t.sol:RobinFresh
+[PASS] test_control_unmanipulated_quote() (gas: 169825)
+Logs:
+  control_cents_plot482 55000
+  control_oracleWei 349409354665957429
+  control_quoteRobin 202438717109954679094540097
+  control_feed_answer 157408493120
+  control_feed_updatedAt 1798608148
+
+[PASS] test_flashBorrow_v4_reverts_with_zero_own_capital() (gas: 5529507)
+Logs:
+  flash_zero_capital_reverted 1
+
+[PASS] test_flashBorrow_v4_works_but_requires_net_cost_capital() (gas: 4692456)
+Logs:
+  flash_own_capital_start_wei 500000000000000000
+  flash_own_capital_left_wei 138673520135652200
+  flash_net_own_eth_cost_wei 361326479864347800
+  flash_borrow_amount_wei 5000000000000000000
+
+[PASS] test_negative_admin_surface_reverts() (gas: 79149)
+[PASS] test_poc_2eth_20plots_fresh() (gas: 6694230)
+Logs:
+  pinned_block 149578176
+  feed_answer 157408493120
+  feed_updatedAt 1798608148
+  bought_count 20
+  eth_in_wei 2000000000000000000
+  eth_out_wei 779055514405580373
+  net_eth_cost_wei 1220944485594419627
+  oracle_plot_value_wei 4059501411482669049
+  discount_wei 2838556925888249422
+  robin_received 425058688622702506657342024
+  robin_spent_plots 336362819759549436390616649
+  robin_sold 88695868863153070266725375
+  total_cents 639000
+  post_attack_quote482_robin 56104958122865503426402511
+  plot_id 500
+  plot_cents 55000
+  plot_robin_spent 28951416411228824733773547
+  plot_id 499
+  plot_cents 56000
+  plot_robin_spent 29477805800523894328621175
+  plot_id 498
+  plot_cents 57000
+  plot_robin_spent 30004195189818963840616521
+  plot_id 496
+  plot_cents 58000
+  plot_robin_spent 30530584579114033352602765
+  plot_id 495
+  plot_cents 59000
+  plot_robin_spent 31056973968409102947459495
+  plot_id 480
+  plot_cents 20800
+  plot_robin_spent 10948899297337446462551829
+  plot_id 479
+  plot_cents 21200
+  plot_robin_spent 11159455053055474283918603
+  plot_id 478
+  plot_cents 21600
+  plot_robin_spent 11370010808773502105285377
+  plot_id 477
+  plot_cents 22000
+  plot_robin_spent 11580566564491529843790767
+  plot_id 476
+  plot_cents 22400
+  plot_robin_spent 11791122320209557665157541
+  plot_id 475
+  plot_cents 22800
+  plot_robin_spent 12001678075927585486524316
+  plot_id 473
+  plot_cents 23200
+  plot_robin_spent 12212233831645613307900193
+  plot_id 472
+  plot_cents 23600
+  plot_robin_spent 12422789587363641129266967
+  plot_id 471
+  plot_cents 24000
+  plot_robin_spent 12633345343081668950633741
+  plot_id 470
+  plot_cents 24400
+  plot_robin_spent 12843901098799696772000516
+  plot_id 469
+  plot_cents 24800
+  plot_robin_spent 13054456854517724593367290
+  plot_id 468
+  plot_cents 25200
+  plot_robin_spent 13265012610235752414734064
+  plot_id 467
+  plot_cents 25600
+  plot_robin_spent 13475568365953780236100839
+  plot_id 466
+  plot_cents 26000
+  plot_robin_spent 13686124121671808057467613
+  plot_id 465
+  plot_cents 26400
+  plot_robin_spent 13896679877389835878843490
+
+[PASS] test_poc_2eth_5plots_fresh() (gas: 2452934)
+Logs:
+  pinned_block 149578176
+  feed_answer 157408493120
+  feed_updatedAt 1798608148
+  bought_count 5
+  eth_in_wei 2000000000000000000
+  eth_out_wei 1584512594863312422
+  net_eth_cost_wei 415487405136687578
+  oracle_plot_value_wei 1810575746905415773
+  discount_wei 1395088341768728195
+  robin_received 425058688622702506657342024
+  robin_spent_plots 150020975949094819203073503
+  robin_sold 275037712673607687454268521
+  total_cents 285000
+  post_attack_quote482_robin 130414047448240800528030920
+  plot_id 500
+  plot_cents 55000
+  plot_robin_spent 28951416411228824733773547
+  plot_id 499
+  plot_cents 56000
+  plot_robin_spent 29477805800523894328621175
+  plot_id 498
+  plot_cents 57000
+  plot_robin_spent 30004195189818963840616521
+  plot_id 496
+  plot_cents 58000
+  plot_robin_spent 30530584579114033352602765
+  plot_id 495
+  plot_cents 59000
+  plot_robin_spent 31056973968409102947459495
+
+[PASS] test_poc_5eth_20plots_fresh() (gas: 6695349)
+Logs:
+  pinned_block 149578176
+  feed_answer 157408493120
+  feed_updatedAt 1798608148
+  bought_count 20
+  eth_in_wei 5000000000000000000
+  eth_out_wei 4638673520135652200
+  net_eth_cost_wei 361326479864347800
+  oracle_plot_value_wei 4059501411482669049
+  discount_wei 3698174931618321249
+  robin_received 549812558227855460772928141
+  robin_spent_plots 90044974991728063759576436
+  robin_sold 459767583236127397013351705
+  total_cents 639000
+  post_attack_quote482_robin 158843282425536627505949735
+  plot_id 500
+  plot_cents 55000
+  plot_robin_spent 7750349960164387335972018
+  plot_id 499
+  plot_cents 56000
+  plot_robin_spent 7891265413985558029326941
+  plot_id 498
+  plot_cents 57000
+  plot_robin_spent 8032180867806728700503879
+  plot_id 496
+  plot_cents 58000
+  plot_robin_spent 8173096321627899371676107
+  plot_id 495
+  plot_cents 59000
+  plot_robin_spent 8314011775449070065031030
+  plot_id 480
+  plot_cents 20800
+  plot_robin_spent 2931041439480350124544652
+  plot_id 479
+  plot_cents 21200
+  plot_robin_spent 2987407621008818397448198
+  plot_id 478
+  plot_cents 21600
+  plot_robin_spent 3043773802537286670356454
+  plot_id 477
+  plot_cents 22000
+  plot_robin_spent 3100139984065754921077306
+  plot_id 476
+  plot_cents 22400
+  plot_robin_spent 3156506165594223193985562
+  plot_id 475
+  plot_cents 22800
+  plot_robin_spent 3212872347122691466889109
+  plot_id 473
+  plot_cents 23200
+  plot_robin_spent 3269238528651159739797365
+  plot_id 472
+  plot_cents 23600
+  plot_robin_spent 3325604710179628012700911
+  plot_id 471
+  plot_cents 24000
+  plot_robin_spent 3381970891708096285609167
+  plot_id 470
+  plot_cents 24400
+  plot_robin_spent 3438337073236564558512714
+  plot_id 469
+  plot_cents 24800
+  plot_robin_spent 3494703254765032831416260
+  plot_id 468
+  plot_cents 25200
+  plot_robin_spent 3551069436293501104324516
+  plot_id 467
+  plot_cents 25600
+  plot_robin_spent 3607435617821969377228063
+  plot_id 466
+  plot_cents 26000
+  plot_robin_spent 3663801799350437650136319
+  plot_id 465
+  plot_cents 26400
+  plot_robin_spent 3720167980878905923039865
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 7.02s (26.39s CPU time)
+
+Ran 1 test suite in 7.02s (7.02s CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)

@@ -1,0 +1,82 @@
+{
+ "pinned_blocks": {
+  "theta": 37185972,
+  "kava_live_read": 24098874,
+  "kava_fork": 24098702
+ },
+ "prices": {
+  "ETH_USD": 1537.2677643999998,
+  "TFUEL_USD": 0.005828615097203693,
+  "KAVA_USD": 0.0272906099,
+  "USDT_USD": 0.99928,
+  "source": "evidence/prices_llama.json"
+ },
+ "theta": {
+  "swap": "0x6e4c614da85dd861e08f84706742239dba892df1",
+  "balance_before_wei": 50000000000000000000,
+  "txCharge_wei": 10000000000000000000,
+  "n_withdrawals": 6,
+  "gross_received_wei": 60000000000000000000,
+  "deposit_wei": 1000000000000000000,
+  "net_gross_tfuel": 50,
+  "net_gross_usd": 0.29143075486018466,
+  "gas_units_budget": 1200000,
+  "gas_price_wei": 4000000000000,
+  "gas_tfuel": 4.8,
+  "gas_usd": 0.027977352466577725,
+  "net_target_usd": 0.26345340239360693,
+  "min_working_capital_tfuel": 14.8,
+  "min_working_capital_usd": 0.08626350343861465,
+  "gas_basis": "1.2M conservative; fork measured 947,659 for 3 removes+mock+create; Theta needs 3 extra removes (~170k) => ~1.12M"
+ },
+ "kava": {
+  "swap": "0x61f91266f6abea61447e00eb781a3c38a3d1b925",
+  "balance_before_wei": 1007003000000000000,
+  "txCharge_wei": 500000000000000000,
+  "n_withdrawals": 3,
+  "gross_received_wei": 1500000000000000000,
+  "deposit_wei": 500000000000000000,
+  "net_gross_kava": 1.0,
+  "net_gross_usd": 0.0272906099,
+  "gas_units_from_fork": 947659,
+  "gas_price_wei": 1000000000,
+  "gas_kava": 0.000947659,
+  "gas_usd": 2.5862192087224098e-05,
+  "net_target_usd": 0.027264747707912776,
+  "min_working_capital_kava": 0.500947659,
+  "min_working_capital_usd": 0.013671167142087225,
+  "residual_after_3_withdrawals_wei": 7003000000000000
+ },
+ "target_chain_net_usd": 0.2907181501015197,
+ "cex_repatriation": {
+  "route": "Theta/Kava native deposit to Binance (KYC) -> sell to ETH/USDT -> withdraw ETH Ethereum ERC20",
+  "theta_withdraw_fee_tfuel": 2.8,
+  "theta_withdraw_fee_usd": 0.016320122272170338,
+  "theta_min_withdraw_tfuel": 5.6,
+  "kava_withdraw_fee_kava": 0.002,
+  "kava_withdraw_fee_usd": 5.4581219799999997e-05,
+  "kava_min_withdraw_kava": 0.1,
+  "cex_funding_fee_usd": 0.016374703491970337,
+  "eth_withdraw_fee_eth": 0.00015,
+  "eth_withdraw_fee_usd": 0.23059016465999996,
+  "eth_min_withdraw_eth": 0.001,
+  "eth_min_withdraw_usd": 1.5372677644,
+  "usdt_withdraw_fee_usd": 0.4,
+  "usdt_min_withdraw_usd": 5.0,
+  "trading_fee_est_usd": 0.0006374427295203694,
+  "standalone_total_net_usd_before_repatriation": 0.2907181501015197,
+  "standalone_meets_eth_min_withdraw": false,
+  "standalone_self_custody_eth_realizable_usd": 0.0,
+  "marginal_net_if_existing_binance_balance_meets_min_usd": 0.04311583922002902,
+  "note": "Standalone profit $0.295 < Binance ETH min withdrawal 0.001 ETH ($1.528) and < USDT min 5 USDT; cannot withdraw standalone to ETH. If account already holds >=0.001 ETH, marginal net after fee+funding fees is ~$0.05; adding self-custody ETH deposit gas ~$0.05 makes it ~$0."
+ },
+ "max_profit_usd_marginal_cex": 0.04311583922002902,
+ "expected_profit_standalone_usd": 0.0,
+ "flashloan": {
+  "needed_capital": "Theta: 10 TFUEL deposit + 4.8 TFUEL gas = 14.8 TFUEL ($0.0876); Kava: 0.5 KAVA + 0.000948 KAVA gas ($0.0136); total $0.1012",
+  "providers_checked": "Canonical Aave V3 Pool 0x87870... and Balancer V2 Vault 0xBA122... have code size 0 on both Theta and Kava at latest; no verified native flash lender found. WKAVA 0xc86c... has 8,385,592 KAVA native backing but no flash source; 0.5 KAVA ($0.0136) direct capital is dust.",
+  "determination": "unnecessary (capital dust <$0.11)"
+ },
+ "min_capital_target_chains_usd": 0.09993467058070188,
+ "min_capital_from_eth_treasury_estimate_usd": 0.1663093740726722
+}

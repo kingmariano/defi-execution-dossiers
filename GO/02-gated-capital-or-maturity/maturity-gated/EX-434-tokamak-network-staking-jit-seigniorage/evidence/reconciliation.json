@@ -1,0 +1,33 @@
+{
+  "dossier_pin": 26746000,
+  "fresh_pin": 26746640,
+  "fresh_pin_hash": "0x913efb3124f3510dd6dc8e0812e1ac15e78e3af2f675c3d27ef08082edc84b1f",
+  "fresh_pin_timestamp_utc": "2026-12-31T00:18:11Z",
+  "checks": [
+    {"item":"lastSeigBlock","dossier":26738772,"live":26738772,"match":true},
+    {"item":"lastCommitBlock(tokamak1)","dossier":25909662,"live":25909662,"match":true},
+    {"item":"paused","dossier":false,"live":false,"match":true},
+    {"item":"tokamak1 coinage totalSupply WTON","dossier":13054811.039231234,"live":13054811.039231233,"match":true,"diff_wei":"-1 (rounding)"},
+    {"item":"TOT balanceOf(tokamak1) WTON","dossier":14119567.343886785,"live":14119567.343886785,"match":true},
+    {"item":"tokamak1 uncommitted U WTON","dossier":1064756.304655552,"live":1064756.3046555517,"match":true},
+    {"item":"minimumAmount","dossier":1000 WTON,"live":1000 WTON (1e30 raw)","match":true},
+    {"item":"tokamak1 commissionRates","dossier":2.5% positive,"live":2.5% positive (2.5e25 RAY)","match":true},
+    {"item":"withdraw delay","dossier":93046 blocks","live":93046 blocks (global; per-layer 93046)","match":true},
+    {"item":"SeigManager selector routing updateSeigniorage() 0x764a7856 / updateSeigniorageLayer 0x1e1f0b60","dossier":"-> 0xce18C6F84F10881eA47A43AF7311A29bb116F628","live":"-> 0xce18C6F84F10881eA47A43AF7311A29bb116F628","match":true},
+    {"item":"DepositManager selector routing requestWithdrawal 0xda95ebf7","dossier":"-> 0x74bC3031b9369e6b898e82784106257D4D37Eac5","live":"-> 0x74bC3031b9369e6b898e82784106257D4D37Eac5","match":true},
+    {"item":"deposit/processRequests impl","dossier":"default 0x76C01207959DF1242C2824B4445CdE48eb55D2f1","live":"proxyImplementation(0)=0x76C012...; selectors route to 0x76C012...","match":true},
+    {"item":"WN deck callbackEnabled / seigManager","dossier":false / legacy 0x710936...","live":"false / 0x710936500aC59e8551331871Cbad3D33d5e0D909","match":true},
+    {"item":"uncommitted sum across all layers WTON","dossier":1478640.702335262,"live":1478640.702335262 (computed across 15 layers)","match":true},
+    {"item":"TON price","dossier":"$0.213635 implied (mcap 12,529,941 / supply 58,651,194)","live":"$0.1929 XT.COM, $0.19416 CoinGecko/DefiLlama, $0.19450 Upbit KRW 259","difference":"~9-10% lower than dossier price"},
+    {"item":"gas basefee","dossier":"~0.2 gwei (5 gwei assumption in text)","live":"0.228771439 gwei at pin","difference":"live 1 gwei conservative cost used"},
+    {"item":"DEX liquidity","dossier":"not assessed (price from mcap/supply)","live":"ZERO Ethereum DEX pools: DexScreener 0 pairs; GeckoTerminal []; Uniswap V2/Sushi/Uniswap V3 getPair/getPool = 0x0 for WETH/USDC/USDT/DAI; only CEX markets Upbit/Bithumb/XT.COM","difference":"dossier overstated implicit exit route; exit requires CEX KYC and withdrawal fee (UNVERIFIED)"},
+    {"item":"sibling 0x3610 operator balance","dossier":"listed as vulnerable U=196.773 WTON","live":"operator balance 999.999999999999999999999999999 WTON, 1 raw unit BELOW minimumAmount 1000 WTON -> updateSeigniorage reverts by 1 wei; 1e6 raw WTON gift unlocks it (fork-tested profit 47.52 TON on 500 TON)","difference":"dossier missed the 1-wei minimumAmount gap; still permissionlessly fixable"},
+    {"item":"sibling commissions","dossier":"only tokamak1 commission 2.5% stated","live":"0x2B67 and 0x2c25 have 10% commission (1e26 RAY), not 0; other active layers 0%","difference":"changes sibling effective ratios"}
+  ],
+  "dossier_errors": [
+    "Dossier gave TON price $0.213635 (implied from DefiLlama mcap/supply at old pin) but did not verify an exit market; live price is $0.1929-$0.1945 and there are ZERO Ethereum DEX pools for TON. Real exit is CEX-only (XT.COM USDT / Upbit/Bithumb KRW), adding KYC + withdrawal fee dependency. This lowers gross profit at 100k TON from $1,700.86 to $1,546 before costs.",
+    "Dossier listed 0x3610 U=196.773 WTON as a vulnerable layer without noting its operator balance is 1 raw WTON wei below minimumAmount=1000 WTON, so updateSeigniorage reverts until someone gifts ~1e6 raw WTON (1e-21 WTON) to the operator; permissionless and fork-verified.",
+    "Dossier says commissions only for tokamak1; 0x2B67 and 0x2c25 have 10% commission, reducing sibling effective yields.",
+    "Dossier's 100,000 TON example is capital_gated ($21k) but it did not size down to test the $500 budget; we show minimum capital ~$102 (0x06D3) / ~$170 (tokamak1) and net ~$28.7 at 2,500 TON on tokamak1, which classifies maturity_gated within budget."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+ "pinned_blocks": {
+  "Polygon": 99933180,
+  "Polygon_hash": "0xbde0ffe242acb9c83620b552b477e4cd59951afbc841147254a2e0bf65273f19",
+  "Ethereum": 26740880,
+  "Ethereum_hash": "0x1b3564f35a261b5a57a7857e57985367f72f5817e6174e6cd7380b02ecd4b6f4"
+ },
+ "same_family_targets": [
+  {
+   "target": "Polygon FemErecter 0x0e71...Ae66",
+   "value": "1.2 POL = $0.0645 gross treasury; exploit live at fresh fork; net after gas $0.0461 pre-bridge; all-in negative after bridge",
+   "status": "primary EX-403; live bug; dust < $5"
+  },
+  {
+   "target": "Polygon FEM token 0x0f53...dCB2",
+   "value": "totalSupply 1.2 FEM, holders 1.0/0.2 FEM; no QuickSwap V2, Sushi V2, or Uniswap V3 FEM pair (all getPair/getPool = 0); realizable $0; holders delegates/votes = 0",
+   "status": "no observable market; newly minted 0.051 FEM cannot be sold; governance votes only"
+  },
+  {
+   "target": "Polygon ScuffedFemboysTEST 0x4d43...57Eb",
+   "value": "0.04 POL ($0.00215); dossier fork confirms withdrawETH sends only to fixed saleReceiver (fix applied)",
+   "status": "not extractable; dust"
+  },
+  {
+   "target": "Ethereum FemErecter 0x914a...7671",
+   "value": "0 ETH balance; state()=3 SUCCESS; ethClaimed=true; all 5 Polygon debug selectors revert; immutable verified source",
+   "status": "not vulnerable"
+  },
+  {
+   "target": "Ethereum Timelock 0xf78A...8206",
+   "value": "0.00000987908546 ETH ($0.0152); EXECUTOR_ROLE(address(0))=false; only gov executor/proposer; minDelay 172800",
+   "status": "role-gated dust; no permissionless path"
+  },
+  {
+   "target": "Polygon Gov Timelock 0xd613...81Dd",
+   "value": "0 POL balance; balances 0; only executes queued proposals through Governess",
+   "status": "part of exploit path; no direct value"
+  }
+ ],
+ "chain_family_siblings": "No other contracts in the deployer family hold material value (dossier swept legacy/test contracts at 0; fresh reads: FemErecter 1.2 POL, Scuffed 0.04 POL fixed receiver, Timelock 0 POL, Mainnet FemErecter 0 ETH).",
+ "overlap_check": {
+  "pocs_INDEX_csv": "416 entries; only EX-403 mentions FemboyDAO/FemErecter; no duplicate target in other dossiers",
+  "existing_reports": "grep -liE \"femboy|erecter|0x0e71c6f8\" over execution-campaign/reports/*/REPORT.md found 0 prior reports",
+  "known_wave3_dupes": "EX-400/401 vs EX-51 and EX-371 vs EX-150 are unrelated targets; no overlap with EX-403"
+ }
+}

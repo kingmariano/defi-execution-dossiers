@@ -1,0 +1,199 @@
+{
+  "ex_id": "EX-76",
+  "protocol": "Vimen",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 143752595,
+  "state_checked_at": "2026-12-22T01:32:21Z",
+  "min_capital_usd": 215.1501748422063,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary - own capital $214.8458 constituents + $0.1480 gas + $0.1563 bridge = $215.1502 < $500; atomic attack returns constituents same tx; hypothetical Uniswap V3/V4 flash of 7 stock constituents not fork-proven and adds 0.05%-2% fee ($0.11-$4.30)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.7277696087574012,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Arbitrum Nitro Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() selector 0x439370b1 ~10 min, L1 gas only (live estimate 92,957 gas @ 59,245,550 wei = 0.000005507 ETH ~ $0.00815), bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3; fallback Across ETH->Robinhood ETH 0.001 ETH -> 0.000995327693 ETH fee 0.000004672307 ETH (~$0.00691, 0.467%), ~2s, min 0.000338272 ETH, max 140.78 ETH. Capital USDG6: Across Ethereum USDC->Robinhood USDG6 215 USDC -> 214.843685 USDG fee 0.156315 USDC (0.0727%), ~1s, min 0.500120 USDC; 1000 USDC -> 999.294231 USDG fee 0.705769; fallback Relay (~100 USDC->99.92 USDG ~2s) or canonical bridge + Uniswap V3 USDG/WETH 0.01% pool 0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca (~$8.04M); gas token ETH",
+  "bridge_route_chain_to_eth": "Across USDG6->Ethereum USDC live 1 USDG -> 0.986051 USDC fee 0.013949 (1.395%) ~8s minDeposit 0.500120 USDG; 890,372 raw ($0.890372) -> 876,500 raw USDC fee 13,872 raw (1.558%); current payout 64,806 raw rejected AMOUNT_TOO_LOW (<minDeposit). Then mainnet Uniswap V3 USDC/WETH 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (~$0.01 gas + 0.05%); fallback canonical 7-day Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 + L1 claim gas or Relay/LiFi/0x. At modeled $2 pot: on-chain net after gas +$0.097905, after Across+swap (~$0.024) ~+$0.074 before constituent swap costs",
+  "private_mempool": "Robinhood Chain (Arbitrum Nitro) has a centralized sequencer, no public pending-tx mempool and no known Flashbots/MEV-Blocker/bloXroute/Flashbots private relay; submit via official sequencer RPC https://rpc.mainnet.chain.robinhood.com/ or trusted private RPC (PRIVATE_RPC_URL), FIFO ordering. VimenAttack.attack executes entire sequence atomically in one tx so no mid-sequence sandwich/insert; once a large pot exists a searcher could copy the atomic attack if they see it: pre-sign and submit promptly via trusted RPC, use sequencer private orderflow if offered (UNVERIFIED), MIN_POT/MIN_PROFIT guards; current pot $0.145571 has no rational copycat",
+  "siblings": [
+    {
+      "target": "VMAG BasketDistributor (target)",
+      "chain": "Robinhood Chain",
+      "address": "0x6B67aa113f9668F926FFE1AcD63E25F32B80Ee93",
+      "tvl_liquidity_usd": 0.145571,
+      "estimated_extractable_usd": 0.0,
+      "status": "NO-GO now: USDG balance 145,571 raw ($0.145571) < $1.447792 fee-only / $1.780342 fee+gas; double-count fork-proven (payout 64,806 raw current, 890,372 at pot $2); future agent-only rebalance trigger",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json; evidence/fork_exploit_control.log"
+    },
+    {
+      "target": "VVIRT BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x263bBfe174CC042F37b29B336329BC605874c6F9",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; phase Idle; canStart false; stale pot 2.377914 paid cycle 5; nav reverts stale feed; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "VCT BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xcd452f0da019e6FFe9D0C5D9f62FC80932187700",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; phase Idle; canStart false; stale pot 84.699279 paid cycle 5; nav reverts stale feed; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "VBILL BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x847FBE9623a81a99c05df37D76587D5f11438287",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; phase Idle; fee 10 bps (lowest; future pot ~$0.7-1.0+gas would be profitable) but no pot now; nav $503.5735",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "MEME BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xfeCe7d94655799E04AFB53A04d7d6C372a0c5Cd2",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; supply 0; holderCount 0; fee 50 bps; NothingToDistribute",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "MEME FUND BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x5636C41341056727Bd2Ec6De9b35853f5324F7dD",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; supply 0.025e18; holderCount 0; nav stale; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "Trench fixed BasketDistributor + TrenchIndexVault",
+      "chain": "Robinhood Chain",
+      "address": "0x2E6272990e61c420fc9b26f8920Dee0C2A354F3d / 0xa891B60A64bD869A4B9Ad679b6dB3aAd458ffD1D",
+      "tvl_liquidity_usd": 10.000136,
+      "estimated_extractable_usd": 0.0,
+      "status": "Fixed: balanceOfAt(snapBlock)/min(prevSnapBlock) checkpoints; vault nav $10.000136, principal6 9999999, pot 0; SRV launch fixed distributor 0xC351... USDG $0.03 < minPot $1; no extraction",
+      "evidence": "evidence/Trench_BasketDistributor_fixed_source.sol; evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "V1 BasketFactory curated/legacy baskets",
+      "chain": "Robinhood Chain",
+      "address": "0x6D8C85C8Ac7620aBb3010EE29b20Da1c76093BEf / 0x51dB1A456CA238843A159589Cf28710616b2F988",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "Not vulnerable: V1 BasketToken has no holder registry/BasketDistributor; 3 curated + 7 legacy baskets; fee splitter only",
+      "evidence": "repo BasketFactory.sol/BasketToken.sol; evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "Cross-chain Vimen deployments",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "DefiLlama lists Vimen only Robinhood Chain; deploy scripts hard-require chainid 4663; no cross-chain siblings",
+      "evidence": "DefiLlama protocols API; repo scripts"
+    }
+  ],
+  "blockers": [
+    "Current pot below break-even: USDG balance 145,571 raw ($0.145571) at block 143752595 < $1.447792 fee-only break-even (30 bps fee $0.644537439 / attacker share 4/8.985=0.445186) and < $1.780342 fee+gas (5M gas = $0.148047); all-in with constituent swap costs ~$3+. Current sequence payout 64,806 raw ($0.064806) -> net before gas -$0.579731, net after gas -$0.727770.",
+    "Future trigger is agent-only, not permissionless: BasketToken2.rebalance is onlyAgent (agent 0x3a25fDAf...; last rebalance 1791477585=2026-10-08T16:39:45Z, dormant ~74d); non-agent call reverts NotAgent (fork-proven); distributor admin can only setExcluded; no public poke raises pot. No permissionless way to shorten/bypass; trigger timing/pot UNVERIFIED off-chain.",
+    "Dossier state-label error: at pin pot() storage is 616,333,606 raw (stale from historical cycleId 1 paidOut=616,333,605); live USDG balance 145,571 raw is what startCycle captures. Historical cycle1: Rebalanced block 58,690,985 swept 616.325078 USDG, CycleStarted 16s later pot 616,333,606 raw, paid 616,333,605 to 2 holders with eligible 23.883.",
+    "NAV/fee drift vs dossier pin 143614000: nav18 360.622737354->361.071950406 USD (+$0.449213); fee value $0.643735564->$0.644537439; current net before gas -$0.578930->-$0.579731; payout 64,806 unchanged. Dossier did not state VMAG guardian/feeRecipient; live guardian=0xc93B..., feeRecipient=0x659d..., agent=0x3a25... (Safe 0xc7aB... is distributor admin).",
+    "Siblings all dry: other 5 V2 distributors USDG balance 0 at pin (VVIRT/VCT stale pots paid; VBILL fee 10 bps but 0 pot; MEME/MEMEFUND 0 holders/pot); Trench family fixed (balanceOfAt checkpoints), vault nav $10.000136/curve $0.099; SRV fixed distributor $0.03 < minPot $1; V1 baskets have no distributor; no cross-chain Vimen.",
+    "Flip: observable agent rebalance sweep(s) raising USDG6.balanceOf(VDIST) >= $1.447792 fee-only (conservative package guard MIN_POT_USDG=3000000 raw=$3.00 for gas+constituent friction) while holderCount==1, holderAt(0)==H, phase Idle, canStart true. At pot $2: payout $0.890372, net before gas +$0.245952, after 5M gas +$0.097905, after Across+swap (~$0.024) ~+$0.074 before stock swap costs (~$0.21-$4.3), so realistic threshold ~$3+. Then category becomes executable_within_budget (capital $215.15 < $500, no lock)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: holder registry/phase changes, feeRecipient crosses minShare 1e18, nav stale feed, mint/redeem guard revert",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight checks holderCount==1, holderAt(0)==H, H excluded false, fee 30 bps, phase Idle, canStart; VimenAttack reverts atomically on any mismatch; fork-proven 8/8 at pin 143752595 and old pin 143614000"
+    },
+    {
+      "risk": "Market: pot stays $0.145571 / trigger never occurs; nav drift; USDG depeg or thin USDG exit; VBILL/VVIRT/VCT feeds stale",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute below MIN_POT_USDG=$3 guard; monitor distributor USDG balance and VMAG Rebalanced events; conservative break-even accounts for gas + stock swap friction; no execution until observable pot"
+    },
+    {
+      "risk": "Execution: gas/baseFee/ETH price, RPC failure, nonce/ordering, 7 approvals, deploy cost, partial tx failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run default; chain-id 4663 check; confirmation env gate; MIN_POT/MIN_PROFIT guards; sender ETH gas float guard; single atomic attack tx; approvals revocable"
+    },
+    {
+      "risk": "MEV/front-running/copycat: once large pot exists competitor copies atomic attack or sequencer reorders",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Single atomic tx prevents mid-sequence sandwich; trusted/private RPC, sequencer FIFO; pre-sign and submit promptly after observing trigger; current negative pot has no rational copycat; no private relay known (UNVERIFIED)"
+    },
+    {
+      "risk": "Bridge/exit: Across USDG6->USDC fee 1.395%-1.558% at small size, minDeposit 0.500120 USDG, canonical Outbox 7-day challenge, mainnet swap gas",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Bridge only payouts >=0.500120 USDG via Across; check live quote; hold USDC or use canonical 7-day Outbox/Relay fallback; current payout 64,806 raw rejected AMOUNT_TOO_LOW; net repatriation at $2 pot ~+$0.074 before stock costs"
+    },
+    {
+      "risk": "Constituent acquisition/liquidity: 7 tokenized stock tokens on Robinhood pools, swap fees/slippage 0.1%-2% round trip, thin legs, tokenized stock underlying market/regulatory risk",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Acquire only 3.009027 gross VMAG (~$214.85); check live pools/slippage; conservative MIN_POT_USDG=$3; redeem in-kind returns constituents; keep or unwind tactically; adds $0.21-$4.3 cost"
+    },
+    {
+      "risk": "Regulatory/legal: DeFi exploit, tokenized stocks may be regulated securities/RWA, no KYC/allowlist but jurisdiction/sanctions/tax risk",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not execute current NO-GO; legal/compliance review before any future live attack; document non-KYC permissionless contracts and tokenized stock risk"
+    },
+    {
+      "risk": "Counterparty/admin: agent/curator/guardian can delay/rebalance/pause minting; agent dormant 74d; feeRecipient/guardian mutable by guardian; future agent behavior unknown",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No privileged role used; live preflight and monitoring; atomic execution only after pot appears; close monitoring of VMAG Rebalanced events and distributor USDG balance"
+    },
+    {
+      "risk": "Token behavior: custom BasketToken2 + proxy tokenized constituents may have pause/blacklist/upgrade behavior unlike fork deal() tokens",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork tests use live deployed VMAG mint/redeem/transfer paths with real token contracts; preflight checks live balances/allowances; retain in-kind redemption option; principal ~$214.85 at market risk while held"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/VimenAttack.sol",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/test/ForkProof.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/BasketDistributor_v2_source.sol",
+    "evidence/BasketToken2_source.sol",
+    "evidence/Trench_BasketDistributor_fixed_source.sol",
+    "evidence/bridge_and_market_raw.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/eth_mainnet_funding.json",
+    "evidence/fork_exploit_control.log",
+    "evidence/fork_exploit_oldpin_143614000.log",
+    "evidence/pinned_block_143752595.json",
+    "evidence/raw_rpc_pinned_143752595.json",
+    "evidence/siblings_and_overlap.json",
+    "evidence/unverified.json",
+    "evidence/vimen_rebalance_cycle_history.json",
+    "evidence/vimen_siblings_pin.json"
+  ]
+}

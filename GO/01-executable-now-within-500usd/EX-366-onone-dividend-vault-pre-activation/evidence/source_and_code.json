@@ -1,0 +1,15 @@
+{
+  "fresh_vault_codehash": "0xdbb2a73dd43ccb3d15230efa7caa988c8b2f0217b6a51d01fbc3eb179a1d8946",
+  "dossier_vault_codehash": "0xdbb2a73dd43ccb3d15230efa7caa988c8b2f0217b6a51d01fbc3eb179a1d8946",
+  "vault_code_bytes": 7589,
+  "router_codebytes": 14735,
+  "escrow_codebytes": 2229,
+  "sink_codebytes": 1468,
+  "note": "Compiled ORIGINAL Sourcify L1/L2 DividendVault source matches logic; L5 vault code is 7,589 bytes. On-chain fork execution uses deployed bytecode directly.",
+  "source_excerpt": "// Verified legacy V4LaunchRouter-era DividendVault (L1/L2 source family; L5 behavior matches live bytecode)\nfunction activate() public {\n    _harvest();\n    if (activated[msg.sender]) return;\n    activated[msg.sender] = true;\n    debt[msg.sender] = (IERC20Bal(token).balanceOf(msg.sender) * accPerShare) / 1e18;\n}\nfunction claim() external {\n    if (!activated[msg.sender]) activate(); else _harvest();\n    uint256 pay = pending(msg.sender);\n    debt[msg.sender] = (IERC20Bal(token).balanceOf(msg.sender) * accPerShare) / 1e18;\n    if (pay == 0) revert NothingToClaim();\n    _send(msg.sender, pay);\n}\nfunction pending(address account) public view returns (uint256) {\n    if (!activated[account]) return 0;\n    uint256 accrued = (IERC20Bal(token).balanceOf(account) * accPerShare) / 1e18;\n    if (accrued <= debt[account]) return 0;\n    return accrued - debt[account];\n}\n",
+  "source_references": [
+    "research/campaigns/remaining-defi-categories/waves/wave_49/work/onone/sources/base_legacy/base_L1/src__DividendVault.sol",
+    "research/campaigns/remaining-defi-categories/waves/wave_49/work/onone/poc/test/OnOneSpikeVaultExploit.t.sol",
+    "research/campaigns/remaining-defi-categories/waves/wave_49/work/onone/ci-artifacts/run-52400213606/audit-ci-w49-onone-poc-fuzz/ci-run-poc-fuzz.log"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "pins": {
+  "bsc": 141291800,
+  "polygon": 99629000
+ },
+ "prices": {
+  "ETH": 1562.02,
+  "POL": 0.05703033635,
+  "BNB": 462.678215
+ },
+ "primary_bnb_factor": {
+  "pool_before_wei": 62296019716426339,
+  "pool_after_deposits_wei": 81096019716426339,
+  "compounds": 65,
+  "compound_interval_days": 3,
+  "final_wait_seconds": 242786,
+  "final_wait_days": 2.810023148148148,
+  "div_wei": 77303664651775017,
+  "bonus_wei": 700000000000000,
+  "dev_fee_wei": 3092146586071000,
+  "received_wei": 78003664651775017,
+  "net_bnb_wei": 58003664651775017,
+  "net_bnb": 0.05800366465177502,
+  "gross_usd": 26.837032024541863,
+  "bsc_gas_bnb": 0.00051,
+  "bsc_gas_usd": 0.23596588965000004,
+  "funding": {
+   "route": "LiFi/LayerSwap 0.0062 ETH -> 0.02081761 BNB",
+   "eth_cost_usd": 9.684524,
+   "source_gas_usd": 0.0834,
+   "total_cost_usd": 9.767923999999999,
+   "bnb_received": 0.02081761,
+   "bnb_value_usd": 9.631854635366151,
+   "loss_usd": 0.13606936463384756
+  },
+  "return": {
+   "send_bnb": 0.07828662465177502,
+   "route": "LiFi/LayerSwap BNB -> ETH",
+   "eth_out_quote_ref": "0.078286624651775017 BNB -> 0.02311923 ETH",
+   "eth_out": 0.02311923,
+   "usd": 36.1126996446
+  },
+  "net_usd": 26.3447756446,
+  "maturity_days": 197.81002314814816,
+  "maturity_date": "2027-07-10T17:18:36Z",
+  "daily_accelerated": {
+   "compounds": 188,
+   "final_wait_seconds": 257447,
+   "total_days": 190.97971064814814,
+   "net_bnb_wei": 58003791514414383,
+   "extra_gas_est_bnb": 0.0006,
+   "maturity_date_approx": "2027-07-03T21:52:10Z",
+   "note": "fork-proven test_bnbFactor_daily_accelerated_path PASS; same capped net, ~0.28 USD extra gas, ~6.8 days shorter."
+  }
+ },
+ "secondary_polygon_stake": {
+  "pool_before_wei": 6832140625000000000,
+  "invest_pol": 10,
+  "pool_after_invest_wei": 15032140625000000000,
+  "getPercent": 5972,
+  "wait_hours": 7,
+  "raw_div_7h_wei": 17418333333333333333,
+  "received_capped_wei": 15032140625000000000,
+  "net_pol": 5.032140625,
+  "net_pol_usd": 0.28698467240424924,
+  "funding": {
+   "route": "LiFi/LayerSwap 0.0004 ETH -> 10.77202649 POL",
+   "eth_cost_usd": 0.624808,
+   "source_gas_usd": 0.0834,
+   "total_cost_usd": 0.7082080000000001,
+   "pol_received": 10.77202649
+  },
+  "gas_pol": 0.331,
+  "final_pol": 15.473167115,
+  "return": {
+   "route": "LiFi/LayerSwap POL -> ETH",
+   "eth_out": 0.0005225984243692007,
+   "usd": 0.8163091908331789
+  },
+  "net_usd": 0.10810119083317882,
+  "maturity_hours": 7,
+  "maturity_date": "2026-12-25T04:52:10Z"
+ },
+ "combined_net_usd": 26.452876835433177,
+ "min_capital_primary_usd": 9.767923999999999,
+ "min_capital_combined_usd": 10.476132,
+ "dossier_reconciliation": {
+  "dossier_bsc_pin": 141120961,
+  "fresh_bsc_pin": 141291800,
+  "dossier_poly_pin": 99579466,
+  "fresh_poly_pin": 99629000,
+  "dossier_claim": "BNB net +0.057727928103586748 BNB (~$25.94 net); Polygon 6h net +4.9225 POL (~$0.276); 198 days",
+  "fresh_values": "BNB net +0.058003664651775017 BNB (maturity 197.81d), all-in net $26.3448; Polygon 6h net +4.93 POL / 7h cap +5.032140625 POL, all-in secondary ~$0.108; state balances/codehashes unchanged",
+  "differences": [
+   "Dossier final wait 2.8d left 0.000286974488696122 BNB dust; optimized 2.810023d (242,786s) leaves 0.000000208478580322 BNB and raises net by 0.0002757365 BNB (~$0.128).",
+   "Dossier BNB price $453.28 vs fresh $462.678 and POL $0.056427 vs $0.05703; values updated.",
+   "Dossier '13 hardcoded addresses' in BNB_FACTOR_REFUND: source contains 23 live refundBNB assignments (lines 29-41); 2.04 BNB remains non-extractable to attacker.",
+   "Dossier says Polygon getPercent(0)=5969 at pin 99579466; fresh pin 99629000 gives 5972 (+3/day), so 6h div is 14.93 POL not 14.9225; 7h caps to full pool 15.032140625 POL.",
+   "Dossier says net Polygon $0.276 using gross POL only; all-in after bridge funding/return fees and source gas is ~$0.108.",
+   "Dossier's BNB_FACTOR owner()/renounceOwnership mention: deployed code has no owner() (call reverts) and no owner sweep; only ceo1/ceo2 fee wallets."
+  ]
+ },
+ "flashloan_determination": "atomic impossible (197.81d BNB path / 6.04h Polygon path); capital fits budget ($10.48 combined), so flashloan unnecessary; live Aave V3 WBNB/WPOL liquidity fork-tested, fee <$0.005 notional.",
+ "verdict_summary": {
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "expected_net_at_maturity_usd": 26.452876835433177,
+  "primary_net_usd": 26.3447756446,
+  "secondary_net_usd": 0.10810119083317882,
+  "min_capital_combined_usd": 10.476132,
+  "maturity_days": 197.81002314814816,
+  "maturity_date": "2027-07-10T17:18:36Z"
+ }
+}

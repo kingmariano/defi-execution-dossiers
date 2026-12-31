@@ -1,0 +1,135 @@
+{
+ "ex_id": "EX-133",
+ "protocol": "Doppi Finance",
+ "chain": "BSC",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 141275895,
+ "state_checked_at": "2026-12-24T19:52:53Z",
+ "min_capital_usd": 588.0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "Aave V3 Pool BSC 0x6807dc923806fE8Fd134338EABCA509979a7e0cB (USDT aToken 0xa9251ca9DE909CB71783723713B21E4233fbf1B1, 26,437,936.96 USDT live liquidity, 5 bps premium; fork-tested 1,000 USDT: premium 0.50 vs gross 0.03877, net -0.46123); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 zero fee but only 500,461 wei (~5e-13 USDT) liquidity; Pancake V3 pool 0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4 5 bps; no economically feasible lender.",
+ "flashloan_fee_usd": 0.5,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0.0315,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum->BSC via deBridge DLN DlnSource 0xeF4fB24aD0916217251F553c0596F8Edc630EB66: ETH/USDT input, flat fee 0.001 ETH ($1.537 at ETH $1536.88) + 4 bps transfer fee on-chain + ~4 bps solver margin, ~minutes, no fixed minimum but <$100 uneconomic; gas BNB via same bridge or Pancake V3 USDT/WBNB pool 0x36696169c63e42cd08ce11f5deebbcebae652050. Fallback: Stargate V2 BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 (2,466,771.996 USDT live, ~0.06% + LayerZero native fee UNVERIFIED exact quote) or CEX Binance (KYC). Fixed fees already exceed $0.0814 gross ceiling.",
+ "bridge_route_chain_to_eth": "BSC->Ethereum via Pancake V3 USDT/WBNB pool 0x366961... swap to WETH/ETH then deBridge DLN same DlnSource: flat 0.005 BNB ($2.286 at BNB $457.14) + 4 bps + ~4 bps solver margin, ~minutes; fallback Stargate V2 BSC USDT pool 0x138EB30f... -> Ethereum or CEX. Round-trip fixed >=$3.82 (0.001 ETH + 0.005 BNB) plus 16 bps > max gross $0.0814, so all-in treasury net negative at every size.",
+ "private_mempool": "BSC has no canonical private mempool (Flashbots Protect/MEV Blocker are Ethereum-only); use credentialed bloXroute BSC blxr_tx or trusted validator/own full node, and prefer a single atomic executor tx (deposit->redeem->Pancake swap). Supplied EOA script is multi-tx and visible between txs; copycat can take at most ~$0.0814 remaining LP basis but cannot steal LP shares/principal.",
+ "siblings": [
+  "DoppiLiquidity LP4 0x9CaA7f14aafC28Ab6e3e2b47362211c1862D30C6 BSC: live vulnerable, 260.45 USDT + 0.009937 BTCB, max on-chain net $0.0315 / gross ceiling $0.0814, uneconomic",
+  "Old Doppi LP generation 0x2Deb22F6fCfE371c5024b52045850d9B32d33Bcd BSC: code 16022, 0.02719 USDT + 9.50e-8 BTCB (~$0.0318 total), est <$0.000001, negligible",
+  "Old LP 0x3Df1Eb646f4B39441d73AdbFE6e14710f5877CDE BSC: 100 USDT, 0 BTCB, no basis",
+  "Old LP 0x58c0aa2b2a2801a4F03917de9b31ac5a959CF816 BSC: 0.000218 USDT, 0 BTCB, no basis",
+  "DoppiGridTrader/DoppiSimpleTrader clones 0xafb6924905c15376465d1b5dbe6e776412caf6bc, 0xa50ece0b98c22882bf05c968af9f9a47f0ebff33, 0xe661d1923aebb5ff9a00043145155e764ecbd717 BSC: hold ~721 USDT + ~0.0283 BTCB but are trading bots (Etherscan names; getPrice/totalSupply revert), not LP shares",
+  "No other chains: Doppi Finance deployed only BSC per addresses/doppi-finance.json; no overlap in pocs/INDEX.csv or EX-01..EX-83 reports"
+ ],
+ "blockers": [
+  "Economics: live LP total BTCB basis ceiling = 0.009937168857874832 BTCB * (48,339.3248 - 48,331.13) = $0.08143 gross; fork observed max gross $0.062071 / net after gas $0.031451 at D=1,000,000 USDT; at $500 budget (D=500) net = -$0.001536. Below $5 GO threshold by 60-160x.",
+  "Flashloan: Aave V3 5 bps fee = $0.50 per 1,000 USDT > $0.03877 gross (fork test net -$0.46123); Balancer V2 zero fee but Vault USDT balance 500,461 wei ~5e-13 USDT insufficient; Pancake V3 5 bps fee > basis; even hypothetical zero-fee unlimited lender cannot exceed $0.08143 gross.",
+  "Cross-chain: deBridge on-chain fixed fees 0.001 ETH ($1.537) + 0.005 BNB ($2.286) + 4 bps + ~4 bps solver margin = >=$3.82 round trip plus 16 bps, exceeding entire gross ceiling; all-in ETH treasury net negative every size.",
+  "Timing/oracle: basis is only 1.695 bps at fresh pin and flipped negative in a later live dry-run (block ~141,286,154, oracle $48,404.32, profit 0 on 1,000 USDT), so even the dust on-chain positive is unstable and unmanufacturable.",
+  "Flashloan unnecessary/impossible to reach bar; min capital for on-chain positive ~586 USDT deposit + gas + funding ~$588 exceeds $500 by $88 and still all-in negative.",
+  "Token exit exists (Pancake V3 USDT/BTCB pool 2.268M USDT/0.2266 BTCB) but realizable value after funding/repatriation is negative; maximally extractable net = $0."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: LP/router upgraded or paused; hidden guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash LP 0x46377a81.../router 0x120dba36..., paused=false, entryPointsLocked=true; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: getWithdrawableAmount capacity leaves unredeemed shares / redeem revert",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork loop up to 6 using maxWithdrawable; hold/redeem remaining LP shares; abort on state change"
+  },
+  {
+   "risk": "Oracle/market: Chainlink update or Pancake price moves, basis flips negative",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live oracle+quote preflight; fork dry-run; observed profit 0 at later block; do not broadcast at negative basis"
+  },
+  {
+   "risk": "Market/liquidity: BTCB/USDT exit slippage/fee or pool imbalance",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Pancake V3 pool holds 2.268M USDT + 0.2266 BTCB; exact quoter + 5 bps fee modeled; size <=0.01 BTC"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/ordering, multi-tx partial failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight gas/code; dry-run; rollback redeem LP shares; use atomic executor if ever attempted"
+  },
+  {
+   "risk": "MEV/front-running: copycat on public BSC mempool, validator reorder",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Private bloXroute/own node or atomic executor; loss bounded to ~$0.0814 basis; principal in LP shares"
+  },
+  {
+   "risk": "Bridge: deBridge solver delay/refund, Stargate/LayerZero message failure, wrapped-asset risk",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use on-chain fixed fee awareness; fallback Stargate V2 or CEX; small size; abort if quote changes"
+  },
+  {
+   "risk": "Regulatory/legal: token classification, sanctions/KYC on CEX off-ramp",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody/DEX only; lawful jurisdiction; no CEX required for DEX path"
+  },
+  {
+   "risk": "Counterparty/admin: Doppi owner pause/upgrade, Chainlink feed ownership",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Codehash/config preflight; no standing approvals; do not broadcast (NO-GO)"
+  },
+  {
+   "risk": "Token behavior: USDT freeze/blacklist, BTCB canonical peg, non-standard returns",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use canonical USDT/BTCB; balance-delta accounting; approve exact routers only"
+  },
+  {
+   "risk": "Flashloan/liquidity: Aave 5 bps fee, Balancer zero liquidity, Pancake 5 bps",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Fork proof and live liquidity reads; no economically viable atomic flashloan"
+  },
+  {
+   "risk": "Worst-case loss if attempted at D=1,000: fees/gas/bridge ~$2.37 plus slippage instead of profit; principal remains redeemable as pro-rata USDT/BTCB (TVL ~$740) so max loss bounded by gas+bridge+slippage, LP pause could delay redemption",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "NO-GO; do not broadcast; cap size; redeem rollback"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX133DoppiBasis.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/crosschain_routes_and_fees.json",
+  "evidence/ex133_broadcast_dryrun.log",
+  "evidence/ex133_calculations.json",
+  "evidence/ex133_fork_test.log",
+  "evidence/ex133_fork_test_source.sol",
+  "evidence/ex133_live_dryrun_trace.log",
+  "evidence/ex133_rpc_reads.json",
+  "evidence/ex133_source_excerpts.txt",
+  "evidence/ex133_supplemental_reads.json",
+  "verdict.json"
+ ]
+}

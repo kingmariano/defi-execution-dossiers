@@ -1,0 +1,130 @@
+{
+ "ex_id": "EX-251",
+ "protocol": "Moret",
+ "chain": "Polygon (chain id 137)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99926232,
+ "state_checked_at": "2026-12-30T01:41:24Z",
+ "min_capital_usd": 0.077417,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary: gas-only (0.21995215 POL = $0.011891 optimal constructor batch at pin); no principal/token acquisition to borrow; no lender needed",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.033023,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay live quote ETH 1->137 0.00005 ETH ($0.077417) -> 0.853258567712507813 POL ($0.046134; execution fee ~$0.031283) enough for optimal 0.21995215 POL gas; 0.000001 ETH returns HTTP 400 NO_SWAP_ROUTES_FOUND; 0.0002 ETH -> 5.133209494158557304 POL, 0.001 ETH -> 27.908410273448111606 POL, 0.01 ETH -> 284.762015858633403265 POL; Across API returns HTTP 400 ROUTE_NOT_ENABLED; fallback official Polygon PoS bridge RootChainManagerProxy 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 (live code 2949 bytes) / CEX POL purchase (KYC, UNVERIFIED)",
+ "bridge_route_chain_to_eth": "Victim pays USDC.e 0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174; exit swap on deep Polygon DEX negligible impact at $0.045; cross-chain USDC.e 137->1 via Relay/LiFi or canonical Polygon PoS bridge RootChainManagerProxy 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 -> Ethereum; Relay 137->1 final quote HTTP 429 RATE_LIMITED, LiFi HTTP 1005 rate-limit; canonical PoS withdrawal requires burn+checkpoint+claim L1 gas; all fixed fees/minimums exceed gross $0.047799, so net repatriated value = $0 (leave dust on Polygon); fallback CEX/combine with larger treasury",
+ "private_mempool": "Polygon PoS (Bor/Heimdall) has public mempool and no canonical permissionless Flashbots Protect/MEV Blocker relay; use own Bor node or trusted private/validator RPC via RPC_URL (optional bloXroute Protect Polygon https://polygon.rpc.blxrbdn.com requires account/API key, availability UNVERIFIED); exploit is one atomic constructor tx (no intra-tx interleave); copycat can call public rebalance() first, worst-case loss gas ~$0.012, no principal; never public mempool for larger value",
+ "siblings": [
+  "Moret early perp vault 0x6585Dbf25CD7A5952B1017F1C5A9081593E34D59 (Polygon): live USDC.e 47,810 raw=$0.047810, LP supply 1e18; only exploitable value holder; fresh fork 18-call constructor drains 44,924 raw ($0.044914), ceiling 47,810 raw=$0.047799; gross <$5 by 104.6x",
+  "16 other Moret value holders: 0xD60f... 1,000,000 raw; 0x3E91... 91,501; 0x00c8... 10,840,427; 0xC4c8... 9,500,645; 0x008e... 13,359,561; 0x56e8... 10,743,001; 0x716d... 5,149,042; 0x3cb4... 2,088,964; 0x8A80... 1,356,633; 0x83A2... 439,808; 0x5241... 15,483; 0x33ae... 7,676; 0xE203... 2,092; 0x5ec0... 424; 0x203a... 184; 0xd327... 28; all revert at fresh pin (perms/expiry/capacity/balance/denom); not reachable via rebalance path",
+  "Deployer 0x015b5fd572de0a7c1478075e1710a0505184520d code 0x, live nonce 0xdba (3514); 336 direct creations / 239 runtime clusters in dossier lineage; no new value-holding Moret vault found",
+  "DefiLlama protocol moret: Polygon-only chain, latest TVL $0 (TVL 0 since Feb 2023); no cross-chain Moret deployment",
+  "Duplicate/overlap: pocs/INDEX.csv (416 rows) has only EX-251 for Moret/rebalance; grep of EX-01..EX-223 reports found no Moret report; no duplicate/sibling GO"
+ ],
+ "blockers": [
+  "Decisive: maximum gross extractable value is the entire vault USDC.e balance 47,810 raw = $0.047799 at pin 99926232 (vault LP supply 1e18 unchanged; 40 calls drain 47,713 raw leaving 97; 18-call constructor drains 44,924 raw); $0.047799 is 104.6x below the $5 GO threshold; even ~60+ calls cannot exceed $0.047810",
+  "Prepared Polygon-funded best case net is only +$0.033023 after optimal constructor gas 799,826 units x 275 gwei = 0.21995215 POL = $0.011891 (POL $0.054064, USDC $0.999779); best separate-tx path 8 calls net +$0.016654 (dossier 10-call net +$0.01536 approx; it understated constructor batching and overstates all-in economics)",
+  "From ETH treasury minimum Relay 1->137 working quote is 0.00005 ETH = $0.077417 -> 0.8532585677 POL with ~$0.031283 execution fee, which alone exceeds gross; 0.000001 ETH fails NO_SWAP_ROUTES_FOUND; Across ROUTE_NOT_ENABLED; repatriating 0.0478 USDC.e back to Ethereum via Relay/LiFi/PoS bridge fixed fees exceed gross, so expected net now after all-in funding/repatriation is $0.00 (realizable value $0)",
+  "Not loopable / one-shot: balance decays geometrically ~14.44% per call with no time accrual, no replenishment, no epoch/reward; optimal batch consumes vault to dust; vault USDC.e is LP principal, totalSupply unchanged; maturity none",
+  "Other 16 Moret holders hold ~$54.6 USDC.e but all revert on rebalance() at fresh pin; only 0x6585 exploitable; no sibling can reach $5",
+  "Dossier state slightly changed: getOption(0) multiplier 124,641,869 at pin 99811250 vs 124,814,053 at 99926232 (+0.138%), first payout 6,897 -> 6,906, 10-call total 37,739 -> 37,763; vault balance/supply/code unchanged"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: rebalance() oracle/option calls revert if state changes or code upgraded/paused",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight verifies chain id 137, exact vault/oracle/mathlib byte sizes+SHA256, vault USDC>0, gas guard; fork test at pin 99926232; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: another caller drains vault before our tx lands",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Single atomic constructor tx; preflight reads live balance; constructor no-ops on 0 transfer; loss limited to gas ~$0.012, no principal"
+  },
+  {
+   "risk": "Market: USDC.e depeg or DEX exit slippage/fee",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "USDC.e $0.999779, deep Polygon USDC.e liquidity, trade size $0.045 negligible; do not bridge dust"
+  },
+  {
+   "risk": "Execution: Polygon gas spike/base-fee rise, nonce/RPC error, insufficient gas limit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "gasLimit 1,200,000 vs ~800k fork estimate; preflight aborts if gasPrice>1000 gwei; own/private RPC; fresh nonce"
+  },
+  {
+   "risk": "MEV/front-run: copycat observes public rebalance or public mempool ordering steals remaining payout",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Atomic constructor loop; private/validator RPC optional (bloXroute UNVERIFIED); no DEX swap/sandwich target; value only $0.048; worst loss gas only"
+  },
+  {
+   "risk": "Bridge/funding: ETH->Polygon Relay fee/minimum and Polygon->ETH bridge fixed costs exceed gross",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not fund/bridge for this finding; prepared Polygon POL only; leave dust on Polygon; NO-GO verdict"
+  },
+  {
+   "risk": "Regulatory/legal: unauthorized extraction of LP principal / jurisdiction restrictions",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "NO-GO; do not broadcast; legal review before action; no funds moved"
+  },
+  {
+   "risk": "Counterparty/admin: Moret deployer/admin could pause/change oracle or withdraw behavior; LP holders lose $0.0478",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "No admin needed for callable rebalance; immutable runtime code verified; preflight/fork; value dust"
+  },
+  {
+   "risk": "Token behavior: USDC.e transfer blacklist/restriction or proxy pause reverts payout",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork simulation proves live USDC.e transfer from vault to attacker succeeds at pin; preflight/fork abort on revert; gas-only loss"
+  },
+  {
+   "risk": "Chain/state: Polygon reorg or state change before inclusion invalidates tx",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh preflight immediately before broadcast; single recent transaction; no principal at risk"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/preflight.py",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/BatchDrain.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/MoretPoC.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridges_raw.json",
+  "evidence/calculations.json",
+  "evidence/collect_bridges.py",
+  "evidence/collect_economics.py",
+  "evidence/collect_live.py",
+  "evidence/dryrun.log",
+  "evidence/economics_raw.json",
+  "evidence/fork_batch_optimization.log",
+  "evidence/fork_constructor_and_optimization.log",
+  "evidence/fork_payout_curve.log",
+  "evidence/fork_poc_fresh.log",
+  "evidence/fork_trace_call0.log",
+  "evidence/live_state_pinned.json",
+  "evidence/source_abi_0x6585.json",
+  "evidence/source_decompiled_0x6585.sol",
+  "verdict.json"
+ ]
+}

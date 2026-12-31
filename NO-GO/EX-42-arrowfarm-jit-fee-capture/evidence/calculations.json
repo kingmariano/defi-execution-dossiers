@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-42",
+ "pin": {
+  "chain_id": 4663,
+  "block": 143741906,
+  "hash": "0x192beb05dfbb2c339dd623a71e27be82093398b349c05cd9c1268be094d2b11c",
+  "timestamp": 1797901768,
+  "timestamp_iso": "2026-12-22T01:09:28Z",
+  "base_fee_wei": 20000000
+ },
+ "staleness": {
+  "lastHarvest": 1796340899,
+  "lastHarvest_iso": "2026-12-03T23:34:59Z",
+  "elapsed_seconds": 1560869,
+  "elapsed_days": 18.065613425925925
+ },
+ "live_state_at_pin": {
+  "vault_totalSupply": 2078998530,
+  "vault_balances_spcx_wei": 95433205030488574,
+  "vault_balances_usdg_raw": 2048319414,
+  "strategy_fees0_spcx_wei": 1424516335406607818,
+  "strategy_fees1_usdg_raw": 188586344,
+  "strategy_lockedProfit": [
+   0,
+   0
+  ],
+  "depositFee_bps": 20,
+  "isCalm": true,
+  "maxTickDeviation": 10
+ },
+ "dossier_state_reconciliation": {
+  "dossier_pin": 143431531,
+  "dossier_vault_balances": [
+   272955884676803472,
+   2021249004
+  ],
+  "fresh_vault_balances": [
+   95433205030488574,
+   2048319414
+  ],
+  "total_value_approx_usd_at_spcx_153.32": 2062.9512329952745,
+  "dossier_total_value_approx_usd_at_spcx_152.26": 2062.80926700089,
+  "fees_unchanged": true,
+  "lastHarvest_unchanged": true,
+  "totalSupply_unchanged": true,
+  "note": "vault balances shifted composition because SPCX/USDG tick moved -226082 -> -225996 (+~0.86% SPCX); total value unchanged ~$2,063. totalLocked0/1 at old pin were already 54.440e15/7.437956e6 though lockedProfit was 0,0 (dossier table said 0/0 before - stale lock values existed but elapsed>1h so unlocked)."
+ },
+ "fresh_fork_poc": {
+  "usdg_buy_in_raw": 350000000,
+  "usdg_buy_in_usd": 350.0,
+  "spcx_bought_wei": 2286846446387294368,
+  "spcx_bought": "2.286846446387294368",
+  "shares_got": 351692215,
+  "share_fraction_bps": 1446,
+  "fees0_after_deposit_wei": 1476204010482496859,
+  "fees1_after_deposit_raw": 196311777,
+  "lockedProfit_after_harvest": [
+   1343345649539072142,
+   178643718
+  ],
+  "locked_value_usd_at_spcx_153.32": 384.6054729873306,
+  "lockedProfit_after_3601s": [
+   0,
+   0
+  ],
+  "withdraw_spcx_wei": 538421256262537968,
+  "withdraw_usdg_raw": 24972194715,
+  "sell_spcx_usdg_raw": 82326185,
+  "final_usdg_raw": 25054520900,
+  "initial_usdg_raw": 25000000000,
+  "net_usdg_raw": 54520900,
+  "gross_net_usd": 54.5209,
+  "early_exit_before_harvest_net_usdg_raw": -1029535,
+  "early_exit_net_usd": -1.029535
+ },
+ "prices": {
+  "SPCX_USD": 153.32,
+  "USDG_USD": 1.0000338285,
+  "ETH_USD": 1487.50411915,
+  "source": "DefiLlama coins API 2026-12-22 / GeckoTerminal"
+ },
+ "gas": {
+  "robinhood_gas_price_wei_live": 20130000,
+  "base_fee_pin_wei": 20000000,
+  "conservative_gas_used": 3617205,
+  "gas_eth": 7.281433665e-05,
+  "gas_usd": 0.10831162570004982,
+  "note": "attacker pays buy/deposit/withdraw/sell (~3.1M gas); 3,617,205 is full test including keeper harvest, so conservative"
+ },
+ "capital_all_in_usd": {
+  "principal_usdg": 350.0,
+  "usdg_bridge_impact_usd": 0.114095,
+  "eth_bridge_l1_gas_usd": 0.018682,
+  "robinhood_execution_gas_usd": 0.10831162570004982,
+  "min_capital_usd": 350.25,
+  "note": "USDG eth->robinhood Relay quote input 350 USDG output 349.907243 USDG (impact $0.114) + L1 gas $0.0187; plus 0.01 ETH gas quote (0.0099798 ETH output, impact $0.0299) as optional gas buffer; well under $500 wallet budget"
+ },
+ "exit_repatriation": {
+  "relay_quote_input_usdg_raw": 54589477,
+  "relay_quote_output_eth": 0.03679801780054617,
+  "relay_total_impact_usd": -0.152238,
+  "relay_total_impact_pct": -0.28,
+  "relay_origin_gas_eth": 2.2603240296e-06,
+  "relay_origin_gas_usd": 0.003343,
+  "relayer_fee_usdg": 0.079807,
+  "estimated_output_usd_for_54.5209": 54.368241479999995,
+  "net_after_exec_gas_usd": 54.25992985429995,
+  "canonical_arbitrum_withdrawal": "~7 day challenge + L1 claim gas; fallback only, not needed"
+ },
+ "profit_if_keeper_harvests_net_repatriated_usd": 54.25992985429995,
+ "blockers": [
+  "harvest(uint256) only StrategyFactory.rebalancers (keeper 0xa7B..., random caller reverts NotAuthorized 0xea8e4eb5); lastHarvest 18.07 days stale; no permissionless trigger found",
+  "1h lockedProfit maturity after keeper harvest; attacker must hold SPCX exposure in vault shares until harvest and +3601s",
+  "early exit before harvest loses $1.029535 plus gas vs $54.52 conditional max"
+ ],
+ "sources": [
+  "fork_poc_and_controls.log",
+  "live_state_pin.json",
+  "siblings_pin_143741906.json",
+  "relay quotes"
+ ]
+}

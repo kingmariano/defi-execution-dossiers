@@ -1,0 +1,16 @@
+{
+  "network": "ethereum-mainnet",
+  "chainId": 1,
+  "note": "Unsigned call template for the historical Arrakis ENS/WETH exploit script. The script deploys ArrakisAttack and calls attack(1800e18); deployment address is derived at runtime from the user's key/nonce. Current live state is NO-GO: preflight/simulation aborts (loss at block ~26682458); only a fork at historical parent block 25817965 reproduces the 2.941350352900037140 WETH surplus. No keys or signed transactions are present.",
+  "calls": [
+    {
+      "kind": "contract_call",
+      "to": "<ArrakisAttack deployed address>",
+      "data": "0x64dd891a",
+      "signature": "attack(uint256)",
+      "value": "0x0",
+      "gasLimit": "0x2a0000",
+      "note": "ABI calldata example for attack(1800e18) is 0x64dd891a + 0x000...6 1800e18; forge script generates exact tx."
+    }
+  ]
+}

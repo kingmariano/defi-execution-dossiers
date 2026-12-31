@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-392",
+  "protocol": "Zapfi",
+  "chain": "Arbitrum One (also Base/Optimism/Ethereum patched siblings)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.13,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "All Zapfi pools are empty at fresh pins: Arbitrum v1 ETH 0x12A9 nextIndex=0/0 ETH; Arbitrum v1 USDT 0xB3bE isEmergencyMode=true, nextIndex=4, 0 USDT, historical nullifier 0x04f0...9b04 spent; Arbitrum v2, Base, Optimism, Ethereum pools nextIndex=0 with 0 balances. Live extractable now = $0.",
+    "Trigger is not permissionless: the exploit needs a victim's valid Groth16 withdrawal proof/calldata (note witness secret) broadcast to the public mempool/sequencer. A new deposit by the attacker only returns the attacker's own funds minus the 0.1% fee; no note witness exists to steal, and no flashloan/LP/collateral loop can supply it.",
+    "Historical replay proves code-level exploitability only (2/2 fork tests at Arbitrum block 370824330, attacker +4,995,000 USDT units, victim 0, pool -5,000,000), but that state is gone: historical victim tx 0xee80...504e at block 370824331, pool now emergency/empty and nullifier spent.",
+    "Dossier error: it claimed no code/deployer nonce 0 on Ethereum. Live Ethereum deployer nonce is 9 with patched 0x12A9.../0xB3bE... pools (verified source recipientPublic 5-signal, nextIndex=0, 0 balances) and RelayReceiver 0xa5f5...; no value and not vulnerable, but dossier recon was wrong.",
+    "Zero live TVL means max_profit_usd=0; a future victim would need withdrawal amount >= ~5.14 USDT/ETH to clear $5 net after ~$0.13 gas (99.9% payout), and any public victim calldata is a competitive front-run on Arbitrum's FCFS sequencer with no canonical private mempool (copycats can steal the same proof)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

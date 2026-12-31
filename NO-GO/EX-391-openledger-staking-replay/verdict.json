@@ -1,0 +1,162 @@
+{
+  "ex_id": "EX-391",
+  "protocol": "OpenLedger",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26740774,
+  "state_checked_at": "2026-12-30T04:36:11Z",
+  "min_capital_usd": 2.47,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed/impossible: exploit requires zero token principal (Bank pays recipient); EIP-712 digest binds msg.sender=recipient and manager signature, so no flashloan can forge signature or change sender; Aave V3 OPEN unlisted (data provider returns 0,0,0), Balancer V2 OPEN balance 0, Morpho Blue OPEN balance 0, Uniswap V3/V2/Sushi OPEN liquidity 0",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 1746.52,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is target chain and ETH treasury; native ETH gas, no inbound bridge needed. Exploit pays OPEN from Bank, so token acquisition not needed; if acquiring OPEN, buy on BSC PancakeSwap V3 pool 0x419f8539c423D66dc42Bd80D6f0Bdd6fD4C21DCe then LayerZero OFT BSC->ETH.",
+  "bridge_route_chain_to_eth": "Profit is already on Ethereum as OPEN, but OPEN has ZERO Ethereum DEX liquidity (Uniswap V3 OPEN/WETH 0x8535.../0x988b... liquidity=0 and 0x988b holds 0.004 OPEN/255 wei WETH; OPEN/USDC 0xC501... liquidity=0; no UniV2/Sushi pair). Exit requires LayerZero V2 OFT: ETH OpenOFTAdapter 0xb548A9D3E8A3fbd821BD52fB915d752BDc8Cf679 (endpoint 0x1a44076050125825900e736c501f859c50fE728c, peer EID30102=0xA227...9447, approvalRequired=true) -> BSC OmnichainOpen 0xA227Cc36938f0c9E09CE0e64dfab226cad739447; quoteSend for 23,926.98 OPEN native fee 990,929,512,463,169 wei (0.00099093 ETH ~$1.525); then PancakeSwap V3 OPEN/USDT pool 0x419f8539c423D66dc42Bd80D6f0Bdd6fD4C21DCe fee=100 (0.01%): QuoterV2 23,926.983 OPEN -> 1,748.993100199319140321 USDT at BSC block 142320579; fallback CEX OPEN/USDT or hold OPEN (ETH realizable $0); USDT BSC->ETH via Relay/CCTP/CEX UNVERIFIED ~$0.1-2.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; exact command: CONFIRM_BROADCAST=YES CONFIRM_RECIPIENT_CONTROL=YES PRIVATE_RPC_URL=REDACTED ./submit.sh --phase replay --broadcast. Copycat cannot steal payout because digest binds msg.sender=recipient; they can only pre-commit variant stakingId (griefing). NO-GO for external attacker due recipient/manager gate.",
+  "siblings": [
+    {
+      "target": "OpenLedger Staking p1 / Bank p1",
+      "chain": "Ethereum",
+      "address": "0x339c888C71605937661F58F6115B693f6a62057D / 0xd12A277f2F0f66d187F6cEaf32654bBBeFFdb143",
+      "tvl_or_liquidity": "Bank 179,826.474760263559673645 OPEN; max permit 11,963 OPEN -> 2 extra payouts 23,926.983 OPEN",
+      "estimated_extractable_usd": "0 unprivileged; $1,746.52 conditional on signed recipient key",
+      "status": "LIVE fork-proven at block 26740774; recipient/manager gate",
+      "evidence": "evidence/openledger_state_pin_26740774.json; evidence/fork_p1_gate.log"
+    },
+    {
+      "target": "Staking p2/p3/p4/p5/p6/main",
+      "chain": "Ethereum",
+      "address": "0xA65E.../0xc125.../0x1698.../0x9424.../0x6091.../0x7014...",
+      "tvl_or_liquidity": "Banks 185,552.36 / 253,205.16 / 7,224.90 / 176,476.24 / 260,498.54 / 24,761.53 OPEN",
+      "estimated_extractable_usd": "0 unprivileged; same recipient gate; p4 insolvent for max permit 11,974.49 OPEN",
+      "status": "same verified source; config1 isPublic=false; nextStakeId unchanged since dossier",
+      "evidence": "evidence/openledger_state_pin_26740774.json"
+    },
+    {
+      "target": "BSC Staking/Bank main",
+      "chain": "BSC",
+      "address": "0x701491C15F4f405Cfb725192EF332A391D2Aa54d / 0xaDB85bDF08E492E9B62B0d0F705113d1E379ED85",
+      "tvl_or_liquidity": "Bank 11,278.7135 OPEN",
+      "estimated_extractable_usd": "0 unprivileged; independent chain EIP-712 domain; 7-day cooldown",
+      "status": "same source; no cross-chain ETH sig replay",
+      "evidence": "dossier pinned_state_inventory.json"
+    },
+    {
+      "target": "OpenLedger L2 Vault/Credit",
+      "chain": "OpenLedger L2 (1612)",
+      "address": "0xF8Cc... / 0x6a2d...",
+      "tvl_or_liquidity": "Vault 8,003.46 native OPEN",
+      "estimated_extractable_usd": "0",
+      "status": "separate unverified contracts; unaffected",
+      "evidence": "dossier pinned_state_inventory.json"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "all",
+      "address": "pocs/INDEX.csv 416 + reports EX-01..EX-389",
+      "tvl_or_liquidity": "only EX-391 references OpenLedger; no existing EX-391 report; unrelated to EX-400/401 and EX-371/150",
+      "estimated_extractable_usd": "0",
+      "status": "no duplicate",
+      "evidence": "pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Decisive recipient/manager signature gate: Staking.requestUnstakeWithCommitment computes EIP-712 digest with msg.sender as recipient and requires ECDSA.recover == config.manager; fresh attacker cannot call as historical recipient and cannot obtain manager permit on-chain. Fresh fork at block 26740774: attacker 0xBEEF variant call reverts Unauthorized and Bank balance unchanged; only vm.prank(recipient) yields 23,926.983 OPEN.",
+    "No permissionless permit source: p1-p6 config1 isPublic=false (stake() disabled), manager keys are off-chain trusted signers; all 4,616 historical Unstaked recipients scanned: 4,613 EOAs (require private key) + 3 EIP-7702 MetaMask Delegator contracts requiring owner/EntryPoint authorization; none is a permissionless contract.",
+    "Flashloan/cross-chain cannot bypass: zero principal needed but digest binds sender/manager signature; Aave/Balancer/Morpho OPEN liquidity 0, Ethereum OPEN DEX liquidity 0; BSC same source has independent chain domain and BSC recipient gate; conditional p1 max is $1,746.52 only if recipient key controlled (needs LayerZero bridge to BSC + PancakeSwap sale).",
+    "Dossier overstatement: headline EXTRACTABLE HIGH treats PoC vm.prank(recipient) as external attacker; also quoted $0.0757 from DefiLlama TVL ratio and omitted zero Ethereum DEX exit for OPEN. Expected profit now for us $0."
+  ],
+  "risks": [
+    {
+      "risk": "Access/victim gate: requires control of signed permit recipient key (e.g. 0x10e9...aC70) or new manager-issued EIP-712 permit; cannot manufacture on-chain",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not attempt; package aborts unless PRIVATE_KEY matches RECIPIENT and recovered signer equals config.manager; only recipient cooperation changes verdict"
+    },
+    {
+      "risk": "Smart contract: Staking/Bank non-upgradeable but manager can rotate/change config or owner fund/drain Bank; uint interest rounding trivial 1.000041x",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks codehashes, config manager/bank/token/isPublic, replayGuard states; fork proof exact payout; min/max checks"
+    },
+    {
+      "risk": "Market: OPEN price falls or BSC exit slippage; zero Ethereum DEX liquidity means bridge required; if bridge fails realizable value on ETH is $0",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live BSC QuoterV2 quote 1,748.99 USDT; BSC pool 2.26M OPEN/175k USDT deep enough for 23.9k; CEX/Relay USDT fallback; hold OPEN if bridge unavailable"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong key/recipient, variant already consumed, gas spike, nonce/ordering",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight replayGuard/variant checks; env-only key; private RPC; confirm gates; gas ~$0.93; retry safe if commitment remains"
+    },
+    {
+      "risk": "MEV/front-run: public mempool copycat pre-commits variant or sandwiches recipient txs",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Flashbots Protect/MEV Blocker; msg.sender-bound digest prevents payout theft; submit variants privately"
+    },
+    {
+      "risk": "Bridge: LayerZero V2 OFT adapter/endpoint/DVN failure, delay, fee/options change, custody risk",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live quoteSend native fee 990,929,512,463,169 wei; standard LayerZero peer; small conditional amount; fallback CEX or hold; no ETH DEX means bridge is mandatory for cash"
+    },
+    {
+      "risk": "Regulatory/legal: token/staking characterization, sanctions/KYC for CEX off-ramp",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain call; no KYC on-chain; small conditional amount; user legal review if off-ramping"
+    },
+    {
+      "risk": "Counterparty/admin: manager 0x4EF9... / owner 0xd959... / deployer 0x7793... controls permit issuance and configs; p4 bank insolvent vs max permit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No admin action needed once permit exists; preflight rejects changed manager/bank; p4 requires smaller permit; recipient key control remains bottleneck"
+    },
+    {
+      "risk": "Token behavior: OPEN standard ERC20 18 decimals no fee/rebase observed; BSC OmnichainOpen OFT peer; EIP-7702 recipients are owner-authorized Delegators",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified totalSupply 1e9/codehashes; BSC quote exact; recipient scan verified code; no freeze observed"
+    },
+    {
+      "risk": "Worst-case loss: external attacker $0 attempted/$0 lost; conditional recipient attempt costs ~$2.47 gas+LZ fee if revert/stuck, OPEN held with ETH DEX realizable $0 until bridged",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Bounded gas; abort before broadcast unless recipient control confirmed; bridge/sell before counting value; no principal at risk"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Preflight.s.sol",
+    "broadcast/script/Replay.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_plan.json",
+    "evidence/ForkProof.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_quotes.json",
+    "evidence/bsc_exit_liquidity.json",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/flashloan_proof.json",
+    "evidence/fork_p1_gate.log",
+    "evidence/openledger_state_pin_26740774.json",
+    "evidence/recipient_scan.json",
+    "evidence/siblings_dupes.json",
+    "verdict.json"
+  ]
+}

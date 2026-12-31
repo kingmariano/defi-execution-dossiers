@@ -1,0 +1,51 @@
+EX-04 live state capture
+Mezo RPC provider: public Mezo mainnet RPC (env MEZO_RPC_URL; no key-bearing URL stored)
+Pinned Mezo block: 14056563 (2026-12-22T00:32:21Z, hash 0xd375376928fbc0289945ee6c89054a196ecd3f5fe989466f305a4483bc427c74)
+Mezo chain id: 31612
+Ethereum cross-check block for bridge/exit: 26682367 (2026-12-22T00:31:47Z, hash 0x1eb27ed5865e4349e779ba3cd83bb15c10fd36345cc7077339e22df02508473f)
+
+Legacy veBTC family (same deployer 0x123694886DBf5Ac94DDA07135349534536D14cAf):
+proxy 0x7D807e9CE1ef73048FEe9A4214e75e894ea25914 -> impl 0x3106675EDE4A64d70131247466FD8704A3d42123
+  impl size 16012, runtime keccak256 0xc9a6627aed090eca888d930de87817834bfe468129d98c4d9f8da6f199025e01
+  forwarder() = 0xE6F919e62c370Ef04EDF4cA5E2a901Ea1aa87085 (MezoForwarder, live)
+  token() = 0x7b7C000000000000000000000000000000000000 (BTC precompile)
+  supply() = 960000000000000 wei (0.00096 BTC)
+  BTC.balanceOf(legacy proxy) = 960000000000000 wei (exact reconciliation)
+  voter() = 0x3A4a6919F70e5b0aA32401747C471eCfe2322C1b; team() = 0x98D8899c3030741925BE630C710A98B57F397C7a; tokenId() = 22
+  NFT 4 owner 0x23d8E5dF699CF9A6F88DAD42287163B74e72cdEb amount 10000000000000 end 1759363200 voted false escrowType 0 (NORMAL)
+  NFT 7 owner 0xd16F12b1C5B1CFbc14893b620578196021E97e68 amount 949000000000000 end 1760572800 voted false escrowType 0
+  NFT 14 owner 0xE776A46359cB94a8C8e9f6b253292bA9fb1143a1 amount 1000000000000 end 1762387200 voted false escrowType 0
+  All three expired before pin timestamp 1797899541; sum amounts = 960000000000000 wei = supply = BTC balance.
+
+Current veBTC family:
+proxy 0x3D4b1b884A7a1E59fE8589a3296EC8f8cBB6f279 -> impl 0x41d0d67648bEc455052e17264CE1FC2314B75aE3
+  forwarder() = 0x0000000000000000000000000000000000000000
+  supply() 783462687520812756552; proxy BTC balance 783287590171795382174
+Current veMEZO proxy 0xb90fdAd3DFD180458D62Cc6acedc983D78E20122 impl 0x38fb7e0a3a7f1dd8610fa84c446e924e58d30d9c
+  forwarder() = 0x0000000000000000000000000000000000000000; supply() 288468205026923879246986208
+
+Legacy siblings (not extractable):
+old Voter 0x3A4a6919F70e5b0aA32401747C471eCfe2322C1b: length 0, BTC 0
+old RewardsDistributor 0x535E01F948458E0b64F9dB2A01Da6F32E240140f: BTC 0, tokenLastBalance 42110856900686558 wei (0.0421108569 BTC) > balance
+old ChainFeeSplitter 0xcb79aE130b0777993263D0cdb7890e6D9baBE117: BTC 1304933139009848 wei (0.001304933139009848 BTC), activePeriod 1764806400, needle 60
+  updatePeriod() eth_call from attacker reverts arithmetic underflow/overflow panic 0x11 (inside old RewardsDistributor.checkpointToken tokenBalance - tokenLastBalance); no other withdrawal path in source.
+Mezo gas price: 1462500 wei; baseFee 1300000 wei.
+
+Mezo bridge precompile 0x7b7c000000000000000000000000000000000012:
+sourceBTCToken = 0x18084fbA666a33d37592fA2633fD49a74DD93a88 (tBTC on Ethereum)
+getMinBridgeOutAmount(BTC) = 200000000000000 wei (0.0002 BTC)
+getMinBridgeOutAmountForBitcoinChain() = 9027000000000000 wei (~0.009027 BTC; Bitcoin L1 route not usable for 0.00096 BTC)
+getOutflowLimit(BTC) = 4e18 wei (4 BTC); getOutflowCapacity(BTC) = 3.974104e18 wei (3.974104 BTC)
+getBridgeOutChains() = [0,1] (Ethereum, Bitcoin)
+getCurrentSequenceTip() = 36003
+Ethereum MezoBridge proxy 0xF6680EA3b480cA2b72D96ea13cCAF2cFd8e6908c -> impl 0x58d28da13cb18d1560d3eb0f992d58a1d773a625 (size 22569, keccak 0x8dc1827b6641e178fe9127739e56e94d068da3cde91ce13be8858bf18f318099)
+  minTBTCAmount() = 100000000000000 wei (0.0001 tBTC minimum for bridgeTBTC deposit)
+  btcDepositInitializationDisabled() = true (native BTC deposit init closed; bridgeTBTC still open)
+  withdrawalFee() = 0 bps; flatWithdrawalFees(tBTC) = 27000000000000 wei (0.000027 tBTC)
+  attestationThreshold() = 7; bridgeValidatorsCount() = 10; sequence() = 36003; owner Safe 0x98D889...
+  tBTCCurve2BTC quote at Ethereum pin: 0.0009 tBTC -> 89730 sats WBTC (ratio 0.997); 1 tBTC -> 0.9970? see bridge_and_exit.json.
+
+Fork verification (evidence/fork_verify.log, 6 tests passed at Mezo block 14056563 with custom BTC precompile stubbed in upstream revm):
+- legacy state/hash assertions pass
+- atomic constructor drain burns IDs 4,7,14, sets legacy supply 0, emits BTC transfer calls to beneficiary totaling 960000000000000 wei; measured constructor gas 3,945,477
+- negatives: direct transfer/withdraw revert; wrong suffix via forwarder fails and leaves owner; current veBTC forwarder=0 rejects forged request; second withdraw reverts.

@@ -1,0 +1,91 @@
+{
+ "fresh_pin_balances": {
+  "Arbitrum_diamond_USDT": 5924101,
+  "Polygon_diamond_USDT": 2242288,
+  "Polygon_diamond_USDCe": 3609353,
+  "Polygon_diamond_DAI": 3856770240890447,
+  "BSC_diamond_USDT": 7667224731608002092,
+  "BSC_diamond_BUSD": 4111491086102429979,
+  "zkSync_diamond_WETH": 3266372252995518,
+  "zkSync_diamond_native_wei": 210000000007
+ },
+ "cbridge_disabled": {
+  "BSC_minSend_USDT": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+  "BSC_maxSend_USDT": 1,
+  "BSC_minSend_BUSD": 20000000000000000000,
+  "BSC_maxSend_BUSD": 150000000000000000000,
+  "Arbitrum_minSend_USDT": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+  "Arbitrum_maxSend_USDT": 1,
+  "Polygon_minSend_USDT": "max_uint256",
+  "Polygon_maxSend_USDT": 1,
+  "Polygon_minSend_USDCe": "max_uint256",
+  "Polygon_maxSend_USDCe": 1,
+  "Arbitrum_disable_txs": [
+   "0x7c2a9c4ad30eff1ebcd05bc79dc212749bd1426a271a307a7d9008eb82012ee6 block 537658818",
+   "0x88cffcd1df5511830f45ceee3d156b7863b6d9244e3c0c498209311831cd32c4 block 537658836"
+  ],
+  "Arbitrum_fresh_call": "execution reverted: amount too small (see fork_tests.log)",
+  "cbridge_api": "getTransferConfigsForAll marks USDT/USDC/BUSD xfer_disabled=true and transfer_disabled=true on 56/42161/137/1/10"
+ },
+ "stargate_dead": {
+  "totalWeight_BSC_USDT_pool_0x9aA83081AA06AF7208Dcc7A4cB72C94d057D2cda": 0,
+  "totalWeight_Arbitrum_USDT_pool_0xB6CfcF89a7B22988bfC96632aC2A9D6daB60d641": 0,
+  "totalWeight_Polygon_USDT_pool_0x29e38769f23701A2e4A8Ef0492e19dA4604Be62c": 0,
+  "swap_revert": "SafeMath: division by zero at Pool.sendCredits (totalWeight=0)"
+ },
+ "hyphen": {
+  "BSC_USDT_deposit_min_raw": 10000000000000000000,
+  "BSC_USDT_deposit_max_raw": 50000000000000000000000,
+  "Arbitrum_USDT_deposit_min_raw": 10000000,
+  "Arbitrum_USDT_deposit_max_raw": 50000000000,
+  "Polygon_USDT_deposit_min_raw": 10000000,
+  "Polygon_USDT_deposit_max_raw": 100000000000,
+  "Polygon_USDCe_deposit_min_raw": 10000000,
+  "Polygon_USDCe_deposit_max_raw": 200000000000,
+  "BSC_USDT_source_topup_test": "succeeded source-side with top-up to 12 USDT; diamond drained, Hyphen pool +12e18",
+  "destination_executor_status": "No AssetSent events found in recent history on Ethereum (blocks 26,000,000-latest), Polygon (80,000,000-latest), Arbitrum (480,000,000-latest); Arbitrum/Polygon/Ethereum USDT getCurrentLiquidity() reverts arithmetic underflow. Hyphen deposits would be trapped; excluded."
+ },
+ "multichain": {
+  "BSC_USDT_call": "reverted AnyswapV3ERC20: FORBIDDEN",
+  "Arbitrum_USDT_eth_call": "success (router 0x650Af55D5877F289837c30b94af91538a7504b76, anyToken 0x05e481b19129b560e921e487adb281e70bdba463)",
+  "Polygon_USDT_eth_call": "success (router 0x4f3Aff3A747fCADe12598081e80c6605A8be192F, anyToken 0xe3eeda11f06a656fcaee19de663e84c7e61d3cac)",
+  "relay_status": "bridgeapi.multichain.org and bridgeapi.anyswap.exchange unreachable (HTTP 000); Arbitrum router LogAnySwapOut=0 since block 400,000,000; Polygon router 1 log at block 99,836,873; no verified destination payout, TVL ~$0 on Polygon/Arbitrum, $77 BSC. Excluded as dead/trap.",
+  "tokens_mapping": {
+   "BSC_USDT_any": "0xedf0c420bc3b92b961c6ec411cc810ca81f5f21a",
+   "BSC_BUSD_any": "0xab7efd5333f5a636488cda6f8c1b5a128977ab93"
+  }
+ },
+ "siblings": [
+  {
+   "chain": "zkSync Era",
+   "target": "PlexusDiamond 0x7667915530FBF47FF822770d2A4458766ABcCcBC",
+   "balance": "0.003266372252995518 WETH (~$5.14)",
+   "status": "excluded: multi-hop SwapFacet uses subtraction LibPlexusUtil, no single-hop fallback; duplicate-output/allowlist path UNVERIFIED; no live exploit proven"
+  },
+  {
+   "chain": "BSC legacy",
+   "target": "0xd8b4647c008930ad2da3eb70e34589eefc22112e",
+   "balance": "0.499537777340192684 USDT + 555 wei BUSD",
+   "status": "below $1, only legacy swap/dust; no live bridge path"
+  },
+  {
+   "chain": "Polygon legacy",
+   "target": "0xc318aab0f656905dad4185fff77c16d742365c08",
+   "balance": "0.25 POL native",
+   "status": "~$0.014; dust"
+  },
+  {
+   "chain": "BSC current",
+   "target": "0xb1b3Ab4327020959D1243536CFEd69fA21B8C0C6",
+   "balance": "7.667224731608002092 USDT + 4.111491086102429979 BUSD (~$11.78)",
+   "status": "stranded: cBridge disabled, Stargate dead, Hyphen min cap 10 & dead executors, Multichain FORBIDDEN; excluded from max"
+  },
+  {
+   "chain": "Base/Avalanche/Scroll/Optimism/Fantom",
+   "target": "other PlexusDiamond deployments",
+   "balance": "0 or dust (Fantom 0.000000000026 WFTM; Avalanche/Base/Scroll/Optimism 0 major tokens)",
+   "status": "nothing extractable"
+  }
+ ],
+ "duplicates": "pocs/INDEX.csv only EX-228/PLEXUS; no EX-01..EX-223 report mentions Plexus or these diamond addresses; no duplicate GO."
+}

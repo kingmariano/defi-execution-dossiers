@@ -1,0 +1,68 @@
+{
+ "assigned_dossier": "EX-400/EX-401 both describe same shared fixed Fan App/fan.fun Keys contract 0x1Ce2521E11D1FF489BE872a4091fE423F4E4eA44",
+ "pocs_index_rows": [
+  {
+   "ex": "EX-51",
+   "protocol": "fan.fun",
+   "chain": "HyperEVM",
+   "block": "54504487",
+   "note": "original duplicate-subscriber claim() dossier; report execution-campaign/reports/EX-51-fan.fun-duplicate-claim (NO-GO at old pin because one-day net <$5)"
+  },
+  {
+   "ex": "EX-400",
+   "protocol": "Fan App Perps",
+   "chain": "HyperEVM",
+   "block": "55181491",
+   "note": "shared family Keys claim() dossier; notes duplicate of EX-51 dedupe at synthesis"
+  },
+  {
+   "ex": "EX-401",
+   "protocol": "Fan App Spot",
+   "chain": "HyperEVM",
+   "block": "55181491",
+   "note": "identical to EX-400/EX-51; duplicate of EX-51/fan-app-perps"
+  }
+ ],
+ "other_files_matching_fan_or_keys": [
+  "extractables/executable_now/EX-51-fan.fun-duplicate-claim.md",
+  "extractables/conditional/EX-400-fan-app-perps-keys-duplicate-claim.md",
+  "extractables/conditional/EX-401-fan-app-spot-keys-duplicate-claim.md",
+  "extractables/README.md",
+  "pocs/INDEX.csv"
+ ],
+ "conclusion": "Confirmed overlap: EX-400, EX-401 and EX-51 all reference the same Keys contract 0x1Ce252... and the same claim() duplicate-subscriber bug. No distinct Fan App Perps/Spot contract exists. To avoid duplicate counting, only EX-400 (chosen canonical for Wave3 shared-family target) carries GO maturity_gated; EX-401 is NO-GO duplicate; EX-51 remains prior NO-GO whose old one-day analysis missed the 62-day time-accrual. Parent should keep at most one GO across EX-51/400/401.",
+ "siblings_table": [
+  {
+   "target": "fan.fun Keys shared contract",
+   "chain": "HyperEVM 999",
+   "address": "0x1Ce2521E11D1FF489BE872a4091fE423F4E4eA44",
+   "tvl_balance_hype": 426.7032933333334,
+   "estimated_extractable": "$5.11 at day62 after bridge (canonical EX-400)",
+   "status": "live immutable; verified code hash unchanged; sole value contract"
+  },
+  {
+   "target": "Fan App Perps/Spot interfaces",
+   "chain": "Hyperliquid L1",
+   "address": null,
+   "tvl_balance_hype": 0,
+   "estimated_extractable": "0 (off-chain interface only; own builder EOA code0/nonce0)",
+   "status": "DefiLlama deadUrl=true, no contract"
+  },
+  {
+   "target": "other fan.fun creators (38 unlocked)",
+   "chain": "HyperEVM 999",
+   "address": "0xdc6b..., 0xf9725..., 37 others (live_state_pin.json)",
+   "tvl_balance_hype": "42 pending creators at pin, 38 unlocked",
+   "estimated_extractable": "$5.11 aggregate at day62; no single creator >=$5 until ~187d",
+   "status": "included in maturity curve"
+  },
+  {
+   "target": "other chains",
+   "chain": "all",
+   "address": "n/a",
+   "tvl_balance_hype": 0,
+   "estimated_extractable": "0",
+   "status": "no Keys deployment outside HyperEVM; deployer nonce1 single CREATE; no cross-chain sibling"
+  }
+ ]
+}

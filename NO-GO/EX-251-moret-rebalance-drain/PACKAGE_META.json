@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-251",
+  "protocol": "Moret",
+  "chain": "Polygon (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.033023,
+  "min_capital_usd": 0.077417,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: maximum gross extractable value is the entire vault USDC.e balance 47,810 raw = $0.047799 at pin 99926232 (vault LP supply 1e18 unchanged; 40 calls drain 47,713 raw leaving 97; 18-call constructor drains 44,924 raw); $0.047799 is 104.6x below the $5 GO threshold; even ~60+ calls cannot exceed $0.047810",
+    "Prepared Polygon-funded best case net is only +$0.033023 after optimal constructor gas 799,826 units x 275 gwei = 0.21995215 POL = $0.011891 (POL $0.054064, USDC $0.999779); best separate-tx path 8 calls net +$0.016654 (dossier 10-call net +$0.01536 approx; it understated constructor batching and overstates all-in economics)",
+    "From ETH treasury minimum Relay 1->137 working quote is 0.00005 ETH = $0.077417 -> 0.8532585677 POL with ~$0.031283 execution fee, which alone exceeds gross; 0.000001 ETH fails NO_SWAP_ROUTES_FOUND; Across ROUTE_NOT_ENABLED; repatriating 0.0478 USDC.e back to Ethereum via Relay/LiFi/PoS bridge fixed fees exceed gross, so expected net now after all-in funding/repatriation is $0.00 (realizable value $0)",
+    "Not loopable / one-shot: balance decays geometrically ~14.44% per call with no time accrual, no replenishment, no epoch/reward; optimal batch consumes vault to dust; vault USDC.e is LP principal, totalSupply unchanged; maturity none",
+    "Other 16 Moret holders hold ~$54.6 USDC.e but all revert on rebalance() at fresh pin; only 0x6585 exploitable; no sibling can reach $5",
+    "Dossier state slightly changed: getOption(0) multiplier 124,641,869 at pin 99811250 vs 124,814,053 at 99926232 (+0.138%), first payout 6,897 -> 6,906, 10-call total 37,739 -> 37,763; vault balance/supply/code unchanged"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

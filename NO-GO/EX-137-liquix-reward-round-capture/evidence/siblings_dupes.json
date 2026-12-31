@@ -1,0 +1,40 @@
+{
+  "overlap_check": {
+    "pocs_index": "Only EX-137 mentions LiquiX (pocs/INDEX.csv line 138); no other EX dossier overlaps. Existing execution-campaign reports searched for LiquiX/RewardTracker: none prior.",
+    "dossier_claims_reconciled": "Pinned block 535942456 state unchanged at fresh pin 536392870; live proxy getCurrentRewardTracker()=0x3b149Ccc1d5c21a6B0922D8c21998cc5e0fC0B94 (proxy slot 1). Etherscan metadata listed previous implementation 0x7cf052..., but live proxy resolves to 0x3b149...; dossier's live implementation address is correct."
+  },
+  "siblings": [
+    {
+      "target": "Arbitrum RewardTracker proxy (EX-137 target)",
+      "chain": "Arbitrum",
+      "address": "0x8d6Fd7e2806D6FEb1B18394705b7CC28DcdB51f0",
+      "liquidity_or_cap": "RT WETH balance 0.001278579369099529 WETH; stale round 93; next WETH reward = 0 (no prior WETH payer in round)",
+      "estimated_extractable": "$1.90 net all-in own-capital/Balancer; $1.73 with Aave 5 bps flashloan",
+      "status": "LIVE, fork-proven at block 536385081"
+    },
+    {
+      "target": "Optimism RewardTracker proxy",
+      "chain": "Optimism",
+      "address": "0x3f28b47050A4B79E515fCfCE2af41744c42084Ae",
+      "liquidity_or_cap": "currentInfoIndex=55, lastCalculateTime=1728621079 (stale); round55 current WETH 49,918,638,368,366 / next 617,336,478,394,213; OP current 103,442,448,579,207,487 / next 918,469,957,911,304,855; RT balances WETH 0.0065189, OP 3.3163",
+      "estimated_extractable": "Immediate stale-advance diluted by existing next-round WETH/OP payers; after 3-day interval round56.current = 0.000617 WETH + 0.918 OP (<$2 at optimistic OP price) -> below $5",
+      "status": "LIVE stale at block 161272744 but not economically viable now; UNVERIFIED OP price"
+    },
+    {
+      "target": "Polygon RewardTracker proxy",
+      "chain": "Polygon",
+      "address": "0xb8C9f8Eef9324eE5E1ad713dBD27A82a37BC0E00",
+      "liquidity_or_cap": "currentInfoIndex=41, lastCalculateTime=1794812015 (stale 3,332,252s); all current pools 0 except USDC 1 micro-USDC; next pools all 0; RT balances WETH 0.05147, WBTC 35995 sats, LINK 0.024, WPOL 7.286 (unaccounted, not payable by getRewardInfo)",
+      "estimated_extractable": "1 micro-USDC max via stale-advance (~$0.000001)",
+      "status": "LIVE stale at block 99625823 but economically zero"
+    },
+    {
+      "target": "Other Arbitrum RewardProxyContract instances from creator scan",
+      "chain": "Arbitrum",
+      "address": "0x9f1dee41e189f0b4759b88e06e6cd7e45b88d6ee (idx 2, last 1698732120), 0x5c9b30d6a170291968d8d454048058a13b698882 (idx 3, last 1698733199), 0xe6957a5ca89e8af8d7b9a2e3180dd50e197b4123 (idx 0 uninitialized)",
+      "liquidity_or_cap": "legacy deployments; queryRewardInfo decode hit rate limits/long RPC calls",
+      "estimated_extractable": "UNVERIFIED; legacy/uninitialized siblings, not the target",
+      "status": "UNVERIFIED sibling scan"
+    }
+  ]
+}

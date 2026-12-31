@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-19",
+  "protocol": "SHPRD",
+  "chain": "Arbitrum One (42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.92,
+  "max_profit_usd": 1.39,
+  "min_capital_usd": 150.5,
+  "loops": 4,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 after all costs: live-pin fork max net ~$1.39 (4x150 USDC loops gross 1.854132 USDC) and expected net now ~$0.92 (150 USDC cycle gross 1.131132; 175 USDC optimum single gross 1.165049); trivial loop does not exceed $5.",
+    "Liquidity cap: cheap LUSD depth only ~215 LUSD (Camelot v3 158.83 + Uniswap v3 56.28) with 50 bp vault exit fee; 5th loop negative (-16,992 raw), decay 1,131,132 -> 491,324 -> 183,369 -> 48,307 -> -16,992 raw.",
+    "Mainnet LUSD ~$1.02758 vs Arbitrum ~$1.0005-1.0018; bridging LUSD in (0.25% + gas / 0.6% out) destroys the 2.7% spread, so no larger-size bridge rescue.",
+    "Dossier lock claim inaccurate: actual vault blocks only same-timestamp redeem (wait 1s/next timestamp succeeds, error 0x53d55585 on wait 0); no 1000s lock, but still NO-GO on economics."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

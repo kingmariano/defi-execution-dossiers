@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-226",
+  "protocol": "Perpie",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.66,
+  "max_profit_usd": 0.74,
+  "min_capital_usd": 0.51,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live residual at pin 537906413 is 497,297,518,491,915 wei = 0.000497297518491915 ETH; Chainlink ETH/USD $1,537.4625 gives gross ceiling $0.7646, already < $5",
+    "Fork-realised drain (50e12 wei gas buffer) extracts 448,319,878,491,915 wei = $0.68927 gross; after Across funding fee $0.00688 and repatriation fee $0.01921, net now = $0.66318 (< $5); absolute max net after bridges $0.7385",
+    "Factory nonce=2 at both dossier and fresh pins proves only one PerpieWallet exists; v1 factories nonce=1 (0 wallets); no sibling funded wallets, no loop/time-accruing stream",
+    "FeesManager is not an unprivileged path: initialize reverts 'Initializable: contract is already initialized', owner is Safe 2/2, withdraw onlyOwner",
+    "Flashloan cannot change economics: principal 0, gas float $0.0039 << $500; gross is capped by wallet balance. Verdict flips only if a funded wallet holds >= ~0.00325 ETH or ETH price > ~$10,053 for this wallet"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

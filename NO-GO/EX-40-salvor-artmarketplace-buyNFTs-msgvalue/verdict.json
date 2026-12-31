@@ -1,0 +1,115 @@
+{
+ "ex_id": "EX-40",
+ "protocol": "Salvor",
+ "chain": "Avalanche C-Chain",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 103755700,
+ "state_checked_at": "2026-12-22T00:55:53Z",
+ "min_capital_usd": 2.217,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0.27,
+ "max_profit_usd": 0.43,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Li.Fi/Layerswap ETH->AVAX (~16s; 0.003 ETH -> 0.77495 AVAX; fees 0.0000075+0.00001324 ETH + send gas 0.0000364 ETH \u2248 $0.085); fallback Avalanche Bridge/Core ETH->WETH->AVAX or CEX (KYC); capital 0.38774 AVAX \u2248 $2.22",
+ "bridge_route_chain_to_eth": "Li.Fi/Layerswap AVAX->ETH (~25s; 0.061278 AVAX -> 0.00018358 ETH \u2248 $0.273; fees 0.01381 AVAX + send gas 0.00493 AVAX); fallback Core Avalanche Bridge AVAX->WETH, Trader Joe AVAX->USDC + CCTP USDC->Ethereum, or CEX (KYC); net after gas+bridge \u2248 $0.21",
+ "private_mempool": "No canonical Flashbots-style private mempool verified on Avalanche C-Chain; single atomic executor tx + own/validator RPC; copy risk low (value ~$0.27)",
+ "siblings": [
+  "Only proxy using ArtMarketplace impl 0x3B56... across 203 Salvor deployments is target 0x6481...",
+  "AssetManager 0xab4f... 8,601.401 AVAX, VeArt 0x72b7... 1,801.084 AVAX, Marketplace V1 0xa9fb... 145.86 AVAX paused escrow, OfferPools 0xd864... 37.32 AVAX, AuctionMarketplace 0xa512... 3.30 AVAX, PaymentManager 0xd106... 0.7878 AVAX: no same-bug unprivileged path found",
+  "No other buyer batch msg.value reuse deployment; SalvorOperator weak RNG low-value not included"
+ ],
+ "blockers": [
+  "ArtMarketplace balance caps contract loss at 0.08754 AVAX ($0.5005); attacker practical k=2 net before gas 0.061278 AVAX ($0.3504)",
+  "Net after gas 0.047077 AVAX ($0.269) and net after cross-chain bridge \u2248 $0.21 are below $5 minimum",
+  "Theoretical upper bound before gas 0.85*D = 0.074409 AVAX ($0.4254) is still below $5",
+  "Requires 0.37354 AVAX principal (two NFTs 0.286 + msg.value 0.08754) with NFT resale liquidity unverified; cash flow -0.224722 AVAX ($-1.285) if NFTs not resold",
+  "Cross-chain repatriation AVAX->ETH burns ~22% of gross in quote plus fixed fees; ETH->AVAX funding adds fixed cost"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: AM balance/paused/listings/floor change before tx",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Constructor preflight exact checks on D, paused, seller/price/rewardable, floor cap, free slots 0/1; atomic revert"
+  },
+  {
+   "risk": "Market: ChunkMunkz NFT resale illiquidity/floor drop; need resell 2 NFTs to realize cash",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Treat 0.286 AVAX as inventory; NO-GO verdict; worst-case lose ~$1.72 inventory+gas"
+  },
+  {
+   "risk": "Market: AVAX price move",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Profit dust; even +50% still <$5"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Forge dry-run, chain-id gate, confirmation env, key only env, atomic single tx"
+  },
+  {
+   "risk": "MEV/front-run/copycat on Avalanche public mempool",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Atomic executor; no canonical private mempool; low value makes copy irrational"
+  },
+  {
+   "risk": "Bridge: fee/delay/contract/counterparty",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live LiFi quote shows ~22% cost; fallback Core/CCTP/CEX; NO-GO; net after bridge ~$0.21"
+  },
+  {
+   "risk": "Regulatory/legal: CEX fallback KYC/sanctions and NFT sale",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Avoid CEX; own wallet/DeFi only; standard NFT transfer"
+  },
+  {
+   "risk": "Counterparty/admin: proxy owner pause/upgrade/commission/royalty config",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight paused=false, impl hash; owner can pause/change but low value; no capital beyond $2.22"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Gas $0.081 if NFTs resold at cost; if NFTs worthless and not resold lose ~0.3002 AVAX \u2248 $1.716; bridge only if attempted adds fee; capital bounded"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/SalvorExecutor.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_repatriation_check.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/code_hash_pin_comparison.json",
+  "evidence/fork_test.log",
+  "evidence/fork_test.t.sol",
+  "evidence/lifi_quotes_raw.json",
+  "evidence/live_state_avax.json",
+  "evidence/sibling_scan_avax.json",
+  "evidence/unverified_blockers.md",
+  "evidence/verified_source_excerpts.md",
+  "verdict.json"
+ ]
+}

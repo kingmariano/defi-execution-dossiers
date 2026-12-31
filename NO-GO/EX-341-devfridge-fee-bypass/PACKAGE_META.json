@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-341",
+  "protocol": "DevFridge",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No external value transfer: actor locks own tokens and recovers own principal (98% remainder + 2% fee routed to own LP); gross external extraction $0; the 2% saved is actor's own fee avoidance, not protocol/victim value",
+    "PASTA is not tradable: Jupiter both directions HTTP 400 TOKEN_NOT_TRADABLE and DexScreener 0 pairs; 1 PASTA burn cannot be acquired/valued and no pool can be seeded; realizable value $0",
+    "Existing non-PASTA locks cannot be claimed by outsider: depositor signer + lock.depositor binding; exact-ELF test_attacker_cannot_claim_victim_lock and 1000-tx fuzz show 0 victim vault loss/0 attacker gain",
+    "Attempt costs >=1 PASTA burned (unpurchasable/unpriced) + AMM pool setup/rent (~0.02-0.1 SOL) + AMM trading fee + tx fees; returns own principal only, never positive, no loop; max $0",
+    "Real Jupiter v6 mainnet pool route not constructed (LiteSVM mock at JUP6; deployed fridge ELF exact); even if route works, economics remain $0 external profit"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,72 @@
+{
+ "same_bug_family_scan": [
+  {
+   "target": "FlowPad synthetic factory 0x7807df63d4f31410aE420fD117b805d43CBe3262",
+   "chain": 4663,
+   "code_size": 21728,
+   "code_keccak": "0x7404ff3be79ecaa6b64633fd4cee044c5346d851552a86b2d686ce69dbdc4786",
+   "eth_balance_wei": 135900328829281181,
+   "status": "VULNERABLE, live, 20 launch tokens; max extractable 0.007190680760022595 ETH from 3 approved holders; THIS TARGET"
+  },
+  {
+   "target": "FlowPad factory 0xb979e3ee3d959862d1b5d1f8766098e834426f06",
+   "chain": 4663,
+   "code_size": 21137,
+   "code_keccak": "0x93578eea574ecbd922758f1a9f9575010c2fe363435d7c0b8423d2aaf4a969db",
+   "eth_balance_wei": 0,
+   "status": "distinct older bytecode; 0 ETH balance; factory log scan shows only initialization/setup events, zero launches/trades -> no extractable value"
+  },
+  {
+   "target": "FlowPadCurveRouter v4 0x458B9aD63f1B96A2CCc6a2f0c715cD326352Eac8 (+ 0x2B2C..,0xB5bB..,0x9ebD..)",
+   "chain": 4663,
+   "code_size": 3939,
+   "code_keccak": "0x6aba9f4536c795b28d43dc3e35e5b9c3e97976e8c227c737179a05ec5389dd11",
+   "eth_balance_wei": 0,
+   "status": "FIXED pattern: v4 router sellFor has if (from != msg.sender) revert NotOwner(); not vulnerable (dossier decompiled/source evidence, live codehash recorded)"
+  },
+  {
+   "target": "Core RobinFlow V1 0x3068bF.. / V2 0x5aa0A7.. / V3 0xCc9126.. / staking / airdrops / TCG",
+   "chain": 4663,
+   "status": "No sellFor(from,to) entry point; previously checked negative in dossier; live ETH balances 0/0/0.02/0/0/0.005; no same bug"
+  },
+  {
+   "target": "FlowPad v4 launchers 0xfc05.. / 0xf875.. / 0xca3E.. and hooks",
+   "chain": 4663,
+   "status": "v4 launch family; pool/hook liquidity not this bug; routers guarded"
+  }
+ ],
+ "other_approved_holders": {
+  "scan_coverage": "all 20 launch tokens; 137 candidate addresses from all factory trade/creation logs + prior holder scans; every token holder balance sum equals totalSupply 1e27 (20/20), so coverage is complete",
+  "approved_nonzero_count": 3,
+  "approved": [
+   {
+    "token": "FLOWKY 0x22D2E5C0e6C8E4524A93Edd1b891829f64B5e7e7",
+    "holder": "0x1F380E72C86Cc7E58f60452f215D8C1470b58a55",
+    "balance": "145056117751061116870414",
+    "allowance": "max uint256",
+    "eth_gain_wei": "215622000000000"
+   },
+   {
+    "token": "CHIMPOW 0x244986726BAf02A944Ef7965d0b937F145fE9B65",
+    "holder": "0xB2C523cc890Bec1EbEf807Ffc17ee0C49d5c3fA1",
+    "balance": "4817184276454186448639629",
+    "allowance": "max uint256",
+    "eth_gain_wei": "6858393388960207"
+   },
+   {
+    "token": "FLOW 0x9335390D60Fe3A31413EdAc57bdf7072A2cbf643",
+    "holder": "0x583eF05F07d0D28eF7850De08dE0C69Fc7388B70",
+    "balance": "82297455126173399222972",
+    "allowance": "max uint256",
+    "eth_gain_wei": "116665371062388"
+   }
+  ],
+  "no_more_value": "No other holder has non-zero allowance to factory; factory ETH reserve left after full drain 128,709,648,069,258,586 wei is curve reserve for unapproved holders and cannot be extracted via this bug."
+ },
+ "duplicate_overlap": {
+  "pocs_index_416": "Only EX-375 mentions RobinFlow/FlowPad/0x7807df63; no other entry.",
+  "prior_reports_EX01_223": "No report targets FlowPad/RobinFlow/sellFor/factory 0x7807; EX-109 robin.fun is a different base-chain protocol; EX-270 nordstern unrelated; checked all 322 existing verdict.json files.",
+  "sibling_note": "No other chain deployment of FlowPad synthetic factory identified in Robinhood deployer lineage (nonce 4722 scan) or dossier; this is a single-chain Robinhood Chain opportunity.",
+  "no_duplicate_go": "Sole package for this target."
+ }
+}

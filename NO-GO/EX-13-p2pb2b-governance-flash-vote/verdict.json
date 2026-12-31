@@ -1,0 +1,112 @@
+{
+ "ex_id": "EX-13",
+ "protocol": "P2PB2B / GovernorPACT (PACT)",
+ "chain": "Ethereum + BSC",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26682326,
+ "state_checked_at": "2026-12-22T00:25:00Z",
+ "min_capital_usd": 14.29,
+ "flashloan_feasible": true,
+ "flashloan_provider": "PactSwap V2 PACT/WBNB pair 0x645C3f33b357b5E67D546a10715C90C562556090 (BSC flash swap 7.6M PACT at 0.3% = 22,869.6058 PACT; ETH path has no PACT lender/liquidity)",
+ "flashloan_fee_usd": 0.0959,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.2,
+ "max_profit_usd": 0.2,
+ "maturity_days": 2.43,
+ "maturity_date": "2026-12-24T10:49:00Z",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "ETH treasury -> BSC residual only: Stargate V2 (LayerZero) USDC Ethereum->BSC then PancakeSwap V2 Router 0x10ED43C718714eb63d5aA57B78B54704E256024E to BNB (~$0.10-1.00 fee, 1-5 min, min ~$1-5); fallback Binance CEX ETH->BNB BEP20 (KYC, 5-15 min). ETH-native path needs no bridge, but PACT cannot be acquired on-chain (only 48,805.5 PACT in all ETH DEX pools).",
+ "bridge_route_chain_to_eth": "BSC residual -> ETH: sell 0.001 BNB to USDC on PancakeSwap V2, Stargate V2 BSC USDC->Ethereum USDC, optionally USDC->ETH (~$0.10-1.00 + gas, 5-20 min, dust/min limits; exceeds $0.44 gross drain); fallback Binance CEX BNB BEP20->ETH ERC20. ETH-native path needs no bridge.",
+ "private_mempool": "Ethereum: Flashbots Protect RPC (REDACTED), MEV Blocker (https://rpc.mevblocker.io), or bloXroute; Flashbots Relay eth_sendBundle (relay.flashbots.net). BSC: no canonical private mempool; use bloXroute BSC BDN private RPC (env BLOXROUTE_BSC_RPC) or NodeReal/48Club private bundle; public BSC mempool is validator-visible/front-runnable.",
+ "siblings": [
+  "Ethereum GovernorPACT/TeamPool 0x3d16dF5a174D86F036ba31F43292C2496BB764Ac: 50,000,000 PACT intact but TeamPool not an allowed target; acquisition impossible (48,805.5 PACT total ETH DEX) and DEX exit <=$72.31 gross for 60M PACT",
+  "Ethereum GovernorPACT/BasePool 0x67b8a88106a225903974ba70fa8dfb2eee5b1d63: 10,000,000 PACT; BasePool is allowed target but proposal still needs 1.3M prior threshold / 5.2M quorum (unacquirable)",
+  "BSC GovernorPACT/BasePool 0x8704f0cf62f86426fc6a640daaecc065a609a5fa: 1 PACT + 0.001 BNB; live fork net +$0.197 after deploy+gas (one-shot, <$5)",
+  "BSC GovernorPACT/TeamPool 0x3d16dF5a174D86F036ba31F43292C2496BB764Ac: 0 PACT (drained historically by proposal 11)",
+  "BSC FarmPACT 0xe4b8a7e033776a1c5d9e37649a649da929ce4c8c: 0.740740740740740775 PACT (~$0.000003), no governance sweep",
+  "Ethereum FarmPACT 0x00062f4eaa9accd0fbdc6191568fc3f55894c8ea: 0 PACT",
+  "Ethereum DEX exit pools: PactSwap PACT/USDT 0x78A84Be0fdA4FC6c94F2e927F417432eF9F53882 (44,703.795 PACT / 66.287854 USDT) + UniswapV2 0x2350bA305b6d00B9fD070BA0E75fb7511063653c (4,101.747 PACT / 6.071999 USDT)"
+ ],
+ "blockers": [
+  "ETH treasury path not acquirable: all ETH DEX PACT liquidity = 48,805.54 PACT < 1,300,000 threshold and < 5,200,000 quorum; no PACT flash-lender/lending market exists; P2PB2B website is a June-2023 maintenance page with no observable order book.",
+  "ETH path would lose money even if 5.2M PACT were bought at DEX print $0.00148282385 ($7,710.68 > $500 by $7,210.68): selling 60M PACT into all ETH DEX pools yields at most $72.31 gross -> net about -$7,638 before gas.",
+  "Only live executable cycle is BSC residual BasePool (1 PACT + 0.001 BNB): fork at block 140,739,226 recorded forVotes 10,503,601.409 PACT >= quorum 9,958,271.4 and drained 1 PACT + 0.001 BNB, but full-cycle net after deploy+gas is +447,256,826,547,196 wei = 0.000447257 BNB = $0.197 (BNB $440.77), below $5.",
+  "After any ETH<->BSC bridge cost the $0.197 net is <=$0.20 and likely negative; cycle is one-shot (BasePool emptied) and not loopable; 64,800-block (~8.1h) voting period does not lock PACT after proposal creation but delays profit.",
+  "Minimum all-in capital from ETH treasury ~$14.29 (0.03 BNB $13.22 + deploy/gas $0.067 + ~$1 bridge allowance), fits $500, but expected profit <$5; ETH path min capital $7,710.68 exceeds $500.",
+  "Deployer whale 0x780d has 39,802,706.36 PACT delegated votes (custody 0x03fe...) and could veto any ETH default proposal during 57.6h voting; dormant since 2021 but live risk."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract revert/upgrade/pause/hidden guard (GovernorPACT self-governed; no proxy/pause; PACT owner 0x780d retains mint/burnByBridge)",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Re-read code hash and allowedTargets/state before tx; dry-run all phases; abort on revert; note deployer owner powers are unavoidable"
+  },
+  {
+   "risk": "Market: PACT liquidity/slippage/depeg (ETH DEX only 48.8k PACT; BSC pair ~$320)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not attempt ETH path; BSC only one-shot $0.44; cap spend at ~$13.3"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/bridge failure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Chain-id checks, private RPC, dry-run, confirm gates, fallback CEX route; worst-case ~$13-14 loss"
+  },
+  {
+   "risk": "MEV/front-running/copycats and deployer whale veto",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Flashbots Protect/MEV Blocker on ETH; bloXroute BSC BDN on BSC; private submission; whale veto cannot be mitigated"
+  },
+  {
+   "risk": "Bridge contract/delay/wrapped-asset/counterparty risk",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use canonical Stargate V2 or Binance CEX fallback; skip bridging for $0.20 net; small test first"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdiction/sanctions/KYC/off-chain CEX status",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Do not rely on P2PB2B (maintenance page since 2023); on-chain PACT has no transfer restrictions; legal review before any OTC"
+  },
+  {
+   "risk": "Counterparty: deployer admin keys/off-chain P2PB2B solvency",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Avoid off-chain venue; verify owner/nonce; cannot remove deployer privileges"
+  },
+  {
+   "risk": "One-shot/no-loop capital decay and profit below $5",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "NO-GO; do not deploy capital; revisit only if PACT liquidity/CEX exit appears"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/Attacker.sol",
+  "broadcast/Exploit.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/P2PB2BETHLive.t.sol",
+  "evidence/P2PB2BLive.t.sol",
+  "evidence/bridge_exit_checks.json",
+  "evidence/calculations.json",
+  "evidence/fork_bsc_full_cycle.log",
+  "evidence/fork_eth_negative_controls.log",
+  "evidence/live_reads_raw.json",
+  "evidence/pinned_blocks.json",
+  "evidence/unverified.json",
+  "verdict.json"
+ ]
+}

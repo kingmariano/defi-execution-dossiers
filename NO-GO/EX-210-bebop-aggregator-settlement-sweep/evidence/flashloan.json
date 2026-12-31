@@ -1,0 +1,71 @@
+{
+ "hypotheses": [
+  {
+   "case": "1_atomic_flashloan_required_asset",
+   "required_asset": "none (capital 0; attacker self-signs order as maker/taker)",
+   "result": "not applicable / unnecessary",
+   "evidence": {
+    "aave_weth_liquidity_wei": 18773621425789540962169,
+    "balancer_weth_wei": 21238274913136012703,
+    "uniswap_v3_weth_wei": 2489054341919109359342,
+    "muse_nato_aave_reserve": "not listed: MUSE/NATO are not Aave Base reserves; required capital is zero anyway"
+   }
+  },
+  {
+   "case": "2_acquisition_only_flashloan",
+   "result": "not applicable",
+   "reason": "No token acquisition needed; attacker calls swapSingleFromContract with maker=taker=attacker and signs own EIP-712 order, or calls JamSettlement.settle with taker=receiver=attacker (msg.sender == taker skips signature)."
+  },
+  {
+   "case": "3_LP_receipt_PT_flashloan",
+   "result": "not applicable",
+   "reason": "No LP/receipt/PT position is required or produced; holdings are residual ERC-20 dust in the settlement contracts."
+  },
+  {
+   "case": "4_flashloan_plus_collateralized_loop",
+   "result": "not applicable / uneconomic",
+   "reason": "Zero principal and gross total $0.06623 across both Base settlements; no collateral or lending market for these dust token residuals."
+  },
+  {
+   "case": "5_cross_chain_or_non_atomic",
+   "result": "unnecessary",
+   "reason": "Base execution is single-block atomic; no gate, lock, epoch, or victim action; cross-chain funding only needed to buy Base gas."
+  },
+  {
+   "case": "6_final_determination",
+   "result": "unnecessary (capital is dust; principal $0)",
+   "provider": "",
+   "fee_usd": 0,
+   "note": "No flashloan needed; exact Base net after optimistic gas/swap assumptions is below $0.04 and all-in from ETH treasury is negative (~-$0.02)."
+  }
+ ],
+ "AaveV3Pool": {
+  "address": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "WETH_balance_raw": "0x00000000000000000000000000000000000000000000000000009c1f7cdf9d83",
+  "aWETH_address": "0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7",
+  "aWETH_WETH_balance_raw": "0x0000000000000000000000000000000000000000000003f9b855a3d8a80f0f79",
+  "aWETH_WETH_balance_wei": 18773621425789540962169,
+  "flashloan_premium_bps": 5,
+  "FLASHLOAN_PREMIUM_TOTAL_raw": "0x0000000000000000000000000000000000000000000000000000000000000005",
+  "fee_on_1e12_wei": 500000000
+ },
+ "BalancerV2Vault": {
+  "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "WETH_balance_raw": "0x00000000000000000000000000000000000000000000000126bd82821f8fed9f",
+  "WETH_balance_wei": 21238274913136012703,
+  "flash_fee_note": "Balancer V2 protocol fee is read from fees collector; not needed because capital is dust; vault holds WETH"
+ },
+ "UniswapV3WETHUSDC500": {
+  "address": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+  "WETH_balance_raw": "0x000000000000000000000000000000000000000000000086ee9168667c3126ee",
+  "WETH_balance_wei": 2489054341919109359342,
+  "swap_fee_bps": 5
+ },
+ "UniswapV2WETHUSDC": {
+  "address": "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C",
+  "WETH_balance_raw": "0x000000000000000000000000000000000000000000000012e68f56ade3258380",
+  "WETH_balance_wei": 348654986182005195648,
+  "swap_fee_bps": 30
+ },
+ "MUSE_NATO_lender_note": "MUSE/NATO are not Aave V3 Base reserves; required capital for EX-210 is 0, so no atomic loan is needed. MUSE pool has zero active liquidity at pin."
+}

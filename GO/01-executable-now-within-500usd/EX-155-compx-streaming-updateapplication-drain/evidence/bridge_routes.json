@@ -1,0 +1,55 @@
+{
+  "routes": {
+    "eth_to_algorand_primary": {
+      "type": "CEX",
+      "venue": "Kraken ALGOUSD (live AssetPairs 2026-12-24: status online, ordermin 41, costmin 0.5 USD)",
+      "steps": "sell ETH -> USD/ALGO -> withdraw ALGO to attacker address",
+      "fee": "~0.40% taker spot (Kraken base tier) + small ALGO withdrawal network fee (~0.01 ALGO, UNVERIFIED exact)",
+      "time": "minutes",
+      "minimum": "0.5 USD order; attacker only needs ~0.21 ALGO bootstrap (~0.023 USD on-chain)"
+    },
+    "eth_to_algorand_onchain_fallback": {
+      "type": "Wormhole Wrapped Token Transfers",
+      "ethereum_token_bridge": "0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+      "ethereum_core_bridge": "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B",
+      "algorand_token_bridge_app": 842126029,
+      "algorand_token_bridge_address": "M7UT7JWIVROIDGMQVJZUBQGBNNIIVOYRPC7JWMGQES4KYJIZHVCRZEGFRQ",
+      "algorand_core_app": 842125965,
+      "algorand_core_address": "J476J725L4JTOI2YU6DAI4E23LYUECLZR7RCYZ3LK6QFHX4M54ZI53SGXQ",
+      "asset": "ETH/WETH -> Wormhole WETH ASA 887406851",
+      "fee": "WTT site fee 0; source tx gas on Ethereum; Algorand redeem fee <0.01 ALGO",
+      "time": "15-30 minutes guardians (Ethereum finality)",
+      "note": "New Algorand account needs >=0.1 ALGO for WETH opt-in and redeem fee; seed first via CEX/existing wallet.",
+      "weth_algo_pool": "YTKHYGTTWZADGXJ3NC5R4MQJB64XUL5OEMXDOO23UKVGQSWKOSG2MRVZ6M (0.08504 WETH / 1212.4364 ALGO, TVL ~$271.58)"
+    },
+    "algorand_to_eth_primary_exit": {
+      "type": "Tinyman ALGO->WBTC then Wormhole WBTC Algorand->Ethereum then Uniswap v3 WBTC->ETH",
+      "algorand_pool": "J5ILI5RQGUAXSTATLZKVR5DD5RPANXPFPTDIYYXURWIK42JBGWS3HAWRTI",
+      "pool_reserves_raw": {"asset_1_WBTC": 4703213, "asset_2_ALGO_micro": 20447797922, "total_fee_share": 36},
+      "wrapped_asset": "Wormhole WBTC ASA 1058926737 (origin Ethereum WBTC 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599)",
+      "wormhole_algorand_token_bridge": {"app_id": 842126029, "address": "M7UT7JWIVROIDGMQVJZUBQGBNNIIVOYRPC7JWMGQES4KYJIZHVCRZEGFRQ"},
+      "wormhole_ethereum_token_bridge": "0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+      "unix_eth_block": {"number": 26702723, "hash": "0x729bfb2165641fe5d3e676fdc5eb66078058cbd45da8ae46478b400896666376", "base_fee_wei": 115478282},
+      "fee": "Algorand Tinyman 0.36% + ~0.34% price impact at 71.5 ALGO; Wormhole protocol fee 0; Algorand tx few thousandths ALGO; Ethereum redeem gas ~180k + Uniswap swap/approve ~230k at 0.115 gwei ~= $0.06; Uniswap 0.3% conservative",
+      "time": "Algorand guardians ~15 sec; Ethereum redeem ~1 tx; total 1-3 min",
+      "fallback": "Kraken/Coinbase deposit ALGO (ALGO listed) -> sell ALGO/ETH -> withdraw ETH; fixed ETH withdrawal fee ~$0.3-1 (UNVERIFIED exact)"
+    }
+  },
+  "weth_algorand_pool": {
+    "address": "YTKHYGTTWZADGXJ3NC5R4MQJB64XUL5OEMXDOO23UKVGQSWKOSG2MRVZ6M",
+    "reserves": {"WETH_raw_8dec": 8504615, "ALGO_micro": 1212436432, "total_fee_share": 36},
+    "note": "Shallow (~1212 ALGO); avoided for main exit due ~4% slippage on 71 ALGO. Only used for small funding swaps."
+  },
+  "usdc_algo_pool": {
+    "address": "2PIFZW53RHCSFSYMCFUBW4XOCXOMB7XOYQSQ6KGT3KVGJTL4HM6COZRNMM",
+    "reserves": {"USDC_raw_6dec": 855740437024, "ALGO_micro": 7723263152185, "total_fee_share": 36}
+  },
+  "reference_sources": [
+    "https://wtt.txn.group/algorand-ethereum-bridge/ (WTT docs: fees, limits, wrapped asset table)",
+    "https://wtt.txn.group/wrapped-assets/ (WETH ASA 887406851, WBTC ASA 1058926737, USDC ASA 887407002)",
+    "https://raw.githubusercontent.com/txngroup/wtt/main/src/lib/wormhole.ts (Algorand coreAppId/tokenBridgeAppId/addresses)",
+    "https://raw.githubusercontent.com/algorandfoundation/xchain-accounts/main/projects/portal/app/content/docs/fund-account.md (Allbridge-powered bridge, auto-bootstrap claim)",
+    "https://docs-core.allbridge.io/sdk/guides/algorand (warning: Algorand no longer supported by Allbridge Core - conflict -> UNVERIFIED)",
+    "https://api.kraken.com/0/public/AssetPairs?pair=ALGOUSD,ALGOETH (live ALGO markets online, costmin 0.5 USD)"
+  ]
+}

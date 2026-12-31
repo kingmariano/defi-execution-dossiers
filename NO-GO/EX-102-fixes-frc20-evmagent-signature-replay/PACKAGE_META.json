@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-102",
+  "protocol": "Fixes frc20 (Fixes World)",
+  "chain": "Flow Cadence mainnet",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.67,
+  "max_profit_usd": 0.67,
+  "min_capital_usd": 15.38,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisive: maximum attacker-net FLOW across all 37 entrusted accounts = 50.77020056 - 37*0.01 = 50.40020056 FLOW = $0.6520 at live FLOW $0.0129356796; + 8,000 fixes FRC20 at pro-rata benchmark 0.00020408 FLOW/token = 1.63264 FLOW ($0.0211, not firm bid; conservative exit $0) = $0.6731 max gross << $5. Victim-only PoC = 39.99 FLOW = $0.5173.",
+    "Cross-chain economics: Relay ETH->Flow EVM live quote minimum sample 0.01 ETH ($15.3776)->1,175.94 FLOW ($15.2027) with -1.14% impact; funding minimum alone exceeds all extractable value $0.673. Exit Flow EVM->ETH route exists (Relay chain 747 supported) but exact 50-FLOW quote rate-limited UNVERIFIED; CEX FLOW withdrawal min/fee UNVERIFIED; net to ETH treasury <=$0/uneconomic.",
+    "No loop/repeat: 5 accounts >0.01 FLOW each drained once; after drain balance 0; 32 accounts hold exactly 0.01 FLOW consumed by agency fee (net 0); fixes FRC20 tokens have benchmark value but no verified firm bid/liquidity; total value capped by 50.7702 FLOW.",
+    "No maturity/lock/flashloan: creation signature permanently public and timestamp unchecked; one atomic Flow tx replays it; no principal needed; no flashloan on Flow Cadence relevant; flashloan_feasible=false fee $0.",
+    "Live state verified unchanged at sealed height 175446548: 38 contract hashes match dossier; 37 entrusted accounts total 50.77020056 FLOW; signatureValid=true under deployed ETHUtils; fork PASS 40->0 attacker 39.991; all 4 live Flow EVM COA native balances 0 wei.",
+    "Dust/risk: funding a Flow account from ETH treasury risks up to ~$15.38 (Relay 0.01 ETH quote) if copycat/failure, against max gain $0.673; fixes token exit value effectively $0; COA ERC20 holdings unenumerated (UNVERIFIED); secondary burnable bypass ~$0.24 and EX-161 Fixes Launchpad ~$2.47 also <$5."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

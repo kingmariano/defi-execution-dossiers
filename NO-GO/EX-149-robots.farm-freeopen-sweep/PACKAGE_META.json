@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-149",
+  "protocol": "Robots.Farm (FreeOpen)",
+  "chain": "Robinhood Chain (chain id 4663)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.48,
+  "min_capital_usd": 0.14,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No trigger now: at fresh pin 145905804 pendingCount(FreeOpen)=0, pendingFee=0, and FreeOpen item balances are 0 across all 109 historical ids; exploit requires an external user to open a FreeOpen batch and leave it pending (historical single EOA opens crate3 and reveals within ~5s every 1-3 days). Cannot manufacture another user's pending batch for profit.",
+    "Conditional max below $5: even best-case crate3 mythic egg with attacker already owning the 3 mythic recipe parts [1004000001,1004000003,1004000004] yields 150,000 OIL -> curve sell 0.000352721303021668 ETH = $0.53933 gross; after ~1.4M gas ($0.04282) and bridge (~$0.013) net ~$0.48.",
+    "Raw stolen bundle has no observable exit: sellRobot(part) reverts 'FARM: class?'; hatchEgg requires burning 3 mythic recipe parts not present in stolen bundle (fork revert without parts); no ERC-1155 market/order book/bids found; realizable value now $0. Expected crate3 egg value ~2424.89 OIL=$0.0089 < gas; mythic egg probability only 1.17%.",
+    "Trigger/race risk: /commit and /reveal endpoints live off-chain (commit 200, reveal 409 on old batch; pending reveal untested), Robinhood single-sequencer no public mempool/no private relay; copycats can sweep first; 4 pending Legacy batches are proof-gated and not FreeOpen-sweepable.",
+    "LEGAL/TOS: robots.farm Terms of Use explicitly prohibit abuse of game vulnerabilities for profit (account suspension/liability). Dossier OIL spot was wrong (~6.1x understated by using realQuoteReserve vs virtual getReserves) and ETH $3000 vs live $1529; corrected economics remains NO-GO."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

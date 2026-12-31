@@ -1,0 +1,21 @@
+{
+ "eth_to_opbnb": {
+  "route": "Ethereum ETH/USDT -> BNB Smart Chain (BSC) via CEX (Binance/OKX) or bridge -> BSC BNB deposit to opBNB via official L1StandardBridge 0x6df37de57D50eC5a0600510eB8F563F538BDc403 (BSC side) / L2StandardBridge predeploy 0x4200000000000000000000000000000000000010 (opBNB side); deposit direction BSC->opBNB is minutes, no 7-day wait; pay BSC gas + opBNB gas.",
+  "gas_token_acquisition": "BNB is the opBNB gas token; needed operating gas is ~0.0000009 BNB (~$0.0004) for deploy+attack; user can also obtain BNB via CEX withdrawal on opBNB network (Binance supports opBNB per BNB Chain quick guide).",
+  "fee_time_min": "Fixed CEX/bridge minimum/fee UNVERIFIED live; any fixed cross-chain leg (~$0.5-$5) exceeds the ~$1.14 on-chain profit; operational capital is dust if user already holds BNB on opBNB.",
+  "failure_modes": "Wrong chain/address, CEX maintenance, bridge pause, BSC congestion; fallback: keep BNB on opBNB only after funding elsewhere."
+ },
+ "opbnb_to_eth": {
+  "route_official": "opBNB -> BSC official withdrawal: initiate on L2StandardBridge 0x4200000000000000000000000000000000000010, submit proof on BSC (L1CrossDomainMessenger 0x09525eB7eEd671582dDc6f02f8D9082cbd55A606, L1StandardBridge 0x6df37de57D50eC5a0600510eB8F563F538BDc403, L2OutputOracle 0x153CAB79f4767E2ff862C94aa49573294B13D169), wait 7-day challenge period, then claim on BSC (~515k BSC gas ~$0.01) -> BSC USDT/BNB -> Ethereum via CEX/bridge (fixed fee/min UNVERIFIED). Total ~7 days + fixed costs > profit.",
+  "route_fast": "Third-party bridge zkBridge / rhino.fi (~5 min per official bridge UI) or CEX deposit on opBNB (Binance supports opBNB); fixed fee/min UNVERIFIED but likely >= $1, comparable to or exceeding $1.13 gross; fallback official bridge 7-day.",
+  "conclusion": "USDT has a real on-chain DEX exit on opBNB (CubiSwap USDT/WBNB pair 0xcbc14e02f03a19d275ef62f05e5deb963859462c, live reserves 6.00352 WBNB / 2774.306 USDT; 1.1448 USDT -> 0.00246887 WBNB = ~$1.14 at $458.18/BNB after assumed 0.3% fee). Repatriation to Ethereum treasury is uneconomic at $1.13 gross after fixed bridge/CEX costs; even ignoring repatriation, all White Protocol holdings are only $2.53 < $5 GO threshold.",
+  "sources": [
+   "https://docs.bnbchain.org/bnb-opbnb/core-concepts/opbnb-protocol-addresses",
+   "https://docs.bnbchain.org/bnb-opbnb/get-started/withdraw-from-opbnb",
+   "https://docs.bnbchain.org/bnb-opbnb/developers/quick-guide/",
+   "https://opbnb-bridge.bnbchain.org/withdraw?type=official",
+   "https://api.dexscreener.com/latest/dex/tokens/0x9e5AAC1Ba1a2e6aEd6b32689DFcF62A509Ca96f3",
+   "https://api.geckoterminal.com/api/v2/networks/opbnb/tokens/0x9e5aac1ba1a2e6aed6b32689dfcf62a509ca96f3/pools"
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+EX-270 negative controls (fork pin 26740453):
+1) non-owner call to owner withdraw selector 0x69328dec(token=STRCx, amount=1, dest=attacker) REVERTS (PASS test_owner_withdraw_reverts_for_attacker).
+2) second sweep after incoming drained to 0 REVERTS "No incoming tokens" (PASS test_unprivileged_sweep_iDoge_and_zero_incoming_reverts).
+3) STRCx is a shares/rebasing token: attacker receives 1 raw less than computed incoming (1 raw share rounding); collector residual is tracked+1 raw; conservation received+remaining==actual holds; balances mapping remains original tracked.
+4) code size 2650 and owner 0x2Bfd... unchanged vs dossier; no pause/upgrade proxy (direct contract).

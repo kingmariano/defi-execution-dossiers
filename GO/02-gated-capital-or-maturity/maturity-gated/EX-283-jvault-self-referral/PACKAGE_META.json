@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-283",
+  "protocol": "JVault",
+  "chain": "TON",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 43.59,
+  "max_profit_usd": 70.37,
+  "min_capital_usd": 17.83,
+  "loops": 51,
+  "maturity_days": 50.9780324074,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity gate: linear reward stream ends 2027-02-19T01:17:00Z (50.98 days from pin 2026-12-30T01:48:38Z); principal lock is 30 days or instant unstake costs 10% principal + 0.3 TON; no permissionless acceleration; earliest total net >= $5 after fixed costs ~day 7 (2027-01-06) but full-stream plan matures 2027-02-19 (instant) or 2027-03-21 (regular unstake)",
+    "Exploit-attributable incremental value alone is only ~$3.90 gross / ~$2.90 net (<$5) at W=63-65 and full stream due thin STON.fi SEN pool (221.18 TON/646.48 SEN, $8.27 24h volume); the $43.59 GO net relies on total live stream yield of 280.7 SEN on 65 SEN stake, not solely the missing self-referral check",
+    "Referrer wallet initialization requires JVault backend-co-signed SET_DATA via documented https://jvault.xyz/staking/v2/profile Deploy referrer wallet flow; on-chain SET_DATA verifies REF_PUBLIC_KEY unless sent by factory; exact backend API endpoint not independently verified (UNVERIFIED; main external dependency)",
+    "Live pool code changed after dossier pin via two admin/factory SET_CODE txs (Dec29 04:01Z set 883a92..., Dec29 14:48Z set current 272fb307...); dossier's d97ee5... hash is stale; sandbox test with current live BOC still reproduces self-referral (3/3 PASS) but owner can upgrade/patch again at any time",
+    "Thin SEN exit liquidity and price risk: exit 340 SEN into 646 SEN pool moves price materially (~0.342 TON/SEN spot to ~0.267 TON/SEN average); 24h volume ~$8.27; W=65 plan assumes no external flow and STON.fi pool intact; bridge USDT0 quote not publicly verifiable (UNVERIFIED exact) and fixed cost budget $1.00 is an estimate"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

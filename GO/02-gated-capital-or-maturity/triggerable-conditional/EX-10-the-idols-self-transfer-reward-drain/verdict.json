@@ -1,0 +1,132 @@
+{
+  "ex_id": "EX-10",
+  "protocol": "The Idols \u2014 IdolMain self-transfer reward double-claim",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26682250,
+  "state_checked_at": "2026-12-22T01:35:00Z",
+  "min_capital_usd": 269.87,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic single-tx exploit needs only 0.18 ETH NFT purchase (retained asset)+gas <$500; ERC-721 Idol not flashloanable; no receipt/LP token involved; flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1,
+  "expected_profit_now_usd": 167.72,
+  "max_profit_usd": 215.29,
+  "maturity_days": 0.51,
+  "maturity_date": "2026-12-22T12:22:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 Ethereum mainnet (chain id 1) is the treasury chain; native ETH is the gas token; if starting on L2, Across v3 Arbitrum/Base SpokePool -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (0.002 ETH output ~0.001987/0.001986 ETH, fee ~0.65-0.70%, ~6s, min 0.000338 ETH) or canonical bridge ~7d",
+  "bridge_route_chain_to_eth": "none \u2014 proceeds are stETH on Ethereum mainnet; swap stETH->ETH on Curve stETH/ETH pool 0xDC24316b9AE028F1497c275EB9192a3Ea0f67022 (get_dy(1,0,0.2 stETH)=0.199764723916618677 ETH at pin; pool 11,660 ETH / 25,056 stETH; ~0.12% slippage/fee); alternatives Uniswap V3 stETH/WETH or Lido withdrawal queue (1-5 days)",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (alt MEV Blocker https://rpc.mevblocker.io) as protected RPC; for report-block backrun use Flashbots relay https://relay.flashbots.net eth_sendBundle with signed raw tx (no key in command); never public mempool \u2014 daily bots already backrun Lido report in same block (prior report tx index 177 -> exploit index 178 at block 26678725; 5 distinct caller contracts observed)",
+  "siblings": [
+    "IdolMain 0x439cac149B935AE1D726569800972E1669d17094: only reward-accounting sibling on Ethereum; stETH principal 2,705.37 + allocated 0.00025; daily yield ~0.17 stETH (~$215-250 gross); live codehash unchanged; daily-exploited since at least 2026-12-07",
+    "Old IdolMarketplace 0x0dD5A35fe4cd65FE7928c7b923902b43d6ea29E7: 245 live owner-matching listings total across old+new, 0 buyable now, 116 buyable after update; chosen token 521 price 0.18 ETH seller balance 1 pending 0.023684 stETH approved; token 9138 0.16 ETH seller pending 0.09228 gives lower net; token 334 0.18 ETH pending 0.03189 lower net",
+    "New IdolMarketplace 0x4CE4f4c4891876fFc0670BD9a25FCc4597db3bBF: only live owner-matching listing token 9725 0.96 ETH seller balance 3 pending 0.1383; worse net",
+    "Historical block 21,494,371 state (100.785 stETH allocated) is not live; no cross-chain IdolMain or other sibling; no duplicate/overlap with other EX dossiers or reports"
+  ],
+  "blockers": [
+    "NOT_READY at pinned block 26682250: allocatedStethRewards=250000000000003 wei (0.00025 stETH) < rewardPerGod=46141132898289885 wei (0.0461411 stETH); unallocated stETH=2 wei; immediate self-transfer/buyGod reverts",
+    "Next daily Lido stETH oracle report expected 2026-12-22T12:22:00Z (last 10 reports daily ~12:21-12:23 UTC, avg interval 86,400s; last block 26678725 at 2026-12-21T12:21:59Z); exact time/delta UNVERIFIED; daily yield modeled as last delta 0.170378036155484750 stETH",
+    "Gate cannot be profitably manufactured now: direct stETH donation D=0.04735 stETH gave caller reward 0.0004736 + max one claim 0.0461458 < D+gas; theoretical net <= existing allocated0 0.00025 stETH (~$0.37) before gas",
+    "0/245 live owner-matching Idol listings buyable now (seller pending > allocated); chosen token 521 0.18 ETH becomes buyable only after update (seller pending 0.0237013 stETH); listing could be bought/unlisted before report",
+    "Daily same-block MEV race: prior exploit 0xd174955d... at block 26678725 took 0.170095787 stETH (gross $252.01, net ~$250.6 after $1.40 gas); 84 RewardPerGodUpdated events since block 26,400,000 by >=5 caller contracts; exact winning builder tip UNVERIFIED",
+    "ERC-721 resale illiquidity: 0.18 ETH NFT retained; conservative resale 0.16 ETH less 7.5% royalty = $47.58 roundtrip loss; worst-case if Idol worthless net cash loss ~$52.32; active listings thin"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: IdolMain owner Safe 0x82AF9d2Ea81810582657f6DC04B1d7d0D573F616 (5-of-8) patches/migrates or changes allowAllContracts/whitelist; no sweep/pause currently",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash/owner/allowAllContracts and listing approval; execute atomically at report; monitor Safe; revert costs gas only"
+    },
+    {
+      "risk": "Smart contract: self-transfer underflow/revert if allocated < rewardPerGod (competitor drained or report not landed), seller pending > allocated, or owner is contract/holds Idol",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Atomic constructor update+buy+claims in one tx; preflight alloc1 > pending1+rpg1; require EOA owner holding 0 Idols; abort on revert"
+    },
+    {
+      "risk": "Smart contract: top-up rounding/residual; using depositSteth would not allocate rewards",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use direct stETH transfer to IdolMain (fork-simulated), exact D formula, leaves 0.0000911 stETH residual"
+    },
+    {
+      "risk": "Market: stETH/ETH depeg or Curve slippage on 0.147 stETH exit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small size, Curve deep 11.7k ETH/25k stETH (~0.12% impact); hold stETH or use Uni V3 alt"
+    },
+    {
+      "risk": "Market: NFT buy 0.18 ETH resale floor/liquidity collapse",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Retain NFT as yield-bearing asset; conservative resale model 0.16 ETH less 7.5% royalty; worst-case net cash loss ~$52.32 if Idol worthless"
+    },
+    {
+      "risk": "Execution: gas/base-fee spike, RPC failure, bundle not included, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private RPC; conservative 1.5 gwei gas model ($2.26); dry-run preflight; single atomic tx; abort if not READY"
+    },
+    {
+      "risk": "MEV/front-running: existing daily bots (5 callers) or copycats drain report rewards first; builder censorship; tip competition",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker + Flashbots relay eth_sendBundle; atomic constructor; adequate builder tip; preflight abort if already drained; potential win probability/tip-adjusted net UNVERIFIED"
+    },
+    {
+      "risk": "Bridge: none on Ethereum mainnet; only if funding from L2",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fund on Ethereum mainnet directly; Across fallback canonical/CEX"
+    },
+    {
+      "risk": "Regulatory/legal: stETH/Idol/ETH classification, tax, jurisdiction, sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody unprivileged EOA; no KYC/allowlist in contracts; record tx; avoid sanctioned addresses"
+    },
+    {
+      "risk": "Counterparty: Lido oracle report delay/quorum failure/slashing reduces delta; owner upgrade",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor daily report cadence; delta sensitivity +/-10% (~$21.75); preflight reads live state; wait next day if delayed"
+    },
+    {
+      "risk": "Token behavior: ERC-721 onlyAllowedContracts(_to) blocks contract recipients (allowAllContracts=false)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Constructor helper has extcodesize 0 while under construction and passes; owner must be EOA; transfer back to owner in same tx"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/IdolsExploit.s.sol",
+    "broadcast/src/IdolsExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/PackageSim.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/IdolMain_verified.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_header.json",
+    "evidence/bridge_and_exit.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/fork_negative_controls.log",
+    "evidence/fork_sim_no_topup.log",
+    "evidence/fork_sim_with_topup.log",
+    "evidence/lido_oracle_schedule.json",
+    "evidence/listings_scan.json",
+    "evidence/live_state.json",
+    "evidence/prior_exploits.json",
+    "verdict.json"
+  ]
+}

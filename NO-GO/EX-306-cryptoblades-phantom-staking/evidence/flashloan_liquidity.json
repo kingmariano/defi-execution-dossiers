@@ -1,0 +1,34 @@
+{
+  "pinned_block": 104415600,
+  "hypothesis_1_atomic_flashloan_of_skill": {
+    "aave_v3_pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+    "aave_pool_code_bytes": 2400,
+    "aave_pool_skill_balance_wei": 0,
+    "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "balancer_vault_code_bytes": 24512,
+    "balancer_vault_skill_balance_wei": 0,
+    "pangolin_pair_F52B_skill_reserve_wei": 392665622542749210244,
+    "pair_flash_swap_possible": true,
+    "pair_flash_fee_bps": 30,
+    "conclusion": "Amount-wise pair can lend 8.4977 SKILL, but exploit path is non-atomic: 8.3177 SKILL is transferred to Game and 0.18 SKILL stays staked with minimumStakeTime=604800s (7 days), while special weapon needs 300 shards at 0.1 shard/SKILL/day = 353.04 days. No SKILL/other repayment value is produced in same tx (weapons have $0 exit). Atomic repayment impossible."
+  },
+  "hypothesis_2_acquisition_only_flashloan": {
+    "feasible": false,
+    "reason": "Borrowing USDT.e/WAVAX to buy SKILL could acquire the 8.4977 SKILL ($1.70), but cannot be repaid from same-tx proceeds because the spent SKILL is converted to illiquid weapons and 0.18 SKILL is locked 7 days; 353-day special-weapon accrual is non-atomic. Also setup capital is dust ($2.89 all-in << $500) so a flashloan is unnecessary."
+  },
+  "hypothesis_3_lp_receipt_pt_token_flashloan": {
+    "applicable": false,
+    "reason": "Pangolin pair LP token exists (totalSupply=164052361185032) but no lender treats it as a useful flash asset and redeeming LP is not a flashloan; no receipt/PT token for phantom stake."
+  },
+  "hypothesis_4_flashloan_plus_collateralized_loop": {
+    "feasible": false,
+    "reason": "No lending market accepts Weapons NFTs or phantom shard claim as collateral; Aave/Balancer hold 0 SKILL; no loop exists."
+  },
+  "hypothesis_5_cross_chain_non_atomic": {
+    "non_atomic_best_funding": "Own capital: Ethereum ETH -> Avalanche via official Avalanche Bridge (Core) to WETH.e/AVAX; swap to USDT.e/ SKILL on Pangolin pair F52B; buy 8.4977 SKILL for 1.701472 USDT.e. Cost $1.70 + gas $1.19 = $2.89, within $500. No flashloan can bridge the 353-day accrual / 7-day residual lock.",
+    "feasible": true
+  },
+  "final_determination": "unnecessary for setup (capital dust $2.89 << $500); impossible atomically for the time-accruing step",
+  "flashloan_feasible": false,
+  "flashloan_fee_usd": 0
+}

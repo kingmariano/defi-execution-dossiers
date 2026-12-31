@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-31",
+  "protocol": "Igra Attestation",
+  "chain": "Igra",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4.45,
+  "min_capital_usd": 2.09,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No eligible victim at pin 24820595: 0 AttesterTreeUpdated/AttesterActivated/ExitRequested/ExitCancelled/AttesterRegistered events in 24779824..24820595 (40,772 blocks) and 0 logs in post-pin recheck to 24822766; all 11 Active attesters have exitCooldownStartBlock=0.",
+    "Trigger is victim-only: activate(), cancelExitRequest(), and increaseStake exit-cancel require msg.sender==attester; no permissionless way to manufacture it; self-register/stake/cancel is net negative and needs 7,200-block activation delay.",
+    "Profit below $5: zero-cost aggregate cap across all 117,120,198.284597 IGRA staked is 5,083.341939 IGRA = $4.6489 at $0.000914536; single largest PendingActivation 30,008,197 IGRA yields $1.1911 gross; historical-scale on-chain exploit reward 579.294694 IGRA = $0.5298 gross, ~$0.40 net after exit.",
+    "Incumbent challenger 0x97efb8a5af10900d0705a41d5bdfd91b4d60901b already executed the only real transition exploit on-chain at block 23686758 (penalty 1,158.589387251591369614 IGRA, reward 579.294693625795684807 IGRA) and is still active.",
+    "What flips to GO: a new Active transition from an inactive attester that you win before the incumbent + IGRA price >~$0.0009837 at current total stake (or total stake >126.1M IGRA), or discovery of a permissionless transition trigger; DAO can patch Challenger facet 0x3aF8676B... before then."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,110 @@
+{
+ "pinned_block": 77058887,
+ "pinned_block_hash": "0xf3fd60c51b99ec93aa12a6bb40799d5fa757267d57eca65427395b8c10395072",
+ "pinned_timestamp": 1798602153,
+ "timestamp_iso": "2026-12-30T03:42:33Z",
+ "eth_usd_chainlink": 1542.85486348,
+ "eth_usd_feed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70 answer 154285486348 updatedAt 1798601632",
+ "rewards_contract": "0xE7aF87fcc2bd6f6a41eA2Db7E66778C10e6287aA",
+ "rewards_codehash": "0xb46bbf7dd8e67bac1d532558831d6e2744c3561260a2f82e076955a182d11d92",
+ "rewards_code_size": 24562,
+ "fillable_weth_wei": "195090901688071",
+ "contract_weth_balance_wei": "195090901688071",
+ "payout_usd": 0.30099694649013886,
+ "pair": "0x17A3Ad8c74c4947005aFEDa9965305ae2EB2518a",
+ "pair_reserves_weth_wei": "87206323662512299020",
+ "pair_reserves_miggles_wei": "114435390206021529009224124",
+ "miggles_required_wei": "10642776722011033734",
+ "miggles_buy_cost_weth_wei": "8134810803498",
+ "miggles_buy_cost_usd": 0.012550832411666534,
+ "optimal_net_before_gas_usd": 0.28844611407847237,
+ "gas_l2_estimate_wei": "7500000000000",
+ "gas_l1_estimate_wei": "2564388000",
+ "gas_total_usd": 0.011575367954597649,
+ "net_on_base_after_gas_usd": 0.24894943441958056,
+ "across_fee_at_0_0004_weth_wei": "10716167685105",
+ "across_fee_usd": 0.01653349143083146,
+ "net_after_bridge_usd": 0.2324159429887491,
+ "max_profit_usd_zero_cost_bound": 0.30099694649013886,
+ "max_net_before_gas_usd": 0.28844611407847237,
+ "expected_profit_now_usd": 0.2324,
+ "min_capital_usd": 0.04,
+ "budget_usd": 500,
+ "fits_budget": true,
+ "loopable": false,
+ "loops": 0,
+ "flashloan": {
+  "determination": "feasible_zero_fee_morpho_blue_2000_WETH",
+  "provider": "Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb (Base)",
+  "asset": "WETH 0x4200000000000000000000000000000000000006",
+  "amount_wei": "2000000000000000000000",
+  "provider_weth_balance_wei": "93931305713865969714167",
+  "fee_bps": 0,
+  "fee_usd": 0,
+  "repayment": "2000 WETH in same tx after fillBasket + skim; fork test fl_weth_end=172160385361317 profit with zero fee and 2000 WETH principal returned",
+  "variants": {
+   "atomic_flashloan": "FEASIBLE: Morpho Blue zero-fee flashLoan(2000 WETH); fork-proven test_morpho_flashloan PASS gas 638118.",
+   "acquisition_only": "Feasible in same flashloan: WETH portion buys 30 MIGGLES (22,930,516,326,754 wei) atomically, rest donated and recovered by pair.skim.",
+   "lp_receipt_pt": "N/A: no LP/receipt/PT token needed; WETH/MIGGLES V2 LP token exists at pair 0x17A3... but flashloan of WETH from Morpho cheaper/zero-fee.",
+   "collateralized_loop": "N/A: atomic flashloan already zero-fee and enough liquidity; no collateral needed.",
+   "cross_chain_non_atomic": "Not needed; atomic on Base. Without flashloan, 2000 WETH donation exceeds $500 budget (~$3.09M); smaller donations <0.33 WETH yield <$0.001 profit at $500 budget. Morpho flashloan solves capital."
+  }
+ },
+ "bridge": {
+  "eth_to_base": "Canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 (Ethereum) / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e; ETH native Base gas; ~1-3 min, L1 gas ~$0.2-2; fallback Across SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 or CEX.",
+  "base_to_eth": "Across V3 SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; at profit 0.000195090901688071 WETH returns AMOUNT_TOO_LOW; at 0.0004 WETH fee 10,716,167,685,105 wei (0.000010716 WETH=$0.016534) ~6s; fallback canonical L2StandardBridge 0x4200000000000000000000000000000000000010 -> Ethereum (7-day challenge + L1 gas), CEX min >$5.",
+  "repatriation_note": "Direct profit amount below Across minimum; requires temporary top-up to ~0.0004 WETH. Net after top-up+gas(max-fee)+fee ~$0.2324 (base-fee gas ~$0.254)."
+ },
+ "sibling_summary": {
+  "rewards_distributors_scanned": 959,
+  "basket_enabled_distributors": 90,
+  "non_basket_reverts": 87,
+  "largest_fillable": [
+   {
+    "target": "COBIECAP",
+    "distributor": "0x187f8815627a2290b353cfd8014af95d5df0ee7d",
+    "fillable": "2 slots x 20.545307 USDC = 41.090614 USDC",
+    "status": "BLOCKED: fillBasket reverts EmptyRoute at pin (pairQuoteIssuer=0, payoutQuoteIssuer=0); slot1 token has no code at pin",
+    "estimated_extractable_usd": 0.0
+   },
+   {
+    "target": "PAYD",
+    "distributor": "0x8906d6d2846f6d9b81710ef6f6c943db0c03c06d",
+    "fillable": "6303.969009032032038770 BSTONK",
+    "status": "live fillable; hops=2; no dry-run profit proof; at BSTONK $0.00024716 = $1.558 (<$5)",
+    "estimated_extractable_usd": 1.558
+   },
+   {
+    "target": "FOMOO",
+    "distributor": "0xE7aF87fcc2bd6f6a41eA2Db7E66778C10e6287aA",
+    "fillable": "0.000195090901688071 WETH",
+    "status": "fork-proven exploit; target of dossier; $0.301 gross / $0.2324 net all-in (<$5)",
+    "estimated_extractable_usd": 0.301
+   },
+   {
+    "target": "JEWELS",
+    "distributor": "0xadcef8544d1edd8310360a1b1bd1f9940197a7eb",
+    "fillable": "2.092156 USDC",
+    "status": "BLOCKED: fillBasket reverts EmptyRoute at pin",
+    "estimated_extractable_usd": 0.0
+   },
+   {
+    "target": "JESSE",
+    "distributor": "0x9857af84e9e64d65a4e600635e4d49e67bbc0726",
+    "fillable": "0.287957 USDC",
+    "status": "unverified/blocked; <$5",
+    "estimated_extractable_usd": 0.288
+   },
+   {
+    "target": "MSM",
+    "distributor": "0xe3f8bab47874c13aaff91c97936a9be8ad8c878c",
+    "fillable": "6901.592388825333217801 BYEMONEY",
+    "status": "reward token BYEMONEY $3.434e-8 (Uniswap) = $0.000237; dust",
+    "estimated_extractable_usd": 0.0002
+   }
+  ]
+ },
+ "gas_note": "Forge script dry-run at pin 77058887 estimates 2,378,119 total gas, max fee 0.0107647 gwei => 0.0000255997375993 ETH = $0.03949 at $1542.85/ETH (base fee 0.005 gwei => $0.01835 actual at base fee). Using max-fee estimate gives net after gas+bridge $0.2324; actual base-fee net ~$0.2536. min capital 0.04 USD.",
+ "gas_estimate_from_forge_script_eth": 2.55997375993e-05,
+ "gas_estimate_from_forge_script_usd": 0.03949667965889182
+}

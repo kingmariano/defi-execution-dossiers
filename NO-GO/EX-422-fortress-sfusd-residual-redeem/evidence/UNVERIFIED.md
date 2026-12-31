@@ -1,0 +1,7 @@
+# EX-422 UNVERIFIED items (do not change verdict)
+
+1. **Exact Avalanche->ETH exit/repatriation quote for 101,194 raw USDC.e** — LI.FI quote attempts at 00:35 UTC returned HTTP 429 "Rate limit exceeded, retry in 2 hours" (`bridge_quotes_fresh.json`). Successful inbound ETH->AVAX quotes are saved (`lifi_quote_0.0001eth_to_avax.json`, `lifi_quote_0.001eth_to_avax.json`); exit quote not captured. Impact: none — funding fixed cost ~$0.20+ already exceeds $0.10117 gross, and on-Avalanche net $0.03074 < $5; bridge/CEX minimums conventionally >$0.10.
+2. **SwapUSDC exact fresh address/balance** — dossier work directory was removed by external cleanup before address extraction; dossier states 31.55135 wsFORT + 4.675742 USDC.e and owner-only withdraw. Even if all 4.675742 USDC.e were unprivileged, $4.68 < $5 GO floor; no path >$5.
+3. **Avalanche Bridge/Core live quote** — no keyless quote API captured; fallback only. Relay/LayerSwap live quotes already prove funding cost > gross.
+4. **Full bytecode-hash scan of all 50 Fortress deployments** — fresh reads covered all main value-holding contracts + pairs; dossier lineage enumerates 50 direct CREATEs from 2 EOAs and 39 runtime hashes; no factory or cross-chain sibling. Residual risk no unprivileged >$5 path.
+5. **Private relay availability on Avalanche C-Chain** — no verified permissionless Flashbots-style private relay/endpoint identified; not exhaustively enumerated. Assumption: public mempool; mitigation own node/direct trusted RPC.

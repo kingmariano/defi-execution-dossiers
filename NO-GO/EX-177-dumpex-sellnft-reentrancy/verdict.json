@@ -1,0 +1,140 @@
+{
+ "ex_id": "EX-177",
+ "protocol": "DumpEX",
+ "chain": "Multi-chain (Gnosis primary; Ethereum, Arbitrum, Optimism, Base, BSC, Polygon, Avalanche, Fantom, Linea, Cronos)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 49958790,
+ "state_checked_at": "2026-12-24T20:05:00Z",
+ "min_capital_usd": 1.03,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (atomic impossible: requires multi-block wait k>=1; Gnosis Aave V3 aWXDAI 242,063.12 WXDAI @0.05%, Balancer V2 Vault 157,589.96 WXDAI @0%; capital dust and fee > profit)",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 111,
+ "expected_profit_now_usd": 0.99847,
+ "max_profit_usd": 1.77512,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> target native gas token. Gnosis: Gnosis/xDai Bridge Ethereum 0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016 (code 1137 B) or OmniBridge 0x88ad09518695c6c3712AC10a214bE5109a655671 (code 992 B), deposit DAI/mint xDAI (convert ETH->DAI or use OmniBridge/third-party bridge); xDAI is gas token; ~$0.2-1 L1 gas + validators ~5-15 min, min ~$1-2; fallback CEX xDAI withdrawal (UNVERIFIED) or Across/Stargate/LiFi. Other chains: CEX withdrawal of native gas token (BNB/CRO/ETH/FTM/AVAX) or canonical/fast bridge + DEX swap (Arbitrum Bridge 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a / Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f; Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5). LiFi live quotes UNVERIFIED (HTTP 429); fixed fees ~$0.5-5 exceed each chain profit.",
+ "bridge_route_chain_to_eth": "Target native -> ETH: on Gnosis swap xDAI->WETH/USDC on Gnosis DEX (Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8) then bridge xDai/OmniBridge/Across/Stargate to Ethereum and swap to ETH, or CEX deposit/withdraw ETH; other chains similarly swap native->USDC/ETH + canonical bridge (Arbitrum withdrawal ~7 days) / fast bridge / CEX. Fixed swap+bridge/CEX costs (~$0.5-5) exceed every chain profit (max $0.9985 Gnosis) -> net repatriable value $0.",
+ "private_mempool": "Gnosis public mempool; no canonical Flashbots/MEV Blocker-style private relay verified -> mitigation atomic strike() tx, prime only sets fake state, direct/own RPC, low-value; BSC public mempool -> bloXroute Protect https://bsc.rpc.blxrbdn.com, 48Club https://rpc.48.club / https://privacy.bsc-rpc.com, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance; Arbitrum/Base/Linea/Optimism private sequencer mempool (no public gossip) + provider MEV-protected RPC via PRIVATE_RPC_URL; Ethereum Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; Cronos/Fantom/Avalanche no canonical relay verified -> atomic strike + direct RPC; submit command PRIVATE_RPC_URL=$PRIVATE_RPC_URL PRIVATE_KEY=$PRIVATE_KEY CONFIRM_BROADCAST=YES STAGE=2 ./run.sh --broadcast. Copycat can see fake/prime and front-run strike; worst-case loss gas+prime fee (~$0.0002 on Gnosis) or topup+prime+gas (~$1.33 on Arbitrum/Base/Linea/Ethereum).",
+ "siblings": [
+  "Gnosis DumpEX v1 0x35629b4749e0bf0396a11bd626ced54c6a4c2f55: 0.999999999999999999 xDAI at pin 49,958,790; fork-proven; net +$0.9985 optimized k=991 (112 payouts), +$0.9688 k=1; LIVE.",
+  "Cronos DumpEX v1 0x404df8bc73d3632338c4e43c4971bf469a849d79: 10 CRO; fork-proven k=1 profit 9.95993 CRO; net +$0.310 (k=91 best) at pin 113,834,941; LIVE.",
+  "BSC DumpEX v1 0xAB6aab4eb37fa4309cF22E6E65a16426fDd8E4C7: 0.001 BNB; fork-proven k=999 +0.0008 BNB; net +$0.341 at pin 141,277,513; LIVE.",
+  "Base DumpEX v1 0xAB6aab4eb37fa4309cF22E6E65a16426fDd8E4C7: 0.00025 ETH; fork-proven k=999 topup 0.00075 +0.00005 ETH; net +$0.066 at pin 74,761,623; LIVE.",
+  "Arbitrum DumpEX v1 0xA570f965681d15a2b760adda2693d624295221d4: 0.000249999999999998 ETH; fork-proven k=999 topup 0.00075 +0.00005 ETH; net +$0.042 at pin 536,383,315; LIVE.",
+  "Fantom DumpEX v1 0xAB6aab4eb37fa4309cF22E6E65a16426fDd8E4C7: 1 FTM; net +$0.018 (k=973) at pin 124,503,814; LIVE.",
+  "Avalanche DumpEX v1 0xAB6aab4eb37fa4309cF22E6E65a16426fDd8E4C7: 0.01 AVAX; gross +0.0096 AVAX at k=990 but gas 20 gwei -> net -$0.072 at pin 104,003,589; LIVE (not profitable).",
+  "Linea DumpEX v1 0xFFadfa2855513f353B10cbbaAd23c7d8DBa5a068: 0.00025 ETH; gross +0.00005 ETH but gas 0.045 gwei -> net -$0.0014 at pin 32,983,207; LIVE (negative).",
+  "Ethereum DumpEX v1 0xbc06b693a1B6A02739EA7c6B3d3660BCEA3Fd186: 0.00025 ETH; gross +0.00005 ETH but gas 0.0997 gwei -> net -$0.096 at pin 26,702,499; LIVE (negative).",
+  "Optimism/Polygon DumpEX v1 0x404df8bc... / 0xAB6aab4e...: 100 wei each; min protocol fee 0.0001 native > balance -> $0; LIVE.",
+  "Legacy DumpEX v0 (Ethereum 0x3e85b944d6388a95e366f3f8435affcfc79a3bda 0.01 ETH+4 NFTs+49,198 FRANCE; BSC 0x404df8bc... 0.0001 BNB; Avalanche 0xffadfa28... 0.01 AVAX+spam NFT; Fantom 0x404df8bc... 1 FTM): sell pays 1 wei, buy underflows after decay, adminWithdraw gated -> non-extractable; source-reviewed, not fork-reproduced.",
+  "Blast mainnet/Sepolia documented deployments unreadable/dead chain TVL $0 excluded; no hidden factory/CREATE2 lineage; no duplicate EX dossier (pocs/INDEX.csv only EX-177; no prior EX-01..83 DumpEX report)."
+ ],
+ "blockers": [
+  "Profit < $5 decisively: best single-chain net +$0.99847 (Gnosis optimized k=991); sum of positive net across all 6 profitable chains is $1.77512 (before L1 data fees/bridge costs); total incl negative chains $1.6055. Live balances are all native dust.",
+  "No profitable exit/repatriation: every bridge/CEX fixed cost (~$0.5-5) exceeds each chain profit (max $0.9985) -> net repatriated value $0; LiFi live quote UNVERIFIED (HTTP 429) but canonical bridge code verified.",
+  "Atomic flashloan impossible: exploit requires multi-block wait k>=1 between prime and strike; fresh Gnosis same-block negative control loses 30,100,000,000,000,001 wei (0.0301 xDAI), 0 reentries. Gnosis lenders exist (Aave V3 aWXDAI 242,063.12 @0.05% = ~121 xDAI fee at full size; Balancer 157,589.96 WXDAI @0%) but cannot span blocks; capital is dust and fee > profit.",
+  "Linea/Ethereum/Avalanche paths are net negative after live gas (Linea -$0.0014 at 0.045 gwei, Ethereum -$0.096 at 0.0997 gwei, Avalanche -$0.072 at 20 gwei); Optimism/Polygon balances 100 wei cannot pay prime fee.",
+  "Not repeatable: once a chain's DumpEX balance is drained, it is dust/0 and protocol dormant (no new deposits expected); recursive reentrancy payout loop capped at 112 payouts practically (k>=992 OOG-cascades on Gnosis 17M block limit and yields less).",
+  "Dossier differences: Gnosis optimized max is ~$0.03 higher than dossier k=1; fresh gas prices flip Linea from -$0.37 to ~-$0.0014 and Ethereum to -$0.096; flashloanability proven impossible/dust with live lender numbers. Would flip verdict: any chain native balance rising above ~$5 equivalent at current gas/prices or a negligible-fee exit/bridge."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: DumpEX code fixed/upgraded/balance drained before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Immutable bytecode; preflight code length/hash prefix, admin, nonzero balance; fork-reproduce at fresh pin immediately before broadcast"
+  },
+  {
+   "risk": "Smart contract: FakeNFT interface/approval quirks or sellNft balance check reverts",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "FakeNFT returns DumpEX from getApproved and no-ops transfers; fork proof; stage2 preflight validates owner/fake/price/payouts/gross"
+  },
+  {
+   "risk": "Smart contract: recursive 63/64 gas decay/OOG cascade/call-depth at high payout count",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Stage2 caps payouts <=112 and gross>0; use proven k per chain (Gnosis 991, Cronos 91, BSC/Avalanche/Arbitrum/Base 999/990); abort if P=1 or P>B+1 or n outside [2,112]"
+  },
+  {
+   "risk": "Market: native price moves during k-block wait; no exit/repatriation (decisive blocker)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified balances/all-in net < $1 per chain, sum positive $1.775 < $5; bridge fixed fees > profit; count net repatriable $0; do not execute"
+  },
+  {
+   "risk": "Execution: wrong chain/RPC, nonce, key handling, insufficient balance for prime/topup/P+fee",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "run.sh chain-id/address/code preflight; env-only keys; dry-run; --slow; stage2 checks sender balance and topup auto-calc"
+  },
+  {
+   "risk": "MEV/front-running: copycat sees prime and drains DumpEX before your strike; strands topup on Arbitrum/Base/Linea/Ethereum",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Private/MEV-protected RPC where available; atomic strike; no topup on Gnosis/Cronos/Fantom/BSC/Avalanche; worst-case loss ~$1.33 on topup chains, ~$0.0002 Gnosis"
+  },
+  {
+   "risk": "Bridge/funding: bridge pause/validator delay, wrapped asset confusion, ETH gas spike",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use canonical Gnosis/Arbitrum bridge or CEX; verify chain id/asset/amount; dust amounts; fallback another bridge/CEX; do not fund because net $0"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting public contract/property, tax, sanctions, KYC",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Do not execute for ~$1 dust; legal review; avoid sanctioned jurisdictions; CEX KYC for fallback"
+  },
+  {
+   "risk": "Counterparty/admin: admin can adminWithdrawEther (missing caller check sends to admin) or setAdmin",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight admin==0xb55d...7c64, pendingAdmin==0, balance; admin withdraw can be triggered by anyone but pays admin; no upgrade; minimize balance exposure"
+  },
+  {
+   "risk": "Token behavior/legacy v0 false positive: v0 contracts hold 0.01 ETH/AVAX/FTM + NFTs",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "v0 source review shows sell pays 1 wei and buy underflows/admin gated; not counted; fork-verify before any v0 action (UNVERIFIED)"
+  },
+  {
+   "risk": "Timing: block-time/wait-k assumptions (Arbitrum block.number is L1 number)",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Script reads live price and computes payouts; abort unless 2<=n<=112 and gross>0; README lists recommended k per chain; max wait ~3.3h <24h"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/DumpEXExploit.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_script_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/forge_fresh_fork.log",
+  "evidence/fork_test.sol",
+  "evidence/gnosis_catch_grid.log",
+  "evidence/gnosis_k_grid.log",
+  "evidence/gnosis_optimization_17m_gas.log",
+  "evidence/lender_liquidity.json",
+  "evidence/lender_summary.json",
+  "evidence/live_state_all_chains.json",
+  "evidence/prices_live.json",
+  "evidence/source_verified.md",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "note": "EX-283 JVault self-referral execution plan (GO maturity_gated). Read REPORT.md first. Not signed/broadcast by the agent.",
+  "chain": "TON mainnet",
+  "pinned_state": {
+    "masterchain_seqno": 115081690,
+    "gen_utime": 1798595318,
+    "iso": "2026-12-30T01:48:38Z",
+    "root_hash": "7499ff77ce52598f2d1b05d109d7db6d0ea2275b0b4447d5245bacb9e0b84abb"
+  },
+  "addresses": {
+    "pool_256_SEN": "EQBrVXHv6utS_Of5gIvSl-8RRXF_CXc052Bx61RbP9SSTVCd",
+    "pool_live_code_hash": "272fb30783d3d916c9934543b9e0454b8c66c766908fb863b97b9ea769d8b629",
+    "factory": "EQAYS3AO2NaFr5-wl1CU8QMiCxrP0OEXYn82iqnuST9FKo9I",
+    "SEN_minter": "EQA7MUqI2jT7y9_SiVJu3IMFmsMme0zLojFxLET3CzOqXzaA",
+    "pool_reward_wallet": "EQDBMypC7KEXJTiNAYjEEEd0z_BNoLCcHEC6is0JaXGuyjSF",
+    "stonfi_SEN_TON_pool": "EQC5nAIZ8ymDEwITWbdEB8P4aLMAZugbnI9i_YZg7opOA7dk",
+    "stonfi_USDT_TON_pool": "EQCGScrZe1xbyWqWDvdI6mzP-GAcAWFv6ZXuaJOuSqemxku4",
+    "referrer_wallet_fixture": "EQCoKuGCu6bh8AK1l67iGxqQhDrxplzycWK6cEZHjxkq1ghE"
+  },
+  "plan": {
+    "stake_sen": 65,
+    "lock_period_seconds": 2592000,
+    "lock_days": 30,
+    "reward_multiplier_x1000": 1000,
+    "deposit_commission_bp": 0,
+    "referrer": "owner wallet itself (self-referral; raw STAKE_JETTONS payload referrer=owner)",
+    "revenue_share_bp": 2000,
+    "acquire_sen_cost_ton": 24.798670043488283,
+    "acquire_sen_cost_usd": 16.826497653127173,
+    "expected_total_rewards_sen": 281.2705621714582,
+    "expected_instant_exit_sen_after_10pct_commission": 339.7705621714582,
+    "expected_exit_ton": 90.52087346850081,
+    "gross_profit_usd": 44.594105238305076,
+    "conservative_fixed_gas_bridge_usd": 1.0,
+    "expected_net_profit_usd": 43.594105238305076,
+    "exploit_incremental_extra_net_usd": 2.8971560181683174,
+    "stream_end_iso": "2027-02-19T01:17:00Z",
+    "maturity_days": 50.978032407407404,
+    "stop_conditions": [
+      "pool code hash changes from 272fb30783d3d916c9934543b9e0454b8c66c766908fb863b97b9ea769d8b629",
+      "pool tvl_with_multipliers increases materially (competitor dilution) or stream remaining end/status changes",
+      "STON.fi SEN/TON reserves drop materially (exit slippage worse) or pool is paused",
+      "JVault reward wallet balance < remaining stream rewards",
+      "ReferrerWallet not initialized with revenue_share 2000 bps"
+    ]
+  },
+  "commands": {
+    "dry_run": "cd broadcast && bash run.sh",
+    "stake": "CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX283_GO TON_MNEMONIC=... PHASE=stake bash submit.sh",
+    "claim": "CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX283_GO TON_MNEMONIC=... PHASE=claim bash submit.sh",
+    "unstake": "CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX283_GO TON_MNEMONIC=... PHASE=unstake bash submit.sh"
+  },
+  "exit": {
+    "step1": "Swap all SEN rewards to TON on STON.fi pool EQC5nAIZ... (0.30% fee + price impact; use minOut protection)",
+    "step2": "Keep ~0.5 TON for gas; swap rest TON->USDT on STON.fi USDT/TON pool EQCGScrZe... (0.10% fee, deep ~1.78M USDT /2.64M TON)",
+    "step3": "Bridge native TON USDT to Ethereum via USDT0/TENET Legacy Mesh (0.03% fee + LayerZero messaging gas, ~4 min, usdt0.to/transfer source=ton)",
+    "optional": "Swap Ethereum USDT->ETH via Uniswap V3 0.05% pool or hold USDT; fallback CEX TON/USDT withdrawal"
+  }
+}

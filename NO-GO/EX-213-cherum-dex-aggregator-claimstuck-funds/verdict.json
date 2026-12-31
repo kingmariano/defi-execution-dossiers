@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-213",
+  "protocol": "Cherum DEX Aggregator (CherumFanOutRouter)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99625185,
+  "state_checked_at": "2026-12-24T20:15:10Z",
+  "min_capital_usd": 0.037,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (capital is dust: 0.03 USDC working capital recovered same tx + ~0.00677 USD gas). Feasible lender checked at pin: Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD, premium 5 bps, native USDC aToken 0xa4d94019934d8333ef880abffbf2fdd611c762bd holds 11,028,783.278650 USDC available; borrowing 30,000 raw costs 15 raw (0.000015 USDC), repay 30,015, still requires 15 raw own since leg returns same 30,000; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 28,238.966614 USDC at 0 fee. Flashloan cannot span the mandatory 1h wait to claimStuckFunds and adds fee/receiver complexity, so unnecessary.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0232,
+  "maturity_days": 0.0417,
+  "maturity_date": "2026-12-24T21:15:11Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Polygon gas token POL: Across API ETH->Polygon for 0.005 ETH returns ROUTE_NOT_ENABLED; fallback Polygon PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 depositETH on Ethereum (L1 gas ~$0.02+ and bridge, ~5-10 min) then swap ETH->POL via QuickSwap 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff, or CEX POL withdrawal (KYC + min fee). Required local gas 0.1204 POL = $0.00677; cold funding minimum/fee > $0.50 exceeds the $0.03 gross. Working capital 0.03 USDC is bought on Polygon/CEX or bridged only above minima.",
+  "bridge_route_chain_to_eth": "Polygon native USDC 29,994 raw -> Across V3 SpokePool Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live quote at 29,994 raw returns AMOUNT_TOO_LOW; 500,000 raw also AMOUNT_TOO_LOW; at 1,000,000 raw fee 29,835 raw (2.9835%), output ~970,165 raw, ~7 s, min ~0.50+ USDC. Not economical; fallback CEX USDC deposit/withdraw minimum > gross or hold dust on Polygon. Net to ETH treasury $0.00. Local exit QuickSwap 30,000 USDC -> 534,306,871,604,662,313 wei WPOL (~$0.03005) minus ~$0.00236 swap gas -> local exit net ~$0.0209.",
+  "private_mempool": "Polygon PoS private routes: Polygon Private Mempool official endpoint (routes directly to elected block producers; obtain URL from Polygon dashboard and set PRIVATE_RPC_URL) or bloXroute polygon_private_tx via Cloud API https://api.blxrbdn.com/ (Authorization/prepaid). Submission command: RPC_URL=<Polygon read RPC> PRIVATE_RPC_URL=<private endpoint> CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX213 PRIVATE_KEY=\"$PRIVATE_KEY\" PERMIT2_NONCE=0 STEP=open ./submit.sh --send; never use public Polygon mempool. Copycat: Permit2 order bound to order.account and relayerEnabled=false so no replay from other address; a searcher can open their own 30,000 leg earlier and claim stray first after their deadline -> use private submission + minimum deadline now+3601; own 30,000 USDC returns same tx, worst-case loss gas ~$0.0068; claimStuckFunds restricted to refundRecipient or owner.",
+  "siblings": [
+    "Polygon CherumFanOutRouter 0x925A2EdA850f786fc40BEF6AFb42c2B36631d391: live target, codehash 0x8710a9ec90bb352dd0bb259b3ea56de9762ccfe943d9bf5dcbc6262c2650120c, USDC balance 30,000 raw ($0.03), refundReserved 106,660,048 raw; fork proof open+claim PASS at 99625185.",
+    "Polygon CherumRouter 0xa0eca6a116b192d24df3d423e0839e44c1ee12fa: 20,000 raw USDC ($0.02) present at pin (also in dossier snapshot) but rescue() onlyOwner whenPaused; batchSwap sweeps only excess over fromBalBefore baseline -> baseline stray unextractable unprivileged.",
+    "Polygon CherumClaim 0xfdb201f9176571c2f3dca0b02a68c2bf0692a560: 10,000 raw USDC ($0.01) present at pin but held(USDC)=0, no ERC20 sweep function, only valid Merkle claim leaf/proof or funder refunds -> unextractable/stranded.",
+    "Other chains FanOutRouter 25 deployments (Ethereum/Base/Arbitrum/Optimism/BNB/HyperEVM) and other Cherum contracts (104 rows): fresh scan blocks Ethereum 26702527, Base 74763346, Arbitrum 536384482, Optimism 161272140, Polygon 99625018, BNB 141278322, HyperEVM 54783881 show 0 tested canonical token balances.",
+    "Safe treasury owner 0x3271Bd563cD39cAa67EC8944f2Dc7e67a81543B0: ~$215 stables across 7 chains (Ethereum 96.07, Base 102.59, Optimism 4.67, Arbitrum 2.26, Polygon 2.65, BNB 7.43) under 2-of-3 Safe plus AllowanceModule with 2 EOA delegates; owner/privileged only, not attacker-reachable.",
+    "Dossier duplicate/overlap check: pocs/INDEX.csv line 214 only EX-213 mentions Cherum/0x925A; no overlap with EX-01..EX-223 or prior reports."
+  ],
+  "blockers": [
+    "Gross extraction is 30,000 raw USDC = $0.03; local net after 430,000 gas * 280 gwei = 0.1204 POL = $0.00677 is $0.02322 (optional QuickSwap exit net $0.02092); ~217x below the $5 GO threshold.",
+    "ETH-treasury repatriation is uneconomic: Across Polygon->Ethereum live quote at 29,994 raw and 500,000 raw returns AMOUNT_TOO_LOW; 1,000,000 raw fee 29,835 raw (2.98%), minimum ~0.50+ USDC; ETH->Polygon Across returns ROUTE_NOT_ENABLED and fallback funding costs > gross; net to ETH treasury $0.00.",
+    "Dossier text wrongly said all other current/legacy contracts hold zero: CherumRouter holds 20,000 raw USDC and CherumClaim 10,000 raw USDC at pin and in dossier's own snapshot; however neither is unprivileged-extractable (Router rescue onlyOwner whenPaused and baseline preserved; Claim no ERC20 sweep/held=0), so max remains 30,000 raw FanOutRouter USDC.",
+    "Mandatory >1 hour deadline wait (deadline >= now+1h; claim requires block.timestamp > deadline) makes claim non-atomic though permissionlessly self-triggerable; one-shot stray balance 30,000 raw; after claim router balance 0; no scheduled returned refunds; no loop."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: router paused, owner removes allowlist provider/selector, code upgrade changes bug",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight verifies codehash 0x8710a9ec..., owner Safe, paused=false, maxBatchLegs=12, allowedTarget/Selector true, bridgeKilled=false; abort on mismatch"
+    },
+    {
+      "risk": "Claim failure: stray swept by competitor/owner before claim; RouterLacksRefundBalance revert after 1h wait",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private mempool submission, minimum deadline, preflight balance>=30000, abort claim if stray dropped; own 30,000 USDC already returned in open tx; worst case loss gas ~$0.0068"
+    },
+    {
+      "risk": "Market/exit: USDC depeg, QuickSwap slippage/fees, liquidity",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "USDC $0.9998; QuickSwap 30k -> 534,306,871,604,662,313 wei WPOL deep liquidity; local exit net $0.0209; hold USDC if avoiding swap"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong Permit2 nonce, deadline bounds, signature error",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight gas 280 gwei; require 0.15 POL; export PERMIT2_NONCE; deadline now+3601 within 1h-24h; dry-run fork test; retry failed tx safely"
+    },
+    {
+      "risk": "MEV/front-run: copycat opens competing earlier leg and claims stray first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Polygon Private Mempool/bloXroute private endpoint; set minimum deadline; monitor stray before claim; own 30,000 returned in open tx so worst case gas-only ~$0.0068"
+    },
+    {
+      "risk": "Bridge/repatriation: Across AMOUNT_TOO_LOW/min fee, ETH->Polygon ROUTE_NOT_ENABLED, CEX minimum",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Quantified live quotes; verdict NO-GO; do not bridge; treat as local dust only; treasury value $0"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV classification, sanctions, CEX KYC if using fallback",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Self-custody, small value, lawful venue/jurisdiction, no CEX on local path; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: Safe 2-of-3 owner and AllowanceModule delegates; RelayRouterV3 public multicall dependency",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks owner/allowlist/code; no owner signatures needed; fork verifies provider calldata; abort if provider killed"
+    },
+    {
+      "risk": "Token behavior: USDC blacklist/upgrade, Permit2 domain/chain id, approval quirks",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Canonical 6-dec USDC at 0x3c49...; Permit2 signature binds chainId 137 + verifyingContract; script checks chain id and exact delta"
+    },
+    {
+      "risk": "Worst-case loss: gas and failed claim (own 0.03 USDC recovered in open tx)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No flashloan/leverage; cap wallet at 0.03 USDC + ~0.12 POL; abort on state mismatch; max realized loss ~$0.0091 gas, no principal"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Cherum.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex213Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/deployed_CherumFanOutRouter.sol",
+    "evidence/dryrun.log",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_tests.log",
+    "evidence/negative_controls.txt",
+    "evidence/pins.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/siblings_scan.json",
+    "evidence/source_excerpts.txt",
+    "evidence/token_prices.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

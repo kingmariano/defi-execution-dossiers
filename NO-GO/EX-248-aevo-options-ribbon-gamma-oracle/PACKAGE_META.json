@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-248",
+  "protocol": "Aevo Options (legacy Ribbon/Aevo Gamma)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.645058,
+  "max_profit_usd": 0.645058,
+  "min_capital_usd": 0.202708,
+  "loops": 0,
+  "maturity_days": 0.13598,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maximum gross extractable at fresh pin is 0.847765 USDC ($0.8478), below the $5 threshold even at zero gas; one-shot shared balance drain, non-loopable (after payout stored USDC=0).",
+    "Net after live gas is $0.645058: 2,256,932 gas x 0.058357531 gwei = 0.0001317 ETH = $0.202707 at ETH $1,539.05. Breakeven gas 0.2441 gwei; above that net-negative.",
+    "Latent WBTC/wstETH/SAMB residual is only ~$297.0 nominal (WBTC $214.75 + wstETH $29.19 + SAMB $53.04; dossier $5,548 is a 100x SAMB scaling error) and is gated: ManualPricers are bot-only (EOA 0x482b... / 2-of-4 Safe 0x7fE588...); whitelisted ChainlinkPricer/UniswapPricer cannot price WBTC/wstETH (getPrice reverts); setAssetPricer and ManualPricer.setExpiryPriceInOracle revert for attacker (fork-verified); canSettleAssets(WBTC collateral)=false.",
+    "Competitor 0xFA4e1215C3a2D87c7B7A4846917edB724a634E2e already registered rETH pricer 0xefbb... and created oToken 0x462C21260a1e68A333fc10164C35c8B6Dd381E4b for expiry 1798617600, depositing 1 micro-USDC and minting 1e8 oTokens (blocks 26740087-26740094), and can redeem the shared balance first.",
+    "Dossier errors corrected: SAMB latent values 100x overstated; MarginPool code_size 3541 vs live 5689 bytes (bytecode unchanged oldpin vs freshpin); stored USDC 847764 -> 847765 due competitor deposit; live ETH price $1539.05 and gas 0.05836 gwei vs dossier $1576.365 / 0.04628 gwei."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

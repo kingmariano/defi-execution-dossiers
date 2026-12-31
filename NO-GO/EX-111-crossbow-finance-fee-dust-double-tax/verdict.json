@@ -1,0 +1,111 @@
+{
+  "ex_id": "EX-111",
+  "protocol": "Crossbow Finance (ManifoldCoreRH)",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145903774,
+  "state_checked_at": "2026-12-24T20:34:13Z",
+  "min_capital_usd": 151.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none usable \u2014 Morpho Blue on Robinhood 0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010 has flashLoan(address,uint256,bytes) with zero fee and live USDG 64,388,677.09 / WETH 238.33 / TSLA 30.43 / cbBTC 0 (fork-tested 1,000 USDG 0-fee repay; 100M USDG reverts). But atomic extraction impossible: bug only undercharges 4% (r\u00b2\u00b7P) of the owner's already-realised strategy profit P; live 52 vaults have P=0 and a flashloan cannot manufacture P or span time; Aave/Balancer canonical addresses on Robinhood are not live lending cores (code sizes 0 / unrelated 2,109 B).",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury \u2192 Robinhood Chain: canonical Arbitrum bridge via Ethereum L1 Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D and L1 Gateway Router 0x6a2E3a1e16FC29f27Ce61429746D558d656975bB (ETH/WETH, retryable ticket, ~10 min, L1 gas only); Robinhood Chain is an Arbitrum Orbit L2 with native ETH gas (no gas-token swap). Fallback fast routes: Relay (seconds), Across (seconds), LayerZero OFT/Stargate (~minutes), Chainlink CCIP/Transporter; or CEX. Live quotes UNVERIFIED.",
+  "bridge_route_chain_to_eth": "Robinhood Chain \u2192 Ethereum: canonical Arbitrum withdrawal via L2 Gateway Router 0x1E324B9316138CA9a73F960213621AD1aaf01B89 and L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 (~7-day challenge period + L1 claim gas); fallback fast intents Relay/Across/LayerZero/CCIP (seconds\u2013minutes, fee) or CEX. Swap proceeds (USDG/cbBTC/TSLA/WETH) to ETH then bridge. Live quote UNVERIFIED; net repatriated value now $0.",
+  "private_mempool": "Robinhood Chain has a private sequencer mempool (not public), ordering by EIP-1559 priority tip (PGA active 2026-12-17; 100 ms blocks; ties by arrival; 12 s queue timeout; 32M gas; no revert protection). No Flashbots/MEV Blocker relay documented; submit via https://rpc.mainnet.chain.robinhood.com or own node/Alchemy with adequate maxPriorityFeePerGas. All value-moving surfaces for this bug are owner-only (fork-tested non-owner reverts), so copycat cannot steal the call.",
+  "siblings": [
+    "All 52 Crossbow vault clones share immutable 45-byte EIP-1167 runtime (keccak 0xe1d39d40...) pointing to implementation 0xa04ba0cB6F3F85aaFc408bFdb0fe31C03A155De7 (keccak 0x20724833... matches generation0); 52 VaultDeployed logs through pin; no new deployments since block 106151674.",
+    "Active vaults at pin 145903774 are underwater: 0xb3a6416e (contributed $2,517.396 vs withdrawn $1,509.173 + live fork position $633.629 = $2,142.80; API value $686.14, net \u2212$322.08), 0x7a676ec6 (value $278.46 vs $299.973; net \u2212$21.51), 0x46659a04 (value $73.45 vs $99.990; net \u2212$26.54) \u2192 $0 extractable.",
+    "7 closed vaults with historical positive net (0x3a4D9A7a, 0x28753257, 0x33B7f464, 0x258Af9a5, 0x0f271D8E, 0x0daA9E5C, 0xB720B206) have valueUsd=0, positions=0, dust=0, status suspended, on-chain withdrawn\u2212contributed\u2212taxed <= 0 (profit already taxed) \u2192 $0 extractable.",
+    "Remaining 42 vaults have zero/non-positive accounting; 6 (0x7530A97d, 0x7692D941, 0x4Acc8483, 0x7E1543A4, 0x193caa6d, 0x0e956cbB) return null API snapshots (zero activity) and on-chain no value \u2192 $0.",
+    "Cross-chain: DefiLlama/address lineage lists Crossbow only on Robinhood Chain (52 clones, one factory, generation 0); no other-chain sibling found (cross-chain scan not exhaustive, UNVERIFIED). Overlap check across 223 pocs/INDEX.csv entries, extractables/ and prior reports found only EX-111 for Crossbow/ManifoldCore; no duplicate."
+  ],
+  "blockers": [
+    "No live profitable vault at fresh pin 145903774: all 52 vaults have zero open profit; default b3a contributed $2,517.396 > withdrawn $1,509.173 + live position $633.629 = $2,142.80; API net \u2212$322.08; 7a676e and 46659a also underwater; 7 closed positive-history vaults have value $0/no positions/no dust and taxes already paid.",
+    "Fresh fork test of live b3a owner withdrawInKind at pin: taxedUSD delta = 0 and treasury fee = 0 (live underwater); bug reproduces only under a model-change storage override setting $8 profit (taxed delta $9.60, fee $1.6002, later undercharge $0.3200).",
+    "The bug is an owner-only fee undercharge on the owner's own realised profit: max saving = r\u00b2\u00b7P = 0.04\u00b7P, not third-party principal theft; all value-moving surfaces are owner-gated (fork-tested non-owner reverts) and existing profitable history belongs to other owners.",
+    "To reach $5 net bug benefit needs realised profit P>=5/0.04=$125 and loose dust >=F=0.2P=$25 at an in-kind exit plus a later outbound; requires earning $125 profit (>25% net return on $500 capital) with market risk, no live trigger/permissionless manufacture; theoretical min capital ~$151 (P $125 + dust $25 + gas/bridge) vs live executable $0.",
+    "Flashloan not usable: Morpho Blue 0x9D53... has zero-fee flashLoan with live USDG 64.39M/WETH 238.33/TSLA 30.43/cbBTC 0 (fork-tested 1,000 USDG repay, 100M reverts) but cannot create profit P or span non-atomic time; no Aave/Balancer core live on Robinhood.",
+    "Expected net now $0; non-loopable; no maturity/lock; no permissionless trigger exists live."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: fee double-tax bug real in immutable ManifoldCoreRH (lines 1716-1717 + 1556) but all live vaults have newProfit=0; owner-only surfaces",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified source/lines; fresh-pin fork reproduction and live negative control; non-owner revert test; preflight aborts unless newProfit>=125e18 and owner key matches"
+    },
+    {
+      "risk": "Smart contract: secondary emergencyWithdraw/bestEffort branch and feed-stale waiver behavior not exhaustively fork-tested",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Same _chargeInKind accumulator logic; not relied on for verdict; if feed stale fee=0 and bug delta=0; use fresh feed check; no third-party funds at risk"
+    },
+    {
+      "risk": "Market: vault strategy loses money or never reaches P>=$125; active live vaults show net \u2212$322, \u2212$21.51, \u2212$26.54; USDG/cbBTC/TSLA price risk",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not fund a vault to chase 4% fee discount; live state P=0; expected profit $0; no capital deployed by package"
+    },
+    {
+      "risk": "Execution: gas spike/L1 data fee/RPC failure/revert (Robinhood reverts pay gas); key handling",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "L2 gas ~$0.055 + L1 data ~$0.02\u20130.10; min 0.02 gwei basefee; dry-run default; env-only PRIVATE_KEY; guarded run.sh/submit.sh; preflight checks"
+    },
+    {
+      "risk": "MEV/front-running: sequencer private mempool tip ordering; copycat or ordering failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Owner-only functions (non-owner reverts fork-tested); private sequencer mempool; adequate maxPriorityFeePerGas; 12s timeout resubmit; no bundle relay needed"
+    },
+    {
+      "risk": "Bridge: canonical Robinhood withdrawal ~7-day challenge period; fast bridge failure/illiquidity; wrapped-asset mismatch",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Native ETH gas avoids token bridging; use fast intents (Relay/Across/LayerZero/CCIP) for small amounts; fallback canonical 7-day or CEX; live quote UNVERIFIED; no live proceeds"
+    },
+    {
+      "risk": "Regulatory/legal: stock tokens/cbBTC/USDG and Robinhood Chain ecosystem jurisdiction or access restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public DeFi venues per docs; no KYC embedded; user confirms jurisdiction; not legal advice; no live extraction"
+    },
+    {
+      "risk": "Counterparty/admin: vault owner keys, factory owner can register new generation/feed changes, treasury EOA, strategy dependencies",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Check codehash/generation0/owner==sender; attacker can deploy own vault permissionlessly; package never signs without owner key and profit gate; existing third-party vaults inaccessible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex111Crossbow.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex111Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/ManifoldCoreRH_verified.sol",
+    "evidence/ManifoldFactoryRH_verified.sol",
+    "evidence/api_snapshots.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_state.json",
+    "evidence/fork_fresh_pin.log",
+    "evidence/live_state.json",
+    "evidence/source_metadata.json",
+    "evidence/vault_deployed_logs.json",
+    "verdict.json"
+  ]
+}

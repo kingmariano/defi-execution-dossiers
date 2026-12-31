@@ -1,0 +1,12 @@
+{
+  "ex_id": "EX-288",
+  "pin_block": 114731770,
+  "controls": [
+    {"test": "PapparicoVaults.deposit(0, 4) from fresh 0x...bEEF", "result": "revert Gt0", "source": "live_state_fresh.json negative_deposit_zero_reverts"},
+    {"test": "PapparicoBullishPools.cashback(33423211, 1) from fresh address with no points", "result": "revert NEnoughPoints", "source": "live_state_fresh.json negative_cashback_no_points_reverts"},
+    {"test": "cashback disabled pool 73261580", "result": "revert PNEnabled", "source": "live_state_fresh.json negative_cashback_disabled_pool"},
+    {"test": "FPP.userAccruedPoints(0x...bEEF)", "result": "0", "source": "live_state_fresh.json negative_userAccruedPoints_fresh"},
+    {"test": "second deposit from same address", "result": "no extra FPP (5 stays 5); root-cause test in dossier wave_39 log; source code check userIds[msg.sender]==0", "source": "PapparicoVaults source lines 124-129"},
+    {"test": "fresh fork exploit", "result": "48 children minted 48*5=240 FPP; 979,400 MERY + 220 CORGIAI drained; USDC out 1,177,985 raw", "source": "forge_fresh_exploit.log; broadcast_dryrun.log"}
+  ]
+}

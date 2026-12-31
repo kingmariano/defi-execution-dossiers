@@ -1,0 +1,47 @@
+{
+  "ex_id": "EX-138",
+  "chain": "BSC",
+  "chain_id": 56,
+  "verdict": "NO-GO (requires stale pre-upgrade holder 0x8eA7... signature/action; no permissionless path)",
+  "note": "Two-transaction cooperative sequence; both unsigned. Tx1 must be signed by STALE holder; Tx2 by fresh recipient. Package cannot broadcast Tx1 without holder key.",
+  "required_state_at_pin": {
+    "fresh_block": 141283748,
+    "fork_block": 141283298,
+    "market": "0xbF47883c111f42E5709651aFA1c027503Ec0B237",
+    "market_id": 41,
+    "winning_outcome": 1,
+    "stale_holder": "0x8eA73656A890F600d1116028B29CfA9ba2AC169f",
+    "hasUserClaimed_stale": true,
+    "stale_shares_wei": 5000000000000000000,
+    "market_usdt_balance_wei": 18247816901408450705,
+    "expected_payout_wei": 5575880281690140845
+  },
+  "transactions": [
+    {
+      "step": 1,
+      "signer": "STALE holder 0x8eA73656A890F600d1116028B29CfA9ba2AC169f (NOT controlled)",
+      "to": "0xbF47883c111f42E5709651aFA1c027503Ec0B237",
+      "function": "safeTransferFrom(address,address,uint256,uint256,bytes)",
+      "calldata_template": "0xf242432a + stale(32) + recipient(32) + id=1(32) + amount=5000000000000000000(32) + offset_to_bytes=160(32) + length=0(32)",
+      "selector": "0xf242432a",
+      "args": ["0x8eA73656A890F600d1116028B29CfA9ba2AC169f", "$RECIPIENT", "1", "5000000000000000000", "0x"],
+      "note": "Caller must be STALE owner or approved operator; attacker call reverts (fork-proven)."
+    },
+    {
+      "step": 2,
+      "signer": "fresh recipient (PRIVATE_KEY env)",
+      "to": "0xbF47883c111f42E5709651aFA1c027503Ec0B237",
+      "function": "claimWinnings()",
+      "calldata": "0xb401faf1",
+      "note": "Pays 5,575,880,281,690,140,845 USDT (5.575880281690140845 USDT); burns the 5e18 shares; sets hasUserClaimed."
+    }
+  ],
+  "alternative_single_tx_by_stale_holder": {
+    "function": "claimWinnings()",
+    "calldata": "0xb401faf1",
+    "note": "Fork-proven that STALE can also call claimWinnings() directly (current impl does not enforce hasUserClaimed), still requires STALE signature."
+  },
+  "expected_payout_usdt_wei": 5575880281690140845,
+  "expected_net_usdt_on_bsc": 5.56901580169014,
+  "permissionless_expected_profit_usd": 0
+}

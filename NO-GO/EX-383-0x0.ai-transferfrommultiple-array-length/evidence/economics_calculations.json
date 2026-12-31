@@ -1,0 +1,134 @@
+{
+ "fetched_at_utc": "2026-12-30T05:49:42.844693Z",
+ "pins": {
+  "ethereum": {
+   "block": 26741009,
+   "hash": "0x88b3beacce8c5ce85eca053a4e834693763963adaa34c12ff2c95e07bb15bf71",
+   "timestamp": 1798608203,
+   "utc": "2026-12-30T05:23:23Z"
+  },
+  "bsc": {
+   "block": 142304835,
+   "hash": "0x5aef20211c037adf1b169ec63163ff614fd071f8bc13b7f7ffaf89d7baf40b01",
+   "timestamp": 1798605374,
+   "utc": "2026-12-30T04:36:14Z"
+  },
+  "historical_replay_eth_block": 26373089,
+  "historical_registration_eth_block": 26373087
+ },
+ "live_ethereum": {
+  "treasury_eth_wei": "0",
+  "treasury_major_token_balances": {
+   "USDT": 0,
+   "USDC": 0,
+   "WETH": 0,
+   "0x0": 0
+  },
+  "treasury_tokens_ever_seen": 92,
+  "treasury_tokens_nonzero_count": 12,
+  "treasury_nonzero_tokens_nominal_usd": 0.00069130368,
+  "treasury_nonzero_tokens_dex_realizable_usd_note": "12 spam airdrop tokens; 11 have zero DexScreener pairs; UNDG pair has $171.34 liquidity but Treasury holds 0.000277632 UNDG (~$0.00069), total realizable < $0.001",
+  "treasury_nonce": 1,
+  "arcane_impl_keccak": "0x06c8c3687fffd114d785edca0a061d5bdacc2e41bf2b3fa15bda2c8009a213e0",
+  "token_0x0_supply_raw": "1000000000000000000",
+  "token_0x0_decimals": "9",
+  "token_0x0_owner": "0x0000000000000000000000000000000000000000 (renounced)",
+  "token_0x0_final_tax_live_pct": 5,
+  "min_relayer_balance_raw": 100000000000000,
+  "min_relayer_balance_tokens": 100000.0,
+  "transfer_fee_bps_eth": 90,
+  "realizable_value_now_usd": 0.0,
+  "realizable_value_abs_upper_bound_usd": 0.001
+ },
+ "live_bsc": {
+  "treasury_bnb_wei": "303101701766392237",
+  "treasury_bnb": 0.30310170176639223,
+  "treasury_usdt": 15.18109955874066,
+  "treasury_usdc": 9.390448237949345,
+  "treasury_wbnb": 0.00027963511836844,
+  "known_nominal_usd": 163.95034039900116,
+  "other_tokens": "UNVERIFIED (not fully enumerated); irrelevant because registration is blocked",
+  "token_0x0_address_in_arcane": "0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5",
+  "token_0x0_code_bytes_at_pin": 0,
+  "token_0x0_code_bytes_at_deployment_55257759": 0,
+  "registerRelayer_trace": "reverts in staticcall balanceOf on non-contract 0x5a3e...: \"call to non-contract address 0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5\" (see bsc_register_relayer_trace.txt)",
+  "transferFromMultiple_non_relayer_and_owner": "both revert 0x0ebd3782 at RelayerManager 0x6d1d9c41 gate (see bsc_transferfrommultiple_trace.json)",
+  "arcanes_fee_bps_live": 90,
+  "realizable_value_now_usd": 0.0,
+  "locked_nominal_usd": 163.95034039900116
+ },
+ "dossier_reconciliation": {
+  "dossier_eth_pin": 26373089,
+  "fresh_eth_pin": 26741009,
+  "dossier_bsc_pin": null,
+  "fresh_bsc_pin": 142304835,
+  "eth_treasury_post_exploit": "dossier: ETH and major-token balances zero; live: ETH 0, USDT/USDC/WETH/0x0 0, 12 spam airdrop tokens nonzero nominal $0.00069 (~$0 DEX exit). Consistent with drained state; no new value deposited.",
+  "bsc_residual": "dossier: ~$30 plus misc tokens (UNVERIFIED live); live: 0.303101701766392237 BNB + 15.181099558740659721 USDT + 9.390448237949343945 USDC + 0.00027963511836844 WBNB = $163.95 at BNB $459.42/ETH $1569.88; higher than dossier but locked.",
+  "bsc_fee_claim": "dossier: BSC impl lacks fee getter/setter, fee 0; live: transferFeePercentage()=90 (0.9%), slot7=0x5a; dossier wrong.",
+  "bsc_exploit_claim": "dossier: BSC only \"similar structure\", unproven; live fork test: registerRelayer reverts because 0x0 token has no code at 0x5a3e; transferFromMultiple reverts 0x0ebd3782 for random and owner. BSC path not permissionless.",
+  "dossier_0x0_tax_owner": "dossier: owner renounced, 5% transfer tax; live: owner()=0, storage finalTax=5, buyCount>60; consistent.",
+  "dossier_attacker_net_eth": "9.943664547744344781 ETH on 10.033970280266745490 gross at block 26373090; fresh fork replay at 26373089 reproduces exact deltas."
+ },
+ "flashloan": {
+  "1_atomic_flashloan_required_asset": {
+   "tested": "Borrow 0x0 token >=1e14 raw to call registerRelayer, then atomic drain of Treasury ETH/tokens and repay in same tx.",
+   "math": "Minimum balance = 100,000 0x0 (~$113.34 at $0.001133; Uniswap V2 pair 0x9Ec936... holds 253,648,064 0x0 + 186.5874 WETH, liquidity $580,843; 5% transfer tax makes flash-swap repayment require ~5% extra + 0.3% pool fee). Live Ethereum extractable realizable value = $0 (Treasury ETH 0; verified tokens zero except $0.00069 nominal spam, <$0.001 exit); BSC registration impossible (token non-contract), BSC $163.95 locked.",
+   "result": "economically/technically infeasible now: no extraction value to repay principal/fee/gas; on-chain route blocked on BSC."
+  },
+  "2_acquisition_only_flashloan": {
+   "tested": "Borrow ETH/USDC to acquire 100,000 0x0 to satisfy min relayer balance, register, drain and repay.",
+   "math": "Cost to acquire/hold ~$113.34 (+5% tax/slippage); registration on Ethereum persists after selling 0x0, but live extractable is $0 / <$0.001; cannot repay flashloan+gas+fee. BSC would need deposit token that does not exist.",
+   "result": "infeasible (zero extraction proceeds; negative net)."
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+   "tested": "LP/receipt/PT token that confers relayer status or claim.",
+   "math": "No receipt token for relayer status; activeRelayers mapping is non-transferable state. Only 0x0 spot balance is checked.",
+   "result": "not applicable."
+  },
+  "4_flashloan_collateralized_loop": {
+   "tested": "Borrow against or loop collateral to amplify extraction.",
+   "math": "No lending market values Arcane relayer status as collateral; 0x0 borrowable inventory ~253.6M tokens but extraction value $0.",
+   "result": "not feasible."
+  },
+  "5_cross_chain_non_atomic": {
+   "tested": "Bridge ETH->BSC or ETH->BSC token to exploit BSC Treasury; fund 0x0 acquisition from Ethereum.",
+   "math": "deBridge ETH(1)->BSC(56) 0.005 ETH quote src 0.0050859763 ETH -> 0.0169209685 BNB (~$7.78, seconds); BSC->ETH 0.005 BNB quote src 0.0073978400 BNB -> 0.0014474234 ETH (~$2.27). Bridges work for gas/token, but BSC registration reverts at non-contract token and Ethereum Treasury has no value.",
+   "result": "non-atomic funding exists; execution still blocked/zero-value."
+  },
+  "6_final_determination": {
+   "flashloan_feasible": false,
+   "provider": "none (no repayable extraction; BSC relayer registration impossible because 0x0 token non-contract; Ethereum Treasury realizable value $0)",
+   "fee_usd": 0
+  }
+ },
+ "min_capital_usd": 113.84,
+ "min_capital_basis": "On Ethereum, to satisfy registerRelayer min balance 100,000 0x0 costs ~$113.34 at live price plus ~$0.50 gas registration/drain; capital is largely recoverable after selling (minus ~5% tax) but returns $0 current extraction. On BSC the gate cannot be passed at any capital because 0x5a3e has no code.",
+ "expected_profit_now_usd": 0.0,
+ "max_profit_now_realizable_usd": 0.0,
+ "locked_bsc_nominal_usd": 163.95034039900116,
+ "bridge_quotes": {
+  "eth_to_bsc": {
+   "route": "deBridge DLN 1->56 native ETH->BNB",
+   "src_amount_wei": "5085976297587628",
+   "dst_amount_wei": "16920968526158909",
+   "src_req_wei": "5000000000000000",
+   "fee_note": "includes operating expense; seconds; fallback canonical BSC bridge or CEX"
+  },
+  "bsc_to_eth": {
+   "route": "deBridge DLN 56->1 native BNB->ETH",
+   "src_amount_wei": "7397840042872725",
+   "dst_amount_wei": "1447423448678627",
+   "src_req_wei": "5000000000000000",
+   "fee_note": "fixed-cost heavy on small size; fallback CEX/canonical bridge"
+  }
+ },
+ "overlap_check": {
+  "pocs_index_matches": [
+   "EX-383 (this dossier)"
+  ],
+  "existing_reports_matches": [
+   "none covering 0x0.ai/Arcane/Treasury (only incidental text mentions in EX-182/EX-310)"
+  ],
+  "duplicate_verdict": "No duplicate target among EX-01..EX-411 except this dossier itself."
+ }
+}

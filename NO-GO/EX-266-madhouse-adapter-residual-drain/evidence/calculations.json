@@ -1,0 +1,82 @@
+{
+  "pin_block": 135173025,
+  "prices_usd": {
+    "WMON": 0.008926819654044177,
+    "USDC": 0.9997580279668086,
+    "MON": 0.008926517309636825,
+    "source": "DefiLlama coins API live quote",
+    "timestamp_utc": "2026-12-30T~01:30Z"
+  },
+  "adapter_balances_raw": {
+    "WMON": 21547543000494351433,
+    "USDC": 658284
+  },
+  "adapter_value_usd": {
+    "WMON": 0.19235103035317502,
+    "USDC": 0.6581247136821026,
+    "total_gross": 0.8504757440352776
+  },
+  "poc_net_extraction_raw": {
+    "WMON": 21439805285491879670,
+    "USDC": 654989
+  },
+  "poc_net_extraction_usd": {
+    "WMON": 0.19138927520140914,
+    "USDC": 0.654830510979952,
+    "total": 0.8462197861813612
+  },
+  "gas_poc": {
+    "gas_units": 14860117,
+    "gas_price_wei": 102000000000,
+    "cost_wei": 1515731934000000000,
+    "cost_MON": 1.515731934,
+    "cost_usd": 0.0135302073456203
+  },
+  "gas_package": {
+    "gas_units": 13137546,
+    "gas_price_wei": 102000000000,
+    "cost_MON": 1.340029692,
+    "cost_usd": 0.011961798241065304,
+    "note": "forge test gas for the authored MadhouseDrainer package (deploy + WMON drain + USDC drain)"
+  },
+  "net_now_usd_conservative_poc_gas": 0.8326895788357409,
+  "net_now_usd_package_gas": 0.8342579879402958,
+  "max_extractable_usd": 0.8342579879402958,
+  "min_capital": {
+    "seed_WMON": 5,
+    "seed_USDC": 2,
+    "seed_usd": 2.044150154203838,
+    "gas_usd": 0.011961798241065304,
+    "all_in_testing_config_usd": 2.056111952444903,
+    "note": "PoC used 2 USDC as test capital but only xLim=200000 (0.2 USDC) entered the LP; 1.8 USDC returned untouched. 5 WMON seed used in LP. Seeds recovered same tx."
+  },
+  "bridge_cost_quotes_usd": {
+    "eth_to_monad_0.01ETH": {
+      "from_usd": 15.409,
+      "to_usd": 15.3001,
+      "cost_usd": 0.1089,
+      "pct": 0.71,
+      "tool": "relaydepository"
+    },
+    "monad_0.7USDC_to_eth": {
+      "from_usd": 0.6998,
+      "to_usd": 0.6734,
+      "cost_usd": 0.0264,
+      "pct": 3.77,
+      "tool": "relaydepository"
+    },
+    "note": "LI.FI live quotes at ~01:30Z; bridge-back fee alone > 3% of gross; funding also incurs fixed/percentage fees."
+  },
+  "flashloan_analysis": {
+    "required_capital_usd": 2.044150154203838,
+    "under_500_budget": true,
+    "conclusion": "unnecessary (capital dust/under budget); gross extraction fixed at adapter balance < $1, any flashloan fee reduces net",
+    "atomic_flashloan": "not needed; capital 5 WMON (~$0.045)+2 USDC (~$2.00) is under $500 budget; test config recoverable same tx",
+    "acquisition_only": "not needed; token acquisition cost is the same $2.045 seed and recovered same tx",
+    "lp_receipt_pt": "N/A; no third-party LP/receipt token involved; attacker creates own iZiSwap pool",
+    "collateralized_loop": "N/A; no collateral market/loop; one-shot residual",
+    "cross_chain_non_atomic": "N/A; single-chain atomic path"
+  },
+  "loopable": false,
+  "loop_reason": "Adapter residual is static: token history shows WMON and USDC entered adapter once on 2025-11-24 (21.572115 WMON / 0.7812 USDC) with partial outflows leaving 21.547543 WMON / 0.658284 USDC; no further accrual through 2026-12-30."
+}

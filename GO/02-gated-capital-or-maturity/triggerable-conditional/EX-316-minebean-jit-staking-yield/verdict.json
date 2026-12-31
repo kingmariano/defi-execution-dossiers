@@ -1,0 +1,157 @@
+{
+  "ex_id": "EX-316",
+  "protocol": "MineBean",
+  "chain": "Base",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77031193,
+  "state_checked_at": "2026-12-30T02:10:14Z",
+  "min_capital_usd": 492.31,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb WETH flashLoan (0 fee; 93,942.219335 WETH) for small atomic sandwich (~0.0124 ETH cap -> +$1.24-1.32/event); BEAN atomic flashloan impossible (Aave/Balancer/Morpho BEAN=0; v4 unlock nests with Treasury.executeBuyback -> AlreadyUnlocked 0x90bfb865); recommended own 0.32 ETH path needs multi-block 5-snapshot TWAP refresh so flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1,
+  "expected_profit_now_usd": 26.05,
+  "max_profit_usd": 26.28,
+  "maturity_days": 0.21,
+  "maturity_date": "2026-12-30T07:00Z (est. ~5.1h after pin: vaultedETH 0.085072 -> 0.1 at measured 0.07045 ETH/day; mean buyback interval 1.4257d; no scope lock; permissionless GridMining manufacture possible at ~0.0165 ETH net fee cost but wait is cheaper)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; live quote 0.3200296 ETH in -> 0.319999979820959340 WETH Base, fee 0.000029620179040660 ETH (~$0.0456), ~2s; unwrap WETH 0x4200000000000000000000000000000000000006; L1 gas ~$0.020; fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH (~1-5 min) or CEX; Base gas token is ETH",
+  "bridge_route_chain_to_eth": "Across Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote 0.337172305429026550 ETH in -> 0.337001884824265303 WETH Ethereum, fee 0.000170420604761247 ETH (~$0.2621), ~6s; unwrap WETH on L1 (~$0.005); fallback Base L2StandardBridge 0x4200000000000000000000000000000000000010 (7-day challenge) or CEX; net repatriated value ~$26.05 after ~$0.365 costs",
+  "private_mempool": "Base is OP Stack with a single centralized sequencer; no public mempool and no verified Flashbots Protect/MEV Blocker/bloXroute relay for Base; submit direct to sequencer RPC (RPC_URL). Buy/refresh keep spot >100 ticks below 5-snapshot TWAP so canExecuteBuyback is false for all actors incl. live bot 0x404643B19d799dD45883Cb694E76319813630Beb; final attack tx is atomic (5th snapshot + JIT + executeBuyback + claim + withdraw + sell); residual sequencer/copycat ordering risk",
+  "siblings": [
+    {
+      "target": "MineBean Treasury/Staking/Bean (primary)",
+      "chain": "Base",
+      "address": "0x38F6E74148D6904286131e190d879A699fE3Aeb3 / 0xfe177128Df8d336cAf99F787b72183D1E68Ff9c2 / 0x5c72992b83E74c4D5200A8E8920fB946214a5A5D",
+      "tvl_or_liquidity": "vaultedETH 0.085072 ETH; totalStaked 37,811.61 BEAN; v4 pool TVL ~$7,038",
+      "estimated_extractable_usd": 26.05,
+      "status": "LIVE fork-proven; gate ~5.1h; max under $500 $26.28",
+      "evidence": "evidence/raw_state_pin_77031193.json; evidence/fork_full_strategy_run.log"
+    },
+    {
+      "target": "Live competitor bot 0x404643B19d799dD45883Cb694E76319813630Beb (owner 0x609B43f0919639ba9215E24Bea4cd0Aa212DF97B)",
+      "chain": "Base",
+      "address": "0x404643B19d799dD45883Cb694E76319813630Beb",
+      "tvl_or_liquidity": "Morpho WETH flashloan 0.0124 ETH; no inventory",
+      "estimated_extractable_usd": 2.11,
+      "status": "LIVE active on last 3 buybacks; 100-tick TWAP cap on atomic size; lastProfit 0.0013697 ETH/event",
+      "evidence": "evidence/live_bot_tx.json"
+    },
+    {
+      "target": "Bean v3/v2 pools",
+      "chain": "Base",
+      "address": "v3 0x6945a4Bf3E7A68D86c4BFd863c6d664575D81545, 0xF855ECC7Da6fbB9F06eFbFC5710Fa2b823eD5165; v2 0x5cd9d1E4aeFF7033f524a6745f5c5a8E83eF42ba",
+      "tvl_or_liquidity": "v3 liquidity 0; v2 0.004712 BEAN / 0.00000043 WETH",
+      "estimated_extractable_usd": 0,
+      "status": "dust, no liquidity",
+      "evidence": "evidence/raw_state_pin_77031193.json"
+    },
+    {
+      "target": "Other MineBean deployments/chains",
+      "chain": "Base only",
+      "address": "28 Base deployments in address map; no factory/other chain",
+      "tvl_or_liquidity": "none",
+      "estimated_extractable_usd": 0,
+      "status": "none found",
+      "evidence": "evidence/siblings_dupes.json"
+    },
+    {
+      "target": "JIT-family overlap check (EX-25/42/77/117/249/291/405)",
+      "chain": "multiple",
+      "address": "different protocols/chains",
+      "tvl_or_liquidity": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate target; EX-316 unique across 416 pocs/reports",
+      "evidence": "evidence/siblings_dupes.json"
+    }
+  ],
+  "blockers": [
+    "Gate at pinned block 77031193: vaultedETH 0.085071999961311007 < 0.1 threshold; canExecuteBuyback=false 'Below threshold'. Expected natural crossing ~5.1h (~2026-12-30T07:00Z) at measured 0.07045 ETH/day; permissionless GridMining deploy() manufacture needs T~0.1571 ETH and net fee cost ~0.0165 ETH (~$25.4), pushing combined capital >$500, so waiting is recommended.",
+    "BEAN/v4 atomic flashloan impossible (no external BEAN liquidity; v4 unlock nests with executeBuyback -> AlreadyUnlocked revert); own 0.32 ETH capital is required for multi-block 5-snapshot TWAP refresh.",
+    "Live competitor bot 0x4046... executes buybacks and may adapt; BEAN price exposure during ~5h wait; code owner EOA can change config (script enforces pinned codehashes)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Treasury/Staking/Bean owner EOA 0x837C... changes staking/threshold/slippage/pool config or pauses; code upgrade",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Script enforces five pinned codehashes (Bean/Staking/Treasury/GridMining/PoolManager); abort on change; verify live state before each phase"
+    },
+    {
+      "risk": "Smart contract: executeBuyback reverts (below threshold/PriceDeviationTooHigh/BuybackFailed) or TWAP behavior differs",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "attack() requires canExecuteBuyback() true after 5th snapshot and bal>principal, reverts atomically; fork proof at pin; retry after snapshot spacing"
+    },
+    {
+      "risk": "Market: BEAN price falls during ~5h wait; thin $7k v4 pool slippage; buyback yield BEAN quantity changes",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Wait close to threshold, use 0.32 ETH within budget, profitBean guard; measured immediate roundtrip loss ~$10.1; rescue/sell available"
+    },
+    {
+      "risk": "Execution: Base L1 data fee/gas spike, wrong chain/nonce, refresh tx lands <6 blocks after prior snapshot, attack tx reverts",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "_requireSnapshotReady reads Bean getTickHistory and enforces block>=max+6; chainId/codehash preflight; dry-run; retry reverts atomically"
+    },
+    {
+      "risk": "MEV/front-running: live bot 0x4046... or copycat refreshes TWAP or triggers buyback first; sequencer reorders/censors final tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Buy blocks buyback via >100-tick TWAP deviation; final tx atomic with 5th snapshot+JIT+buyback+sell; if competitor triggers first, held BEAN appreciates; rescue/sell; direct sequencer RPC"
+    },
+    {
+      "risk": "Bridge: Across/bridge contract, relayer or unwrap failure/delay; L1 congestion",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Across quotes (~$0.046 in/~$0.262 out); fallback canonical Base L1/L2StandardBridge or CEX; small $500 size; keep fee buffer"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless DeFi buyback sandwich/JIT yield; sanctions/KYC/jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless contracts, no KYC; user confirms jurisdiction; small size; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: single EOA owner 0x837C... controls Treasury/Staking/GridMining; GridMining Chainlink VRF/volume dependency",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Codehash and live-state preflight; abort if owner/threshold/pool config/VRF state changed; no funds locked in protocol"
+    },
+    {
+      "risk": "Token behavior: BEAN limited-transfer flag / mint cap 3,000,000; 90% burn per buyback; v4 swap path restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live fork swaps buy/sell succeeded at pin with PoolManager; size \u22640.32 ETH; monitor limited/minterFrozen"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex316Attack.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/Ex316Fork.t.sol",
+    "evidence/Treasury_verified_source.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_full.log",
+    "evidence/buyback_history.json",
+    "evidence/calculations.json",
+    "evidence/fork_buyback_jit_negative.log",
+    "evidence/fork_full_strategy_run.log",
+    "evidence/fork_full_strategy_size_scan.log",
+    "evidence/fork_full_strategy_small_size_scan.log",
+    "evidence/fork_morpho_flashloan.log",
+    "evidence/live_bot_tx.json",
+    "evidence/raw_state_pin_77031193.json",
+    "evidence/siblings_dupes.json",
+    "verdict.json"
+  ]
+}

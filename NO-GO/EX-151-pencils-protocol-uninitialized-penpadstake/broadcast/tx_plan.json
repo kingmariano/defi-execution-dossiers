@@ -1,0 +1,11 @@
+{
+  "chain_id": 534352,
+  "chain": "Scroll",
+  "verdict": "NO-GO (dust; broadcast script retained only for audit reproducibility)",
+  "steps": [
+    {"step": 1, "action": "Deploy PencilsHelper (owner=EOA). No protocol state change; low risk."},
+    {"step": 2, "action": "PencilsHelper.execute: atomically initialize old PenPadStake 0x5fc4 with EOA roles/signer/DAPP, sign EIP-712 digest for data.user=helper, claim 662.55628 DAPP, transfer DAPP to EOA."}
+  ],
+  "preflight_abort": ["wrong chain id", "old impl paused/already initialized", "DAPP balance == 0", "claim does not deliver full DAPP balance"],
+  "exit_note": "DAPP exit via iZiSwap pool 0x9761... ~0.00002134 WETH (est. $0.033); Relay bridge out ~0.00000412 ETH ($0.0064) => dust/negative all-in from ETH treasury. See REPORT.md."
+}

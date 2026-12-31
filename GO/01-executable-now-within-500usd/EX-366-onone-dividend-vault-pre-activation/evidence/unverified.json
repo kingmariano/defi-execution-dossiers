@@ -1,0 +1,25 @@
+{
+  "unverified_items": [
+    {
+      "item": "Base native B20 (SPIKE) execution in local revm",
+      "blocker": "Base B20 assets at 0xB200... return runtime 0xef and are handled by Base-specific B20 precompile not implemented in local forge/revm. Fork PoC substitutes an exact-balance standard ERC20 mock (totalSupply 1e27, PoolManager 999996912221228141640834788, creator balance 3087778771858359143598). Live eth_call for balanceOf/totalSupply works; vault/router/hook/escrow/PoolManager are deployed bytecode. Real Base mainnet execution of B20 transfer/transferFrom not broadcast (hard read-only rule)."
+    },
+    {
+      "item": "Actual transaction gas/calldata size on Base mainnet",
+      "blocker": "No broadcast; used fork trace CREATE gas 1,418,484 + intrinsic/calldata buffer = 1,550,000 gas and conservative L1 data fee 0.000006 ETH; GPO getL1Fee returned 754,529,568 wei at pin. Net stays >$7.7 across range."
+    },
+    {
+      "item": "Across/canonical bridge quote execution",
+      "blocker": "Off-chain API quote and eth_estimateGas only; no bridge tx broadcast. Quotes stored with timestamps; execution fill time/fee can vary slightly."
+    },
+    {
+      "item": "L5 vault exact verified source",
+      "blocker": "Sourcify verified L1/L2 DividendVault family source; L5 vault bytecode 7,589 bytes behavior matched deployed fork execution and selectors. Exact L5 source metadata not re-downloaded."
+    },
+    {
+      "item": "VAMP sibling BASECAT exit liquidity and non-router market depth",
+      "blocker": "Fork scan used mocked B20 tokens (VAMP/BASECAT) with live balances; BASECAT -> ETH exit via separate pool/liquidity not tested; VAMP excluded from primary max profit."
+    }
+  ],
+  "confidence": "HIGH for primary GO after fresh deployed-code fork, live state, and all-in economics; caveats above are documented."
+}

@@ -1,0 +1,60 @@
+EX-17 LIVE CALCULATIONS — Soneium chain 1868, pinned block 32382099 (2026-12-22T00:22:29Z)
+Prices (DefiLlama coins snapshot, saved in defillama_prices.json):
+  ASTR = $0.003381508854369237 (timestamp 1797898985)
+  ETH  = $1482.7917134        (timestamp 1797899005)
+Refund rate: 868625700000000000 wei ASTR per 1e18 nsASTR = 0.8686257 ASTR/nsASTR.
+Manager ASTR reserve: 64,500.710874046953132517 ASTR (live, unchanged from dossier pin).
+Manager refund active=true, paused=false, owner=0x5514A3afB43eC2828B27e005c64806BC2B718543.
+
+A. Optimized live-liquidity extraction (fork block 32382099, live fork logs):
+Primary Sonex fee-500 pool 0xA220...45cA:
+  input 1,725 ASTR -> 1,995.849412075762439444 nsASTR -> refund 1,733.646092658897601995 ASTR
+  gross profit = 8.646092658897601995 ASTR = $0.02923684 (see live_fork_test2.log)
+  size scan: 1650 -> 8.6297 ASTR; 1700 -> 8.6442; 1725 -> 8.6461 (max); 1750 -> 8.6444;
+             1800 -> 8.6301; 2000 -> 8.4290; 2500 -> 6.9210; 3000 -> 3.9817; >=3500 reverts LOSS.
+  dossier claimed 10.9268 ASTR gross at 2,000 ASTR at old pin 32350475; live block has
+  moved and gives 8.4290 ASTR at 2,000 ASTR / 8.6461 ASTR max at 1,725 ASTR.
+Sibling pools (fork simulated with live reserves, fee as on-chain):
+  Velodrome Slipstream 0xD756...0066 fee100: max 0.212810593684616912 ASTR at 15 ASTR input ($0.00072 gross)
+  Sonus V2 0xd818...810E swapFee30: max 1.233975841900949231 ASTR at 50 ASTR input ($0.00417 gross)
+  Sonex fee10000 0xA643...4a5 fee 1%: price 0.8627 -> quote 1,000 ASTR -> 1,121.7828341e18 ns -> refund ~974.43 ASTR (<1,000, loss)
+  Sonex fee100 0x62f7...bfFc: liquidity 0 -> SPL revert
+  Sonex fee3000 0xba31...bB25: dust (~$0.0001 token balances), quote 0.0842 ns dust -> negligible
+  Sonefi V2 0x5261...A366: price 0.8639, 0.3%-fee test reverts/loss; <=$0.0001 upper bound
+  All positive sibling gross combined = 10.092879094483168138 ASTR = $0.03412916,
+  but extra swaps add gas ($0.003+/swap) and cannot beat primary single-pool net.
+
+B. Gas (live Soneium base fee 12,000,000 wei; cast gas-price 13,000,000 wei = 0.013 gwei):
+  Measured fork gas: deploy NeemoArbExecutor 602,094; execute swap+refund 387,163;
+  approve ASTR ~46,000 (forge dry-run gas limits: 769,284 deploy / 70,902 approve / 441,070 execute;
+  only deployed tx actual used 602,094+387,163+~46k = 1,035,257 gas).
+  L2 gas cost = 1,035,257 * 13,000,000 wei = 1.3458341e13 wei = 0.000013458341 ETH = $0.019956.
+  At forge-estimated max fee 24,000,001 wei (0.024 gwei) the same gas is $0.036843.
+  GasPriceOracle getL1Fee(bytes) returned 1,568,181,959 wei (constant for tested payloads);
+  L1 data fee magnitude <= ~$0.001; total gas ~$0.020-0.037 + L1 data.
+
+C. Acquisition/repatriation to ETH treasury (live Quoter/Relay quotes):
+  Buy ASTR on Soneium: 0.0040 WETH -> 1,735.985481473303400109 ASTR (Kyo V3 fee3000
+  0x38c5...6344 / Quoter 0x60eb...4026); cost 0.0040 * $1482.7917134 = $5.931167.
+  Execute 1,725 ASTR arb -> leftover 10.985481 + 1,725 + 8.646093 = 1,744.631574 ASTR.
+  Sell all 1,744.631574 ASTR -> 0.003955781061693383 WETH (same Kyo pool) = $5.865599.
+  Relay Soneium->Ethereum quote for 0.003955781061693383 ETH:
+    in $5.873503 -> out 0.003931733196987193 ETH = $5.837797
+    fees: relayer $0.035706 + gas $0.000687 (total 0.61%).
+  Soneium L2 gas $0.019956; native ETH->Soneium L1 deposit gas ~$0.01 (Superbridge native, no fee).
+  Fresh all-in ETH treasury net:
+    +$5.837797 (received on Ethereum) - $5.931167 (0.0040 ETH WETH on Soneium)
+    - $0.019956 (L2 gas) - $0.010 (est. L1 deposit gas) = -$0.123326  (~ -$0.12).
+  Even with free ASTR already held on Soneium:
+    gross $0.029237 - L2 gas $0.019956 = +$0.009281 if profit is kept on Soneium (not repatriated).
+    Repatriating only the ~8.65 ASTR profit: sell to ~0.0000197 WETH; Relay Soneium->Ethereum
+    output ~$0.00302 (minimum-fee dominated: $0.0265 fee on ~$0.029) -> net ~ -$0.0169
+    with the packaged atomic deploy+execute, or ~ -$0.003 with a pre-deployed/minimal-gas route.
+  Conclusion: no positive all-in ETH-treasury net; even gross ceiling $0.029 is < $5.
+
+D. Capital and loopability:
+  min_capital_usd = 0.0040 ETH (WETH) $5.931 + L2 gas $0.020 + L1 deposit gas ~$0.010 = ~$5.96.
+  Fits $500 easily. Flashloan unnecessary (capital is dust).
+  Loopability: false. Second immediate 1,725/2,000 loop reverts LOSS because the swap
+  moves the pool price through 0.8686257. Stop condition is the built-in LOSS/MIN_PROFIT guard.
+  One-shot net is the only extraction; cumulative = gross 8.646 ASTR.

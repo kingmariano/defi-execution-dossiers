@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-164",
+  "protocol": "TopCut Finance",
+  "chain": "Arbitrum One (42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.1024,
+  "min_capital_usd": 0.1533,
+  "loops": 0,
+  "maturity_days": 2.3358,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Timing gate not open: nextDistributionTime()=1798344000 (2026-12-27T04:00:00Z) at fresh timestamp 1798142187 (2026-12-24T19:56:27Z); 201,813 seconds (2.3358 days) remain and the timestamp cannot be manufactured by any unprivileged tx; updatePoints pays no reward before due.",
+    "Economic gate: max single-epoch net at due is 119,536,866,012,093 wei = 0.000119536866012093 ETH = $0.18328 at Chainlink ETH/USD $1,533.218837; after 120k gas @ 20,016,000 wei = $0.17959; after live Relay funding (0.0001 ETH quote $0.020958 loss) + repatriation (18.01%/$0.032897 loss) all-in estimated net ~$0.1024, far below the $5 GO threshold.",
+    "Loop/repeat not viable now: after first reset next epoch (2027-01-03T04:00:00Z) pays 1% of remaining 16,959,379,452,954,851 wei = 169,593,794,529,547 wei net (~$0.26005) for 1 wei; each epoch decays 1% and is a public due-time race; reaching $5 requires ~20 uncontested weekly epochs (~140 days), not executable now.",
+    "Minimum capital is dust (direct 0.000054171917 ETH = $0.08306; all-in Relay funding 0.0001 ETH = $0.15332; flashloan feasible via Balancer Vault with 107.441905 WETH and 0 fee, fork-proven at due) but does not overcome timing + <$5 economics; no GO."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

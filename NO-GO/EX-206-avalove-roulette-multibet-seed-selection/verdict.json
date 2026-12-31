@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-206",
+  "protocol": "AvaLove",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104003208,
+  "state_checked_at": "2026-12-24T19:57:09Z",
+  "min_capital_usd": 10.39666,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Trader Joe LB pair 0xb7D9cf2Fe9f21aB6bc9DA51399b6eeaB40462366 holds 1,000,000.308555 cUSD and has flashLoan (fee 0.0005%) but atomic only; exploit requires commit block N and reveal block N+1; Aave V3 cUSD config=0; Balancer Vault cUSD=0; no non-atomic cUSD lender",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -222.48,
+  "max_profit_usd": 0.75,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Circle CCTP Standard native USDC Ethereum->Avalanche (TokenMessenger 0xBd3fa81B58Ba92a82136038B25aDec7066af3155), protocol fee $0, ~8-19 min, ETH approve/deposit gas ~$0.023 + AVAX destination gas; fallback Avalanche Bridge fee 0.025% min $3, ~20 min, or CEX",
+  "bridge_route_chain_to_eth": "Circle CCTP Standard native USDC Avalanche->Ethereum, protocol fee $0, ~8-19 min, AVAX burn + ETH claim gas ~$0.08; fallback Avalanche Bridge exit 0.1% min $12 or CEX; all exceed <=$1.70 exit cap economics",
+  "private_mempool": "No verified canonical Flashbots Protect/MEV Blocker/bloXroute relay on Avalanche C-Chain; submit raw tx directly to self-hosted AvalancheGo/trusted validator RPC; revealMultiBet lacks msg.sender==player check so anyone can settle attacker bets in a losing first-bet order in block N+1",
+  "siblings": [
+    "7 other cUSD AvaLove games (Slots/Crash/Plinko/Mines/Range/Wheel/Coinflip) hold total 685,835.946672 cUSD live but share the same single cUSD pair with 1.701184 USDC withdrawable reserve; additional realizable USD = $0",
+    "Avalanche V3 game pools on JAGENT 14.74M ($0.77 nominal), XENNY 1.036M ($0.125), DISCLOSER 1.034M ($0.075), WHEREMALEK 36.3k ($0.036), AVLO 34.8k ($0.002) are illiquid dust (<$5)",
+    "Robinhood Chain 4663 AVLO Roulette games 0x8c6A... (7.336M AVLO) and 0xc539... (22.82 AVLO): DexScreener no pairs, no observable exit => $0",
+    "Legacy RouletteGame weak RNG pools ORDER (~$0.25), NEWZ etc illiquid dust; no overlap with primary"
+  ],
+  "blockers": [
+    "No real exit: only cUSD market 0xb7D9cf2Fe9f21aB6bc9DA51399b6eeaB40462366 holds 1.701368 USDC total / 1.701184 USDC withdrawable reserve vs 1,000,000.31 cUSD; selling more than 1.837229 cUSD reverts LBPair__OutOfLiquidity 0xd36bfd88; no other pool or issuer redemption; full 101,772.82 cUSD pool realizable USD ceiling $1.701184",
+    "Max net after all costs is $0.751513 on a lucky winning 10-bet batch after $0.315284 gas; EV is -$222.48 per 290-cUSD batch (76.03% failure loses ~$292.53 stake); even with free cUSD stake EV negative, and high-probability multi-call strategies spend >$1.70 gas",
+    "Owner EOA 0xAA1A... holds 100% shares and can emergencyWithdraw() entire pool at any time; anyone can call revealMultiBet with a losing first bet on committed bets; cUSD admin can pause/blacklist transfers",
+    "All 7 other cUSD games share the same $1.70 exit cap; other Avalanche V3 token pools and Robinhood AVLO games lack >$5 exit liquidity"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract ordering/griefing: anyone can call revealMultiBet on attacker bets with a losing first bet; no msg.sender==player check",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Submit reveal privately/direct to validator first in block N+1; no canonical private relay verified on Avalanche C-Chain"
+    },
+    {
+      "risk": "Counterparty owner: owner EOA holds 100% shares and can call emergencyWithdraw() to take entire pool or updateConfig before/after commit",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor owner; no way to prevent; do not execute"
+    },
+    {
+      "risk": "Market/exit liquidity: only cUSD LB pair holds 1.701368 USDC; >1.837229 cUSD sale reverts OutOfLiquidity; no cUSD redemption",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cap sale at getSwapOut max; no alternative market exists; NO-GO"
+    },
+    {
+      "risk": "Token admin: cUSD PAUSER/BLACKLISTER roles can pause or blacklist transfers and admin can mint",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight paused()/blacklist; no attacker control"
+    },
+    {
+      "risk": "Execution/gas and probabilistic loss: 10-bet success 23.97%; failure loses ~$292.53; 2.669M gas/round ~$0.315; multi-call high-prob gas exceeds $1.70 upside",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Gas estimation and EV math show negative expectation; do not execute"
+    },
+    {
+      "risk": "Bridge/cross-chain: CCTP ETH+AVAX gas ~$0.06-0.35; Avalanche Bridge exit min $12; slippage/failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use CCTP USDC standard only; still uneconomic vs $0.75"
+    },
+    {
+      "risk": "MEV/copycat: competitors replicate commit and drain pool; public reveal visible; owner exits",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Private direct submission; race still exists"
+    },
+    {
+      "risk": "Regulatory/legal: casino/gambling token, admin freeze, KYC on-ramp",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Skip execution at sub-$5 value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Attack.s.sol",
+    "broadcast/script/Preflight.s.sol",
+    "broadcast/src/AvaloveAttacker.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_deploy.json",
+    "evidence/calculations.json",
+    "evidence/dryrun_broadcast.log",
+    "evidence/duplicate_overlap_check.txt",
+    "evidence/fork_econ.log",
+    "evidence/fork_run.log",
+    "evidence/live_state_extended.json",
+    "evidence/live_state_rpc.json",
+    "evidence/market_exit_siblings_raw.json",
+    "evidence/robinhood_siblings.json",
+    "evidence/routescan_source_pair.json",
+    "evidence/routescan_source_pair_impl.json",
+    "evidence/routescan_source_token.json",
+    "evidence/siblings_gecko_retry.json",
+    "evidence/siblings_v3_games.json",
+    "verdict.json"
+  ]
+}

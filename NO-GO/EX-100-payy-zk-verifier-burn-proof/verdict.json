@@ -1,0 +1,160 @@
+{
+  "ex_id": "EX-100",
+  "protocol": "Payy",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26702791,
+  "state_checked_at": "2026-12-24T21:03:35Z",
+  "min_capital_usd": 0.0048,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (zero principal needed; onlyProver + validator signature gate cannot be bypassed by any flashloan)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the treasury chain; no bridge or token acquisition needed. Gas is native ETH on Ethereum. Any payout would be canonical Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 transferred from bridge proxy 0x367C1eAF14AA06b78ce76bd0243297de79d85270 inside verifyRollup; path is onlyProver-gated.",
+  "bridge_route_chain_to_eth": "Same chain (Ethereum mainnet = treasury); no bridge. If USDC were ever paid, keep as canonical USDC or swap USDC->ETH via Uniswap V3 WETH/USDC 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (~0.05% + ~$0.03 gas); no cross-chain route needed. Realizable value now is $0.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (or MEV Blocker https://rpc.mevblocker.io); eth_sendRawTransaction or eth_sendPrivateTransaction to https://relay.flashbots.net via forge script --rpc-url $PRIVATE_RPC_URL --broadcast. However only authorized prover EOA 0x5343B904Bf837Befb2f5A256B0CD5fbF30503D38 can call verifyRollup; any unprivileged sender reverts 'You are not a prover'. Historical exploit used off-chain Payy prover/withdrawal service, not public mempool.",
+  "siblings": [
+    {
+      "target": "Payy current RollupV1 proxy",
+      "chain": "Ethereum",
+      "address": "0x367C1eAF14AA06b78ce76bd0243297de79d85270",
+      "liquidity_or_cap": "710.762302 USDC; verifier 0x14DACD... enabled; prover 0x5343... offline; onlyProver",
+      "estimated_extractable": "$0 now (conditional gross 710.762302 if prover resumes)",
+      "status": "LIVE, NO-GO gate; fork/eth_call revert 'You are not a prover'",
+      "evidence": "evidence/raw_state_calls_pin_26702791.json; evidence/gate_revert_proof.json"
+    },
+    {
+      "target": "Payy old Ethereum test rollup",
+      "chain": "Ethereum",
+      "address": "0x883ff65e5ac46fc2c25a4e4ea901bf7e7f6c1705",
+      "liquidity_or_cap": "1.083428 USDC; impl 0x89b1... same RollupV1 codehash; owner EOA 0x6B96...",
+      "estimated_extractable": "$0 now",
+      "status": "dormant; onlyProver/owner gated",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Payy legacy Polygon rollups (35 proxies, 14 hold USDC)",
+      "chain": "Polygon",
+      "address": "14 addresses in evidence/polygon_legacy_balances_pin_99627451.json (largest 0xa3ccbe176b2603cfb2306aa540a6c9f693ca36d4 248.435045 USDC)",
+      "liquidity_or_cap": "608.299222 USDC total (fresh block 99627451)",
+      "estimated_extractable": "$0 now",
+      "status": "dormant legacy old impl/verifier; deployer EOA/1-of-1 Safe owners",
+      "evidence": "evidence/polygon_legacy_balances_pin_99627451.json; evidence/sibling_checks.json"
+    },
+    {
+      "target": "No other Payy chains",
+      "chain": "all",
+      "address": "",
+      "liquidity_or_cap": "none",
+      "estimated_extractable": "$0",
+      "status": "DefiLlama/repo only Ethereum + Polygon",
+      "evidence": "addresses/payy.json"
+    }
+  ],
+  "blockers": [
+    "OnlyProver gate: RollupV1.verifyRollup has modifier onlyProver requiring provers[msg.sender]==1 ('You are not a prover'); live eth_call from unprivileged 0x...bEEF at block 26702791 reverts 'You are not a prover'. Only prover EOA 0x5343B904Bf837Befb2f5A256B0CD5fbF30503D38 is authorized; no code/added provers.",
+    "Validator signature gate: verifyValidatorSignatures requires signature from validator set [0x41582701CB3117680687Df80bD5a2ca971bDA964] (quorum 1); cannot forge; no permissionless trigger.",
+    "Off-chain prover service offline/paused since Sep-24-2026 exploit: max RollupVerified block 26,046,439; after it only 16 Burned + 2 MintAdded, last proxy log block 26,058,633; zero VerifierAdded/Removed, ProverAdded/Removed or Upgraded logs through pin 26702791. 710.762302 USDC at proxy is frozen to unprivileged callers.",
+    "Verifier soundness bug is real (verifier 0x14DACD... codehash 0xda23a6ab... unchanged; impl 0x4d0ae128...; historical exploit 0xf43a.../0xda88... paid 1,918,792.198148 USDC direct to attacker using prover service) but fresh forged Noir/Barretenberg proof was not rebuilt and requires off-chain acceptance.",
+    "Owner Safe 0x230Dfb... (2/4, no timelock) is the only authority that can add prover/remove verifier/upgrade; we lack keys. Legacy Ethereum test bridge 1.083428 USDC and 14/35 Polygon rollups 608.299222 USDC are separate dormant privileged deployments.",
+    "Realizable value to unprivileged attacker now = $0; worst-case loss is attempted-call gas ~$0.0048; conditional 710.762302 USDC only if prover/settlement resumes and accepts forged proof while verifier remains enabled."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: onlyProver modifier rejects every unprivileged caller ('You are not a prover')",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None permissionless; cannot spoof msg.sender or add prover without Safe 2/4; do not send tx"
+    },
+    {
+      "risk": "Smart contract: owner Safe 2/4 (no timelock) can remove verifier/upgrade proxy/change validators, closing conditional path",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor verifier mapping/codehash and owner events; feasibility would require unchanged verifier + resumed prover"
+    },
+    {
+      "risk": "Smart contract: validator signature gate (single validator 0x4158... quorum 1) blocks even an authorized prover without signature",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No validator key; cannot forge signature; monitor validator set changes"
+    },
+    {
+      "risk": "Smart contract: fresh invalid Noir/Barretenberg proof construction not rebuilt; historical proof is only known-positive",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Historical exploit tx proves deployed verifier accepted invalid proof; fresh construction UNVERIFIED; do not assume repeatability"
+    },
+    {
+      "risk": "Market: USDC depeg or swap slippage on any future payout (710.762302 USDC)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "USDC canonical on Ethereum; deep UniV3 0.05% pool; not realizable now ($0)"
+    },
+    {
+      "risk": "Execution: gas/key handling/RPC errors; any unprivileged verifyRollup call reverts and burns gas",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Dry-run only; no PRIVATE_KEY in dry-run; do not broadcast; expected loss ~$0.005 if attempted"
+    },
+    {
+      "risk": "MEV/front-running: if prover service resumes, off-chain proof submission/ordering is controlled by prover and copycats, not attacker",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Not executable by unprivileged actor; private mempool only helps authorized prover sender; monitor settlement service"
+    },
+    {
+      "risk": "Bridge: prover/validator service offline since block 26,046,439; legacy Polygon rollups separate owner/verifier trust boundary",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No cross-chain substitute; old ETH 1.083428 USDC and Polygon 608.299222 USDC dormant/privileged; escalate vulnerability"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/theft liability, sanctions, KYC/AML, securities characterization of notes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; responsible disclosure to Payy/security; legal review before any action"
+    },
+    {
+      "risk": "Counterparty: prover EOA 0x5343..., validator EOA 0x4158..., Safe owners, Payy operational decisions",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No control over keys/off-chain service; monitor on-chain events and Safe transactions"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX100Payy.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/RollupV1_source.sol",
+    "evidence/calculations.json",
+    "evidence/exploit_tx_summary.json",
+    "evidence/exploit_txs_pin_26702791.json",
+    "evidence/flashloan_analysis.json",
+    "evidence/gate_cast_revert.log",
+    "evidence/gate_probe_dryrun.log",
+    "evidence/gate_revert_proof.json",
+    "evidence/logs_after_26030000.json",
+    "evidence/logs_summary.json",
+    "evidence/negative_controls.json",
+    "evidence/polygon_legacy_balances_pin_99627451.json",
+    "evidence/raw_state_calls_pin_26702791.json",
+    "evidence/sibling_checks.json",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

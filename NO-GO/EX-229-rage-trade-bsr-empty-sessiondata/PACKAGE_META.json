@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-229",
+  "protocol": "Rage Trade / Biconomy BatchedSessionRouter",
+  "chain": "Optimism + Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0237,
+  "min_capital_usd": 0.001,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Extractable value is dust: 5e9 LARRY exact Uniswap V2 sale = 15,069,841,874,453 wei WETH ($0.02363) + 99 raw USDT ($0.000099); local net after gas ~$0.02370, ~211x below the $5 GO threshold. Dossier gross $0.02417 consistent.",
+    "ETH treasury net $0.00: proceeds 0.00001507 WETH/ETH are below Across minDeposit 0.0003176 ETH (~$0.50) and Relay minimum ~0.00003397 ETH (~$0.06); live Across 0.0001 ETH and Relay 0.00001507 ETH quotes return 400 AMOUNT_TOO_LOW; top-up exceeds proceeds.",
+    "All other token balances (WGC, DTORO, OPT, OPTOPUS, Arb EP/OX/FTW dust) have no observable economic exit and are valued $0; OPT address unresolved (UNVERIFIED).",
+    "One-shot atomic drain of dormant wallets; no lock/maturity, no repeating accrual/loop (loops=0); future deposits are new events not current value.",
+    "Dossier errors: LARRY/WETH pair is Uniswap V2 (getReserves/factory) not V3; live LARRY price $4.741e-12 vs $4.815e-12; fresh state adds 3 extra DTORO/OPTOPUS/OPT dust accounts (still $0).",
+    "UNVERIFIED: full new-account creation log scan between dossier pins and fresh pins did not complete (provider 10k-block/range/timeout limits); known 49 OP + 54 Arb accounts revalidated and any new accounts would need >200x current gross to flip verdict."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

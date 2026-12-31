@@ -1,0 +1,208 @@
+{
+  "ex_id": "EX-120",
+  "protocol": "Rivera Money (RiveraAutoCompoundingVaultV2Public / RiveraConcNoStaking)",
+  "chain": "Telos EVM (chain id 40)",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 506226021,
+  "state_checked_at": "2026-12-24T20:02:14Z",
+  "min_capital_usd": 426.67,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 66.33,
+  "max_profit_usd": 67.0,
+  "maturity_days": 10.0,
+  "maturity_date": "2027-01-03T20:02:14Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Paraswap ETH/USDC -> Stargate V2 USDC->USDC.e on Telos (chain 40); live LiFi quote 0.3 ETH -> 458.491129 USDC.e (LiFi fee 0.25% $1.148 + LZ $0.519 + gas $0.19, ~3s); scaled 425 USDC.e = 0.278087 ETH ($425.72) + $0.71 fees/gas = $426.43 entry. Fallback: Stargate direct to WETH on Telos then OKU swap, Symbiosis, CEX. TLOS gas from swap ~1 USDC.e -> WTLOS -> unwrap.",
+  "bridge_route_chain_to_eth": "Telos USDC.e 494.961626 -> Stargate V2 Telos->Ethereum USDC -> Paraswap USDC->ETH; ~3s; conservative fee $1.9568 (LiFi 0.25% $1.237 + LZ $0.519 + dest gas $0.20) => ~$493.00; exact reverse quote UNVERIFIED (LiFi HTTP 429), fallback Symbiosis/CEX. Net repatriated $493.00 - $426.67 = $66.33.",
+  "private_mempool": "Telos EVM has no verified Flashbots/MEV-Blocker/bloXroute/Merkle/Titan private relay; transactions go via Telos RPC/block producers. Mitigation: single atomic RiveraExecutor.attack tx (mint/push/deposit/restore/redeem/escrow inseparable); use own/BP RPC; pre-sign, low latency, no announcement; run.sh requires ALLOW_PUBLIC_RPC=YES_I_UNDERSTAND for default public RPC. Copycat risk H but loss on failed attempt only gas/bridge fees.",
+  "siblings": [
+    {
+      "target": "Rivera target vault/strategy",
+      "chain": "Telos",
+      "address": "0x67e07BFfce318ADbA7b08618CBf4B8E271499197 / 0x6c6775C38974eB57d06E710020fFF78512BcBfB6",
+      "tvl_or_balance": "11360.483399020213098634 WTLOS (~$75.25)",
+      "estimated_extractable_usd": 66.33,
+      "status": "live, unpaused, fork-proven at block 506226021; gross 11098.21 WTLOS; net 66.33 after DEX/bridge",
+      "evidence": "evidence/raw_state_fresh.json, fork_validation.log, calculations.json"
+    },
+    {
+      "target": "Rivera vault 0x4778",
+      "chain": "Telos",
+      "address": "0x4778CAAa0E52F0B58eAF5e947Ae81A0a10cDe707 / 0xa0edfa3bfbb3076b358cb4b9289c6f3ea8a576e0",
+      "tvl_or_balance": "133.555475806892156309 WTLOS (~$0.88)",
+      "estimated_extractable_usd": 0.0,
+      "status": "live/unpaused but dust; not viable after gas/bridge",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera vault 0xA0dD",
+      "chain": "Telos",
+      "address": "0xA0dD02ef78570a4d93b7eE334EA9c593F7A0ebc4",
+      "tvl_or_balance": "2259924 units token 0x975e (~$2.26)",
+      "estimated_extractable_usd": 0.0,
+      "status": "live/unpaused but tiny",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera vault 0x7052",
+      "chain": "Telos",
+      "address": "0x70527810CB658FaDBe16845485fC79EC7722c860",
+      "tvl_or_balance": "0.030187 WTLOS (~$0.0002)",
+      "estimated_extractable_usd": 0.0,
+      "status": "live/unpaused dust",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera active vaults Mantle (3 largest)",
+      "chain": "Mantle",
+      "address": "0x713C1300f82009162cC908dC9D82304A51F05A3E / 0x907a942ce79ca4Cf063d2e987024dc9E88C5ac98 / 0xB2b593Ab057e99edbAA33258b5613227F64c80C6",
+      "tvl_or_balance": "2297107 / 730504 / 65874 raw units of USDC-like asset (~$2.30 / $0.73 / $0.07)",
+      "estimated_extractable_usd": 0.0,
+      "status": "fresh block 105007276; dust",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera Manta active/paused",
+      "chain": "Manta",
+      "address": "0x45C3BB1a0f0827bF03C089842334B861474e7714 active; 0x241d09eC72809C4C390BC81b81dEF4d1E0e88626 paused",
+      "tvl_or_balance": "5376521 raw active (~$5.4); 54517300 raw USDC paused (~$54.5)",
+      "estimated_extractable_usd": 0.0,
+      "status": "paused/strategy paused blocks deposit; active modest but not target; fresh block 10392091",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera BSquared vaults",
+      "chain": "BSquared",
+      "address": "0xBC91a7a0eE37085af193C61747ecE693979Ec0C1 / 0xD57a87a9101d567C4139247CdF149b1DA4c8604A",
+      "tvl_or_balance": "6270828 / 1408168 raw units",
+      "estimated_extractable_usd": 0.0,
+      "status": "fresh block 42490542; dust",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Rivera other chains (CORE/Polygon/Arbitrum/lineage)",
+      "chain": "various",
+      "address": "see dossier evidence/rivera_state_hashes.json",
+      "tvl_or_balance": "paused/zero (CORE ~$110 paused, Manta ~$54 paused; Polygon/Arbitrum/lineage zero/dust)",
+      "estimated_extractable_usd": 0.0,
+      "status": "paused/zero; fresh CORE read UNVERIFIED",
+      "evidence": "dossier artifacts + evidence/UNVERIFIED.md"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "all",
+      "address": "pocs/INDEX.csv + extractables + prior EX-01..EX-83 reports",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0.0,
+      "status": "no duplicate; only EX-120 Rivera",
+      "evidence": "grep extractables/pocs execution-campaign/reports"
+    }
+  ],
+  "blockers": [
+    "10-day TelosEscrow lock: STLOS redemption locks 42,221.076277540226192262 TLOS until T0+864,000s (2027-01-03T20:02:14Z from pinned state); cannot shorten/bypass economically (STLOS/WTLOS pool holds only 4,532.58 STLOS vs 34,785.88 STLOS minted; no STLOS secondary/lending market).",
+    "Full atomic flashloan of required 50k-60k WTLOS is impossible: Oku pool flash fee 0.3% requires 60,180 WTLOS repayment but only 28,877.13 WTLOS is liquid after share redeem (42,221.08 TLOS locked 10 days); partial Oku flashloan (20k WTLOS, 60 fee) fork-proven feasible but unnecessary since all-in own capital $426.67 <= $500.",
+    "Reverse bridge quote Telos USDC.e->Ethereum ETH UNVERIFIED (LiFi API HTTP 429 rate limit); conservative $1.9568 estimate used; even $5 exit cost leaves >$60 net.",
+    "Copycat/front-run risk H with no verified private relay on Telos: atomic single-tx attack and direct own/BP RPC mitigation only; competitor draining vault first causes our attack to revert (loss gas+bridge ~$2-4).",
+    "Counterparty/admin risk on TelosEscrow owner 0x8525ad7d4d52fc58589d6c880377b9d1667ad328 and strategy owner/manager 0x961ef0b3.../0x5467... during 10-day lock; codehash pinned but owner may pause/change parameters; worst-case loss ~$426.67 principal."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: vault/strategy pause, codehash/upgrade/tick change or owner TVL/escrow parameter change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh pins six codehashes, paused=false, ticks 1620/2220, tokenID 5637, lockDuration 864000; execute promptly; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: pool state/liquidity change breaks push depth or restore, or attack reentrancy/token behavior",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "fork-verify exact chosen params at pin; deep push has margin (tick -60000 works; -70000 restored with larger capital); atomic attack reverts all on failure; preflight simulation"
+    },
+    {
+      "risk": "Market: TLOS/WTLOS price decline or USDC.e pool slippage/liquidity contraction during 10-day lock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "profit $73.5 gross vs $5 floor; OKU USDC.e pool ~$17k TVL and 0.6% roundtrip fee; 10-day hold only; monitor price/pool; sell immediately at maturity"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong chain, nonce/key handling or failed tx",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "guarded run.sh chain id 40/codehash/preflight; env-only PRIVATE_KEY; dry-run default; atomic executor; gas ~$0.20"
+    },
+    {
+      "risk": "MEV/front-running: copycat replicates atomic manipulation and drains vault first (no private relay on Telos)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "single atomic attack tx; own/BP RPC; pre-sign/low latency; no announcement; preflight residual; competitor drains -> our attack reverts, loss only gas+bridge ~$2-4"
+    },
+    {
+      "risk": "Bridge: Stargate/LiFi route failure, 429/API/relayer or bridge counterparty risk; reverse quote UNVERIFIED",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "live forward quote; conservative exit fee estimate $1.96; fallback Symbiosis/CEX; test small bridge; USDC.e canonical; profit margin absorbs bridge cost changes"
+    },
+    {
+      "risk": "Regulatory/legal: exploit characterization, token/securities status or KYC constraints",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "permissionless on-chain operation, no KYC/allowlist, small size; legal characterization still jurisdiction-dependent/UNVERIFIED"
+    },
+    {
+      "risk": "Counterparty/admin: TelosEscrow owner 0x8525... or Rivera owner/manager pauses/changes escrow or strategy during 10-day lock",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "verify codehash/state before and after lock; withdraw immediately at maturity; 10-day window; worst-case locked TLOS/principal at risk"
+    },
+    {
+      "risk": "Token behavior: STLOS ERC4626 exchange rate/redeem/escrow accounting change or fee",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "live previewRedeem=1.2926187476 WTLOS/STLOS and totalAssets verified; fork test exact redeem; monitor STLOS admin before attack"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX120Rivera.s.sol",
+    "broadcast/src/RiveraExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/RiveraDumpTest.t.sol",
+    "evidence/RiveraFlashForkTest.t.sol",
+    "evidence/RiveraFreshValidation.t.sol",
+    "evidence/RiveraFullEconTest.t.sol",
+    "evidence/RiveraSwapTest.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/best_sweep.log",
+    "evidence/bridge_quotes.json",
+    "evidence/budget_sweep.log",
+    "evidence/calculations.json",
+    "evidence/deep_push_probe.log",
+    "evidence/depth_capital_probe.log",
+    "evidence/depth_optimization.log",
+    "evidence/flashloan_analysis.json",
+    "evidence/flashloan_fork_test.log",
+    "evidence/fork_validation.log",
+    "evidence/full_economics_fork_test.log",
+    "evidence/min_capital_probe.log",
+    "evidence/negative_controls.json",
+    "evidence/oku_pool_roundtrip_test.log",
+    "evidence/raw_state_fresh.json",
+    "evidence/sibling_checks.json",
+    "evidence/size_sweep_early.log",
+    "evidence/size_sweep_opt.log",
+    "evidence/stlos_dump_repayment_test.log",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,147 @@
+Compiling 16 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.64s
+Compiler run successful!
+Traces:
+  [220347] RequestRefundScript::run()
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SENDER", 1433150438078339582227079159603582044874434916298 [1.433e48]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [8070] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::stakeAmount() [staticcall]
+    │   ├─ [3180] 0xF19893332D51481733dE86363b0E9E9070A2A55b::stakeAmount() [delegatecall]
+    │   │   └─ ← [Return] 2200000000000000 [2.2e15]
+    │   └─ ← [Return] 2200000000000000 [2.2e15]
+    ├─ [30565] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::getGameInfo(115) [staticcall]
+    │   ├─ [25618] 0xF19893332D51481733dE86363b0E9E9070A2A55b::getGameInfo(115) [delegatecall]
+    │   │   └─ ← [Return] 115, 2, [0xEa9F0AEb72F04229EB36D05fb8a0904DD1C2Abc4, 0xF9AAdC976D2D3506Cb0482B14716fb143C58319e, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca], 1, 1776025009 [1.776e9], 1776025191 [1.776e9], 0x0000000000000000000000000000000000000000
+    │   └─ ← [Return] 115, 2, [0xEa9F0AEb72F04229EB36D05fb8a0904DD1C2Abc4, 0xF9AAdC976D2D3506Cb0482B14716fb143C58319e, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca], 1, 1776025009 [1.776e9], 1776025191 [1.776e9], 0x0000000000000000000000000000000000000000
+    ├─ [8137] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::getPlayerDepositStatus(115, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca) [staticcall]
+    │   ├─ [3241] 0xF19893332D51481733dE86363b0E9E9070A2A55b::getPlayerDepositStatus(115, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca) [delegatecall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [8975] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::refundClaimed(115, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca) [staticcall]
+    │   ├─ [4079] 0xF19893332D51481733dE86363b0E9E9070A2A55b::refundClaimed(115, 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca) [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [0] console::log("chainid", 42161 [4.216e4]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("sender", 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("sender live balance (wei)", 304773000000 [3.047e11]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("stakeAmount (wei)", 2200000000000000 [2.2e15]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("game state", 2) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("depositCount", 1) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("contract balance (wei)", 5379833333333336 [5.379e15]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("historical deposit (wei)", 700000000000000 [7e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("over-refund gross (wei)", 1500000000000000 [1.5e15]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("createdAt", 1776025009 [1.776e9]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("endedAt", 1776025191 [1.776e9]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("NOTE: live depositor balance is below estimated max gas (~4.67e12 wei at forge maxFee); vm.deal simulated gas only") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::deal(0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca, 10000000000000000 [1e16])
+    │   └─ ← [Return]
+    ├─ [0] VM::startBroadcast(0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca)
+    │   └─ ← [Return]
+    ├─ [85168] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::requestRefund(115)
+    │   ├─ [59074] 0xF19893332D51481733dE86363b0E9E9070A2A55b::requestRefund(115) [delegatecall]
+    │   │   ├─ [55] 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca::receive{value: 2200000000000000}()
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ emit RefundClaimed(param0: 115, param1: 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca, param2: 2200000000000000 [2.2e15])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    ├─ [0] console::log("requestRefund(115) simulated/broadcast complete") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("expected refund (wei)", 2200000000000000 [2.2e15]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("net over-refund above 0.0007 ETH deposit (wei)", 1500000000000000 [1.5e15]) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+
+Script ran successfully.
+
+== Logs ==
+  chainid 42161
+  sender 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca
+  sender live balance (wei) 304773000000
+  stakeAmount (wei) 2200000000000000
+  game state 2
+  depositCount 1
+  contract balance (wei) 5379833333333336
+  historical deposit (wei) 700000000000000
+  over-refund gross (wei) 1500000000000000
+  createdAt 1776025009
+  endedAt 1776025191
+  NOTE: live depositor balance is below estimated max gas (~4.67e12 wei at forge maxFee); vm.deal simulated gas only
+  requestRefund(115) simulated/broadcast complete
+  expected refund (wei) 2200000000000000
+  net over-refund above 0.0007 ETH deposit (wei) 1500000000000000
+
+## Setting up 1 EVM.
+==========================
+Simulated On-chain Traces:
+
+  [63964] 0xEDA164585a5FF8c53c48907bD102A1B593bd17eF::requestRefund(115)
+    ├─ [59074] 0xF19893332D51481733dE86363b0E9E9070A2A55b::requestRefund(115) [delegatecall]
+    │   ├─ [55] 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca::receive{value: 2200000000000000}()
+    │   │   └─ ← [Stop]
+    │   ├─ emit RefundClaimed(param0: 115, param1: 0xFb08b0319953ECD7Ab209476F0222fcd34F3AFca, param2: 2200000000000000 [2.2e15])
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+
+==========================
+
+Chain 42161
+
+Estimated max fee per gas: 0.040492001 gwei
+Estimated base fee per gas: 0.020246 gwei
+Estimated max priority fee per gas: 0.000000001 gwei
+
+Estimated total gas used for script: 115866
+
+Estimated amount required: 0.000004691646187866 ETH
+
+==========================
+
+=== Transactions that will be broadcast ===
+
+
+Chain 42161
+
+### Transaction 1 ###
+
+accessList           []
+chainId              42161
+gasLimit             115866
+gasPrice             
+input                0xa4b2409e0000000000000000000000000000000000000000000000000000000000000073
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                12
+to                   0xEDA164585a5FF8c53c48907bD102A1B593bd17eF
+type                 EIP-1559
+value                0
+data (decoded): requestRefund(
+  115
+)
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: [local-workspace]/execution-campaign/reports/EX-170-musical-chairs-stale-stake-refund/broadcast/broadcast/RequestRefund.s.sol/42161/dry-run/run-latest.json
+
+Sensitive values saved to: [local-workspace]/execution-campaign/reports/EX-170-musical-chairs-stale-stake-refund/broadcast/cache/RequestRefund.s.sol/42161/dry-run/run-latest.json
+

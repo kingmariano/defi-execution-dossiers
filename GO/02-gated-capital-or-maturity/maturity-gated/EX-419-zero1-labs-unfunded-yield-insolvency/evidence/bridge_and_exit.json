@@ -1,0 +1,13 @@
+{
+ "chain": "Ethereum mainnet (chain id 1) \u2014 same chain as ETH treasury; no bridge required",
+ "eth_to_target": "Not applicable (Ethereum mainnet = treasury chain). ETH is native gas/token; wrap 0.3115 ETH to WETH via WETH.deposit() at 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, then swap WETH->DEAI on Uniswap V3 pool 0x1385Fc1Fe0418ea0B4Fcf7Adc61FC7535AB7F80d fee 3000 via SwapRouter 0xE592427A0AEce92De3Edee1F18E0157C05861564. Gas token is ETH already held in treasury. No bridge fee/time/minimum.",
+ "target_to_eth": "Claim DEAI from DAILY3 0x8DBA1f564458dd46283ca3a4CDf6CA019963aB42, approve SwapRouter, swap DEAI->WETH on the same Uniswap V3 pool fee 3000, unwrap WETH via WETH.withdraw(). Live pool at pin: 21,298,462.516 DEAI / 1.495852922 WETH, fee 0.30%, tick -153412, sqrtPriceX96 36962674796513683579884416; fork-proven round trip for 0.3115 ETH returns 0.356490637 ETH (gross +0.044990637 ETH); net after 1.2M gas = +0.044550931 ETH = $71.30.",
+ "gas_token_acquisition": "ETH native on Ethereum; no acquisition needed beyond treasury.",
+ "fallbacks": [
+  "Uniswap V2/Sushi fallback pools not verified/liquid for DEAI; primary V3 pool is the only Dexscreener-listed WETH pair with ~$9.8k liquidity.",
+  "If pool liquidity moves: split exit or use aggregator (1inch/0x) route; still same WETH pair.",
+  "No CEX listing verified for DEAI; do not rely on CEX."
+ ],
+ "net_repatriated_value_usd": 71.29752806749312,
+ "fork_exit_proof": "evidence/dryrun_3115.log; evidence/fork_rec.log"
+}

@@ -1,0 +1,9 @@
+# EX-112 UNVERIFIED / limitations
+
+- **Dossier pin state pruned:** public XDC RPC `https://erpc.xinfin.network` returns `missing trie Node 94860dd1...` for `eth_getCode`/state at dossier pin 110,665,727 as of 2026-12-24. Fresh pin 110,708,549 was used; contract code/pair reserves are static since the last pair swap (timestamps 1796057731 / 1785174902). Reconciliation uses dossier recorded values vs fresh state (they match exactly).
+- **Verified source re-compile:** verified source and deployed runtime codehash at fresh pin recorded (`5f8a24a4...`); exact solc build reproducibility against the explorer source was not re-run. Claim/state behavior is proven against deployed bytecode on a fork.
+- **Private mempool on XDC:** no Flashbots/MEV Blocker/bloXroute/Merkle/Titan public endpoint for XDC chain 50 was verified. Availability/quality of a specific validator private RPC is UNVERIFIED; use your own/trusted node.
+- **CEX XDC withdrawal fees:** CoinGecko tickers show XDC/USDT on Kraken, Bybit, Bitget, Gate, KuCoin, HTX, etc.; exact network withdrawal fees/minima were not pulled from exchange APIs and are UNVERIFIED. WanBridge quotes are live-verified.
+- **xETH route:** WanBridge ETH→xETH (pair 135) is live, but no xETH/WXDC pair was found on the checked V2 factories; gas funding route recommended is USDT/USDC (pairs 133/136) + XSwap xUSDT/WXDC pool (`0x2f9423c7...`). A V3/other-DEX xETH pool is UNVERIFIED/not found.
+- **Historical extraction tx amounts:** historical tx status/block/log-count verified (SHIFU blocks 104,999,932 and 105,129,391; BTST 85,819,032); per-log aggregate drain replay was not recomputed here, but remaining pair reserves and supply exactly match dossier post-exploit values.
+- **Other DEX factories:** checked main pump factory, XSwap V2/V3, Globiance, one unknown factory; DexScreener/GeckoTerminal returned no pairs. Any unlisted private/OTC market for the certificate tokens is UNVERIFIED.

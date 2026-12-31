@@ -1,0 +1,109 @@
+{
+  "ex_id": "EX-226",
+  "protocol": "Perpie",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 537906413,
+  "state_checked_at": "2026-12-30T01:20:21Z",
+  "min_capital_usd": 0.51,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None needed: principal 0 wei; upfront gas float 0.00000253 ETH ($0.0039); Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD exists at pin with 0.1 WETH and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 106.288 WETH, but borrowing adds a fee for zero benefit on a wallet-funded gas refund",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.66,
+  "max_profit_usd": 0.74,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool Ethereum->Arbitrum: 0.0004 ETH -> 0.000395522825190276 ETH, fee 0.000004477174809724 ETH ($0.00688), min deposit 0.000324317 ETH ($0.4986), ~2s; fallback canonical Arbitrum bridge (7-day exit) / Relay (0.01 ETH quote) / CEX; gas token native ETH",
+  "bridge_route_chain_to_eth": "Across SpokePool Arbitrum->Ethereum: 0.0009 ETH -> 0.000887504765166406 ETH, fee 0.000012495234833594 ETH ($0.01921), min deposit 0.000324317 ETH, ~6s; fallback canonical Arbitrum bridge 7-day challenge / Relay / CEX",
+  "private_mempool": "Arbitrum One has no public pending-tx mempool (centralized sequencer queue, FCFS/PGA); no Flashbots Protect or MEV Blocker relay for Arbitrum One (documented mainnet-only); submit via trusted/private RPC with RPC_URL=<private RPC> bash submit.sh; atomic PerpieAtomic helper executes initialize+executeTransactions in one tx so no ownership race",
+  "siblings": [
+    "PerpieWallet proxy 0x4D2D89B3Cd32CA55E133e739b7435886afDc2e93 (Arbitrum): 497,297,518,491,915 wei = 0.0004972975 ETH, gross $0.7646; bug live, fork PASS; only extractable target and capped < $5",
+    "PerpieWallet implementation 0xE162acce45F3f0aEd6Fee337dA6159900dfF5A07: 0 ETH, 0 tokens; unguarded initialize on impl affects no value",
+    "FeesManager proxy 0xac7B6c91d477b02485f89c0b69b4b91b55A99Fad: 854,564,767,514,348 wei + GMX/UNI/LINK dust; initialize reverts, owner Gnosis Safe 2/2 0xb9e19940Df2D555123253DAf49A33f4E04C31e81, withdraw onlyOwner; not extractable",
+    "PerpieFactory v1 0xffc717f423C3c9F1A9304c8047Dbe47947570175 and 0xa7bE205bBC83da2AAa10fAAc4AA7303fd10c4448: nonce 1 = zero wallets; live factory 0x656c1A62f0Ef1907560Bcdb59938E08d770cfE06 nonce 2 = exactly one CREATE2 wallet ever",
+    "No other chains: Perpie deployed Arbitrum-only per verified repo/address lineage; no duplicate target in pocs/INDEX.csv row 227 or any prior EX-01..EX-223 report"
+  ],
+  "blockers": [
+    "Live residual at pin 537906413 is 497,297,518,491,915 wei = 0.000497297518491915 ETH; Chainlink ETH/USD $1,537.4625 gives gross ceiling $0.7646, already < $5",
+    "Fork-realised drain (50e12 wei gas buffer) extracts 448,319,878,491,915 wei = $0.68927 gross; after Across funding fee $0.00688 and repatriation fee $0.01921, net now = $0.66318 (< $5); absolute max net after bridges $0.7385",
+    "Factory nonce=2 at both dossier and fresh pins proves only one PerpieWallet exists; v1 factories nonce=1 (0 wallets); no sibling funded wallets, no loop/time-accruing stream",
+    "FeesManager is not an unprivileged path: initialize reverts 'Initializable: contract is already initialized', owner is Safe 2/2, withdraw onlyOwner",
+    "Flashloan cannot change economics: principal 0, gas float $0.0039 << $500; gross is capped by wallet balance. Verdict flips only if a funded wallet holds >= ~0.00325 ETH or ETH price > ~$10,053 for this wallet"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgraded/fixed or initialize path reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight validates wallet codehash, EIP-1967 impl slot, nonce=1 and live initialize eth_call; fork PASS; abort on mismatch"
+    },
+    {
+      "risk": "Market: ETH/USD moves lower or value remains below threshold",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Value is dust (<$1); measured Chainlink price at pin; no leverage or inventory risk"
+    },
+    {
+      "risk": "Execution: RPC/gas/nonce failure or gasless InsufficientGasBalance revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Trusted RPC, dry-run first, 50e12 wei buffer vs ~2.7e12 historical L1 refunds, --skip-simulation with 0x6C mock only locally; abort checks"
+    },
+    {
+      "risk": "MEV/front-run: ownership race or copycat takeover",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic PerpieAtomic helper bundles initialize+executeTransactions; no public Arbitrum mempool; private RPC; worst case gas loss only"
+    },
+    {
+      "risk": "Bridge: Across quote change/delay or canonical 7-day fallback",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quotes ~2-6s with small min deposit; keep Arbitrum ETH if bridge fails; fallback canonical bridge/Relay/CEX"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/allowlist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless native ETH self-custody path; no KYC/allowlist or regulated venue; tiny value"
+    },
+    {
+      "risk": "Counterparty/admin: factory owner upgrades implementation or owner already drained",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks impl slot/balance/owner; execute atomically; no dependency on FeesManager or Safe"
+    },
+    {
+      "risk": "Token behavior: hidden ERC-20/NFT value in wallet",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Checked 10 major ERC-20 balances all 0 at pin; any future tokens would still be capped by wallet custody and < $5"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PerpieAtomicDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/arb_etherscan_history.json",
+    "evidence/arb_fresh_raw.json",
+    "evidence/arb_pin_comparison_raw.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_fresh_test.log",
+    "evidence/fork_test_harness.sol",
+    "evidence/lender_reads.json",
+    "evidence/siblings_state.json",
+    "verdict.json"
+  ]
+}

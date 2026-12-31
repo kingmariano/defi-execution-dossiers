@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-67",
+  "protocol": "YFDAI legacy YfDAIstaking reward-pool drain",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.31,
+  "max_profit_usd": 4.32,
+  "min_capital_usd": 76.71,
+  "loops": 0,
+  "maturity_days": 30.43,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: gross ceiling of the entire legacy 3.606510658501163750 YFDAI balance is $4.4483 (YFDAI $1.2334 at ETH $1,479.4314) \u2014 below $5 before any fees/slippage/gas; no size can exceed it.",
+    "30-day 61 YFDAI cycle: gross $2.4245, conservative gas $0.1111 (912,106 gas at pinned 0.082329 gwei), net $2.3134; max fork-grid net $4.2881 at 1 YFDAI but 1,856 days (5.09y) lock; theoretical S\u21920 net ~$4.32.",
+    "Dossier error: claimed Chainlink ETH/USD $1,797.88 at its pin, but actual Chainlink answer at block 26,680,785 is $1,478.86813762; dossier overstates gross/net USD by ~21.6% ($2.9463/$2.7708 claimed vs live $2.4245/$2.3134).",
+    "Lock >24h and one-shot/unloopable: full legacy accrual at 61 YFDAI takes 30.43 days (maturity 2027-01-21T11:23:43Z); after drain, replay loses fees (loops=0); 24 existing holders can claim/withdraw the same legacy balance first.",
+    "Flashloan impossible: atomic repayment cannot span >72h cliff / 30-day lock; acquisition-only flashloan cannot unwind; no YFDAI lending/LP flash venue.",
+    "Breakeven base fee ~1.8\u20132.1 gwei (dossier said ~10x pinned ~1.28 gwei); gas spike kills the already-subthreshold edge; CEX/cross-chain liquidity and exact priority fee UNVERIFIED."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

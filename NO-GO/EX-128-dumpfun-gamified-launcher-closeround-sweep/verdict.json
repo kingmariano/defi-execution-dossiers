@@ -1,0 +1,168 @@
+{
+ "ex_id": "EX-128",
+ "protocol": "Dumpfun Gamified Launcher",
+ "chain": "Solana",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 485521110,
+ "state_checked_at": "2026-12-24T19:53:33Z",
+ "min_capital_usd": 0.4614,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (unnecessary: required capital is dust 0.0018896 SOL=$0.113; Solana native SOL has no atomic flashloan; all-in from ETH treasury 0.0003 ETH=$0.46 via deBridge; EOA tx fees cannot be flash-borrowed)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 158.3,
+ "maturity_days": 0,
+ "maturity_date": "N/A (VRF oracle-gated; no scheduled gate)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH mainnet -> Solana via deBridge DLN (srcChainId 1 -> 7565164, native ETH -> native SOL): live 0.0003 ETH ($0.4614) -> 0.002113374 SOL ($0.1266), delay ~1s; 0.001 ETH ($1.5382) -> 0.019847944 SOL ($1.1892); 0.01 ETH ($15.38) -> 0.249124832 SOL; fixed opex ~0.000219 ETH. Covers required 0.0018896 SOL gas/rent. Fallback: CEX buy SOL/withdraw (fee/min tier UNVERIFIED), or bridge USDC via CCTP and swap via Jupiter. Failure modes: solver/quote expiry, congestion; min tested 0.0003 ETH viable.",
+ "bridge_route_chain_to_eth": "Solana -> ETH mainnet via deBridge DLN (7565164 -> 1, native SOL -> native ETH): live 2.694430584 SOL -> 0.103925434116450226 ETH ($159.856 at ETH $1538), delay 21s, cost ~1.0%; direct attack net 2.67458264 SOL -> 0.103189082150345829 ETH ($158.70). Alternative: Jupiter SOL->USDC quote 2.67458264 SOL -> 160.306900 USDC (route Scorch, impact 0) then Circle CCTP/deBridge USDC->Ethereum (deBridge 2.694430584 SOL -> 160.474838 USDC on Ethereum, delay 21s). Fallback CEX SOL->ETH/USD (tier UNVERIFIED). Net all-in from 0.001 ETH funding: $159.856 exit - $1.538 funding = $158.30.",
+ "private_mempool": "Solana has no public EVM-style mempool; tx forwarded to leader/TPU. Use Jito Block Engine bundle (https://mainnet.block-engine.jito.wtf/api/v1/bundles, tip account) or private/staked RPC/direct TPU. Submit pick_winner, wait 3600s cooldown, then combine reset+close_round in one tx and submit privately; public RPC/RPC leak exposes permissionless close to copycats. Package run.sh must be used with private SOLANA_RPC_URL.",
+ "siblings": [
+  {
+   "target": "EX-128 primary LC 7P8v.../board Cpd16.../round15",
+   "chain": "Solana",
+   "address": "7P8vw2EyLpdL7d4sCUHfLBfeH9yScQgpaBhTRSVUpE9e / Cpd16YtfYxj3HuzSRTztqtikhmwsj3KVtQVFJUZewKy2",
+   "tvl_or_liquidity": "board 2,713,160,880 lamports; motherlode_sol 2,672,774,000; round15 rent 3,698,240",
+   "estimated_extractable": "$0 now (VRF unfulfilled); $158.30 all-in if oracle resumes and lucky branch",
+   "status": "live code/program changed? no; VRF gate closed",
+   "evidence": "evidence/raw_live_state.json; evidence/raw_program_accounts.json"
+  },
+  {
+   "target": "LC CjCs.../board GU1d... round235",
+   "chain": "Solana",
+   "address": "CjCsFYhCng3Mm75ab8K4dJdAEUVBL1R9d4ob366V4QdC / GU1dykbVVtDMEACpuZchPjKTYXPyLGM2igf8odjdGJNd",
+   "tvl_or_liquidity": "board 251,496,660 lamports; motherlode_sol 246,569,780",
+   "estimated_extractable": "up to ~0.2466 SOL if oracle resumes/lucky; $0 now",
+   "status": "current round rent-only; same VRF gate",
+   "evidence": "evidence/raw_program_accounts.json"
+  },
+  {
+   "target": "LC EcPw.../board 7EGj... round50",
+   "chain": "Solana",
+   "address": "EcPwpYLuSdnasmu6Y2NmKRdTaxawDRSLHkwgpTdRKNn7 / 7EGjLdvzbs6FpE1bsdVegJ7WJnnUsMLHoPZ1qM3EJSvw",
+   "tvl_or_liquidity": "board 124,705,430; motherlode_sol 121,256,050",
+   "estimated_extractable": "up to ~0.1213 SOL if oracle resumes/lucky; $0 now",
+   "status": "current round rent-only; same VRF gate",
+   "evidence": "evidence/raw_program_accounts.json"
+  },
+  {
+   "target": "LC Anf.../board CZUN... round35",
+   "chain": "Solana",
+   "address": "AnfwwjgSf34ThfT5cmXHcABr2ZF8tX8qghS9m3UK4FuZ / CZUNHGTyNUjGAM7Xe7R2Xc8jojqqXp7NK7ZDvMWj1JmZ",
+   "tvl_or_liquidity": "board 8,209,380; motherlode_sol 4,760,000",
+   "estimated_extractable": "up to ~0.00476 SOL if oracle resumes/lucky; $0 now",
+   "status": "current round rent-only; same VRF gate",
+   "evidence": "evidence/raw_program_accounts.json"
+  },
+  {
+   "target": "Other 4 LCs (HZ2B,9tm7,3hXb,HxH4)",
+   "chain": "Solana",
+   "address": "boards 2jgp...,5ee9...,CkXR...,Ex2U...",
+   "tvl_or_liquidity": "1,586,880 lamports rent each; motherlode_sol 0",
+   "estimated_extractable": "0",
+   "status": "current rounds rent-only; same VRF gate",
+   "evidence": "evidence/raw_program_accounts.json"
+  },
+  {
+   "target": "DumpFlow program DumpFunGAgW6kPHzWMA3Nnqecyrd6SGnLZvNGp2aHwEa / other dossiers",
+   "chain": "Solana / all",
+   "address": "different program; no other EX uses Minefw2...",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable": "0 (no overlapping bug)",
+   "status": "checked pocs/INDEX.csv 223 dossiers, EX-01..EX-83 reports, address registries",
+   "evidence": "pocs/INDEX.csv; research/campaigns/remaining-defi-categories/addresses/dumpfun-gamified-launcher.json"
+  }
+ ],
+ "blockers": [
+  "VRF gate not permissionlessly triggerable: live VrfResult g5WKqYCwu9i8h4ZMAesSo8SV3XT2MKpCfwFfScG3rAY at fresh slot 485,521,110 has fulfilled byte=0 (winner_picked=0); pending request 6JPpGDQJAVXBirMrKZmy4AYzsuHjTYJF8ABJCSGrExkr created 2026-12-17 has status=0 (Pending), subscription Chz4... closed.",
+  "VRF oracle dormant: latest successful FulfillRandomWords is slot 429,767,479 (2026-06-30T00:00:40Z), ~177.8 days before pin; only project-controlled config authority keys exist (config 4H7L... admin DepLoyr...); attacker signer rejected InvalidCoordinator 6045 in harness.",
+  "No completed old round with lamports exists now: full getProgramAccounts shows all 8 current MiningRounds hold exactly 3,698,240 rent lamports with zero slot_hash/winnings; close_round on current round reverts RoundNotCompleted 6025.",
+  "Expected profit now is $0; even if oracle resumes, motherlode branch is probabilistic (1/60 seeds hit on pinned state) and reset+close is a public race requiring private bundle submission. Max hypothetical net $158.30 is not currently realizable."
+ ],
+ "risks": [
+  {
+   "risk": "VRF oracle stays dormant or project refuses to fulfill (counterparty gate)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not execute; monitor pending request/VrfResult and VRF program signatures; only project oracle key can fulfill"
+  },
+  {
+   "risk": "VRF result not yet fulfilled or state changed before execution",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight requires fulfilled=1, next_round absent, board round id 15; abort otherwise"
+  },
+  {
+   "risk": "Copycat/MEV steals reset+close after 3600s cooldown",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Combine reset+close in one atomic tx and submit via Jito bundle/private staked RPC with tip"
+  },
+  {
+   "risk": "Smart contract upgrade/guard/oracle config change",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Codehash/ELF sha256 and programdata authority checked at pin; recheck before run; upgrade authority is project account"
+  },
+  {
+   "risk": "Timing/cooldown error or wrong round state",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Verify winner_picked_at +3600s, board round_id=15, round not completed; simulation before send"
+  },
+  {
+   "risk": "Bridge failure/slippage on ETH funding or SOL->ETH exit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use live-quoted deBridge route, fallback Jupiter/CCTP/CEX; small fixed cost ~$0.35-1.7; keep exit atomic after receipt"
+  },
+  {
+   "risk": "SOL price drop or exit liquidity/slippage",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Exit immediately via Jupiter quote (impact 0) / deBridge 21s; size $160 negligible vs pool depth"
+  },
+  {
+   "risk": "Execution/RPC failure or gas spike",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Bounded confirmation, dry-run simulation, priority fee read 0; retry only after preflight"
+  },
+  {
+   "risk": "Regulatory/legal (lottery/mining sweep)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Legal/jurisdiction review before any execution; NO-GO currently"
+  },
+  {
+   "risk": "Token behavior/native SOL accounting",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Only native lamports touched; no token acquisition or approval"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/crank.py",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/dossier_harness_run8.log",
+  "evidence/final_recheck.json",
+  "evidence/raw_debridge_small_and_final_quotes.json",
+  "evidence/raw_historical_close_txs.json",
+  "evidence/raw_live_state.json",
+  "evidence/raw_prices_bridge_quotes.json",
+  "evidence/raw_program_accounts.json",
+  "evidence/raw_recent_txs.json",
+  "evidence/raw_vrf_sig_scan.json",
+  "verdict.json"
+ ]
+}

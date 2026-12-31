@@ -1,0 +1,138 @@
+{
+ "ex_id": "EX-25",
+ "protocol": "Atrium (Diffusion staking basket)",
+ "chain": "Cardano mainnet",
+ "verdict": "GO",
+ "category": "capital_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 14360173,
+ "state_checked_at": "2026-12-22T01:07:49Z",
+ "min_capital_usd": 22039.27,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - Cardano atomic ADA flashloan for a script-locked deposit is infeasible; lock spans admin epoch workflow hours/days and no verified flashloan lender/route exists",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 73,
+ "expected_profit_now_usd": 5.0,
+ "max_profit_usd": 50.46,
+ "maturity_days": 3.89,
+ "maturity_date": "2026-12-25T22:36:32Z (expected next epoch-676 unlock window; UNVERIFIED admin schedule; optimal deposit can reduce lock to ~2.6h)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Cardano ADA: primary Kraken CEX (ETH/ERC-20 deposit ~20min and Ethereum gas; sell ETH->ADA spot ~0.16-0.26%; withdraw ADA Cardano fee 1 ADA min 5 ADA, minutes; fallbacks Gate.io 0.384 ADA min10 / OKX 1.2 ADA min2 / Binance 1.5 ADA min5); on-chain fallback WanBridge Cardano ADA pair #523 live API: networkFee 0.00072 ETH + operationFee 0.2% min 0.51 ADA max 250 ADA, maxQuota 69,507,877 units scale UNVERIFIED; ADA is gas token, keep >=5 ADA UTxO/fees",
+ "bridge_route_chain_to_eth": "ADA->ETH: primary Kraken CEX (send ADA to Kraken Cardano deposit; sell ADA->USDC/ETH ~0.16-0.26%; withdraw ETH/USDC on Ethereum dynamic network fee+gas ~1-2h; round-trip conversion cost ~0.32-0.52% of capital + fixed fees \u2248 $70-$115 on $22k / $600-$985 on $189k); fallback WanBridge Cardano ADA->Ethereum token 0x474999877e40db4a7e3211b0889b76131e35ea04 (live networkFee 10 ADA + 0.2% min0.51 max250 ADA; wrapped-ADA Ethereum DEX liquidity UNVERIFIED)",
+ "private_mempool": "Cardano has no global public mempool and no Flashbots/MEV-Blocker private relay; local per-node mempools with FIFO ordering and stake-pool slot leaders; submit via own cardano-node socket or direct cardano-submit-api/Koios submittx/Blockfrost; short validity <=600s, pre-lock timing, monitor admin lock; copycat deposit splits reward pro-rata",
+ "siblings": [
+  {
+   "target": "Atrium Diffusion basket (only live Atrium basket)",
+   "chain": "Cardano mainnet",
+   "address": "validator 6d50ac9bbaa793fa5192a58ff40a5e2899b0cdc184618d0a1f024bd6 / state UTxO bd60cb669b772fd1332718b9d837c4d601353a5613d184bc0d0e1a77887c793c#0",
+   "tvl": "1,517,073.35 ADA ($191,251) in 50 stake-pool UTxOs; DIFFUSION supply 1,485,194.850871",
+   "estimated_extractable": "R_next\u2248400.289022 ADA/epoch ($50.46 cap); +199.011911 ADA gross ($25.09) at L=1.5M ADA; $5 net/epoch at $22,039 capital",
+   "status": "live vulnerable, Unlocked",
+   "evidence": "evidence/final_live_pin.json; evidence/calculations_final.json"
+  },
+  {
+   "target": "Atrium other baskets / EVM or other-chain siblings",
+   "chain": "Cardano/any",
+   "address": "none found",
+   "tvl": "0",
+   "estimated_extractable": "0",
+   "status": "No factory; Atrium API all_baskets returned one basket; no duplicate EX dossier",
+   "evidence": "dossier sources/atrium_all_baskets.json, addresses/atrium.json; extractables/README.md"
+  }
+ ],
+ "blockers": [
+  "$500 budget shortfall: at 3,966.19 ADA expected net -$0.0827/epoch after 1.7 ADA fees; breakeven needs $815.69 capital; >=$5 net/epoch needs $22,039.27 capital (shortfall $21,539.27)",
+  "Next epoch-676 admin Donate/UpdateExRate/lock/unlock timing and donation R_next are off-chain and UNVERIFIED; economics uses observed epoch-675 R=400.289022 ADA as estimate",
+  "Requires ongoing admin bot workflow; attacker cannot manufacture UpdateExRate/unlock; a 24h lock extension erases profit via 5% opportunity cost at $189k",
+  "ETH-only treasury: round-trip CEX/bridge FX cost $70-$985 requires 14-45 epochs to amortize and ADA price risk dominates; attractive mainly if ADA already held",
+  "Cardano CLI unsigned build/sign/submit and local Plutus VM execution UNVERIFIED (cardano-cli/cardano-node not installed); deployed script hashes/source/state verified",
+  "WanBridge ETH->Cardano ADA maxQuota scale/wrapped-asset path and CEX dynamic fee tiers UNVERIFIED"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: validator immutable; deposit reverts if state locked before inclusion",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Re-verify script hash/datum/lock via preflight; submit early in pre-lock window; short validity; abort if Locked (only fee loss)"
+  },
+  {
+   "risk": "Smart contract/admin: admin delays or stops Donate/UpdateExRate/unlock; 24h maxLockDuration opportunity cost erases edge",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Monitor unlock; permissionless unlock after lockedAt+24h; size at min viable capital; stop if cadence changes; principal recoverable after unlock"
+  },
+  {
+   "risk": "Market: ADA/USD price move on large ADA capital (profit ~$22 vs $189k exposure)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Use only ADA already held; size at min viable $22k not $189k; repatriate or hedge promptly; include FX and opportunity cost"
+  },
+  {
+   "risk": "Market: next epoch reward R_next lower than epoch-675 R=400.289 ADA",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use break-even L>=6,470 ADA / meaningful L>=$22k; re-check actual donation before epoch; stop if R below fee hurdle"
+  },
+  {
+   "risk": "Execution: UTxO/collateral selection, fee underestimation, cardano-cli build/sign errors",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Guarded preflight + dry-run exact plan + local unsigned build before signing; keep >=5 ADA; verify CLI flags; tx atomic, only fee loss on revert"
+  },
+  {
+   "risk": "MEV/front-running: no private mempool; mempool/stake-pool copycat deposit dilutes pro-rata",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Own node/direct submission; short validity; submit in pre-lock window; avoid public disclosure"
+  },
+  {
+   "risk": "Bridge/CEX: CEX KYC/delay/insolvency or WanBridge relayer/wrapped-ADA liquidity",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Primary reputable CEX Kraken; split amounts; fallbacks Gate.io/OKX/Binance; avoid large bridge transfers without live quote; price fees into net"
+  },
+  {
+   "risk": "Regulatory/legal: CEX KYC/sanctions, ADA classification, staking-reward dilution treatment",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use compliant account/self-custody; consult counsel for size/jurisdiction; no KYC bypass"
+  },
+  {
+   "risk": "Counterparty: admin 4-voter set can change adminPkh; pool operator liveness",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Validator immutable and UpdateExRate only accepts computed V/N monotonic rate; rely only on normal reward workflow; monitor state"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/atrium_jit.py",
+  "broadcast/run.sh",
+  "broadcast/scripts/basketTokenMP.plutus",
+  "broadcast/scripts/basket_validator.plutus",
+  "evidence/calculations_final.json",
+  "evidence/final_live_pin.json",
+  "evidence/live_account_info_stake_validators.json",
+  "evidence/live_address_utxos_basket_state.json",
+  "evidence/live_asset_info_diffusion.json",
+  "evidence/live_credential_utxos_basket.json",
+  "evidence/live_datum_info_state.json",
+  "evidence/live_epoch_info_675.json",
+  "evidence/live_script_dryrun_deposit_100ada.log",
+  "evidence/live_script_dryrun_preflight.log",
+  "evidence/live_script_info_basket.json",
+  "evidence/live_state_summary.json",
+  "evidence/live_tip.json",
+  "evidence/live_tx_info_history.json",
+  "evidence/live_wanbridge_eth_cardano_pairs.json",
+  "evidence/live_wanbridge_fee_ADA_cardano_to_eth.json",
+  "evidence/live_wanbridge_fee_ADA_eth_to_cardano.json",
+  "evidence/live_wanbridge_fee_ETH_eth_to_cardano.json",
+  "evidence/live_wanbridge_fee_USDC_eth_to_cardano.json",
+  "evidence/live_wanbridge_fee_USDT_eth_to_cardano.json",
+  "verdict.json"
+ ]
+}

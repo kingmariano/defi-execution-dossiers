@@ -1,0 +1,59 @@
+{
+  "ex_id": "EX-371",
+  "checked_against": "416 pocs/INDEX.csv dossiers + EX-01..EX-223 reports",
+  "same_root_cause": "EX-150-poolz-network-crossvault-invest (wave-23) - identical InvestProvider.split / _createDispenser ERC-721 reentrancy on BSC",
+  "current_status_EX150_primary": "Vault 21 RTF balance at fresh pin 142302978 = 1 wei (drained after EX-150 pin 141291685); EX-150 primary path no longer live",
+  "EX150_sibling_overlap": "EX-150 siblings included GBCK vault 35 as an unverified estimate (~$15.82 net) and never fork-tested or shipped a broadcast package for it; EX-150 primary target RTF vault 21 is dead. EX-371 makes GBCK vault 35 the fork-proven primary target (fresh fork 142302978) and also proves VON vault 29. Parent should not double-count EX-150 stale RTF GO and EX-371 GBCK; treat EX-371 as the current executable sibling and EX-150 as historical/drained.",
+  "EX371_dossier_target": "VON vault 29 only (net ~$0.065 at 0.05 gwei, < $5). Live fresh fork confirms VON net ~$0.15 gross before gas, <$5 after gas; dossier missed GBCK sibling.",
+  "other_reports": "No other report targets Poolz/GBCK vault 35 (grep across reports found only EX-150).",
+  "siblings_table": [
+    {
+      "target": "GBCK vault 35",
+      "address": "0x78b6300127110c2F9A0eeD81CF3c8a6a8Bed7Cd6",
+      "token": "0xdf5c227aB75D309D46fB9Df0F7Fa043e4534d2aB",
+      "balance": "6298.37 GBCK",
+      "live_exit_usdt": "14.745952923374939575",
+      "status": "GO primary, fork-proven"
+    },
+    {
+      "target": "VON vault 29",
+      "address": "0x775998A45DF645DcA1a302231798E887BB4D9429",
+      "token": "0xa4c3497b57C8b6D510F3707A1e9694fD791f45FB",
+      "balance": "228638.04 VON",
+      "live_exit_usdt": "0.3307",
+      "status": "gross +$0.149 before gas; net ~$0.06; not worth standalone"
+    },
+    {
+      "target": "FPS vault 10",
+      "address": "0x0eefd5f9b821d7c50694d8822a3149ccec9abf6b",
+      "token": "0x351da1e7500aba1d168b9435dce73415718d212f",
+      "balance": "235106.85 FPS (12 dec)",
+      "live_exit_usdt": "0.8834",
+      "status": "optional ~$0.78 net with AIRB helper; not fork-tested"
+    },
+    {
+      "target": "$QAN vault 49",
+      "address": "0x8F33D1512FA3215680e63037355DC74Cc3CB407c",
+      "token": "0xF19f61BC9A2348A2fbc21209DDDbBCE2B98779a4",
+      "balance": "79274540.7 QAN",
+      "live_exit_usdt": "19.9595",
+      "status": "negative: helper cost 264 USD"
+    },
+    {
+      "target": "CDX vault 6",
+      "address": "0x4276130aa0087dacdeff7782cc9cd15e48688c55",
+      "token": "0x1c3ba6cf2676cc795db02a3b2093e5076f5f330e",
+      "balance": "17846009.5 CDX",
+      "live_exit_usdt": "19.3147",
+      "status": "negative: helper cost 53.5 USD"
+    },
+    {
+      "target": "All other active vaults",
+      "address": "see evidence/kyber_quotes_all_vaults.json",
+      "token": "",
+      "balance": "",
+      "live_exit_usdt": "<=0.884 or no route",
+      "status": "below gas / no exit"
+    }
+  ]
+}

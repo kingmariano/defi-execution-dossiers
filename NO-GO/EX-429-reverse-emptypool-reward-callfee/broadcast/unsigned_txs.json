@@ -1,0 +1,51 @@
+{
+  "chainId": 1666600000,
+  "network": "Harmony One shard 0 (HALTED at final block 93624315, 2026-09-10T14:41:43Z)",
+  "note": "NO-GO. Unsigned templates only; no key/signature included. Harmony L1 ceased block production permanently on 2026-09-10; these transactions cannot be mined. Kept for audit/reproduction on a resumed fork only. Direct transfer-then-swap templates are shown for pinned-state audit; broadcast script uses owner-restricted ReverseDumper to execute transfer+swap atomically.",
+  "transactions": [
+    {
+      "step": 1,
+      "name": "ReverseVault.earn",
+      "to": "0x9a50FBc4914D920Dc54aF3B4AD4Ee38F7F72b9Ae",
+      "valueWei": "0",
+      "data": "0xd389800f",
+      "gasEstimate": 450000,
+      "from": "<SIGNER_EOA>",
+      "nonce": "<NONCE>",
+      "chainId": 1666600000,
+      "note": "Must be sent by an EOA (tx.origin == msg.sender and notContract); harvests T2 and pays 0.5% callFee = 365,849.697985337133541459 T2."
+    },
+    {
+      "step": 2,
+      "name": "deploy_ReverseDumper",
+      "to": null,
+      "data": "0x<forge-inspect-bytecode-of-ReverseDumper>",
+      "valueWei": "0",
+      "from": "<SIGNER_EOA>",
+      "nonce": "<NONCE+1>",
+      "chainId": 1666600000
+    },
+    {
+      "step": 3,
+      "name": "T2.transfer(ReverseDumper, 365849697985337133541459)",
+      "to": "0x5A24E33c1F3Ac55B96F818D40d0ad97F71b42658",
+      "valueWei": "0",
+      "data": "0xa9059cbb000000000000000000000000<40_HEX_DUMPER_ADDRESS>000000000000000000000000000000000000000000004d78c07a6ae3db0aa853",
+      "from": "<SIGNER_EOA>",
+      "nonce": "<NONCE+2>",
+      "chainId": 1666600000
+    },
+    {
+      "step": 4,
+      "name": "ReverseDumper.dump",
+      "to": "<DEPLOYED_ReverseDumper>",
+      "valueWei": "0",
+      "data": "0xe4330545",
+      "gasEstimate": 350000,
+      "from": "<SIGNER_EOA>",
+      "nonce": "<NONCE+3>",
+      "chainId": 1666600000,
+      "note": "Transfers 364,849.697985337133541459 T2 to pair 0x006d... and swaps for 98.035813655829633956 WONE, then remaining 1000e18 T2 to 0x5135... for 1.382778291998577443 UST. Historic gross value at pinned timestamp: 98.0358 WONE * $0.00064727 + 1.3828 UST * 0.9753 WONE/UST * $0.00064727 ~= $0.0644 (dossier $17.84 overstated 277x by valuing depegged 1USDC at $1)."
+    }
+  ]
+}

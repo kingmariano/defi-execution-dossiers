@@ -1,0 +1,140 @@
+{
+  "ex_id": "EX-103",
+  "protocol": "Kassandra DAO",
+  "chain": "Avalanche/Polygon/Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Polygon 99625016; Arbitrum 536384515; Avalanche 104003900",
+  "state_checked_at": "2026-12-24T20:10:57Z",
+  "min_capital_usd": 0.32,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none/unnecessary \u2014 required principal = 0 (fake controller/pool + amountBptIn=0, gas only); live lenders verified anyway: Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 fee 0 bps (264.88 WETH Polygon / 107.28 WETH Arbitrum / 0.00654 WETH.e Avalanche), Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD fee 5 bps on all 3 chains",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.2682,
+  "max_profit_usd": 1.5711,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across V2: Ethereum WETH->Polygon WETH 0.01 ETH quote fee $0.0057 fill 2s (then WETH->POL for gas); Ethereum USDC->Avalanche USDC 1 USDC quote fee $0.0227 fill 2s (then USDC->AVAX); fallback Polygon PoS bridge/Avalanche Bridge/Stargate/CEX; direct ETH->Avalanche WETH.e Across unsupported",
+  "bridge_route_chain_to_eth": "Across V2: Polygon WETH 0.00072 quote fee 12,773,397,829,819 wei ($0.0196) fill 6s min 0.0003237 WETH; Avalanche USDC 0.6 quote fee $0.0180 fill 8s min 0.500099 USDC (0.37 USDC profit alone below min; aggregate); fallback CEX/Polygon PoS 7-day/Stargate/Avalanche Bridge",
+  "private_mempool": "none canonical on Polygon/Avalanche/Arbitrum (no Flashbots Protect; Arbitrum FIFO sequencer, Polygon/Avalanche public validator ordering); submit via own/private RPC, atomic single-token call; residual already public so copycat can sweep first but loss bounded to gas",
+  "siblings": [
+    {
+      "target": "ProxyInvest Polygon",
+      "chain": "Polygon",
+      "address": "0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a",
+      "liquidity_or_cap": "25 priced residual tokens $1.2092; exit $1.1989",
+      "estimated_extractable": "net $1.1172 after $0.0818 gas",
+      "status": "live, fork-swept WETH exact 25435779694573 wei",
+      "evidence": "evidence/live_state.json; fork_test_polygon_avalanche.log"
+    },
+    {
+      "target": "ProxyInvest Arbitrum",
+      "chain": "Arbitrum",
+      "address": "0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a",
+      "liquidity_or_cap": "26 priced residual tokens $0.2738; exit $0.2737",
+      "estimated_extractable": "\u2212$0.3852 after $0.6589 gas (uneconomic; skip)",
+      "status": "live, fork-swept GMX exact 9170560559691350 wei",
+      "evidence": "evidence/live_state.json; fork_test_arbitrum.log"
+    },
+    {
+      "target": "ProxyInvest Avalanche",
+      "chain": "Avalanche",
+      "address": "0xaE107b47f1565b8EF0c537E4322866d42095051a",
+      "liquidity_or_cap": "5 priced tokens $0.3728; top-3 exit $0.3721",
+      "estimated_extractable": "net $0.2170 after $0.1551 AVAX gas",
+      "status": "live, fork-swept WETH.e exact 88718166414347 wei",
+      "evidence": "evidence/live_state.json; fork_test_polygon_avalanche.log"
+    },
+    {
+      "target": "Staking stakeFor bug (all 3 chains)",
+      "chain": "Polygon/Arbitrum/Avalanche",
+      "address": "0xd530f3ce79c9eb03e59dce89a7504dd41d4899bb; 0xdcbdde53cfebae239b77b6ef896261da80531884; 0xfddc1956d88a34fcB0671508Fa3d5aaC73b2a031",
+      "liquidity_or_cap": "263.7146 KACY Polygon ($0.0506 QuickSwap); 1.463678 KACY Arbitrum (no pair); 1 wei Avalanche",
+      "estimated_extractable": "\u2264$0.0506 gross, below bridge minima; historical Avalanche drain ~4.65M KACY confirmed",
+      "status": "live code, receipts status 0x1",
+      "evidence": "evidence/live_state.json; historical_exploit_receipts.json; exit_liquidity.json"
+    }
+  ],
+  "blockers": [
+    "NO-GO economics: live gross valuation across all three proxies $1.8557; best executable gross exit $1.5711 (Polygon $1.1989 + Avalanche top-3 $0.3721); expected net now $1.2682 after $0.237 gas (Polygon $0.0818 + Avalanche $0.1551) and $0.0661 cross-chain funding/bridge costs; far below $5 GO floor.",
+    "Arbitrum path is negative after gas: all-26 gross exit $0.2737 minus $0.6589 gas = \u2212$0.3852 before L1 data fees; top-8 exceeds gross by only ~$0.039 before L1. Secondary Staking bug max value $0.0506 (Polygon 263.7 KACY) and 0 elsewhere, also below $5 and bridge minimum."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: ProxyInvest proxy/implementation upgrade, pause/guard, or non-standard token reverting on transfer",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight EIP-1967 implementation slot/code hash equals pinned 0x193d/0xca3f/0x71dc; atomic per-token call with skip-on-revert for dust; no principal at risk"
+    },
+    {
+      "risk": "Market: token prices/deep liquidity change or PAXG/UNI/spam tokens are unsellable",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live DefiLlama + Uniswap V3 exact quotes for top tokens; skip unpriced/spam tokens and tokens whose value < gas; total gross only $1.57"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, failed FakePool/FakeController deployment, nonce/ordering",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Private/own RPC, low-gas guard, deploy-once + atomic sweep, abort on zero balance/unsupported chain; worst-case loss gas only (~$0.1-0.3)"
+    },
+    {
+      "risk": "MEV/front-running: bot sees public residual and sweeps first or censors tx",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Submit via private/direct RPC if available; atomic single-call sweep; sweep highest-value token first; zero attacker principal can be stolen (only gas at risk)"
+    },
+    {
+      "risk": "Bridge: Across AMOUNT_TOO_LOW/min deposit, route unsupported for Avalanche WETH.e, wrapped asset or delay",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Polygon WETH above min; Avalanche USDC aggregate >=0.5001 or fallback Avalanche Bridge/Core/Stargate/CEX; if bridge fails profit stays on chain"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC restrictions on bridge or CEX off-ramp, token classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless contract, major tokens, tiny size; verify jurisdiction; on-chain DEX swap remains available"
+    },
+    {
+      "risk": "Counterparty/admin: owner/upgradeable proxy or Balancer Vault changes block sweep",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live owner/impl/slot reads; monitor before send; no attacker funds at risk beyond gas"
+    },
+    {
+      "risk": "Token behavior: rebasing/blacklist/non-standard residual tokens or KACY QuickSwap pool thin ($50)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Sweep only live-balance priced standard tokens; quote exact exits; KACY balance capped at 263.7 (~$0.0506) and pair price impact ~0.2%"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex103Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex103Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/balancer_pool_reads.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_lender_reads.json",
+    "evidence/fork_test_arbitrum.log",
+    "evidence/fork_test_polygon_avalanche.log",
+    "evidence/historical_exploit_receipts.json",
+    "evidence/live_state.json",
+    "evidence/unverified.json",
+    "evidence/valuation_live.json",
+    "verdict.json"
+  ]
+}

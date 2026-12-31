@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-57",
+  "protocol": "Margin Zero (OptionMarketOTMFE / OpenSettlement)",
+  "chain": "Sonic mainnet (chain ID 146)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 84437256,
+  "state_checked_at": "2026-12-22T01:05:42Z",
+  "min_capital_usd": 0.295311,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.910423,
+  "max_profit_usd": 0.964527,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay cross-chain quote 2026-12-22T01:39Z: Ethereum ETH -> Sonic native S, 0.0002 ETH ($0.295311) -> 11.426620636201101313 S ($0.272696), total impact -$0.022615 (-7.66%), gas 0.0000034 ETH ($0.0050) + relayer/service components, time ~1 s; deposit tx to Relay relayer 0x4cd00e387622c35bddb9b4c962c136462338bc31 on Ethereum (regenerate quote). Fallback: Sonic Gateway native bridge (Ethereum deposit ~15 min finalization, heartbeat ~10 min ETH->Sonic, Fast Lane fee optional/unverified; exact fee/min not published), LayerHop/LI.FI aggregator. Native S output is gas token (no separate swap). Minimum quote 0.0002 ETH accepted; covers 0.002 S executor value + ~0.159 S gas.",
+  "bridge_route_chain_to_eth": "Relay cross-chain quote 2026-12-22T01:39Z: Sonic native S -> Ethereum ETH, 51.79 S ($1.235968) -> 0.000816314587945554 ETH ($1.205332), total impact -$0.030636 (-2.48%), S gas 0.02964 S ($0.000707) + USDC relayer components, time ~4.5 s. End S after exploit/gas 51.807270 S; pro-rata output $1.205734; net from ETH treasury $1.205734 - $0.295311 = +$0.910423. Fallback: Sonic Gateway native bridge (Sonic->Ethereum heartbeat ~1 h, Fast Lane optional/unverified fee) or swap S->USDC on Sonic Shadow/Defive then Relay/CCTP; failure modes bridge pause, S depeg, ETH gas. If S already on Sonic: in-kind net $0.964527; after Relay exit-only ~$0.940620.",
+  "private_mempool": "Sonic EVM L1 (chain 146): no Flashbots Protect / MEV Blocker / verified bloXroute protected RPC or private sequencer endpoint found in public docs during this pass. Submission route: forge script --rpc-url $BROADCAST_RPC_URL --broadcast with default https://rpc.soniclabs.com (direct node); set BROADCAST_RPC_URL to a private/validator endpoint if your provider offers one. Mitigation: single atomic EX57Executor.execute() (deploy tx + execute tx), onlyOwner, no funds held/approvals left between txs; a copycat can only race to settle option 3 first causing our tx to revert (~$0.004 gas loss), cannot steal our profit; preflight immediately before broadcast; low <$1 value reduces copycat incentive.",
+  "siblings": [
+    {
+      "target": "Active market option 3 (put wS/GOGLZ, owner 0x1349865F3f1F4caA7B77778E9bc9d30D9E4F1f71)",
+      "chain": "Sonic",
+      "address": "market 0x76D6253c915721F62DDaDB2491cD10dB1DACD652 / option 3",
+      "tvl_or_balance": "66.666666666666689997 wS collateral (~$1.61); Shadow v3 pool 111.21 wS / 281,216 GOGLZ (~$2.99k)",
+      "estimated_extractable_usd": 0.910423,
+      "status": "live vulnerable/expired, profit 245.706481782616840725 GOGLZ; net from ETH $0.910423 (gross exit $0.968322; in-kind $0.964527); one-shot",
+      "evidence": "pinned block 84437256 raw calls, openSettle eth_call, fork test, executor dry-run"
+    },
+    {
+      "target": "Active market option 1 (call, expired, owner 0xf04B8A83E02e7d7ed169ab4f541cD603a1C67EfE)",
+      "chain": "Sonic",
+      "address": "market 0x76D6253c915721F62DDaDB2491cD10dB1DACD652 / option 1",
+      "tvl_or_balance": "liquidityToUse 3957199725850273297705; range 7300-7400",
+      "estimated_extractable_usd": 0,
+      "status": "openSettle totalProfit=0 (relocks 28.571428571428576997 GOGLZ); not stealable",
+      "evidence": "rpc_reads.json openSettle_sim_option1_full; fork negative control options 1/2 zero profit"
+    },
+    {
+      "target": "Active market option 2 (call, expired, owner 0x0792fF093cb67e93fd6d894EA847207cBB04e28b)",
+      "chain": "Sonic",
+      "address": "market 0x76D6253c915721F62DDaDB2491cD10dB1DACD652 / option 2",
+      "tvl_or_balance": "liquidityToUse 134408839575545527; range 7900-8000",
+      "estimated_extractable_usd": 0,
+      "status": "openSettle totalProfit=0 (relocks 0.001 GOGLZ); not stealable",
+      "evidence": "rpc_reads.json openSettle_sim_option2_full; fork negative control"
+    },
+    {
+      "target": "Old market 0x73b9 (oldB handler 0xe7e225 whitelisted with app; settlers true)",
+      "chain": "Sonic",
+      "address": "0x73b9a459ca8de93a454710c3f1b09a78b9d1add2",
+      "tvl_or_balance": "optionIds 3; GOGLZ/wS balances 0; options 1-3 liquidityToUse=0",
+      "estimated_extractable_usd": 0,
+      "status": "zero collateral/profit",
+      "evidence": "siblings_live.txt live balances/options; dossier old market check"
+    },
+    {
+      "target": "Old markets 0x14a1/0x184a/0x2be4/0x4b9b/0x9d548/0xb834",
+      "chain": "Sonic",
+      "address": "0x14a1...ed31, 0x184a...4204, 0x2be4...c1a0, 0x4b9b...f6f7, 0x9d54...8f70, 0xb834...cfb8",
+      "tvl_or_balance": "optionIds 736/50/15/1789/470/355; balances only dust (15 wei wS, 1.2 wS, 92 wei GOGLZ + 17 wei wS, others 0)",
+      "estimated_extractable_usd": 0,
+      "status": "frozen/not whitelisted for known handlers; dust only",
+      "evidence": "siblings_live.txt live code/balances/whitelistedHandlersWithApp scan"
+    },
+    {
+      "target": "Other chains / duplicate EX",
+      "chain": "n/a",
+      "address": "DefiLlama margin-zero chains=[Sonic] only; EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no other-chain deployment; no duplicate EX dossier/report",
+      "evidence": "DefiLlama protocol margin-zero JSON; grep extractables/ and execution-campaign/reports"
+    }
+  ],
+  "blockers": [
+    "Decisive: expected net extractable value from ETH treasury is ~$0.910423 after gas and Relay funding/repatriation (gross $0.968322; in-kind $0.964527), far below the $5 campaign NO-GO threshold (shortfall ~$4.09 net / ~$4.03 gross).",
+    "One-shot/no loop: only expired option 3 has profit (245.706481782616840725 GOGLZ); options 1 and 2 openSettle profit=0; after option 3 settles loops=0; other old markets hold only dust or are frozen; no future profitable option exists now.",
+    "Hard upper bound: option 3's entire collateral is 66.6667 wS (~$1.61), so no variant on option 3 can reach $5; GOGLZ gross needed for $5 at current price is ~1,995 GOGLZ (~8.1x current 245.7 GOGLZ).",
+    "Bridge fixed fees consume ~$0.053 of the ~$0.968 gross round trip (0.0002 ETH funding fee $0.022615 + reverse fee $0.030636); even with S pre-held net is $0.964527 < $5.",
+    "No protected Sonic private relay/builder verified; public direct-node submission has first-settlement race (loss limited to ~$0.004 gas due atomic executor).",
+    "Source-to-bytecode compiler equivalence not independently recompiled (verified-source cache + unchanged runtime codehash/behavior); not a decisive blocker."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner changes settlement fees/whitelists or state/option 3 settled before tx",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight checks 9 runtime codehashes, fees=0, whitelists/settlers/hook/pool/TTL, option expiry/liquidity/profit; atomic executor reverts if profit zero; private/atomic submission; abort on mismatch."
+    },
+    {
+      "risk": "Market: GOGLZ/wS/S price or Shadow v3 pool tick/price impact reduces exit value",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork-measured same-pool exit 40.54 S; DEX alternatives checked; profit dust; no min-out guard in executor but whole tx atomic; accept or abort if quote moves."
+    },
+    {
+      "risk": "Execution: gas spike, RPC rate-limit/nonce, key handling, failed deploy/call",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default; chain-id/codehash/balance reserve checks; key env only; gas cost ~$0.0038 at pinned 50 gwei; script aborts on sender balance < value+0.2 S."
+    },
+    {
+      "risk": "MEV/front-running: copycat races to settle option 3 first or replicates attack (no private mempool on Sonic)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic executor tx, onlyOwner, no funds/approvals between txs; preflight immediately before broadcast; use private/validator RPC if available; value <$1 limits incentive."
+    },
+    {
+      "risk": "Bridge: Relay/Sonic Gateway pause, quote expiry, wrapped-asset or destination failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small $0.295 funding amount; refresh Relay quote at execution; fallback Sonic Gateway (~10 min heartbeat) / LayerHop / hold native S; S remains transferable if exploit reverts."
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized protocol access characterization or jurisdictional restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public bug and dust value; no KYC on EVM DEX; do not broadcast for material gain; not legal advice; legal risk can outweigh dust profit."
+    },
+    {
+      "risk": "Counterparty: Margin Zero owner 0x71E4Cf78... controls fees/whitelists; contract upgrade/pause not observed",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight codehash/fee/whitelist checks; immutable target runtime; abort if state changes; exposure limited to gas/dust capital."
+    },
+    {
+      "risk": "Token behavior: GOGLZ/wS transfer quirks, ERC721 receiver or Shadow router failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Executor implements onERC721Received; fork test full cycle and gas test pass; runtime codehashes checked; atomic revert protects principal."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX57Exploit.s.sol",
+    "broadcast/src/EX57Executor.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_84437256.json",
+    "evidence/bytecode_Market.txt",
+    "evidence/bytecode_OpenSettlement.txt",
+    "evidence/code_hashes.txt",
+    "evidence/economics_calc.json",
+    "evidence/exit_liquidity.json",
+    "evidence/forge_script_dry_run.log",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/gas_test.log",
+    "evidence/gas_test_source.sol",
+    "evidence/liveness.json",
+    "evidence/routes_prices_fees.json",
+    "evidence/rpc_reads.json",
+    "evidence/run_sh_dry_run.log",
+    "evidence/siblings_live.txt",
+    "evidence/source/OptionMarketOTMFE.sol",
+    "evidence/source/OpenSettlement.sol",
+    "evidence/source/PositionManager.sol",
+    "evidence/source/README.md",
+    "evidence/source/SwapRouterShadow.sol"
+  ]
+}

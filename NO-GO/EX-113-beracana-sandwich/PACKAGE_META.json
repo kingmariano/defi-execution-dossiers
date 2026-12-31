@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-113",
+  "protocol": "Beracana (vCANA-V1 adapter vault 0x9a6125b077f1bAf6F7F4936DEDC5C2765393b867)",
+  "chain": "Berachain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.079048,
+  "min_capital_usd": 0.05,
+  "loops": 34,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic ceiling: even 100% capture of all 33.036536440455735260 iBGT in this reinvest path at fair 1.02410885 WBERA/iBGT and BERA $0.0675 is $2.2837 < $5 (ignoring 8% owner fee, gas, pool losses)",
+    "Measured live max: single cycle net $0.00232 (0.0343965 WBERA after 1,103,028 gas); 34-round cumulative gross 1.236188492886946817 WBERA minus 0.065112198 BERA gas = net 1.1710762949 WBERA = $0.07905 at 2 gwei",
+    "No standalone ETH repatriation: Relay BERA->ETH fee index $0.69-$0.81 per $100 + gas and CEX ETH withdrawal 0.00015 ETH=$0.232 both exceed max gross $0.0834; realizable to ETH treasury $0",
+    "Value leak: each reinvest transfers 8% of vault retained iBGT to owner 0x041eC512... (28.58 of 30.26 retained iBGT over 34 rounds), so despite shallow pool TVL ~$5.4 only ~$0.08 is extractable by attacker",
+    "Flashloans: same-pool Uniswap V3 deep flash locks pool (LOK fork-proven) and no external WBERA/iBGT lender exists; capital is only ~$0.009 dust so flashloan unnecessary"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

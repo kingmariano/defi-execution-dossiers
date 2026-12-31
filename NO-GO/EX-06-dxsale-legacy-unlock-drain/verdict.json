@@ -1,0 +1,126 @@
+{
+  "ex_id": "EX-06",
+  "protocol": "DxSale (Legacy Liquidity Locker DxLockLPDep)",
+  "chain": "BNB Chain (BSC, chain id 56)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 140736150,
+  "state_checked_at": "2026-12-22T00:55:07Z",
+  "min_capital_usd": 0.0766,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 20,
+  "expected_profit_now_usd": 0.0222,
+  "max_profit_usd": 0.0222,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH -> Binance CEX withdraw BNB on BEP20 (~0.0005 BNB fee, minutes) or Stargate/Celer USDC/ETH -> BSC then PancakeSwap V2 0x10ED43... to BNB/WBNB; fee ~$1-5, 2-20 min, min ~$5-20; live quote UNVERIFIED (LiFi 429).",
+  "bridge_route_chain_to_eth": "BNB/WBNB -> PancakeSwap V2 swap to USDT -> Stargate/Celer to Ethereum -> ETH; or Binance CEX BNB deposit/ETH withdraw; fee ~$1-5, 2-20 min, min ~$10; net after costs $0 (dust cannot cover minimum).",
+  "private_mempool": "BSC EVM: bloXroute Protect https://bsc.rpc.blxrbdn.com; 48Club https://rpc.48.club or https://privacy.bsc-rpc.com; Pancake MEV Guard https://bscrpc.pancakeswap.finance; bloXroute Cloud bsc_private_tx (Authorization env BLOXROUTE_AUTH_HEADER). Set PRIVATE_RPC_URL; scripts preflight chain-id 56.",
+  "siblings": [
+    "MysterySister/WBNB pair 0xa81ba90dC89269ca30dc8518b525ca0194E24919 on BSC: locker LP 85,337,224,636,201,014, underlying 0.00021799 WBNB ($0.096 gross), optimized net $0.022, status live/dust",
+    "GTK/WBNB pair 0x81aC68308f2c42486f0f883DD690f2217E0560FB (token 0xfd6530fe...6752): $60.97 nominal locked WBNB, maxTx 1.618e18, burn cap $0.000886 WBNB/call < gas, reverse swapAndLiquify/ds-math-sub-underflow; not extractable",
+    "MNP/WBNB pair 0xeDcA0dd41eA3a1Ab70e852a8a6B512c141a2f711 (token 0xf9B93F86...119B): $23.29 nominal locked WBNB, maxTx 1e18, burn cap $0.000427/call < gas, burn reverts TRANSFER_FAILED; not extractable",
+    "FUH/USDT pair 0x6c115358885206d94265f14daa382123b2987f16 (token 0x5513F221...D09a): $90 USDT nominal; FUH swapAndLiquify hits empty official pair 0xCe193... -> INSUFFICIENT_LIQUIDITY on every transfer/burn; blocked",
+    "OPRAH/WBNB 0xdc47c664... ($2615 nominal), DONG/WBNB 0x33275f15... ($2631), ~20 sell-locked/Handling Request/please wait/Trading not enabled/blacklist pairs: transfer or sell reverts or 1-wei cap; blocked",
+    "Ethereum same vulnerable bytecode 0x1Ba00C14F9E8D1113028a14507F1394Dc9310fbD: lockFees=1e33 wei blocks new locks; no overlap with other EX dossiers"
+  ],
+  "blockers": [
+    "Profit < $5 decisively: optimized net ~$0.022 (gross $0.0850 before gas, gas ~$0.0628 incl 3-stage overhead at 0.05 gwei and BNB $440.96); reference size net $0.017; entire locker LP share of target pair only $0.096 gross",
+    "Larger nominal siblings non-extractable: burn maxTx caps each pair.burn WBNB out at $0.000886 (GTK) / $0.000427 (MNP) < gas; FUH swapAndLiquify reverts transfers; sell locks/blacklist/1-wei caps block others",
+    "Bridge/CEX exit minimum ~$5-20 exceeds any profit; net repatriable $0",
+    "10s token cooldown forces 3 staged txs (capital $0.077 fits $500); no >24h lock"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unlockToken timestamp/lockedAmount bug live and permissionless",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Reproduced on fork with negative controls; but current realizable value is dust < $5; do not execute economically"
+    },
+    {
+      "risk": "Smart contract/token behavior: 25% fee, 9-dec token, 10s per-address cooldown, possible owner fee/blacklist changes",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Exact deployed source/pin; 15s waits between stages; verify token0/token1 and state in run.sh; owner admin risk noted"
+    },
+    {
+      "risk": "Market: dust liquidity capped; entire MysterySister locker LP only $0.096 gross; optimized net $0.022",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Optimized sizing tested 1e13..1e14 wei; live-liquidity cap arithmetic; NO-GO"
+    },
+    {
+      "risk": "Sibling false positive: larger nominal pairs (GTK $60.97, MNP $23.29, FUH $90, DONG $2.6k) may look profitable",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fork transfer/burn tests and per-call burn-cap vs gas math; all blocked by maxTx/broken swapAndLiquify/sell locks/blacklist"
+    },
+    {
+      "risk": "Execution: public RPC rate/missing trie, nonce ordering, cooldown revert, wrong stage",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh preflight chain-id/code hash/lockFees/balance, stage guards, --slow, 15s waits, private RPC option; dust worst-case loss"
+    },
+    {
+      "risk": "MEV/copycat: public mempool searcher can copy atomic stage2 drain of locker LP",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use bloXroute Protect/48Club/Pancake MEV Guard PRIVATE_RPC_URL; private orderflow; dust below MEV economics"
+    },
+    {
+      "risk": "Bridge/exit: CEX or bridge minimum/fee $5-20 > $0.022 profit; bridge pause/liquidity/counterparty",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not bridge; fallback CEX/Stargate/Celer documented; net repatriable $0"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/unauthorized drain, jurisdiction, sanctions/KYC",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only analysis; never broadcast; NO-GO avoids legal exposure"
+    },
+    {
+      "risk": "Counterparty/admin: locker owner cannot sweep (source has no sweep) but can changeFees/increaseLockTime; token owner can alter fees/blacklist",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Code-hash/lockFees guard; live state pinned; target MysterySister token admin unchecked, treat as residual"
+    },
+    {
+      "risk": "Worst-case loss: ~$0.077 all-in capital including gas if executed and failed/retried; bridge fees $1-5 if attempted; ~$0.10 financial max before bridge",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Do not execute; dry-run default; CONFIRM_BROADCAST gate; no keys in files"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/DxSaleExecutor.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/blocked_GTK_MNP_fork_partial.log",
+    "evidence/calculations_and_siblings.md",
+    "evidence/dossier_clean_small_candidates.json",
+    "evidence/fork_live_140736150.log",
+    "evidence/live_reads_pinned_140736150.json",
+    "evidence/opt_buy_sizes_140736150.log",
+    "evidence/poc_dossier_reference.log",
+    "evidence/raw/latest_block_at_check.json",
+    "evidence/raw/locker_eth_getCode_latest.json",
+    "evidence/raw/pinned_block_140736150.json",
+    "evidence/sibling_blocker_reverts.log",
+    "evidence/sibling_params_top100.json",
+    "evidence/sibling_scan_100pairs.json",
+    "evidence/source/DxLockLPDep_0xEb3a_verified.sol",
+    "evidence/source_sha256.txt",
+    "verdict.json"
+  ]
+}

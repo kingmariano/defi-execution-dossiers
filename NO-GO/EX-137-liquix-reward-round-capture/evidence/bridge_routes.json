@@ -1,0 +1,35 @@
+{
+  "treasury_chain": "Ethereum mainnet (chain id 1)",
+  "target_chain": "Arbitrum One (chain id 42161)",
+  "gas_token": "ETH (native on Arbitrum One)",
+  "eth_to_arbitrum": {
+    "primary": {
+      "contract": "Arbitrum One Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f (Rollup.inbox() verified; code 2092 bytes at Ethereum latest)",
+      "function": "depositEth() payable",
+      "asset": "ETH",
+      "fee": "L1 execution/data gas only (~100k gas at 0.1175 gwei = 0.00001175 ETH ~= $0.018) plus small L2 mint gas; no protocol fee or minimum",
+      "time": "~10-15 minutes after L1 inclusion (retryable auto-redeem)",
+      "minimum": "no minimum on depositEth; dust bounded by gas",
+      "failure_modes": ["L1 congestion raises gas", "TransparentUpgradeableProxy admin upgrade/pause", "auto-redeem gas limit too low -> manual retry"]
+    },
+    "fallback": "Third-party fast bridge (Relay/Across) or CEX ETH withdrawal to Arbitrum; live quote APIs returned 429/404 in session -> quote UNVERIFIED; canonical Inbox verified via Rollup.inbox()."
+  },
+  "arbitrum_to_eth": {
+    "primary": {
+      "route": "Unwrap WETH -> WETH.withdraw; call ArbSys precompile 0x0000000000000000000000000000000000000064 withdrawEth(address) (selector 0x25e16063); after challenge period call Outbox 0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840 executeTransaction(...) on Ethereum with Merkle proof (Arbitrum SDK/eth_getProof)",
+      "asset": "ETH",
+      "fee": "L2 withdraw gas ~150k gas at 0.020 gwei (~$0.001) + L1 Outbox claim ~100k gas at 0.1175 gwei (~$0.018); no protocol fee/minimum",
+      "time": "~6.4 days challenge period (Arbitrum One) + L1 inclusion",
+      "minimum": "no protocol minimum; gas-bound",
+      "failure_modes": ["6.4-day time/capital lock", "Outbox Merkle proof construction error", "L1 gas spike", "proxy/admin upgrade risk"]
+    },
+    "fallback": "Fast liquidity bridge or CEX sale of WETH/USDC; exact live quote UNVERIFIED (Across API 404, Relay 429 without key). Alternative exit: swap WETH->USDC on Arbitrum Uniswap V3 fee 100 pool (quote 1,970,907 USDC units) and bridge USDC via CCTP/LayerZero/CEX."
+  },
+  "gas_token_acquisition": "ETH is native on Arbitrum; deposit ETH from Ethereum treasury via Delayed Inbox then wrap 1:1 to WETH using deposit(). No separate gas-token purchase is needed.",
+  "net_repatriated_value_usd": {
+    "gross_exit_quote_usdc": 1.970907,
+    "total_bridge_and_gas_estimate_usd": 0.069429,
+    "net_after_all_costs_usd": 1.901478,
+    "note": "Round-trip bridge/gas estimate; includes L1 data fee buffer; final realizable value < $5 floor."
+  }
+}

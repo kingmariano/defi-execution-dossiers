@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-144",
+ "protocol": "Cleave",
+ "chain": "ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26702457,
+ "state_checked_at": "2026-12-24T19:56:23Z",
+ "min_capital_usd": 20.16,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none atomic \u2014 Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2 USDS reserve id 35 / aToken 0x32a6268f9ba3642dda7892add74f1d34469a4259 holds 4,453,307.448 USDS, premium 5 bps (0.01 USDS on 20), but split locks USDS until maturity 1798185600 (12.06h) and P only redeems after settle, so same-tx repayment impossible; Balancer V2 Vault USDS=0; capital $20 is dust so flashloan unnecessary",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.1467,
+ "max_profit_usd": 0.1467,
+ "maturity_days": 0.5,
+ "maturity_date": "2026-12-25T08:00:00Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "N/A \u2014 Ethereum mainnet is the ETH treasury chain; no bridge needed. Native ETH pays gas; 20 USDS acquired on Ethereum via Uniswap V3 USDS/USDC 0.3% pool 0xa66a2770bc0e0c65b63b5a3bb4560e90f95d6146 then USDC/WETH 0.05% pool 0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640 (or existing USDS balance).",
+ "bridge_route_chain_to_eth": "Already on Ethereum: redeem yields USDS; exit USDS -> USDC via Uniswap V3 0.3% pool 0xa66a2770bc0e0c65b63b5a3bb4560e90f95d6146 -> WETH via USDC/WETH 0.05% pool 0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640 -> unwrap to native ETH; live QuoterV2 quote for 0.293994516202836308 USDS gives 0.293268 USDC -> 0.000191169155226913 WETH (~$0.29368 at ETH $1536.235); direct USDS/WETH 0.05% pool is shallow (~14% impact).",
+ "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED (or REDACTED/fast) and MEV Blocker https://rpc.mevblocker.io; submit with RPC_URL set to the private endpoint and ./broadcast/submit.sh (forge script --rpc-url $RPC_URL --broadcast) or cast send --rpc-url $FLASHBOTS_PROTECT_RPC; both phases must use private mempool.",
+ "siblings": [
+  "Cleave s4 USDS/USD1 25 Dec '26 Series 0x9799236cfe61625f14ddDbCee7f6Dd7de5d158d2 / v4 pool id 0x536a9f19895f63681983045bb622dddbc82be5cc290cad472c492a8e47395105: LIVE at block 26702457; 0.32163176 P pool inventory caps profit at 0.293994516202836308 USDS gross / $0.147 net; NO-GO (<$5)",
+  "Cleave s1 ETH @ $1350 Series 0xa226a536d325C7CA0d565f2e83d91766a4685f46: 0.025855 ETH collateral; settled=false; settle() reverts OLD at block 26702457 -> no extraction",
+  "Cleave s2 ETH $1750 31 Jul '26 Series 0xcd44855ADC08E32C63890FDe35922E1c2b9B93E6: 0.013 ETH collateral; settled=false; settle() reverts OLD -> no extraction",
+  "Cleave s3 1INCH $0.07 25 Sep '26 Series 0x94675258b1b951EC0dA01189B3a74a405264918c: 0.01 1INCH collateral; settled=false; settle() reverts OLD -> no extraction",
+  "Cleave s5 BAL $0.1 31 Jul '26 Series 0xA36B950AaDdB038fDdA612F9f0848900aFa21B20: 18.72012 BAL collateral; settled=false; settle() reverts OLD -> no extraction",
+  "Cleave old factory 0x310fb2db27591a72ab7502a6bd8af92694c42061 createSeriesWithMockOracle: no shared collateral/funds; only creates attacker-owned empty market",
+  "Other chains: no Cleave deployment found (addresses/cleave.json complete 31 Ethereum deployments; Ethereum-only); no cross-chain sibling",
+  "Duplicate/overlap check: pocs/INDEX.csv and all 223 dossiers/reports contain only EX-144 for Cleave; no overlap with EX-145 Orange Finance"
+ ],
+ "blockers": [
+  "Profit < $5: at fresh pin block 26702457 max gross 0.293994516202836308 USDS (~$0.29368 realized via USDS->USDC->WETH), net after 1,117,840 gas at 0.085572232 gwei base fee is only +$0.1467; pool P inventory 0.32163176 caps gross below $0.33 regardless of size.",
+  "Gas gate closed at latest check: block 26702588 base fee 0.3369968 gwei -> gas $0.57871 > gross $0.29368 -> net -$0.285; break-even full-exit gas price 0.1710 gwei (0.2435 gwei without exit swaps).",
+  "Time lock and atomicity: split/buy only before maturity 1798185600 = 2026-12-25T08:00:00Z (dossier misdated 00:00 UTC); settle/redeem only after; 12.06h lock from pin; atomic flashloan impossible across maturity and P is stranded if oracle window ages out.",
+  "One-shot non-loopable: x=20 extracts nearly all 0.32163176 P from the only live series; repeat yields ~0; other four series settle() reverts OLD.",
+  "USDS exit requires extra DEX gas/fees omitted by dossier: 2 swaps add 331,593 gas; dossier net $0.1209 / break-even 0.265 gwei understated costs."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: Series/router/oracle upgraded, paused, or code/state changed",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verified identical code hashes at pins 26695000 and 26702457; no proxy/admin; preflight chainid, code, series/pool state; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: oracle window expiry makes settle() revert OLD and strands P",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Settle promptly at/after maturity; dry-run settle/priceAt; worst case lose 20 USDS principal (~$20.15)"
+  },
+  {
+   "risk": "Market: base fee rises above break-even (~0.171 gwei full exit; 0.239 gwei no exit)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Abort if base fee >0.165 gwei; observed 0.337 gwei at block 26702588 already negative; NO-GO"
+  },
+  {
+   "risk": "Market: USDS depeg or oracle price move changes f and N value",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Redeem immediately after settle; deep USDS/USDC exit; small size limits absolute loss"
+  },
+  {
+   "risk": "Execution: phase 1 succeeds but phase 2 settle/redeem fails; RPC/nonce error",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Execute phase 1 with margin before 08:00Z; private RPC; preflight; fallback RPC; accept worst case 20 USDS locked"
+  },
+  {
+   "risk": "MEV/front-run: copycat sees split+swap in public mempool and drains pool P inventory",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Use Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; atomic phase 1; private submission"
+  },
+  {
+   "risk": "Bridge/exit: no bridge (Ethereum treasury) but USDS exit pool slippage/fees or shallow direct pool",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Route USDS->USDC 0.3% pool then USDC->WETH 0.05% pool; floor checks 0.28 USDC / 0.00018 WETH"
+  },
+  {
+   "risk": "Regulatory/legal: options-split/token activity or stablecoin restrictions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Tiny size; no allowlist/KYC on contracts; do not execute in restricted jurisdictions"
+  },
+  {
+   "risk": "Counterparty/admin: v4 LP/seeder removes or repositions liquidity before tx",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight tick -11294, liquidity 565706285275318467, PoolManager P balance >=0.32 P; atomic phase 1"
+  },
+  {
+   "risk": "Token behavior: USDS/P/N transfer restrictions or non-standard ERC20",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live calls/burn/mint verified on fork; P/N are plain SplitToken; USDS standard ERC20 proxy"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/CleaveExec.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/CleavePoC.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/calculations.json",
+  "evidence/cleave_siblings_raw.json",
+  "evidence/eth_exit_and_lenders_raw.json",
+  "evidence/eth_exit_quote_raw.json",
+  "evidence/eth_gas_recheck_26702588.json",
+  "evidence/eth_state_raw.json",
+  "evidence/fork_fresh_block26702457.log",
+  "verdict.json"
+ ]
+}

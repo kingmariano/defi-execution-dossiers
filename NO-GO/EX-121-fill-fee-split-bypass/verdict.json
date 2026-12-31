@@ -1,0 +1,153 @@
+{
+  "ex_id": "EX-121",
+  "protocol": "Fill",
+  "chain": "Solana mainnet-beta",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 485541508,
+  "state_checked_at": "2026-12-24T21:07:08Z",
+  "min_capital_usd": 2.1,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "N/A",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Reference prior live route from EX-46 (2026-12-22): LiFi diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE / Relay or NearIntents: 0.002 ETH ($2.972) -> 0.050573563 SOL, fee ~$0.0309 + L1 gas $0.0135 = $0.0444, ~1s; fallback Wormhole Portal, deBridge, CEX (KYC). Fresh LiFi quote 2026-12-24 returned HTTP 429 rate limit (UNVERIFIED fresh). Native SOL is gas token.",
+  "bridge_route_chain_to_eth": "Reference prior live route (EX-46 2026-12-22): LiFi gasZipBridge (GasZip): 0.06 SOL -> 0.002298337388 ETH (~$3.42 at prior ETH $1486), fee $0.0087 + gas $0.0031, ~9s; 0.012 SOL -> 0.000459578 ETH; <~0.001 SOL no route; fallback Wormhole Portal, deBridge, CEX withdrawal. Fresh LiFi quote 429 UNVERIFIED. Live extractable value is $0, so any non-zero bridge cost worsens NO-GO.",
+  "private_mempool": "Solana has no general private mempool/Flashbots-style relay; transactions propagate via TPU/gossip to the scheduled leader. Mitigation if path ever live: single atomic transaction containing pro_cpi(claim_fee)+pro_cpi(swap); own/direct RPC or TPU; optional Jito bundle with verified endpoint/tip accounts; priority fee; monitor leader schedule; never split claim and swap. Current copycat surface: only launch creator passes pro_cpi (fresh control Custom(6000)); all launch quote balances 0, no live prize.",
+  "siblings": [
+    {
+      "target": "Fill program + all 7 launches (PEEPEE/FILLTEST/TINGLE/CA/ENTRY/FILL/FAIRCOIN)",
+      "chain": "Solana",
+      "address": "E9LYviVWVu5wk7FedgVU4bEphgXYnDf1Q5FXWx1ER7HX; launch quote ATAs all 0 raw",
+      "tvl_or_balance": "7 live launches, all launch quote ATAs 0 raw quote units at slot 485541508; program ELF e677... unchanged",
+      "estimated_extractable_usd": 0.0,
+      "status": "live bug/path but zero accrued fees; modeled 0.1 SOL future fees -> platform share only 0.05 SOL = $3.01 (<$5) and requires third-party volume",
+      "evidence": "evidence/raw_state_fresh.json, calculations.json, fill_fee_bypass_poc_fresh.log"
+    },
+    {
+      "target": "Fill create_launch permissionless path",
+      "chain": "Solana",
+      "address": "same Fill program; WSOL in 123-quote allowlist; IDL create_launch only creator+mint signers",
+      "tvl_or_balance": "new launch starts 0 fees; rent ~0.03-0.05 SOL (~$2.1)",
+      "estimated_extractable_usd": 0.0,
+      "status": "future conditional only; no trigger for third-party trading volume; self-trading net negative",
+      "evidence": "evidence/raw_state_fresh.json, flashloan_analysis.json"
+    },
+    {
+      "target": "Fill allowlisted DLMM Pro selectors",
+      "chain": "Solana",
+      "address": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n ELF f577... unchanged",
+      "tvl_or_balance": "launch DLMM position owned by launch PDA; 30/43 selectors forbidden incl remove_liquidity/remove_position",
+      "estimated_extractable_usd": 0.0,
+      "status": "LP principal cannot be removed; no lending market for launch position/fees",
+      "evidence": "dossier fuzz + fresh ELF hash"
+    },
+    {
+      "target": "Other Fill deployments / duplicate check",
+      "chain": "all",
+      "address": "pocs/INDEX.csv + extractables + prior EX-01..EX-83 reports",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0.0,
+      "status": "only EX-121 Fill/pro_cpi; no duplicate or other Fill program found",
+      "evidence": "grep pocs/extractables/reports"
+    }
+  ],
+  "blockers": [
+    "All live launch quote ATAs hold 0 raw quote tokens at fresh finalized slot 485541508 (PEEPEE/FILLTEST/TINGLE/CA/ENTRY/FILL/FAIRCOIN all exist, creators match dossier, all quote balances 0) - no accrued fee pool exists to capture now; expected profit now $0.",
+    "pro_cpi requires caller == launch.creator (fresh deployed-ELF control fails InstructionError Custom(6000) Unauthorized); attacker cannot claim/swap fees on existing launches owned by other creators.",
+    "Only permissionless path is create_launch (WSOL allowlisted; only creator+mint signers) plus future third-party DLMM trading to accrue fees; no permissionless trigger can manufacture third-party volume, and self-trading to generate fees is net negative.",
+    "Even modeled 100,000,000 raw WSOL (~0.1 SOL) accrued fees yields platform share only 50,000,000 raw = 0.05 SOL = $3.01 at SOL $60.27 (<$5 GO floor), and requires exit liquidity/bridge costs; >0.166 SOL future fees needed and no volume exists.",
+    "No flashloan helps: no live asset to borrow/repay; acquisition-only self-trade loses fees; launch position/future fees have no LP/receipt/PT lending or collateral market; non-atomic future-volume path has no trigger.",
+    "End-to-end new launch + live third-party fee accrual not executed (prohibited broadcast/victim action; PoC uses creator patch + model-funded 100M WSOL as dossier); fresh bridge quote UNVERIFIED due LiFi HTTP 429."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Fill upgrade authority 85ceP... upgrades/fixes pro_cpi or changes allowlist",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "fill_guard pins ProgramData ELF sha256 e677... and aborts on mismatch; monitor upgrade authority/slot"
+    },
+    {
+      "risk": "Smart contract: DLMM Pro upgrade or selector/account behavior change",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "pin DLMM ProgramData ELF f577...; fresh deployed-ELF tests; no live transaction now"
+    },
+    {
+      "risk": "Market: no third-party trading volume / zero accrued fees (current state)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "declared NO-GO; do not spend launch rent; monitor quote balances/volume; require >0.166 SOL fees for >$5 gross"
+    },
+    {
+      "risk": "Market: base token has no exit liquidity / slippage when selling future output",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "no live balance now; if future fees exist, quote/simulate sale and DYOR before creating launch"
+    },
+    {
+      "risk": "Execution: RPC failure, tx size/CU, expired blockhash, key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "dry-run guard default; env-only key never printed; single atomic tx; priority fee; preflight ELF/state; currently refuses broadcast"
+    },
+    {
+      "risk": "MEV/front-running: leader ordering/copycat on future accrual",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "no live prize; future single atomic claim_fee+swap with direct RPC/Jito optional; pro_cpi caller gate blocks third-party access to your launch"
+    },
+    {
+      "risk": "Bridge: ETH<->SOL route failure/fees or quote drift",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "reference Relay/GasZip routes + Wormhole/deBridge/CEX fallbacks; no bridge needed now ($0 extraction)"
+    },
+    {
+      "risk": "Regulatory/legal: fee-bypass characterization, sanctions/KYC fallback",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "on-chain permissionless analysis, tiny dust, no transaction broadcast; document intended 50/50 fee split; legal status jurisdiction-dependent"
+    },
+    {
+      "risk": "Counterparty/admin: Fill/DLMM upgrade authority or platform config changes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "pin code/config hashes and re-check before any future action; admin can disable path"
+    },
+    {
+      "risk": "Evidence/model: PoC relies on patched creator + model-funded fees; no end-to-end live fee accrual",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "label UNVERIFIED; fresh deployed-ELF control proves caller gate; fresh live state proves zero accrued fees; do not count modeled value as realizable"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/fill_guard.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_template.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dry_run.log",
+    "evidence/calculations.json",
+    "evidence/fill_claim_control_fresh.log",
+    "evidence/fill_fee_bypass_poc_fresh.json",
+    "evidence/fill_fee_bypass_poc_fresh.log",
+    "evidence/fill_state_snapshot_fresh.json",
+    "evidence/flashloan_analysis.json",
+    "evidence/negative_controls.json",
+    "evidence/raw_state_fresh.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "ex_id": "EX-390",
+  "protocol": "Arbius",
+  "chain": "Arbitrum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 537958746,
+  "state_checked_at": "2026-12-30T05:33:39Z",
+  "min_capital_usd": 84.99,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed: own capital $84.99 all-in < $500 (805.95 AIUS = $57.25); atomic flashloan impossible: minClaimSolutionTime=3600s and exitValidatorMinUnlockTime=259200s span blocks; Aave V3 Arbitrum AIUS balance=0/unlisted, Balancer V2 AIUS=0, Morpho not deployed; Uniswap V3 AIUS/WETH pool 32,375 AIUS has 1% fee and cannot flash across blocks",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1700,
+  "expected_profit_now_usd": 36.33,
+  "max_profit_usd": 36.33,
+  "maturity_days": 3.07,
+  "maturity_date": "2027-01-02T07:15:39Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH/WETH -> Arbitrum One via Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A (WETH/WETH): live 0.06 WETH -> 0.05998950 WETH, total fee 0.00001046 ETH (~$0.016), ~2s, minDeposit 0.0003176 WETH; wrap/unwrap WETH (Arbitrum WETH 0x82aF49447D8a07e3bd95BD0d56f35241523fBab1); fallback Relay native ETH 0.06 -> 0.05995651 ETH fee 0.0000435 ETH (~$0.068), or canonical Arbitrum L1 bridge (minutes) / CEX; gas token is ETH on Arbitrum",
+  "bridge_route_chain_to_eth": "Sell AIUS->WETH on Uniswap V3 1% pool 0xD177F2e74813C86300CBEB76aaB4bb4E97E113C4 (SwapRouter 0xE592427A0AEce92De3Edee1F18E0157C05861564; 1902.23 AIUS -> 0.077455805856456245 WETH at pin), unwrap WETH; bridge back via Relay native ETH quote 0.08 -> 0.07990979 ETH fee 0.00009021 ETH (~$0.141), ~seconds; Across WETH/WETH reverse quote 0.078 -> fee 0.00027875 ETH (~$0.437) is worse; fallbacks canonical Arbitrum bridge withdrawal (7-day challenge) or CEX; net repatriated $36.33 after all costs",
+  "private_mempool": "Arbitrum One Nitro centralized sequencer has no public mempool; no verified public Flashbots Protect/MEV Blocker relay for Arbitrum One at pin; submit directly to sequencer via official RPC/own node (optional PRIVATE_RPC_URL if subscribed to private lane). Copycats cannot steal helper-bound task/solution/claim rewards; final AIUS->WETH sell is only MEV-visible tx: set nonzero MIN_WETH_OUT and split if desired. Exact command: PHASE=submit ./submit.sh --phase submit --broadcast",
+  "siblings": [
+    {
+      "target": "Arbius V2_EngineV6 proxy / model1",
+      "chain": "Arbitrum One",
+      "address": "0x9b51Ef044d3486A1fB0A2D55A6e0CeeAdd323E66",
+      "tvl_or_liquidity": "engine AIUS 277,404.01; pool 32,375.32 AIUS / 2.49283 WETH (~$6,010)",
+      "estimated_extractable_usd": 36.33,
+      "status": "LIVE fork-proven at block 537958746; optimal batch N=1700",
+      "evidence": "evidence/arb_state_pin_537958746.json; evidence/fork_arbius_fresh.log"
+    },
+    {
+      "target": "Model 0 gauge",
+      "chain": "Arbitrum",
+      "address": "0x89c39001e3b23d2092bd998b62f07b523d23deb55e1627048b4ed47a4a38d5cc",
+      "tvl_or_liquidity": "multiplier 0.282452, fee 0.007 AIUS",
+      "estimated_extractable_usd": 0,
+      "status": "alive; liquid owner net 0.6276 AIUS/task < model1 1.0544",
+      "evidence": "evidence/arb_state_pin_537958746.json"
+    },
+    {
+      "target": "Model 2 gauge",
+      "chain": "Arbitrum",
+      "address": "0x6cb3eed9fe3f32da1910825b98bd49d537912c99410e7a35f30add137fd3b64c",
+      "tvl_or_liquidity": "multiplier 0.246699, fee 0.000028 AIUS",
+      "estimated_extractable_usd": 0,
+      "status": "alive; liquid owner net 0.5542 AIUS/task < model1",
+      "evidence": "evidence/arb_state_pin_537958746.json"
+    },
+    {
+      "target": "ArbiusRouterV1 refund-all dust",
+      "chain": "Arbitrum",
+      "address": "0xecAba4E6a4bC1E3DE3e996a8B2c89e8B0626C9a1",
+      "tvl_or_liquidity": "0.00183994 AIUS / 0 ETH (legacy router 666 wei)",
+      "estimated_extractable_usd": 0,
+      "status": "latent dust bug; below gas; not headline",
+      "evidence": "evidence/negative_controls.json"
+    },
+    {
+      "target": "Ethereum Arbius L1 contracts",
+      "chain": "Ethereum",
+      "address": "0x8afe... / 0x5080... / 0x1c0a...",
+      "tvl_or_liquidity": "no V2 engine",
+      "estimated_extractable_usd": 0,
+      "status": "no same bug",
+      "evidence": "research wave_52 recon"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "all",
+      "address": "pocs/INDEX.csv (416) + reports EX-01..EX-389",
+      "tvl_or_liquidity": "only EX-390 references Arbius/AIUS; no existing EX-390 report",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; distinct from EX-400/401 and EX-371/150",
+      "evidence": "pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Maturity: 3-day validator unlock (exitValidatorMinUnlockTime=259200s) locks 800 AIUS principal (~$57) after 1h claim delay; unlock maturity 2027-01-02T07:15:39Z from pin 2026-12-30T05:33:39Z; solve chunks need ~30 min rate-limit spacing then 3601s claim delay.",
+    "Thin exit pool and reward decay: Uniswap V3 AIUS/WETH 1% pool holds 32,375 AIUS/2.493 WETH; diffMul cliff at pseudoSupply 336,532 AIUS limits useful batch to ~1700 tasks (N>2500 negative after gas); gas price >2x erodes net materially; admin owner 0x1298... can pause/upgrade."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: upgradeable engine proxy can be paused/upgraded by owner 0x1298... to patch bug/accounting; diffMul/model params change",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight enforces proxy/impl codehash, paused=false, version=6, model1 fee/rate, empty masterContesters; execute promptly; abort on mismatch; principal 800 AIUS recoverable only if engine not malicious"
+    },
+    {
+      "risk": "Smart contract: master contester elected/added, making contestation possible during 3600s window; totalHeld accounting underflow blocks validator staked-reward withdrawal",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Abort if getMasterContesters non-empty; do not count 8.43 AIUS/task staked reward as cash (counted $0); claim as soon as delay passes"
+    },
+    {
+      "risk": "Market: AIUS price falls / thin Uniswap V3 1% pool ($6.0k TVL, $6.6 daily volume) causes exit slippage beyond quote",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live QuoterV2 quote at execution; nonzero MIN_WETH_OUT; sell 1902 AIUS (~5.9% pool); optional split; accept 3-day price exposure on position"
+    },
+    {
+      "risk": "Execution: gas price spike (3x gas ~+$55), RPC failure, partial chunk failure, wrong key/chain, nonce/order",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight chain id 42161 and head freshness; env-only key; chunked resume via CHUNK_START/CHUNK_END; stop if gas >2x; temporary build dirs outside report"
+    },
+    {
+      "risk": "MEV/front-run: sequencer ordering, copycat dilution of future emission share, sandwich final AIUS->WETH sale",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Arbitrum has no public mempool; helper-bound task IDs prevent reward theft; nonzero MIN_WETH_OUT; optional PRIVATE_RPC_URL; split sell"
+    },
+    {
+      "risk": "Bridge: Across/Relay contract or relayer failure/delay/quote degradation",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small $85 capital; live quotes; fallback relay, canonical Arbitrum bridge (7-day) or CEX; split only if needed"
+    },
+    {
+      "risk": "Regulatory/legal: emission-farm/token characterization, tax reporting, CEX KYC on fallback",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody permissionless contract calls; no CEX required; small size; user handles local reporting"
+    },
+    {
+      "risk": "Counterparty/admin: owner/treasury/veStaking changes; first claim moves 7,793 veRewards to VeStaking",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor engine/veStaking state; exploit uses only permissionless paths; existing veRewards transfer does not change pseudoSupply or attacker reward math"
+    },
+    {
+      "risk": "Token behavior: AIUS standard 18-decimal ERC20, no fee/rebase observed; Uniswap pool 1% fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verify codehash/totalSupply and exact QuoterV2 output; MIN_WETH_OUT"
+    },
+    {
+      "risk": "Worst-case loss: ~$84.99 all-in (805.95 AIUS $57.25 + task gas $27.70 + fixed/bridge $0.04) if admin pauses/upgrades after stake; if only rewards fail and principal unlocks, loss ~$28 gas + $3-4 spread \u2248 $32",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Bounded batch, preflight checks, immediate claims, no reliance on staked validator rewards; abort before submit on any state mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Farmer.s.sol",
+    "broadcast/script/Preflight.s.sol",
+    "broadcast/src/ArbiusFarmer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_plan.json",
+    "evidence/ForkProof.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/arb_state_pin_537958746.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/defillama_prices.json",
+    "evidence/dexscreener_aius.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/flashloan_proof.json",
+    "evidence/fork_arbius_fresh.log",
+    "evidence/negative_controls.json",
+    "evidence/quote_curve_pin_537946658.json",
+    "evidence/siblings_dupes.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "ex_id": "EX-199",
+  "protocol": "zkFox",
+  "chain": "zkSync Era (chain id 324)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73512966,
+  "state_checked_at": "2026-12-24T19:59:38Z",
+  "min_capital_usd": 0.0069,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 unnecessary: required principal 0 MUTE (withdrawToken sweeps market's own MUTE); only gas 99,898 gas \u00d7 45,250,000 wei = 0.0000045204 ETH ($0.00691 actual; gas-limit bound 376,922 gas = $0.02608); no lender/asset/fee involved",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.1823,
+  "max_profit_usd": 0.1823,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical zkSync Era bridge: L1 diamond proxy 0x32400084C286CF3E17e7B677ea9583e60a000324 + L1 shared bridge 0x8829ad80e425c646dab305381ff105169feece56 -> L2 shared bridge 0x0000000000000000000000000000000000010003; bridge ETH (native gas token, no swap), ~15 min, L1 gas only/no protocol fee; live Across quote 0.01 ETH -> 0.009985591355472661 ETH, fee 0.000014408644527339 ETH (~$0.022), 2 s, minDeposit 0.000325262486826869 ETH (~$0.50); 0.0002 ETH returns HTTP 400 Sent amount is too low relative to fees; fallback Relay (1->324 simulation failed for dummy recipient), CEX withdrawal (KYC/minimum), direct wallet",
+  "bridge_route_chain_to_eth": "Canonical zkSync Era withdrawal via L2 shared bridge 0x0000000000000000000000000000000000010003 -> L1 diamond proxy 0x32400084C286CF3E17e7B677ea9583e60a000324: >=24 h execution delay (ZIP-17 Oct 2026) + L2 fee + L1 claim gas; Across 0.0002 ETH 324->1 returns HTTP 400 Sent amount is too low relative to fees (minDeposit 0.000325262486826869 ETH ~$0.50), 0.01 ETH -> 0.009966403474098734 ETH fee 0.000033596525901266 ETH (~$0.051) 6 s; $0.182 profit cannot be repatriated economically; fallback Relay/CEX/hold ETH on zkSync",
+  "private_mempool": "zkSync Era is single-sequencer only with no public mempool/txpool RPC (no Flashbots Protect/MEV Blocker support); submit both txs back-to-back directly to official sequencer RPC https://mainnet.era.zksync.io or direct/private RPC; risk: another EOA can re-call _becomeImplementation and overwrite owner between tx1 and tx2 (hook requires msg.sender==tx.origin so contract batching fails); monitor owner and send tx2 immediately; L1 priority queue via diamond proxy fallback slow/expensive",
+  "siblings": [
+    "Comptroller 0xc3D157Ee5D602E9CEAF6eA4c15C9b52B313A1364 lists 8 live markets at pin 73512966; 4 affected with ProxySmartWallet impl 0x1836aDe5747a4E7a556Ca60F893A58F176a38E87: zfcMUTE 0xc97299abcbe1e40A75aCd42Bc4e80C0Cbcc95A23 holds 2,526,190,003,222,138,128,024 raw MUTE (~$0.18919 gross exit), zfcWETH 0x31e7a8961d0a403CdD451bf756Aa399F8694Dc0E holds 2 wei WETH, zfcUSDC 0x528d7Be22A51695973EDb29a7829D438Abd4737a holds 0, zfcUSDT 0x1255d58D2eCf8fAa41f15b4ec5299f2DEc25CFb1 holds 3 raw USDT (~$0.000003); total dust $0.000003",
+    "Healthy markets not affected: zfcVC 0x752E28ae434A30121b77F311E74f37abD875f42d impl 0x28581e... holds 14,825.473463396003 VC (~$9.6); zfcOT 0x8B60Cf9Da8f65363D63E6D12abe7DE041aA15701 impl 0x9124Ae... holds 7,862.773084969291 OT (~$6.3); no unprivileged path demonstrated",
+    "Old zero markets: 0x6c22724c80e61790342f3b7101b722da5cd7ed93 (zfcUSDC impl 0x104acb...) and 0x45322b0a9f4dbdb27cebac08c6e279017bf663e2 (zfcMUTE impl 0x2a4ce6...) hold 0 underlying/0 supply",
+    "4 recovery strategy proxies 0x49c15e1E4727A262Ed27c4dD0C2171e5311Af12A, 0x5D5EE24cE46A1d16c5155bFEe19AA6D5B122df05, 0x509a8317006166BF47cA2e9bBe0cDD3307aB2f77, 0x7B04A2e0DBF01cCdaF1d3268Cb90585c46366511: live ETH=0 and WETH/USDC/MUTE/VC/OT=0 at pin",
+    "Single-chain protocol: addresses/zkfox.json 144 deployments all chains_claimed/chains_covered ['zkSync Era']; no cross-chain sibling found",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-199 for zkFox/ProxySmartWallet; no prior EX-01..EX-198 report overlaps"
+  ],
+  "blockers": [
+    "Decisive: expected net now $0.1823 (gross exact MuteSwitch MUTE/WETH getAmountOut 123,721,277,247,981 wei = $0.18919 at ETH $1529.20; gas 99,898 gas \u00d7 45,250,000 wei = 0.0000045204 ETH = $0.00691; gas-limit-bound fee $0.02608 -> net $0.1631) is ~27x below the $5 minimum-profit threshold",
+    "One-shot non-loopable: after takeover+withdrawToken market MUTE = 0 and other affected markets hold only $0.000003 dust; no repeat; no lock/maturity",
+    "Dossier gas undercounted slightly: live trace 49,492 + 50,406 = 99,898 gas ($0.0069 actual / $0.0261 limit) vs dossier ~80k (~$0.0055); still dust; dossier MUTE price $0.00007329 -> $0.18514 vs live exact $0.18919",
+    "Front-run window between tx1 and tx2 because _becomeImplementation overwrites owner and requires direct EOA (msg.sender==tx.origin); zkSync sequencer-only no public mempool but no atomic bundle; worst-case loss gas only $0.007",
+    "ETH treasury repatriation uneconomic: Across minDeposit 0.000325 ETH (~$0.50) and 0.0002 ETH quote fails Sent amount is too low relative to fees; canonical withdrawal >=24 h + L1 claim gas > profit; target-chain net only $0.182",
+    "Flashloan unnecessary (principal 0 MUTE; all-in min capital gas $0.0069) \u2014 no capital gate, only economics fail"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin upgrades affected market or implementation/state changes before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks implementation=0x1836..., codehash, owner and MUTE balance; abort on change"
+    },
+    {
+      "risk": "Smart contract: takeover/withdrawToken reverts or MUTE balance already swept",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight debug_traceCall takeover + state-override withdrawal + control revert; abort if balance 0"
+    },
+    {
+      "risk": "MEV/front-run: copycat re-calls _becomeImplementation between tx1 and tx2 and steals MUTE",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Direct sequencer RPC, back-to-back txs same EOA, monitor owner, adequate fee; worst-case loss gas only ~$0.007"
+    },
+    {
+      "risk": "Execution: tx1 lands, tx2 fails/dropped/nonce issue",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Same EOA nonce management and immediate tx2 retry while owner; abort if another owner appears"
+    },
+    {
+      "risk": "Market: MUTE price/liquidity falls before exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact live getAmountOut verified; trade is 0.026% of pool reserves; exit immediately"
+    },
+    {
+      "risk": "Execution/gas: zkSync gas price or L1 pubdata spike",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Gas-limit bound $0.026 still below gross; abort if gasPrice >0.1 gwei"
+    },
+    {
+      "risk": "Bridge/repatriation: fixed min deposit/fee and >=24 h canonical withdrawal exceed $0.18 profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge profit; execute from existing zkSync gas balance and keep proceeds on zkSync"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized state-changing exploit classification/jurisdiction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Small unauthorized withdrawal; legal review before action; no public promotion; own key only"
+    },
+    {
+      "risk": "Counterparty/admin: deployer EOA can upgrade/sweep first",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute promptly if at all; preflight; accept one-shot"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/preflight.py",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridges_raw.json",
+    "evidence/calculations.json",
+    "evidence/collect_bridges.py",
+    "evidence/collect_economics.py",
+    "evidence/collect_live.py",
+    "evidence/dryrun.log",
+    "evidence/economics_raw.json",
+    "evidence/live_state_pinned.json",
+    "evidence/siblings_extra.json",
+    "verdict.json"
+  ]
+}

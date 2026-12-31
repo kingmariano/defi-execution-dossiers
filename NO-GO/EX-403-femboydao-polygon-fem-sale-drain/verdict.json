@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-403",
+  "protocol": "FemboyDAO",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99933180,
+  "state_checked_at": "2026-12-30T05:14:32Z",
+  "min_capital_usd": 0.0211,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 impossible atomic: exploit requires proposal snapshot + 19,636-block voting (~8.18h at measured 1.5s/block) + 172,800s timelock (~48h) = ~202,255.5s (2.3409d); the 0.051-1.21 POL deposit stays locked in FemErecter until claimETH, so no same-block repayment. Non-atomic capital is dust 0.3929 POL ($0.0211) << $500. Live Polygon lenders verified: Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD premium 5 bps; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 878,089.636140722958495692 WPOL; liquidity exists but cannot be repaid atomically.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 2.34,
+  "maturity_date": "2027-01-01T13:40:55Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay (api.relay.link/quote live 2026-12-30): 0.001 ETH ($1.54164) -> 27.933289224263428247 POL, totalImpact -$0.033953, ~1s; 0.01 ETH -> 284.367790625380786132 POL, impact -$0.064207. Native POL is Polygon gas token. Fallbacks: Polygon PoS canonical bridge (7-day exit) or CEX (Binance/OKX) POL withdrawal; bridge min 0.001 ETH $1.54 mostly recoverable as POL but fixed fee > dust profit.",
+  "bridge_route_chain_to_eth": "Relay 1 POL -> 0.000017005306647393 ETH, totalImpact -$0.027687 (-51.32% fixed fee), ~5s. Roundtrip bridge fees >= $0.06164 > gross $0.06452; with gas $0.01838 all-in net ~-$0.0155. Fallback: QuickSwap V2 WPOL/USDC.e pair 0xcd353f79d9fade311fc3119b841e1f456b54e858 (live 630,661.0795 WPOL / 33,910.0246 USDC.e) then Relay USDC->ETH or CEX; fixed fees dominate dust.",
+  "private_mempool": "Polygon PoS has a public Bor mempool. Use bloXroute Cloud API polygon_private_tx at https://api.blxrbdn.com (Authorization from env; paid/dedicated) or private/validator RPC; https://polygon.rpc.blxrbdn.com Protect endpoint failed DNS when tested. Mitigation: batched stage calls and deposit 1.21 POL (>1.2 existing FEM) to prevent a holder/copycat outvoting; payout recipient is fixed to your address in your proposal. Copycat can replicate permissionless calls but gross is $0.0645 dust.",
+  "siblings": [
+    "FemErecter Polygon 0x0e71c6F851C03d0a920097c66d704F6cAC0AAe66: 1.2 POL = $0.0645 gross; fresh fork at 99933180 drains 1.2 POL (956,726 call gas); net after gas $0.04614 pre-bridge; all-in negative after bridge; maturity 2.34d",
+    "FEM Polygon 0x0f539d2d606a88895020De69E6CE32669f7Adcb2: 1.2 FEM supply, holders 1.0/0.2 FEM; QuickSwap V2, Sushi V2, Uniswap V3 fee tiers 100/500/3000/10000 all getPair/getPool=0; realizable $0; holders delegates=0/getVotes=0",
+    "ScuffedFemboysTEST Polygon 0x4d43d56fF8733B20B053CF2F42DF3bc7cB1657Eb: 0.04 POL ($0.00215); withdrawETH fixed to saleReceiver (dossier fork); not extractable",
+    "FemErecter Ethereum 0x914a4bC879567fEcde2dC81F495a5d8d68187671: codehash unchanged 0x9793...29d8, balance 0, state 3 SUCCESS, ethClaimed true, all 5 Polygon setter selectors revert; not vulnerable",
+    "Timelock Ethereum 0xf78A448E464a1fEB693D76c9211D2d03ae488206: 0.00000987908546 ETH ($0.0152), EXECUTOR_ROLE(0)=false, minDelay 172800; role-gated dust",
+    "Timelock Polygon 0xd61393A01B1327047dde3027DcEa0B33599d81Dd: 0 POL; only executes queued proposals; no standalone value",
+    "Overlap: pocs/INDEX.csv 416 rows has only EX-403 for FemboyDAO/FemErecter; no prior EX report matches; no overlap with EX-400/401 (EX-51 Keys) or EX-371/EX-150"
+  ],
+  "blockers": [
+    "Gross extractable is only 1.2 POL = 1.2 x $0.053769 (QuickSwap WPOL/USDC.e live at block 99933180) = $0.06452, about 77x below the $5 GO threshold; single one-shot treasury, no loop/time accrual.",
+    "Fresh fork at Polygon block 99933180 proves the unauthenticated setters -> deposit -> activate -> 4% quorum proposal -> 172800s timelock -> claimETH drain works (net 1.2 POL before gas, 956,726 measured call gas); net after gas 1.2 - 0.3418885 POL = 0.8581115 POL = $0.04614 pre-bridge.",
+    "All-in ETH-treasury economics are negative: live Relay ETH->Polygon 0.001 ETH quote impact $0.033953 and Polygon->ETH 1 POL quote impact $0.027687 total $0.06164 roundtrip bridge fees; with $0.01838 gas costs exceed $0.06452 gross, all-in net ~-$0.01550.",
+    "Timing/lock: 19,636-block voting at measured 1.5s/block (380 blocks/570s) = 29,454s (8.18h) + 172,800s timelock = 202,255.5s = 2.3409 days; not executable now; maturity 2027-01-01T13:40:55Z at T0 2026-12-30T05:30:00Z (dossier's 2s/block 10.9h was wrong).",
+    "Minted FEM has no exit: QuickSwap V2, Sushi V2 and all Uniswap V3 fee tier FEM pairs are zero at pin; FEM realizable $0. Existing FEM holders delegates=0/getVotes=0 but could delegate in the snapshot block and vote Against with 1.0 FEM, defeating a 0.051 FEM For vote unless deposit is raised to >1.2 POL (1.21 POL deposit; still dust, returned in payout).",
+    "Other family balances are dust/non-extractable: ScuffedFemboysTEST 0.04 POL fixed saleReceiver; mainnet FemErecter 0 ETH immutable SUCCESS/claimed with setters reverting and executor closed; mainnet Timelock 0.000009879 ETH role-gated; Polygon Timelock 0 POL."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (hidden guard/revert)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh fork at 99933180 reproduces full path; codehash/size/balance/state preflight; abort on mismatch"
+    },
+    {
+      "risk": "Market (POL price/exit depth)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live QuickSwap reserves read; POL $0.053769; even 10x POL price still <$1 gross; verdict blocks on dust"
+    },
+    {
+      "risk": "Execution (gas/RPC/nonce/key handling)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, env-only key, per-stage preflight, gas 276 gwei; stop on state mismatch"
+    },
+    {
+      "risk": "MEV/front-running (copycat replicates; holder opposes)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private polygon_private_tx/private RPC; 1.21 POL deposit >1.2 FEM; beneficiary hard-coded in proposal"
+    },
+    {
+      "risk": "Bridge (fee/delay/failure)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live Relay quotes saved; fallback QuickSwap WPOL/USDC.e + CEX; fixed fees >=$0.0616 > gross so skip"
+    },
+    {
+      "risk": "Regulatory/legal (sanctions/governance terms)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain calls; no KYC gate; comply laws/ToS"
+    },
+    {
+      "risk": "Counterparty/admin (owner pause/cancel/upgrade)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No proxy/upgrade path; owner Timelock without pause; execute role open to zero; preflight state reads"
+    },
+    {
+      "risk": "Token behavior (FEM delegate checkpoint, quorum math)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Votes checkpoint next block; quorum 4% of final supply; deposit >=0.051, 1.21 whale-proof; stage checks enforced"
+    },
+    {
+      "risk": "Time lock / capital lock (2.34 days)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Dated calendar; deposit returned at claim; capital $0.021-$0.083 only; no leverage"
+    },
+    {
+      "risk": "Accounting false positive (ignoring bridge/gas, FEM value)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Corrected gross $0.0645; FEM DEX pairs all zero; bridge/gas subtracted; max all-in $0"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/FemboyDaoExploitDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fresh_fork.log",
+    "evidence/live_state_ethereum.json",
+    "evidence/live_state_polygon.json",
+    "evidence/negative_controls.json",
+    "evidence/raw_rpc_reads_ethereum.json",
+    "evidence/raw_rpc_reads_polygon.json",
+    "evidence/siblings_and_overlap.json",
+    "verdict.json"
+  ]
+}

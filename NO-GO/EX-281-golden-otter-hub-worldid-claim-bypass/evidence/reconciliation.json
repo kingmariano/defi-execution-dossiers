@@ -1,0 +1,54 @@
+{
+ "dossier_pin_block": 39547155,
+ "fresh_pin_block": 39629520,
+ "differences": [
+  {
+   "claim": "Timestamp / day",
+   "dossier": "timestamp 1798429949; day 20815",
+   "live": "timestamp 1798594679; day 20817",
+   "reconcile": "~1.9 days elapsed; dailyMinted/lastMintDay still stale 15e18/20808, so first claim resets to day 20817"
+  },
+  {
+   "claim": "BOTR/WLD pair reserves",
+   "dossier": "14,531,513.78 BOTR vs 111.9118 WLD; price ~$0.00000188 at WLD $0.2435",
+   "live": "14,517,761.7356 BOTR vs 112.0184 WLD; WLD $0.2386 => BOTR $1.8410e-6 (Dexscreener $1.85e-6)",
+   "reconcile": "minor market move; economics still ~164x gas-negative"
+  },
+  {
+   "claim": "Claim gas",
+   "dossier": "133,763 gas first / 129,897 warm; gas ~$0.00032 at 1.5M wei ETH ~$1575",
+   "live": "fresh fork 136,449 gas first new-day claim / 130,079 fresh user; ETH $1542.79, gas $0.0003024 incl 905,227,438 wei L1 fee; first $0.0003172",
+   "reconcile": "within ~2%; using 130,079 best case; negative 164.3x"
+  },
+  {
+   "claim": "BOTR code size",
+   "dossier": "6,143 bytes",
+   "live": "6,144 bytes at pin (codehash 0x9e0283...ff06)",
+   "reconcile": "1-byte reporting difference; codehash live verified; behavior identical"
+  },
+  {
+   "claim": "BOTR totalSupply / daily state",
+   "dossier": "144,380,102,936,331,319,145,255,304; dailyMinted 15e18; lastMintDay 20808",
+   "live": "identical; BOTR paused=false; DAILY MINTER_ROLE=true; OTTER_ST true; GOTR_ST false",
+   "reconcile": "matches"
+  },
+  {
+   "claim": "Max daily value / pool drain",
+   "dossier": "20,000 BOTR/day=$0.0375/day; 111.9 WLD reserve; draining 50% needs ~725 days at cap",
+   "live": "20,000 BOTR/day=$0.03682/day at $1.841e-6; gas $6.048/day => net -$6.012/day; 167.5 days at cap required to sell enough BOTR for $5 gross (3.35M BOTR) with ~$1,013 gas; max selling one reserve 14.52M BOTR ~$13.34 (constant product), half-pool ~ remains days-level",
+   "reconcile": "dossier conclusion correct (NO-GO) but its pool-drain day count mixes 50% reserve vs $5 target; our exact constant-product curve confirms cumulative net never reaches +$5"
+  },
+  {
+   "claim": "WorldID verification behavior",
+   "dossier": "verifyProof reverts NonExistentRoot and is ignored; dummy proof mints",
+   "live": "fresh fork + eth_call: direct WorldID staticcall reverts 0xddae3b71 (NonExistentRoot); DAILY claim mints 1e18 BOTR with zero proof; second same-day user reverts 'Daily limit exceeded'; cap override reverts 'Contract daily limit reached'",
+   "reconcile": "confirms bug live"
+  },
+  {
+   "claim": "GOTR staking minter role",
+   "dossier": "revoked; claimRewards/unstake revert",
+   "live": "hasRole(MINTER_ROLE,GOTR_ST)=false; DAILY/OTTER_ST true",
+   "reconcile": "matches"
+  }
+ ]
+}

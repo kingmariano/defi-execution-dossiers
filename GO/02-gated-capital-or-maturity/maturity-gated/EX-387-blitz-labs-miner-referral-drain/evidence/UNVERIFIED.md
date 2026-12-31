@@ -1,0 +1,8 @@
+# EX-387 UNVERIFIED / caveats (pinned BSC block 142,306,078, 2026-12-30T04:45:33Z)
+
+- **When/why `COMPOUND_FOR_NO_TAX_WITHDRAWAL` became 2:** live storage slot 19 and getter return `2`; verified BscScan source initializes 11. It was changed (or storage differs) before our pin; an Etherscan V2 BscScan txlist query for owner `0x3E3f…dd46` returned no records in our check, so the exact owner setter tx is **UNVERIFIED**. Live value is decisive and used in all math; broadcast preflight aborts if it is not 2.
+- **Future ETH L1 source gas:** Relay quote `fees.gas` varied from 0.0000174 ETH to 0.0000874 ETH across live quotes as Ethereum basefee moved (0.54–2.7 gwei maxFee). Our ledger conservatively uses the 0.004 ETH quote maxFee `0.000087447 ETH`; day25 margin is $0.13 so a higher source gas could push day25 below $5 — day27 net $6.33 is the recommended maturity.
+- **Future Relay quote/liveness:** live quotes saved; execution-time spread/fill may differ; fallbacks CEX/Stargate/Pancake documented. CEX fees/minimums are **UNVERIFIED** (API auth/terms not checked).
+- **Owner/competition actions during 25-day wait:** owner EOA can change params/threshold/ownership; other users/copycats can call Buy/Sell and drain the finite BUSD pool. Monitored by preflight/each op; cannot be verified in advance.
+- **Historical owner action / exact past transactions:** `totalDeposits=1414`, `totalWithdrawn=543499464475232415630383`, pool/timer balances match dossier pin; no activity since 2022 inferred. Historical transaction traces not re-fetched.
+- **Legal/regulatory:** exploit of an insolvent Ponzi-style miner; legal characterization/jurisdiction **UNVERIFIED**; legal review required before broadcast.

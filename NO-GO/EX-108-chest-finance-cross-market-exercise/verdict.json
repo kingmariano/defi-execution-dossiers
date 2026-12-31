@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-108",
+ "protocol": "Chest Finance",
+ "chain": "solana",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 485521275,
+ "state_checked_at": "2026-12-24T19:54:09Z",
+ "min_capital_usd": 0.12,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (FRgVZW resolved-chest contract token has 2 wallet holders and no DEX/lending market; Jupiter TOKEN_NOT_TRADABLE)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "Ethereum L1 -> Solana via deBridge DLN (0.001 ETH flat + 0.04%, native SOL, <30s) or Mayan Swift (~1min) / Wormhole Portal (0% protocol, 5-20min, wrapped then swap); fund ~0.0021 SOL for ATA rent/tx fees; fallback CEX withdrawal (KYC).",
+ "bridge_route_chain_to_eth": "Solana -> Ethereum via deBridge DLN (0.015 SOL flat + 0.04%), Mayan Swift, Wormhole Portal, or Circle CCTP for USDC; exit soETH on Jupiter (full-vault quote $379.43 USDC) then bridge USDC; FIDA aggregator liquidity ~$0.10/NO_ROUTES at size; CASH has no route; fallback CEX deposit.",
+ "private_mempool": "Solana has no private mempool; transactions go to the leader via direct/stake-weighted RPC or Jito bundle (tip). Single atomic instruction means failure reverts all state; no public mempool front-run vector.",
+ "siblings": [
+  "Chest Finance program E9vP6o8Cn77GZqnbhQjagXjFChda9f4KtDsa9TrsB37t is a single Solana deployment (no other chain).",
+  "Market5 CASH vault 5Q4h5MiwaXdqzzKGTJVtwUhKM5bKAEHqCyqvbaLb3m1M: 387,211,457,155 raw CASH, verified exit $0 (no DexScreener pair; Jupiter TOKEN_NOT_TRADABLE).",
+  "Market6 FIDA vault Jz2wQCLRS83rh28zckkJ5xNEynP8R9mUmpiurVimFzw: 2,316,543,787 raw FIDA, Jupiter ~$0.10 for 10 FIDA then NO_ROUTES; direct Raydium theoretical ~$24.55 UNVERIFIED.",
+  "Market2 soETH vault DWstpcgQ1MzUDms9oBE2Re5NW9mMVaWgZgM9mohoWqQY: 3,269,250 raw soETH, Jupiter full-vault quote 379,425,118 raw USDC ($379.425118).",
+  "Market3 soBTC vault 6C2Je5YqUzymSQx5zjatSnbcxhZAf8i4vmpgDoF2Fwgx: 6,426,961 raw soBTC, mark ~$492 but Jupiter NO_ROUTES; exit UNVERIFIED.",
+  "Market1 mSOL vault HMxCCyETQGQcjZBh3nbDsWXwGQnUgUjpi2uVt3iWsvyb: 0; Market4 USDC vault 46WZrsJ2ofrhQieRmxDyKN1h9uc9BFUTScpmD2NekMPQ: 0.",
+  "Extra USDC A5d3GSm8KpoGB7RTKMR1W2VakB3mwCdv7EgBvQwRuLX 3.680405 USDC: rejected InvalidChestMarket (not a market vault).",
+  "Overlap: only EX-108 in pocs/INDEX.csv; no EX-01..EX-83 execution report covers Chest Finance."
+ ],
+ "blockers": [
+  "Gate not manufacturable: resolved-chest contract tokens FRgVZW (supply 4,157,890,223,917) are held only by two external wallets: 9g4Wk1wBvjJDQnPZRKZ85XavRqLLJ6D1HYdFLMxpq987 owner 2HCaf (3,644,440,223,917) and DynNoi6HjeTQ3GR1prZ1ksRxfWCpx3f7mJmPk8ZETJNV owner 7b48D8 (513,450,000,000); no DEX or lending market (Jupiter TOKEN_NOT_TRADABLE, DexScreener pairs null).",
+  "Permissionless mint path exhausted at fresh slot 485,521,275: both Funding-state chests EXJErLXw1DxzcLKf11m98CfK3GB8UBgcsG2qaWB67smy (market1, minted 952,143,127,053) and 4W1AYNnc3w6uuA74Q2uAfXsMigg2SQMRSkZMxUnUTZ2i (market4, minted 51,187,641,683) revert ExceededMaxContracts (custom 308) to fund_chest; tiny amount reverts InvalidArgument (price 0); activateChest requires manager 3Sr6Qg9rwKEVYdt7shYTHF9dsgSWSbrPf4iHJBkkLJXn.",
+  "Owner/mint checks confirmed live: exercise_chest with token account owned by another wallet reverts Token error 4 owner mismatch; mismatched contractMint 79BUf27v6z5YZp1QTbPEq7nqp3EXfeFGqTPbghRRnvTy reverts custom 321 InvalidMint.",
+  "Dossier economics wrong: CASH vault 387,211.457155 CASH has no exit (realizable $0, not ~$842.9); soETH is liquid ($379.425118 full-vault quote, not ~$0); FIDA aggregator exit ~$0.10/max 10 FIDA; soBTC route UNVERIFIED; conditional verified exit ~$379 versus claimed $867, and realizable now $0."
+ ],
+ "risks": [
+  {
+   "risk": "Gate: FRgVZW tokens held only by two external wallets; no DEX/lending market; both Funding chests full (ExceededMaxContracts)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Treat as decisive NO-GO; preflight aborts without wallet-owned FRgVZW; do not buy OTC untitled tokens"
+  },
+  {
+   "risk": "Smart contract / upgrade: program upgrade authority HrKUX can patch or pause; state/chest could change",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight checks ELF sha256 c0c876..., state/markets owners, chest state=4, mint and live vault balance"
+  },
+  {
+   "risk": "Market exit: CASH has no DEX route; FIDA liquidity only ~$3.3k and no Jupiter route >=100 FIDA; soBTC no aggregator route",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not count CASH/soBTC; use live Jupiter quote for soETH ($379.43); verify exit before any action"
+  },
+  {
+   "risk": "Counterparty/admin: State.manager 3Sr6Q... controls chest creation/activation; extra USDC not reachable",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No manager role assumed; do not attempt manager-gated init/define/activate; verify vault is in Markets"
+  },
+  {
+   "risk": "Execution/RPC: Solana congestion, 429 rate limits, transaction landing",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Single atomic tx; direct stake-weighted RPC or Jito bundle; retry with fresh blockhash"
+  },
+  {
+   "risk": "MEV/front-running: another FRgVZW holder could race to the same vault",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Atomic tx; Jito bundle optional; only two holders can copy and no fresh actor can acquire tokens"
+  },
+  {
+   "risk": "Bridge: deBridge/Mayan/Wormhole/CCTP failure or delay; Solana <-> Ethereum funding round-trip fee",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Small size; multiple routes including CCTP for USDC; CEX fallback; only move funds after confirmed exit"
+  },
+  {
+   "risk": "Regulatory/legal: OFAC/KYC or delisting of legacy Sollet assets; exploit liability",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Non-custodial DEX only; sanctions screening; legal review; avoid CEX if restricted"
+  },
+  {
+   "risk": "Token behavior: FRgVZW 0-decimal legacy SPL token with only two holders and no liquidity; state could be drained by holders",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No token acquisition; monitor holders/vaults; NO-GO until a permissionless path and liquid exit exist"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/exploit_chest.py",
+  "broadcast/requirements.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/calculations.json",
+  "evidence/chest_fund_sim.py",
+  "evidence/chest_live_read.py",
+  "evidence/chest_more_sim.py",
+  "evidence/chest_sim.py",
+  "evidence/external_prices.json",
+  "evidence/jupiter_quotes.json",
+  "evidence/live_chain_state.json",
+  "evidence/market_exit_quotes.json",
+  "evidence/market_exit_quotes_full.json",
+  "evidence/sim_full_and_negative.json",
+  "evidence/sim_fund_capacity.json",
+  "evidence/sim_fund_test.json",
+  "evidence/sim_mismatch_test.json",
+  "evidence/solana_block_and_historical.json",
+  "verdict.json"
+ ]
+}

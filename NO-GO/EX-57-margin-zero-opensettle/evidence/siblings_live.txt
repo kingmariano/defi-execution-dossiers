@@ -1,0 +1,25 @@
+EX-57 live sibling scan at pinned Sonic block 84437256 (rpc https://sonic-rpc.publicnode.com)
+PositionManager 0xC87520C85c56Eb83122ABA145912A5F7a7f927c5
+whitelistedHandlers:
+  0x6a5660a471AE692f4342e167F38697528159fbf5 (new) = true
+  0x268618a4b06263d66b1528eba672ffbbb482c6ad (oldA) = true
+  0xe7e225194e81729b27e8fa5c1ebd801d502c016b (oldB) = true
+whitelistedHandlersWithApp(keccak256(abi.encode(handler, market))):
+  new handler + 0x76D6253c915721F62DDaDB2491cD10dB1DACD652 = true
+  oldB handler + 0x73b9a459ca8de93a454710c3f1b09a78b9d1add2 = true
+  all other tested handler/market pairs (new+old markets; oldA/oldB + new/old markets) = false
+Markets (optionIds; GOGLZ balance; wS balance; settlers(OpenSettlement)):
+  0x76D6253c915721F62DDaDB2491cD10dB1DACD652 optionIds=3  GOGLZ=28572428571428576996 wS=66666666666666689997 settlers=true (ACTIVE, options 1/2/3)
+  0x73b9a459ca8de93a454710c3f1b09a78b9d1add2 optionIds=3  GOGLZ=0 wS=0 settlers=true (old active; options 1-3 liquidityToUse=0 per dossier/live check; no profit)
+  0x14a1ade4d689ed8c60eb1d35a0c34a546880ed31 optionIds=736 GOGLZ=0 wS=15 settlers=true (not whitelisted for known handlers; dust)
+  0x184a7f9e18086a2a79286e61be854c9e8e7a4204 optionIds=50  GOGLZ=0 wS=0 settlers=true (frozen)
+  0x2be4413949868f3211652068069c374a58c9c1a0 optionIds=15  GOGLZ=0 wS=1199999999999998427 settlers=true (frozen; 1.2 wS dust balance not settleable)
+  0x4b9b43aeae83e5a0d7bdcb081cf65e266e7af6f7 optionIds=1789 GOGLZ=0 wS=0 settlers=true (frozen)
+  0x9d548aac7ae8d9ea6336c25321fc6d916ff28f70 optionIds=470 GOGLZ=0 wS=0 settlers=true (frozen)
+  0xb834edf91ab44178362192cad7c4f165cd29cfb8 optionIds=355 GOGLZ=92 wS=17 settlers=true (frozen; wei dust)
+Target market options at block 84437256:
+  option 1: owner 0xf04B8A83E02e7d7ed169ab4f541cD603a1C67EfE; call expiry 1749715200; range 7300-7400; liq 3957199725850273297705; openSettle profit=0 (totalAssetRelocked=28.571428571428576997 GOGLZ)
+  option 2: owner 0x0792fF093cb67e93fd6d894EA847207cBB04e28b; call expiry 1749801600; range 7900-8000; liq 134408839575545527; openSettle profit=0 (totalAssetRelocked=0.001 GOGLZ)
+  option 3: owner 0x1349865F3f1F4caA7B77778E9bc9d30D9E4F1f71; put expiry 1750406400; range 8300-8400; liq 20242720515177556895393; openSettle profit=245706481782616840725 wei GOGLZ
+Other chains: DefiLlama protocol margin-zero chains=["Sonic"] only; no sibling deployment on other chains.
+Duplicate check: grep over extractables/ and execution-campaign/reports finds only EX-57 itself.

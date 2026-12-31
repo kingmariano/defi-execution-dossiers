@@ -1,0 +1,26 @@
+{
+  "xDXD_primary_market": {
+    "pair": "0xC0089390a8969330600bD9545897Dc8eb490Ef88",
+    "token0": "0xb90D6bec20993Be5d72A5ab353343f7a0281f158",
+    "token1": "0xe91D153E0b41518A2Ce8Dd3D7944Fa863463a97d",
+    "reserves_pin": {
+      "xDXD_wei": 413125503139819717,
+      "WXDAI_wei": 221741649741041957
+    },
+    "spot_WXDAI_per_xDXD": 0.536741614971165,
+    "acquire_min_lock_quote_wei": 46155665326619848,
+    "sellback_recovered_wei": 45926551260844574,
+    "note": "Only observable liquid DXswap pair for xDXD at pin; thin reserves 0.4131 xDXD / 221.74 WXDAI. xDAI itself is native gas/quote asset so drained xDAI requires no swap; only xDXD acquisition and optional post-lock sellback touch this pair."
+  },
+  "native_xDAI_repatriation": {
+    "route": "Relay bridge Gnosis->Ethereum WXDAI->ETH",
+    "quote_in_WXDAI": 2.049756185934225,
+    "out_ETH": 0.00127852645299817,
+    "out_usd": 2.0086028086467764,
+    "note": "Wrap native xDAI to WXDAI (WXDAI.deposit) then submit Relay quote; relay fee + impact ~2.76% on 2.05 xDAI. Fallback xDai Bridge to Ethereum USDS/DAI ~30min or CEX."
+  },
+  "xDXD_unrealizable_if_no_sellback": {
+    "locked_wei": 71000000000000001,
+    "note": "xDXd remains locked in TokenVault 14,400s; after block.timestamp > lockTimestamp attacker can withdrawTokens and sell back for ~0.0459265513 WXDAI; not counted in immediate net."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "ex_id": "EX-426",
+  "protocol": "MidasDAO",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104491238,
+  "state_checked_at": "2026-12-31T00:22:27Z",
+  "min_capital_usd": 0.224,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary \u2014 capital is dust (0.0001 WAVAX seed $0.00056 buys 251.147 CROWN; min stake dust ~$2.2e-9); Aave V3 Avalanche Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD has no CROWN reserve (aToken=0); Trader Joe CROWN/MIM pair flash swap exists at 0.3% but gas $0.184-$0.223 exceeds total exit $0.0991",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "none (single atomic tx; no lock; negative net at current state)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Avalanche: Avalanche Bridge (Core app.core.app, ETH->native AVAX, minutes to 10-20 min, fee ~0.1%+gas, practical min ~$1-5) or Stargate v2/LayerZero (ETH/USDC -> AVAX/USDC, seconds-minutes, ~0.06-0.1%+gas); fallback CEX AVAX withdrawal. Live quote UNVERIFIED (Relay API unauth, Li.Fi rate-limited); Relay Ethereum deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31. Fixed bridge cost exceeds $0.099 exit and $0 profit.",
+  "bridge_route_chain_to_eth": "Avalanche->ETH: CROWN->MIM (CROWN/MIM pair 0x089a... only 6.635 MIM)->WAVAX (WAVAX/MIM pair)->USDC (WAVAX/USDC pair)->Avalanche Bridge/Stargate USDC->Ethereum; fallback native AVAX via Avalanche Bridge or CEX. Fee ~$0.10-$2 > $0.099 total exit; net repatriated value today $0; live quote UNVERIFIED.",
+  "private_mempool": "Avalanche C-Chain has no canonical Flashbots/MEV Blocker/Titan relay; txs gossip to validators. Mitigation: single atomic contract-creation tx (MidasAttack) submitted via trusted/direct Avalanche RPC (api.avax.network or own node); bloXroute BDN private tx is third-party and UNVERIFIED on C-Chain. Copycat of pending constructor calldata has no profit at negative-value state.",
+  "siblings": [
+    {
+      "target": "E3/DC clone (target 0xe752ed6e6e7aab8df272804c6edc242056dfb5e1 / 0xe4631790249be4db1ae8905b4144c85d80ba56e2)",
+      "chain": "Avalanche",
+      "liquidity_or_cap": "exit CROWN/MIM 6.635415 MIM ($0.0876) + CROWN/WAVAX 0.002046 WAVAX ($0.0115) = $0.0991; mint cap 1.006B CROWN via T2 excessReserves",
+      "estimated_extractable": "$0 net now (fork 2-rebase pre-gas $0.00059 vs gas $0.223)",
+      "status": "exploited block 104382153; residual captured by dust holder; no profitable path",
+      "evidence": "evidence/avax_snapshot.json; evidence/fork_tests.log; evidence/economics_calc.json"
+    },
+    {
+      "target": "E1/S2B/DB sibling clone (0xbc06e1487e891cb5b4b7a68239ffeb18f817eb9b / 0x0a35243a31d16ed324c73ccdfe9699c98681e702 / 0xfbe24de96e84c0a2a54df1d4af39a94eea2889c0)",
+      "chain": "Avalanche",
+      "liquidity_or_cap": "E1 holds 25,774.270448520 CROWN; S2B circulating 13,790.659214860 sCROWN; DB rate 5000, nextEpochTime 1,642,017,600",
+      "estimated_extractable": "$0 net now; same $0.0991 exit and must out-stake existing sCROWN",
+      "status": "same class live but uneconomic",
+      "evidence": "evidence/avax_snapshot.json"
+    },
+    {
+      "target": "Main staking/Distributor (0x9619bc1306b94130fbc70cf07e311e69949f07d4 / 0x309c4808fa9dc7e4e934e88d9a9d6784ecc7ce01)",
+      "chain": "Avalanche",
+      "liquidity_or_cap": "existing large sCROWN supply; T2 reward manager",
+      "estimated_extractable": "$0 (same CROWN exit)",
+      "status": "not profitable",
+      "evidence": "evidence/avax_snapshot.json"
+    },
+    {
+      "target": "AutoLiquify 0x6bf123c53ceb052e6f2b4dea1e44afd1b4b39668",
+      "chain": "Avalanche",
+      "liquidity_or_cap": "369,121.824154887 CROWN + 1 wei MIM",
+      "estimated_extractable": "$0 (refreshApprove unauth but 1 wei allowances; CROWN illiquid)",
+      "status": "latent bug non-extractable",
+      "evidence": "evidence/avax_snapshot.json"
+    },
+    {
+      "target": "CROWN-holding vault/helpers 0xc4487bf7... (1,877,064.57 CROWN), 0xf2ccf802... (33.49 CROWN)",
+      "chain": "Avalanche",
+      "liquidity_or_cap": "CROWN only; no verified unprivileged drain",
+      "estimated_extractable": "$0",
+      "status": "excluded",
+      "evidence": "addresses/midasdao.json role scan"
+    }
+  ],
+  "blockers": [
+    "Exit liquidity $0.0991 (CROWN/MIM 6.635415356927275205 MIM = $0.08756 + CROWN/WAVAX 0.0020459864531981 WAVAX = $0.01150) < minimum gas $0.184-$0.223; fork attacks at 2/5/20 rebases net -$0.222/-$0.318/-$0.795 after gas. Realizable net now = $0, far below $5.",
+    "Dossier 'executable_now' $0.592 was the historical block 104,382,153 exploit (tx 0xd602... status 0x1, gas 1,636,221) whose 55,948 CROWN sale drained CROWN/MIM from ~60 MIM to 6.635 MIM. Not repeatable at current state.",
+    "Residual 14,769.082148790 CROWN is NOT claimable by a fresh attacker: E3.stake calls rebase first, distributing it to existing 1-wei sCROWN circulating dust holder (E2 index jumps 402,670,019,637 -> 5,947,066,598,880,810,416,081,371 in fork); new 251 CROWN stake gets only ~1.67% share.",
+    "Unlimited CROWN mint (T2 excessReserves 1,006,291,530,644,453,171 raw ~1.006B CROWN) has no exit: DEX pools cap at $0.0991, T2 holds 0 WAVAX/MIM/USDC, and no other CROWN market/CEX exists (all 466 Canto-style Avalanche pairs scanned; Pangolin CROWN pairs zero).",
+    "No flashloan can fix economics: CROWN unlisted on Aave V3 Avalanche; pair flash swap 0.3% and gas already exceed exit; bridge fixed fee > exit. Dossier MIM price ~$0.015 vs live $0.0131954 and AVAX $5.4994 vs $5.62295."
+  ],
+  "risks": [
+    {
+      "risk": "Market/exit liquidity: only $0.0991 total pools, 30% CROWN sell fee, price impact",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Size capped by live reserves; fork tests show pre-gas <$0.01; do not execute"
+    },
+    {
+      "risk": "Economics: gas $0.184-$0.223 exceeds gross exit $0.0991",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No broadcast; preflight and run.sh guards; report negative net"
+    },
+    {
+      "risk": "Smart contract/state: E3 residual already claimed by dust holder on next rebase",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fork preflight asserts E2 circulating=1 and simulates current sequence; fresh attack only gets new mint"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Trusted/direct RPC, single atomic tx, gas ~$0.18-$0.22, reverts cleanly"
+    },
+    {
+      "risk": "MEV/front-running/copycat on public Avalanche mempool",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic contract-creation tx; direct/private RPC; no positive value to steal"
+    },
+    {
+      "risk": "Bridge/repatriation fixed fees and quote uncertainty",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No bridge needed; profit $0; live quote UNVERIFIED; bridge fee > exit"
+    },
+    {
+      "risk": "Token behavior: 30% sell fee, swapEnabled=false, fee sink AutoLiquify",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Exact fee accounting in fork; sell math uses pair balance delta"
+    },
+    {
+      "risk": "Admin/counterparty owner setFee/setBondTerms or T2 manager change",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless path verified at pin; no owner dependency for one tx; state checks in script"
+    },
+    {
+      "risk": "Regulatory/legal",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, no KYC; no bridge/CEX needed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/MidasAttack.s.sol",
+    "broadcast/src/MidasAttack.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/MidasPreflight.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/aave_check.json",
+    "evidence/avax_snapshot.json",
+    "evidence/bridge_routes.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/dossier_reconciliation.md",
+    "evidence/duplicate_overlap_check.md",
+    "evidence/economics_calc.json",
+    "evidence/exploit_tx_receipt_fresh.json",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/fork_tests.log",
+    "evidence/negative_controls.txt",
+    "evidence/pairs_snapshot.json",
+    "evidence/pin_block_raw.json",
+    "evidence/siblings.json",
+    "verdict.json"
+  ]
+}

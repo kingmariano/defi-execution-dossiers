@@ -1,0 +1,48 @@
+{
+ "dossier_claims": {
+  "pinned_block": 74512823,
+  "legacy_router": "0xc08Dd989c974e25185907A81394c8a4EE66b195C",
+  "router_WETH_wei": 76749516707846,
+  "attacker_net_WETH_wei": 75749516707846,
+  "eth_price_usd_used": 1548.73,
+  "gas_price_wei_used": 6000000,
+  "gas_used_claimed": 418394,
+  "net_usd_claimed": 0.113,
+  "verdict": "EXTRACTABLE \u2014 HIGH"
+ },
+ "fresh_observations": {
+  "pinned_block": 74760000,
+  "block_hash": "0x5a170295d82d73da37dc850d3723e64b1c031d1682838fb7c60e714a372999a0",
+  "timestamp_iso": "2026-12-24T19:59:35Z",
+  "legacy_router_WETH_wei": 76749516707846,
+  "legacy_router_USDC_raw": 0,
+  "comparators_WETH_wei": {
+   "0x365e2Efc202d4319B4E9c05706A29e3674A0FD87": 48639947465180,
+   "0xa0b5728E330Cc8bfcDCc8E2E1Da84679C758F5D3": 48639785940861
+  },
+  "eth_price_usd_live": 1533.35,
+  "gas_price_wei_observed": 6000000,
+  "codehash_unchanged": {
+   "74512823": "0x5d5217243b91099036f9f195b5e23694ff143f14aa790fff5702746d86045f06",
+   "74760000": "0x5d5217243b91099036f9f195b5e23694ff143f14aa790fff5702746d86045f06"
+  },
+  "fork_test": {
+   "swap_exact_in_gas": 180269,
+   "attacker_final_WETH_wei": 76749516707846,
+   "attacker_net_vs_input_wei": 75749516707846,
+   "router_WETH_after": 0,
+   "USDC_stranded_raw": 1531
+  },
+  "aave_flashloan_fork": {
+   "amount_wei": 1000000000000,
+   "premium_wei": 500000000,
+   "receiver_remaining_wei": 75749516207846,
+   "router_after": 0
+  }
+ },
+ "differences": [
+  "Live state matches dossier exactly on vulnerable balance (76,749,516,707,846 wei WETH, unchanged codehash 0x5d52...) and bug path at fresh block 74760000; no state drift in the exploit itself.",
+  "Dossier USDC stranded at router was 1537 raw at 74512823; fresh fork shows 1531 raw (reserve drift from V2 swap; negligible/stranded).",
+  "Dossier used ETH $1548.73 and gas 418,394; live Chainlink ETH/USD is $1533.35 and measured swapExactIn gas is 180,269 (plus ~90k for WETH deposit+approve+unwrap), so gas/net differ slightly; gross remains ~$0.116 and net all-in from ETH treasury ~$0.064, still far below the $5 GO floor."
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "preflight": {
+  "mci": 12301638,
+  "old_definition_nonce_2514004": true,
+  "old_rent_vulnerable": true,
+  "new_city_fixed_rent": true,
+  "new_governance_state_empty": true,
+  "new_city_randomness_aa": "R2OVZFLVPBY65CNRL4W6GKK34XGOOQJS",
+  "old_city_balance_base": 1089343063519,
+  "old_city_balance_city": 32148333333336,
+  "new_city_balance_city": 2750000000000,
+  "old_pool_city_raw": 506118063225,
+  "old_pool_base_bytes": 5506481913,
+  "new_pool_city_raw": 20562691568525,
+  "new_pool_base_bytes": 33293626017,
+  "new_pool_state_balances": {
+   "x": 20562691568525,
+   "xn": 20562691568525,
+   "y": 33144545037.8405,
+   "yn": 33144545037.8405
+  },
+  "old_plot_count": 1005,
+  "new_plot_count": 1007,
+  "new_city_plot_price": 1000000000000,
+  "gbyte_usd": 3.81709889604122,
+  "old_pool_city_shortfall_for_plot_raw": 868881936775,
+  "checks_ok": true
+ },
+ "plan": {
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "reason": "Legacy City rent bug is gated by ownership of an old plot (needs 1,375 CITY_OLD but live old CITY liquidity is only 506.118 in Oswap 6SLF + 0.00001 on Odex). Secondary path is live: new governance DDE372 has 0 state vars; buy 2 new City plots (2,750 CITY_NEW), vote randomness_aa=attacker AA, wait 3-day challenge, commit, allocate/build/leave to mint CITY_NEW, sell into Oswap pool holding 33.29 GBYTE.",
+  "maturity_days": 3,
+  "earliest_maturity_if_T0_now": "2027-01-02T04:45:01Z",
+  "maturity_timestamp": 1798865101,
+  "setup_plots": 2,
+  "setup_city_raw": 2750000000000,
+  "setup_gbyte_required": 5.191230777720779,
+  "setup_gbyte_usd": 19.815441270733192,
+  "min_capital_usd_all_in": 21.89,
+  "expected_profit_usd_512_plots": 112.98,
+  "max_profit_usd_2048_plots": 116.54,
+  "earliest_net_ge_5_plot_count": 6,
+  "earliest_net_ge_5_after_maturity": "mint/leave 6 plots (2 build pairs) and sell ~6,000 CITY_NEW; ~30 triggers, minutes after challenge resolution",
+  "addresses": {
+   "old_city": "CITYC3WWO5DD2UM6HQR3H333RRTD253Q",
+   "new_city": "CITY22RWZTXX3UDPVQEDJLXM7BQNXCGP",
+   "new_gov": "DDE372D335RX2GSDZYYJY7VZXZDNXWWE",
+   "old_pool": "6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV",
+   "new_pool": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W",
+   "new_asset": "QSm+pB6VFLRcLUc1up/IlybWPUqzV6BYhG7HltgawUE="
+  },
+  "steps": [
+   "T0: fund ~5.3 GBYTE via Counterstake ETH->Obyte + Oswap ETH_2/GBYTE pool AGGZ...; acquire ~2,750 CITY_NEW from Oswap pool DKJENT.",
+   "T0: obtain two Obyte messaging-attested accounts A/B with distinct usernames; deploy minimal attacker AA (is_aa required) that forwards {rand, req_id} to NEW_CITY.",
+   "T0: A and B each buy one new City plot (pay EXACT 1,375,000,000,000 CITY_NEW raw to NEW_CITY with data {buy:1}); plots stay pending.",
+   "T0: A triggers NEW_GOV data {name:\"randomness_aa\", value:ATTACKER_AA}; support=1e12, leader set, challenging_period_start_ts=now.",
+   "T0+259200s+1s: A triggers NEW_GOV data {name:\"randomness_aa\", commit:1}; NEW_GOV sends data to NEW_CITY; variables.randomness_aa=ATTACKER_AA.",
+   "Post-maturity: ATTACKER_AA allocates A/B plots with chosen rand (coordinates adjacent); A/B call build (2 triggers within 600s) -> each build creates 4 new pending plots of 1,000 CITY_NEW; allocate each; repeat doubling rounds; leave 2 per cycle (mints 2,000 CITY_NEW/cycle) or scale to 512 plots.",
+   "Sell minted CITY_NEW into Oswap pool DKJENT in small chunks (<=500 CITY each), alternating A/B or spacing >1s to avoid trade merge / 90% arb tax; extract up to 32.8 GBYTE net.",
+   "Exit GBYTE -> ETH_2 via Oswap AGGZ... -> Counterstake GBYTE export AA H2SV... to Ethereum; fallback Biconomy/CEX."
+  ],
+  "warning": "DO NOT BROADCAST during a live challenge you can lose. 3-day lock and counter-vote risk are real. Broadcast path requires explicit env confirmations."
+ }
+}

@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-431",
+  "protocol": "WagmiDAO",
+  "chain": "Harmony",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 93624315,
+  "state_checked_at": "2026-12-31T00:50:00Z",
+  "min_capital_usd": 7e-05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary and impossible live: capital dust 0.02 ONE ~= $0.000018 live; Harmony halted with no usable lender; local pairs could flash-swap but add 0.3% fee for no benefit)",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.692,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "No live ETH->Harmony route: Harmony One halted at final block 93624315 since 2026-09-10T14:41:43Z (api.harmony.one, harmony-0.drpc.org, 1rpc.io/one agree; no blocks for ~3.7 months); no tx can be mined. Historical Horizon bridge compromised/unsupported; CEX ONE withdrawal also cannot deliver to a halted chain. Gas token ONE acquisition impossible now.",
+  "bridge_route_chain_to_eth": "No live Harmony->ETH route while halted. Hypothetically on resume: swap 0.692 1USDC->GMI->WONE via pairs 0x73919726cC9d988cEa1a378772e5f775dF33C049 and 0x82010f032dc952af5feb4e58ac8bfe1684876af5 for 3.792210589 WONE (= $0.00334 at live WONE $0.000881; = $0.687 at stale dossier WONE $0.18122), then bridge/CEX; fixed exit costs exceed value; realizable now $0.",
+  "private_mempool": "Harmony has no private mempool/relay; chain halted so no submission path exists. If resumed, submit single atomic tx directly to own/trusted Harmony RPC; a copycat can see redeem calldata and race; failed race loses only gas ~0.0585 ONE.",
+  "siblings": [
+    "Sibling redeem A 0x5cE6B9bc3754568946D59C18039412b73b80ab94: 0 1USDC, 11.589M GMI; GMI sweep owner-only (0xb148f4ce reverts for non-owner); no extraction.",
+    "Sibling redeem B 0x37a26727b7eA4AC859cb65bd1a322eBa814c5e7E: 0 1USDC, 252 GMI; no extraction.",
+    "FamilyContract current 0xdae622b575e2f090cf0144ac4fb547614f4932cf: 18.124 1USDC + 289,185 GMI; dossier says blocked by block/burn gate, not re-audited; even if extractable live WONE exit depth ~$0.33 and chain halted.",
+    "47 deployments scanned for 1USDC/GMI/WONE: non-pair 1USDC only redeem C (0.692) and FamilyContract (18.124); other balances are LP pairs (0x7391 276.207, 0x34b1 181.329, 0x14e5 1.106, small pairs <0.003).",
+    "Cross-chain WagmiDAO: no other chain deployments found in registry; no overlap with EX-01..EX-416 reports; EX-358 CircleWarp is unrelated Arc protocol."
+  ],
+  "blockers": [
+    "Harmony One halted at final block 93624315 (timestamp 2026-09-10T14:41:43Z); three independent public RPCs return identical latest block/hash on 2026-12-31 (~3.7 months without blocks); no transaction can be mined and no live funding/repatriation route exists.",
+    "Maximum gross extraction is 692,000 raw 1USDC = 0.692 1USDC, below the $5 GO floor even at $1 par and zero gas/exit/bridge cost; live on-chain exit via the only pairs yields 3.792210589 WONE = $0.00334 at live WONE $0.000881 (DefiLlama/CoinGecko), and total WONE exit depth across both WONE pairs is 370.825 WONE (~$0.33).",
+    "Dossier valuation error: used WONE $0.1812174459926464 (~200x live $0.000881) to claim $0.67939 net; live actual exit is $0.00334 and expected net now is $0.",
+    "One-shot residual: a successful redeem drains the contract's 692,000 raw 1USDC to zero; siblings hold 0 1USDC; loops=0 and no time-accruing stream exists, so cumulative net can never reach $5.",
+    "No external 1USDC price/market (DefiLlama empty) and no bridge/CEX route while chain halted; realizable value is $0."
+  ],
+  "risks": [
+    {
+      "risk": "Chain liveness: Harmony halted at final block 93624315; no transaction can be mined",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified on 3 independent RPCs; broadcast script refuses while latest block <= 93624315; no broadcast attempted"
+    },
+    {
+      "risk": "Economy: max gross 0.692 1USDC is below the $5 GO floor even at $1 par and zero cost",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Recomputed all-in economics; NO-GO; do not execute"
+    },
+    {
+      "risk": "Market/exit: WONE price collapsed ~200x vs dossier ($0.18122) and 1USDC has no external market; total WONE exit depth only ~370.8 WONE (~$0.33 live)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live DefiLlama+CoinGecko pricing and exact DEX reserve arithmetic; count realizable value at $0 while halted"
+    },
+    {
+      "risk": "Smart contract: hidden guard owner function blocks redeem",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fork test proves redeem works from arbitrary EOA; owner-only sweep 0xb148f4ce verified to revert for non-owner"
+    },
+    {
+      "risk": "MEV/copycat: no private mempool on Harmony; duplicate redeem race",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Single atomic tx; race loses only gas (~0.0585 ONE); chain halted prevents any execution"
+    },
+    {
+      "risk": "Bridge/funding: no live bridge/CEX route while chain halted; Horizon bridge compromised",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No broadcast; documented fallback only if chain resumes; fixed exit costs exceed value"
+    },
+    {
+      "risk": "Counterparty/admin: owner can sweep 0.692 1USDC via owner-only function",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "State frozen on halted chain; balance still 692000 at final block; preflight aborts on change"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML or token classification on any future exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Not executing; if chain resumed use compliant venue and document tx"
+    },
+    {
+      "risk": "Token behavior: non-standard 1USDC/GMI transfer or hidden pause",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test confirms exact transfer/redeem deltas and drained balance"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/WagmiRedeem.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/WagmiRedeemFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.md",
+    "evidence/broadcast_dry_run.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/economics_calc.json",
+    "evidence/fork_poc.log",
+    "evidence/fresh_state.json",
+    "evidence/live_checks.py",
+    "evidence/multi_rpc_probe.json",
+    "evidence/overlap_check.md",
+    "evidence/prices.json",
+    "evidence/sibling_scan.json",
+    "evidence/wagmi_fork_test.sol",
+    "verdict.json"
+  ]
+}

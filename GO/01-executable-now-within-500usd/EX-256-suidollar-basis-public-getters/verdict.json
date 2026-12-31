@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-256",
+  "protocol": "SuiDollar Basis",
+  "chain": "Sui",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 361436953,
+  "state_checked_at": "2026-12-30T02:53:12Z",
+  "min_capital_usd": 5.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 49.67,
+  "max_profit_usd": 49.67,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDC -> Circle CCTP V2 standard burn on Ethereum TokenMessengerV2 0x28B5a0e9C621a5BAAdA536219b3a228C8168cf5d (domain 0) -> Sui domain 8 receive via MessageTransmitterV2 0x16bcfcfc... / TokenMessengerMinterV2 0xeb14978a...; no protocol fee, ~15-30 min, gas ~$0.10; then swap ~$1 USDC->SUI on Cetus 0x51e883... for gas. Fallback: Wormhole Connect/Portal or CEX.",
+  "bridge_route_chain_to_eth": "Claimed vSUI -> Cetus vSUI/SUI pool 0x6c545e78... (90.712478535 SUI) -> Cetus SUI/USDC pool 0x51e883... (~$49.85) -> native USDC -> Circle CCTP V2 standard Sui TokenMessengerMinterV2 0xeb14978a... burn (domain 8) -> Circle Iris attestation -> Ethereum MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64 mint (domain 0); no protocol fee, ~15-30 min, Ethereum gas ~$0.10. Fallback: Wormhole Portal/Stargate/CEX.",
+  "private_mempool": "Sui has no public mempool and no Flashbots-style private relay. Submit one atomic PTB via a direct/low-latency fullnode gRPC/GraphQL endpoint. Anyone can replay the public get_account_cap+claim PTB because the AccountCap is shared; do not share unsigned tx bytes and minimize exposure.",
+  "siblings": [
+    "SuiDollar Treasury<USDC> 0x2bacbc6b3f00c2c2193a11b35fefdb6fa05257233b4d81be4f7930a5eaca5281: balance=0 fee=0",
+    "SuiDollar Treasury<SUI> 0x6ca3fa8900aa1e0fcb4c4150fdbbdf39167c5d0df7d8c8315fe15b68308c1d2e: balance=0 fee=0",
+    "SuiDollar Treasury<wUSDC> 0x67c4e948e28f5e93768a7ec97ae6429ae93d8ed60770963885223db2e1c2aa6b: balance=0 fee=0",
+    "SuiDollar Treasury<WETH> 0xe34f0361ddd3a29fc41a9c6436cd5f696e314d2fe3a38671e1182b202298aba4: balance=0 fee=0",
+    "MyStruct objects of SuiDollar package: count=1 (0x34817d...eee2); no other leaked AccountCap target",
+    "NAVI v3 all 24 pools / 43 rules scanned: only 3 rules nonzero for this account (total 84,694,332,162 raw CERT); no additional sibling rewards",
+    "No cross-chain SuiDollar deployment; Sui-only sunset protocol; no overlapping prior EX report"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract/admin: single-EOA UpgradeCap (0xeef2...) can upgrade package and remove public getters",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Re-verify function visibility and re-simulate immediately before broadcast; execute promptly"
+    },
+    {
+      "risk": "Smart contract: wrong NAVI package version (type-origin v22 aborts 1400) or exact pool key mismatch",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use latest NAVI v27 package 0xb3e30... and exact Move key strings; simulation preflight aborts on failure"
+    },
+    {
+      "risk": "Market: vSUI/SUI price move or depeg during exit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Swap immediately in deep Cetus/Ferra pools; conservative 1% slippage; exit to USDC"
+    },
+    {
+      "risk": "Execution: RPC/gas failure or shared-object version race",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "0.2 SUI gas coin buffer; direct node; atomic PTB; retry; abort on simulation failure"
+    },
+    {
+      "risk": "MEV/front-run: copycat replays identical permissionless claim PTB and takes reward",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No public mempool; submit atomic PTB via direct low-latency validator/RPC; claim unclaimed ~5 months; monitor before submit"
+    },
+    {
+      "risk": "Bridge: CCTP attestation delay/failure or Ethereum gas spike",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Standard CCTP has no protocol fee; poll Iris; fallback Wormhole/Stargate/CEX; exposure only ~$50"
+    },
+    {
+      "risk": "Counterparty/admin: NAVI admin can withdraw RewardFund before claim",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify RewardFund >= claim and simulate immediately before submission; no lock"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/tax treatment of permissionless claim",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public Move call has no KYC/allowlist; obtain jurisdiction advice; retain records"
+    },
+    {
+      "risk": "Token behavior: Volo vSUI depeg or redemption issue",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "vSUI is liquid staked SUI with deep pools; swap to SUI/USDC immediately"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/claim.mjs",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_ptb.json",
+    "evidence/calculations.json",
+    "evidence/fetch_sui_state.log",
+    "evidence/fetch_sui_state.py",
+    "evidence/market_prices.json",
+    "evidence/navi_all_rules_scan.json",
+    "evidence/negative_controls.json",
+    "evidence/scan_navi_all_rules.log",
+    "evidence/scan_navi_all_rules.py",
+    "evidence/simulate_claim.log",
+    "evidence/simulate_claim.mjs",
+    "evidence/sui_claim_simulation.json",
+    "evidence/sui_live_pinned.json",
+    "evidence/sui_state_raw.json",
+    "evidence/verify_sui_live.log",
+    "evidence/verify_sui_live.py",
+    "verdict.json"
+  ]
+}

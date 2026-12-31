@@ -1,0 +1,85 @@
+[EX-231] DRY RUN (default): preflight reads only; NO transaction will be signed or sent
+Compiling 16 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.74s
+Compiler run successful!
+Traces:
+  [108433] RatsFeeBypass::run()
+    ├─ [0] VM::envString("RPC_URL") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [2463] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::status() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2391] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::feeBps() [staticcall]
+    │   └─ ← [Return] 80
+    ├─ [2430] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::owner() [staticcall]
+    │   └─ ← [Return] 0x53Fc32d7310A080336B857563ec30cA2c8637b81
+    ├─ [2655] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::isSwapTarget(0x5994814f2C4040b863A0125A45DE152a8c2A4DEc) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2655] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::isSwapSpender(0x2c34A2Fb1d0b4f55de51E1d0bDEfaDDce6b7cDD6) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2634] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::isBlockedToken(0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2634] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::isBlockedToken(0x55d398326f99059fF775485246999027B3197955) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::envOr("AMOUNT_IN", 10000000000000000000 [1e19]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SWAP_AMOUNT", 9920000000000000000 [9.92e18]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("FEE_AMOUNT", 80000000000000000 [8e16]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("MIN_AMOUNT_OUT", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("DEADLINE", 1798605801 [1.798e9]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SWAP_CALL_DATA", 0x8da5cb5b) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("FEE_CALL_DATA", 0x8da5cb5b) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("EX231 preflight OK. router:", 0x5aFF6048F8ab4b8418456664d1c89df785C2A247) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2463] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::status() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("status(Live=0):", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("feeBps:", 80) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [273] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::referral() [staticcall]
+    │   └─ ← [Return] 0x625e3a7dAf4A5f6cc63D2b37A603265DBfCB64EC
+    ├─ [0] console::log("referral(empty is not an abort; swaps still work):", 0x625e3a7dAf4A5f6cc63D2b37A603265DBfCB64EC) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2384] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::swapCount() [staticcall]
+    │   └─ ← [Return] 2867
+    ├─ [0] console::log("swapCount:", 2867) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2362] 0x5aFF6048F8ab4b8418456664d1c89df785C2A247::totalFeesBnb() [staticcall]
+    │   └─ ← [Return] 5936412017190336040 [5.936e18]
+    ├─ [0] console::log("totalFeesBnb:", 5936412017190336040 [5.936e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("quote.amountIn:", 10000000000000000000 [1e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("quote.swapAmountIn:", 9920000000000000000 [9.92e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("quote.feeAmountIn:", 80000000000000000 [8e16]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("EX231 DRY RUN: no transaction built/signed/broadcast.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("To broadcast on your own machine set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX231, PRIVATE_KEY, RPC_URL.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  EX231 preflight OK. router: 0x5aFF6048F8ab4b8418456664d1c89df785C2A247
+  status(Live=0): 0
+  feeBps: 80
+  referral(empty is not an abort; swaps still work): 0x625e3a7dAf4A5f6cc63D2b37A603265DBfCB64EC
+  swapCount: 2867
+  totalFeesBnb: 5936412017190336040
+  quote.amountIn: 10000000000000000000
+  quote.swapAmountIn: 9920000000000000000
+  quote.feeAmountIn: 80000000000000000
+  EX231 DRY RUN: no transaction built/signed/broadcast.
+  To broadcast on your own machine set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX231, PRIVATE_KEY, RPC_URL.

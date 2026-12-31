@@ -1,0 +1,212 @@
+# Palkeoramix decompiler. 
+
+def storage:
+  owner is address at storage 0
+  stor1 is address at storage 1
+  stor2 is address at storage 2
+  stor3 is uint256 at storage 3
+  stor4 is uint256 at storage 4
+  stor5 is uint256 at storage 5
+  managerAddress is address at storage 6
+  rewards is mapping of uint256 at storage 7
+  unknown9787dbb2 is mapping of uint256 at storage 8
+
+def rewards(address _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  require _param1 == _param1
+  return rewards[_param1]
+
+def manager(): # not payable
+  return managerAddress
+
+def getRewards(address _user): # not payable
+  require calldata.size - 4 >=′ 32
+  require _user == _user
+  return rewards[address(_user)]
+
+def owner(): # not payable
+  return owner
+
+def unknown9787dbb2(uint256 _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  require _param1 == address(_param1)
+  return unknown9787dbb2[_param1]
+
+def getRewardTime(address _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  require _param1 == _param1
+  return unknown9787dbb2[address(_param1)]
+
+#
+#  Regular functions
+#
+
+def _fallback(?) payable: # default function
+  stop
+
+def unknown3223440e(): # not payable
+  if managerAddress != caller:
+      if owner != caller:
+          revert with 0, 'not authorized'
+  return stor5
+
+def getTotalIssued(): # not payable
+  if stor2 != caller:
+      if managerAddress != caller:
+          if owner != caller:
+              revert with 0, 'not authorized'
+  return stor4
+
+def unknowne2ee5f73(uint256 _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  if managerAddress != caller:
+      if owner != caller:
+          revert with 0, 'not authorized'
+  stor5 = _param1
+
+def updateRewardPeriod(uint256 newPeriod): # not payable
+  require calldata.size - 4 >=′ 32
+  if managerAddress != caller:
+      if owner != caller:
+          revert with 0, 'not authorized'
+  stor3 = newPeriod
+
+def renounceOwnership(): # not payable
+  if owner != caller:
+      revert with 0, 'Ownable: caller is not the owner'
+  owner = 0
+  log OwnershipTransferred(
+        address previousOwner=owner,
+        address newOwner=0)
+
+def updateManager(address _manager): # not payable
+  require calldata.size - 4 >=′ 32
+  require _manager == _manager
+  if owner != caller:
+      revert with 0, 'Ownable: caller is not the owner'
+  managerAddress = _manager
+
+def rewardPerToken(): # not payable
+  if 100000 * eth.balance(this.address) / eth.balance(this.address) != 100000 and eth.balance(this.address):
+      revert with 0, 17
+  if not stor4:
+      revert with 0, 18
+  return (100000 * eth.balance(this.address) / stor4)
+
+def unknown2ede3611(uint256 _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  require _param1 == address(_param1)
+  if managerAddress != caller:
+      if owner != caller:
+          revert with 0, 'not authorized'
+  stor2 = address(_param1)
+
+def unknowna134106a(uint256 _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  require _param1 == address(_param1)
+  if managerAddress != caller:
+      if owner != caller:
+          revert with 0, 'not authorized'
+  stor1 = address(_param1)
+
+def claimReward(): # not payable
+  if rewards[caller]:
+      rewards[caller] = 0
+      call caller with:
+         value rewards[caller] wei
+           gas 2300 * is_zero(value) wei
+      if not ext_call.success:
+          revert with ext_call.return_data[0 len return_data.size]
+
+def unknown99320b70(uint256 _param1): # not payable
+  require calldata.size - 4 >=′ 32
+  if stor2 != caller:
+      if managerAddress != caller:
+          if owner != caller:
+              revert with 0, 'not authorized'
+  if stor4 > _param1 + stor4:
+      revert with 0, 17
+  stor4 += _param1
+
+def withdraw(uint256 index): # not payable
+  require calldata.size - 4 >=′ 32
+  if owner != caller:
+      revert with 0, 'Ownable: caller is not the owner'
+  if index > eth.balance(this.address):
+      revert with 0, 'Balance too low!'
+  call owner with:
+     value index wei
+       gas 2300 * is_zero(value) wei
+  if not ext_call.success:
+      revert with ext_call.return_data[0 len return_data.size]
+
+def transferOwnership(address newOwner): # not payable
+  require calldata.size - 4 >=′ 32
+  require newOwner == newOwner
+  if owner != caller:
+      revert with 0, 'Ownable: caller is not the owner'
+  if not newOwner:
+      revert with 0x8c379a000000000000000000000000000000000000000000000000000000000, 'Ownable: new owner is the zero address'
+  owner = newOwner
+  log OwnershipTransferred(
+        address previousOwner=owner,
+        address newOwner=newOwner)
+
+def withdrawTokens(address _tokenAddy, uint256 _amount): # not payable
+  require calldata.size - 4 >=′ 64
+  require _tokenAddy == _tokenAddy
+  if owner != caller:
+      revert with 0, 'Ownable: caller is not the owner'
+  static call _tokenAddy.balanceOf(address ) with:
+          gas gas_remaining wei
+         args this.address
+  if not ext_call.success:
+      revert with ext_call.return_data[0 len return_data.size]
+  require return_data.size >=′ 32
+  if _amount > ext_call.return_data[0]:
+      revert with 0, 'Token balance too low!'
+  call _tokenAddy.transfer(address to, uint256 value) with:
+       gas gas_remaining wei
+      args caller, _amount
+  if not ext_call.success:
+      revert with ext_call.return_data[0 len return_data.size]
+  require return_data.size >=′ 32
+  require ext_call.return_data[0] == bool(ext_call.return_data[0])
+
+def updateReward(address _account): # not payable
+  require calldata.size - 4 >=′ 32
+  require _account == _account
+  if stor2 != caller:
+      if managerAddress != caller:
+          if owner != caller:
+              revert with 0, 'not authorized'
+  if block.timestamp >= unknown9787dbb2[address(_account)]:
+      if block.timestamp > stor3 + block.timestamp:
+          revert with 0, 17
+      unknown9787dbb2[address(_account)] = stor3 + block.timestamp
+      if _account:
+          require ext_code.size(stor1)
+          call stor1.0x6230ce1a with:
+               gas gas_remaining wei
+              args address(_account), stor3
+          if not ext_call.success:
+              revert with ext_call.return_data[0 len return_data.size]
+          if 100000 * eth.balance(this.address) / eth.balance(this.address) != 100000 and eth.balance(this.address):
+              revert with 0, 17
+          if not stor4:
+              revert with 0, 18
+          static call stor1.balanceOf(address ) with:
+                  gas gas_remaining wei
+                 args _account
+          if not ext_call.success:
+              revert with ext_call.return_data[0 len return_data.size]
+          require return_data.size >=′ 32
+          if ext_call.return_data[0] != ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 * eth.balance(this.address) / stor4 and 100000 * eth.balance(this.address) / stor4:
+              revert with 0, 17
+          if -stor5 + 10000 > 10000:
+              revert with 0, 17
+          if -stor5 + 10000 != (10000 * ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000) - (stor5 * ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000) / ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000 and ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000:
+              revert with 0, 17
+          rewards[address(_account)] = (10000 * ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000) - (stor5 * ext_call.return_data[0] * 100000 * eth.balance(this.address) / stor4 / 100000 / 10000)
+
+

@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-110",
+  "protocol": "AquaBera (Kodiak/Wasabee ICHIVault)",
+  "chain": "Berachain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 30563708,
+  "state_checked_at": "2026-12-24T19:55:32Z",
+  "min_capital_usd": 5020.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none feasible \u2014 atomic flashloan cannot span the separate external victim deposit (donation must remain locked until victim tx). Live providers at pin 30563708: BEX Vault 0x4Be03f781C497A489E3cB0287833452cA9B9E80B has flash fee 100% (getFlashLoanFeePercentage=1e18; WBERA 837,571.78\u2248$57,163, HENLO 202,047,932.73\u2248$20.74; $5-victim donation D\u2248$4,994 costs $4,994 fee \u2192 net -$4,989); Bend Morpho 0x24147243f9c08d835C218Cda1e135f8dFD0517D0 0-fee but HENLO 0 and WBERA 260.995\u2248$17.81 (shortfall $4,977 WBERA / full $4,994 HENLO; fork-tested 100 WBERA repay, 1,000 WBERA reverts); Kodiak WBERA/HENLO pool 0xB8c0bA2D17C4cc1f3d9a25eaBD123AD24a009EbE fee 1% with WBERA $707.23 / HENLO $300.06 (insufficient; fee exceeds victim profit).",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury \u2192 Berachain: Relay intents (Berachain RelayReceiver 0x7f4babd2c7d35221e72ab67ea72cba99573a0089, ERC20Router 0x0729e2a4716d9f7dd17858d5d504426d228697f7; ETH\u2192BERA/WETH, seconds, solver fee quote ~0.05\u20130.2% UNVERIFIED) or LayerZero V2/Stargate OFT (ETH\u2192Berachain endpoint 40291, ~3 min, fee ~0.06\u20130.1% + gas UNVERIFIED). Gas token BERA acquired by bridge/swap. Fallback: Across/Symbiosis or CEX (KYC). Live quote UNVERIFIED.",
+  "bridge_route_chain_to_eth": "Berachain \u2192 Ethereum: swap HENLO/WBERA proceeds to WBERA/BERA or WETH on BEX/Kodiak (Kodiak WBERA/HENLO pool 0xB8c0bA2D17C4cc1f3d9a25eaBD123AD24a009EbE fee 1%, HENLO depth ~$300), then bridge back via Relay (ERC20Router 0x0729.../Receiver 0x7f4bab..., seconds) or LayerZero/Stargate (~3 min); fallback Across/CEX or hold. Live quote UNVERIFIED. Net repatriated value now $0 (no live target/victim).",
+  "private_mempool": "None verified on Berachain: Flashbots Protect is Ethereum-only; bloXroute Protect documents ETH/BSC only; Berachain geth mempool is public/FCFS (mev-geth archived). Mitigation: own validator/private geth peering or verified private relay; keep seed/donation and sweep tight; public submission lets copycat front-run seed or victim abort.",
+  "siblings": [
+    "All 39 AquaBera vaults live at pin 30563708 (24 Kodiak, 7 Honeypot, 8 Wasabee; Kodiak Aux 0); code SHA-256 identical to dossier for 39/39 vaults and 4 factories; only 0x04fD6a7B02E2e48caedaD7135420604de5f834f8 supply changed slightly (normal activity). Priced TVL \u2248$1,484.",
+    "No empty Kodiak/Wasabee vault: every one has totalSupply>0 (lowest Kodiak dust 1.063e17 shares; Kodiak 0xa4eF... totalSupply 1.965e17); rich targets are non-empty so direct capture impossible; fresh vault creation via factories is permissionless but requires separate external victim deposit.",
+    "Only zero-supply vault is Honeypot 0x6fD17545d7787FDF7E8Ce6911D2D206a46d764A4 (different AccessControl template): getTotalAmounts 14,282,916,176,078,467 wei = 0.014282916176078467 WBERA (~$0.000975) in uncollected fees; fork-test deposit/withdraw returns only deposit and fees unchanged \u2192 $0 extractable.",
+    "Cross-chain siblings: DefiLlama/address lineage lists AquaBera deployments only on Berachain (no other chains found); not exhaustive for bytecode clones elsewhere (UNVERIFIED).",
+    "Overlap check: grep across 223 pocs/INDEX.csv entries, extractables/, and prior EX-01..EX-109 reports found only EX-110 for AquaBera/Kodiak/Wasabee; nearest bug-class sibling is EX-12 ICHI legacy first-depositor (different protocol/factory/chain, also NO-GO victim-gated), no duplicate."
+  ],
+  "blockers": [
+    "No empty Kodiak/Wasabee vault at fresh pin 30563708: 24 Kodiak + 8 Wasabee vaults all have totalSupply>0; fresh fork confirms the donation PoC works only on a newly created empty vault with a fabricated victim.",
+    "Exploit requires a subsequent external victim deposit of V after attacker seed+donation D\u2248999V; victim orderflow cannot be manufactured permissionlessly or embedded in the attacker's atomic transaction.",
+    "Only zero-supply Honeypot vault has 0.014282916176078467 WBERA (~$0.000975) in uncollectable uncollected fees (fork-proven withdraw returns only new deposit); different template and not claimed exploitable.",
+    "Economics: $5 victim profit needs D_min=999\u00d7$5\u22121=$4,994 (PoC 1001V=$5,005) + acquisition/gas/bridge \u2248$5,020 > $500 budget; within $500 max profit V\u2248$0.50 (<$5 GO threshold).",
+    "Flashloan infeasible: donation must remain locked across separate victim tx (atomic repayment impossible); BEX flash fee 100% (net \u2212$4,989 on $5 target), Bend Morpho 0-fee has only 260.995 WBERA (~$17.81) and 0 HENLO, Kodiak pool 1% has ~$707 WBERA/~$300 HENLO (shortfalls proved, fork-tested 100 WBERA Morpho repay and 1,000 revert).",
+    "Expected net now $0; non-atomic, non-loopable, victim-gated."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: deployed Kodiak/Wasabee templates accept zero-share deposits with MIN_SHARES=1000 (bug real), but no live empty target exists",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh-pin fork tests at block 30563708; preflight scans all 39 vaults and aborts if no zero-supply Kodiak/Wasabee vault; code hashes unchanged"
+    },
+    {
+      "risk": "Smart contract: Honeypot template AccessControl differences and arbitrary token behavior (non-standard transfer/blacklist) not exhaustively tested",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Do not claim Honeypot exploit; empty Honeypot fee capture fork-tested negative; use standard WBERA/HENLO/WETH; package aborts live"
+    },
+    {
+      "risk": "Market: HENLO exit/acquisition depth only ~$300 (WBERA pool ~$707); $5k acquisition moves price and can erase a $5 victim profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use WBERA/BEX deeper routes if ever; cap size; live price/liquidity reads saved; live state has $0 profit anyway"
+    },
+    {
+      "risk": "Execution: gas/RPC/revert/nonce/failed vault creation, wrong script conditions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run default, chain-id 80094 check, guarded run.sh/submit.sh requiring env CONFIRM_BROADCAST and PRIVATE_KEY, preflight abort conditions; key never stored"
+    },
+    {
+      "risk": "MEV/front-running: Berachain mempool is public/FCFS with no verified private relay; copycat can front-run seed/donation or victim sees inflated share price and aborts",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No production private mempool verified on Berachain; use own validator/private geth or verified relay; keep window tight; do not submit publicly; cannot force victim"
+    },
+    {
+      "risk": "Bridge: ETH\u2194Berachain Relay/LayerZero/Stargate failure, delay, wrapped-asset mismatch; live fee quote not verified",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use multiple fallbacks (Relay, LayerZero/Stargate, CEX); test small; quote live before use; no bridge needed at live $0"
+    },
+    {
+      "risk": "Regulatory/legal: HENLO memecoin/WBERA market jurisdiction, sanctions or DEX restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public DEX, no KYC embedded; user confirms jurisdiction; not legal advice; abstain on live NO-GO"
+    },
+    {
+      "risk": "Counterparty/admin: factory/vault owner Safe 0x9Fbba6... can govern vaults; external victim behavior decisive; token issuer controls",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No admin role needed for attack; factory createICHIVault permissionless and fork-proven; preflight checks state; victim cannot be forced"
+    },
+    {
+      "risk": "Token behavior: HENLO/WBERA approvals/transfers verified in PoC; other tokens/pools untested; possible fee-on-transfer or blacklist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use tested WBERA/HENLO path; fresh fork asserts exact balances; abort on unexpected transfer behavior"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex110AquaBera.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex110Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/dossier_comparison.json",
+    "evidence/flashloan_state.json",
+    "evidence/fork_fresh_pin.log",
+    "evidence/live_state.json",
+    "evidence/prices_all_llama.json",
+    "evidence/prices_extra.json",
+    "evidence/prices_llama.json",
+    "verdict.json"
+  ]
+}

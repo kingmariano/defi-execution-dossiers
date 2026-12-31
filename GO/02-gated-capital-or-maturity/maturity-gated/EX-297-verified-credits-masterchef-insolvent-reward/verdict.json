@@ -1,0 +1,156 @@
+{
+ "ex_id": "EX-297",
+ "protocol": "Verified Credits",
+ "chain": "Kava",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 24178723,
+ "state_checked_at": "2026-12-30T03:14:31Z",
+ "min_capital_usd": 50.4,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 no verified Kava EVM lender (Aave/Balancer/Morpho/Euler addresses have 0 bytecode; Equilibre/Surfswap pairs no flash callback); unnecessary: 50.4 USD capital under 500 budget",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 10.47,
+ "max_profit_usd": 10.55,
+ "maturity_days": 31,
+ "maturity_date": "2027-01-30T04:00:00Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Stargate V2 USDT Ethereum 0x933597a323Eb81cAe705C5bC29985172fd5A3973 -> Kava eid 30177 pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b; live 50 USDT quote native fee 0.00016374 ETH (~$0.252) + 0.06% pool fee (received 49.969999); 1-5 min; fallback Axelar Satellite/CEX",
+ "bridge_route_chain_to_eth": "Stargate V2 Kava USDT pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b -> Ethereum eid 30101 pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973; manager fork 60.8291 USDT quote fee 111.991 KAVA (live 111.8-112.9) reserved 115 WKAVA + 0.06% pool fee -> 60.792602 USDT; fallback Axelar/IBC/CEX",
+ "private_mempool": "No private mempool/relay identified on Kava EVM (Cosmos/Tendermint public mempool); mitigation: single atomic harvest+bridge tx, owner-gated SeedUser contracts, direct/own Kava RPC, submit at first eligible block",
+ "siblings": [
+  {
+   "target": "Verified Credits MasterChef (primary target)",
+   "chain": "Kava",
+   "address": "0x0a3b0C346cEE826aa0eBEf78c1eBcB9BE07aD2eb",
+   "tvl_or_liquidity": "948.670924 multiUSDC + 1.1 multiUSDT; real exit ~540.984 WKAVA (~$14.50 spot)",
+   "estimated_extractable_usd": 10.47,
+   "status": "GO maturity_gated; fork manager full flow drains 948.670923 M and bridges 60.8291 USDT",
+   "evidence": "evidence/live_state_pinned.json; evidence/fork_manager_full_flow.log; evidence/calculations.json"
+  },
+  {
+   "target": "Same MasterChef pools 0/1/3",
+   "chain": "Kava",
+   "address": "0x0a3b0C346cEE826aa0eBEf78c1eBcB9BE07aD2eb pools 0,1,3",
+   "tvl_or_liquidity": "pid0 BNB 0, pid1 WKAVA 0, pid3 multiUSDT 1,100,000 (~$0.0015)",
+   "estimated_extractable_usd": 0,
+   "status": "empty/dust; no extra value",
+   "evidence": "evidence/live_state_pinned.json"
+  },
+  {
+   "target": "Weld Finance MasterChef (EX-298)",
+   "chain": "Kava",
+   "address": "different MasterChef",
+   "tvl_or_liquidity": "dossier 391.915353 USDC residual",
+   "estimated_extractable_usd": 0,
+   "status": "distinct target/dossier; no duplicate GO",
+   "evidence": "pocs/INDEX.csv EX-298"
+  },
+  {
+   "target": "CatsApes MasterChef (EX-304)",
+   "chain": "Kava",
+   "address": "different MasterChef",
+   "tvl_or_liquidity": "dossier 95.183183 USDC",
+   "estimated_extractable_usd": 0,
+   "status": "distinct target; same stale-timestamp family",
+   "evidence": "pocs/INDEX.csv EX-304"
+  },
+  {
+   "target": "Rising Undead MasterChef (EX-326)",
+   "chain": "Kava",
+   "address": "0xc732... per dossier",
+   "tvl_or_liquidity": "dossier 29 anyUSDT + 0.9008 anyUSDC nominal (DEX value ~$0.0635)",
+   "estimated_extractable_usd": 0,
+   "status": "distinct target; same family",
+   "evidence": "pocs/INDEX.csv EX-326"
+  }
+ ],
+ "blockers": [
+  "31-day maturity gate: seed(2,0) at T0 sets nextHarvestUntil=T0+2,678,400s; harvest only at block.timestamp >= readyAt; earliest 2027-01-30T04:00:00Z for T0=2026-12-30T04:00:00Z; no permissionless shorten/bypass.",
+  "Existing user 0x07b8... has 1,271,110,000-unit claim vs 948,670,924 balance (can drain contract before T31); owner can change interestRate/harvestInterval; monitor pool2 params/balance and abort if changed/drained.",
+  "multiUSDC depegged: nominal $948.67 is NOT realizable; real exit is 540.984 WKAVA through thin WKAVA/multiUSDC pools (~$14.5 spot); KAVA/exit price sensitivity can push net below $5 (~30% worse exit or KAVA at ~$0.0134).",
+  "Bridge destination delivery not fork-simulated (source-side Stargate send + quotes verified; LayerZero 1-5 min); fee 111.8-112.9 KAVA dynamic, manager reserves 115 WKAVA and quotes on-chain; fallback Axelar/CEX needed if route pauses.",
+  "Owner/build details: Kava EVM has no private mempool; copycat seeded at T0 could race T31 harvest first-come; confidence MEDIUM not HIGH."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: MasterChef owner changes interestRate/harvestInterval/depositFee or adds guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify codehash 0xd02d..., poolInfo(2) params (interval 2678400, interest 8, fee 0, tokenPerBlock 0) before seed and before harvest; abort if changed"
+  },
+  {
+   "risk": "Counterparty/existing depositor 0x07b8 claim drains 948.67 M before T31",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Monitor M.balanceOf(MasterChef); harvest at first eligible block; principal 50 USDT recoverable minus ~$0.3-3.5 bridge fees if abort"
+  },
+  {
+   "risk": "Market: multiUSDC depeg/WKAVA pool slippage/KAVA price move makes net <$5",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork-simulated exact exit split 80/20 buy and 75/25 sell; sensitivity 10% worse exit ~$7.0, 30% worse ~$4.2; abort if dry-run expected <$5"
+  },
+  {
+   "risk": "Execution: gas near block limit, RPC failure, premature/late harvest",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Measured seed 15,631,549 and harvest 14,319,690 (<20M block); dry-run first, direct/own RPC, manager enforces block.timestamp>=readyAt"
+  },
+  {
+   "risk": "MEV/front-run/copycat on public Kava mempool at T31",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Single atomic harvestAndBridge tx, owner-gated SeedUser contracts, first-eligible-block submit, own node; no private relay available"
+  },
+  {
+   "risk": "Bridge: Stargate fee >115 KAVA, route paused, destination delivery delay",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "On-chain quoteSend required and balance check; 115 KAVA reserve; fallback Axelar Satellite/Squid/CEX; LayerZero scan recovery"
+  },
+  {
+   "risk": "Token behavior: multiUSDC AnyswapV6ERC20 standard transfer; no tax/freeze in fork",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork-executed transfers/approvals; verified decimals 6 and code size"
+  },
+  {
+   "risk": "Regulatory/custody: multiUSDC provenance (Multichain) and Kava/Stargate jurisdiction; CEX fallback KYC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "On-chain DEX/Stargate route only; no CEX needed; document provenance/risks"
+  },
+  {
+   "risk": "Capital lock 31 days on 50 USDT + bridge fixed fees; worst-case abort loss ~$3.35 if repatriating early",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "50 USDT < $500 budget; leave only 50 USDT + small gas on Kava; dry-run and state checks before T31"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Run.s.sol",
+  "broadcast/src/ExploitManager.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_deploy.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/fork_flash_callback_probe.log",
+  "evidence/fork_manager_full_flow.log",
+  "evidence/fork_pool_fee_large.log",
+  "evidence/fork_pool_fee_probe.log",
+  "evidence/fork_seed_math_controls.log",
+  "evidence/lender_checks.json",
+  "evidence/live_state_pinned.json",
+  "evidence/sibling_overlap.json",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-322",
+  "protocol": "PixelDeed",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.553,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim-dependent: the only gain is a third-party renter's upfront rent (0.01 ETH example = 0.00975 ETH owner proceeds = $15.05 nominal at live ETH $1,543.68), not protocol value; all four PixelDeed contracts hold 0 ETH at fresh pin 149470150 and RentalManager has no refund/escrow path.",
+    "No live victim/rental: 0 Rented events across full deployment-to-pin scan (blocks 48,028,163..149,470,150); 10 distinct active rental listings all rentalOf=(0,0); owner cannot force a third party to call payable rent() (requires msg.value >= price).",
+    "Self-rental control is a net loss: attacker pays 0.01 ETH, receives 0.00975 ETH, pays 0.00025 ETH protocol fee ($0.3859) + gas; fork-verified at pin; no protocol pool.",
+    "Flashloan/non-atomic substitute impossible: no verified lender on Robinhood Chain (Aave/Morpho/Euler no code; 0xBA12 not Base Balancer Vault; no WETH predeploy; no NFT lending); revenue arrives only in a separate victim tx and cannot be repaid atomically.",
+    "Live state differs from dossier: 10 distinct active rental listings (14 ListedForRent events, 1 cancellation), not 14; 37 distinct active marketplace listings (50 Listed/3 cancelled/3 sold), not 43; 0 Rented confirmed, codehashes unchanged. What would flip verdict: a real third party actually paying rent on an attacker-owned token (still victim-dependent theft, not protocol funds)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

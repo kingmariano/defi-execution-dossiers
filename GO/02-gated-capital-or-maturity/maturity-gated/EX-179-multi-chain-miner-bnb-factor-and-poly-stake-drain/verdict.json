@@ -1,0 +1,140 @@
+{
+ "ex_id": "EX-179",
+ "protocol": "Multi-Chain Miner",
+ "chain": "BSC (+ Polygon secondary)",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": "BSC 141291800 / Polygon 99629000",
+ "state_checked_at": "2026-12-24T21:52:10Z",
+ "min_capital_usd": 10.48,
+ "flashloan_feasible": false,
+ "flashloan_provider": "impossible atomic + unnecessary: BNB path requires 65 compounds over 195d + 2.81d final wait (197.81d); Polygon path requires ~6.04h wait. Live lenders fork-tested: Aave V3 BSC 0x6807dc923806fE8Fd134338EABCA509979a7e0cB WBNB liquidity 124,831.22 WBNB @5bps (0.02 WBNB fee 0.00001 WBNB); Aave V3 Polygon 0x794a61358D6845594F94dc1DB02A252b5b4814aD WPOL liquidity 28,308,031.97 WPOL @5bps (10 WPOL fee 0.005 WPOL); Balancer V2 Vault and Pancake/QuickSwap flash swaps exist; Venus vBNB has no flashLoan; own capital $10.48 < $500 so flashloan unnecessary",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 65,
+ "expected_profit_now_usd": 26.45,
+ "max_profit_usd": 26.45,
+ "maturity_days": 197.81,
+ "maturity_date": "2027-07-10T17:18:36Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "BSC primary: LiFi/LayerSwap live quote 0.0062 ETH -> 0.02081761 BNB (~22s, fees $0.123 incl. $0.0834 source gas, cost $9.768); min ~0.00611 ETH ($9.54) for 0.02051 BNB; fallback Relay 0.007 ETH -> ~0.0235 BNB, Across/Stargate, CEX BNB. Polygon secondary: LiFi/LayerSwap 0.0004 ETH -> 10.77202649 POL (~17s, cost $0.7082).",
+ "bridge_route_chain_to_eth": "BSC primary: LiFi/LayerSwap live quote 0.078286624651775017 BNB -> 0.02311923 ETH (~26s, fees $0.198 + $0.0114 source gas, value $36.11); fallback PancakeSwap V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E BNB->USDT (live quote 0.07800366 BNB -> 356.925 USDT) then bridge/CEX. Polygon secondary: LiFi/LayerSwap 15.794166 POL -> 0.00053344 ETH (~41s, fees $0.071 + $0.0093 gas); fallback QuickSwap POL->USDT + bridge/CEX.",
+ "private_mempool": "BSC: no canonical Flashbots relay; use bloXroute Protect BSC https://bsc.rpc.blxrbdn.com (alternatives 48Club https://rpc.48.club, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance). Polygon: bloXroute Protect https://polygon.rpc.blxrbdn.com. Submit with PRIVATE_RPC_URL=$PRIVATE_RPC_URL PRIVATE_KEY=$PRIVATE_KEY CONFIRM_BROADCAST=YES ./run.sh bnb-withdraw --broadcast (same for each stage). Position is bound to attacker address so copycats cannot steal accrued claim; only pool competition can reduce profit; final withdraw atomic/private; worst-case loss ~$10.5 primary + ~$1.3 secondary.",
+ "siblings": [
+  "BSC BNB_FACTOR_v3 0xB91Ffc5a421D636D24654f3A68c12F62103CD364: 0.062296019716426339 BNB live; fork-proven net +0.058003664651775017 BNB (~$26.34 all-in at maturity 2027-07-10T17:18:36Z) - PRIMARY LIVE.",
+  "Polygon MATIC_STAKE clone 0x3DE0FcaC293C4b51D56a4930DD5a1982f9F59181: 6.832140625 POL live; fork-proven net +5.032140625 POL gross at 7h (~$0.108 all-in) - SECONDARY LIVE.",
+  "BSC BNB_FACTOR_v3 #2 0xf8074a872df43bdebcb3508baca50b84b9e3665e: 0.001016462921 BNB, below 0.02 setup cost - $0.",
+  "BSC BUSD_FACTOR_v3 0x74c6ab0e06aebe996400d0aecdd64d128014f01f and 0xbd03efe980c259fdcf1811b6a3d5704dc03179d1: 0.174044 / 0.174691 BUSD each, below 10 BUSD min deposit - $0.",
+  "BSC BNB_FACTOR_REFUND 0xefa1fe0a2cb295b78969ddaa8c7b6a4ef94e6bb0: 2.04 BNB but refund() pays only 23 hardcoded addresses; exit() only von - non-extractable.",
+  "BSC BNB_CHRISTMAS_MINER 0xa217d370b3ee2eac40201be2e24dc6a89c50ecf0: 0.0008530578 BNB dust; BUSD_MINTER 0xe5973c042cda75dacd7bf36b3e7c7f1ea2980a25: 6.4544 CAKE + 0.6923 BUSD but CAKE stuck (only BUSD used).",
+  "Polygon dust 0xf08665261ef76e56e732c711330e905020e445da 0.10194 POL and 0x913900090fb4a3cc65e8e3143946627ca6c8ac2c 0.0095 POL; Avalanche 0x0c01328a0d8e996433dd9720f40d896089eb966d 0.011737 AVAX; Fantom 0x69e7d335e8da617e692d7379e03fef74ef295899 0.800097 FTM - all dust (<$0.1), no promoted path.",
+  "Lineage scan of all 51 deployments across BSC/Polygon/Avalanche/Fantom complete; no duplicate dossier/report overlap across 223 dossiers."
+ ],
+ "blockers": [
+  "Maturity/time gate: 65 three-day compound() calls (195d) + 242,786s final wait = 197.810023d; maturity 2027-07-10T17:18:36Z from BSC pin 2026-12-24T21:52:10Z. Daily-compound shortcut 188 calls + 257,447s = 190.98d (~2027-07-03) at ~$0.28 extra gas.",
+  "Capital fits $500: all-in minimum $10.48 combined (primary $9.768 = 0.0062 ETH ticket + $0.0834 source gas for 0.02081761 BNB; secondary $0.7082 = 0.0004 ETH -> 10.77202649 POL + gas); shortfall $0.",
+  "Profit >= $5: primary gross 0.058003664651775017 BNB = $26.837; all-in net at maturity $26.345 after BSC gas $0.236, funding fees $0.136, return fees ~$0.20; Polygon secondary gross 5.032140625 POL = $0.287, all-in net ~$0.108; combined expected/max $26.45.",
+  "Pool competition risk during 197.8 days: contract holds finite 0.062296 BNB; other users/withdrawals could drain it first (worst-case loss ~$10.5 primary + $1.3 secondary including gas/fees). Helper plan-1 0.01 BNB deposit is intentionally forfeited (~$4.63) as referral cost; net already includes it.",
+  "UNVERIFIED: Polygon stake source unverified (deployed bytecode fork-proven, 33/33 selectors match MATIC_STAKE); fallback bridges (Relay/Across/Stargate/CEX) not all live-quoted (LiFi/LayerSwap primary quoted live; Relay unauth quote throttled); BNB price unhedged over 197.8d."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: target changed/paused/drained before deposit or withdraw",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Immutable code hashes verified at fresh pins; run.sh preflight checks started/balance/plans/code; monitor balance and totalInvested across 197.8d; re-fork immediately before each stage"
+  },
+  {
+   "risk": "Smart contract: withdraw cap/devFee revert if final wait is mistuned",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exact preflight requires div+bonus+0.04*div <= pool; binary-search tuned 242,786s; script/run.sh abort if violated; retry after tuning wait"
+  },
+  {
+   "risk": "Smart contract: unverified Polygon MATIC_STAKE bytecode behavior differs",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Exact selector match to BNB_STAKE/MATIC_STAKE; full fork test at pin passes; withdraw caps to pool balance; only small secondary included"
+  },
+  {
+   "risk": "Market: BNB/POL/ETH price moves over 197.8 days",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Profit is BNB-denominated; capital at risk only ~$10.5; consider hedging/selling BNB forward or accept \u00b1$5 sensitivity; secondary tiny"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, missed 3-day compound cutoff",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "BSC gas 0.05 gwei (10.2M gas = 0.00051 BNB); guarded run.sh chain/preflight; retry/call compound within 3-day windows; missed window delays accrual but does not lose principal"
+  },
+  {
+   "risk": "Execution: key/nonce handling and helper referral setup",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Env-only keys, separate helper EOA, run.sh checks REFERRER has deposit and != helper; private RPC for final withdraw; helper deposit separate from attacker"
+  },
+  {
+   "risk": "MEV/front-run: copycat or competing user drains pool before final withdraw",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Deposits/claims are address-bound so copycat cannot steal position; monitor pool balance; final withdraw atomic via bloXroute/private RPC; worst-case loss bounded ~$10.5"
+  },
+  {
+   "risk": "Bridge: LiFi/LayerSwap/Relay funding or return failure/delay",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live LiFi quotes; fallbacks Relay/Across/Stargate/CEX; chain-id checks in run.sh; if stuck, funds remain in attacker EOA/BNB/POL and can be retried"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdiction/sanctions/KYC requirements",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain functions, no KYC; CEX fallback requires user KYC; user responsible for own jurisdiction"
+  },
+  {
+   "risk": "Counterparty/admin: ceo wallets only receive fees; no sweep/pause found",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verified BSC source shows ceo1/ceo2/assoc/buyback/marketing receive fees only; no owner sweep; Polygon owner/dev/pro same EOA receives fees only; no admin path used"
+  },
+  {
+   "risk": "Token behavior: CTN reward token illiquid (no DEX pair)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "CTN not counted in economics; ignore minted CTN rewards; no impact on BNB/POL payout"
+  },
+  {
+   "risk": "Time gate/flashloan: atomic loan cannot span 197.8d/6h",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Own capital $10.48 fits $500; flashloan unnecessary; live Aave V3 WBNB/WPOL liquidity and 5bps fees fork-tested"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/BnbFactor.s.sol",
+  "broadcast/script/PolyStake.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/block_headers.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_simulate.log",
+  "evidence/calculations.json",
+  "evidence/daily_accelerated_test.log",
+  "evidence/duplicate_check.txt",
+  "evidence/fork_test.sol",
+  "evidence/fork_test_fresh_pin.log",
+  "evidence/live_state_and_raw_rpc.json",
+  "evidence/prices.json",
+  "evidence/providers_and_flashloan_proof.json",
+  "evidence/siblings_and_value_scan.json",
+  "evidence/venus_abi_check.json",
+  "verdict.json"
+ ]
+}

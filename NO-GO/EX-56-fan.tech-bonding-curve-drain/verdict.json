@@ -1,0 +1,163 @@
+{
+  "ex_id": "EX-56",
+  "protocol": "fan.tech (FanTech v0.3.0)",
+  "chain": "Mantle mainnet (chain ID 5000)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104885530,
+  "state_checked_at": "2026-12-22T01:02:52Z",
+  "min_capital_usd": 1.79,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.314,
+  "max_profit_usd": 0.314,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay API https://api.relay.link/quote from Ethereum chain 1 origin contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 (payable selector 0x49290c1c): 0.001 ETH -> 7.516094127817013584 MNT (impact -2.21%, quoted time 4), 0.01 ETH -> 76.501937972409701235 MNT (-0.47%, time 4); deposits to relayer which swaps to native MNT on Mantle via nordstern. Need 9.056346 MNT (9.02 working + 0.036346 gas) => ~$1.788 from ETH at that rate (0.001-0.002 ETH input). Fallback: canonical Mantle L1StandardBridgeProxy 0x95fC37A27a2f68e3A647CDc081F0A89bb47c3012 / OptimismPortal 0xc54cb22944F2bE476E02dECfCD7e3E7d3e15A8Fb / L1 MNT 0x3c3a81e81dc49A522A592e7622A7E711c06bf354; L2StandardBridge 0x4200000000000000000000000000000000000010; WMNT 0x78c1b0C915c4FAA5FffA6CAbf0219DA63d7f4cb8 (minutes deposit, 7d withdrawal), or CEX MNT withdrawal.",
+  "bridge_route_chain_to_eth": "Relay API https://api.relay.link/quote from Mantle chain 5000 origin contract 0x6328ea02d28131e58b28e55c6258258a30d90e05 (payable selector 0xcd6e13f7) to native ETH on Ethereum: 1.805405537960697912 MNT -> 0.000216367212789946 ETH ($0.320213, impact -7.89%, quoted time 5); 2 MNT -> 0.000241571866951186 ETH ($0.357514, -7.16%, time 5). Post-gas 1.769059487960697912 MNT exact quote hit HTTP 429; interpolation gives 0.00021165952681174938 ETH (~$0.314018 at pinned ETH $1483.598444). Fallback: MNT->USDC on Mantle DEX then Relay/canonical bridge (7-day challenge via OptimismPortal) or CEX; hold MNT in kind ($0.33859 net after gas).",
+  "private_mempool": "Mantle L2 has a centralized sequencer and no public mempool; no Flashbots Protect/MEV Blocker endpoint exists on Mantle. Submit directly to the Mantle sequencer https://rpc.mantle.xyz (default BROADCAST_RPC_URL) or own/private node. Exploit is a single atomic constructor transaction (deploy+drain+refund), so no persistent helper or intermediate exploitable state; no split txs. Copycat risk negligible and profit is dust.",
+  "siblings": [
+    {
+      "target": "FanTech P1",
+      "chain": "Mantle",
+      "address": "0xd1ECf659e88d0195Dc59B5F888aFa375394642f4",
+      "tvl_or_balance": "supply 2, pool.value 0.994911782935272739 MNT",
+      "estimated_extractable_usd": 0.10558,
+      "status": "live vulnerable; included in package +0.551620604641745467 MNT gross",
+      "evidence": "evidence/rpc_reads.json; evidence/fork_test.log"
+    },
+    {
+      "target": "FanTech P2",
+      "chain": "Mantle",
+      "address": "0x21A9fD1AE8FdC6ac2b794ecb35A8a7D618DEEC38",
+      "tvl_or_balance": "supply 2, pool.value 0.988974965981579548 MNT",
+      "estimated_extractable_usd": 0.10456,
+      "status": "live vulnerable; included in package +0.546277469383421595 MNT gross",
+      "evidence": "evidence/rpc_reads.json; evidence/fork_test.log"
+    },
+    {
+      "target": "FanTech P3",
+      "chain": "Mantle",
+      "address": "0x4B4B306A8a7FFDdaa1808e462f220702c67b8DD6",
+      "tvl_or_balance": "supply 2, pool.value 2.526341626595034275 MNT",
+      "estimated_extractable_usd": 0.13542,
+      "status": "live vulnerable; included in package +0.707507463935530850 MNT gross (k=2 buys/sells)",
+      "evidence": "evidence/rpc_reads.json; evidence/fork_test.log"
+    },
+    {
+      "target": "High-value sampled pools S0-S3",
+      "chain": "Mantle",
+      "address": "0x41bB49a9AB95f7F66f2cE54bcbcdB601FD5Ddd47; 0x2236C95858629771ee2380dd9cDE2E195737969D; 0x0D13ba6032a3206Ef71fef9932319CeDA39b7599; 0x36D2e41636E770bb74406ca875F040a2e0CfC4A9",
+      "tvl_or_balance": "1608/819/336 MNT and fourth sampled pool",
+      "estimated_extractable_usd": 0,
+      "status": "negative round trips (-49/-36/-12.96/-7.84 MNT)",
+      "evidence": "evidence/fork_test.log"
+    },
+    {
+      "target": "28 legacy FanTech/Gift proxies/impls",
+      "chain": "Mantle",
+      "address": "lineage_contracts.json",
+      "tvl_or_balance": "all non-canonical FanTech proxy balances 0; canonical 0x5316 balance 42088.35 MNT; Gift 50949.4 MNT separate/solvent",
+      "estimated_extractable_usd": 0,
+      "status": "no funded sibling; DefiLlama fan.tech only Mantle; EX-51 fan.fun is different protocol",
+      "evidence": "evidence/siblings.json"
+    }
+  ],
+  "blockers": [
+    "Decisive: net extractable value is dust ~$0.3140 after full Relay exit (or $0.33859 in-kind after gas), far below the $5 NO-GO threshold; gross only 1.805405537960697912 MNT ($0.34555).",
+    "One-shot/unloopable: only three pools (total gross 1.8054 MNT); repeat P1 loses 0.16 MNT; P3 k=1/3/4/5 negative; sampled high-value pools negative; no repeatable loop.",
+    "Full-service exit costs 7.9% via Relay (1.8054 MNT -> 0.000216367 ETH) and even in-kind net is $0.33859 < $5; MNT would need ~$2.7+ price or ~16x pool TVL to reach $5.",
+    "UNVERIFIED full live rescan of 7,441 subjects: Mantle eth_getLogs returned HTTP 400 and subject list not persisted; pinned dossier sweep + unchanged three pools + all legacy proxies zero balance mitigate but a new >25 MNT pool cannot be fully excluded.",
+    "UNVERIFIED Mantle explorer verified source fetch (502 / missing Etherscan chain-5000 key) and exact Relay quote for post-gas 1.769059 MNT (HTTP 429; interpolation between live anchors)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: pool state/price changes between preflight and execution",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Exact supply/value/buy-price checks in script; constructor requires profit >=1 MNT; single atomic tx"
+    },
+    {
+      "risk": "Smart contract: admin upgrade/pause (proxy owner/ProxyAdmin 0x6018...)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Proxy/impl codehash and EIP-1967 slot checks; immediate execution; owner key not attacker-controlled"
+    },
+    {
+      "risk": "Market: MNT/USD price decline or pool value decline lowers already-dust profit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Valuation at live MNT $0.1914; MNT would need ~16x price/TVL for $5; no leverage"
+    },
+    {
+      "risk": "Market: exit slippage/bridge cost consumes ~7-8% of dust profit",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Measured Relay quotes (-7.9%/-7.2%); in-kind MNT option $0.33859; still below $5"
+    },
+    {
+      "risk": "Execution: RPC/sequencer failure, nonce or gas error",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight chain-id/balance; direct sequencer; constructor atomic revert loses only gas ~$0.007"
+    },
+    {
+      "risk": "MEV/front-running/copycat on Mantle",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Mantle centralized sequencer no public mempool; single atomic constructor tx; no persistent helper"
+    },
+    {
+      "risk": "Bridge: Relay route/counterparty failure or canonical delay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Relay quote; canonical Mantle bridge fallback; hold MNT in kind; tiny amount"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless interaction with dormant social-token pools",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Public on-chain calls, no allowlist/KYC; value dust"
+    },
+    {
+      "risk": "Economic gate: profit below $5 threshold and one-shot cap",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot mitigate at current state; decisive NO-GO; flips only with larger/new vulnerable pool or ~16x MNT price/TVL"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX56FanTechDrain.s.sol",
+    "broadcast/src/FanTechDrain.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/ActualCtor_test.sol",
+    "evidence/FanTechDrain_actual.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/atomic_ctor_fork.log",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/impl_runtime.hex",
+    "evidence/liveness.json",
+    "evidence/proxy_runtime.hex",
+    "evidence/rpc_reads.json",
+    "evidence/siblings.json",
+    "verdict.json"
+  ]
+}

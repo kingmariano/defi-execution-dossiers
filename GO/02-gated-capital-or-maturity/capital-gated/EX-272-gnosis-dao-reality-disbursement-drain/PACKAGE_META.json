@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-272",
+  "protocol": "Gnosis DAO (legacy Safe RealityModuleERC20 -> Disbursement vesting)",
+  "chain": "Ethereum mainnet",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/capital-gated",
+  "subcategory": "capital_gated",
+  "expected_profit_now_usd": 4476.13,
+  "max_profit_usd": 92679.83,
+  "min_capital_usd": 7237.14,
+  "loops": 0,
+  "maturity_days": 4.000011574,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "CAPITAL GATE: minimum all-in capital ~$7,237 (100 GNO bond exact Uni V3 1% acquisition 4.706052509249772376 WETH = $7,236.999 at ETH $1,537.806721 + $0.145 gas at pin; up to ~$7,271 at 20 gwei) exceeds $500 budget by ~$6,737; bond locked >=96h and returned only if YES wins.",
+    "TIMING GATE: earliest execution T0+96h+1s (questionTimeout 172800s finalize + questionCooldown 172800s) and latest finalize+answerExpiration 604800s = T0+216h; 4.0000-day maturity cannot be shortened (arbitrator 0x5b7d... lacks requestArbitration; owner-only setters; no secondary market).",
+    "COUNTER-BOND / MONITORING GATE: any permissionless higher answer (e.g. 200 GNO NO) becomes best answer and wins after 48h; Nov 2026 incident on this module went 100 YES -> 200 Invalid -> 400 NO with attacker losing 100 GNO. Default abort if counter-answered; worst-case loss ~$7,237 bond + gas.",
+    "EXIT LIQUIDITY: 1.96M GNO spot mark $126.85M is not realizable cash; direct on-chain GNO/WETH pools hold only ~7.617 WETH total ($11.7k gross; $4,476 net after bond+gas); KyberSwap aggregator quote 64.936 ETH ($99,917 gross; $92,680 net) includes RFQ/prop-AMM/limit-order legs that may be stale; CEX/OTC unverified (24h venue volume ~$0.73M).",
+    "Confidence MEDIUM: code/live state/fork path proven, but 48h defender counter-bond race, Safe 3/5 ability to disable/invalidate, and thin/aggregator exit leave material operational and exit uncertainty; re-run preflight and fresh exit quote before any broadcast."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/capital-gated/REPORT.md"
+}

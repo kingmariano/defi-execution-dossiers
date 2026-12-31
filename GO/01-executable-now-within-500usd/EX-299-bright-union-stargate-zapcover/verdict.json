@@ -1,0 +1,112 @@
+{
+ "ex_id": "EX-299",
+ "protocol": "Bright Union",
+ "chain": "Ethereum",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26739852,
+ "state_checked_at": "2026-12-30T01:30:47Z",
+ "min_capital_usd": 0.64,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 13.51,
+ "max_profit_usd": 13.51,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Not needed: Ethereum mainnet is both target and treasury chain; profit is native Ethereum USDC; no bridge or target-chain gas token acquisition",
+ "bridge_route_chain_to_eth": "Same chain (Ethereum mainnet); native USDC can be held or swapped to WETH via Uniswap V2/V3 (~0.3% fee, ~$0.03 loss; net $13.48 vs $13.51 held as USDC); no bridge",
+ "private_mempool": "Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io via PRIVATE_RPC_URL; forge script script/Exploit.s.sol:Exploit --rpc-url $PRIVATE_RPC_URL --broadcast; single atomic constructor transaction prevents sandwich/copycat after inclusion",
+ "siblings": [
+  "Base 0x758d11c1d05c97bc1340cfad856958a1ae23919b: 19,987 micro-USDC live; stored-swap variant, no arbitrary swapData, <$0.02",
+  "Base 0x317b2aa0082bac2aca445f13e549e86a96db6875: 79,948 micro-USDC live; stored-swap variant, no arbitrary swapData, <$0.08",
+  "Base 0xe8a70e3dbbcc0cdb95f9b7c7224f5152fb64b8fe: dossier 0.119994 USDC; live re-read 429 UNVERIFIED; dust",
+  "Arbitrum 0xf57a27cae76586968c91f09c71798bc7824c525d: 199,994 micro-USDC live; lzCompose-only, no public drain",
+  "Arbitrum 0xcd9ab5494caa6f017e4a7ffb2586ae0a3fed2234 (StargateCoverReceiver): 1,199,937 micro-USDC live; lzCompose-only receiver",
+  "Arbitrum 0xc8c31455e823bc341133b70063484e748254ce2: dossier 0.019999 USDC; invalid address length in lineage UNVERIFIED",
+  "Bright residual assets (BRIGHT vesting 55.19M, old Insurace position controller, NexusDistributor 0.02185 NXM): owner/beneficiary-gated/non-extractable per dossier"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: zapCover/buyCover reverts if premium or pool state changes",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fork-test exact GUID + poolId 1 at pin; abort on dry-run failure; atomic revert costs only gas"
+  },
+  {
+   "risk": "Market: USDC/USD parity and exit depth",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Native mainnet USDC, $14 size, deep Uniswap pools; live quote"
+  },
+  {
+   "risk": "Execution: gas spike/base fee or RPC/nonce failure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fee cap in tx template; abort if effective gas price >~0.6 gwei; alternate private RPC resubmission"
+  },
+  {
+   "risk": "MEV/front-running: copycat drains stale GUID from public mempool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Flashbots Protect/MEV Blocker private submission; single atomic constructor tx; copycat only causes gas-loss revert"
+  },
+  {
+   "risk": "Bridge risk",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge needed; profit is on Ethereum mainnet"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless exploit/jurisdiction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain call; user handles jurisdiction/sanctions compliance"
+  },
+  {
+   "risk": "Counterparty/admin: Bright owner calls withdraw/cancelCover or other actor drains arrival",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Monitor arrival balance/owner; execute promptly and privately; abort if state changed"
+  },
+  {
+   "risk": "Token behavior: USDC blacklist/pause",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "USDC standard; single atomic tx; no exotic token"
+  },
+  {
+   "risk": "Oracle/cover pricing: product 97 premium changes between dry-run and broadcast",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Dry-run immediately before broadcast; verify poolId 1 success; alternative valid pool scan possible"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/BrightZapExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/BrightZapExploit.t.sol",
+  "broadcast/tx_unsigned.json",
+  "evidence/BrightRejectAll.t.sol",
+  "evidence/bright_exploit_final.log",
+  "evidence/bright_live_state.json",
+  "evidence/bright_pools_pool1_success.log",
+  "evidence/bright_reject_all_pool22.log",
+  "evidence/calculations.json",
+  "evidence/siblings_live.json",
+  "evidence/siblings_overlap.json",
+  "evidence/squid_funding_test.log",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-160",
+  "protocol": "CroVegas (legacy Roulette)",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.48,
+  "min_capital_usd": 0.12,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live exploit passes at pinned block 113839789 (W=2) and grosses 15.541209120789085529 CRO = $0.5085 at CRO $0.03272; deploy+attack gas 2,030,479 x 378.75 gwei = 0.7690 CRO leaves net before exit 14.7722 CRO = $0.4833, below $5 GO floor by $4.52.",
+    "Exit blocked economically: reverse Symbiosis quote for 15.17 CRO (~$0.50) returns HTTP 400 'Amount is too low to cover fees'; 0.25 USDC fixed cross-chain fee + swaps exceed profit, so realizable ETH value is $0. Official Cronos Bridge only connects Cronos POS<->EVM IBC; CEX fallback KYC/minimum unverified and likely > profit.",
+    "Single-use, not loopable: after one attack Roulette KITTY bankroll falls to ~38,533 KITTY; max coverable bet ~1,100 KITTY < minBetToken 2,000 KITTY, so no second 36x cycle; maxBetToken caps main bet at 10,000 KITTY.",
+    "Capital is not the constraint: all-in minimum capital is 3.779 CRO = $0.1237 (0.025% of $500); no verified flashloan lender on Cronos anyway and flashloan unnecessary.",
+    "What would flip: >10.3x rise in KITTY/CRO value (net >= $5) with bankroll unchanged, or a larger same-code Roulette sibling holding >360k KITTY at 36x exact payout without admin gating; none found live."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

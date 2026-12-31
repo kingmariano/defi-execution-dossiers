@@ -1,0 +1,16 @@
+== EX-252 OGX live EOS preflight (read-only) ==
+chain_id=aca376f206b8fc25a6ed44dbdc66547c36c6c33e3a119ffbeaef943642f0e906 head_block=538562371 head_time=2026-12-30T02:33:17.000 epoch=1798597997
+code_hash_ok core.ogx 8056c9df22aad6e91cd65caa78281cd22983e9b022387d8e1e6ffbb9dabda0c7
+code_hash_ok log.ogx 0dfaa58e494cbfa40b06be5e8c06f18655a1380bc4c1075ab53fc6e7e4029bd6
+code_hash_ok pools.ogx 9a2026181fd8b863f580b8cd4c2dae5470c545b85097bc86a1652e7c3b902220
+code_hash_ok organixtoken f6a2939074d69fc194d4b7b5a4d2c24e2766046ddeaa58b63ddfd579a0193623
+code_hash_ok switch.ogx 3ecf74ec4ec73854930aa13246192013d9c3fb8aeb6c092ac4695511e673c375
+currrundrate_rows=22 latest_rate_ts=1722129992 (8,IBNB,8,OBNB,8,OLTC,8,IETH,8,OETH) stale_period=604800s age=76468005s
+rate_row sym=8,OGX rate=149168 timestamp=1705494099
+rate_row sym=8,OUSD rate=100000000 timestamp=1606288382
+GATE: STALE — issurmsynths/issuesynths/exchange revert 'A synth or OGX rate is stale' (local exact-WASM control proof in ../evidence/local_exact_wasm_stale_rate_control.log).
+Authority: core.ogx active = threshold-1 key EOS5Fv... + core.ogx@eosio.code + pools.ogx@eosio.code; no public permission; setrate/uptratelist admin-only.
+Exit economics: OUSD depegged ~$0.0003 USDT (Defiswap 637 42.03 USDT/128,155 OUSD); OUSD->OGX->EOS route ~$1.32 per 1,000 OUSD; EOS RAM cost ~1.018 EOS (~$0.054) per fresh account vs ~0.44 EOS exit value per 16.78 OUSD hop => loop net negative even with fresh rates.
+Live expected net now = $0.00 (issuance blocked); NO-GO.
+[dry-run] read-only preflight complete (gate exit code 1); no wallet/key used, nothing signed or broadcast.
+[dry-run] Reproduce exact-WASM exploit locally: ./local_poc.sh (fresh rates model); stale control: ./local_stale_control.sh.

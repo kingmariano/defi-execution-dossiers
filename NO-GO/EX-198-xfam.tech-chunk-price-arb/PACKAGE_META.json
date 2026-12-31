@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-198",
+  "protocol": "xfam.tech",
+  "chain": "Starknet",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0519,
+  "max_profit_usd": 0.0519,
+  "min_capital_usd": 4.137,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics far below $5 floor: gross extractable capped at 47,500,000,000,000 wei = $0.07272; fee 0.325403 STRK = $0.02080 (ETH-equivalent 13,651,850,540,640 wei = $0.02090); net $0.0519; escrow TVL only $0.251.",
+    "Not loopable: after one round escrow = 12,661,782,731,936 wei; second 5-share round buys add 2,584,750,000,000,000 wei leaving 2,597,411,782,731,936 but sell requires 2,736,250,000,000,000 -> short 138,838,217,268,064 wei and reverts; exhaustive DFS supply<=8 depth<=8 confirms 47.5e12 max. Only one xfam deployment holds value (others 0).",
+    "Cross-chain repatriation destroys value: StarkGate L1 claim gas 100k-200k at 278,247,034 wei/gas = $0.0426-$0.0852; net to ETH treasury +$0.009 at 100k to -$0.033 at 200k, plus L1 deposit gas $0.014-$0.028 if funding from L1; treasury-realizable value ~$0 to negative.",
+    "No flashloan needed/available: no Aave V3 or Balancer V2 on Starknet; atomic multicall self-funds peak working capital 0.00268875 ETH ($4.1165) + $0.0208 fee, returned same tx; no lock, no LP/receipt/PT token, no collateral loop.",
+    "Dossier worked but understates venue cost: dossier net $0.0518 at old pin 19983626 matches fresh $0.0519 (gross $0.0727, fee ~$0.0208), but dossier did not price L1/StarkGate repatriation gas or note exact peak intra-tx capital 0.00268875 ETH vs sum required 0.00275625 ETH; still a live bug, not a false positive."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

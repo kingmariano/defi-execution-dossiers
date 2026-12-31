@@ -1,0 +1,87 @@
+{
+ "ex_id": "EX-41",
+ "pins": {
+  "polygon": 99463301,
+  "ethereum": 26682447,
+  "polygon_timestamp": 1797900476,
+  "ethereum_timestamp": 1797900467,
+  "polygon_timestamp_iso": "2026-12-22T00:47:56Z",
+  "ethereum_timestamp_iso": "2026-12-22T00:47:47Z"
+ },
+ "stolen_tokens_raw": {
+  "WEB3": 3376555070271659798,
+  "CHAIN": 310096743616457,
+  "FXADDY": 27454984889392,
+  "FXAEDY": 10143027241432335,
+  "USDC": 1224,
+  "USDCe": 1000,
+  "WETH": 3041586392208,
+  "WBTC": 34
+ },
+ "exit_swaps": {
+  "web3_25pct_fee3000_weth_wei": 283636946630994,
+  "web3_75pct_fee10000_weth_wei": 835390585319698,
+  "chain_fee3000_weth_wei": 1371446968406,
+  "fxaddy_fee500_usdc_raw": 299,
+  "fxaedy_fee500_weth_wei": 53368976025694,
+  "wbtc_fee500_weth_wei": 9998937353836,
+  "usdce_fee100_usdc_raw": 998,
+  "stolen_weth_kept_wei": 3041586392208,
+  "total_weth_wei": 1186808478690836,
+  "total_usdc_raw": 2521
+ },
+ "prices": {
+  "ETH_USD": 1487.50411915,
+  "USDC_USD": 0.99984403085,
+  "POL_USD": 0.05589,
+  "prices_source": "DefiLlama coins API 2026-12-22T00:52Z; GeckoTerminal WEB3 price $0.5688602582"
+ },
+ "gross_usd": {
+  "weth_usd": 1.7653825006947634,
+  "usdc_usd": 0.00252060680177285,
+  "total": 1.7679031074965363
+ },
+ "gas": {
+  "gas_used_estimate": 6617770,
+  "gas_gwei_assumed": 300.0,
+  "gas_pol": 1.9853310000000002,
+  "gas_usd": 0.11096014959000002,
+  "note": "dry-run forge script estimated 6,617,770 gas; live eth_gasPrice 275 gwei, baseFee 250 gwei + priority; 300 gwei used conservatively"
+ },
+ "net_on_polygon_before_bridge_usd": 1.6569429579065362,
+ "relay_bridge_polygon_to_ethereum": {
+  "input_weth_wei": 1186808478690836,
+  "output_eth": 0.001170405333161355,
+  "output_eth_usd": 1.7409827541526437,
+  "origin_gas_pol": 0.34726716636428234,
+  "origin_gas_usd": 0.01940876192809974,
+  "quote_total_impact_usd": -0.026302,
+  "fill_seconds_estimate": 4,
+  "relayer_fee_usdc": 0.024415,
+  "min_output_eth": 0.001129207065434076
+ },
+ "net_repatriated_usd": 1.6131344494363167,
+ "capital_usd": {
+  "exploit_capital": 0,
+  "gas_buffer_pol": 3.0,
+  "gas_buffer_usd": 0.16767,
+  "bridge_eth_to_polygon_0.01eth_quote": {
+   "input_eth": 0.01,
+   "output_pol": 265.0042128419745,
+   "total_impact_usd": -0.067992,
+   "gas_eth": 5.098631581248e-06,
+   "fill_seconds_estimate": 1
+  }
+ },
+ "threshold": {
+  "go_threshold_usd": 5,
+  "net_repatriated_usd": 1.6131344494363167,
+  "passes": false
+ },
+ "dossier_reconciliation": {
+  "dossier_gas_claim": "5,118,818 gas * 275 gwei = 0.001407675 POL (~$0.00008)",
+  "actual_arithmetic": "5,118,818 * 275e9 wei = 1.407675e18 wei = 1.407675 POL; ~$0.0787 at $0.05589/POL; dry-run deploy gas 6,617,770 => ~1.82-2.15 POL ($0.10-0.12)",
+  "dossier_net": "$1.4-1.9 gross-ish; neglected correct gas scaling and bridge cost",
+  "fresh_net": "$1.61 after exit swaps, execution gas, Relay bridge fees and origin gas"
+ }
+}

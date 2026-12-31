@@ -1,0 +1,73 @@
+{
+ "eth_to_fantom": [
+  {
+   "route": "Squid Router (Axelar) ETH/USDC Ethereum -> Fantom",
+   "contract": "Axelar Fantom Gateway 0x304acf330bbE08d1e512eefaa92F6a57871fD895 (confirmed in axelarscan getChains, chain_id 250, symbol FTM)",
+   "fee": "Axelar/Squid fee + Ethereum L1 gas; exact quote UNVERIFIED (Squid API DNS failed; LI.FI /v1/chains excludes Fantom 250)",
+   "time": "minutes",
+   "minimum": "UNVERIFIED dynamic",
+   "failure_modes": [
+    "Opera declared legacy infrastructure and FTM->S Opera bridge closed 2026-06-30",
+    "Axelar/Squid route may be paused or thin for legacy Opera"
+   ]
+  },
+  {
+   "route": "CEX: buy FTM on exchange and withdraw Fantom Opera",
+   "fee": "BingX/Bitget/Bybit third-party listing: min withdrawal 7.43 FTM (~$0.137) with 0.05 FTM fee; Bitget 7.15 FTM min; Binance disabled FTM Fantom deposits/withdrawals after Sonic migration (Jan 2025)",
+   "time": "minutes-hours",
+   "minimum": "7.43 FTM (~$0.137) > entire exploit gross $0.0478; exchange policies change so account-tier UNVERIFIED",
+   "failure_modes": [
+    "FTM Fantom withdrawal disabled/suspended",
+    "minimum > gross"
+   ]
+  },
+  {
+   "route": "Portal Bridge (Wormhole) USDC Ethereum -> USDC.e Fantom then Spooky swap to WFTM",
+   "fee": "Ethereum L1 deposit gas ~200k gas * 0.278 gwei = $0.085 + Wormhole message fee + Fantom claim gas + 0.30% Spooky swap",
+   "time": "minutes",
+   "minimum": "bridge message fee + L1 gas > exploit gross",
+   "failure_modes": [
+    "token bridge paused/deprecated",
+    "USDC.e/WFTM pool slippage"
+   ]
+  }
+ ],
+ "fantom_to_eth": [
+  {
+   "route": "CEX deposit FTM Fantom -> sell -> withdraw ETH on Ethereum",
+   "fee": "exchange deposit/trade fee + ETH L1 withdrawal fee (~$0.45-$1.50 typical) + minimum/trade minimum",
+   "time": "minutes-hours",
+   "minimum": "ETH withdrawal fixed fee > entire exploit gross $0.0478",
+   "failure_modes": [
+    "Fantom Opera deposit disabled",
+    "KYC/account restrictions"
+   ]
+  },
+  {
+   "route": "Spooky swap FTM/DMD/WETH -> USDC.e -> Portal/Wormhole USDC.e Fantom -> Ethereum",
+   "fee": "Spooky swap fee/slippage + Wormhole fee + Ethereum L1 claim gas ~200k gas ($0.085 at pin)",
+   "time": "minutes",
+   "minimum": "L1 claim gas alone > gross",
+   "failure_modes": [
+    "bridge liquidity/pause",
+    "L1 gas spike"
+   ]
+  },
+  {
+   "route": "Squid/Axelar Fantom -> Ethereum USDC/ETH",
+   "fee": "Axelar/Squid fee + destination L1 gas; exact quote UNVERIFIED",
+   "time": "minutes",
+   "minimum": "UNVERIFIED",
+   "failure_modes": [
+    "Opera legacy deprecation"
+   ]
+  }
+ ],
+ "gas_token_acquisition": "Need only 0.001622 FTM (~$0.00003) for exploit gas. From ETH, any route costs >= $0.085 (one 200k gas L1 tx at pin) or 7.43 FTM CEX minimum, exceeding total gross $0.0478. Fallback: pre-existing Fantom dust only.",
+ "l1_gas_pin": {
+  "block": 26702556,
+  "gas_price_wei": 278141518,
+  "eth_price_usd": "1530.2157604"
+ },
+ "conclusion": "No economically viable ETH->Fantom->ETH treasury route at $0.0478 gross; net negative/unrepatriable. Local Fantom execution with dust works but pays < $0.05."
+}

@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-02",
+  "protocol": "Reti Pooling",
+  "chain": "Algorand",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 6.82,
+  "max_profit_usd": 7.66,
+  "min_capital_usd": 241.76,
+  "loops": 0,
+  "maturity_days": 12.08,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Epoch gate: full capture for 130/151 requires waiting to B2 round 68,458,431 (~12.08 days; maturity 2027-01-03T02:12Z); first boundary pays only 68.7% (189 pays 94.0% at ~2.89d). No permissionless shortcut; category maturity_gated.",
+    "Capital fits $500: all-in min ~$241.76 (2,500 ALGO principal + 0.0741 MBR + ~1.1 ALGO fees/min balance + ~$0.30 funding) vs $500; shortfall $0.",
+    "Profit is thin: expected net ~$6.82 after opp cost, tx fees and ~$1.50 cross-chain round trip; at 0.6% retail CEX fee each way net ~$4.4 (<$5). Best-tier CEX or low-fee route required; exact CEX fee tier UNVERIFIED.",
+    "Allbridge Core non-custodial USDC quote UNVERIFIED (API returned HTTP 500 on 2026-12-22); CEX is primary route with CEX fallback.",
+    "Principal is ALGO-denominated for ~12 days; unhedged ALGO price move can exceed $9 profit; hedge/short or accept.",
+    "Validator owner/manager can removeStake(attacker,0) refunding principal and denying reward (no principal theft); percentToValidator has no setter.",
+    "Optional target 17 has WOOF reward token ASA 2601475944 requiring opt-in; token path/value UNVERIFIED; excluded from default package (max with 17 ~$7.66)."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

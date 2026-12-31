@@ -1,0 +1,66 @@
+{
+  "fresh_block": 28391397,
+  "fresh_block_timestamp": 1798142185,
+  "fresh_wpls_price_usd": "0.00000514003363666484632597895709653888427814729520902617957440901",
+  "dust_test": {
+    "wpls_in_wei": 1000000,
+    "pepe_bought_wei": 1298580,
+    "gun_out_wei": "37639999999998583230400000053",
+    "wpls_out_wei": "1746463634449305941113",
+    "net_wpls_gross_wei": "1746463634449304941113",
+    "net_wpls_gross": "1746.463634449304941113",
+    "gas_phase1": 431620,
+    "gas_phase2": 498769,
+    "intrinsic_two_tx": 46000,
+    "gas_total": 976389,
+    "gas_cost_pls_at_pin_base_fee": "572.851989418351348722",
+    "net_pls_after_base_fee_gas": "1173.611645030953592391",
+    "net_usd_after_base_fee_gas": "0.00603240333184066511636972311930643033615062614339352310294690",
+    "net_pls_after_suggested_gasprice": "1080.542287008732236592",
+    "net_usd_after_suggested_gasprice": "0.00555402370106364409138304541889677601171801740986978243739468"
+  },
+  "optimal_stake_test": {
+    "wpls_in_wei": 2933642,
+    "pepe_bought_wei": 3809569,
+    "gun_out_wei": "110422289855060270686019105736",
+    "gross_wpls_out_wei": "2078226926054827015115",
+    "gross_net_wpls_wei": "2078226926054824081473",
+    "gross_net_wpls": "2078.226926054824081473",
+    "gross_net_usd": "0.0106821563045443820951721159623963857731880016154466707364823",
+    "gas_total_est": 976520,
+    "net_wpls_after_base_fee_gas": "1505.298078324249014513",
+    "net_usd_after_base_fee_gas": "0.00773728275579359434591373351113370854468778190941952621802397",
+    "gas_cost_at_suggested_gasprice_pls": "666.010692667234122280",
+    "net_wpls_after_suggested_gasprice": "1412.216233387589959193",
+    "net_usd_after_suggested_gasprice": "0.00725883894185634538948346800424656045013230137813475832866322",
+    "max_gross_onchain_usd": "0.0106821563045443820951721159623963857731880016154466707364823",
+    "notes": "Test sweep over 1e6..1e7 wei WPLS; max net occurred at wpls_in=2,933,642 wei (3.81e-12 PEPE stake) giving attacker reward 1.104e29 wei Gun (4.49x official Gun reserve). Dossier's closed-form ~2,078 WPLS matches; dossier dust at 1e6 was 1,724.74 WPLS at pin vs 1,746.46 fresh due PEPE/WPLS reserve change."
+  },
+  "liquidity_caps": {
+    "official_pair_wpls_wei": "3277419227867111609486",
+    "official_pair_value_usd": "0.01684604507268908",
+    "pulseX_pair_wpls_wei": "37533989995758974557",
+    "pulseX_pair_value_usd": "0.000192925971096442961919859484939757688178110981440181166000960",
+    "pair4_Gun_DAI_value_usd": "0.00159669761216769",
+    "total_all_Gun_exit_usable_usd": "0.01863569",
+    "cap_statement": "All Gun exit liquidity across official pair + PulseX pair + Gun/DAI pair is ~$0.01864; even zero gas cannot reach $5 floor."
+  },
+  "gate": {
+    "type": "one-block wait + base fee below break-even",
+    "break_even_base_fee_wei_per_gas_at_optimal": "2128196991413206.16216052922623192561340269528529881620448122",
+    "fresh_base_fee_wei": "586704673463498",
+    "fresh_suggested_gas_price_wei": "682024631003189",
+    "note": "At fresh block base fee is ~586.7e9 wei/gas; break-even ~2.128e15 wei/gas (optimal) so gate open locally, but economics kill it."
+  },
+  "min_capital": {
+    "onchain_pls_gas_usd": "0.00294487354875078774925838245126267722850021970602714451845829",
+    "onchain_stake_usd": "0.000000000015",
+    "eth_treasury_min_bridge_ETH": "0.018",
+    "eth_treasury_min_bridge_usd": "27.69174",
+    "eth_deposit_gas_usd": "0.00738",
+    "all_in_min_funding_usd": "27.69912",
+    "budget_500_fits": true,
+    "all_in_realized_net_usd": "-0.09918"
+  },
+  "loopability": "No meaningful loop: pool 6 per-block emission is fixed 1e42 Gun/block; only one block's emission is capturable per deposit/withdraw cycle; each loop repeats gas (~976k) for at most ~2,078 WPLS gross; pair reserves deplete to ~1,199 WPLS after one optimal drain (post-marketing+attacker), so subsequent loops yield less; stop after 1 loop; total extractable capped by ~$0.0186 exit liquidity. loops=0 for NO-GO."
+}

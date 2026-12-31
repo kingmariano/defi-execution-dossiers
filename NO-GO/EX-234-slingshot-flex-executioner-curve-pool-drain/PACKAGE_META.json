@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-234",
+  "protocol": "Slingshot (SlingshotFlex legacy module executioner)",
+  "chain": "Arbitrum One (chain id 42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.015323,
+  "max_profit_usd": 0.023395,
+  "min_capital_usd": 0.038718,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit gate: fresh pin 537905263 confirms 91,328 raw fUSDC but real exit is only 23,399 raw USDC = $0.023395 via Uniswap V3 fUSDC/USDC fee-500 pool 0x6D6E11ee57b784AB0B0E5738AD142016d0aC083a; Fluid erc20Out reverts NotEnoughAvailableUserBalance (LP aUSDC raw 182); CoinGecko $0.898297 / dossier $0.08203 gross is not redeemable and Dexscreener shows 0 pairs.",
+    "Net now negative: fork deploy 623,265 + attack 313,186 internal gas; drain tx gas estimate 1,015,959 = $0.031332; exit approve+swap 239,491 gas = $0.007386; all-in gas $0.038718 > gross $0.023395 => expected net -$0.015323. Even zero-gas gross ceiling $0.023395 is 213x below $5 (shortfall $4.9766).",
+    "One-shot dust not loopable (loopable=false, loops=0); max_profit_usd 0.023395 is the gross exit upper bound; no positive net path at current state. Bridge/repatriation minDeposit $0.497 (Across) plus L1 gas exceeds gross by >20x.",
+    "Other Slingshot balances protected/dust: Base core 0.120791 ETH and Polygon/BSC/Optimism/Arbitrum cores revert rescueTokens with SLINGSHOT_ADMIN_ROLE error for attacker; old Arbitrum executioner ~$0.0023; Polygon executioner native 0.2385 POL (~$0.013) not shown reachable via ERC20 module.",
+    "UNVERIFIED: full arbitrary ERC20 inventory via indexers blocked (Blockscout 403, Alchemy 429, GoldRush 402); fresh known-token reads USDC/USDC.e/WETH/DAI/native all 0; any unknown dust needs its own deploy+attack gas and cannot reach $5 unless a >$5 token appears."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

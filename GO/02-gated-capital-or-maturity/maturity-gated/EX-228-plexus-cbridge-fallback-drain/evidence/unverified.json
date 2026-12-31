@@ -1,0 +1,20 @@
+{
+ "unverified": [
+  {
+   "item": "End-to-end live claim not broadcast (read-only rule). Claim package validated against historical Arbitrum tx and historical Polygon proof payload; both proof generation and calldata decoding match historical on-chain claims.",
+   "blocker": "requires waiting 6.4d challenge period and own key; resumable claim.py included."
+  },
+  {
+   "item": "Polygon public proof-generator API availability at future claim time",
+   "blocker": "external HTTPS dependency; manual fallback: generate ExitPayload from Polygon CheckpointManager/FxRootTunnel proof locally; README documents."
+  },
+  {
+   "item": "Hop L1 USDT/USDC bridge bonder capacity is currently 0 available (getCredit==getDebit for active bonders); self-withdraw assumed",
+   "blocker": "verified onchain: L1 USDT active bonder 0xa6a6... credit=debit=56248297068709, 0x698d... credit=debit; L1 USDC active bonder 0xa6a6... credit=debit; no instant bonder. If bonder capacity appears, bonderFee 5000 raw is paid and recipient gets amount-5000."
+  },
+  {
+   "item": "Seconds-level L1 gas cost estimate for swaps (300k gas)",
+   "blocker": "live gas price 0.77-0.9 gwei; cost sensitivity computed; net remains >$5 even at 2 gwei / double gas (net ~$6.7)."
+  }
+ ]
+}

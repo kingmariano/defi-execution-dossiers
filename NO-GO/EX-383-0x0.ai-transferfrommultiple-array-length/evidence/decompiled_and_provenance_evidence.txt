@@ -1,0 +1,26 @@
+EX-383 provenance, deployed code hashes and decompiled selectors (live at pins)
+================================================================================
+Ethereum pin 26741009 (0x88b3beacce8c5ce85eca053a4e834693763963adaa34c12ff2c95e07bb15bf71) 2026-12-30T05:23:23Z
+- Arcane proxy 0x657CcB845c12eb0Fcb68B34da98C55cd83736170: 1159 B, keccak 0x6ef6aca2222534eaa152266ba49d611edd09ba9da5356b248b60419433221ae8
+- Arcane impl 0x92728968236cf856503ac4a15c21ebf1d7539fe7: 20079 B, keccak 0x06c8c3687fffd114d785edca0a061d5bdacc2e41bf2b3fa15bda2c8009a213e0 (Etherscan getSourceCode verified source length 0 => unverified)
+- RelayerManager proxy 0xCE1B18491546bcc694E7956A70A018E76FdeeeA8: 1159 B, keccak 0x90c931c7c95ef9e1e68d2d16d7e6410c7e35e0181de91163ff04ae4b62fd7227
+- RelayerManager impl 0x8f987fb5c6b40dd3d38ee0499235463fb7f4f295: 12898 B, keccak 0x4d7a0206f6bdfb8daabc50a301b156e8ea9b6974f68f0c8bcd3cbf264e8ee75a (unverified)
+- Treasury 0xCf3eFCF158Da8017549C963541ba43C08cbe3163: 2137 B, keccak 0xaed905698853bc487b847464e6ef99f6914e9c6cfc10d6a8feaa89bc850f90c1
+- 0x0 token 0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5: 13271 B, keccak 0x340cfa595cb47ebe99ec71637971e83a2b1abccd2f93a40d0df2a1ce8cd85774
+
+BNB Smart Chain pin 142304835 (0x5aef20211c037adf1b169ec63163ff614fd071f8bc13b7f7ffaf89d7baf40b01) 2026-12-30T04:36:14Z
+- Arcane proxy same address: 1159 B, keccak 0x6ef6aca2222534eaa152266ba49d611edd09ba9da5356b248b60419433221ae8
+- Arcane impl 0x889a6f9323cd9186f7aeef4f235e0c7a0d1f3c4a: 19978 B, keccak 0x2b85c79a5be3aee115c6298ee20f2b091c92f596c0d586a5b48b5ed60031750a (unverified)
+- RelayerManager proxy same address: 1159 B, keccak 0x90c931c7c95ef9e1e68d2d16d7e6410c7e35e0181de91163ff04ae4b62fd7227
+- RelayerManager impl 0xd93ab1b501686a5b3dd0eac7588f762d428d648b: 12857 B, keccak 0xd37f8329b1d85419517f640c4772f6254e88771f555a8153b5dd30b0c6590d16 (unverified)
+- Treasury same address: 2137 B, keccak 0x834f908fda7c884bcd87c8237d25de0150fe55e25939a912532c20a7d985ccb0
+- 0x0 token address expected by Arcane (bac2fa73() = 0x5a3e6A...AD5): 0 B code, keccak 0x, nonce 0, holds 0.1588990870227866 BNB accidentally at empty address. No code at 55257758, 55257759, 100000000, 140000000, 142304835.
+
+Decompiled selector/behavior evidence (Heimdall decompile of runtime bytecode):
+- Arcane selector 0x89f524e6 = transferFromMultiple(address,address[],uint256[],uint256,address,Signature[],TransferData,AnnouncementData)
+  (matching historical exploit tx calldata; see research wave_51 PoC)
+- RelayerManager selector 0x56f1612f = registerRelayer(address) (confirmed cast 4byte/decompile; live trace in bsc_register_relayer_trace.txt)
+- RelayerManager selector 0x6d1d9c41(address) = access check called by Arcane transferFromMultiple; for any non-active caller it reverts with 0x0ebd3782 (live BSC trace in bsc_transferfrommultiple_trace.json). It calls Arcane.bac2fa73() -> token address, b3950e19() -> minimum balance, then staticcalls balanceOf on that token.
+- Arcane storage slots BSC: slot2 fee recipient 0xdf5888..., slot3 token 0x5a3e..., slot4 Treasury, slot5 minimum 1e23 raw, slot6 RelayerManager, slot7 fee 90 bps.
+- Arcane storage slots ETH confirmed via reads: token 0x5a3e..., fee recipient, min 1e14 raw; live calls: owner 0x9629..., minimumRelayer0x0TokenBalance()=100000000000000, transferFeePercentage()=90, raw bac2fa73()=0x5a3e..., raw 84c4828b()=RelayerManager.
+- Verified-source claim in dossier for Arcane/RM was unverified (Etherscan source length 0 on both chains); behavior was confirmed by fork-replay of the historical Ethereum tx and live traces.

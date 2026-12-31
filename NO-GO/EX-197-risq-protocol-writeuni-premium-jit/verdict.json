@@ -1,0 +1,158 @@
+{
+  "ex_id": "EX-197",
+  "protocol": "Risq Protocol",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 141277452,
+  "state_checked_at": "2026-12-24T20:04:33Z",
+  "min_capital_usd": 4.45,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none atomic (14-day pool lockup blocks same-tx repayment; PCS V2 UNI/WBNB pair 0x014608E87AF97a054C9a49f81E1473076D51d9a3 holds 26,347.27 UNI at 0.25% fee, PCS V3 0.05%/0.25% pools hold 1,334.71/15,103.26 UNI; Aave V3 BSC UNI unlisted; Balancer V2 Vault UNI=0; fork test shows withdraw reverts and flash fee 0.002506 UNI must be externally prefunded)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.248,
+  "max_profit_usd": 0.514,
+  "maturity_days": 14,
+  "maturity_date": "2027-01-07T20:04:33Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH (Ethereum) -> BSC via LI.FI LayerSwap live quote: 0.01 ETH -> 0.0333861 BNB (fees $0.0456 + $0.0319 send gas, ~24s) or 0.345 ETH -> 119.79688 UNI (fees $1.464 + $0.032 gas, ~24s); BNB is BSC gas token; swap BNB->UNI via PancakeSwap V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E pair 0x014608E87AF97a054C9a49f81E1473076D51d9a3 (0.25% fee + small impact). Fallback: CEX ETH->BSC withdrawal or deBridge/Stargate.",
+  "bridge_route_chain_to_eth": "BSC UNI -> WBNB via PancakeSwap V2 pair 0x014608E87AF97a054C9a49f81E1473076D51d9a3 (0.25% + impact) -> ETH via LI.FI Across/LayerSwap: 0.147 UNI -> 0.000401736 ETH ($0.615) fees $0.0302+$0.015 gas ~8s; 0.074295 UNI -> 0.0001634 ETH ($0.250) fees $0.0753+$0.0054 gas ~19s; fixed exit costs exceed max $0.651 gross profit; fallback CEX BSC-USDT/UNI withdrawal (KYC).",
+  "private_mempool": "BSC has no Flashbots Protect. Use bloXroute BSC Private Tx (protected eth_sendRawTransaction via env-authenticated endpoint, PRIVATE_RPC_URL) or 48Club validator private submission; order provide before unlock in private/back-to-back txs or atomic helper; never public mempool before unlock(0) because any searcher can call permissionless unlock first.",
+  "siblings": [
+    {
+      "target": "Risq writeUNI pool",
+      "chain": "BSC",
+      "address": "0x0a985cb13e44184405990c6eD0C717AaEcEd4666",
+      "liquidity_or_cap": "1.14859 UNI pool balance; lockedPremium 0.148590471161417012 UNI",
+      "estimated_extractable": "max gross $0.651; local net after gas+14d opportunity $0.514; all-in ETH treasury net $0.248",
+      "status": "LIVE, fork-proven at block 141279052; state checked at 141277452",
+      "evidence": "evidence/risq_live_state.json; evidence/risq_live_fork_test.log; evidence/calculations.json"
+    },
+    {
+      "target": "Other 28 Risq pools on BSC",
+      "chain": "BSC",
+      "address": "list in evidence/risq_live_state.json",
+      "liquidity_or_cap": "lockedPremium = 0 at fresh block 141277452 for all 28",
+      "estimated_extractable": "$0",
+      "status": "no locked premium to capture",
+      "evidence": "evidence/risq_live_state.json"
+    },
+    {
+      "target": "Risq Polygon pools (4)",
+      "chain": "Polygon",
+      "address": "0x5454F33E563963ba578cefa1A4E3cB6B42F73422, 0x5D6e644eBeE654a78BeB1207F33ce79Ca475Fd4E, 0x6249C0e395Ab75f047183B21d2755babBD795A6f, 0x7095B510f402463df8dB51DE869629F7094487C2",
+      "liquidity_or_cap": "lockedPremium = 0 at fresh block 99626408",
+      "estimated_extractable": "$0",
+      "status": "no premium",
+      "evidence": "evidence/risq_siblings_polygon_avalanche.json"
+    },
+    {
+      "target": "Risq Avalanche pools (4)",
+      "chain": "Avalanche",
+      "address": "same four pool addresses",
+      "liquidity_or_cap": "lockedPremium = 0 at fresh block 104004388",
+      "estimated_extractable": "$0",
+      "status": "no premium",
+      "evidence": "evidence/risq_siblings_polygon_avalanche.json"
+    },
+    {
+      "target": "Duplicate/overlap check vs 223 pocs and EX-01..EX-83",
+      "chain": "all",
+      "address": "pocs/INDEX.csv",
+      "liquidity_or_cap": "no other Risq writeUNI stale-premium dossier",
+      "estimated_extractable": "none",
+      "status": "no overlap",
+      "evidence": "grep of pocs/INDEX.csv, extractables/, execution-campaign/reports"
+    }
+  ],
+  "blockers": [
+    "Economics far below $5 GO floor: entire extractable premium is 0.148590471161417012 UNI = $0.6509 gross; local BSC net after gas + 14-day 4% opportunity cost max $0.514 at x=8.8 UNI; all-in from ETH treasury after PancakeSwap V2 fees+impact and LI.FI bridge quotes max $0.248 at x=2.6 UNI.",
+    "14-day lockup (1,209,600 s): lastProvideTimestamp+lockupPeriod enforced in withdraw and propagated on share transfers; capital locked >24h until 2027-01-07T20:04:33Z if entered at pin; at larger x (114 UNI ~$500) 14-day opportunity cost $0.766 exceeds gross profit $0.645.",
+    "Atomic flashloan impossible (fork-proven): withdraw requires lastProvideTimestamp+1209600 <= block.timestamp; PCS V2 1 UNI flashloan + provide + unlock leaves 1000e18 writeUNI shares locked and withdraw reverts; repayment 1.002506265664160402 UNI only from external prefund; no writeUNI lending market; Aave V3 BSC UNI unlisted; Balancer V2 UNI balance 0; PCS V2 100 UNI flash fee 0.2506 UNI exceeds the whole premium.",
+    "Not loopable: single lockedPremium unlock event; after unlock(0) pool totalBalance includes premium and all future provides are fair NAV; other 28 BSC and 8 Polygon/Avalanche pools have lockedPremium=0.",
+    "Dossier max claim corrected: dossier x=98.07 UNI/$0.628 net was fuzz-sampled and gas-only; live within-budget x=114 UNI profit is 0.147298 UNI ($0.645 gross) but omits DEX/bridge round-trip and 14-day opportunity cost; true local net after all costs $0.514 and all-in $0.248, still far below $5."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: option already unlocked by third party or pool state/lockupPeriod changed",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight checks option state==1, lockedPremium==148590471161417012, lockupPeriod==1209600, pool token==UNI; re-run at fresh pin before broadcast"
+    },
+    {
+      "risk": "Smart contract: writeUNI transfer/lock accounting or unexpected owner action blocks withdraw",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven exit path at live state; source verified; monitor owner/lockup; tiny principal"
+    },
+    {
+      "risk": "Market: UNI price moves during 14-day lock; opportunity cost exceeds profit at large size",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use small x=1 UNI ($4.39) to limit carry; hedge or accept small absolute exposure; still NO-GO"
+    },
+    {
+      "risk": "Execution: public mempool searcher calls unlock(0) before provide; RPC/nonce/key failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private bloXroute/48Club submission or atomic provide+unlock helper; dry-run preflight; env-only keys; abort if option state!=1"
+    },
+    {
+      "risk": "MEV/copycat: front-run provide/unlock ordering or copy transaction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private ordering; single small tx; no public mempool leak; abort if premium consumed; worst case lose gas only"
+    },
+    {
+      "risk": "Bridge: LI.FI LayerSwap/Across delay/failure/minimum or fee change makes round-trip negative",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live quotes used in economics; fixed costs already kill GO; fallback CEX; test small bridge quote before any movement"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions, token classification, DeFi restrictions",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use on-chain route only; compliant jurisdiction; no CEX needed at this size; no GO broadcast recommended"
+    },
+    {
+      "risk": "Counterparty/admin: Risq owner can set lockupPeriod or unlock option; UNI/PCS token issues",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Read live state and verified source; abort on any state mismatch; downside capped at gas + principal price exposure"
+    },
+    {
+      "risk": "Worst-case loss: gas + 14-day opportunity + UNI price drift; no principal loss on post-unlock NAV",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "At x=1: gas $0.0097 + 14d opportunity $0.0067 + UNI price risk on $4.39; use private ordering to avoid failed tx"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/src/RisqJitBroadcast.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/calculations.json",
+    "evidence/lifi_eth_bnb.json",
+    "evidence/lifi_eth_uni_max.json",
+    "evidence/lifi_uni_eth.json",
+    "evidence/lifi_uni_eth_small.json",
+    "evidence/risq_broadcast_dryrun.log",
+    "evidence/risq_live_fork_test.log",
+    "evidence/risq_live_fork_test.sol",
+    "evidence/risq_live_state.json",
+    "evidence/risq_option_source.sol",
+    "evidence/risq_pool_source.sol",
+    "evidence/risq_siblings_polygon_avalanche.json",
+    "verdict.json"
+  ]
+}

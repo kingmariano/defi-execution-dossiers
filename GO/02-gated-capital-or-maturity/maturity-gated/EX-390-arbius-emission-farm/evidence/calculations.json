@@ -1,0 +1,139 @@
+{
+  "pinned_block": 537958746,
+  "pinned_timestamp": 1798608819,
+  "time_utc": "2026-12-30T05:33:39Z",
+  "eth_usd_chainlink": 1568.19570266,
+  "gas_price_wei": 20022000,
+  "aius_price_spot_usd": 0.06846782962251778,
+  "reward_formula": {
+    "engine_getReward_aius": 44.934986503739104,
+    "model1_multiplier": 0.4708488525104746,
+    "total_per_solution_first_aius": 10.578793416429608,
+    "owner_10pct_aius": 1.0578793416429608,
+    "validator_80pct_aius": 8.463034733143687,
+    "treasury_10pct_aius": 1.0578793416429608,
+    "veRewards_accrual_aius": 10.578793416429608,
+    "liquid_owner_net_of_fee_aius": 1.0543793416429608,
+    "staked_validator_reward_illiquid_note": "staked 80% cannot be withdrawn because validatorWithdraw subtracts totalHeld while totalHeld=1.0468+0.0035*N+deposit << staked=deposit+8.43*N; counted as $0 cash in P&L"
+  },
+  "primary_plan": {
+    "N_tasks": 1700,
+    "chunk_size": 50,
+    "chunks": 34,
+    "model": "model1 (best multiplier/fee among 3 live models)",
+    "owner_rewards_cumulative_aius": 1095.2286109699419,
+    "validator_staked_rewards_illiquid_aius": 8761.828887759535,
+    "treasury_aius": 1095.2286109699419,
+    "total_emission_T_aius": 10952.2861096994,
+    "pseudo_supply_before": 330390.0809775654,
+    "pseudo_supply_after": 343532.8243092045,
+    "target_supply_at_pin": 360482.2180617559,
+    "diffmul_inflection_ts": 336532.2979040227,
+    "reward_after_1700_tasks_aius": 11.131441737647618,
+    "initial_buy_aius": 805.95,
+    "task_fees_paid_aius": 5.95,
+    "total_held_after_deposit_and_fees_aius": 806.9968,
+    "withdrawable_after_3d_aius": 806.9968,
+    "final_aius_sold": 1902.2254109699418,
+    "buy_weth_quoter_exact": 0.0365046219173663,
+    "sell_weth_quoter_exact": 0.07745580585645624,
+    "buy_usd": 57.2464,
+    "sell_usd": 121.4659,
+    "task_gas_units": 882300000,
+    "task_gas_eth": 0.0176654106,
+    "task_gas_usd": 27.7028,
+    "fixed_gas_and_l1_usd": 0.03,
+    "bridge_in_fee_usd": 0.0164,
+    "bridge_out_fee_usd": 0.1415,
+    "net_profit_usd": 36.33,
+    "min_capital_eth": 0.05419549511060429,
+    "min_capital_usd": 84.99,
+    "maturity_claim_delay_s": 3600,
+    "validator_unlock_s": 259200,
+    "maturity_date_utc": "2027-01-02T07:15:39Z",
+    "solve_rate_limit_note": "solutionRateLimit=1e18 means bulkSubmitSolution n requires block.timestamp - lastSolutionSubmission > n seconds; 34 chunks of 50 need 33*~51s=~28-30 min solve window; added to calendar/maturity but gas and profit unchanged."
+  },
+  "model_comparison_at_pin": [
+    {
+      "model": 0,
+      "fee_aius": 0.007,
+      "multiplier": 0.28245231967274065,
+      "total_aius": 6.345995586222203,
+      "owner_aius": 0.6345995586222203,
+      "liquid_net_aius": 0.6275995586222203,
+      "total_attacker_if_all_liquid_aius": 5.704396027599983
+    },
+    {
+      "model": 1,
+      "fee_aius": 0.0035,
+      "multiplier": 0.4708488525104746,
+      "total_aius": 10.578793416429608,
+      "owner_aius": 1.0578793416429608,
+      "liquid_net_aius": 1.0543793416429608,
+      "total_attacker_if_all_liquid_aius": 9.517414074786647
+    },
+    {
+      "model": 2,
+      "fee_aius": 2.8e-05,
+      "multiplier": 0.24669882781678473,
+      "total_aius": 5.542704249217739,
+      "owner_aius": 0.5542704249217739,
+      "liquid_net_aius": 0.5542424249217739,
+      "total_attacker_if_all_liquid_aius": 4.988405824295965
+    }
+  ],
+  "model_difference_vs_dossier": {
+    "dossier_net_per_cycle_aius": 9.482100410848362,
+    "live_per_task_all_in_including_illiquid_staked_aius": 9.517414074786647,
+    "live_liquid_per_task_aius": 1.0543793416429608,
+    "explanation": "dossier counted 80% validator reward (8.43 AIUS/task) as net profit; live validatorWithdraw cannot pay it because totalHeld accounting underflow; liquid owner reward is 1.05 AIUS/task net of 0.0035 fee. Batch N=1700 and DEX exit quotes are needed for >$5 net."
+  },
+  "single_batch_optimization_current_state": [
+    {
+      "N": 100,
+      "net_usd": 0.9
+    },
+    {
+      "N": 200,
+      "net_usd": 5.7
+    },
+    {
+      "N": 500,
+      "net_usd": 19.5
+    },
+    {
+      "N": 800,
+      "net_usd": 28.0
+    },
+    {
+      "N": 1000,
+      "net_usd": 30.4
+    },
+    {
+      "N": 1200,
+      "net_usd": 31.7
+    },
+    {
+      "N": 1500,
+      "net_usd": 32.0
+    },
+    {
+      "N": 1700,
+      "net_usd": 36.33
+    },
+    {
+      "N": 2000,
+      "net_usd": 30.2
+    },
+    {
+      "N": 3000,
+      "net_usd": 20.9
+    },
+    {
+      "N": 5000,
+      "net_usd": -5.4
+    }
+  ],
+  "time_accrual_note": "Reward depends on pseudoSupply/targetTs(t). Target grows ~227 AIUS/day; inter-mit worst decay cliff at ts=0.93356*target. Single-batch N=1700 optimum at current state. Waiting allows larger future batches (modelled illustrative: +~$21 net at 30d, +~$59 at 90d, +~$173 at 365d only if protocol/pool/price unchanged; not counted in max_profit_usd).",
+  "gas_evidence": "fork_arbius_fresh.log: 20 tasks bulkSubmitTask+20 signal + bulkSubmitSolution +20 claim = 10,379,522 gas => 518,976 gas/task; conservative 519,000 used."
+}

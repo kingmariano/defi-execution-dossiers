@@ -1,0 +1,133 @@
+{
+  "ex_id": "EX-66",
+  "protocol": "Aperture LM (V3/V4 instant-liquidity helper)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99464028,
+  "state_checked_at": "2026-12-22T01:25:45Z",
+  "min_capital_usd": 0.0133,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: 100 wei msg.value + ~$0.0133 gas; no input token; flashloan fee would only reduce net)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.235,
+  "max_profit_usd": 2.3087,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Polygon via Across V3 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096; live quote 0.005 ETH fee 3,310,580,411,015 wei (~$0.0049), fill ~2s, output WETH 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619. Gas token POL: swap WETH->WMATIC via QuickSwap router 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff then WMATIC.withdraw(); fallbacks CEX POL withdrawal, Polygon PoS bridge, Stargate/LayerZero.",
+  "bridge_route_chain_to_eth": "Polygon->Ethereum via Across V3 SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (WETH). Live quote at profit size 0.0015197042110072 WETH: fee 10,090,137,513,547 wei (~$0.0149), output 0.001509614073493653 WETH (~$2.2334), fill ~6s; net after gas+bridge ~$2.220. Fallbacks: hold WETH on Polygon, CEX unwind, Polygon PoS bridge (~30min-3h), swap WETH->USDC + CCTP/Across.",
+  "private_mempool": "Polygon PoS: Polygon Private Mempool official endpoint (free tier, obtain URL from Polygon dashboard, set PRIVATE_RPC_URL) or bloXroute Polygon private_tx via https://api.blxrbdn.com/ with Authorization header. No keyless Flashbots Protect on Polygon; never public mempool. submit.sh --send requires explicit PRIVATE_RPC_URL. A public copycat can replace recipient and steal victim's SHIB.",
+  "siblings": [
+    "Polygon D83d SUSHI holder 0xdb3b3510f2e81f826feb8ae63346b798734f015e: 0.454367535670007115 SUSHI max allowance -> 0.838472392933302724 WMATIC (~$0.0466 gross), fork-proven drain",
+    "Polygon D83d WBTC holder 0xea95F7235F049a7cCAEee801b16c46aefE2591f7: 76 sat (0.00000076 WBTC) allowance 819,130 sat (~$0.0341 gross), fork-proven drain",
+    "Polygon D83d USDC dust holders 0x02b6709e8d92743d51a4d99f33b322716a255cf6 and 0x3d2855e5e1040f62dc4e8691a2bea32e619d2c9d: drainable 100 raw each ($0.0002); FANS holder 0xdc9ab9d7ca191b7bd9c40530b73281aa497be55e 2.86e-9 FANS (~$0, no DEX pair)",
+    "Polygon D83d ERC721: 141 approval logs, 128 unique Uniswap V3 NPM tokenIds, 84 live approved; all liquidity=0 and tokensOwed=0 -> $0; ApprovalForAll logs=0",
+    "Polygon other Aperture contract 0x8B85229E40B7ECe4161d640D29760128B524eFF6: 25 approval logs/11 pairs; all positive balances have allowance 0 (e.g., c1f4 holds 7,987.0755 token 0xc3c7 + 0.7144 WETH) -> $0",
+    "Official 26 Aperture V3/V4 contracts across 10 chains: Ethereum D83d TRU victim allowance live but TRU.paused()=true (transferFrom reverts); Arb/Base/Avax/Scroll empty positions/no value per dossier; Optimism/BSC/Unichain/Manta approval scan UNVERIFIED (explorer log API limits)",
+    "Duplicate/overlap: no other EX dossier or execution-campaign report targets Aperture LM; pocs/INDEX.csv only EX-66; EX-38 report references EX-66 as distinct"
+  ],
+  "blockers": [
+    "Economic NO-GO: live expected net now $2.235 (gross 0.0015197042110072 WETH = $2.2483 at Chainlink ETH/USD $1,479.43, minus $0.0133 gas); aggregate max across all live Polygon D83d approvals net ~$2.309; both below the $5 minimum-profit threshold",
+    "Dossier overestimated: used ETH $1,797.88 and reported $2.7212 net; live ETH $1,479.43 (-17.7%) reduces gross by $0.484",
+    "One-shot: victim SHIB balance fixed at 807,849.86269988 SHIB; drained to zero, no current loop (re-armed only if victim receives more SHIB)",
+    "Race: victim can revoke/move SHIB or public-mempool copycat can replace recipient; private endpoint required"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: closed-source 0x67b34120 calldata layout/behavior differing on live state or call reverting",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven exact patched calldata at fresh pin on deployed bytecode; code-hash/chain-id/state preflight; 2 independent negative controls"
+    },
+    {
+      "risk": "Smart contract: Aperture contract changed/paused/upgraded or victim allowance/balance changed",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No owner/admin call used; live code hash 0x44ab...7856 and victim balance/allowance checks in run.sh immediately before submit"
+    },
+    {
+      "risk": "Market: victim revokes allowance or moves SHIB before inclusion; another actor drains",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Submit promptly via private endpoint; preflight re-reads balance/allowance; worst-case loss only gas $0.0133 + 100 wei"
+    },
+    {
+      "risk": "Market: SHIB/WETH pair reserves or price move; swap slippage; thin liquidity",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live reserves 7.35M SHIB/0.0154 WETH; realized QuickSwap output; MIN_WETH_OUT_WEI=0.0015 WETH aborts bad fills; private submission avoids sandwich"
+    },
+    {
+      "risk": "Execution: 3 sequential txs; approve/swap revert; nonce/order/RPC/key failure; simulation drift",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Guarded run.sh/submit.sh; chain-id/code/state checks; once drain lands SHIB is in EOA; retry swap; no secrets in files"
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat replaces recipient and steals SHIB; victim revoke",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Mandatory private route (Polygon Private Mempool endpoint or bloXroute Polygon private_tx); never public mempool; submit immediately"
+    },
+    {
+      "risk": "Bridge: ETH->Polygon funding or Polygon->ETH repatriation delay/fee/contract risk",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "If pre-funded on Polygon no bridge; Across live quote at profit size (fee $0.0149, 6s); fallbacks hold WETH/CEX/Polygon PoS bridge; gas token swap WETH->WMATIC"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV, sanctions, CEX KYC/off-ramp, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody EOA; no on-chain KYC; profit WETH; user responsible for legal/jurisdiction review"
+    },
+    {
+      "risk": "Counterparty: Aperture abandonment, victim EOA behavior, Chainlink/QuickSwap market",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No Aperture cooperation needed; passive victim allowance; valuation from live Chainlink plus realized QuickSwap quote; timestamped reads"
+    },
+    {
+      "risk": "Sibling/unverified: other chains or hidden live approvals with material value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Full Polygon Approval log scan (546 logs), 84 NFT positions valueless, 0x8B85 scan zero drainable; aggregate $2.309; 4 other chains approval scan UNVERIFIED"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Exploit.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/approval_scan_summary.json",
+    "evidence/blocks.json",
+    "evidence/bridge_quotes_across.json",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/contract_8b85_live_scan.json",
+    "evidence/deployed_code.json",
+    "evidence/dry_run.log",
+    "evidence/dry_run_trace.log",
+    "evidence/fork_tests.log",
+    "evidence/live_rpc_reads_latest.json",
+    "evidence/live_rpc_reads_pin.json",
+    "evidence/negative_controls.json",
+    "evidence/poly_d83_approval_logs_raw.json",
+    "evidence/poly_d83_live_allowances_raw.json",
+    "evidence/poly_d83_nft_positions_live.json",
+    "evidence/sibling_scan.json",
+    "evidence/source_excerpts_historical.txt",
+    "evidence/source_status.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

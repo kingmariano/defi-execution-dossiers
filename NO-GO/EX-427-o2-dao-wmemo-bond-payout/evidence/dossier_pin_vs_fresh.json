@@ -1,0 +1,80 @@
+{
+ "dossier_pin": {
+  "block": 104476672,
+  "timestamp": 1798659910,
+  "utc": "2026-12-30T19:45:10+00:00"
+ },
+ "fresh_pin": {
+  "block": 104491246,
+  "timestamp": 1798676556,
+  "utc": "2026-12-31T00:22:36+00:00"
+ },
+ "rows": [
+  {
+   "item": "runtime bytecode",
+   "dossier": "code sizes/hashes in o2_codehashes_pin.json (e.g. OTWO d46bdd26..., TreasuryV2 3c9a6804?)",
+   "live": "keccak(runtime) fresh: OTWO 2dadc8d7... size 5369; TreasuryV2 3c9a6804... size 13998; bytes identical at dossier pin 104476672 and fresh pin 104491246",
+   "diff": "Code unchanged. Dossier codehash values for some contracts do not reproduce with keccak256(runtime bytecode) (likely different hash domain); runtime bytes identical across both pins is decisive."
+  },
+  {
+   "item": "OTWO totalSupply",
+   "dossier": "66,002,886,987 raw",
+   "live": "66,002,886,987 raw",
+   "diff": "unchanged"
+  },
+  {
+   "item": "TreasuryV2 excessReserves",
+   "dossier": "851,710 raw",
+   "live": "851,710 raw",
+   "diff": "unchanged; 2 raw after max deposit"
+  },
+  {
+   "item": "Bond 0x350c payoutFor(212927) / bondPrice / isRewardManager",
+   "dossier": "851,708 / 2500 / true",
+   "live": "851,708 / 2500 / true",
+   "diff": "unchanged"
+  },
+  {
+   "item": "wMEMO bond totalDebt",
+   "dossier": "not emphasized (dossier said totalDebt=0 for Treasury; bond totalDebt 28,760)",
+   "live": "28,760 raw; minPrice 2500 keeps price 2500",
+   "diff": "no economic effect"
+  },
+  {
+   "item": "AVAX exit output",
+   "dossier": "gOHM->WAVAX 0.0927571277051557 AVAX; gross 0.092264804 AVAX",
+   "live": "fresh fork gOHM->WAVAX 0.091960007171885377 AVAX; gross 0.091467683600326582 AVAX",
+   "diff": "-0.000797 AVAX due to gOHM/WAVAX pair reserve drift; same wMEMO purchase 0.000492323571558795 AVAX"
+  },
+  {
+   "item": "AVAX USD price",
+   "dossier": "$5.54 (CoinGecko)",
+   "live": "on-chain WAVAX/USDC $5.6289; LI.FI implied ~$5.71",
+   "diff": "Use $5.6289 on-chain; gross $0.5149 vs dossier $0.5111"
+  },
+  {
+   "item": "Gas",
+   "dossier": "912k? dossier says 911,782 measured calls + 189k intrinsic=1,100,782; net $0.35-0.39",
+   "live": "sum calls 912,022; +189k intrinsic +50k calldata=1,151,022; basefee 20.35 gwei net 0.06807 AVAX=$0.383; at 25 gwei net 0.06272 AVAX=$0.353; breakeven 79.47 gwei",
+   "diff": "matches within 240 gas; breakeven ~79 gwei confirmed"
+  },
+  {
+   "item": "ETH treasury bridge",
+   "dossier": "excluded (assumed attacker on Avalanche)",
+   "live": "LI.FI ETH->AVAX 0.01 ETH delivers 2.80631514 AVAX ($16.02) with fees $0.098 + L1 gas $0.338 = $0.436 loss; exceeds gross $0.515 and net $0.353",
+   "diff": "All-in from ETH treasury is net negative if profit is bridged/repatriated; NO-GO reinforced."
+  },
+  {
+   "item": "Flashloan",
+   "dossier": "no flash loan required",
+   "live": "wMEMO/OTWO zero Aave/Balancer balances; Aave WAVAX 10,154,324.18 (5 bps), Balancer 1,548.52 WAVAX (0 bps); atomic impossible due 432000s vesting (payout locked)",
+   "diff": "Acquisition capital dust but atomic flashloan cannot repay because vesting; rated impossible for same-tx path, capital dust ~0.0005 AVAX+gas"
+  },
+  {
+   "item": "Sibling bonds",
+   "dossier": "gOHM/LP siblings 1x; old V1 dead",
+   "live": "isRewardManager false for gOHM/LP/old; reward managers only Bond 0x350c and DistributorV2; Distributor reverts",
+   "diff": "confirmed"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "ex_id": "EX-344",
+ "protocol": "EclipseFi",
+ "chain": "Neutron",
+ "verdict": "GO",
+ "category": "maturity_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 62813546,
+ "state_checked_at": "2026-12-30T05:42:31Z",
+ "min_capital_usd": 5.75,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary \u2014 required capital is only $5.75 ($5.60 USDC -> 6.06 ATOM) << $500; no Neutron ECLIP/CosmWasm atomic flashloan lender verified, and atomic stake+lock+bond+unlock accrues 0 (claim_date=block_time; invalid coins), so cannot repay a flashloan",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 43087,
+ "expected_profit_now_usd": 13.9,
+ "max_profit_usd": 302.03,
+ "maturity_days": 1,
+ "maturity_date": "2026-12-31T05:42:31Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum USDC 0xA0b8...eb48 -> Circle CCTP TokenMessenger 0xBd3fa81B58Ba92a82136038B25aDEC7066af3155 depositForBurn to Noble domain 4 -> IBC Noble channel-18 <-> Neutron channel-30 or Noble channel-1 <-> Osmosis channel-750 -> swap USDC->ATOM on Osmosis SQS (live 5.5 USDC -> 5.998292 ATOM) -> IBC ATOM Osmosis channel-0 <-> Cosmos Hub channel-141 <-> Neutron channel-1 (Hub channel-569); all channels STATE_OPEN at pin 62813546; fund 5.60 USDC + ~$0.10 gas; fallback CEX ATOM withdrawal or Neutron USDC.nbl",
+ "bridge_route_chain_to_eth": "Sell ECLIP -> ATOM on Astroport concentrated pool neutron1vxf...6p4 via Router 2.0 neutron1xuh...hv6 -> IBC ATOM Neutron channel-1 -> Cosmos Hub channel-569 -> Hub channel-141 -> Osmosis channel-0 -> swap ATOM->USDC on Osmosis SQS pools 3505/3497 (live 22.220526 ATOM -> 20.251913 USDC) -> IBC USDC Osmosis channel-750 -> Noble channel-1 -> CCTP Noble domain 4 -> Ethereum domain 0 -> Ethereum USDC -> optional Uniswap V3 USDC->ETH; fallback Neutron USDC.nbl channel-30->Noble channel-18->CCTP or CEX; modeled fixed/gas buffer $0.75",
+ "private_mempool": "Neutron/CometBFT has no permissionless private mempool or Flashbots/MEV Blocker relay; use own Neutron node or trusted validator/dedicated RPC and preflight immediately; Unlock is sender-bound so copycats cannot spend this vault, but existing bonded holders (top account drains 113,072 ECLIP/call) can race to drain contract balance",
+ "siblings": [
+  {
+   "target": "EclipseFi eclipsepad-staking v3.5.0 code 3076 neutron19q93...makhx",
+   "chain": "Neutron",
+   "address": "neutron19q93n64nyet24ynvw04qjqmejffkmyxakdvl08sf3n3yeyr92lrs2makhx",
+   "tvl_liquidity": "31,579,372.864377 ECLIP contract balance; 1,177,840.224453 reward surplus; ECLIP/ATOM exit pool 373.63 ATOM/3,177,147 ECLIP (~$308 max exit)",
+   "estimated_extractable": "$13.90 plan at 1-day maturity / $302.03 max",
+   "status": "LIVE; simulated 1/3/10 Unlock + fresh stake-lock-bond-unlock path",
+   "evidence": "evidence/state_pin_62813546.json, evidence/sim_existing_account_pin.json, evidence/sim_bond_unlock_path.json"
+  },
+  {
+   "target": "EclipseFi staking v2.2.0 code 619 instances",
+   "chain": "Neutron",
+   "address": "neutron139rpztlfh3ulw09nu4tjx66julckhhu9yy2u3w0uqvk6fujf09gqra9x5h / neutron1g7qlf... / neutron1ja6k2...",
+   "tvl_liquidity": "1.07 ECLIP + 0 + 0",
+   "estimated_extractable": "$0.0001 dust",
+   "status": "live old version; dust",
+   "evidence": "evidence/siblings_overlap.json"
+  },
+  {
+   "target": "EclipseFi staking_v2 code 600",
+   "chain": "Neutron",
+   "address": "neutron1sfkh5l0v8lf8rkdf8yuj0m6348z8p70mtvdyn3t96ezh06h4vamsdadjzx",
+   "tvl_liquidity": "2.0 ECLIP",
+   "estimated_extractable": "$0.0002 dust",
+   "status": "live different schema; dust",
+   "evidence": "evidence/siblings_overlap.json"
+  },
+  {
+   "target": "Duplicate check vs 416 pocs/INDEX.csv and prior EX reports",
+   "chain": "-",
+   "address": "pocs/INDEX.csv match EX-344 only; no prior EX report on EclipseFi",
+   "tvl_liquidity": "-",
+   "estimated_extractable": "-",
+   "status": "no overlap/duplicate",
+   "evidence": "evidence/siblings_overlap.json"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: admin pause/migrate/update config; deployed 3.5.0 source not public vs 3.2.0 repo; stale decreasing_rewards_date causes 1%/call decay for 56 calls",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight code_id/sha256/pause/config/state immediately before each tx; conservative post-56-call floor eps=31,087 base/s; abort on mismatch; live simulation and fresh bond path verified"
+  },
+  {
+   "risk": "Market: single shallow ECLIP/ATOM pool (373.63 ATOM side; ~$308 max exit), slippage/price move; CoinGecko ECLIP price is stale ~10x above on-chain",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use live on-chain pool quotes and SQS exit quote; conservative pre-buy sale quote; size 200k vs 3.18M pool; exit promptly; max capped at pool depth"
+  },
+  {
+   "risk": "Execution: epoch decay/pagination visit timing, bond creation_date mismatch, block gas/RPC rate limits, 43,087-message batch execution",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Script reads vault creation_date after lock; batches 200 msgs/tx (~140M gas < 330M block max); uses conservative payout floor; dry-run simulation; stop when 200k ECLIP gained or balance/pause changes"
+  },
+  {
+   "risk": "MEV/front-running: existing bonded holders (top account drains 113,072 ECLIP per Unlock; ~279 calls empties contract) race or copycat observes public CometBFT mempool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No private relay on Neutron; use own/trusted validator RPC, do not disclose, execute Unlock batches immediately at maturity, monitor contract balance; worst loss limited to $5.75 upfront"
+  },
+  {
+   "risk": "Bridge: CCTP/IBC relayer delay or failure, Osmosis OSMO gas, Hub/Noble channel state, Ethereum gas spike; exact relayer fee UNVERIFIED",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "All IBC channels verified STATE_OPEN at pin; pre-fund tiny OSMO; $0.75 conservative fixed/gas buffer; fallbacks Neutron USDC.nbl channel-30->Noble->CCTP and CEX"
+  },
+  {
+   "risk": "Counterparty/admin/legal: top holder/owner can act first; ECLIP illiquid unregistered token; no insurance",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Monitor state and balance; keep upfront capital at $5.75; abandon if paused/raced; seek jurisdiction review if scaling"
+  },
+  {
+   "risk": "Token behaviour: ECLIP tokenfactory 6 decimals live; beclip cw20 has no market/pool and is abandoned",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Sell only ECLIP via live Astroport pool; abandon beclip; verified decimals/denom and live balance"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/neutron_attack.py",
+  "broadcast/requirements.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "evidence/block_pin_62813546.json",
+  "evidence/calculations.json",
+  "evidence/code_3076_hash.json",
+  "evidence/negative_controls_and_atomic_zero.json",
+  "evidence/pool_and_exit_quotes_pin.json",
+  "evidence/route_and_fees.json",
+  "evidence/siblings_overlap.json",
+  "evidence/sim_bond_unlock_path.json",
+  "evidence/sim_existing_account_pin.json",
+  "evidence/source_notes.md",
+  "evidence/state_pin_62813546.json",
+  "verdict.json"
+ ]
+}

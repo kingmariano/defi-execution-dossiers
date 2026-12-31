@@ -1,0 +1,8 @@
+EX-63 AeroSandwich helper (Base 8453): helper=0x<deployed>
+1) deploy: STEP_CODE=1 forge script script/EX63Sandwich.s.sol:EX63Sandwich --rpc-url $RPC_URL --broadcast
+2) front (cbBTC exact input -> EURC): STEP_CODE=2 HELPER_ADDRESS=0x<helper> CBBTC_IN=16500000 MIN_OUT=0 forge script script/EX63Sandwich.s.sol:EX63Sandwich --rpc-url $RPC_URL --broadcast
+   calldata: cast calldata "frontRunWithFunding(uint256,uint256)" 16500000 0
+3) back (all EURC -> cbBTC): STEP_CODE=3 HELPER_ADDRESS=0x<helper> MIN_OUT=0 forge script script/EX63Sandwich.s.sol:EX63Sandwich --rpc-url $RPC_URL --broadcast
+   calldata: cast calldata "backRun(uint256)" 0
+4) sweep: STEP_CODE=4 HELPER_ADDRESS=0x<helper> forge script script/EX63Sandwich.s.sol:EX63Sandwich --rpc-url $RPC_URL --broadcast
+NOTE: live gate ineligible (position in range; action2 reverts NotTracking). Do not broadcast.

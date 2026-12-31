@@ -1,0 +1,15 @@
+Upstream fork reference: regolith-labs/ore-stake program/src/compound.rs (fetched 2026-12-30)
+Lines 17-21:
+    let stake = stake_info
+        .as_account_mut::<Stake>(&ore_stake_api::ID)?
+        .assert_mut(|s| s.compound_fee > 0)?
+        .assert_mut(|s| s.compound_fee_reserve >= s.compound_fee)?
+        .assert_mut(|s| s.last_claim_at + ONE_DAY < clock.unix_timestamp)?;
+api/src/consts.rs:
+    pub const ONE_MINUTE: i64 = 60;
+    pub const ONE_HOUR: i64 = 60 * ONE_MINUTE;
+    pub const ONE_DAY: i64 = 24 * ONE_HOUR; // 86400
+Jade deployed ELF sha256 8cef193d2f703cb9985c0e748f25f3a85bdd9db3c9df9edc99fcebd1f536848a (unchanged).
+Disassembly of deployed Jade ELF (evidence/disassembly_guard.txt) address 0x947: reserve >= 0x61a8 (25,000)
+at 0x966-0x974: r0 = *(u64*)(stake+0x50) [last_claim_at]; r4 = r0 + 0x15180 [86,400];
+compare r4 signed vs clock.unix_timestamp; same 24h guard, error InvalidAccountData at compound_yield.rs:22.

@@ -1,0 +1,31 @@
+[EX-205] DRY-RUN / simulation only (no --broadcast). Chain 96, target 0x69b12B2A719bD665d68f7c5a04d8399ABD682184
+[EX-205] Expected on live state: net ~+0.0017 KUB (~$0.00074) after 0.001 KUB fee + ~243k gas; NO-GO.
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 202.48ms
+Compiler run successful!
+Traces:
+  [279065] Claim::run()
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [2538] 0x69b12B2A719bD665d68f7c5a04d8399ABD682184::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [3274] 0x69b12B2A719bD665d68f7c5a04d8399ABD682184::getQuestPoolBalance(1767860296035 [1.767e12]) [staticcall]
+    │   └─ ← [Return] 10000000000000000 [1e16]
+    ├─ [0] VM::deal(0x000000000000000000000000000000000000bEEF, 1000001000000000 [1e15])
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [250789] 0x69b12B2A719bD665d68f7c5a04d8399ABD682184::claimQuestReward{value: 1000000000000000}(1767860296035 [1.767e12], 10000000000000000 [1e16])
+    │   ├─ [0] 0x000000000000000000000000000000000000bEEF::receive{value: 10000000000000000}()
+    │   │   └─ ← [Stop]
+    │   ├─ [0] 0x9c20b110dE2eDB194Af998f147662d6bdc237003::receive{value: 666666666666666}()
+    │   │   └─ ← [Stop]
+    │   ├─  emit topic 0: 0xa8b338934592eb0d98270029684a1e0e5777c7237bee2df06758d9ae1b6fb9ac
+    │   │        topic 1: 0x0000000000000000000000000000000000000000000000000000019b9caf5963
+    │   │        topic 2: 0x000000000000000000000000000000000000000000000000000000000000beef
+    │   │           data: 0x000000000000000000000000000000000000000000000000002386f26fc1000000000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000025e546dd9aaaa000000000000000000000000000000000000000000000000000000006b2d885c
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+
+Script ran successfully.

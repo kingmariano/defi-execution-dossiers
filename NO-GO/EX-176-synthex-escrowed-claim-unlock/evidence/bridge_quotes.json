@@ -1,0 +1,22 @@
+{
+  "note": "Live bridge contract code checks and attempted LiFi quotes. No key-bearing URLs stored. LiFi API returned HTTP 429 rate limit; bridge fee/time/minimum are UNVERIFIED live quotes.",
+  "checked_at": "2026-12-24T20:22:35Z",
+  "eth_to_arbitrum": {
+    "canonical_route": "Ethereum L1 Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f -> Arbitrum One Bridge 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a (deposit ETH; credited as native ETH on Arbitrum; canonical withdrawal ~7 days to L1)",
+    "fast_fallback": "Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (live code 680 B) or CEX withdrawal of ETH on Arbitrum network (minutes)",
+    "gas_token": "ETH is native gas on Arbitrum One; no separate gas-token swap needed after bridging ETH.",
+    "l1_delayed_inbox_code_len": 2092,
+    "l1_bridge_code_len": 2147,
+    "l1_across_spokepool_code_len": 680,
+    "fee_time_minimum": "UNVERIFIED live quote (LiFi 429); typical canonical L1 deposit costs L1 gas only (~$0.1-0.5) and ~10 min; fast bridge fixed/relayer fee generally >$0.5; irrelevant to $0 realizable exploit."
+  },
+  "arbitrum_to_eth": {
+    "canonical_route": "Arbitrum One Bridge 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a withdrawEth (L2->L1 challenge/confirmation ~7 days, L2 gas only)",
+    "fast_fallback": "Across / Stargate / CEX withdrawal to Ethereum (minutes, fixed fee >$0.5)",
+    "net_repatriated_value_usd": 0
+  },
+  "lifi_attempts": {
+    "eth_to_arbitrum_0.01eth": {"status": 429, "body": "{\"message\":\"Rate limit exceeded, retry in 2 hours\",\"code\":1005}"},
+    "lifi_note": "No live quote obtained; 429"
+  }
+}

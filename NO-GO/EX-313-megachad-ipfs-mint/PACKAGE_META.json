@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-313",
+  "protocol": "MegaChad",
+  "chain": "MegaETH / off-chain API",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.56,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No realizable exit for MEGACHADNFT: no observable marketplace bids/floor and no on-chain sale (39 Transfer logs = 29 mints + 10 secondary == 9 deployer distributions + 1 user transfer); avoided burn 225,000 MC = $0.335211/NFT at live MC $1.489827e-6 is a cost avoidance, not cash; realizable NFT value $0",
+    "Only reward path (MOGGER staking requires >=1 NFT): fresh-pin fork block 35,797,100 proves owner-key mint of 25 NFTs gives 1.15x, staking 1,000 MC, and permissionless distributeWeeklyRewards mints 18,233,354.484938271604938258 MG backlog (live lastProcessedWeek=1 currentWeek=32); attacker earns 8,197,880.926112559127266250 MG over 7 days, but selling ALL MG into sole MC/MG LP (840 MC/42 MG) returns only 839.995683521515285396 MC = $0.0012514 ($0.001236 after 1% Kumbaya MC->WETH); hard constant-product cap 840 MC = $0.001251",
+    "No loop to $5: cumulative realizable USD never exceeds ~$0.00125 at any horizon (LP exit cap fixed; weekly emissions decay quadratically over 225 weeks; reward stream is permissionless/copyable); 1000 MC + gas ~$0.011 and bridge fees ~$0.03-0.07 exceed all exit value; break-even to $5 would need ~4,000x current LP MC reserve",
+    "Governance cannot convert to value: Framemogger current week 32 top3 all zero -> permissionless proposer reachable by burning dust (4 MC + 1 MG ~$0.000036 with 1 NFT), Jestermogger vote/timelock 1d+3d+1d and arbitrary-call execute, but all protocol contracts hold <= 1 MC + 187.83 LP ($0.0025) + dust; 77,814,375.28 MC treasury is at EOA 0x85bf..., Kumbaya pool $257.78 is external AMM, admin roles all deployer EOA -> governance-drainable < $0.003",
+    "Valid 3-field POST mint response is UNVERIFIED (read-only constraint forbids triggering server mint): live only GET 405 / malformed POST 400; source megachadxyz/mega-chad@044aaf5 matches; even assuming mint succeeds, economics/exit cap make attacker net $0; third-party API/Redis/MINTER_PRIVATE_KEY dependency and 120/min/IP rate limit",
+    "Dossier error: records net value $0.3345 avoided burn/call and calls finding EXTRACTABLE; avoided burn is not cash and MG exit cap is $0.001251; no $5 realizable value; also dossier's on-chain fork probe called distributeWeeklyRewards only locally (live backlog still unclaimed)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

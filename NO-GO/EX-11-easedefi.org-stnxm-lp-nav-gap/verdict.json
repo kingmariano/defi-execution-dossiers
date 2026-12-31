@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-11",
+  "protocol": "Easedefi.org (Ease / Armor) \u2014 stNXM",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682321,
+  "state_checked_at": "2026-12-22T00:22:35Z",
+  "min_capital_usd": 1186.4,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 withdrawDelay=172800s (2 days) makes atomic repayment impossible; Aave V3 5 bps / Balancer V2 0 / Uni V3 pool fees checked but unusable",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 2,
+  "expected_profit_now_usd": 3.42,
+  "max_profit_usd": 13.07,
+  "maturity_days": 2.0,
+  "maturity_date": "2026-12-24T00:22:35Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 target chain is Ethereum mainnet (ETH treasury chain); native ETH, 0 bridge fee, instant, no minimum, gas token ETH native",
+  "bridge_route_chain_to_eth": "none \u2014 proceeds are WETH on Ethereum; WETH.withdraw() at 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 unwraps to native ETH (gas only); exit venues Uni V3 0.3% 0xC02D0fA00C0bEC48186026c71da2E54Ebf680139 and V2 0x23bFf8ca20AAc06EFDf23cEe3B8ae296A30Dfd27; CEX exit UNVERIFIED",
+  "private_mempool": "Flashbots Protect REDACTED (alt MEV Blocker https://rpc.mevblocker.io; bundle via eth_sendBundle to https://relay.flashbots.net); submit stage request and finalize via --rpc-url private endpoint; cannot bundle across 2-day withdrawDelay; do not use public mempool",
+  "siblings": [
+    "Ethereum stNXM vault 0x5B423e07dFBA087D72840851F63A51CBe1967CdA + owned V3 LP NFT 1179242: live, totalAssets 129,905.88998 wNXM, virtual LP 7,311.91609 wNXM / 7,692.93020 stNXM, NAV 0.963246 vs TWAP 0.950471 (1.326% gap); external net $3.42, holder-only net $13.07; gross gap cap ~0.304 wNXM (~$13.72)",
+    "Ethereum stNXM/wNXM V3 pool fee500 0xfD5bAEBc1b49b870BA8BCFC11c1F4e085C4B2Fbc liquidity 7,500,090,000,000,000,000,405: target venue, live",
+    "Ethereum wNXM/WETH V3 0.3% pool 0xC02D0fA00C0bEC48186026c71da2E54Ebf680139: 105.72 wNXM + 258.92 WETH (~$388k), best exit/entry venue; not a bug sibling",
+    "Ethereum wNXM/WETH Uniswap V2 pair 0x23bFf8ca20AAc06EFDf23cEe3B8ae296A30Dfd27: 2,074.63 wNXM + 63.137 WETH (~$93.6k/side), exit venue",
+    "Ethereum wNXM/WETH V3 fee100 0x05D1dB99aea741C53Dd776cDECbc9A6842863A8f active liquidity 0 (dust), fee10000 0x058D79a4C6eb5B11d0248993fFA1faa168DDd3C0 ~$790 total, Sushi V2 0xFcff3b04C499A57778ae2CF05584ab24278A7FCb ~$126: negligible depth",
+    "Ethereum arNXM/stNXM TokenSwap 0x40dDe0A2589268C84A854eB733D90d9fE96ddD2C: fixed rate 0.96027389592, stNXM reserve 12,451.78919 vs non-DEAD arNXM claim 12,451.78919 (dust 840,083,649,635 wei), $0 extractable, not a sibling",
+    "No other active stNXM/stNXM LP deployments or cross-chain Ease/Armor stNXM vaults found; old stNXM2 reads revert; no duplicate in other EX dossiers"
+  ],
+  "blockers": [
+    "External-capital max net now is $3.42 at block 26682321 (best route 0.8 WETH via Uni V3 0.3% wNXM/WETH -> stNXM pool -> redeem/finalize: gross +$3.96, gas $0.211, 2-day 5% opportunity $0.325) \u2014 below $5 threshold",
+    "Optimum requires $1,186.19 all-in capital (0.8 WETH), >$500 budget by $686.40; within $500 budget (10-11 wNXM desired out via V2) net is only ~$2.20-$2.37 after gas and 2-day opportunity",
+    "withdrawDelay=172800s (2 days) locks capital and cannot be flashloaned atomically; finalize window is only 1 day after ready (2026-12-24T00:22:35Z to 2026-12-25T00:22:35Z) or shares return; owner EOA 0x4789... can pause/change delay/percent",
+    "Holder-only max $13.07 net requires ~50 wNXM (~$2,256.20) pre-existing inventory; acquiring 50 wNXM through on-chain DEX consumes the spread (50 wNXM V2 full roundtrip ~$0.06 after gas before opportunity, negative after; split grid max $3.42 all-in)",
+    "Live code/state still vulnerable (code hashes identical, pool TWAP/NAV unchanged) but economics and capital gate make it NO-GO; dossier 'pool reaches NAV after optimal buy' slightly overstated (loop1 +0.266552, loop2 +0.020321, loop3 -0.222861 wNXM at fixed 30 wNXM; total bounded ~0.304 wNXM)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner EOA can pause/change delay/admin percent or proxy implementation upgrade",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight code-hash/paused/delay checks; monitor owner during 2-day window; abort if changed"
+    },
+    {
+      "risk": "Smart contract: revert/rounding/unexpected burn or zero shares",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork sim/dry-run, minOut guards, exact tested route; failed tx loses gas only"
+    },
+    {
+      "risk": "Oracle/NAV: Nexus staking reward/claim/slashing/adminFees change NAV or TWAP diverges during 2-day lock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Recompute NAV vs oracle at T0, monitor during lock, small size; worst case NAV falls under TWAP"
+    },
+    {
+      "risk": "Market: wNXM depeg, thin V2/V3 exit slippage, on-chain $45.12 vs CoinGecko $47.78 discrepancy",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Cap at 0.8 WETH, split/route optimization, live minOut; accept on-chain exit not CEX quote"
+    },
+    {
+      "risk": "Execution: basefee spike above ~1.186 gwei break-even, RPC/nonce failure, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight gas check, private RPC, dry-run default, no keys in files; abort if basefee >1.2 gwei"
+    },
+    {
+      "risk": "MEV/front-running: copycat buys stNXM first or sandwiches wNXM/WETH leg",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker/private bundle; Stage B permissionless pays sender; public mempool forbidden"
+    },
+    {
+      "risk": "Bridge: none for Ethereum->Ethereum base case",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge in base path; native ETH gas; fallback bridge only if capital starts elsewhere"
+    },
+    {
+      "risk": "Regulatory/legal: wNXM/NXM classification, jurisdiction, sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public DEX, no KYC on-chain, user confirms own jurisdiction; small size; not legal advice"
+    },
+    {
+      "risk": "Counterparty: proxy upgrade authority custom slot/EIP-1967 slot zero, Uniswap/Morpho dependency, owner EOA",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verified live impl code hash; 2-day lock small vs principal; worst-case loss up to $1,186 external or $2,256 holder inventory"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex11Ease.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex11Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/StNXM_impl_verified.sol",
+    "evidence/StNXM_source_meta.json",
+    "evidence/block_26676200.json",
+    "evidence/block_26682321.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/broadcast_forksim.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/exit_and_bridge_checks.json",
+    "evidence/fork_direct_holder_route_26682321.log",
+    "evidence/fork_full_roundtrip_v2_26682321.log",
+    "evidence/fork_full_roundtrip_v3_26682321.log",
+    "evidence/fork_negative_controls_26682321.log",
+    "evidence/fork_split_venue_optimization_26682321.log",
+    "evidence/live_state_26676200.json",
+    "evidence/live_state_26682321.json",
+    "evidence/morpho_market_26682321.json",
+    "verdict.json"
+  ]
+}

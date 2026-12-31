@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-259",
+  "protocol": "ZKSynth",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.78,
+  "max_profit_usd": 1.78,
+  "min_capital_usd": 6.37,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit floor: live accessible fresh-priced collateral is only $1.986655 gross; after ~$0.20 Arbitrum gas expected net now is ~$1.78, short of the $5 floor by ~$3.22 and below dossier's ~$2.02 claim.",
+    "lUSDC collateral $1,682.10 (66,328.44879546 lUSDC redeemable at exchangeRate 253,601,595,503,817; Lodestar getCash 2,104.09 USDC) is fully blocked: PoolC PriceOracle.getAssetPrice(lUSDC) and Lodestar PriceOracleProxyETH.getUnderlyingPrice(lUSDC) revert Price not fresh because getPriceFromChainlink requires startedAt==updatedAt and Chainlink USDC/USD last 20 rounds all have 11-13s difference; no permissionless oracle update (admin/guardian only _setAggregators); SytheX source 0xD89b... has no update.",
+    "0xc98f (USDC 0.022208) is also blocked: its accountCollaterals list includes lUSDC with zero balance, so PoolLogic.accountLiquidity calls the stale lUSDC oracle and reverts; accessible set is exactly the 4 dossier victims (PoolC 0x1034 WETH/ARB/USDC + 0x5401 WBTC; PoolF 0x92ff WETH + 0x90f8 USDC).",
+    "Other pool token balances are inaccessible: shares=0 collateral holders cannot be liquidated (liquidate requires liq.debt>0); Pool._transfer reverts TRANSFER_FAILED (shares non-transferable); no admin/withdraw path; only 11 accounts have shares>0 & collateral (4 lUSDC, 1 zero-balance-lUSDC 0xc98f, 4 accessible victims, 2 zero-collateral debt accounts).",
+    "No time-accruing/loop/repeat path: all accessible positions liquidate in one flashloan transaction; lUSDC oracle is structurally stale unless privileged admin acts; cross-chain exit fees exceed profit. Would flip to GO only if PoolC lUSDC aggregator/oracle is fixed externally (then ~$1,682 > $5) or new fresh-priced borrowers deposit >$5 collateral."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

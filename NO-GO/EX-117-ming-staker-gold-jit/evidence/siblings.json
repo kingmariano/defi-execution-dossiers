@@ -1,0 +1,54 @@
+{
+ "duplicate_check": {
+  "pocs_index_scan": "EX-117 only match for MING/StakerGold in pocs/INDEX.csv (223 EX rows); no other EX dossier or prior report overlaps MING",
+  "protocol_chains": "DefiLlama protocol ming chain Binance only; addresses/ming.json 46 direct deployer creates + factories/vaults/accounts all BSC; no cross-chain sibling"
+ },
+ "sibling_table": [
+  {
+   "target": "MING current Staking/Treasury JIT",
+   "chain": "BSC",
+   "address": "Staking 0x9515...; Treasury 0x4279...",
+   "liquidity": "Treasury stakerGoldHeld=344 XAUT units ($1.24); Staking XAUT=1,608 units; totalStaked=1.177948 MING",
+   "estimated_extractable": "in-chain net $0.782 at 0.003 BNB",
+   "status": "LIVE, fork-proven at 141275823; gold 344 unchanged from pin 141042287",
+   "evidence": "live_state.json; fork_poc_fresh.log; fork_drainer_test.log"
+  },
+  {
+   "target": "Legacy Staking v0 0x2fc9... (TRIAL era)",
+   "chain": "BSC",
+   "address": "0x2fc9c43b177c70820353617f253ba4afd588fe9e",
+   "liquidity": "totalStaked 522.275 TRIAL; XAUT balance 8 units ($0.029)",
+   "estimated_extractable": "<=8 XAUT units gross ~$0.029, no pending Treasury push / TRIAL pools dust; below gas/economics",
+   "status": "LIVE tiny; Treasury v0 has no stakerGoldHeld getter (legacy selector absent) and XAUT=0; no pending gold",
+   "evidence": "live_state.json siblings"
+  },
+  {
+   "target": "Legacy Staking v3 0x394d... (GNIM era)",
+   "chain": "BSC",
+   "address": "0x394d0ddcc0cca8082ade5eccec348b58e754df47",
+   "liquidity": "totalStaked 12.1402 GNIM; XAUT balance 54 units ($0.195)",
+   "estimated_extractable": "<=54 XAUT units gross ~$0.195 if any gold push existed; Treasury v3 gold=0 and GNIM pools dust; no active gold inflow",
+   "status": "LIVE residual; Treasury v3 stakerGoldHeld=0/XAUT=0; no active gold inflow",
+   "evidence": "live_state.json siblings"
+  },
+  {
+   "target": "Legacy Staking v1/v2/v4/v5 (GNIM/DONTBUY)",
+   "chain": "BSC",
+   "address": "0x1625...,0x2066...,0x09b2...,0x6fa3...",
+   "liquidity": "totalStaked 1.16/0/0/0; XAUT 0; Treasury v5 DONTBUY stakerGoldHeld=0, XAUT=0, BNB=0.00414",
+   "estimated_extractable": "0",
+   "status": "no pending gold, zero or dust balances",
+   "evidence": "live_state.json siblings"
+  },
+  {
+   "target": "MingRewardVault 0xb007... reserve 954,353 MING",
+   "chain": "BSC",
+   "address": "0xb007EF6EDEB3bBC3500D820acCE4476CC42188F8",
+   "liquidity": "954,353 MING reserve in Token Dock",
+   "estimated_extractable": "not directly reachable; release only by GridMining at 1 MING/round; no unprivileged drain path in dossier audit",
+   "status": "LIVE reserve, out of scope for same Staking JIT bug",
+   "evidence": "addresses/ming.json; dossier source"
+  }
+ ],
+ "note": "Only current Staking/Treasury has nonzero pending stakerGoldHeld (344 units); legacy stacks have 0 pending gold and <=62 XAUT residual units total, far below economics."
+}

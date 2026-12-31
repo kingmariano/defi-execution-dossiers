@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-362",
+  "protocol": "LoTerra",
+  "chain": "Terra Classic",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 31942428,
+  "state_checked_at": "2026-12-30T04:20:17Z",
+  "min_capital_usd": 10.18,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Impossible for atomic/acquisition/LP/PT/collateralized variants and unnecessary for working capital. Live checks at Terra Classic block 31942428: chain is CosmWasm-only columbus-5 with no Aave V3/Balancer V2/Morpho Blue/Uniswap V3 deployments and no verified atomic flashloan lender; even if one existed the 90,000-block poll expiry (~6.21 days) plus 600s Play and 300s collect windows cannot be traversed in one tx. Required working assets are dust: 1,000,000 uusd seed (recoverable; net 200,165 uusd cost = $0.00060) + 32 uusd tickets + 225 uusd LOTA + ~300 LUNC gas ~= $0.011; full route min capital $10.18 (Bitget minimum withdrawals inventory), far below $500. No LP/receipt/PT token exists for LOTA staking (internal balance, unbonding 100,000 blocks) or lottery claim (non-transferable mapping); no collateralized loop. Non-atomic substitute = own $10.18 CEX-funded inventory held ~6.21 days.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 5.74,
+  "max_profit_usd": 5.74,
+  "maturity_days": 6.21,
+  "maturity_date": "2027-01-05T09:45:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Arbitrum USDT via Relay: live quote 0.0067 ETH -> 10.295225 USDT (impact $0.0465/0.45%, ~1s); exact plan needs 0.0066027 ETH (~$10.18) -> ~10.1457 USDT. Deposit USDT to Bitget Arbitrum (deposit enabled, fee 0). Buy 1,700 USTC at ask 0.003021 (taker 0.1%) and 142,100 LUNC at ask 0.00003518 (taker 0.1%); withdraw on Terra Classic native networks: USTC min 1,667.22240746 fee 0.8 USTC, LUNC min 142,045.454545 fee 70 LUNC (both enabled live). Fallback on-chain: Squid/Axelar Ethereum->Osmosis -> pool 560 USDC->USTC -> IBC Osmosis channel-72 to Terra Classic channel-1 (channels OPEN; fee UNVERIFIED, Squid API needs integrator ID). Wormhole Terra Classic dead since 2025-07-14; Allbridge Classic discontinued Nov 2026; Hyperlane USTC warp synthetic tokens have zero Uni/Sushi/Pancake pairs and monitor overall down (ETH pending 8,045 min); not usable.",
+  "bridge_route_chain_to_eth": "Terra Classic: swap 3,096,081,253 ALTE -> 2,012.788239 USTC via Terraswap pair terra18adm0emn6j3pnc90ldechhun62y898xrdmfgfz (live simulation 2,012,788,239 uusd; 0.3% commission included). Wallet total 3,711.787849 USTC + 141,880 LUNC. Deposit to Bitget Terra Classic network; sell USTC at bid 0.002998 (depth 12,797) -> $11.1279 gross -0.1% = $11.1168; LUNC at bid 0.00003514 -> $4.9857 gross -0.1% = $4.9807; total ~$16.0975 USDT. Withdraw USDT on Arbitrum (min 5, fee 0.1) -> $15.9975; Relay Arbitrum USDT->Ethereum ETH live quote 16 USDT -> 0.010328238 ETH (impact $0.0556/0.35%, ~4s; ETH $1,541.75) -> $15.921; net $5.74 vs $10.18 in. On-chain fallback: IBC channel-1 to Osmosis channel-72 (ibc/BE1BB42D...; pool 560 has 3.28M USTC/440.6k OSMO), swap to USDC, bridge via Noble CCTP V1 outbound (winding down until 2027-01-12; burn limits UNVERIFIED) or Squid/Axelar.",
+  "private_mempool": "Terra Classic (non-EVM): no private mempool; Tendermint public tx gossip/block-proposer ordering. Use direct trusted RPC/own node, atomic batch Play{}+Register 32 combos in one tx (implemented in broadcast/main.mjs), execute present/play/claim/collect promptly, and monitor. Copycat risk: any staker (121 holder entries, 71 nonzero; admin holds 100,000,001,000 micro-LOTA = 39.14% of 255,486,851,970 bonded) can vote no (even 1 micro-LOTA) or admin can toggle safe_lock; a copier can register the same 32 combos for 32 uusd (~$0.0001) and split rank-6 prize (~50% -> net ~$2.6 <$5). Claim/Collect pay only to stored winner address so direct theft is not possible; splitting/griefing is.",
+  "siblings": [
+    "Lottery v2 terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w code 2029: primary live target, 3,096,081,253 micro-ALTE (~$6.01 gross), verified governance bypass on exact deployed wasm (sha256 89670edd...d97a46e) in cosmwasm-vm full flow.",
+    "Lottery v1 terra1e7hzp3tnsswpfcu6gt4wlgfm20lcsqqywhaagu code 186: holds 4.30M LOTA + 1 uusd; dead/stale Config schema (missing altered_contract_address), no usable path.",
+    "Lottery variants code 5570 terra1ehv... (8 uusd), 5575 terra1896... (158.9 uusd), 5697 terra1w4e... (1.75 LUNC+0.24 uusd): no ALTE jackpot/active configs.",
+    "Family contracts (40 total from deployer terra1th7...): staking v1/v2, Rapido, marketplace, space-wager, dogether, multisig reviewed; no unprivileged drain; admin/proposal-gated or fixed payouts; Rapido 9,043 uusd etc not extractable.",
+    "Cross-chain: no LoTerra deployment on other chains; DefiLlama/GitHub single Terra Classic family.",
+    "Duplicate/overlap check: pocs/INDEX.csv 416 rows contains only EX-362 for LoTerra; EX-01..EX-223 reports contain no LoTerra target; no overlapping GO/duplicate."
+  ],
+  "blockers": [
+    "Maturity-gated: poll end_height = proposal block + 90,000 blocks; measured 5.96295 s/block -> 536,670 s = 6.2115 days. At fresh pin 31942428 expected poll expiry ~2027-01-05T09:25Z and final exit ~2027-01-05T09:45Z if setup runs immediately (exact = setup block+90,000 then ~20 min play/claim/collect). No shortcut exists.",
+    "Governance race: any of 71 nonzero stakers (121 holder entries; top admin holds 39.14% of bonded LOTA) can vote no and reject (yes=1/no>=1 -> yes=50 no=50>33), or admin can toggle safe_lock; public 6.21-day window. Copycat can register same 32 combos and split rank-6 prize (~50% -> net ~$2.6 <$5).",
+    "Economics thin and price-sensitive: dossier headline ~$2,013.78 was based on $1 USTC; live USTC ~$0.002986 gives gross ALTE value only $6.008-$6.03; all-in net $5.74. Net falls below $5 if USTC <~$0.00280 (-6.3%) or fees/liquidity change over 6.21 days.",
+    "CEX route dependency: primary funding/exit requires lawful KYC Bitget account (USTC/LUNC Terra deposit/withdraw enabled live; fees/min verified). On-chain fallback via Osmosis/Noble CCTP has UNVERIFIED ETH->Osmosis fee (Squid API key) and CCTP V1 Noble winding down 2027-01-12 with unverified burn limits; Wormhole/Allbridge Classic/Hyperlane not usable.",
+    "Dossier error corrected: must use default drand chained beacon (https://api.drand.sh/public/{round}; Terrand step2 pubkey 868f005e... matches default chain genesis 1595431050 period 30), NOT quicknet; stored round 1757969 matches default. ALTE rebase window ~305s needs timing; full deployed-wasm flow verified locally (no broadcast)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/governance: any staker votes no during 6.21d public window or admin toggles safe_lock",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor polls/config before each stage; abort on any no vote/rejected poll/safe_lock; only dust/fees at risk at setup; use fresh proposals if needed"
+    },
+    {
+      "risk": "Smart contract: admin migrates/renounces/locks; deprecated path or unexpected state change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live pin checks safe_lock=false, poll_count=22, lottery_counter=60, block_time_play past, code hash unchanged; abort on any change"
+    },
+    {
+      "risk": "Market: USTC price drop (>~6.3% breaks $5 net) or ALTE/USTC pool liquidity/slippage/rebase during exit",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Small $10.18 inventory; re-quote Terraswap and Bitget before exit; sell immediately after collect; check ALTE balance/rebase window; break-even USTC ~$0.00280"
+    },
+    {
+      "risk": "Execution: gas/RPC/revert/nonce/stage ordering/wrong drand chain or round",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default; preflight balances/config/timing; atomic Play+Register batch; script verifies default drand response has previous_signature and waits for round time; generous gas buffers"
+    },
+    {
+      "risk": "MEV/copycat: public Tendermint mempool, copied registration splits rank-6 prize, front-run Play batch",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Own/direct RPC; atomic Play+Register; submit promptly; monitor; low chain activity; if split detected, stop inventory and reassess"
+    },
+    {
+      "risk": "Bridge/CEX: Bitget KYC/jurisdiction/deposit-withdraw suspension, fee/min changes, Relay failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live Bitget API checks (deposit/withdraw enabled, mins/fees), Relay fallback, Gate/KuCoin enabled, IBC Osmosis fallback; withdraw promptly; small size"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML, sanctions, token classification (USTC/LUNC/ALTE)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use lawful verified account; on-chain IBC alternative reduces CEX dependence; keep records"
+    },
+    {
+      "risk": "Counterparty: exchange custody, orderbook gap, Relay relayer/quote, ALTE token issuer rebase/admin",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Split orders, tight timing, check live quotes, withdraw quickly; no leverage; ALTE contract immutable code 416"
+    },
+    {
+      "risk": "Token behavior: ALTE cw20-elastic rebase, CW20 hooks, LOTA staking unbonding, uusd tax (currently 0)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live balances/queries; verify tax_rate=0; exact cw20 send/swap hooks tested via deployed VM/source; collect then swap immediately; check ALTE balance"
+    },
+    {
+      "risk": "Worst-case loss: governance rejected/safe_lock/copycat/CEX freeze or price crash on ~$10.18 USTC+LUNC inventory plus <$0.02 gas; principal recoverable unless price collapse/exchange freeze",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Deploy only $10.18 (<$500 budget), never add more before governance passes; stop on first adverse signal; sell inventory promptly"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/main.mjs",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned_templates.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun_acquire_lota.log",
+    "evidence/broadcast_dryrun_setup.log",
+    "evidence/calculations.json",
+    "evidence/cosmwasm_vm_full_flow.log",
+    "evidence/drand_verification.json",
+    "evidence/live_state.json",
+    "evidence/loterra_full_flow_poc.rs",
+    "evidence/market_and_bridge_quotes.json",
+    "evidence/raw_lcd.json",
+    "evidence/raw_terraswap_lcd.json",
+    "evidence/staking_holders.json",
+    "evidence/terraswap_chain_params.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+ "required_assets": "18 GFA NFTs (accumulator A) + 5 GFA NFTs (manipulator inner/outer coins) bought from AlianaSale; 8,476 multi-block reentrancy cycles; then ~238 block-by-block withdrawPending claims; profit is GFT sold on Mimo v2.",
+ "hypothesis_1_atomic_flashloan_required_asset": {
+  "GFT_provider": "Mimo v2 GFT/WIOTX pair 0x53bdD... has 1,085,928 GFT; UniswapV2 flash swap interface swap(amount0Out,amount1Out,to,data)/uniswapV2Call is available, and Mimo v3 pools have 1,817 GFT. Could flash-borrow 17,937 GFT to buy NFTs in one tx, but the exploit cannot complete in one tx: 8,476 cycle transactions spanning blocks + 238 reward-accrual blocks separated by block time are required; atomic repayment impossible. Also GFA NFTs cannot be flash-borrowed (no NFT lending market on IoTeX).",
+  "result": "IMPOSSIBLE atomically"
+ },
+ "hypothesis_2_acquisition_only_flashloan": {
+  "detail": "Flash-borrow 17,937 GFT (available from Mimo v2 pair) to buy 23 NFTs; but NFTs must be held and deposited across the multi-block manipulation/claim period; GFT cannot be repaid until after the exploit, so not atomic; GFT/USDC flashloan fees on Mimo (0.3% v2) would be ~54 GFT (~$0.12) if atomic, negligible vs profit, but atomicity is impossible.",
+  "result": "NOT FEASIBLE atomically; non-atomic own-capital funding required ($41.95 GFT purchase + $23.40 gas)"
+ },
+ "hypothesis_3_lp_receipt_pt": {
+  "result": "NOT APPLICABLE: no LP/receipt/PT token represents GFA NFTs or staked v1 claim; Mimo LP tokens cannot be used to acquire GFA without swapping; no NFT lending/borrowing venue found on IoTeX."
+ },
+ "hypothesis_4_flashloan_plus_collateralized_loop": {
+  "result": "NOT APPLICABLE: no verified lending market accepting GFA NFTs or AlianaMinting positions as collateral on IoTeX; no way to loop NFTs."
+ },
+ "hypothesis_5_cross_chain_nonatomic": {
+  "result": "Non-atomic ETH->IoTeX funding via ioTube BSC USDC_b/USDT_b bridge (BSC TokenCashier 0x78de1E0b... / IoTeX TokenCashier 0xa016f866...), or Binance IOTX withdrawal; swap to IOTX/WIOTX on Mimo. This is the viable funding route; not a flashloan."
+ },
+ "final_determination": "impossible (atomic/multi-block+NFT collateral); own capital ~$71.35 all-in under $500 budget; flashloan not needed and cannot replace multi-block requirement.",
+ "flashloan_feasible": false,
+ "flashloan_fee_usd": 0.0,
+ "flashloan_provider": "none \u2014 no atomic lender for GFA NFTs; multi-block 8,476-cycle + 238-block reward accrual cannot be repaid in one tx; Mimo v2/v3 GFT flash liquidity exists (1,085,928 GFT v2) but atomicity fails"
+}

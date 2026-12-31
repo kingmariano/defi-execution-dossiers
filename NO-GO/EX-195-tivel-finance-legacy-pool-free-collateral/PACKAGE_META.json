@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-195",
+  "protocol": "Tivel Finance",
+  "chain": "zkSync Era",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.6308,
+  "max_profit_usd": 0.6308,
+  "min_capital_usd": 0.2405,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: fresh fork at zkSync block 73,512,954 drains exactly 915,794 raw USDC (gross $0.9156); all-in net after exploit gas $0.0835, official L1->L2 funding $0.1561 and Relay USDC.e->ETH output $0.8663 is $0.6308, below $5 by $4.37; local-only net is only $0.8321 (<$5).",
+    "All 37 Tivel pools theoretically hold only 937,466 raw USDC + 10,769,404,839,072 wei WETH free/available (gross $0.9538); extra pools add $0.038 gross while extra gas exceeds it; max net $0.6308.",
+    "Not loopable: after one open quoteInDebt=915,794 makes quoteReserve-quoteInDebt-accFee underflow for any next open (fork-confirmed revert); no repeat/loop.",
+    "No flashloan needed (1 wei WETH + $0.0835 gas is dust); min capital from ETH treasury $0.2405 fits $500; decisive blocker is only sub-$5 economics."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,162 @@
+{
+ "ex_id": "EX-241",
+ "protocol": "Titan Exchange",
+ "chain": "Solana mainnet-beta",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 487608878,
+ "state_checked_at": "2026-12-30T01:20:40Z",
+ "min_capital_usd": 0.052918,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - not applicable/unnecessary: no token or SOL principal borrowed; each sponsor reimbursement (1,005,000) credits before its paired tip (1,000,000), so no tip float is required; only ~0.000891 SOL rent-exempt wallet floor; no lender can manufacture a PDA-bound onboarded SponsorshipTracker",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0.007128,
+ "max_profit_usd": 0.036828,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Solana: LI.FI/relaydepository live quote 0.01 ETH (~$15.4) -> 0.256665 SOL, fees $0.138 (fixed $0.0385 + relayer gas $0.0549 + service $0.0446), ~1s; fallbacks Wormhole Portal, deBridge DLN, Relay/Jumper, CEX; SOL gas token delivered; fixed $0.138 is 3.75x max profit $0.0368",
+ "bridge_route_chain_to_eth": "Solana->ETH: LI.FI reverse live quote rate-limited HTTP 429 (UNVERIFIED; earlier 0.001 SOL 422 below min); routes LI.FI/Relay/Jumper, Wormhole Portal, deBridge DLN, CEX SOL deposit->sell->ETH withdraw; fixed fees same order >=$0.14 > $0.0368 max profit; net to ETH treasury <=$0",
+ "private_mempool": "Solana has no private mempool; options Jito bundle/block-engine (tip to Jito accounts), direct staked TPU/own validator, or priority fee ComputeBudget SetComputeUnitPrice; tracker PDA bound to signer so copycat cannot spend this wallet's quota; rival could only drain shared vault with own tracker; worst case sender loses 5,000-lamport base fee/tx",
+ "siblings": [
+  {
+   "target": "SponsorTipPayment over-credit",
+   "chain": "Solana",
+   "address": "sponsorKDrY6B1TXJQ5GKUdvGNSbSKRsW8UxGp82Q5Q / vault HSNvdhAEvXtNfMjE5h6qyVSQmqQ1weEhg8LFi8Z11vMn",
+   "tvl_or_liquidity": "vault 8,462,107,847 lamports (8.462107847 SOL ~$502.65); 12,052 trackers",
+   "estimated_extractable_usd": 0.036828,
+   "status": "live bug; typical quota25 $0.007128; max live quota128 (deployer dpycD9R...) $0.036828; whole-vault unbounded ceiling $2.42; fresh wallets blocked",
+   "evidence": "evidence/mainnet_simulations.json; evidence/calculations.json"
+  },
+  {
+   "target": "T1TAN swap router",
+   "chain": "Solana",
+   "address": "T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT",
+   "tvl_or_liquidity": "upgrade authority H92m; last deploy 485563596; ELF 3.55MB",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged drain found in probes (Atlas ATA substitution OwnerMismatch 0x4; ledger close 6012/6014)",
+   "evidence": "evidence/siblings_overlap.json"
+  },
+  {
+   "target": "TitanLoz limit orders",
+   "chain": "Solana",
+   "address": "TitanLozLMhczcwrioEguG2aAmiATAPXdYpBg3DbeKK",
+   "tvl_or_liquidity": "36 vaults (dossier 632.22 wSOL + 50,741 USDC); last deploy 437690506",
+   "estimated_extractable_usd": 0,
+   "status": "fake feeReceiver/taker custom5, wrong maker cancel custom2, fake full close panic; withdraw layout unsolved residual risk",
+   "evidence": "evidence/siblings_overlap.json"
+  },
+  {
+   "target": "Titan perps/predict/claim/volume-check",
+   "chain": "Solana",
+   "address": "HvKBt... / TitanPMK... / c1aim... / check...",
+   "tvl_or_liquidity": "separate upgrade authority dpycD9R...; not on aggregator flow",
+   "estimated_extractable_usd": 0,
+   "status": "not reachable; no extractable path",
+   "evidence": "evidence/mainnet_simulations.json"
+  },
+  {
+   "target": "Other SponsorshipTracker PDAs",
+   "chain": "Solana",
+   "address": "12,052 trackers (9,966@25, 712@10, 202@0; only 2 >25)",
+   "tvl_or_liquidity": "quota128=deployer dpycD9R..., quota50=other",
+   "estimated_extractable_usd": 0,
+   "status": "PDA-bound to each user; cannot transfer/create without sponsor authority; need 702 typical trackers for $5",
+   "evidence": "evidence/trackers.json; evidence/calculations.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "416 dossiers + EX-01..223",
+   "address": "pocs/INDEX.csv",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-241 matches Titan Exchange; no overlap with EX-240 or known EX-400/401 vs EX-51, EX-371 vs EX-150",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Economic ceiling <$5: typical onboarded quota25 tracker nets 120,000 lamports = $0.007128 at SOL $59.40; max live quota128 tracker nets 620,000 lamports = $0.036828 (4 txs of 32 pairs); even unlimited quota draining entire 8.462 SOL vault at 0.5% leakage nets 40,780,000 lamports = $2.422 after per-tx fees, still <$5.",
+  "Precondition/gate: fresh wallets have no SponsorshipTracker and fail UninitializedAccount (live sim funded 46Nb3...); Initialize/Modify require sponsor authority 46Nb3c42... signature; only 2 of 12,052 trackers have quota >25 and quota128 belongs to Titan deployer dpycD9RwY5PQw375YvkrmPU7neAM4JTbwtMMWeXBcKL; quota is finite u16 with no recharge/time accrual.",
+  "Cross-chain costs: live ETH->Solana LI.FI quote fees $0.138 (fixed $0.0385 + relayer gas $0.0549 + service $0.0446) is 3.75x max profit $0.0368; Solana->ETH reverse fixed costs same order >=$0.14; net to ETH treasury <=$0.",
+  "Dossier corrections: claimed max single tx ~25 pairs / 6 txs = 610,000 lamports; live 32 pairs/tx (64 instructions, 1126 bytes, 137,856 CU) -> 4 txs = 620,000 lamports, still <$5. Claimed 25,000,000 lamport (0.025 SOL) tip float required; false because SponsorTipPayment credits 1,005,000 before each paired 1,000,000 tip transfer; LiteSVM success from 770,879 lamports (rent floor ~890,880); incremental capital $0 for funded wallet.",
+  "What flips verdict: vault scales >~200x or net leakage >~83x; sponsor authority dropped/permissionless tracker creation with >702 controlled quota25 wallets; attacker obtains deployer or hundreds of onboarded keys; bridge fixed fee <$0.03. None live."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: sponsor program upgraded/fixed, vault layout/discriminator changed, authority changes",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight ProgramData ELF sha256 c64da9a3... len 56616, upgrade authority H92m..., vault data 00fe owner, live simulate before broadcast; abort on mismatch; residual: If changed abort; only base fee lost"
+  },
+  {
+   "risk": "Market: SOL USD price moves; profit 0.00062 SOL max",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Value already ~$0.037 max; live SOL $59.40; no market swap inside exploit; residual: Negligible USD impact"
+  },
+  {
+   "risk": "Execution: instruction/tx size limits, compute budget, quota exhausted, wrong cluster, RPC rate limit",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Max 32 pairs (64 ix, 1126 B, 137,856 CU<200k); batch splitting; genesis check; fresh blockhash; signed pre-simulation; sequential confirm; residual: Lose 5,000 lamports per failed tx"
+  },
+  {
+   "risk": "MEV/front-running: rival onboarded tracker drains shared vault concurrently; Solana has no private mempool",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Tracker PDA bound to signer; self/nonallowlisted tips custom1; Jito/own TPU optional; atomic batches; tiny incentive; residual: Cannot steal this wallet reimbursement; only own send fee at risk"
+  },
+  {
+   "risk": "Bridge/funding: fixed bridge/CEX fees exceed profit, rate limits, wrapped-asset/custody risk",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live ETH->Solana quote $0.138 shows 3.75x max profit; do not bridge for $0.037; CEX fallback costs more; residual: Net to ETH treasury <=$0"
+  },
+  {
+   "risk": "Regulatory/legal: taking sponsor subsidy; disclosure/tax; sanctions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Authorized research only, no broadcast; disclose; tiny value; residual: Minimal"
+  },
+  {
+   "risk": "Counterparty/admin: Squads v4 H92m can upgrade/withdraw vault; sponsor authority can zero trackers; quota128 owned by deployer",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No dependency on deployer wallet; verify live program/vault each run; abort on change; do not assume admin will not act; residual: Path can be killed anytime; max tracker inaccessible without deployer key"
+  },
+  {
+   "risk": "Token behavior: SOL lamports; allow-listed tip account TJz absent pre-tx; System transfer creation/rent",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live simulation confirms TJz created with 25,000,000 post; self/nonallowlisted tip custom1; no SPL token risk; residual: Revert -> base fee only"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "verdict.json",
+  "broadcast/README.md",
+  "broadcast/run.sh",
+  "broadcast/titan_sponsor_execute.py",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_dryrun_quota128.log",
+  "evidence/calculations.json",
+  "evidence/live_accounts.json",
+  "evidence/mainnet_simulations.json",
+  "evidence/min_cap_test.js",
+  "evidence/min_cap_test.json",
+  "evidence/negative_controls.json",
+  "evidence/poc_fresh_out.json",
+  "evidence/poc_fresh.log",
+  "evidence/poc_sponsor_reimb.js",
+  "evidence/siblings_overlap.json",
+  "evidence/sponsor_program.elf",
+  "evidence/sponsor_vault_state.json",
+  "evidence/trackers.json"
+ ]
+}

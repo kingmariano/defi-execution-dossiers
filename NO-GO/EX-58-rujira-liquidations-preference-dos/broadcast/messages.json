@@ -1,0 +1,21 @@
+{
+  "note": "Replace <THOR_CREDIT_ACCOUNT_ADDR> with an account you own (ghost-credit QueryMsg::Accounts { owner }). Set via THOR_ACCOUNT_ADDR env; do not edit/sign other users' accounts.",
+  "type_url": "/cosmwasm.wasm.v1.MsgExecuteContract",
+  "contract": "thor1ekkt8wfls055t7f7yznj07j0s4mtndkq546swutzv2de7sfcxptq27duyt",
+  "execute_msg": {
+    "account": {
+      "addr": "<THOR_CREDIT_ACCOUNT_ADDR>",
+      "msgs": [
+        {
+          "set_preference_msgs": [
+            {
+              "repay": "not-a-vault-denom"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "alternative": "If THOR_REPAY_DENOM is set to a registered borrow denom, the account balance of that denom must be zero so LiquidateMsg::Repay fails with ContractError::ZeroDebtTokens synchronously.",
+  "warning": "EX-58 is NO-GO: owner-only liquidation-freeze DoS with no positive-net extraction. Preference must be set while adjusted_ltv < 0.9; transaction reverts at CheckAccount if unsafe."
+}

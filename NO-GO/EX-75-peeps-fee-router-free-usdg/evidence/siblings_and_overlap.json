@@ -1,0 +1,58 @@
+{
+  "duplicate_check": {
+    "extractables_hits": [
+      "EX-75 only"
+    ],
+    "prior_reports_hits": [
+      "none (no prior report references 0xd72999... or PeepsProtocolFeeRouter)"
+    ],
+    "overlap_notes": "EX-42/43/47/60/34/61 are Robinhood Chain but unrelated protocols; no shared target. EX-76 is Vimen, unrelated."
+  },
+  "siblings": [
+    {
+      "target": "PeepsProtocolFeeRouter free A913 (target)",
+      "chain": "Robinhood Chain",
+      "address": "0xd72999F9feC33cDC16BcA790ED5C66026Dc81B1D",
+      "tvl_liquidity_usd": 0.000843,
+      "estimated_extractable_usd": 0.000843,
+      "status": "NO-GO: 0.5e18 A913 claimable; best spot value $0.000843 vs $0.469-0.485 cost; non-repatriable",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json; evidence/bridge_and_market_raw.json"
+    },
+    {
+      "target": "Fee-router free WETH / FS901 balances",
+      "chain": "Robinhood Chain",
+      "address": "0xd72999F9feC33cDC16BcA790ED5C66026Dc81B1D",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "Not exploitable: WETH 5,925,150,000,000 wei and FS901 3,208,152,428,375,050,162,131 wei are 100% reserved (free=0); canonical USDG6 balance=0; ETH=0",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json"
+    },
+    {
+      "target": "PeepsV4DividendDistributor 0xD6B9 (older gen)",
+      "chain": "Robinhood Chain",
+      "address": "0xD6B9800F670EDc6EE709c31eF02924599B20048d",
+      "tvl_liquidity_usd": 0.5028,
+      "estimated_extractable_usd": 0.0,
+      "status": "No current extraction: 11 configured tokens pendingWeth=0/pendingMeme=0; 0.0003399 WETH balance equals sum withdrawableWeth of existing share accounts (339,899,999,999,994 wei); new share sync has negative MPS correction so past dividends not stealable; no pending pot to flush",
+      "evidence": "evidence/d6b9_dividend_distributor_check.json"
+    },
+    {
+      "target": "PeepsV4 graduate dividend distributor 0xeE1A",
+      "chain": "Robinhood Chain",
+      "address": "0xeE1A4d88FBE4126452dcd21243b868F140632A92",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "Zero WETH/A913/USDG6 balance at live state; no extraction",
+      "evidence": "live RPC check (zero token balances)"
+    },
+    {
+      "target": "Other chains / Peeps deployments",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "Peeps DefiLlama chains only Robinhood Chain; repo deploy scripts require block.chainid==4663; no cross-chain sibling",
+      "evidence": "DefiLlama protocols API; repo contracts/script"
+    }
+  ]
+}

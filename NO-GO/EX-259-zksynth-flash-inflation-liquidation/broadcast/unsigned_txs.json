@@ -1,0 +1,11 @@
+{
+  "note": "NO-GO economics (~$1.78 net < $5). Template for the two Arbitrum One chain-42161 txs executed by Forge script BroadcastZKSynth.s.sol; exact sender/nonce/gas depend on the user's EOA.",
+  "chain_id": 42161,
+  "chain": "Arbitrum One",
+  "pinned_block": 537924627,
+  "transactions": [
+    {"step": 1, "kind": "contract_deploy", "from": "<PRIVATE_KEY-derived EOA>", "nonce": "<current nonce>", "to": null, "value_wei": 0, "data": "<compiled ZKSynthAttacker creation bytecode>", "gas_limit": "<forge estimate ~1.5M>"},
+    {"step": 2, "kind": "contract_call", "from": "<PRIVATE_KEY-derived EOA>", "nonce": "<nonce+1>", "to": "<deployed ZKSynthAttacker>", "value_wei": 4000000000000000, "data": "0x<execute() selector>", "gas_limit": "<forge estimate ~6M>"}
+  ],
+  "expected_result": "owner receives ~0.0052202548894 WETH (0.004 seed + ~0.0012202549 seized), 0.01 ARB, 0.101 USDC, 2 sats WBTC; gross ~$1.9867 at pin; gas ~$0.20; net ~$1.78 < $5 => NO-GO."
+}

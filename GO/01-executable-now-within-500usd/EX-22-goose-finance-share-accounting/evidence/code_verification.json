@@ -1,0 +1,80 @@
+{
+  "pinned_block": 140736220,
+  "chain_id": 56,
+  "contracts": [
+    {
+      "role": "StrategyGooseEgg",
+      "address": "0x09806632AAbc99ae43a8644f336F38f9F559B26B",
+      "code_size_bytes": 11563,
+      "keccak256": "0x3c5bc90fcb368aa33e424f1c579a7675c4ba26dddea0b29fefa67e7d0932be6d",
+      "verified_source": "BscScan/Etherscan V2 getsourcecode chainid=56",
+      "contract_name": "StrategyGooseEgg",
+      "compiler": "v0.6.12+commit.27d51765",
+      "optimizer": "enabled runs 5000",
+      "source_json_chars": 58170,
+      "key_lines": {
+        "63-66": "deposit(address _userAddress,uint256 _wantAmt) public onlyOwner whenNotPaused",
+        "74-88": "_deposit computes sharesAdded = _wantAmt * sharesTotal * 9990 / wantLockedTotal / 10000 BEFORE _farm()",
+        "94-102": "_farm wraps full EGG balance, adds wantAmt to wantLockedTotal, then calls MasterChef.deposit(pid,wantAmt) which harvests pending EGG to strategy as idle EGG",
+        "132-156": "_withdraw calls MasterChef.withdraw(pid,_wantAmt), unwraps only _wantAmt, subtracts only _wantAmt from wantLockedTotal; harvested EGG stays idle",
+        "45-46": "entranceFeeFactor=9990, entranceFeeFactorMax=10000 (0.1% per deposit)"
+      }
+    },
+    {
+      "role": "VaultChef",
+      "address": "0x3F648151f5D591718327aA27d2EE25edF1b435D8",
+      "code_size_bytes": 14248,
+      "keccak256": "0x8787eafbd5f9dc3b7d76d090d397081e8e6b8d26ea4d01e2e2bf757808710f87",
+      "verified_source": "BscScan/Etherscan V2 getsourcecode chainid=56",
+      "contract_name": "VaultChef",
+      "compiler": "v0.6.12+commit.27d51765",
+      "optimizer": "enabled runs 5000",
+      "source_json_chars": 47902,
+      "key_lines": {
+        "172-192": "deposit(pid,amount) public nonReentrant; transfers want, calls strategy.deposit(msg.sender,amount), stores sharesAdded",
+        "217-256": "withdraw(pid,amount) public nonReentrant; calls strategy.withdraw(msg.sender,_wantAmt); transfers _wantAmt"
+      }
+    },
+    {
+      "role": "MasterChef",
+      "address": "0xe70E9185F5ea7Ba3C5d63705784D8563017f2E57",
+      "code_size_bytes": 11107,
+      "keccak256": "0x733cd7d0e066403b69954f0429ba9fd080be322180f4526852b35992e7aa2bfa",
+      "notes": "pool 25 WEGG allocPoint 2500, totalAllocPoint 18600, eggPerBlock 0.7e18, lastRewardBlock 140078515; pendingEgg(25,strategy)=61775.219835366881900968 EGG at pin"
+    },
+    {
+      "role": "Pancake V1 pair WBNB/EGG (flash source)",
+      "address": "0xd1B59D11316E87C3a0A069E80F590BA35cD8D8D3",
+      "code_size_bytes": 8666,
+      "keccak256": "0x3d0e7f1e341e5f6c886edc91f3b92bef13faef208182137e95420f544f024061",
+      "verified_source": "Etherscan V2 getsourcecode PancakePair v0.5.16+commit.9c3226ce",
+      "factory": "0xBCfCcbde45cE874adCB698cC183deBcF17952812 (Pancake V1)",
+      "key_fee_snippet": "uint balance0Adjusted = balance0.mul(1000).sub(amount0In.mul(2)); require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'Pancake: K');",
+      "fee": "0.2% fee (K invariant uses multiplier 1000 and subtracts 2*amountIn; flash repayment = ceil(A*1000/998)). Dossier assumed Pancake V2 0.25%/9975, overstating fee by 0.05% of A (~1,690 EGG at the dossier size)."
+    },
+    {
+      "role": "Pancake V1 pair BUSD/EGG (flash/exit alternative)",
+      "address": "0x19e7cbECDD23A16DfA5573dF54d98F7CaAE03019",
+      "code_size_bytes": 8666,
+      "keccak256": "0x3d0e7f1e341e5f6c886edc91f3b92bef13faef208182137e95420f544f024061",
+      "factory": "0xBCfCcbde45cE874adCB698cC183deBcF17952812"
+    },
+    {
+      "role": "Pancake V1 router",
+      "address": "0x05fF2B0DB69458A0750badebc4f9e13aDd608C7F",
+      "code_size_bytes": 18089,
+      "keccak256": "0xa9ca1dfed20aaa493e52ec60958f1850de90d1e2cf6436ef700cdf6315d99c9d",
+      "factory": "0xBCfCcbde45cE874adCB698cC183deBcF17952812",
+      "WETH": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+    }
+  ],
+  "historical_incident": {
+    "tx": "0x86efdf5b45ee833e696be15bddf0b60f6c449f73a45e39edd4838d9ece316223",
+    "block": 86181136,
+    "status": 1,
+    "gasUsed": 2032021,
+    "note": "historical exploit anchor, not re-run; live state independently confirms bug present"
+  },
+  "dossier_claim": "Verdict EXTRACTABLE/HIGH, pinned block 140618500, pending 50,718.319 EGG, flash net 733.935 EGG at A=1.64M with 0.25% fee, own-capital 16,085.4 EGG at A=9.243M",
+  "live_state_difference": "At block 140736220 pending=61,775.219835 EGG (+10,989.46 EGG, ~21.7% higher); W/S unchanged; pair V1 fee is 0.2% not 0.25%; optimized attack uses dust-trigger deposit + single second deposit + one withdraw (vs dossier two full rounds), A=6,319,664.56 EGG, gross 21,314.418 EGG, V1 flash fee 12,664.658 EGG, net 8,649.760 EGG (~$7.99 after all exit/gas/bridge costs)"
+}

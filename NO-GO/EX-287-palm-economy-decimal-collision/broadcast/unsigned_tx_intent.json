@@ -1,0 +1,51 @@
+{
+  "finding": "EX-287 Palm Economy decimal-concatenation Merkle leaf collision",
+  "chain": "Cardano",
+  "read_only_intent": true,
+  "preflight": {
+    "tip": {
+      "block_height": 14394729,
+      "block_hash": "9465221968a15e2fac1d643c890c8a09cbe2c6d17f311680edcb063c28123276",
+      "abs_slot": 207037512,
+      "block_time": 1798603803
+    },
+    "staking_utxo": {
+      "tx_hash": "e1fdaa0cce5d9559e1aa5af7a098fdaff0abf57fb85c9e5a86d25bc905a714a5",
+      "tx_index": 0,
+      "value_lovelace": "5000000",
+      "palm_units": 147023327969614,
+      "palm_human": 147023327.969614,
+      "datum_hash": "0b7c16f88d401309750cf79854a7f021786aa3ca5891a52459311030fee49528",
+      "root_f5": "cd96fce4b2835788c992feb443294b2afc55a6dd80fd77714619e78967a54ea1",
+      "f0_total_staked": 46792992084879
+    },
+    "guard_credential_hex": "00000000000000000000000000000000000000000000000000000000",
+    "guard_expected_script_hash": "219ad85cb7cb300f3d315e5b8469de05ae79e8135c318d1d0d0de690",
+    "exploit_enabled": false,
+    "status": "FROZEN",
+    "freeze_reason": "admin tx e1fdaa... set datum field8 to Script(00..00); all user guard actions fail",
+    "vaults": {
+      "guard_utxos": 282,
+      "guard_palm_units": 5013897874395,
+      "reward_palm_units": 296499619000000,
+      "emissions_palm_units": 17246358173000000,
+      "multisig_utxos": 6,
+      "multisig_lovelace": 149863010
+    },
+    "staking_script_hash": "b9a405b0268cca62832c0ab8cd04bbe0c64cff0213d9390608c9187d"
+  },
+  "exploit_enabled": false,
+  "unsigned_tx_intent": {
+    "inputs": [
+      "e1fdaa0cce5d9559e1aa5af7a098fdaff0abf57fb85c9e5a86d25bc905a714a5#0",
+      "attacker guard UTxO at addr1wyse4kzukl9nqreax909hprfmcz6u70gzdwrrrgap5x7dyqsep6cs (requires un-freeze)",
+      "collateral UTxO (>=5 ADA) + fee ~1.5 ADA"
+    ],
+    "redeemer": "C1(C1) with forged user state map (amount,reward_debt) whose decimal concatenation equals real leaf decimal string; requires attacker's own guard UTxO + Merkle proof",
+    "outputs": [
+      "attacker address with forged PALM amount (max staking pool PALM)",
+      "recreated staking UTxO at addr1wxu6gpdsy6xv5c5r9s9t3ngyh0svvn8lqgfajwgxpry3slg86ahe3 with singleton + remaining PALM + updated datum f0/root"
+    ],
+    "broadcast_blocked_reason": "admin tx e1fdaa... set datum field8 to Script(00..00); all user guard actions fail"
+  }
+}

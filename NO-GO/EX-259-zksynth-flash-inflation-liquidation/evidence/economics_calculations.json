@@ -1,0 +1,63 @@
+{
+  "pin": 537924627,
+  "audit_pin": 537930991,
+  "state_checked_at": "2026-12-30T02:48:29Z",
+  "victim_collateral_live": {
+    "poolC_0x1034_WETH_wei": 220254909400487,
+    "poolC_0x1034_ARB_wei": 10000000000000000,
+    "poolC_0x1034_USDC_units": 1000,
+    "poolC_0x5401_WBTC_sats": 2,
+    "poolF_0x92ff_WETH_wei": 1000000000000000,
+    "poolF_0x90f8_USDC_units": 100000
+  },
+  "oracle_prices_at_pin_8dec": {
+    "poolC_WETH": 154268327694,
+    "poolC_ARB": 9453673,
+    "poolC_WBTC": 4817774454303,
+    "poolC_USDC": 99980736,
+    "poolF_WETH": 154398208478,
+    "poolF_USDC": 99980736
+  },
+  "gross_values_usd": {
+    "C_WETH": 0.3397835653960661,
+    "C_ARB": 0.0009453673,
+    "C_WBTC": 0.0009635548908606,
+    "F_WETH": 1.54398208478,
+    "F_USDC": 0.099980736,
+    "gross_total": 1.9866551157269268,
+    "C_USDC": 0.00099980736
+  },
+  "costs_usd": {
+    "seed_weth_required": "0.002 WETH per pool = 0.004 WETH total; recovered in same tx",
+    "seed_usd": 6.1742241443,
+    "gas_estimate_eth": 0.000132,
+    "gas_estimate_usd": 0.20363376,
+    "gas_basis": "5,076,431 gas for attackC+attackF from CI + ~1.5M deploy = ~6.6M at 0.02 gwei (Arbitrum gasPrice 20,000,000 wei); \u00b1$0.05",
+    "flashloan_fee_usd": 0,
+    "exit_costs": "WETH unwrap to ETH free; ARB/WBTC dust swap gas exceeds value; USDC already liquid on Arbitrum",
+    "weth_dust_left_in_pools_wei": 20000000,
+    "weth_dust_usd": 3.086e-05
+  },
+  "net_economics": {
+    "expected_net_now_usd": 1.78,
+    "max_profit_usd": 1.78,
+    "min_capital_usd": 6.37,
+    "profit_floor_5_usd_shortfall": 3.22,
+    "time_accrual_or_loops": "none: all accessible positions liquidated in one flashloan transaction; no repeatable stream; lUSDC blocked"
+  },
+  "blocked_lusdc_value": {
+    "poolC_lusdc_raw_balance": 6632844879546,
+    "lusdc_decimals": 8,
+    "lusdc_exchangeRateStored": 253601595503817,
+    "redeemable_usdc": 1682.1000441821884,
+    "redeem_sim_from_PoolC_eth_call_return": 0,
+    "blocker": "PoolC PriceOracle.getAssetPrice(lUSDC) -> revert 'Price not fresh'; Lodestar PriceOracleProxyETH.getUnderlyingPrice(lUSDC) -> revert 'Price not fresh'; Chainlink USDC/USD latest 20 rounds startedAt != updatedAt (11-13s difference)"
+  },
+  "dossier_reconciliation": {
+    "dossier_net_usd": 2.02,
+    "dossier_victim_list": "PoolC 0x1034 WETH/ARB/USDC, 0x5401 WBTC; PoolF 0x92ff WETH, 0x90f8 USDC",
+    "live_corrected_gross_usd": 1.9866551157269268,
+    "live_corrected_net_usd": 1.78,
+    "difference": "Dossier victims (PoolC 0x1034 WETH/ARB/USDC + 0x5401 WBTC; PoolF 0x92ff WETH + 0x90f8 USDC) match live accessible set; 0xc98f has USDC 0.022208 but also zero-balance lUSDC accountCollaterals entry so getAccountLiquidity reverts Price not fresh (blocked); lUSDC $1,682.10 blocked; live prices + ~$0.20 gas give $1.78 net vs dossier ~$2.02"
+  }
+}

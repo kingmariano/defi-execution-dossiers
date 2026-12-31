@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-292",
+  "protocol": "StrategyX Finance (StayZap)",
+  "chain": "Fantom Opera (chain id 250)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0683,
+  "max_profit_usd": 0.0683,
+  "min_capital_usd": 1e-05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 (decisive): live realizable gross $0.06831 (net $0.06830 after gas) because Fantom USDC 0x04068... is multichain-bridged and depegged (CoinGecko $0.04325744; GeckoTerminal $0.06763; DefiLlama $0); even at face-value $1/USDC the one-shot gross is only $1.579 < $5.",
+    "One-shot / no loop: sole STAY/USDC pair reserve 1,564,312 raw USDC caps extraction; second call gets ~0; no epoch/time stream; owner STAY fully consumed first call.",
+    "Cross-chain funding/repatriation unverified or uneconomic (decisive): LiFi(64 chains), Relay(59), Across(954 routes), deBridge(18) all exclude chain 250; Binance FTMUSDT status BREAK; multichain USDC has no verified redemption/bridge to ETH; fixed costs exceed gross.",
+    "Ordering/front-running: public Fantom gossip and permissionless aggregate; copycat can take the sweep first; no private mempool.",
+    "What flips verdict: verified low-fee ETH<->Fantom route AND a deep STAY exit market returning >=$5 net, or multichain USDC regains $1 parity plus >$5 exit liquidity, or new holders with >=$5 approved balances (only owner and zero-balance 0x965... at pin)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

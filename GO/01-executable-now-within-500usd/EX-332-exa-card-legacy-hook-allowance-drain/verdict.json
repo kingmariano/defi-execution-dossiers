@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-332",
+  "protocol": "Exa Card (legacy ExaPlugin v0.0.2)",
+  "chain": "Optimism",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 161502241,
+  "state_checked_at": "2026-12-30T04:00:59Z",
+  "min_capital_usd": 0.49,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (capital is dust): only 60 micro-USDC total seed (51+6+3 raw units to plugins; $0.00006) + ~0.0000327 ETH Optimism gas ($0.05). Live lenders at pin exist with ample USDC: Optimism Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD premium 5 bps, aUSDC 0x38d693cE1dF5AaDF7bC62595A37D667aD57922e5 balance 1,676,778.899156 USDC; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 balance 5,165.074012 USDC fee 0. A flashloan would add gas/fee and cannot increase the fixed residual-allowance cap; no acquisition/loop/PT-token need. Unnecessary.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 50.23,
+  "max_profit_usd": 50.23,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Optimism gas: LI.FI live quote at pin for 0.0002 ETH Ethereum->Optimism (gasZipBridge route): output 0.000199429724631688 ETH, fixed fee 0.0000005 ETH ($0.0008), Ethereum L1 gasCost 0.000120558587754915 ETH ($0.1853), total upfront ~$0.49. Fallback Across V3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Optimism SpokePool 0x6f26Bf09B1C792e3228e5467807a900A503c0281, asset ETH (LI.FI allowBridges=across quote 0.001 ETH output 0.000997200771784852 ETH, relayer fee ~0.0001%+gas, ~2s); further fallbacks Optimism L1StandardBridge (7-day), Coinbase/Relay. Gas token is native ETH.",
+  "bridge_route_chain_to_eth": "Optimism profit -> ETH treasury: swap OP (238,757,363,456,356,408 wei) -> WETH via Uniswap V3 QuoterV2 0x61fFE014bA17989E743c5F6cB21bF9697530B21e fee 500 output 9,402,509,508,065 wei; swap wstETH (229,699,476,679,868 wei) -> WETH fee 100 output 287,336,858,624,773 wei; total WETH incl direct drained 0.032797146884328746 = 0.033093886252461584 WETH; unwrap WETH 0x4200...0006 to ETH; bridge ETH via LI.FI allowBridges=across live quote input 0.033093886252461584 ETH -> output 0.032861219428728466 ETH on Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5, all-in fee ~0.0002327 ETH ($0.3576 incl LI.FI 0.25% fixed fee $0.1274; direct Across depositV3 without LI.FI fee saves ~$0.13). Fallbacks Relay/Stargate, Coinbase ETH withdraw, native OP StandardBridge (7-day). Gross DEX exit valued at 50.859891 USD (Uniswap V3 WETH->USDC 500 quote; implied ETH $1536.84); net after all costs ~$50.23.",
+  "private_mempool": "Optimism is an OP-stack L2 with centralized sequencer and no public p2p mempool; submit raw txs directly to sequencer RPC (https://mainnet.optimism.io or https://optimism-rpc.publicnode.com) or own/private RPC via PRIVATE_RPC_URL. Flashbots Protect is Ethereum-mainnet only; MEV Blocker/Titan/bloXroute bundle relays not verified on Optimism at pin. Command: RPC_URL=<OP read RPC> PRIVATE_RPC_URL=<private/own OP RPC> CONFIRM_BROADCAST=YES_BROADCAST_EX332 PRIVATE_KEY=\"$PRIVATE_KEY\" ./submit.sh --broadcast. Copycat risk: residual allowances are public; no public mempool limits exposure, batch 8 rows/tx back-to-back; if front-run rows become zero and helper skips them; worst-case loss gas+dust ~$0.5.",
+  "siblings": [
+    "Optimism legacy ExaPlugin v0.0.2 0x96889Bcf91f24efb6D68Ce27638dE4f374c7E73F (24,370 B, codehash 0xe9c92a9f...dc47a1): 111 nonzero allowances, 37 eligible rows; fork-tested and drained; part of $50.86 gross.",
+    "Optimism legacy ExaPlugin v0.0.2 0xBeE265C71eDDAEFA035b6966d8F744261E5dd182 (21,943 B, codehash 0x4108f1a1...498078): 3 nonzero allowances, 3 eligible rows; fork-tested via helper; part of total.",
+    "Optimism legacy ExaPlugin v0.0.2 0x9aac010e4EE770168182A4a65E07aab36b1cA526 (24,351 B, codehash 0xd61c89bb...0155b2): 2 nonzero allowances, 2 rows (1 duplicate balance skip); fork-tested via helper; part of total.",
+    "Optimism legacy ExaPlugin v0.0.1 0xED75D46c52184c1b42dD1BD6C6E1afEA2B91991D (12,962 B): VERSION 0.0.1, no hook selector -> not vulnerable.",
+    "Current ExaPlugin v1.0.0 Optimism 0x3d73d0fb9e63c49ba8e9cd738964d5e08c047f3e (24,567 B) and v1.1.0 Base 0x0aa3529ae5fdbceb69cf8ab2b9e2d3af85860469 (23,078 B): no hook selector -> separate code, not vulnerable.",
+    "Non-debtor residual allowances: 74 rows / 66 owners have nonzero allowance but fixedBorrowPositions=0; repayAtMaturity positionAssets=1 hits zero-position division/reverts -> not extractable.",
+    "Duplicate/overlap check: pocs/INDEX.csv contains only EX-332 for Exa Card/ExaPlugin/0x9688...; no prior EX-01..EX-223 report mentions Exa Card; no duplicate GO."
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy plugin/market paused or code changed; asset market frozen",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight verifies chain id 10, all 3 plugin codehashes, VERSION 0.0.2 and hook selector; helper dynamically skips reverting rows; dry-run fork simulation at pin; abort on mismatch"
+    },
+    {
+      "risk": "Market/state: residual allowances/positions drained by copycat or share price drift before inclusion",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Full scan to pin; helper computes allowance/balance/previewRedeem/auditor cap dynamically on-chain per row and skips zero; batch 8 rows/tx back-to-back via private RPC; worst-case loss ~$0.5 gas/dust"
+    },
+    {
+      "risk": "Execution: Optimism gas spike, RPC error, nonce failure or block gas limit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "31.7M estimated gas splits into 6 batches under 40M block limit; pinned gas 1,020,761 wei ($0.05); gas reserve 2x; dry-run and private/own RPC; retry remaining batches"
+    },
+    {
+      "risk": "MEV/front-running: observer calls hook before inclusion",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No public OP mempool; submit direct/private sequencer RPC; batch and sweep assets same tx to caller; skip drained rows; loss bounded to gas+seed ~$0.5"
+    },
+    {
+      "risk": "Bridge/funding: Across/LI.FI quote changes, bridge minimum/delay or bridge failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes at pin; direct Across fallback saves $0.13; Relay/L1 native bridge/CEX fallbacks; 50x profit margin absorbs fee variance; do not bridge below minimum"
+    },
+    {
+      "risk": "Regulatory/legal: extracting third-party residual allowances; jurisdiction/ToS; no KYC on contracts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain path, no admin/victim signature; review local law/ToS before broadcast; private submission; no sanctions addresses found in target set"
+    },
+    {
+      "risk": "Counterparty/admin: Exactly market pause/frozen, auditor/upgrade changes liquidity assumptions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read market paused/isFrozen in preflight; codehashes pinned; helper low-level calls skip failures; no privileged role required; exit immediately"
+    },
+    {
+      "risk": "Token/market: WETH/OP/wstETH standard ERC20 but DEX/bridge liquidity or ETH price move",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Uniswap V3 Quoter exits; wstETH/OP only ~$0.45 of $50.86; swap immediately, bridge ETH; 20x margin over $5 threshold"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/src/ExaDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ExaCardAllVictims.t.sol",
+    "broadcast/test/ExaDrainerFork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/approval_logs_all_to_pin.json",
+    "evidence/approval_scan_summary.json",
+    "evidence/bridge_quotes_lifi.json",
+    "evidence/dex_quotes_pin161502241.json",
+    "evidence/dryrun_execute_script.log",
+    "evidence/economics_calculations.json",
+    "evidence/eligible_rows_with_liquidity_pin161502241.json",
+    "evidence/fixed_borrows_pin161502241.json",
+    "evidence/flashloan_lenders_pin161502241.json",
+    "evidence/fork_test_all_eligible_pin161502241.log",
+    "evidence/fork_test_drainer_contract_pin161502241.log",
+    "evidence/live_state_pin_161502241.json",
+    "evidence/nonzero_allowances_pin161502241.json",
+    "evidence/plugin_code_verification.json",
+    "evidence/verified_source_hook_excerpt.txt",
+    "verdict.json"
+  ]
+}

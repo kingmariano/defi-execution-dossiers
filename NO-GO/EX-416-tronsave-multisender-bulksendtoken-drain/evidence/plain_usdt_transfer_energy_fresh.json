@@ -1,0 +1,48 @@
+{
+ "source": "https://tron-rpc.publicnode.com/wallet/triggerconstantcontract",
+ "note": "Read-only constant simulations of plain USDT transfer to estimate exit energy; attacker address has 0 USDT, MultiSender holds 3 USDT (transfer-to-self keeps state net unchanged).",
+ "cases": {
+  "to_attacker_empty_usdt": {
+   "constant_result": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "result": {
+    "result": true
+   },
+   "energy_used": 130285,
+   "logs": [
+    {
+     "address": "G9AHnMvAgqKJ2eWErupYfdzu6hgWVUZqu",
+     "topics": [
+      "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "000000000000000000000000db5a534f8a2b07b0de1ba969d3c33edcbefd72d9",
+      "000000000000000000000000000000000000000000000000000000000000beef"
+     ],
+     "data": "00000000000000000000000000000000000000000000000000000000002dc6c0"
+    }
+   ],
+   "energy_penalty": 100635
+  },
+  "to_self_holding_usdt": {
+   "constant_result": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+   ],
+   "result": {
+    "result": true
+   },
+   "energy_used": 64285,
+   "logs": [
+    {
+     "address": "G9AHnMvAgqKJ2eWErupYfdzu6hgWVUZqu",
+     "topics": [
+      "ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+      "000000000000000000000000db5a534f8a2b07b0de1ba969d3c33edcbefd72d9",
+      "000000000000000000000000db5a534f8a2b07b0de1ba969d3c33edcbefd72d9"
+     ],
+     "data": "00000000000000000000000000000000000000000000000000000000002dc6c0"
+    }
+   ],
+   "energy_penalty": 49635
+  }
+ }
+}

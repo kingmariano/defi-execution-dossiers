@@ -1,0 +1,175 @@
+{
+ "ex_id": "EX-415",
+ "protocol": "Step Finance",
+ "chain": "Solana mainnet-beta",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 487693256,
+ "state_checked_at": "2026-12-30T06:24:29Z",
+ "min_capital_usd": 0.622384769257707,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed - working capital is dust: no token/SOL principal borrowed; temporary ATA rent 0.00203928 SOL ($0.12285) + ~20,000 lamports tx fees ($0.001205) = $0.12405 if SOL held, or 0.000394315 ETH ($0.62238) via deBridge for gas; ATA rent and tx fees cannot be flash-borrowed atomically; no LP/receipt/PT token or collateralized loop",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 1.048972206,
+ "max_profit_usd": 1.048972206,
+ "maturity_days": 0,
+ "maturity_date": "N/A - immediate one-shot; no lock/epoch; after sink 5ZUfV4... xSTEP is burned to 0 it cannot be refilled",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH -> Solana via deBridge DLN (1 -> 7565164 native ETH -> native SOL): 0.0001 ETH requested -> srcIn 0.000394315341676911 ETH ($0.62238) -> 0.002565223 SOL ($0.15455), enough for $0.124 operational minimum; 0.0005 ETH -> srcIn 0.000801298219558075 ETH ($1.26473) -> 0.012915503 SOL ($0.77815); 0.002 ETH -> srcIn 0.002301298219558075 ETH ($3.63225) -> 0.051732044 SOL ($3.11684). Fallbacks: Relay/LI.FI, 1Click (NEAR Intents), Wormhole Portal, CEX SOL withdrawal (KYC).",
+ "bridge_route_chain_to_eth": "Solana -> ETH via deBridge DLN (7565164 -> 1 native SOL -> native ETH): for full swap proceeds 0.017440813 SOL quote requires srcIn 0.042289614 SOL ($2.54780) -> 0.000662821731715753 ETH ($1.04619), fixed operating cost exceeds entire $1.048972 profit; 0.02 SOL request -> srcIn 0.04637661 SOL ($2.79417) -> 0.000760386558625772 ETH ($1.20015). Fallbacks Relay/LI.FI/1Click/Wormhole/CEX; net repatriated value negative.",
+ "private_mempool": "Solana has no private mempool; txs go to TPU/gossip to scheduled leader. Mitigation: single atomic legacy tx (ATA create if needed + unstake) submitted via own/direct/staked RPC/TPU (SOLANA_RPC_URL), optional ComputeBudget priority fee; Jito bundle possible but not needed. Copycat can permissionlessly burn sink 5ZUfV4... first (race H); worst-case loss base fee 5,000 lamports (~$0.0003) plus optional priority, no principal at risk; preflight aborts if sink balance 0.",
+ "siblings": [
+  {
+   "target": "Step Finance staking unstake incinerator sink (this finding)",
+   "chain": "Solana",
+   "address": "program Stk5NCWomVN3itaFjLu382u9ibb5jMSHEsh6CuhaGjB; vault ANYxxG365hutGYaTdtUQG8u2hC4dFX9mFHKuzy9ABQJi; sink 5ZUfV4HWzCBHWDqNBCaqcsEFwZoY1k1quniAXpLY7hZj",
+   "tvl_or_liquidity": "vault 44,858,027.233 STEP; sink 7,273.527 xSTEP; exit Jupiter 1.050177 USDC",
+   "estimated_extractable_usd": 1.048972206,
+   "status": "LIVE; simulateTransaction err=null at slot 487693256; one-shot; hard <$5 cap",
+   "evidence": "evidence/simulation_fresh.json; evidence/raw_solana_state.json"
+  },
+  {
+   "target": "Other incinerator/system xSTEP accounts",
+   "chain": "Solana",
+   "address": "getTokenAccountsByOwner",
+   "tvl_or_liquidity": "1 incinerator account, 0 system accounts",
+   "estimated_extractable_usd": 0,
+   "status": "no additional sink",
+   "evidence": "evidence/raw_solana_state.json"
+  },
+  {
+   "target": "Step compounder ScMpNpEQatFrV1JBQySx6h1cdMHhuvBBPNLDhHojtno",
+   "chain": "Solana",
+   "address": "ScMp...",
+   "tvl_or_liquidity": "0 STEP/xSTEP owned",
+   "estimated_extractable_usd": 0,
+   "status": "authority 29ZT; no balances",
+   "evidence": "evidence/siblings_state.json"
+  },
+  {
+   "target": "Step reward-pool SRwd1XTVscKXu9nMU8f6MfEf9cAzGPmbMe69CFmHvAH",
+   "chain": "Solana",
+   "address": "SRwd...",
+   "tvl_or_liquidity": "ProgramData DVqy... missing",
+   "estimated_extractable_usd": 0,
+   "status": "dead/unrunnable",
+   "evidence": "evidence/siblings_state.json"
+  },
+  {
+   "target": "Step token-vesting CChTq6PthWU82YZkbveA3WDf7s97BWhBK4Vx9bmsT743",
+   "chain": "Solana",
+   "address": "CChT...",
+   "tvl_or_liquidity": "0 STEP/xSTEP owned; 0 accounts at offset32=STEP",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling STEP sink",
+   "evidence": "evidence/siblings_state.json"
+  },
+  {
+   "target": "Step call-option-rewards TSTRWEbxZThF6gVguT9vjieShpJsC1Ln9PBARCnGzxv",
+   "chain": "Solana",
+   "address": "TSTR...",
+   "tvl_or_liquidity": "absent",
+   "estimated_extractable_usd": 0,
+   "status": "not deployed",
+   "evidence": "evidence/siblings_state.json"
+  },
+  {
+   "target": "xSTEP secondary DEX pools / vault nested ATA",
+   "chain": "Solana",
+   "address": "HiQH.../4xp4...; Ce8eFHvL71r67iVBNNjkS46YxzmCBP3QhqQKgCAHKCPP",
+   "tvl_or_liquidity": "xSTEP ~1.607x STEP; nested ATA absent",
+   "estimated_extractable_usd": 0,
+   "status": "no discount arb; withdraw_nested rent-redirect inactive",
+   "evidence": "evidence/exit_liquidity.json; evidence/raw_solana_state.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "416 pocs/INDEX.csv + execution-campaign/reports/EX-*",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-415 covers Step Finance; EX-414 is unrelated Step App Avalanche; known EX-400/401 vs EX-51 and EX-371 vs EX-150 unrelated",
+   "evidence": "evidence/siblings_overlap.json"
+  }
+ ],
+ "blockers": [
+  "Hard <$5 cap: maximum one-shot extraction is 11,693.577707537 STEP; live Jupiter exit quote 1.050177 USDC at slot 487693483 (price impact 0.004923%, Raydium pool 4Sx1NLrQiK4b9FdLKe2DhQ9FHvRzJhzKN3LoD6BrEPnf TVL ~$21,381); minus 20,000 lamport tx fees ($0.001205) net = $1.048972. Gross alone is 4.76x below $5.",
+  "Not loopable/time-accruing: sink 5ZUfV4... xSTEP 7,273.527487618 is finite and burns to 0 in one tx; xSTEP supply drops and payout is one-time; there are 0 other incinerator/system xSTEP accounts (verified getTokenAccountsByOwner: 1 incinerator, 0 system). No epochs/rewards/referral/compound; cumulative profit stays flat at $1.049; reaching $5 requires STEP >= $0.000427585 (4.76x live $0.0000897347).",
+  "Repatriation cost exceeds profit: deBridge SOL->ETH for 0.017440813 SOL quote requires srcIn 0.042289614 SOL ($2.54780) to deliver 0.000662821731715753 ETH ($1.04619); fixed operating cost ~$1.50 > total $1.048972 gross, so net to ETH treasury is negative; ETH->Solana funding also costs $0.62238 for 0.000394315 ETH -> 0.002565223 SOL.",
+  "Race/one-shot: anyone can permissionlessly burn sink 5ZUfV4... first and take the $1.05; no recovery; program upgrade authority 29ZTqmxmo7FaFjeJKcGdRSZSkB87sHxFr17pKo8DcsiG can upgrade/patch at any slot (ELF sha a081... live-checked)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: staking program upgraded/patched (authority 29ZT...), ELF/ProgramData changed, or unstake behavior altered",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks genesis, ProgramData tag/deploy slot/authority/ELF size 763792 and sha256 a081524f...; abort on mismatch; live simulation before send"
+  },
+  {
+   "risk": "Market/exit: STEP price falls or Raydium/Jupiter liquidity/quote moves; gross exit <$5 hard cap",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fresh Jupiter quote at slot 487693483 ($1.050177, 0.0049% impact); compute net after fees; NO-GO at $1.049; monitor price only if seeking 4.76x upside"
+  },
+  {
+   "risk": "Execution: RPC 429/timeout, expired blockhash, ATA already exists, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Retry logic, fresh blockhash each tx, optional ATA create only if absent, env-only keys, dry-run default, atomic tx; failed tx loses <=5,000 lamports ($0.0003)"
+  },
+  {
+   "risk": "MEV/race/copycat: observer burns incinerator sink first or copies transaction",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Single atomic tx via direct/own RPC/TPU, optional priority fee; preflight aborts if sink balance 0; no principal at risk; worst-case loss base fee ~$0.0003"
+  },
+  {
+   "risk": "Bridge: deBridge/LI.FI/Relay outage or quote change; SOL->ETH fixed operating cost >$1.05 profit",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Fresh quotes, fallback Relay/LI.FI/1Click/Wormhole/CEX; do not bridge small amounts; net repatriation negative; NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting abandoned protocol/incinerator sink, sanctions/AML/tax",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Read-only default; user legal review before broadcast; permissionless on-chain burn; no KYC on-chain"
+  },
+  {
+   "risk": "Counterparty/admin: upgrade authority 29ZT... can patch; shared authority 5vmML...; Step Finance shut down Feb 2026",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight detects ELF/authority change; no off-chain keeper dependency; execute quickly if ever; monitor program"
+  },
+  {
+   "risk": "Token behavior: legacy SPL Token xSTEP/STEP standard, no freeze authority, no transfer fee/rebase; ATA rent rules",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verified mints/decimals/freeze; preflight checks vault/incinerator; simulateTransaction before send; close ATA to reclaim 0.00203928 SOL rent"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "verdict.json",
+  "broadcast/README.md",
+  "broadcast/execute.py",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/collect_solana_state.py",
+  "evidence/exit_liquidity.json",
+  "evidence/negative_controls.json",
+  "evidence/prices.json",
+  "evidence/raw_solana_state.json",
+  "evidence/siblings_overlap.json",
+  "evidence/siblings_state.json",
+  "evidence/simulation_fresh.json"
+ ]
+}

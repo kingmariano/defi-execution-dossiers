@@ -1,0 +1,182 @@
+Verified deployed source from wave_23 crovegas sc_0x6d52893E273FdF990F891D732Ade3Cc197C58399_source.sol (runtime 9163 bytes; keccak 0x5adde90403345903bb8cffdcb32e7f6ddf1f75648d9783678ab1c67e734e9b1e at pin 113839789).
+
+--- spinWheel / cashOut / betToken excerpts ---
+function betToken(address token, uint256 amount, uint8 betType, uint8 number) external payable {
+ // Ensure at least 1 ETH is sent (no maximum)
+ require(msg.value >= 1 ether, "Must send at least 1 CRO");
+ // Forward the ETH immediately to the deployer (creator)
+ creator.transfer(msg.value);
+ 
+ require(whitelistedTokens[token], "Token not whitelisted");
+ require(amount >= minBetToken[token] && amount <= maxBetToken[token], "Bet out of token range");
+ require(betType <= 5, "Invalid betType");
+ require(number <= numberRange[betType], "Invalid number range");
+
+ // Transfer the tokens from sender to this contract
+ IERC20 erc20 = IERC20(token);
+ bool success = erc20.transferFrom(msg.sender, address(this), amount);
+ require(success, "Token transfer failed");
+
+ // No tax is applied for token bets – the full amount is used.
+ uint256 netBetAmount = amount;
+ 
+ // Check if the contract can cover potential payout in this token
+ uint256 potentialPayout = payouts[betType] * netBetAmount;
+ uint256 newBalanceRequirement = necessaryBalance[token] + potentialPayout;
+ uint256 contractTokenBalance = erc20.balanceOf(address(this));
+ require(newBalanceRequirement <= contractTokenBalance, "Not enough token balance to cover bet");
+
+ // Record the liability
+ necessaryBalance[token] += potentialPayout;
+
+ // Store the bet
+ bets.push(Bet({
+ player: msg.sender,
+ token: token,
+ betType: betType,
+ number: number,
+ netBet: netBetAmount
+ }));
+
+ emit BetPlaced(msg.sender, token, amount, netBetAmount, betType, number);
+ }
+
+ 
+function spinWheel() public {
+ require(bets.length > 0, "No bets to settle");
+ require(block.timestamp > nextRoundTimestamp, "Wait for next round");
+
+ // Move the timestamp
+ nextRoundTimestamp = block.timestamp;
+
+ // 'Random' number logic
+ uint256 diff = block.prevrandao;
+ bytes32 hash = blockhash(block.number - 1);
+ Bet memory lb = bets[bets.length - 1];
+ uint256 winningNumber = uint256(
+ keccak256(
+ abi.encodePacked(
+ block.timestamp,
+ diff,
+ hash,
+ lb.betType,
+ lb.player,
+ lb.number
+ )
+ )
+ ) % 37;
+
+ // For each bet, check if it won
+ for (uint i = 0; i < bets.length; i++) {
+ Bet memory b = bets[i];
+ bool won = false;
+
+ if (winningNumber == 0) {
+ // Bet on zero (betType == 5 and number == 0)
+ won = (b.betType == 5 && b.number == 0);
+ } else {
+ if (b.betType == 5) {
+ // Bet on exact number
+ won = (b.number == winningNumber);
+ } else if (b.betType == 4) {
+ // Even / Odd
+ if (b.number == 0) won = (winningNumber % 2 == 0);
+ if (b.number == 1) won = (winningNumber % 2 == 1);
+ } else if (b.betType == 3) {
+ // Low / High 18
+ if (b.number == 0) won = (winningNumber <= 18);
+ if (b.number == 1) won = (winningNumber >= 19);
+ } else if (b.betType == 2) {
+ // Dozens
+ if (b.number == 0) won = (winningNumber <= 12);
+ if (b.number == 1) won = (winningNumber > 12 && winningNumber <= 24);
+ if (b.number == 2) won = (winningNumber > 24);
+ } else if (b.betType == 1) {
+ // Column
+ if (b.number == 0) won = (winningNumber % 3 == 1);
+ if (b.number == 1) won = (winningNumber % 3 == 2);
+ if (b.number == 2) won = (winningNumber % 3 == 0);
+ } else if (b.betType == 0) {
+ // Color
+ if (b.number == 0) {
+ // Black
+ if (winningNumber <= 10 || (winningNumber >= 20 && winningNumber <= 28)) {
+ won = (winningNumber % 2 == 0);
+ } else {
+ won = (winningNumber % 2 == 1);
+ }
+ } else {
+ // Red
+ if (winningNumber <= 10 || (winningNumber >= 20 && winningNumber <= 28)) {
+ won = (winningNumber % 2 == 1);
+ } else {
+ won = (winningNumber % 2 == 0);
+ }
+ }
+ }
+ }
+
+ // If won, compute payout
+ if (won) {
+ uint256 totalPayout = b.netBet * payouts[b.betType];
+ if (b.token == address(0)) {
+ // For ETH bets, apply winning tax
+ uint256 houseWinTax = (totalPayout * winTaxBasisPoints) / 10000;
+ uint256 netWinnings = totalPayout - houseWinTax;
+ winnings[b.player][b.token] += netWinnings;
+ // Transfer the winning tax to houseTaxCollector
+ payable(houseTaxCollector).transfer(houseWinTax);
+ } else {
+ // For ERC20 token bets, no winning tax is applied
+ winnings[b.player][b.token] += totalPayout;
+ }
+ }
+
+ // Remove the bet liability as it is settled
+ uint256 betLiability = b.netBet * payouts[b.betType];
+ necessaryBalance[b.token] -= betLiability;
+ }
+
+ // Clear all bets for the next round
+ delete bets;
+
+ // Profit-taking: If ETH balance exceeds the allowed maximum, transfer the excess to the creator.
+ if (address(this).balance > maxAmountAllowedInTheBank) {
+ takeProfits();
+ }
+
+ emit RandomNumber(winningNumber);
+ }
+
+ // ------------------------- Cash Out -------------------------
+ /**
+ * @notice Withdraw your accumulated winnings of a particular token (or ETH).
+ * @dev This function is now payable. In addition to withdrawing winnings,
+ * the caller must send at least 1 ETH which is forwarded to the creator.
+ * @param token The token address (use address(0) for ETH).
+ */
+ function cashOut(address token) public payable {
+ // Ensure at least 1 ETH is sent (no maximum)
+ require(msg.value >= 1 ether, "Must send at least 1 CRO");
+ // Forward the ETH immediately to the creator (deployer)
+ creator.transfer(msg.value);
+ 
+ uint256 amount = winnings[msg.sender][token];
+ require(amount > 0, "No winnings");
+ 
+ // Reset first to avoid re-entrancy
+ winnings[msg.sender][token] = 0;
+
+ if (token == address(0)) {
+ // ETH withdrawal
+ require(amount <= address(this).balance, "Not enough ETH in contract");
+ payable(msg.sender).transfer(amount);
+ } else {
+ // ERC20 withdrawal
+ IERC20 erc20 = IERC20(token);
+ require(amount <= erc20.balanceOf(address(this)), "Not enough token in contract");
+ erc20.transfer(msg.sender, amount);
+ }
+ }
+
+ 

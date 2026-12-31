@@ -1,0 +1,133 @@
+{
+ "ex_id": "EX-126",
+ "chain": "cronos",
+ "chain_id": 25,
+ "pinned_block": 113834900,
+ "pinned_timestamp": 1798142686,
+ "pinned_time_utc": "2026-12-24T20:04:46Z",
+ "state_checked_at": "2026-12-24T20:04:46Z",
+ "prices": {
+  "source": "DefiLlama coins API https://coins.llama.fi/prices/current/coingecko:ethereum,coingecko:crypto-com-chain,coingecko:dai,coingecko:usd-coin?searchWidth=4h",
+  "ETH_usd": 1537.133253,
+  "CRO_usd": 0.032657124,
+  "DAI_usd": 1.000078012197228,
+  "USDC_usd": 0.9998,
+  "price_timestamp": 1798144544
+ },
+ "live_state": {
+  "betify_totalSupply_raw": 1384440531754008,
+  "nextEpochTime": 1673575200,
+  "epochLength": 28800,
+  "staking_epoch_number": 991,
+  "staking_epoch_distribute_raw": 3107998200495,
+  "staking_BETIFY_balance_raw": 1144508059509635,
+  "betslip_circulatingSupply_raw": 1141400061309140,
+  "pair_BETIFY_DAI_reserves": {
+   "BETIFY_raw": 24032573952136,
+   "DAI_raw": 4524147457364804002
+  },
+  "pair_BETIFY_MMF_reserves": {
+   "MMF_raw": 46255549193150898629461,
+   "BETIFY_raw": 14212807685162
+  },
+  "treasury_totalReserves_raw": 1229999998736921791383,
+  "treasury_excessReserves_raw": 1229998614296390037375
+ },
+ "remaining_stale_epochs": {
+  "now_minus_nextEpochTime_sec": 124567486,
+  "floor_epochs": 4325,
+  "max_loops": 4325
+ },
+ "baseline_dossier_repro": {
+  "buy_dai": 0.2,
+  "N": 3000,
+  "mmf_frac_bps": 0,
+  "profit_dai": 4.422841315443175,
+  "gas": 230193270
+ },
+ "optimized_scenario": {
+  "buy_dai": 20,
+  "N": 1400,
+  "mmf_frac_bps": 4000,
+  "betify_net_raw": 544258979382535,
+  "profit_dai": 4.19465374931152,
+  "wcro_out": 76.00595221432714,
+  "gas_used": 109092843,
+  "gas_price_wei": 378750000000,
+  "gas_cost_cro": 41.31891428625,
+  "gas_cost_usd": 1.3493569073914378,
+  "gross_usd": 6.677116789668471,
+  "pre_bridge_net_usd": 5.327759882277033,
+  "loop_gas_1400": 106237594,
+  "block_gas_limit": 60000000,
+  "min_txs_for_loop": 2
+ },
+ "bridge_allocation": {
+  "eth_in": 0.015,
+  "eth_in_usd_live": 23.056998795,
+  "relay_eth_to_cronos_quote_0.015": {
+   "input_eth": "0.015",
+   "output_wcro": "692.1014598920116",
+   "time_estimate_s": 1
+  },
+  "wcro_kept_as_native_gas": 41.31891428625,
+  "wcro_swapped_to_dai": 650.7825456057616,
+  "usdc_intermediate": 21.145614032255935,
+  "dai_funded": 20.939462205719916,
+  "leftover_dai": 0.9394622057199165
+ },
+ "exit": {
+  "final_dai": 25.134115955031437,
+  "final_wcro": 76.00595221432714,
+  "final_assets_usd": 27.618212528843827,
+  "dai_to_usdc_swap": 25.05683121085423,
+  "usdc_to_wcro_swap": 766.9883328896507,
+  "total_wcro_to_bridge": 842.9942851039779,
+  "wcro_value_usd": 27.52976889993196,
+  "relay_cronos_to_eth_quote_680_wcro": {
+   "input_wcro": 680,
+   "output_eth": 0.014135742405758727,
+   "input_usd_quote": 22.11836,
+   "output_usd_quote": 21.73483,
+   "loss_pct": 1.73,
+   "time_estimate_s": 5
+  },
+  "relay_output_value_usd_live_ratio": 27.052405647584546
+ },
+ "profit_net_all_in_usd": 3.995406852584548,
+ "pre_bridge_max_net_usd": 5.327759882277033,
+ "pool_gross_value_cap_usd": 7.1739082375680425,
+ "min_capital_usd": 23.056998795,
+ "budget_usd": 500,
+ "fits_budget": true,
+ "flashloan": {
+  "feasible": false,
+  "provider": "none on Cronos",
+  "atomic_impossible_reason": "optimized loop alone 106,237,594 gas > 60,000,000 block gas limit; >=2 transactions required, cannot be repaid atomically",
+  "canonical_lender_code": {
+   "aave_v3_pool_0x87870": "code_len 0",
+   "univ3_factory_0x1f984": "code_len 0",
+   "morpho_0xbbbb": "code_len 0",
+   "canonical_balancer_0xba12": "code_len 1456 (not Balancer Vault), DAI/BETIFY/WCRO balances all 0"
+  },
+  "working_capital_required_dai": 20,
+  "working_capital_plus_gas_usd": 21.350917151336,
+  "fee_usd": 0
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 0,
+  "reason": "one-shot drains DAI/MMF liquidity; remaining stale epochs 2925 but residual pool value after optimized extraction < second-round gas"
+ },
+ "verdict_inputs": {
+  "dossier_pre_bridge_net_usd": 1.61,
+  "dossier_dual_net_usd": 4.06,
+  "corrected_all_in_net_usd": 3.995406852584548,
+  "go_threshold_usd": 5.0,
+  "shortfall_usd": 1.0045931474154521
+ },
+ "arithmetic_notes": {
+  "profit_formula": "profitDai = D_out - buyDai; wcro_out from MMF leg sold MMF->WCRO; gross = profitDai*DAI + wcro_out*CRO; net_all_in = final bridge output USD - ETH input USD",
+  "exact_fork_result": "test_optimized_20_dai_N1400_split4000 logs opt_profit_dai_raw 4194653749311519821, opt_wcro_raw 76005952214327127353, opt_gas 109092843; loop1400_gas 106237594"
+ }
+}

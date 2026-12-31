@@ -1,0 +1,82 @@
+{
+ "duplicate_check": {
+  "pocs_INDEX_csv": "only EX-388 for Bloom Trading Bot; no other EX entry references Bloom/fbeb/dd93/b1oom",
+  "extractables": "only EX-388 dossier",
+  "execution_reports_EX01_223": "no existing report references Bloom Trading Bot or router addresses",
+  "conclusion": "No duplicate/overlap with prior EX reports; this is the sole Bloom router ownership finding."
+ },
+ "siblings": [
+  {
+   "target": "81 owner-zero publicly-initializable Bloom routers across Base/BSC/Ethereum/Ink/Robinhood/Arc",
+   "chain": "multi-chain",
+   "address": "various",
+   "tvl_or_bal_usd": 0.052526569,
+   "estimated_extractable_usd": 0.052526569,
+   "status": "vulnerable but dust; below $5 threshold; all-3 Base + 2 BSC gas-optimal net $0.0384 before bridge; all-in ~$0.002",
+   "evidence": "fresh_live_state.json / fresh_live_state_other_chains.json / fork_fresh_pins.log"
+  },
+  {
+   "target": "Base primary 0xfbeb201ae6d1333bdca51d98a7444fb696269fdd",
+   "chain": "Base",
+   "address": "0xfbeb201ae6d1333bdca51d98a7444fb696269fdd",
+   "tvl_or_bal_usd": 0.036296783,
+   "estimated_extractable_usd": 0.034774399,
+   "status": "owner-zero; initiable; fork-proven; highest single balance",
+   "evidence": "fresh_live_state.json"
+  },
+  {
+   "target": "Base 0xdd93... WETH dust",
+   "chain": "Base",
+   "address": "0xdd93c422bcc8b363e2510ef01030050d845b0fd5",
+   "tvl_or_bal_usd": 0.000751287,
+   "estimated_extractable_usd": 0,
+   "status": "owner-zero initiable; withdrawFees(WETH,bal) works but gas $0.0016 > value $0.00075; net negative",
+   "evidence": "fresh_live_state.json / fork_fresh_pins.log"
+  },
+  {
+   "target": "BSC 3 native routers (0xdd93, 0x2835, 0xd177)",
+   "chain": "BSC",
+   "address": "0xdd93c422bcc8b363e2510ef01030050d845b0fd5,0x28356428e67263d231293a8326bf362d2e840936,0xd177d843caf06197dd297e9324ae55a1a3b6ddb5",
+   "tvl_or_bal_usd": 0.010861349,
+   "estimated_extractable_usd": 0.00200638,
+   "status": "all owner-zero initiable; only 0xdd93 and 0xd177 positive after gas; BSC bridge cost > gross",
+   "evidence": "fresh_live_state.json / fork_fresh_pins.log"
+  },
+  {
+   "target": "Robinhood owner-set router 0xda4522a59f45bb263a4942a309b1aa3cd4b8f8f8",
+   "chain": "Robinhood",
+   "address": "0xda4522a59f45bb263a4942a309b1aa3cd4b8f8f8",
+   "tvl_or_bal_usd": 5.48,
+   "estimated_extractable_usd": 0,
+   "status": "NOT affected: owner 0x51fd7131...; initialize unavailable; non-owner withdrawFees reverts OWNER",
+   "evidence": "other_routers_and_controls.json"
+  },
+  {
+   "target": "Arc 10 owner-zero routers",
+   "chain": "Arc",
+   "address": "10 addresses in fresh_live_state_other_chains.json",
+   "tvl_or_bal_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "new-style initialize(address,address,address) eth_call simulation OK; zero native/token value",
+   "evidence": "fresh_live_state_other_chains.json / initialize_call_simulation.json"
+  },
+  {
+   "target": "HyperEVM 5 owner-zero routers; Ink 3; Ethereum 10",
+   "chain": "multi",
+   "address": "lists in fresh_live_state_other_chains.json / fresh_live_state.json",
+   "tvl_or_bal_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "HyperEVM no init selector; Ethereum/Ink initiable but zero balance",
+   "evidence": "fresh_live_state*.json"
+  },
+  {
+   "target": "Monad 31 deployer-created contracts",
+   "chain": "Monad",
+   "address": "list in lineage_direct.json",
+   "tvl_or_bal_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "0 owner-zero; not vulnerable",
+   "evidence": "fresh_live_state_other_chains.json"
+  }
+ ]
+}

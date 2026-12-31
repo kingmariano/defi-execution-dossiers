@@ -1,0 +1,115 @@
+{
+ "ex_id": "EX-166",
+ "protocol": "PumpXY",
+ "chain": "Zircuit",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 39102854,
+ "state_checked_at": "2026-12-24T19:52:03Z",
+ "min_capital_usd": 0.0398,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary - setup principal 1e12 wei = $0.00154 + arm gas $0.01274; full cycle $0.03981; flashloan cannot supply the missing third-party victim and self-funded round-trip loses 0.005910 ETH ($9.08)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 12848.6,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Zircuit canonical OP Stack: L1StandardBridge 0x386B76D9cA5F5Fb150B6BFB35CF5379B22B26dd8 / OptimismPortal 0x17bfAfA932d2e23Bd9B909Fd5B4D2e2a27043fb1 -> ETHLockbox 0xE8D6969FfC224cCb695b7108CCE3A0b2d1c9070E (746.3043 ETH live via ethLockbox(); SuperchainConfig 0x097f... paused=false) -> L2 predeploy 0x4200000000000000000000000000000000000010. Gas token is ETH; bridge fee 0, Ethereum L1 gas ~$0.03 at 0.342 gwei, deposit seconds-minutes. Fallback Relay/Orbiter/Rhino (docs list ETH; quote UNVERIFIED/rate-limited).",
+ "bridge_route_chain_to_eth": "Canonical withdraw via L2StandardBridge 0x4200...0010 -> prove/finalize on Ethereum OptimismPortal 0x17bf...; live proofMaturityDelaySeconds=604800 (7 days) and disputeGameFinalityDelaySeconds=302400 (3.5 days); L1 gas ~$0.03-0.10. Fallback Relay/Orbiter/Rhino fast bridge (quote UNVERIFIED) or CEX.",
+ "private_mempool": "Zircuit OP Stack centralized Conduit sequencer (2s blocks, ~0.5 tx/s at pin); no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay exists for Zircuit. Submit only via RPC_URL (public https://mainnet.zircuit.com or conduit endpoint); ordering is sequencer-controlled, no reliable private backrun of a third-party buy.",
+ "siblings": [
+  "PumpXY v1 0xdFe9Ce0Ce67ABE5e3bA158591345F49AbCCE53b2 (Zircuit, target): balance 33,933,290,744 wei, supply 99526e18, invReserve 33,933,290,744, wedge 0 live; $0 now; conditional 0.1 ETH victim net $123.50 / max conditional $12,848.60 at 9.278 ETH victim.",
+  "PumpXY v1 0x802D12A38D7062aa0624CDB02460f49f0d6dd2F1 (Zircuit): balance 10,894,493,538,870,711 wei (0.010894 ETH, $16.74), invReserve == balance, wedge 0 live; $0 now, same victim-dependent bug.",
+  "PumpXY v1 0xa07a74be7663209150088519cd36BC4599A92C3A (Zircuit): balance 2,379,040,221,845,685 wei (0.002379 ETH, $3.66), invReserve == balance, wedge 0 live; $0 now.",
+  "PumpXY v1 six empty coins (0x082e,0x6f05,0x1350,0x8a3b,0x4d39,0x962b): balance/supply 0; $0.",
+  "PumpXY v2 family (factory 0x081B520d58C38314a3ED723F8528240efd5Aa5A7, curve 0xd7e6b917d3F10F0614c02f00d17B0cd7fc825E65, 6 coins incl 0xAB0C51053ec80F77E73Cb7795F0ceD7Ee4BeB934): 0.006780 ETH across funded coins; exact inverse, no wedge, reentrancy guard; not vulnerable.",
+  "Unused clone family (factory 0xb1D6BeFB6EFb9Ab641D13B7eC2E2fec1F01a9b14, formula 0xA08836a62a083e737e99A75F474cdEa1A868575D, listing 0xf2E03EBBD2492B7da8B195eBe5c7B410EA868BA8) + WETH9 clones 0x20CE.../0x2641...: zero coins/zero balances.",
+  "Cross-chain PumpXY: none found on other chains (DefiLlama/GitHub sweep); no duplicate EX report or dossier besides EX-166."
+ ],
+ "blockers": [
+  "Victim-dependent trigger not manufacturable: live wedge is exactly zero on all three value-bearing v1 coins (balance == (20/55)*inv(totalSupply)); calculateSaleReturn(1)=0; no permissionless action creates a third-party buy.",
+  "No victim/orderflow at pin: 0 Transfer logs on all 9 v1 coins from block 39064903 to fresh 39102854 (~21h, 37,951 blocks); Zircuit ~1 tx per 2s block; expected net now $0.",
+  "Self-funded setup+buy+sell is negative: 0.0059100591 ETH ($9.08) lost on 0.1 ETH round-trip (3% buy + 3% sell fees), so no atomic self-funded profit and no flashloan fix.",
+  "Zircuit ordering/exit: no private relay/public mempool; centralized Conduit sequencer can front-run/reorder; canonical exit has 7-day proof maturity; one-shot conditional max is speculative and not realizable now."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: v1 coin/formula wedge is real and immutable (8381/10772 byte code); v2 exact inverse not affected",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verified live code sizes/hashes and fork tests at pin 39102854; setup exposure limited to dust"
+  },
+  {
+   "risk": "Market: no third-party buyer / dead launchpad demand; conditional profit only",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Expected net now $0; do not arm without a verified pending buyer tx or explicit permissionless trigger"
+  },
+  {
+   "risk": "Execution: setup/exit tx failure, RPC/sequencer outage, Zircuit best-effort availability after Conduit migration",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Direct RPC, preflight checks, tiny capital $0.0143 arm / $0.0398 cycle; abort on changed state"
+  },
+  {
+   "risk": "MEV/front-running: another existing holder or sequencer sells 1 wei token first and steals the wedge; no private relay",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No reliable private backrun on Zircuit; do not treat as executable sandwich; NO-GO"
+  },
+  {
+   "risk": "Bridge: canonical withdrawal 7-day proof maturity, instant Conduit multisig upgrades, third-party bridge quotes unverified",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Only canonical verified portal/Lockbox for dust; keep wait/exposure small; fallback Relay/Orbiter/Rhino or CEX"
+  },
+  {
+   "risk": "Regulatory/legal: memecoin launchpad, no KYC, potential platform restrictions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless contracts; no sanction nexus identified; small size"
+  },
+  {
+   "risk": "Counterparty/admin: treasury/listing owner EOAs and centralized sequencer; coins have no admin mint/withdraw",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No admin action needed for coin path; monitor sequencer; size dust"
+  },
+  {
+   "risk": "Token behavior: no DEX/LP market, 3% fee each way, transfer blocks Uniswap V2 pool, only curve exit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Exit via coin sell only; fork-tested; avoid self-funded round-trip (loses 5.91%)"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/PumpXYWedge.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/PumpXYWedge.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/broadcast_dryrun_simulate.log",
+  "evidence/broadcast_guard_refusal.log",
+  "evidence/calculations.json",
+  "evidence/codehashes.json",
+  "evidence/defillama_prices.json",
+  "evidence/eth_bridge_state.json",
+  "evidence/eth_live_bridge_state.json",
+  "evidence/fork_test_fresh_39102854.log",
+  "evidence/mempool_and_bridge_notes.md",
+  "evidence/prior_overlap_check.txt",
+  "evidence/zircuit_activity_since_pin.json",
+  "evidence/zircuit_block_39064903.json",
+  "evidence/zircuit_block_39102854.json",
+  "evidence/zircuit_live_39102854.json",
+  "verdict.json"
+ ]
+}

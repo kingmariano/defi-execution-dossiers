@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-204",
+  "protocol": "death.fun",
+  "chain": "Abstract",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0401,
+  "min_capital_usd": 1.5846,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Residual value dust: proxy holds 62,423,266,286,571 wei = 0.0000624233 ETH = $0.09546 at ETH $1529.17 (block 90371247); theoretical max net after 0.6-0.8M gas ($0.0415-$0.0554) is $0.0401, below $5 floor; realizable now $0",
+    "Off-chain server signature gate not permissionless: increaseBet and cashOut require backend ECDSA signatures; death.fun site serves Abstract shutdown notice; historical signature deadline 1773209320 (2026-03-11T06:08:40Z) expired -> fresh eth_call at block 90371247 reverts SignatureExpired (0x0819bdcd); game 4191810 status=2 settled",
+    "Bankroll drained: proxy balance fell from 17.309762423266286571 ETH at block 88,000,000 to 0.0000624233 ETH at block 89,000,000; last activity block 88,026,900; owner-only withdrawFunds (selector 0x744bfe61) moves funds, unprivileged call reverts OwnableUnauthorizedAccount",
+    "Abstract is in Limited Operational Mode since 2026-12-15 with 24h+ native bridge withdrawals and unannounced final cutoff; abscan.org discontinued; no live signer or active game found",
+    "Flashloan hypotheses impossible/not applicable: requires server signature (cannot be atomic or forged); no Aave/Balancer/Euler on Abstract per DefiLlama; canonical Morpho Blue has no code; min capital $1.5846 dust",
+    "What would flip verdict: live backend signer with valid new signed games and funded proxy/contract with >=$5 net extractable bankroll on an operational chain"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

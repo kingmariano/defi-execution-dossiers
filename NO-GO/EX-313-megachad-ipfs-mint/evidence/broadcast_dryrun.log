@@ -1,0 +1,23 @@
+EX-313 preflight (NO-GO: no realizable exit)
+  chain_id=4326 block=35801677 NFT=0x1f1eFd3476b95091B9332b2d36a24bDE12CC6296 codehash=0x12b3b1616722cb1fbe6275e580e07dca3263561fdd83f4e8320972dad4075d6a owner=0x85bf9272DEA7dff1781F71473187b96c6f2f370C
+  MegaChadLP reserves MC_wei=840000000000000000000 MG_wei=42000000000000000000 (840 MC / 42 MG at pin; exit cap < 840 MC ~ $0.00125)
+  Kumbaya 1% MC/WETH pool WETH_wei=83641656706142494 MC_wei=86617012888116952654536859 gas_price_wei=1000000
+  NFT no observable market/bids; avoided burn 225,000 MC ~ $0.335 not cash; realizable net now = $0.
+  valid-POST mint response UNVERIFIED (read-only constraint); even if true, exit cap << $5.
+  mode=DRY_RUN (read-only preflight + local Foundry preflight; sends no POST, no tx)
+EX-313 MegaChad /api/ipfs-mint preflight (NO-GO; read-only)
+  GET https://megachad.xyz/api/ipfs-mint -> HTTP 405
+  POST {} -> HTTP 400 '{"error":"Missing required fields"}'
+  POST partial (1 field) -> HTTP 400 '{"error":"Missing required fields"}'
+  chain_id=4326 NFT.owner=0x85bf9272dea7dff1781f71473187b96c6f2f370c
+  MegaChadLP reserves live: MC=840.0 MG=42.0
+  exit cap: selling any amount of MG into the only LP yields < 840 MC (~$0.00125);
+  NFT has no observable market/bids; avoided burn 225,000 MC ~ $0.335 is not cash.
+  max realizable net now = $0 (NO-GO); production valid-POST mint response UNVERIFIED (withheld).
+DRY-RUN complete. No valid POST sent; no NFT minted; no funds moved.
+Template only: request_template.json (placeholders). Do not broadcast as a profit strategy.
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 63.07ms
+Compiler run successful!
+Script ran successfully.
+DRY-RUN complete. No valid POST sent, no transaction broadcast.

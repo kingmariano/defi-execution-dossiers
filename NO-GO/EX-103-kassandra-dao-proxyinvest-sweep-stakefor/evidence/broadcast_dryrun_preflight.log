@@ -1,0 +1,39 @@
+Preflight: Polygon (chain 137) ProxyInvest=0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a tokenOut=0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+  ProxyInvest residual balance: 25435779694573
+DRY-RUN: PRIVATE_KEY not set -> read-only preflight-only forge script (no signing)
+No files changed, compilation skipped
+Traces:
+  [50348] Ex103Sweep::run()
+    ├─ [15081] 0xBA12222222228d8Ba445958a75a0704d566BF2C8::getPoolTokens(0xfaf3bc722d34146be83a2aac40b43148a51a9126000200000000000000000b4c) [staticcall]
+    │   └─ ← [Return] [0x366e293A5CF90A0458D9fF9f3f92234dA598F62e, 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619], [33621227571423720283853 [3.362e22], 4214343849710931 [4.214e15]], 96032029 [9.603e7]
+    ├─ [0] VM::envOr("EX103_TOKEN_OUT", "") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::parseAddress("0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619") [staticcall]
+    │   └─ ← [Return] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+    ├─ [2608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a) [staticcall]
+    │   └─ ← [Return] 25435779694573 [2.543e13]
+    ├─ [0] console::log("chainId", 137) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("proxy", 0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("tokenOut", 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("residual balance", 25435779694573 [2.543e13]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("EX103_PREFLIGHT_ONLY", true) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("PREFLIGHT/DRY-RUN ONLY: no transaction sent; sweep requires EX103_PREFLIGHT_ONLY=0 and PRIVATE_KEY") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  chainId 137
+  proxy 0x77F18A3963796Dd252EbEF15C9eadfE229c7c89a
+  tokenOut 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+  residual balance 25435779694573
+  PREFLIGHT/DRY-RUN ONLY: no transaction sent; sweep requires EX103_PREFLIGHT_ONLY=0 and PRIVATE_KEY

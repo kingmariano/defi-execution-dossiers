@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-411",
+  "protocol": "Robin",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 149578176,
+  "state_checked_at": "2026-12-30T05:29:23Z",
+  "min_capital_usd": 567.94,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Uniswap v4 PoolManager 0x8366a39CC670B4001A1121B8F6A443A643e40951 (Robinhood Chain) unlock/take/settle flash accounting, asset ETH, 5 ETH gross, fee 0, fork-proven at pin with own 0.5 ETH: net own ETH cost 0.3613264798643478 ETH (~$567.94) still required; zero own capital reverts. Gross flash only; no atomic plot exit, so full-path atomic extraction impossible; no Aave/Balancer/Morpho/Compound lenders present on chain 4663.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Robinhood Chain native ETH via LI.FI LayerSwap: 5 ETH -> 4.98730003 ETH (fee 0.254%, L1 gas ~$0.09-0.11, ~11s; source LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE -> destination contract 0xB477751B76CF82d00a686A1232f5fCD772414Af3); 2 ETH -> 1.99491972 ETH; 0.5 ETH -> 0.49872958 ETH. Fallback canonical Arbitrum bridge Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth(address) selector 0x439370b1 ~10min (L1 gas only). ETH is gas token.",
+  "bridge_route_chain_to_eth": "Robinhood Chain->Ethereum native ETH via LI.FI LayerSwap: 1 ETH -> 0.99722834 ETH (0.277%, ~21s); 4.6338 ETH -> 4.62104624 ETH. Fallback canonical L2->L1 withdrawal via Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 ~7-day challenge + L1 claim, or Relay/Across intents. No profit exists to repatriate (NO-GO).",
+  "private_mempool": "No documented Flashbots/MEV Blocker/bloXroute private relay for Robinhood Chain; Arbitrum Orbit L2 with single sequencer (block miner 0xa4b000000000000000000073657175656e636572). Submit single atomic tx direct to sequencer RPC https://rpc.mainnet.chain.robinhood.com or own/dedicated node via PRIVATE_RPC_URL; no public P2P mempool but sequencer can reorder/censor; NO-GO so academic.",
+  "siblings": [
+    "RobinLand 0xC492196998a04F716Fad2427cfCb58DD798f7385: primary target, 15,995 B, codehash 0x8229435f321e93306060018160dc71243f167a26e01d31794bf9748f866600f9, 24 sold / 226 capacity, no exit",
+    "RobinForest 0x61011787860C7d06bBDb82F48261c2dcB28bb9EC: same RobinQuote spot in water()/quoteWater(), burns ROBIN only; old Seeds/ETH streams ended; 66.36M ROBIN owed to existing plots",
+    "RobinRegistrarControllerV2 0x11F41e936dcE2FE7df7Db79bc8A88aB316fa2171: spot-based ROBIN name pricing (_spotRobin); related oracle exposure, not a cash path; rentPrice $5/$25/$100 per year",
+    "Old ROBIN 0x4f3b422051a7d183a017898179961c9e9d50ac7c: legacy pre-relaunch token, unused by Land/Forest",
+    "Other chains: none; repo deployments only Robinhood Chain 4663",
+    "Overlap: no other pocs/INDEX.csv or EX report targets these addresses; EX-109 RobinFun, EX-200 RobinIndex, EX-375 RobinFlow unrelated"
+  ],
+  "blockers": [
+    "Decisive: plots have zero observable exit/realizable value $0 - 24 PlotBought mints and 24 Transfer events with 0 non-mint transfers across blocks 58,682,722-149,578,176; no DEX pair, no protocol buyback/redemption, no bids found (OpenSea API 401 / site blocked -> off-chain bid book UNVERIFIED)",
+    "Dossier overstates profit: $5,821.24 (fresh pin) is a non-cash list-price/oracle discount on 20 illiquid ERC-721 plots, not realizable USD; execution costs net 0.3613264798643478 ETH ($567.94)",
+    "Forest yield cannot repay cost: new Seeds stream is funded 50% by attacker's own 90.045M ROBIN plot payment (45.022M ROBIN deposit); 100% capture is worth only $155.89 at post-attack quote 158.84M ROBIN/$550 < $567.94 cost; realistic 20-plot 90-day share ~23.4% = $36.52 while 20 cheapest 5+ letter names cost $99.86; ETH stream ended and old 66.36M ROBIN/0.01429 ETH accrual belongs to existing plots",
+    "Capital > $500 for 20-plot route: 5 ETH gross = $7,859 without flash; Uniswap v4 PoolManager gross flash borrow works at fee 0 but zero own capital reverts and own net 0.361326 ETH = $567.94 still required (!$68 shortfall vs $500); smaller plot counts fit $500 but have no exit",
+    "Flashloan impossible for full path: no same-tx plot buyer/exit; no Aave/Balancer/Morpho/Compound lending venue on Robinhood Chain (canonical addresses empty/2,109-byte stubs that revert); LP/receipt/PT tokens not applicable",
+    "What flips verdict: verified secondary-market bids/exit for these plots at >=~$568 for 20 plots (>=8.9% of $6,390 list) with real buyer depth, or protocol buyback/redemption, or third-party plot-sale volume paying Forest stream enough to exceed acquisition cost"
+  ],
+  "risks": [
+    {
+      "risk": "Market: plots have no observable exit - zero non-mint transfers, no DEX/bids/buyback; list discount cannot be converted to cash",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; on-chain volume proof and Forest math; only reconsider with verified buyer bids/exit liquidity"
+    },
+    {
+      "risk": "Market/economics: Forest Seeds/ETH stream value far below acquisition cost (max $155.89 vs $567.94; realistic $36.52 vs $99.86 names)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not farm; old accrual belongs to existing plots; new stream self-funded 50% and diluted by 173,500 existing weight"
+    },
+    {
+      "risk": "Capital: minimum own net capital $567.94 > $500 for 20-plot route (5 ETH gross = $7,859 without flash)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No fix; smaller slices fit budget but still have no exit"
+    },
+    {
+      "risk": "Smart contract: owner Safe changes prices/opensAt/forest/feed/quote dependencies; code upgrade/pause risk",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehashes/owner/feed checked at pin; Safe 0xD0d8...0a71; no pause; monitor before any action"
+    },
+    {
+      "risk": "Smart contract: ETH/USD feed stale or negative, or v4 pool state changes quote",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "quote enforces maxFeedAge 36h and positive answer; preflight checks freshness and quote cents=55000; fork simulation"
+    },
+    {
+      "risk": "Execution: gas/L1 data fee, RPC rate limit (drpc 429 observed), contract deploy/revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight code hashes/balances; dry-run/fork simulation; official RPC or dedicated node; gas ~$0.21"
+    },
+    {
+      "risk": "MEV/front-running: single Orbit sequencer orders/censors tx; copycat copies atomic unlock; no private relay",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Submit single atomic tx direct to sequencer RPC/own node via PRIVATE_RPC_URL; randomized timing; NO-GO reduces relevance"
+    },
+    {
+      "risk": "Bridge: LI.FI/LayerSwap failure or canonical 7-day withdrawal; L1 gas variance",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes saved (0.254-0.277%); canonical Arbitrum bridge fallback ~10min in / 7-day out; no profit to repatriate"
+    },
+    {
+      "risk": "Counterparty/centralization: Robinhood Chain single sequencer and dead off-chain indexer api.dotrobin.xyz; OpenSea bid book unverified",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read chain directly via RPC; canonical contracts verified; treat off-chain bid absence as UNVERIFIED but on-chain volume is zero"
+    },
+    {
+      "risk": "Token/regulatory: ROBIN fixed supply/burn, shallow pool; plots/NFT may carry securities or gambling law exposure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; NO-GO; check jurisdiction if considering any NFT acquisition"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RobinLandOps.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/economics.json",
+    "evidence/exit_liquidity.json",
+    "evidence/fork/RobinExploitFresh.t.sol",
+    "evidence/fork/fork_test.log",
+    "evidence/fork/foundry.toml",
+    "evidence/land_logs.json",
+    "evidence/live_prices.json",
+    "evidence/pin_block.json",
+    "evidence/raw_reads_robin.json",
+    "evidence/reward_model.json",
+    "evidence/siblings_overlap.json",
+    "evidence/source/IRobinForest.sol",
+    "evidence/source/RobinForest.sol",
+    "evidence/source/RobinLand.sol",
+    "evidence/source/RobinQuote.sol",
+    "evidence/source_verification.json",
+    "verdict.json"
+  ]
+}

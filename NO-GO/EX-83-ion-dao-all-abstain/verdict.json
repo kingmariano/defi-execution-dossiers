@@ -1,0 +1,140 @@
+{
+  "ex_id": "EX-83",
+  "protocol": "ION DAO (ION governance contract + ION staking contract)",
+  "chain": "Osmosis (osmosis-1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 78714025,
+  "state_checked_at": "2026-12-22T01:38:18Z",
+  "min_capital_usd": 2651.06,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 non-atomic 7-day voting-period/stake-snapshot lock; no flashloan or ION lending venue on Osmosis/Cosmos (Mars Red Bank Osmosis markets ATOM/USDC/OSMO only); atomic repayment impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 668.97,
+  "maturity_days": 7.0,
+  "maturity_date": "2026-12-29T01:38:18Z",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Binance ETH deposit (gas 21k*0.0605 gwei=$0.00188) -> sell ETH/USDT -> buy OSMO (0.1% taker) -> withdraw OSMO on Osmosis network (fee 0.6 OSMO=$0.01289, min 5 OSMO=$0.1074, minConfirm 1, deposit/withdraw enabled; ~5-20 min) -> swap OSMO to ION on Osmosis. BLOCKED: all 2,096 GAMM + 1,315 CL Osmosis pools hold only 734.386434 ION total vs 738.614282 required (stake 738.114282 + deposit 0.5); Binance lists OSMOUSDT but no ION pair; CoinGecko has only two Osmosis UION/UOSMO tickers (24h vol $46.42). Fallbacks: Binance ATOM on Cosmos (fee 0.02 ATOM=$0.0179, min 0.04, 10 conf) -> IBC Cosmos Hub channel-0 -> Osmosis -> swap; or Ethereum USDC -> Noble CCTP -> IBC Noble channel-1 / Osmosis channel-750 (STATE_OPEN, USDC.noble ibc/498A0751...6E4; exact CCTP fee/time UNVERIFIED). Gas token OSMO acquired with same Binance OSMO withdrawal or DEX swap (~0.24 OSMO=$0.005 for 8 txs).",
+  "bridge_route_chain_to_eth": "Sell ION on Osmosis DEX for OSMO or USDC.noble (live-liquidity dump cap for full 1,931.931671 ION treasury = $668.97; pool #2 $380, CL #1100 $171, pool #1013 $108, rest ~$10; CL #2252 LAB side only ~$0.77 via pool #1658). ION not listed on Binance/CEX. Then send OSMO to Binance OSMO deposit (1 conf, no deposit fee) -> sell OSMO/USDT -> ETH -> withdraw ETH on Ethereum (fee 0.00015 ETH=$0.22162, min 0.001 ETH=$1.47749, 6 conf) or USDC on Ethereum (fee 0.7 USDC, min 3 USDC, 6 conf, enabled); ~5-30 min. Fallbacks: IBC Osmosis channel-750 -> Noble -> CCTP Ethereum USDC (attestation+ETH gas; exact fee UNVERIFIED); IBC Osmosis channel-0 -> Cosmos Hub ATOM -> Binance ATOM deposit (fee 0.02 ATOM, min 0.04) -> sell. Net: impossible acquisition; nominal cost floor $2,651.06 vs max exit $668.97 => modeled net -$1,966.26 before fees / -$1,982.08 incl nominal fees.",
+  "private_mempool": "Non-EVM Osmosis (Cosmos SDK osmosisd v33.0.0, CometBFT 0.38.26) has NO private mempool: txs gossip through validator mempools; no Flashbots/MEV Blocker/bloXroute/Merkle/Titan private endpoint exists. Mitigation: sign offline, submit to own/trusted RPC (OSMOSIS_RPC_URL), keep stake/propose single-shot and low-profile, vote immediately, submit execute at earliest block. Copycat analysis: proposal is public for 7 days; any staker can vote \u2014 abstain-only is defeated by any single 1-uion No vote, while VOTE_OPTION=yes survives small No but loses to No coalition > attacker weight (~738.1M uion) or >=30% Veto; copycat cannot redirect hardcoded recipient and cannot replicate without another >=738.6 ION (DEX impossible).",
+  "siblings": [
+    "ION DAO governance osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm (code_id 1900, hash 37BB9845...8F3E, admin empty, not paused): treasury 1,931,931,671 uion = 1,931.931671 ION; nominal paper $6,892.75 DefiLlama / $7,341.34 at $3.80 but live realizable exit cap $668.97; exact-wasm drain verified, acquisition of 738.614282 ION impossible on DEX",
+    "ION staking osmo1yg8930mj8pk288lmkjex0qx85mj8wgtns5uzwyn2hs25pwdnw42sf745wc (code_id 2, hash 9306B0CE...749A, admin DAO): bank 1,897.670739 ION = 1,722.266657 active + 175.404082 pending claims; no unprivileged drain; only DAO admin can UpdateConfig (used to remove unstake delay)",
+    "IBCX contracts osmo14klwqgkmackvx2tqa0trtg69dmy0nrg4ntq4gjgw2za4734r5seqjqm4gm (code 458), osmo1xqw2sl9zk8a6pch0csaw78n4swg5ws8t62wc5qta4gnjxfqg6v2qcs243k (49), osmo1yhd9tzp09d833u7ray4pc6wwp72aewtt2xwakszn3lzlf2klnlwscjwhxt (47): admin=DAO confirmed; DefiLlama IBCX TVL $1,792.85; uion balances 0.267+0.124+0.000042 ION; possible admin escalation UNVERIFIED (Osmosis code upload permission AnyOfAddresses, attacker cannot upload malicious code); not counted",
+    "Other EX dossiers: no duplicate/overlap (repo grep for uion/ION DAO/ion-dao/osmosis finds only EX-83; other reports mention Osmosis only as bridge route)",
+    "Other-chain/CEX ION: Binance has no ION symbol/network; CoinGecko detail_platforms only Osmosis; Coinbase-listed legacy Ethereum 0xee59B43149CEAD680aedF8778163ce8CB8c8A6fB / Polygon 0x68b741416153bBf5CB4FaEe0aA447f918fE5C322 have no Dexscreener pairs and no verified live Sifchain bridge \u2014 UNVERIFIED/dead",
+    "Astroport Osmosis: retired per Astroport contract-address docs (no longer supports Osmosis); 0 active pools; GAMM+CL scan covers 2,096+1,315 pools"
+  ],
+  "blockers": [
+    "Token acquisition impossible on DEX/bridge: total uion reserves across all 2,096 GAMM + 1,315 CL Osmosis pools = 734,386,434 raw = 734.386434 ION < required 738,614,282 raw = 738.614282 ION (minimum stake ceil(3*1,722,266,657/7)=738,114,282 + 500,000 deposit); shortfall 4.227848 ION at 100% of all pool reserves; no ION CEX/other-chain market; OTC supply UNVERIFIED",
+    "Capital gate: nominal all-in floor $2,651.06 (principal+deposit 738.614282 ION at live DefiLlama $3.567802896=$2,635.23 + ETH gas $0.00188 + 0.1% Binance trade $2.635 + OSMO withdrawal $0.0129 + nominal 0.5% swap $13.176) vs $500 budget => shortfall $2,151.06; actual DEX acquisition cost unbounded/impossible",
+    "Realizable exit cap: dumping 1,931.931671 ION treasury into all pools returns at most $668.97 gross (vs nominal $6,892.75 paper at DefiLlama, 10.3x lower); modeled net if acquired OTC at spot and all 2,670.545953 ION dumped = -$1,966.26 before fees / -$1,982.08 incl nominal fees; even if held free, incremental realizable gain after losing own ION exit liquidity ~$1-2",
+    "Maturity/lock: 7-day voting period (604,800 s) hard gate; earliest execute 2026-12-29T01:38:18Z at pin; 14-day unstaking_duration is bypassable to immediate via proposal stake UpdateConfig(duration=null) (verified), but 7-day vote remains >24h; failing proposal leaves 14-day unstake claim",
+    "Voting/governance gate: proposal is public for 7 days; abstain-only defeated by any single No vote of 1 uion; even VOTE_OPTION=yes loses to No coalition >738.1M uion or >=30% Veto; existing ~1,925 stakers could organize",
+    "No atomic flashloan possible (7-day vote/snapshot non-atomic; no ION lending/flash venue on Osmosis); expected net now $0 because no executable acquisition path"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code upgraded/changed/paused or is_passed patched",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight verifies code_id 1900/2 hashes, empty DAO admin, stake admin DAO, dao_paused null, config exact; abort on mismatch; residual: DAO admin empty/immutable; chain-level governance risk low"
+    },
+    {
+      "risk": "Smart contract: proposal execution atomic revert (e.g. update_config fails)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exact-source unlock test proves UpdateConfig(admin=null,duration=null) succeeds; execute is atomic and retryable while passed; residual: No partial state; retry gas only"
+    },
+    {
+      "risk": "Governance: vote defeated by any No (abstain) or No coalition/veto >=30% over 7 days",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Use VOTE_OPTION=yes to survive small No; propose/vote immediately; monitor; cannot prevent whale reaction; residual: Public 7-day window; existing staker reaction could block"
+    },
+    {
+      "risk": "Market/liquidity: ION exit cap only $668.97; dumping moves price to zero; LAB side illiquid",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Size below paired reserves; use realizable cap $668.97 not paper $6,892.75; do not assume nominal value; residual: Decisive negative economics; principal illiquid"
+    },
+    {
+      "risk": "Capital/acquirability: cannot buy 738.614282 ION on DEX; no CEX; only unverified OTC",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live full pool scan proves 734.386434 < 738.614282; require verified OTC before any override; residual: Decisive NO-GO; OTC counterparty risk and >$2,651 cost"
+    },
+    {
+      "risk": "Execution: gas/fee/sequence/RPC failure or wrong signer address",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight chain id/genesis/code/config/balances; 30,000 uosmo/600,000 gas per tx; address check; retry; confirm env gates; residual: Small gas loss (~0.03 OSMO/tx)"
+    },
+    {
+      "risk": "MEV/front-running: no private mempool on Cosmos; public 7-day vote; validator ordering; copycat",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Sign offline, own/trusted RPC, single-shot setup, vote immediately, execute earliest block; recipient hardcoded; copycat needs impossible >=738.6 ION; residual: No private relay; governance/validator ordering risk"
+    },
+    {
+      "risk": "Bridge/CEX: Binance OSMO/ATOM suspension, KYC/region freeze, CCTP delay, IBC channel close",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Check live deposit/withdraw status; fallbacks Binance ATOM, CCTP Noble channel-750 STATE_OPEN, hold on Osmosis; small exposure; residual: Funds may stick/delay; fees $0.22-$0.70"
+    },
+    {
+      "risk": "Regulatory/legal: token classification/securities, KYC/sanctions, exchange terms",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Lawful venue/jurisdiction, self-custody, small size; not legal advice; residual: CEX/IBC off-ramp could be blocked or frozen"
+    },
+    {
+      "risk": "Counterparty/admin: IBCX admin escalation unverified; OTC counterparty; no external keeper needed",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify hashes; exclude IBCX from primary; code upload permission AnyOfAddresses blocks attacker migration; verified OTC only; residual: IBCX escalation and OTC supply remain UNVERIFIED"
+    },
+    {
+      "risk": "Valuation/oracle: USD relies on off-chain DefiLlama/CoinGecko; thin pool spot",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Cross-check DefiLlama $3.5678, CoinGecko $3.80, pool #2 spot $3.8013; verdict uses $668.97 realizable cap; residual: Price move cosmetic vs acquisition/liquidity blocker"
+    },
+    {
+      "risk": "Worst-case loss: OTC principal 738.614282 ION ~$2,635.23 + fees ~$15.83, vote defeated/price collapse/exit cap",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not broadcast; if attempted, bound exposure by owned cost, no leverage/flashloan; principal recoverable after 14d if proposal fails but ION price/exit risk remains; residual: Up to ~$2,651 100% loss; success case modeled net -$1,982"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/messages.json",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/tx.cjs",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/broadcast_plan.log",
+    "evidence/broadcast_preflight.log",
+    "evidence/calculations.md",
+    "evidence/controls.log",
+    "evidence/independent_controls.rs",
+    "evidence/independent_unlock_control.rs",
+    "evidence/liquidity_scan.json",
+    "evidence/live_code_hashes.txt",
+    "evidence/pinned_state.json",
+    "evidence/poc_rerun.log",
+    "evidence/routes_prices_fees.json",
+    "evidence/source_excerpt.txt",
+    "evidence/unlock_control.log",
+    "evidence/wasm_symbols.txt",
+    "verdict.json"
+  ]
+}

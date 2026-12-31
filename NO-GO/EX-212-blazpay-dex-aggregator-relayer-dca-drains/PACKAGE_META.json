@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-212",
+  "protocol": "Blazpay DEX Aggregator (legacy BlazpayRelayer V0 + DCAInvestmentV2)",
+  "chain": "Base / Linea / Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 4.91,
+  "max_profit_usd": 4.91,
+  "min_capital_usd": 0.068,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "All-in ETH-treasury net is $4.91 at live pin (Base DEX exit 4,976,721 raw USDC = $4.9757; Base gas $0.0110; Across fee 31,966 raw = $0.0320; funding fee $0.0030 + estimated funding gas $0.0221); below the $5 GO threshold. Base-only local net after gas is $4.9647, also below $5.",
+    "Arbitrum DCAInvestmentV2 sibling is already drained: all 5 token balances 0 at fresh pin 536385433/latest 536391672; public attacker 0xa954... created positions 1-5 and called removePosition(1..5) in blocks 536301533..650 (2026-12-24 ~13:53Z); dossier combined $9.54 is stale by ~$4.63.",
+    "Linea sibling holds only 54,507 raw USDC ($0.0545); drain works but gas $0.0138, Across returns LOW_BRIDGE_LIQUIDITY and bridge/CEX minima exceed gross; ETH-treasury value $0. Cold funding of Linea gas costs >$0.05, net negative.",
+    "One-shot fixed balances: after sweep relayer balances 0 and executedTransactions prevents replay; no loop; no scheduled inflow to DCA. Even theoretical combined local pre-funded-gas value (Base $4.9647 + Linea $0.0407 = $5.0054) is only $0.005 over $5, assumes free gas on both chains and ignores mandatory bridge/funding costs, and is not ETH-treasury realizable."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

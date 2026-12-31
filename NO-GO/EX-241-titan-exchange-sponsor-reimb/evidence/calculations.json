@@ -1,0 +1,207 @@
+{
+ "pin_slot": 487608878,
+ "pin_block_time": 1798593640,
+ "pin_iso": "2026-12-30T01:20:40Z",
+ "dossier_pin_slot": 486787242,
+ "slot_drift": 821636,
+ "sol_price_usd": 59.4,
+ "sol_price_sources": "Jupiter api.jup.ag/price/v2 So11\u20261112 $59.40; CoinGecko solana $59.4 (2026-12-30)",
+ "vault_lamports": 8462107847,
+ "vault_sol": 8.462107847,
+ "vault_usd": 502.6492,
+ "elf_sha256": "c64da9a3edf8ce073e33cb707a6fcab3e436a92dc3b550c55998c2a21f6871a5",
+ "elf_len": 56616,
+ "upgrade_authority": "H92mY1R6CYDPpHjisrE3C7xqfgp7751f2R13aRoT4SbB",
+ "tracker_count": 12052,
+ "quota_distribution": {
+  "0": 202,
+  "1": 12,
+  "2": 14,
+  "3": 21,
+  "4": 16,
+  "5": 18,
+  "6": 32,
+  "7": 20,
+  "8": 56,
+  "9": 47,
+  "10": 712,
+  "11": 25,
+  "12": 28,
+  "13": 26,
+  "14": 38,
+  "15": 50,
+  "16": 37,
+  "17": 42,
+  "18": 38,
+  "19": 56,
+  "20": 79,
+  "21": 86,
+  "22": 89,
+  "23": 150,
+  "24": 190,
+  "25": 9966,
+  "50": 1,
+  "128": 1
+ },
+ "quota_gt25": {
+  "count": 2,
+  "detail": "1 x quota 128 (tracker HdrPTFuACSV3f3i5bhaxMvRyhdQ65cUiBzAvwgnYwxu4, user=deployer dpycD9RwY5PQw375YvkrmPU7neAM4JTbwtMMWeXBcKL); 1 x quota 50 (tracker AuNUAJbHXW6XGQ46bT5GyMBVHT7bqjMp3EqbA7soyPGr)"
+ },
+ "per_tracker_net": {
+  "formula": "5000*(quota - ceil(quota/max_pairs_per_tx)) lamports; net per tx = 5000*(pairs-1)",
+  "max_pairs_per_tx": 32,
+  "max_pairs_with_priority_fee_compute_ix": 31,
+  "quota_25_typical": {
+   "txs": 1,
+   "lamports": 120000,
+   "sol": 0.00012,
+   "usd": 0.007128
+  },
+  "quota_10": {
+   "txs": 1,
+   "lamports": 45000,
+   "sol": 4.5e-05,
+   "usd": 0.002673
+  },
+  "quota_50": {
+   "txs": 2,
+   "lamports": 240000,
+   "sol": 0.00024,
+   "usd": 0.014256
+  },
+  "quota_128_max_live_deployer": {
+   "txs": 4,
+   "lamports": 620000,
+   "sol": 0.00062,
+   "usd": 0.036828
+  },
+  "quota_128_dossier_25pair_batches": {
+   "txs": 6,
+   "lamports": 610000,
+   "sol": 0.00061,
+   "usd": 0.036234
+  }
+ },
+ "mainnet_simulation_confirmed": {
+  "2_pairs_quota25": {
+   "user_delta_lamports": 5000,
+   "vault_delta_lamports": -2010000
+  },
+  "25_pairs_quota25": {
+   "user_delta_lamports": 120000,
+   "vault_delta_lamports": -25125000,
+   "unitsConsumed": 107700,
+   "tx_bytes": 951
+  },
+  "32_pairs_quota128_no_cu": {
+   "user_delta_lamports": 155000,
+   "vault_delta_lamports": -32160000,
+   "unitsConsumed": 137856,
+   "tx_bytes": 1126
+  },
+  "31_pairs_quota128_with_cu": {
+   "user_delta_lamports": 150000,
+   "vault_delta_lamports": -31155000,
+   "unitsConsumed": 133698,
+   "tx_bytes": 1141
+  },
+  "negative_26pairs_quota25": "fails InstructionError [50,InvalidAccountData] (quota exhausted)",
+  "negative_32pairs_with_cu": "sanitize fails (>64 instructions)",
+  "negative_33pairs": "sanitize fails (>64 instructions)"
+ },
+ "unbounded_vault_ceiling": {
+  "max_calls": 8420,
+  "max_calls_formula": "floor(8,462,107,847 / 1,005,000) = 8420 calls",
+  "min_txs_at_32pairs": 264,
+  "net_lamports": 40780000,
+  "net_sol": 0.04078,
+  "net_usd": 2.4223,
+  "note": "Even if quota were unlimited and all 8.462 SOL vault could be touched at 0.5% leakage, net ~$2.42 after per-tx fees < $5."
+ },
+ "min_capital": {
+  "dossier_claim_lamports": 25000000,
+  "dossier_claim_sol": 0.025,
+  "dossier_claim_usd": 1.485,
+  "actual_min_observed_lamports": 770879,
+  "actual_min_observed_sol": 0.000770879,
+  "actual_min_observed_usd": 0.04579,
+  "standard_rent_exempt_floor_lamports": 890880,
+  "standard_rent_exempt_usd": 0.052918,
+  "incremental_capital_if_funded_onboarded_wallet_usd": 0,
+  "proof": "Per pair instruction order is SponsorTipPayment (credits user 1,005,000) BEFORE SystemProgram.transfer user->tip 1,000,000, so no 25M tip float is needed. LiteSVM min_cap_test: starting 770,879 lamports with 25 pairs succeeds ending 890,879 (+120,000); starting 100,000 fails InsufficientFundsForRent; 890,880 single pair succeeds; 890,880 25 pairs succeeds. Mainnet simulation also uses only actual user pre-balance and net delta.",
+  "evidence": "evidence/min_cap_test.json; evidence/min_cap_test.js"
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 1,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "note": "Quota is a finite u16 decremented per call; no time accrual, no epoch, no recharge without sponsor authority signature. Batching within tx only; after quota 0 tracker calls fail InvalidAccountData."
+ },
+ "threshold_for_5_usd": {
+  "net_lamports_needed": 84175084,
+  "typical_quota25_trackers_needed": 702,
+  "max_quota128_trackers_needed": 136,
+  "live_trackers_gt25": 2,
+  "live_trackers_quota128_controlled_by_deployer": 1
+ },
+ "bridge_costs": {
+  "eth_to_solana_lifi_0.01eth": {
+   "from_usd": 15.4,
+   "to_sol": 0.256665325,
+   "fees_usd": 0.138,
+   "breakdown": {
+    "LIFI fixed 0.0385": 0.0385,
+    "Relayer gas 0.0549": 0.0549,
+    "Relayer service 0.0446": 0.0446
+   },
+   "duration_s": 1
+  },
+  "profit_vs_fixed_fee": "max profit $0.0368 vs $0.138 fixed bridge fee = 3.75x fee; net negative",
+  "solana_to_eth_quote": "UNVERIFIED live reverse quote due LI.FI HTTP 429 rate limit (retry in 47 min); earlier 0.001 SOL returned 422; routes (LI.FI/Relay, Wormhole, deBridge, CEX) fixed fees same order >=$0.14 > profit"
+ },
+ "dossier_reconciliation": [
+  {
+   "item": "vault",
+   "dossier": "8,462,107,847 lamports at slot 486787242",
+   "fresh": "8,462,107,847 lamports at slot 487608878",
+   "diff": "none"
+  },
+  {
+   "item": "ELF",
+   "dossier": "sha256 c64da9a3\u2026 56,616 bytes",
+   "fresh": "exact match (fresh ProgramData fetch)",
+   "diff": "none"
+  },
+  {
+   "item": "trackers",
+   "dossier": "12,052 trackers, max quota128",
+   "fresh": "12,052 trackers, max quota128, 9,966@25, 712@10, 202@0; only 2 >25",
+   "diff": "none; added owner=deployer for quota128"
+  },
+  {
+   "item": "max profit quota128",
+   "dossier": "+610,000 lamports across 6 txs (25,25,25,25,25,3)",
+   "fresh": "+620,000 lamports across 4 txs (32,32,32,32)",
+   "diff": "optimized batching; 32 pairs=64 instructions max; +10,000 lamports"
+  },
+  {
+   "item": "required capital",
+   "dossier": "25,000,000 lamports (0.025 SOL) tip float",
+   "fresh": "~770,879 lamports observed / 890,880 rent floor; incremental $0 if wallet funded",
+   "diff": "dossier overstates ~28-32x; reimbursement precedes tip transfer"
+  },
+  {
+   "item": "profit USD",
+   "dossier": "$0.0071 typical quota25 / $0.0363 max quota128 at SOL $59.54",
+   "fresh": "$0.007128 typical / $0.036828 max at SOL $59.40",
+   "diff": "USD matches"
+  },
+  {
+   "item": "gate",
+   "dossier": "requires onboarded wallet quota; init/modify authority-gated",
+   "fresh": "confirmed live; fresh funded wallet 46Nb\u2026 has no tracker -> UninitializedAccount; self/non-allowlisted tip fail Custom 1; allowlist TJz creates account",
+   "diff": "none"
+  }
+ ]
+}

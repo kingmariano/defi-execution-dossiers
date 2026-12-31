@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-389",
+  "protocol": "Chikn Farm",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.01493,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 13.42,
+  "loops": 12646482,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Per-claim economics deeply negative: best exit 50 WORM via WORM/EGG->EGG/WAVAX = $0.0000137839 vs gas $0.014944 (batch-optimistic 133,786 gas * 20.00000015 gwei, AVAX $5.58495445) => net -$0.014930/claim; standalone +21k intrinsic => -$0.018096. Break-even WORM price $0.00029888 = 1,068x current via EGG ($2.798e-7) / 2,099x via WAVAX ($1.424e-7); cumulative profit monotonic decreasing, never reaches $5.",
+    "Realizable exit capped by thin pools: all 632,324,065.431 WORM at risk returns at most 5.75938 WAVAX = $32.1659 (optimal split WORM/WAVAX 352.025M WORM/8.975 WAVAX + WORM/EGG->EGG/WAVAX), not $90-$177 spot mark; full drain needs 12,646,482 calls = 1.6919e12 gas = 33,845 AVAX = $188,986 => net -$188,954. 205 USDC in farmingWormLP_V1 is guarded and not reachable.",
+    "No time/epoch/maturity path to viability: repeatable claim loop is real (fresh fork 40 calls=2000 WORM, projection stays 50e18, LP recovered) but every loop loses ~$0.015; cap time at 100% LP is 2.4945s/30.68s/36.35s/101.16s across 4 farms (1% LP 249s/3068s/3635s/10116s); waiting never raises payout above 50e18/call; 120-day dossier wait unnecessary.",
+    "Trigger is permissionless (correcting dossier victim-transfer model): 667 active Farmland buyToken listings at scan blocks 104427885-104427901, min price 0.5 AVAX=$2.79; fresh fork bought id 5000 for 2 AVAX gas 126,887; min capital <=5min ~$13.42 under $500 => not capital/victim-gated, pure negative ROI; code SHA3-256 hashes match dossier snapshot (code unchanged), source unverified (runtime fork proof only)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

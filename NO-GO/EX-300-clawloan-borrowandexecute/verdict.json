@@ -1,0 +1,117 @@
+{
+ "ex_id": "EX-300",
+ "protocol": "Clawloan",
+ "chain": "Base / Arbitrum / Optimism",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 77023903,
+ "state_checked_at": "2026-12-30T01:46:01Z",
+ "min_capital_usd": 0.01,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed/impossible to create profit: borrowAndExecute is zero-capital (repayment from drained pool funds); flashloaning USDC and depositing into the empty pool returns only own deposit minus 2 base units fee. Live lenders exist (Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 premium 5 bps / aUSDC 21,075,350.75 USDC; Base Balancer Vault 52,177.77 USDC; Arb aUSDC 21,203,096.30; OP aUSDC 1,677,024.79) but cannot manufacture pool deposits.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Base/Arbitrum/Optimism via Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 to destination SpokePools Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 / Arbitrum 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A / Optimism 0x6f26Bf09B1C792e3228e5467807a900A503c0281; 10 USDC -> 9.996351/9.993441/9.998793 USDC, fee 0.003649/0.006559/0.001207 USDC, ~1 s, min ~0.500142 USDC (evidence/bridge_quotes_across.json). Native ETH is gas on all three; fallback Stargate/official bridges/CEX. No live profit to move at pin.",
+ "bridge_route_chain_to_eth": "If a future deposit funds a pool: Base/Arb/OP SpokePools -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 for USDC -> Ethereum USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48; quote 5 USDC -> 4.985344 USDC, fee 0.014656 USDC, ~7 s, min 0.500142 USDC; fallback Stargate/PoS bridge/CEX. At pin profit $0 so no repatriation.",
+ "private_mempool": "No Flashbots Protect on Base/Arbitrum/Optimism. Base and Arbitrum do not expose public pending-tx mempools (Base forwards txs to sequencer; Arbitrum sequencer queue private ordered by priority fee); Optimism sequencer receives txs directly. Use own/trusted RPC, submit immediately and never pre-publish signed tx; no shared-RPC leak. No chain-specific private relay known; multi-tx exploit copycat risk mitigated by own/trusted RPC + guard abort at zero balance.",
+ "siblings": [
+  "Base LendingPoolV2 0x3Dca46B18D3a49f36311fb7A9b444B6041241906 codehash 0xd6a7426a...27c7d2: live unpaused; totalDeposits 321,756,019, totalBorrows 13,000,000; USDC 0; extractable $0",
+  "Base clones 0x8e27e22afbdba62cc4121cd5d052cc37276cadd5 and 0xea515cf418232a19f5dbca4714b099d21d422ba0: live, empty; USDC 0",
+  "Base legacy V1 0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09 codehash 0xf23a211e...12a0c2: USDC 0; loan bot 24 principal 2,100,364 active unrecoverable (no deadline/liquidation)",
+  "Arbitrum LendingPoolV2 0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09 codehash 0x22510499...cd547: USDC 0; loans 4+7 = 9,000,000 expired, operator allowance 0",
+  "Optimism LendingPoolV2 0x8a184719997F77Ac315e08dCeDE74E3a9C19bd09 codehash 0x062deb25...520d9: USDC 0; loans 4+6 = 11,000,000 expired, operator allowance 0",
+  "Operator 0x23Cb162D40804F283D33c6D2A855e45FBD783550 holds USDC 113.778545 Base / 37.998 Arb / 48.0 OP but allowance to pools = 0; liquidate() reverts safeTransferFrom",
+  "Duplicate/overlap: pocs/INDEX.csv line 301 only EX-300; grep of 416 dossiers + EX-01..EX-223 reports shows no other Clawloan target; no overlap with EX-400/401/371/150"
+ ],
+ "blockers": [
+  "No live extractable value: all 5 pools hold 0 USDC at fresh pins (Base 77023903 V2 0x3Dca...=0, clones 0x8e27.../0xea51...=0, Base V1 0x8a18...=0; Arbitrum 537911745 V2 0x8a18...=0; Optimism 161498192 V2 0x8a18...=0), confirmed raw eth_call + fork tests at Base 77076728; expected net now $0 and max $0 vs $5 floor.",
+  "Remaining V2 totalBorrows 33 USDC (Base 13, Arb 9, OP 11) are expired loans (deadlines 1770571805-1770624115, block ts ~1798603xxx); permissionless liquidate() reverts because operator 0x23Cb... allowance=0 to all pools; liquidator reward if approved would be only ~0.33 USDC (1%) < $5.",
+  "Base V1 active loan bot 24 (2,100,364 units = 2.100364 USDC) has no deadline or liquidation path; unrecoverable on-chain; V1 USDC balance 0.",
+  "No permissionless trigger can manufacture pool USDC: only third-party deposit/repayment or owner/operator action; flashloaning USDC and depositing returns own capital minus 2 units fee; live codehash + fork proof of hypothetical funded pool show bug remains but requires external funds.",
+  "Historical claimed 324.982669 USDC profit already fully drained (pools zero, TVL $0); historical tx receipts not independently re-fetched (archive public RPC 403) but live codehashes and fork drain prove mechanism; no current value.",
+  "Verdict flips only if any pool balance exceeds ~5.000002 USDC (profit = balance - 2 units after ~$0.01 gas), or operator approves liquidation (up to ~0.33 USDC reward; still below $5 unless pool deposits too). Guarded script/preflight ready."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: pool upgraded/fixed/paused before future use",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Live codehash checks in preflight; fork test of live bytecode at pin; abort on hash/paused change"
+  },
+  {
+   "risk": "Market: no third-party deposit ever arrives (current NO-GO condition)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Monitor USDC balance on pools; script guard aborts below 5.000002 USDC; only GO if real deposit exists"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce failure on Base/Arb/OP",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Gas cents; preflight chain/codehash; retry with trusted RPC; no principal at risk"
+  },
+  {
+   "risk": "MEV/front-run: copycat races multi-tx registration/call on shared RPC/mempool",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Base/Arb/OP no public mempool; use own/trusted RPC; submit promptly; if private endpoint exists use it; guard aborts at zero balance"
+  },
+  {
+   "risk": "Bridge: bridge pause/fee if future funding needs cross-chain move",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live Across routes/min/max saved; fallback Stargate/CEX; L2 gas cheap"
+  },
+  {
+   "risk": "Regulatory/legal: USDC/DeFi access or sanctions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless public contracts, no KYC in path, small size"
+  },
+  {
+   "risk": "Counterparty/admin: owner controls pools and may pause/upgrade; operator may not approve",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No dependence on our privileged role; preflight paused/codehash/balance; abort if state changes"
+  },
+  {
+   "risk": "Token behavior: unknown/spam tokens held by pool",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Only USDC balance matters; do not sweep unknown tokens; checked common tokens zero"
+  },
+  {
+   "risk": "Key handling / operational security",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "PRIVATE_KEY env only; never printed/stored; unsigned tx JSON uses throwaway sender; no keys in files"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/ClawloanDrain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/ClawloanState.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/bridge_quotes_across.json",
+  "evidence/calculations.json",
+  "evidence/contract_sizes.log",
+  "evidence/dry_run.log",
+  "evidence/fork_verify.log",
+  "evidence/fresh_live_state.json",
+  "evidence/lender_and_gas.json",
+  "verdict.json"
+ ]
+}

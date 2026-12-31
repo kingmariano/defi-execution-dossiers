@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-64",
+  "protocol": "LIFT V2 (LaunchpadFactoryV4 + LaunchHook, Uniswap V4 launchpad)",
+  "chain": "Arc mainnet (chain id 5042)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.05,
+  "max_profit_usd": 1.26,
+  "min_capital_usd": 100.07,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic threshold: optimized live BIRDIE gross is only 1,273,341 raw USDC = 1.273341 USDC; first-use Arc gas 2,304,845 gas x 25 gwei = 0.057621 USDC -> 1.215720 on Arc; ETH treasury bridge/swap round-trip ~0.1694 -> net ~$1.05 (<$5 threshold). Best-case predeployed on Arc ~$1.264.",
+    "One-shot: pending drained 56,958,626 -> 54 low and 56,958,626 -> 320,268 high (113.59693 USDC spent); immediate repeat reverts selector 0x11d1c18c (240-block cooldown per decompile); no loop exceeds $5.",
+    "Sibling CATTAX (larger 182.12 USDC pending) is tax-negative: best optimized gross -0.1944 USDC; other 14 pending pools are small and aggregate theoretical capture bound <~$4.8 (<$5) even at BIRDIE's 1.12% capture rate.",
+    "Bug is NOT fixed/false positive: hook bytecode 22,832 bytes/keccak 0x4ab6ea22... unchanged, pending unchanged, permissionless compound eth_call succeeds, fork reproduces 1,273,341 raw; verdict flips if a low-tax pool accrues enough pending for >$5 net (roughly >$450 pending at 1.12% capture) or multi-pool batch >$5.",
+    "Arc USDC 0x3600 native precompile cannot execute in local revm; fork uses MockUSDC with exact pinned hook/PM balances; real-node compound eth_call succeeded; no broadcast performed (hard rule)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

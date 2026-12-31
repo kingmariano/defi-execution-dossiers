@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-115",
+  "protocol": "OpenWorld Farm",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 3.59,
+  "max_profit_usd": 3.59,
+  "min_capital_usd": 0.52,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Below $5 GO floor: expected net now $3.588708 (gross all 16 workers $3.897634, optimized gross $3.834653, L2 gas $0.205945, exit/bridge ~$0.04); gross is only ~$1.4 short but current net <$5.",
+    "One-pass/no loop: second reinvest/rebalance calls pay 0 (fork ExploreTest); all 16 rebalance bounties ($0.0000-$0.0066) are below gas cost (~$0.038-$0.041); max current extractable net is $3.59.",
+    "Dossier gross $3.852927 / net $2.94 at block 536,000,000 is directionally correct and still below $5; fresh block 536,380,000 gross $3.897634; L1 data fee is negligible (~$0.000003 per NodeInterface), not a few cents.",
+    "No verified private mempool relay on Arbitrum; public setters/reinvest are raceable by copycats, though zero principal limits worst case to gas (~$0.21 optimized).",
+    "What would flip verdict: new LP fee accrual/trading volume raising optimized gross enough for net >= $5 (~gross > $5.3-$5.5); re-evaluate at later pin and rerun fork/package."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

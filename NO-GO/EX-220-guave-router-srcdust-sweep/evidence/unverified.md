@@ -1,0 +1,5 @@
+# EX-220 UNVERIFIED / limits
+
+- Legacy router fork tests (`0x297370EeAAf8729407689Ef01d922A8015e611A2` Polygon, Base legacy routers) were not run; live token balances and code hashes are verified, and total known liquid value is $0.0292. Main current routers are fork-tested 4/4 PASS at fresh pins. No verdict impact.
+- Blockscout/Etherscan Base token-balance API blocked/gated; live inventory was re-derived by direct `balanceOf` over all 25 dossier-discovered Base tokens plus the 4 dossier-listed tokens, and by fork-testing every nonzero-code token. Any unknown token airdropped after the dossier and not in the discovered set is not enumerated; value would require a new transfer to the router and is outside current state.
+- Polygon native/WPOL bridge API quote: Across `suggested-fees` returns no quote / route not enabled for native/WPOL; exact Polygon PoS Portal L1 claim gas was not simulated. USDC route quote was obtained ($0.019035 for 1 USDC) and dust amount $0.041154 rejected AMOUNT_TOO_LOW. This reinforces the no-go; no impact on local extraction arithmetic.

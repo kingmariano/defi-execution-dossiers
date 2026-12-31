@@ -1,0 +1,94 @@
+{
+  "duplicate_check": {
+    "extractables_hits": [
+      "EX-76 only"
+    ],
+    "prior_reports_hits": [
+      "none (no prior report references 0x6B67aa... or Vimen)"
+    ],
+    "overlap_notes": "No other EX dossier or execution report covers Vimen/VMAG/BasketDistributor; EX-75 is Peeps fee router, unrelated."
+  },
+  "siblings": [
+    {
+      "target": "VMAG BasketDistributor (target)",
+      "chain": "Robinhood Chain",
+      "address": "0x6B67aa113f9668F926FFE1AcD63E25F32B80Ee93",
+      "tvl_liquidity_usd": 0.145571,
+      "estimated_extractable_usd": 0.0,
+      "status": "NO-GO now: USDG balance 145,571 raw ($0.145571) < $1.448 fee-only / $1.780 fee+gas; double count works but loses $0.579731 before gas; future agent rebalance trigger required",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json; evidence/fork_exploit_control.log"
+    },
+    {
+      "target": "VVIRT BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x263bBfe174CC042F37b29B336329BC605874c6F9",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0 at pin; phase Idle; canStart=false; stale pot 2.377914 already paid in cycle 5; nav reverts stale feed; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "VCT BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xcd452f0da019e6FFe9D0C5D9f62FC80932187700",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0 at pin; phase Idle; canStart=false; stale pot 84.699279 paid in cycle 5; nav reverts stale feed; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "VBILL BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x847FBE9623a81a99c05df37D76587D5f11438287",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; phase Idle; mintFeeBps=10 (lowest fee; future pot >=~$0.7-1.0+gas would be profitable) but no pot now; nav $503.5735",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "MEME BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xfeCe7d94655799E04AFB53A04d7d6C372a0c5Cd2",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; supply 0; holderCount 0; mintFeeBps=50; cannot distribute (NothingToDistribute)",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "MEME FUND BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0x5636C41341056727Bd2Ec6De9b35853f5324F7dD",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "USDG balance 0; supply 0.025e18; holderCount 0; nav reverts stale feed; no extraction",
+      "evidence": "evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "TrenchIndexVault + fixed Trench BasketDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xa891B60A64bD869A4B9Ad679b6dB3aAd458ffD1D / 0x2E6272990e61c420fc9b26f8920Dee0C2A354F3d",
+      "tvl_liquidity_usd": 10.000136,
+      "estimated_extractable_usd": 0.0,
+      "status": "Fixed: uses balanceOfAt(snapBlock)/min(prevSnapBlock) checkpoints; vault nav ~$10.0001, pot 0; SRV launch fixed distributor 0xC351... has $0.03 < minPot $1; no extraction",
+      "evidence": "evidence/Trench_BasketDistributor_fixed_source.sol; evidence/vimen_siblings_pin.json"
+    },
+    {
+      "target": "V1 BasketFactory curated/legacy families",
+      "chain": "Robinhood Chain",
+      "address": "0x6D8C85C8Ac7620aBb3010EE29b20Da1c76093BEf / 0x51dB1A456CA238843A159589Cf28710616b2F988",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "Not vulnerable: V1 BasketToken has no holder registry/BasketDistributor; 3 curated + 7 legacy baskets, factory source uses FeeSplitter only",
+      "evidence": "repo BasketFactory.sol/BasketToken.sol; vimen_siblings_pin.json basketCount"
+    },
+    {
+      "target": "Cross-chain Vimen deployments",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "DefiLlama lists Vimen only on Robinhood Chain; all deploy scripts hard-require chainid 4663; no cross-chain siblings",
+      "evidence": "DefiLlama protocols API; repo scripts"
+    }
+  ]
+}

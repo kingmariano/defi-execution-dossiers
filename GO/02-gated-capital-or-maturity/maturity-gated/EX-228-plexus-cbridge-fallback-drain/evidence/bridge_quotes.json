@@ -1,0 +1,57 @@
+{
+ "collected_at_utc": "2026-12-30T06:00Z",
+ "source": "app.across.to/api/suggested-fees and api.relay.link/quote",
+ "across_quotes": {
+  "eth_0.002_to_arb_weth": {
+   "inputToken": "native ETH (0x0)",
+   "outputToken": "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+   "originChainId": 1,
+   "destinationChainId": 42161,
+   "amount_wei": "2000000000000000",
+   "totalRelayFee": {
+    "pct": "2429742302744500",
+    "total": "4859484605489"
+   },
+   "outputAmount": "1995140515394511",
+   "estimatedFillTimeSec": 2,
+   "minDeposit": "317440162529363",
+   "isAmountTooLow": false
+  },
+  "eth_0.002_to_poly_weth": {
+   "inputToken": "native ETH (0x0)",
+   "outputToken": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+   "originChainId": 1,
+   "destinationChainId": 137,
+   "amount_wei": "2000000000000000",
+   "totalRelayFee": {
+    "pct": "1408675803365000",
+    "total": "2817351606730"
+   },
+   "outputAmount": "1997182648393270",
+   "estimatedFillTimeSec": 2,
+   "minDeposit": "317440162529363",
+   "isAmountTooLow": false
+  }
+ },
+ "relay_quotes": {
+  "eth_0.001_to_arb_native_ETH": {
+   "input_wei": "1000000000000000",
+   "output_ETH": "0.000986179220855646",
+   "fees_relayer_usd": "0.021815",
+   "fees_gas_usd": "0.110339",
+   "note": "delivers native ETH on Arbitrum; Residual is user capital"
+  },
+  "eth_0.001_to_poly_native_POL": {
+   "input_wei": "1000000000000000",
+   "output_POL": "27.910523644214390785",
+   "fees_relayer_usd": "0.039659",
+   "fees_gas_usd": "0.110282",
+   "note": "delivers native POL on Polygon"
+  }
+ },
+ "routes": {
+  "eth_to_arb": "Relay native ETH 1->42161 (primary, ~$0.13 fee+gas); fallback Across ETH->WETH Arbitrum then unwrap with Arbitrum ETH; canonical Arbitrum Inbox retryable.",
+  "eth_to_polygon": "Relay native ETH 1->137 -> native POL (primary); fallback Across ETH->WETH Polygon then QuickSwap WETH->POL (requires POL gas or use WETH fee token), Polygon PoS RootChainManager depositETH/POL, or CEX.",
+  "profit_to_eth": "Profit is already canonical USDT/USDC on Ethereum L1 after Hop withdraw; swap on Uniswap V3 fee-100 pools to WETH then unwrap (or keep stablecoin in ETH treasury)."
+ }
+}

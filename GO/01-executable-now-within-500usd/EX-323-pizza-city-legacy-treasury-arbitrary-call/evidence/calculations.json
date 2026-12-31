@@ -1,0 +1,108 @@
+{
+ "ex_id": "EX-323",
+ "calculated_at": "2026-12-30T03:00:56Z",
+ "pins": {
+  "dossier_block": 76315288,
+  "fresh_block": 77023950,
+  "fresh_block_hash": "0x0b394040101e467f694d4216fb2c571e4c294587fe4d00451b3080711164806f",
+  "fresh_block_timestamp": 1798595165
+ },
+ "eth_usd": {
+  "value": 1543.68,
+  "source": "Chainlink ETH/USD 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70 at Base block 77023950; answer 154368000000 / 1e8"
+ },
+ "gross": {
+  "weth_wei": 5056722283131410,
+  "eth": 0.00505672228313141,
+  "usd": 7.805961054024296
+ },
+ "costs": {
+  "l2_gas": {
+   "gas_units": 296501,
+   "gas_price_wei": 6000000,
+   "wei": 1779006000000,
+   "eth": 1.779006e-06,
+   "usd": 0.00274621598208,
+   "components": {
+    "base_fee_wei": 5000000,
+    "priority_fee_wei": 1000000
+   }
+  },
+  "l1_data_fee": {
+   "wei": 3633824819,
+   "eth": 3.633824819e-09,
+   "usd": 5.6094626965939205e-06,
+   "source": "GasPriceOracle 0x4200...000F getL1Fee(creation bytecode 1129 bytes) at block 77023950"
+  },
+  "bridge_eth_to_base": {
+   "fee_wei": 2468347752447,
+   "fee_eth": 2.468347752447e-06,
+   "usd": 0.0038103390584973856,
+   "amount_quoted_wei": 6000000000000000,
+   "output_wei": 5997531652247553,
+   "fill_sec": 2,
+   "min_deposit_wei": 325095415504450,
+   "is_amount_too_low": false,
+   "route": "Across V4 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (L1) -> 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 (Base)",
+   "quote_timestamp": "1798599179"
+  },
+  "bridge_base_to_eth": {
+   "fee_wei": 14848034289513,
+   "fee_eth": 1.4848034289513e-05,
+   "usd": 0.02292061357203543,
+   "amount_quoted_wei": 5056722283131410,
+   "output_wei": 5041874248841897,
+   "fill_sec": 6,
+   "min_deposit_wei": 325095415504450,
+   "is_amount_too_low": false,
+   "route": "Across V4 SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 (Base) -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (L1)",
+   "quote_timestamp": "1798599179"
+  },
+  "l1_funding_tx_gas": {
+   "estimate_gas_units": 150000,
+   "l1_gas_price_wei": 83697424,
+   "wei": 12554613600000,
+   "eth": 1.25546136e-05,
+   "usd": 0.019380305922048,
+   "note": "conservative estimate for Ethereum Across deposit tx; not simulated; even 300k gas is <$0.04"
+  }
+ },
+ "total_cost_wei": 31653635466779,
+ "total_cost_usd": 0.04886308399735741,
+ "net_now_wei": 5025068647664631,
+ "net_now_eth": 0.005025068647664631,
+ "net_now_usd": 7.757097970026938,
+ "net_now_excluding_l1_funding_tx_gas_usd": 7.780288615007484,
+ "min_capital_consumed_usd": 0.04886308399735741,
+ "temporary_bridge_principal_eth": 0.006,
+ "temporary_bridge_principal_usd": 9.262080000000001,
+ "max_profit_usd": 7.757097970026938,
+ "flashloan": {
+  "necessary": false,
+  "feasible": false,
+  "reason": "zero principal; only gas ~$0.0035; flashloan cannot fund gas outside tx; providers verified anyway (Aave aWETH 21,482.48 WETH, Balancer Vault 20,978.73 WETH, Uniswap V3 pools).",
+  "fee_usd": 0
+ },
+ "sibling_checks": {
+  "legacy_0x3432": {
+   "weth_wei": 5056722283131410,
+   "status": "drainable (GO path)"
+  },
+  "current_0xc6b4": {
+   "weth_wei": 706977053102182,
+   "min_wei": 1000000000000000,
+   "shortfall_wei": 293022946897818,
+   "status": "below threshold; Era2With0x reverts WrongMode; top-up + Era1With0x fork-reverts at polManager; max hypothetical top-up net +0.000206977 ETH ($0.32) but reverts"
+  },
+  "legacy_0x1b3A": {
+   "weth_wei": 150820572885816,
+   "min_wei": 1000000000000000,
+   "shortfall_wei": 849179427114184,
+   "status": "below threshold; Era2With0x reverts (isEraOne true); top-up loses money"
+  },
+  "legacy_0x69F8": {
+   "weth_wei": 0,
+   "status": "empty"
+  }
+ }
+}

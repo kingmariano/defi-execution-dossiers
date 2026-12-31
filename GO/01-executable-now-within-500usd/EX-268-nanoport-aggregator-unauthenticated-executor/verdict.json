@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-268",
+  "protocol": "NanoPort Aggregator",
+  "chain": "Base/Arbitrum",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Base:77020876;Arbitrum:537918451",
+  "state_checked_at": "2026-12-30T02:19:07Z",
+  "min_capital_usd": 1.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None needed: required principal 0 USDC + 0 WETH + 0 ETH; live Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 52169.721876 USDC + 21.007192282495730593 WETH on Base at 77020876 and 7352.237076 USDC + 106.107236992873516613 WETH on Arbitrum at 537931206; Morpho Blue Base holds 180852373.096276 USDC + 93941.951460017387830464 WETH; Aave V3 pool proxies exist. Fee 0 because principal 0; gas-only max $0.12041",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 104.83,
+  "max_profit_usd": 104.83,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool ETH native transfer: Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 / Arbitrum SpokePool; live quotes 0.01 ETH: fee 0.000002864 ETH (~$0.00442) Base, 0.000005431 ETH (~$0.00838) Arb, fill 2s, minDeposit 0.000324317 ETH. Fallback: Relay (quote captured ~0.0000201 ETH on 0.01 ETH), official Base/Arb bridge (L1 gas, 7-day withdrawal), CEX. Gas token is native ETH acquired directly by bridging.",
+  "bridge_route_chain_to_eth": "Swap USDC->WETH on Uniswap V3 0.05% pools (Base 0xd0b53D9277642d899DF5C87A3966A349A798F224, Arb 0xc6962004f452bE9203591991D15f6b388e09E8D0), unwrap WETH to native ETH, bridge ETH via Across Base/Arb->Ethereum SpokePool; live fee 0.06911% Base / 0.07699% Arb, fill 6-7s. Alternative: direct USDC bridge (base 61 USDC fee 0.019553 USDC, arb 44 USDC fee 0.017853 USDC) + mainnet swap. Fallbacks: Relay, official bridge, CEX. Modeled swap+bridge cost $0.12307.",
+  "private_mempool": "Base/Arbitrum centralized sequencers have no public P2P mempool; Flashbots Protect is Ethereum-mainnet-only (docs updated 2026-11-23). Submit directly to trusted/own sequencer RPC (Base https://mainnet.base.org, Arb https://arb1.arbitrum.io/rpc) via RPC_URL=<node> CONFIRM_BROADCAST=YES PRIVATE_KEY=<env> bash submit.sh; one atomic CREATE per chain. Copycat sees calldata and can drain first; at risk is only gas ~$0.12, no principal.",
+  "siblings": [
+    "Base e46c 0xe46cD81f44f83f599C5B1959F14EF37301bA9EF6: 50.000017 USDC + 0.004728973567248727 WETH = $57.29216; drained in fork at 77020876",
+    "Base b904 0xb9049427AA8AD8A82f91E6639cCA8EE4b8B55884: 0.227005 USDC = $0.22701; drained in fork",
+    "Base f3ce 0xf3CECfB9dcFf84EED2f13A634AAC1a506626cA56: 3.862163 USDC = $3.86216; drained in fork",
+    "Arbitrum e46c 0xe46cD81f44f83f599C5B1959F14EF37301bA9EF6: 29.942622 USDC + 0.000101113008430155 WETH = $30.09845; drained in fork at 537918451",
+    "Arbitrum b904 0xb9049427AA8AD8A82f91E6639cCA8EE4b8B55884: 10 USDC + 0.002342345283712234 WETH = $13.60986; drained in fork (fake-pool callback full balance)",
+    "Base 0x3488C372895b490B63Ca473b4f7F3C21fA02218D: 0.004996 WETH = $7.70390; owner-gated slot4=0xF0E, decompiled execute requires store_a==msg.sender, fork probe REVERTED",
+    "Base 0x485D284CAaAfDBB9Bd7F33FB7fE0c23C81c3246B: 10 USDC; owner-gated, fork probe REVERTED; Base 0x7021DdCbC1593B219c2192B9436E63dEA8aCD797 0.00179856 WETH and 0x1BB115EdE7D2a558DF5Ab5692326d8E7b5ed86E0 0.00009992 WETH stuck/owner-gated, fork probes REVERTED; 0xBf07eCE17d0F9f7CEbCa8f956b82c85A7c952073 200 raw USDC owner-gated, REVERTED",
+    "ETH/OP/Avax 0xb904 has 806 B code but 0 USDC/WETH; e46c/f3ce not deployed there (0 code). Full scan 95 Base/25 Arb/6 Eth addresses: no other unauthenticated nonzero contract.",
+    "No duplicate in 416-row pocs/INDEX.csv or EX-01..EX-223 reports; not EX-51/EX-400/401 (Keys) or EX-371/EX-150."
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: helper code changed/upgraded, paused or hidden guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Runtime keccak verified by run.sh against pinned hashes; CREATE2 deployment not upgradeable; fork tests 4/4 PASS; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: callback reverts during broadcast",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic constructor; dry-run and fork simulation; revert costs only max gas ~$0.12 both chains"
+    },
+    {
+      "risk": "Market: USDC depeg or WETH price drop before exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Exit within minutes after drain; $105 size across deep pools; can hold USDC/WETH and swap later"
+    },
+    {
+      "risk": "Market: DEX exit slippage and fees",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Uniswap V3 0.05% pools with >$2M/$3M reserves; modeled 0.05% fee and <0.01% impact; min-out check on exit"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure or nonce/ordering issue",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Conservative max-fee gas $0.12041; trusted sequencer/own RPC; retry with fresh nonce; atomic tx"
+    },
+    {
+      "risk": "MEV/front-run: copycat drains residual before our tx lands",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No public mempool on Base/Arb; private/own sequencer RPC, submit immediately after preflight, split chains; no principal at risk (gas only ~$0.12)"
+    },
+    {
+      "risk": "Bridge: Across pause/relayer failure, minimums or fee changes",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quotes captured; profit $61/$44 per chain above minDeposit; fallback Relay/official bridge/CEX or hold tokens on L2"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0x29e9.../0xF0E can rescue/withdraw residual",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute immediately; preflight reads live balances; owner cannot modify execute code; if swept first tx reverts with gas-only loss"
+    },
+    {
+      "risk": "Regulatory/legal: sweeping third-party stranded funds, sanctions/allowlist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless self-custody, no KYC/allowlist on helper or DEX; user should assess legal/ethical/ToS risk before broadcasting"
+    },
+    {
+      "risk": "Token behavior: USDC pause/blacklist or WETH unwrap failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Canonical Base/Arb USDC and WETH; standard transfer/withdraw; verify balances pre-exit; negligible freeze risk"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/src/NanoPortDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned_arb.json",
+    "broadcast/tx_unsigned_base.json",
+    "evidence/NanoPortFork.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_test.log",
+    "evidence/fresh_state.json",
+    "evidence/lender_liquidity.json",
+    "evidence/rpc_raw_base_arb.json",
+    "evidence/sibling_scan.json",
+    "verdict.json"
+  ]
+}

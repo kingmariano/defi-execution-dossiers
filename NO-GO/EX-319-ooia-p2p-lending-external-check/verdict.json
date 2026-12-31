@@ -1,0 +1,163 @@
+{
+  "ex_id": "EX-319",
+  "protocol": "OOIA P2P NFT Lending (Master/Helper)",
+  "chain": "TON (mainnet, workchain 0)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 115087679,
+  "state_checked_at": "2026-12-30T02:29:03Z",
+  "min_capital_usd": 7.26,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 TON has no atomic flashloan; flow is two messages (internal make_offer then external helper check); temporary capital 10.2 TON (~$6.91) own capital under $500 budget",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.62,
+  "max_profit_usd": 0.045,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH/USDT -> Binance USDT -> withdraw USDT on TON network (live fee 0.30 USDT, min 3 USDT, 1 conf, enabled; native TON withdraw disabled) -> swap USDT->GRAM/TON on STON.fi/DeDust (~0.3% + gas). Legacy TON bridge closed 2026-09-01. Fallbacks Symbiosis/STON.fi Omniston/Layerswap/Stargate (published Symbiosis 0.4 ETH quote fee+gas $2.81 ~73s; $7 quote UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Swap GRAM/TON -> USDT on STON.fi/DeDust (~0.3% + gas) -> deposit USDT on TON to Binance (1 conf) -> sell to ETH (~0.1%) -> withdraw ETH on Ethereum (live fee 0.00015 ETH = $0.232, min 0.001 ETH, 6 conf). Fallback Symbiosis/Layerswap TON->Ethereum (fee >$0.30, UNVERIFIED). Fixed round-trip ~$0.53-0.66 exceeds $0.045 profit.",
+  "private_mempool": "No TON private mempool/Flashbots relay. Submit internal make_offer then immediately send unauthenticated external empty message to Helper via own/direct node or Toncenter API key; copycat triggering Helper still pays helper.owner=attacker; only preemption by another 10 TON offer before ours is griefing (recoverable via helper cancellation op 0x72551da1).",
+  "siblings": [
+    {
+      "target": "Victim open Master (primary)",
+      "chain": "TON",
+      "address": "EQAboKdDr5w2vB-Z2FoRPeunrvycBdwVOK9V4Wy6re07hF1m (0:1ba0a743af9c36bc1f99d85a113deba7aefc9c05dc1538af55e16cbaaded3b84)",
+      "liquidity": "0.147380764 TON + satoshifriends88.ton NFT; no observable NFT bid",
+      "estimated_extractable": "+0.066382364 TON = $0.04494 on-chain; NFT $0; ETH-treasury net -$0.62",
+      "status": "LIVE, exact deployed-code sandbox proven",
+      "evidence": "evidence/live_state.json; evidence/sandbox_reproduction.log"
+    },
+    {
+      "target": "Open Master without NFT",
+      "chain": "TON",
+      "address": "0:b02f7cad9cd166fde3eb02004149b031dcb12ea5e60f1ec9bfdf079a80f1b2ab",
+      "liquidity": "0.008 TON reserve; referenced NFT owned by wallet not master",
+      "estimated_extractable": "$0 (negative after offer cycle fees)",
+      "status": "open but non-profitable",
+      "evidence": "evidence/live_state.json"
+    },
+    {
+      "target": "Accepted-loan Master #2",
+      "chain": "TON",
+      "address": "EQDa6-EjJh4LqGfAO5NyrTAOMH1h6XEAk0BoT5B06d1ObG2l (0:daebe123261e0ba867c03b9372ad300e307d61e971009340684f9074e9dd4e6c)",
+      "liquidity": "0.186258702 TON + HODL FUCK MAN #363; offer_accept=1",
+      "estimated_extractable": "$0 to attacker (make_offer reverts 701; helper check pays lender)",
+      "status": "accepted loan, not attacker-extractable",
+      "evidence": "evidence/live_state.json; evidence/source_and_state_notes.md"
+    },
+    {
+      "target": "Other 24 accepted Masters",
+      "chain": "TON",
+      "address": "see evidence/live_state.json",
+      "liquidity": "0.008 TON each; referenced NFTs not owned by Masters",
+      "estimated_extractable": "$0",
+      "status": "accepted/non-extractable",
+      "evidence": "evidence/live_state.json"
+    },
+    {
+      "target": "25 mapped Helpers",
+      "chain": "TON",
+      "address": "see evidence/live_state.json",
+      "liquidity": "0.008 TON reserve each; is_active=0; owner != attacker",
+      "estimated_extractable": "$0",
+      "status": "non-extractable",
+      "evidence": "evidence/live_state.json"
+    }
+  ],
+  "blockers": [
+    "Economics: exact deployed-code sandbox with live victim params/balance gives attacker net +0.066382364 TON = $0.04494 at TON $0.677003, below $5 by ~$4.955. Master balance upper bound 0.139380764 TON = $0.0944 before fees.",
+    "Only one open Master owns an NFT (victim EQAboK...); second open Master has no NFT and 8M reserve (offer cycle cost exceeds payout); 25 accepted Masters reject make_offer (error 701) and triggering only pays recorded lender. No loop / no time-accruing stream.",
+    "ETH treasury net is ~-$0.62 after live fixed costs: Binance USDT-TON withdraw 0.30 USDT + ETH withdraw 0.00015 ETH ($0.232) + swaps/CEX fees/gas ~$0.13; native TON withdrawal is disabled and official TON bridge closed 2026-09-01.",
+    "NFT satoshifriends88.ton has no observable sale/bid (tonapi sale=None); realizable NFT value $0. Even speculative old Feb-2025 ~2.7 TON purchase price yields total <$5 and is not a live exit.",
+    "Flashloan impossible atomically on TON (two-message flow) and unnecessary: temporary 10.2 TON (~$6.91) under $500 budget; min capital ~$7.26. State verified live at fresh seqno 115087679; code hashes match xBf368.../Xg1bx...; not a false positive."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Master owner cancels or third party fills offer before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight getter, codehash, NFT owner immediately before send; abort conditions; cancel/trigger fallback"
+    },
+    {
+      "risk": "Smart contract: deployed code/version change or state differs from mapped assumption",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Assert code hash xBf368.../Xg1bx... and getter fields; exact-BOC sandbox reproduction; re-read at run"
+    },
+    {
+      "risk": "Execution: make_offer gas/value insufficient or helper funding fails",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Send 10.2 TON; poll helper active/funded >9 TON before external; recover via cancellation or retry"
+    },
+    {
+      "risk": "Market: TON price moves; NFT domain has no buyer",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Count NFT $0; on-chain gain only $0.045; do not rely on NFT sale"
+    },
+    {
+      "risk": "Execution: Toncenter 429/rate limits, RPC failure, congestion",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use API key/own node; retry/poll; script preflight and post-check; cancellation fallback"
+    },
+    {
+      "risk": "MEV/copycat: another 10 TON offer preempts or copycat triggers helper",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Triggering by anyone pays helper.owner=attacker; preemption only gas/temporary recoverable lock; no public mempool; low value"
+    },
+    {
+      "risk": "Bridge: USDT-TON withdrawal disabled/delayed; native TON withdraw disabled; bridge closed",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live Binance USDT-TON enabled; fallback Symbiosis/Omniston/Layerswap; never use closed official bridge"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting authorization bug / sanctions / jurisdiction",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; security research only; legal review"
+    },
+    {
+      "risk": "Counterparty/admin: Master owner action; TON validator censorship/sequencing",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Monitor state; direct/own node; no role/key dependency in exploit"
+    },
+    {
+      "risk": "Token behavior: NFT transfer forward fee/bounce; helper reserve/fee variance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Sandbox with live nft_fee 0.03/platform_fee 0.1/live balance; 0.2 TON buffer; known 8M reserve behavior"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/ton_attack.mjs",
+    "broadcast/unsigned_messages.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_fees_binance.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/live_sandbox_test.ts",
+    "evidence/live_state.json",
+    "evidence/prices.json",
+    "evidence/sandbox_reproduction.log",
+    "evidence/source_and_state_notes.md",
+    "evidence/ton_live_raw.json",
+    "evidence/victim_getter_raw.json",
+    "evidence/web_evidence.md",
+    "verdict.json"
+  ]
+}

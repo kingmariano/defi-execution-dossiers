@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-323",
+  "pin": 77023950,
+  "determination": "unnecessary (zero principal; only native Base gas ~$0.0028); also verified feasible lenders exist in size",
+  "hypotheses": {
+    "atomic_flashloan_of_required_asset": {
+      "required_asset": "none (native ETH for gas only; no token purchase, no principal)",
+      "required_amount_eth_for_gas": 0.00000178264,
+      "providers": {
+        "AaveV3_Base": {"pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5", "aWETH": "0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7", "aWETH_WETH_balance_wei": "21482478384525456208214", "premium_bps": 5},
+        "BalancerV2_Base": {"vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8", "codehash": "0xf73f7f7f4d4fd56067273eade4d46efa681f36bfb51e1ac0ca25d24ed15c16dc", "WETH_balance_wei": "20978729499579617208", "fee_bps": 0},
+        "UniswapV3_Base": {"factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD", "WETH_USDC_500": {"pool": "0xd0b53D9277642d899DF5C87A3966A349A798F224", "WETH_balance_wei": "2466223732407479485519", "fee_bps": 5}, "WETH_USDC_3000": {"pool": "0x6c561B446416E1A00E8E93E221854d6eA4171372", "WETH_balance_wei": "34495175312936257386531", "fee_bps": 30}}
+      },
+      "repayment_math": "No loan needed. If one insisted: borrowing 0.000002 ETH at Aave 5 bps costs 1e-9 ETH ($0.0000015) and requires a contract wrapper; but a flashloan cannot pay the transaction's own gas and the exploit needs zero principal, so the wrapper adds gas and revert risk with zero benefit.",
+      "feasible": true,
+      "necessary": false,
+      "fee_usd": 0
+    },
+    "acquisition_only_flashloan": {"applicable": false, "reason": "No token/position is acquired; treasury already holds WETH and unwraps it inside the call."},
+    "lp_receipt_pt_token_flashloan": {"applicable": false, "reason": "No LP/receipt/PT token involved. Underlying is native ETH; WETH is unwrapped by treasury."},
+    "flashloan_plus_collateralized_loop": {"applicable": false, "reason": "One-time fixed pot 0.0050567 ETH; no yield/leverage/loop."},
+    "cross_chain_or_non_atomic": {"applicable": false, "reason": "Exploit is atomic on Base in one tx; only gas funding/repatriation are cross-chain (Across quotes)."}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "verified_sources": {
+    "UnboundTokenSeller_impl": {
+      "address": "0x2F0869D7AFd6638d2c83Fb2bfD79d5956D0cB952",
+      "source_path": "research/campaigns/remaining-defi-categories/waves/wave_9/work/indexed-finance/src/seller_impl/temp-contracts__UnboundTokenSeller.sol",
+      "sha256": "6dcd6047d023f12e93c2a38fc17dadd3af7f243c2e1587b4f716b76809aca425"
+    },
+    "IndexedUniswapV2Oracle": {
+      "address": "0xFa5a44D3Ba93D666Bf29C8804a36e725ecAc659A",
+      "source_path": "research/campaigns/remaining-defi-categories/waves/wave_9/work/indexed-finance/src/oracle_impl/temp-contracts__IndexedUniswapV2Oracle.sol",
+      "sha256": "40353c570a4c9d33e7b2377c5656216b8b8d8a32f4f88e6b29b003d1879e82ed"
+    }
+  },
+  "critical_code_excerpts": {
+    "executeSwapTokensForExactTokens": "only requires path[0]==tokenIn && path[last]==tokenOut; no intermediate token whitelist/min path length; calculates maxAmountIn=calcOutGivenIn(tokenOut,tokenIn,amountOut), refunds maxAmountIn-amountIn to caller",
+    "calcOutGivenIn": "TWAP via oracle.computeTwoWayAveragePrice(SHORT_TWAP_MIN_TIME_ELAPSED=1200, MAX=172800); _maximumPaidValue = 100*value/(100-premiumPercent=2)",
+    "oracle.updatePrice": "permissionless; writes one observation per hour window with >=30min delay; TWAP uses stored observation -> current cumulative price, so manipulated price must persist >=1200s"
+  }
+}

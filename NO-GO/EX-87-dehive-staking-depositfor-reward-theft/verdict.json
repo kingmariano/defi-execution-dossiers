@@ -1,0 +1,128 @@
+{
+ "ex_id": "EX-87",
+ "protocol": "DeHive",
+ "chain": "Ethereum (chain id 1)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26702400,
+ "state_checked_at": "2026-12-24T21:10:00Z",
+ "min_capital_usd": 0.69,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed / none helpful: 0 principal required (depositFor(0,0,victim) pays caller with zero transferFrom). DHV not listed on Aave V3 Ethereum (getReserveTokensAddresses reverted); Balancer V2 Vault DHV balance 0; Uniswap V2 DHV/WETH pair has 1,560,295.5 DHV flash-swappable at 0.3% but borrowing/depositing DHV cannot amplify victim-keyed pending (sets attacker rewardsDebt, dilutes poolSupply).",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.99,
+ "max_profit_usd": 1.68,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "None: exploit executes on Ethereum mainnet, the ETH treasury chain; no funding bridge or token acquisition needed; gas (~0.00045-0.00064 ETH) paid in native ETH. If treasury were elsewhere: deBridge/Stargate to Ethereum ETH.",
+ "bridge_route_chain_to_eth": "None: sweeper swaps 498.594593 DHV -> WETH -> native ETH via Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D and pair 0x60c5bf43140d6341bebfe13293567fafbe01d65b (0.001098224123992837 ETH); proceeds are already native ETH on treasury chain; no bridge/swap needed.",
+ "private_mempool": "Ethereum mainnet: use Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io (or bloXroute Protect). Command: forge script script/DeHiveSweep.s.sol --rpc-url \"$PRIVATE_RPC_URL\" --broadcast --slow -vvvv or cast send --rpc-url REDACTED --private-key \"$PRIVATE_KEY\" <SWEEPER> \"sweepAndExit(address[])\" \"[...]\". Public mempool lets copycats copy public victim list and claim pending first; live sweeper 0x409f5c5628d8c11523d2c79367ad8c1c5faebd62 already active.",
+ "siblings": [
+  {
+   "target": "StakingDHV pool 0",
+   "chain": "Ethereum",
+   "address": "proxy 0x04595f9010F79422a9b411ef963e4dd1F7107704 / impl 0x12916d5a1D7D4143684cbbc7b076Fbe612B89126",
+   "liquidity_or_cap": "82,857.647324728924057155 DHV balance; 498.594593116986325880 DHV pending across 100 positive of 161 stakers",
+   "estimated_extractable": "$1.678896 gross / $0.99 net at pin gas",
+   "status": "LIVE, vulnerable, fork-executed",
+   "evidence": "evidence/live_raw_pin.json; evidence/pending_all_users_pin.json; evidence/fork_test.log"
+  },
+  {
+   "target": "StakingPools pool 0",
+   "chain": "Ethereum",
+   "address": "proxy 0x4964B3B599B82C3FdDC56e3A9Ffd77d48C6AF0f0 / impl 0xa6c090c5572f54d529b0839b8fd2d50a4afb1e6b",
+   "liquidity_or_cap": "0.999999999999914081 DHV balance; 24,219.43 DHV whale pending reverts; 4,226 wei dust claimable",
+   "estimated_extractable": "4,226 wei dust (~$0)",
+   "status": "LIVE, vulnerable but whale claim reverts (insufficient DHV balance)",
+   "evidence": "evidence/fork_test.log test_stakingpools_whale_reverts_dust_succeeds"
+  },
+  {
+   "target": "Other DeHive chains (Polygon/BSC/Gnosis)",
+   "chain": "Polygon/BSC/Gnosis",
+   "address": "patched impls 0x1ad459.../0x7f4300.../0xb030f1... (Polygon), 0x106174.../0x584654.../0xf59d6c... (BSC), 0x039c52.../0x8660de.../0xccc1ac... (Gnosis)",
+   "liquidity_or_cap": "n/a",
+   "estimated_extractable": "0",
+   "status": "PATCHED: transfer(_user, pending)",
+   "evidence": "dossier recon src_*.json grep: only two Ethereum impls contain safeTransfer(_msgSender(), pending)"
+  }
+ ],
+ "blockers": [
+  "Hard $5 ceiling: live StakingDHV pending across all 100 positive users = 498.594593116986325880 DHV at pin 26702400; fork exit via sole Uniswap V2 pair gives 0.001098224123992837 ETH = $1.678896 gross at $1528.736789/ETH; pin gas 4.05M units at 0.11167 gwei = $0.6914 -> net $0.9875 (latest 0.1564 gwei: $0.7104). Even zero gas max $1.68 < $5.",
+  "StakingPools apparent 25,595.54 DHV pending is unreachable: whale 0x93d9... pending 24,219.4339 DHV > contract DHV balance 0.999999999999914081 DHV -> depositFor reverts; only 4,226 wei dust from 3 tiny users is claimable (fork-tested).",
+  "Ongoing accrual cannot be harvested profitably: 61.6438 DHV/day ($0.209/day) total, while a 100-victim sweep costs ~$0.64-0.92 gas per pass; reaching $5 net needs ~28.6 days of complete inaction by 161 stakers plus active live sweeper 0x409f5c5628d8c11523d2c79367ad8c1c5faebd62; no permissionless way to manufacture accumulation.",
+  "What would flip: pending >= ~1,500 DHV at same DHV price (~$5.1 gross) with low gas and no competitor; or a path claiming staked principal/LP (not present: user.amount unchanged, only rewards paid)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: revert, pause, upgrade/patch, whale pending > contract balance",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Verified source + fork; check paused=false and sum pending <= DHV balance; skip StakingPools whale; atomic sweepAndExit reverts cleanly if swap fails."
+  },
+  {
+   "risk": "Market: DHV price/liquidity collapse or exit slippage",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Same-tx exit via Uniswap V2 pair with 1.56M DHV / 3.448 WETH depth; 498.6 DHV impact <0.04% and 0.3% fee included."
+  },
+  {
+   "risk": "Execution: gas spike, RPC/nonce/key failure, partial batch revert",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Gas cap preflight; private RPC; atomic single tx; worst-case loss only gas ~$0.69-0.97; no principal at risk."
+  },
+  {
+   "risk": "MEV/front-run/copycat or live sweeper claiming victims first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Flashbots Protect/MEV Blocker private submission; but competing sweeper 0x409f5c... and 161 self-claiming stakers remain; decisive for dust economics."
+  },
+  {
+   "risk": "Bridge: none (Ethereum treasury chain, native ETH exit)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge or wrapped-asset exposure."
+  },
+  {
+   "risk": "Regulatory/legal: exploiting user rewards, jurisdiction/AML",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody, no KYC contract; legal review if pursued."
+  },
+  {
+   "risk": "Counterparty: proxy admin upgrade/pause (admin 0x5a33C008FC80afE089eF5C7390eF3e17BfCA0645)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Execute atomically; no governance action needed for current call; monitor implementation/paused immediately before tx."
+  },
+  {
+   "risk": "Token behavior: DHV ERC20 standard, 0.3% UniV2 swap fee; unexpected transfer restriction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork-verified approve+swap succeeds and returns exact 0.001098224 ETH."
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/DeHiveSweep.s.sol",
+  "broadcast/src/DeHiveSweeper.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/DeHiveFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/code_hashes.json",
+  "evidence/economics.json",
+  "evidence/fork_test.log",
+  "evidence/live_raw_pin.json",
+  "evidence/pending_all_users_pin.json",
+  "evidence/run_dryrun.log",
+  "verdict.json"
+ ]
+}

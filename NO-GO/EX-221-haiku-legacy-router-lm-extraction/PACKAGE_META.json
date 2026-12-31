@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-221",
+  "protocol": "Haiku",
+  "chain": "Base/Arbitrum/Ethereum/Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.001001,
+  "max_profit_usd": 4.3e-05,
+  "min_capital_usd": 0.0041,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Unconditional approvalSigner drain is dust: 42 raw USDC ($0.000042) + 1 raw USDC ($0.000001) = $0.000043 gross; CoW path net -$0.001001 (gas+L1 $0.001043), Across path net -$0.001154; Arbitrum ACHIVX 100 raw has no DexScreener pair -> $0.",
+    "Legacy LM zero-slippage positions $19.2608 are holder-locked (removeLiquidity requires keyToOwner; addLiquidity pulls caller tokens); attacker cannot manufacture a victim; 1% victim slippage bound ~$0.19 << $5; fixed manager not vulnerable.",
+    "Fee bypass saves 20 bps of caller's own swap, not protocol funds; with Aave 5 bps + DEX >=5 bps net <=10 bps -> needs >=$5,000 volume for $5 net; $500 budget yields <=$1 gross/$0.75 net; flashloan liquidity verified but uneconomic.",
+    "Dust cannot be repatriated: Across Base->ETH ~$0.033 USDC returns AMOUNT_TOO_LOW (1 USDC fee $0.02056); official Base bridge L1 claim gas >> dust; ETH->Base 0.0002 ETH AMOUNT_TOO_LOW (0.001 ETH fee $0.00303).",
+    "Dossier wrong that EOA 0x0aD6… is approvalSigner: mapping false at dossier pin 74540188 and fresh 74778088, agents(0)=0; direct call reverts."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

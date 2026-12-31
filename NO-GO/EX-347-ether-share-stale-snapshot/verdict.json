@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-347",
+  "protocol": "Ether Share (LaunchpadRewardsDistributor stale snapshot)",
+  "chain": "Robinhood Chain (4663)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 149547922,
+  "state_checked_at": "2026-12-30T04:30:30Z",
+  "min_capital_usd": 0.78,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 zero-capital attack uses free Uniswap v4 PoolManager.unlock/take/settle transient accounting borrow (0 fee, exact token balance repaid same tx); no external lender required. External lenders checked on chain 4663 at pin: Aave V3 Pool 0xA238Dd80... 0 B, Morpho Blue 0xBBBB... 0 B, Euler 0x2718... 0 B, Uniswap V3 Factory 0x33128a... 0 B, Base WETH predeploy 0x4200... 0 B; 0xBA12... has 2,109 B (not a Balancer V2 Vault). Acquisition/LP-receipt/PT/collateralized-loop variants not applicable (no token purchase, no receipt token, zero collateral).",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury (Ethereum) -> Robinhood Chain 4663: Relay intent bridge live quote 0.0005 ETH -> 0.000485912959675462 ETH, relayer fee 0.000014087 ETH ($0.0217) + L1 gas $0.0074, ~1s; LiFi/Across quote 0.0005 ETH -> 0.000494130296440274 ETH (LiFi $0.0019 + relayer gas $0.0071 + L1 send gas $0.0456), ~2s. Canonical trustless Arbitrum bridge: Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D.depositEth(), Bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3, ~10 min, L1 gas only, L2 retryable ticket redeemable 7 days (docs.robinhood.com/chain/bridging). Gas token ETH. Min capital 0.0005 ETH + L1 gas = $0.78 all-in; on-L2-only gas $0.022.",
+  "bridge_route_chain_to_eth": "Robinhood Chain -> Ethereum: Relay live quote 0.0005 ETH -> 0.000482248776003 ETH (fee $0.0274, ~4s); 0.01 ETH -> 0.009972748248776 ETH (fee $0.0421 ~0.27%, ~4s). LiFi/Layerswap 0.0005 ETH -> 0.00049562 ETH (fee $0.0067 + L2 gas $0.0152, ~20s); 0.01 ETH -> 0.0099695 ETH. Fallback canonical withdrawal via ArbSys precompile 0x64 / Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 after 7-day challenge + L1 claim gas; or CEX (UNVERIFIED). Current realizable net $0; future fee ETH costs ~$0.03 fixed Relay fee.",
+  "private_mempool": "None \u2014 Robinhood Chain (Arbitrum Nitro L2) has a centralized Robinhood sequencer; docs state ordering by priority fee within each 100 ms round with ties first-arrived and no public pending-tx mempool; no Flashbots/MEV Blocker/bloXroute/Merkle/Titan private relay verified for chain 4663. Mitigation: single atomic tx (unlock+take+sync+repay+settle), submit directly to official RPC https://rpc.mainnet.chain.robinhood.com with optional tip; copycat has $0 immediate value to steal, worst-case loss gas ~$0.022.",
+  "siblings": [
+    "CARDIP old LaunchpadRewardsDistributor 0x185598B2983772B0F5e677903657AD2efa2D525a: PoolManager 99.94M CARDIP, share 99.9989%, 24h vol 0, unharvested delta 0, est extractable now $0 (phantom works; last trade 2026-12-04; future 1% fees conditional)",
+    "GTI old distributor 0x7aa29c73b44ef3D3f794a9EcD3fe726f2A603468: PoolManager 87.50M GTI, share 87.5867%, holder fee 150 bps, 24h vol 0.007512 ETH -> holder fee $0.1735/day, attacker $0.152/day conditional, unharvested delta 0, est now $0",
+    "GRINCH old distributor 0x3DdBC1E07875Bf831a2e087963b8E48cA979eC92: PoolManager 99.77M GRINCH, share 99.8945%, 150 bps, zero 24h/7d vol, unharvested delta 0, est now $0 (last trade 2026-12-22)",
+    "FREEZE old distributor 0xA6722C7d9a23adB8c98A9D17d24D2f4faF8A8877: share 83.9452% but holderFeeBps=0 -> $0 holder fees despite 24h vol 0.0286 ETH; excluded",
+    "V1 GTI distributor 0x492eada6eD8Bc252c30258018174eAD55E0a189C / curve 0x33Cf7C57328575E3a8a7afB57B29160cfAEB262c: PoolManager balance 0 -> registered 0; curve 592.998M GTI, zero volume since 2026-11-12; not extractable now",
+    "AURACAT / SleepTOKEN new E820 family: 4736 B DirectLaunchToken + 8244 B live DirectLaunchEthDistributor (not stale snapshot); not affected; $0",
+    "Ink chain 57073 factory 0x53c11e887016E28a8D91081ac3F62535881f8300: launchCount 1 token 0x913a2b6d... 4736 B / distributor 0xad360a9d... 8244 B new live family only; no old 7666 B snapshot distributor found; $0",
+    "Duplicate check: no overlap in 416 pocs/INDEX.csv or prior reports; not related to EX-400/401 vs EX-51, EX-371 vs EX-150, or EX-346"
+  ],
+  "blockers": [
+    "Expected net now = $0: all five old distributors hold 0 fee-token balance and ETH balance == lastAccountedBalance (CARDIP 0.000209519960339142, GTI 0.004097637083816286, GRINCH 0.000761871191494852, V1 0.001636633681467705, FREEZE 0); eth_call harvest(0) returns 0 on all; sync() sets userRewardPerTokenPaid=rewardPerTokenStored so historical accounted ETH is not claimable. Dossier's 'existing unharvested fees can also be harvested' claim is false. Attack costs ~0.000014 ETH ($0.022) gas with zero revenue.",
+    "Future fee stream is speculative, intermittent, non-accruing third-party volume: 24h holder fees across old pools $0.1735 (GTI only; CARDIP/GRINCH/V1 0; FREEZE holderFeeBps=0). Attacker pace $0.152/day at 24h (33d to $5 if repeated), $0.0787/day on trailing 7d (63.5d); 3/5 pools zero 7-47 days; 7 of last 14 days zero trades. Not a lock/epoch/emission stream; no profitable way to manufacture volume (wash trading loses creator+platform slices ~1-2.5% plus price impact vs captured holder slice <=1.5%*share).",
+    "Min capital $0.78 all-in via Relay/LiFi (0.0005 ETH + L1 gas; $0.022 on-L2-only) fits $500, but fixed repatriation/funding costs (~$0.03 Relay fee, ~$0.008 bridge) consume any micro-fee; no profit exists to bridge now.",
+    "Dossier economics stale/wrong: 0.1 ETH victim trade yields 984,601,666,357,963 wei = 0.000984602 ETH = $1.5158 gross at live ETH $1,539.52, not $2.95 (which assumed $3,000/ETH); and no such trade exists now. Dossier's $0 profit-now framing should be $0 realized; bug itself confirmed live/fork.",
+    "What would flip verdict: verified real ongoing third-party volume yielding >=$5 net captured holder fees within a defined window (e.g., >=0.00325 ETH/day to attacker / >=0.0037 ETH/day GTI holder fees at 87.6% share) or any unaccounted token/ETH fee delta >=$5 harvestable at pin."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: old distributor source/bytecode immutable and verified; phantom sync works; no admin/pause/upgrade",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified live codehash/source and fork at latest; preflight codehash checks in broadcast script"
+    },
+    {
+      "risk": "Market/volume: 4 of 5 old pools zero 24h volume; fees event-driven, tiny, non-deterministic; may never reach $5",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; do not execute or bridge capital; monitor real on-chain fee inflow before reconsidering"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure, sequencer 12s drop, priority-fee ordering",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic tx, dry-run/preflight, official RPC, small priority fee; worst-case gas ~$0.022"
+    },
+    {
+      "risk": "MEV/front-run: copycat copies registration or sandwiches future harvest(minOut=0)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No public mempool; atomic tx; future harvest must use quoteTokenToWeth plus slippage floor; no immediate value to steal"
+    },
+    {
+      "risk": "Bridge: Relay/LiFi quote fragility, canonical 7-day challenge, L1 gas cost",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quotes, LiFi/Across fallback, canonical Arbitrum bridge; tiny 0.0005 ETH transfer"
+    },
+    {
+      "risk": "Regulatory/legal: memecoin fee capture, CEX KYC/withdrawal restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "NO-GO; no funds move; legal review before any execution"
+    },
+    {
+      "risk": "Counterparty/admin: no owner/admin/upgrade in distributor; factory/hook immutable after launch; pool could be abandoned/drained",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Immutable contracts verified; no privileged call in path; pool liquidity/volume monitor"
+    },
+    {
+      "risk": "Token behavior: FREEZE holder fee=0, V1 PoolManager balance=0, plain ERC20 transfer semantics",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Excluded FREEZE and V1; preflight checks exact token/dist bindings and positive PoolManager balance"
+    },
+    {
+      "risk": "Time/opportunity: capital/time waiting on speculative volume",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Classify NO-GO; do not bridge or deploy"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/EtherSharePhantom.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/Extended.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicate_check.json",
+    "evidence/extended_fork.log",
+    "evidence/fee_stream_history.json",
+    "evidence/ink_sibling_check.json",
+    "evidence/lender_code_checks.json",
+    "evidence/live_state_decoded.json",
+    "evidence/live_state_raw.json",
+    "evidence/negative_controls.md",
+    "evidence/poc_fresh.log",
+    "evidence/siblings.json",
+    "evidence/source/LaunchpadRewardsDistributor.sol",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

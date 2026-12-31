@@ -1,0 +1,50 @@
+{
+ "required_asset": "none for principal (EvilToken is attacker-deployed/minted; no token purchase); native POL for gas only",
+ "atomic_full_exploit_possible": false,
+ "atomic_reason": "LFiFarms.updateFarm accrues only when block.timestamp > lastRewardTime; createFarm/deposit set lastRewardTime=block.timestamp, so same-tx/same-block harvest yields pendingReward=0. Fork-verified: test_same_block_harvest_accrues_zero and test_full_exploit_fresh_pin after warp. Requires two txs across >=1 second/next block; atomic flashloan cannot span transactions.",
+ "providers_tested": {
+  "AaveV3_Pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "AaveV3_aWETH": "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8",
+  "AaveV3_WETH_liquidity_wei": 9466127000154585857568,
+  "AaveV3_oldLFI_reserve": "not a live reserve: configuration=0, liquidityIndex=0, currentLiquidityRate=0, aTokenAddress=0x0; getReserveData returns only stale addresses (stableDebt/strategy 0xd941.../0x5607...) holding 0 old LFI; no aToken exists",
+  "AaveV3_flashloan_premium_bps": 5,
+  "BalancerV2_Vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "BalancerV2_WETH_balance_wei": 263868693907331815939,
+  "BalancerV2_oldLFI_balance_wei": 0,
+  "QuickSwapV2_oldLFI_WETH_pair": "0x72CF5ee9ee918a529b25BBcB0372594008178535",
+  "QuickSwapV2_oldLFI_reserve_wei": 2130559430045993212192945,
+  "QuickSwapV2_WETH_reserve_wei": 10429789757866754,
+  "QuickSwapV2_flashswap_fee_bps": 30,
+  "UniswapV3_oldLFI_pools": "none for WETH/WPOL/USDC/USDT at fee tiers 100/500/3000/10000 (getPool=0x0)",
+  "SushiV2_oldLFI_pools": "none (getPair=0x0)"
+ },
+ "hypotheses": [
+  {
+   "name": "1. Atomic flashloan of required asset",
+   "result": "Not needed (no principal); old LFI is obtained from FundDistributor via harvest. Even borrowing WETH/POL for gas cannot make full exploit atomic due time gate. Aave V3 WETH 9,466.127 WETH (5bps) and Balancer V2 263.8687 WETH (0 fee) available; old LFI not listed on Aave (no aToken/liquidity) and Balancer oldLFI balance 0; QuickSwap V2 pair supports oldLFI flash swap up to 2,130,559.430 oldLFI at 0.3%, but borrowing oldLFI is pointless because harvest yields it."
+  },
+  {
+   "name": "2. Acquisition-only flashloan",
+   "result": "Not applicable. Attacker deploys EvilToken and mints 1 wei to self; no old LFI purchase."
+  },
+  {
+   "name": "3. LP/receipt/PT token flashloan",
+   "result": "Not applicable. Farm accepts attacker-controlled EvilToken as lpToken; no existing LP/receipt/PT token required or borrowable."
+  },
+  {
+   "name": "4. Flashloan + collateralized loop",
+   "result": "Not applicable. No collateral/debt; drain capped by FundDistributor old LFI balance 788,835.094669...; after drain second harvest returns 0; loops=0."
+  },
+  {
+   "name": "5. Cross-chain / non-atomic variant",
+   "result": "Exploit is inherently non-atomic 2-tx (phase1 setup, phase2 harvest+sell next block). Flashloan cannot cross blocks. Best funding is non-atomic ETH treasury bridge ~0.00035 ETH ($0.56); dust, within $500 budget."
+  }
+ ],
+ "final_determination": "unnecessary (capital is dust: principal 0, working capital ~$0.56 including bridge; no flashloan required) and impossible for atomic full exploit due 1-block/1-second time gate (non-atomic).",
+ "exact_fee_if_borrowed_for_reference": {
+  "AaveV3_0.05pct_of_0.00035_WETH_wei": 1750000000000,
+  "AaveV3_usd": 0.002708195,
+  "BalancerV2_fee_wei": 0,
+  "QuickSwap_flashswap_fee_pct": 0.3
+ }
+}

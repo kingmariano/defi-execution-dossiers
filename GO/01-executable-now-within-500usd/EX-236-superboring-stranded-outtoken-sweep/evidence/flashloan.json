@@ -1,0 +1,63 @@
+{
+ "required_asset": "SUP dust to open 1 wei/sec flow + ETH for gas/small SUP swap",
+ "required_SUP_wei": "514931",
+ "required_SUP_symbolic": "5.14931e-13 SUP (~$6.8e-16 at $0.0013238/SUP)",
+ "required_ETH_for_swap_wei": "1000000000 (0.000000001 ETH = $0.00000153)",
+ "base_gas_usd": "0.05049",
+ "live_lenders_pin_77013600": {
+  "AaveV3_Pool_Base": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "AaveV3_WETH_aToken": "0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7",
+  "AaveV3_WETH_liquidity_wei": "21467569202230311345441",
+  "AaveV3_WETH_liquidity_eth": "21467.56920223031",
+  "AaveV3_SUP_reserve_config_raw": "0x0 (SUP not listed; getConfiguration(SUP)=0)",
+  "AaveV3_WETH_config_raw": "0x100000000000000000000103e800001e84800001731805dc8512290420d01fa4",
+  "BalancerV2_Vault_Base": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "BalancerVault_WETH_balance_wei": "21020755459460745264",
+  "BalancerVault_WETH_balance_eth": "21.020755459460748",
+  "BalancerVault_SUP_balance_wei": "0",
+  "UniswapV3_SUP_WETH_pool": "0xc4838FbEef72Ba0719A4C4F1eFEec68991b74A20",
+  "UniswapV3_SUP_WETH_fee_bps": 3000,
+  "UniswapV3_pool_SUP_balance_wei": "14631484716103465996426611",
+  "UniswapV3_pool_SUP_balance": "14631484.716103466",
+  "UniswapV3_pool_WETH_balance_wei": "11163942411442360001",
+  "UniswapV3_pool_WETH_balance": "11.16394241144236"
+ },
+ "hypotheses": [
+  {
+   "id": 1,
+   "hypothesis": "Atomic flashloan of required asset (SUP) from Aave V3 / Balancer / Uniswap V3 pool",
+   "result": "NOT NEEDED / only Uniswap V3 pool has SUP",
+   "detail": "Aave V3 Base getConfiguration(SUP)=0 (not listed); Balancer Vault SUP balance=0; Uniswap V3 SUP/WETH pool holds 14,631,484.716 SUP, so pool.flash() could lend the required 514,931 wei SUP (0.30% fee = 1,545,000 wei SUP ~ $2e-9) but the whole SUP requirement is 5.15e-13 SUP and costs <$0.000000001; flash callback gas overhead (~50k gas = $0.00046) exceeds any benefit."
+  },
+  {
+   "id": 2,
+   "hypothesis": "Acquisition-only flashloan of WETH to buy SUP",
+   "result": "NOT NEEDED",
+   "detail": "Only 1e9 wei WETH ($0.00000153) is swapped; Aave V3 Base has 21,468+ WETH liquid and Balancer Vault 21.03 WETH; Aave V3 flash fee 5 bps on 1e9 wei = 0.0000005e9 wei = 0.0000000005 ETH (~$7.7e-10). Flash overhead/gas > cost. Direct dust swap used."
+  },
+  {
+   "id": 3,
+   "hypothesis": "LP / receipt / PT token flashloan",
+   "result": "NOT APPLICABLE",
+   "detail": "Exploit needs no LP shares, receipt tokens, or principal tokens; TOREX outToken is ETHx held by the TOREX itself and claimed via GDA pool units created by the SUP flow. No LP token involved."
+  },
+  {
+   "id": 4,
+   "hypothesis": "Flashloan + collateralized loop",
+   "result": "NOT NEEDED / no loop",
+   "detail": "Single-shot capture; no collateral or borrow loop. The 15,387,500,000,000,000 wei ETHx is a pre-existing stranded balance, not repeatable yield. All-in capital (gas+swap)dust <$0.06 before bridge; no leverage improves the one-time gross."
+  },
+  {
+   "id": 5,
+   "hypothesis": "Cross-chain / non-atomic variant",
+   "result": "ATOMIC ON BASE; cross-chain only for funding/repatriation",
+   "detail": "The entire exploit (buy SUP -> createFlow -> moveLiquidity -> claimAll -> deleteFlow -> downgradeToETH -> send ETH) is one atomic Base transaction inside SuperBoringSweeper.sweep(). Bridging is only needed to move ETH treasury to Base before and profit back after; not part of exploit atomicity."
+  },
+  {
+   "id": 6,
+   "hypothesis": "Final determination",
+   "result": "unnecessary \u2014 capital is dust (<$0.06 in-chain; $0.51 across-bridge practical minimum) and no flashloan is required.",
+   "flashloan_feasible": false
+  }
+ ]
+}

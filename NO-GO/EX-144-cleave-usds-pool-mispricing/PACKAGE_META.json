@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-144",
+  "protocol": "Cleave",
+  "chain": "ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.1467,
+  "max_profit_usd": 0.1467,
+  "min_capital_usd": 20.16,
+  "loops": 0,
+  "maturity_days": 0.5,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: at fresh pin block 26702457 max gross 0.293994516202836308 USDS (~$0.29368 realized via USDS->USDC->WETH), net after 1,117,840 gas at 0.085572232 gwei base fee is only +$0.1467; pool P inventory 0.32163176 caps gross below $0.33 regardless of size.",
+    "Gas gate closed at latest check: block 26702588 base fee 0.3369968 gwei -> gas $0.57871 > gross $0.29368 -> net -$0.285; break-even full-exit gas price 0.1710 gwei (0.2435 gwei without exit swaps).",
+    "Time lock and atomicity: split/buy only before maturity 1798185600 = 2026-12-25T08:00:00Z (dossier misdated 00:00 UTC); settle/redeem only after; 12.06h lock from pin; atomic flashloan impossible across maturity and P is stranded if oracle window ages out.",
+    "One-shot non-loopable: x=20 extracts nearly all 0.32163176 P from the only live series; repeat yields ~0; other four series settle() reverts OLD.",
+    "USDS exit requires extra DEX gas/fees omitted by dossier: 2 swaps add 331,593 gas; dossier net $0.1209 / break-even 0.265 gwei understated costs."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

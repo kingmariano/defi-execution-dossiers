@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-402",
+  "protocol": "Fegex",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.0809,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Dossier SELL direction is dead at fresh block 142304660: Pancake TRY/WBNB reserves moved from 0.004296 WBNB/7.018 TRY (0.0006121 BNB/TRY) to 0.007709 WBNB/3.9228 TRY (0.0019652 BNB/TRY, 3.21x), while P_bc26 records stayed at 0.0014066 BNB/TRY; fresh fork first SELL reverts ERR_MATH_APPROX and the 0.0002 BNB input is lost (-$0.0909).",
+    "Best alternative reverse path (Fegex BUY TRY -> PancakeSwap sell) yields max gross 19,202,048,166,693 wei = 0.000019202 BNB = $0.00873 at 0.00015 BNB input; execution gas 533,425 + ~27,000 intrinsic = 560,425 x 50,000,000 wei = 0.000028021 BNB = $0.01274 -> net -$0.00401; gross is < $5 even at zero gas.",
+    "Absolute free-reserve upper bound in P_bc26 is $1.1617 (0.70795 TRY at $0.8933 + 0.0011643 fBNB at $454.57), below the $5 GO threshold; no loop or time accrual exists and each trade resyncs records/consumes reserves.",
+    "Cross-chain fixed fees exceed gross: Relay ETH->BSC 0.001 ETH quote impact -$0.030084 and BSC->ETH 0.0001 BNB quote impact -$0.024612; all-in net negative before/after on-chain gas.",
+    "Sibling pools capped below $5 each: P_314e bound <$2 (dossier gross $0.026), P_f1e47 free fETH $3.24 (fresh fork gross $0.085, gas ~$0.074), P_a404 fork-negative, P_42fdd INU only 4.864 tokens on DEX (~$0.004), P_baa bricked, P_1a3e $0.076, P_8974 $0.03, P_dc802 $0.041; stuck native 0.331191 ETH on P_f1e47 and 0.002795 BNB on P_314e unsweepable."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

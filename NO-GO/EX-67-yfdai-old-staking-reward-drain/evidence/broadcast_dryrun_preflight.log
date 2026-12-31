@@ -1,0 +1,161 @@
+EX-67 preflight
+  chain_id=1 block=26682722 basefee_wei=63025467
+  old_staking=0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9 balance_YFDAI_wei=3606510658501163750 holders=24 dao_sweep_amount=0
+  cliff=259200 stakingFee=150 unstakingFee=50 rewardRate=7200
+  pair=0x84E34df6F8F85f15D24Ec8e347D32F1184089a14 reserves_WETH_wei=3416418866354742324 reserves_YFDAI_wei=4097920695941869335874 eth_usd=147943141913e-8
+  stage=enter stake_YFDAI_wei=61000000000000000000 buy_cost_WETH_wei=51779227907062900 min_eth_out_wei=1
+  live YFDAI marginal price = 0.000833695701 ETH = $1.2334
+  legacy ceiling = 3.606511 YFDAI = $4.4483 gross (before fees/gas) -- BELOW $5 at current ETH/USD
+  dossier-style 30d cycle (S=61.0000 YFDAI): pending=3.555715 YFDAI, net~0.00163878 ETH = $2.4245 before gas
+  days to accrue legacy L at this size = 30.43 days (>24h lock); all-in buy+gas capital ~$76.75
+  WARNING: verdict is NO-GO (ceiling below $5 / subthreshold profit; >24h lock).
+  mode=DRY_RUN (no transaction signed or broadcast)
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 604.41ms
+Compiler run successful!
+Traces:
+  [455440] EX67Yfdai::run()
+    ├─ [0] VM::envOr("DRY_RUN", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envString("EX67_STAGE") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("ATTACKER_ADDRESS", 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [229] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::cliffTime() [staticcall]
+    │   └─ ← [Return] 259200 [2.592e5]
+    ├─ [2415] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::getStakingAndDaoAmount() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::envOr("EX67_STAKE_YFDAI", 61000000000000000000 [6.1e19]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [2491] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::depositedTokens(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [8622] 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D::getAmountsIn(61000000000000000000 [6.1e19], [0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577]) [staticcall]
+    │   ├─ [2504] 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14::getReserves() [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000002f698edba50464340000000000000000000000000000000000000000000000de2612e93ea8a7f542000000000000000000000000000000000000000000000000000000006b287ebf
+    │   └─ ← [Return] [51779227907062900 [5.177e16], 61000000000000000000 [6.1e19]]
+    ├─ emit PlannedEnter(staker: 0x000000000000000000000000000000000000bEEF, stakeYFDAI: 61000000000000000000 [6.1e19], wethIn: 51779227907062900 [5.177e16], expectedCredited: 60085000000000000000 [6.008e19])
+    ├─ [0] VM::deal(0x000000000000000000000000000000000000bEEF, 10051779227907062900 [1.005e19])
+    │   └─ ← [Return]
+    ├─ [0] VM::startBroadcast(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [141614] 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D::swapETHForExactTokens{value: 51779227907062900}(61000000000000000000 [6.1e19], [0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577], 0x000000000000000000000000000000000000bEEF, 1797903791 [1.797e9])
+    │   ├─ [2504] 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14::getReserves() [staticcall]
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000002f698edba50464340000000000000000000000000000000000000000000000de2612e93ea8a7f542000000000000000000000000000000000000000000000000000000006b287ebf
+    │   ├─ [23974] 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2::deposit{value: 51779227907062900}()
+    │   │   ├─ emit Deposit(param0: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D, param1: 51779227907062900 [5.177e16])
+    │   │   └─ ← [Stop]
+    │   ├─ [8062] 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2::transfer(0x84E34df6F8F85f15D24Ec8e347D32F1184089a14, 51779227907062900 [5.177e16])
+    │   │   ├─ emit Transfer(from: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D, to: 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14, amount: 51779227907062900 [5.177e16])
+    │   │   └─ ← [Return] true
+    │   ├─ [65124] 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14::swap(0, 61000000000000000000 [6.1e19], 0x000000000000000000000000000000000000bEEF, 0x)
+    │   │   ├─ [30271] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::transfer(0x000000000000000000000000000000000000bEEF, 61000000000000000000 [6.1e19])
+    │   │   │   ├─ emit Transfer(from: 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14, to: 0x000000000000000000000000000000000000bEEF, amount: 61000000000000000000 [6.1e19])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [534] 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2::balanceOf(0x84E34df6F8F85f15D24Ec8e347D32F1184089a14) [staticcall]
+    │   │   │   └─ ← [Return] 3468198094261805224 [3.468e18]
+    │   │   ├─ [496] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::balanceOf(0x84E34df6F8F85f15D24Ec8e347D32F1184089a14) [staticcall]
+    │   │   │   └─ ← [Return] 4036920695941869335874 [4.036e21]
+    │   │   ├─ emit Sync(: 3468198094261805224 [3.468e18], : 4036920695941869335874 [4.036e21])
+    │   │   ├─ emit Swap(param0: 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D, param1: 51779227907062900 [5.177e16], param2: 0, param3: 0, param4: 61000000000000000000 [6.1e19], param5: 0x000000000000000000000000000000000000bEEF)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return] [51779227907062900 [5.177e16], 61000000000000000000 [6.1e19]]
+    ├─ [2496] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 61000000000000000000 [6.1e19]
+    ├─ [46435] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::approve(0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   ├─ emit Approval(owner: 0x000000000000000000000000000000000000bEEF, spender: 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9, amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   └─ ← [Return] true
+    ├─ [189260] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::deposit(61000000000000000000 [6.1e19])
+    │   ├─ [18713] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::transferFrom(0x000000000000000000000000000000000000bEEF, 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9, 61000000000000000000 [6.1e19])
+    │   │   ├─ emit Transfer(from: 0x000000000000000000000000000000000000bEEF, to: 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9, amount: 61000000000000000000 [6.1e19])
+    │   │   └─ ← [Return] true
+    │   ├─ [25471] 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577::transfer(0xf29b6cfD7019df58267fBcBa3c0915F66bACa08e, 915000000000000000 [9.15e17])
+    │   │   ├─ emit Transfer(from: 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9, to: 0xf29b6cfD7019df58267fBcBa3c0915F66bACa08e, amount: 915000000000000000 [9.15e17])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    ├─ [2491] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::depositedTokens(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 60085000000000000000 [6.008e19]
+    ├─ [2492] 0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9::stakingTime(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 1797903791 [1.797e9]
+    ├─ emit Entered(staker: 0x000000000000000000000000000000000000bEEF, credited: 60085000000000000000 [6.008e19], stakingTime: 1797903791 [1.797e9])
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+SKIPPING ON CHAIN SIMULATION.
+
+=== Transactions that will be broadcast ===
+
+
+Chain 1
+
+### Transaction 1 ###
+
+accessList           []
+chainId              1
+gasLimit             0
+gasPrice             
+input                0xfb3bdb410000000000000000000000000000000000000000000000034e8b88cee2d400000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000beef000000000000000000000000000000000000000000000000000000006b29d5af0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000f4cd3d3fda8d7fd6c5a500203e38640a70bf9577
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                0
+to                   0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D
+type                 EIP-1559
+value                51779227907062900
+data (decoded): swapETHForExactTokens(
+  61000000000000000000,
+  [0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2, 0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577],
+  0x000000000000000000000000000000000000bEEF,
+  1797903791
+)
+
+### Transaction 2 ###
+
+accessList           []
+chainId              1
+gasLimit             0
+gasPrice             
+input                0x095ea7b3000000000000000000000000beb955a0af41c6553221daec9c9beb9b7ec216d9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                1
+to                   0xf4CD3d3Fda8d7Fd6C5a500203e38640A70Bf9577
+type                 EIP-1559
+value                0
+data (decoded): approve(
+  0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9,
+  115792089237316195423570985008687907853269984665640564039457584007913129639935
+)
+
+### Transaction 3 ###
+
+accessList           []
+chainId              1
+gasLimit             0
+gasPrice             
+input                0xb6b55f250000000000000000000000000000000000000000000000034e8b88cee2d40000
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                2
+to                   0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9
+type                 EIP-1559
+value                0
+data (decoded): deposit(
+  61000000000000000000
+)
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: [local-workspace]/execution-campaign/reports/EX-67-yfdai-old-staking-reward-drain/broadcast/broadcast/Ex67Yfdai.s.sol/1/dry-run/run-latest.json
+
+Sensitive values saved to: [local-workspace]/execution-campaign/reports/EX-67-yfdai-old-staking-reward-drain/broadcast/cache/Ex67Yfdai.s.sol/1/dry-run/run-latest.json
+
+DRY-RUN complete. No transaction broadcast.

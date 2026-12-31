@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-18",
+  "protocol": "Rezerve Money",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 516.19,
+  "min_capital_usd": 431.28,
+  "loops": 0,
+  "maturity_days": 3,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: requires a third-party victim buyPosition(tokenId) transaction; none exists. All-time PositionSold=26, latest block 23,882,144 (2025-11-26T09:52:11Z), zero in last ~2.9M blocks (~391 days); zero direct AppStaking txs in 26,670,000..26,682,321. Cannot manufacture trigger: self-buy reverts 'Cannot buy your own position'; two attacker addresses round-trip at -13 RZR (1% resell fee) + gas.",
+    "Dossier PoC fabricates the buyer with vm.prank; expected profit now is $0. Conditional modeled ticket (1,000 RZR armed, 1,300 RZR sale) nets $540.98 face / $516.19 after DEX exit ($431.17 buy cost, $947.47 sell proceeds, $0.11 gas) only if a real buyer appears.",
+    "Retained 990 RZR split stake is locked 3 days (withdrawCooldownPeriod=259,200s) if exited via startUnstaking/completeUnstaking; cash 1,287 RZR is immediate; full realization maturity 2026-12-25T00:22:35Z from pin.",
+    "Sonic legacy AppStaking variant is live (impl slot verified) but exploit path not fork-reproduced; reported as UNVERIFIED related surface."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,43 @@
+{
+ "required_principal_for_large_deposit": {
+  "anyUSDT_units": 5846774193,
+  "anyUSDT_tokens": 5846.774193,
+  "anyUSDC_units": 181612903,
+  "anyUSDC_tokens": 181.612903
+ },
+ "hypothesis_1_atomic_flash_swap": {
+  "provider": "UniswapV2-style pair flash swaps on Kava: Elk anyUSDT/WKAVA pair 0x6cBf15088EfF0C9039f57ab134aFC9A244AfB7A3 (3,073.878737 anyUSDT), Surfswap pair 0xAEeAF2936B831e16a9159eD68eC6ac207da612bd (3,382.529471 anyUSDT), third pair 0x6dAc135e36de51533467fcdC63eD6B9461c074B9 (163.674263 anyUSDT); combined 6,620.082471 anyUSDT >= 5,846.774193 required (needs nesting across >=2 pairs). anyUSDC available across 7 WKAVA pairs (>10,000 anyUSDC); single pair sufficient.",
+  "interface": "pair.swap(uint amount0Out,uint amount1Out,address to,bytes data) + uniswapV2Call(address,uint,uint,bytes) callback; 0.30% fee modeled",
+  "fee_units": {
+   "anyUSDT": 17.540322579,
+   "anyUSDC": 0.544838709
+  },
+  "net_tokens_after_repay": {
+   "anyUSDT": 11.459677420999999,
+   "anyUSDC": 0.35596129100000007
+  },
+  "repayment_path": "withdraw principal+interest from MasterChef in harvest tx, repay borrowed principal + 0.30% fee to each pair, keep net tokens; seed 1 unit deposited 31 days earlier for each pool.",
+  "net_exit_after_fees_usd": 0.02224068244634519,
+  "feasible_principal_liquidity": true,
+  "profitable": false
+ },
+ "hypothesis_2_acquisition_only_flashloan": {
+  "borrow_WKAVA_to_buy_5846_anyUSDT": 0.0,
+  "buy_cost_usd": 0.0,
+  "repayment_from_exit_usd": 0.05616724183195555,
+  "result": "impossible to repay: buying 5,846.77 anyUSDT costs ~2,765 WKAVA ($74.05) at live reserves and drains 88% of pools; stolen tokens exit for ~$0.056"
+ },
+ "hypothesis_3_lp_receipt_pt": {
+  "result": "not applicable: no lending/receipt/PT market for these legacy Multichain tokens; anyUSDT/WKAVA LP tokens could be flash-borrowed but do not provide the large deposit token directly and remain zero-value beyond pool share"
+ },
+ "hypothesis_4_collateralized_loop": {
+  "result": "no verified lending protocol on Kava EVM accepting anyUSDT/anyUSDC as collateral with flash liquidity; even if loop existed, all-in exit $0.056 < fees"
+ },
+ "hypothesis_5_cross_chain_nonatomic": {
+  "result": "Multichain bridge dead since 2023 hack; anyUSDT/anyUSDC cannot be redeemed 1:1; only Kava DEX exit (~$0.056); ETH funding via Stargate/Squid/CEX costs >$1, dwarfing profit"
+ },
+ "final_determination": "Feasible-to-borrow via DEX pair flash swaps, but net after 0.30% flash fees is only ~$0.022 and all-in from ETH is negative (~-$0.98 with modeled $1 bridge/gas); not viable and <$5. Flashloan unnecessary for capital if someone already holds tokens (capital dust), but token acquisition cost ~$77.61 makes it deeply negative.",
+ "flashloan_feasible": false,
+ "flashloan_provider": "DEX pair flash swap only (Elk 0x6cBf... + Surfswap 0xAEeA... nested); no Aave V3/Balancer/Morpho/Euler lender verified on Kava EVM; borrow feasible but net <$0.03 and negative all-in, so economic flashloan_feasible=false",
+ "flashloan_fee_usd": 0.033927
+}

@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-74",
+  "protocol": "Firebird (Firebird Vault V1 / StrategyPolycatLp)",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.79702,
+  "max_profit_usd": 1.9057104608,
+  "min_capital_usd": 7.43,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 threshold: live gross max $1.905710 (0.953346826605652818 DAI + 0.953086 USDT0 at live prices DAI $1.0001566, USDT0 $0.9990854) < $5; fixed vault balance 952,142,695,782 CAT-LP means no size optimization can raise it.",
+    "All-in expected net now $1.797022 from ETH treasury after measured Polygon gas $0.022617 (1.482635M gas at 275 gwei/POL $0.05547) + exit costs $0.030740 + live Relay funding fee $0.055332; if already gas-funded on Polygon net ~$1.852; still < $5.",
+    "One-shot / not loopable: deposit 1 wei mints 1 wei share then withdraw captures all LP; vault supply returns to 0 with balance 0; second depositor after supply=1 mints 0 shares (negative control PASS); loops=0.",
+    "Same-block guard keccak256(tx.origin,block.number) != _minterBlock forces deposit and withdraw into different blocks; atomic flashloan impossible; attacker capital is dust so flashloan unnecessary.",
+    "Fresh scan of all 104 Firebird Polygon vaults at 99465144 finds only 4 other zero-supply nonzero-balance vaults, all KyberDMM dust <$0.001 combined; no larger sibling; ReserveFund restricted; other chains no comparable value.",
+    "Dossier errors: cited MasterChef 0x0895196562C7868C5Be92459FaE7f877ED450452 has 0 bytes code at pins/head (actual strategy farmPool()=0x4ce9Ae2f5983e19AebF5b8Bae4460f2B9EcE811a poolId 17 userInfo matches); token 0xc2132D05D31c914a87C6611C10748AEb04B58e8F live symbol/name is USDT0 not USDT; dossier gas assumption 100 gwei/POL $0.50 stale vs live 275 gwei/POL $0.055; all corrected.",
+    "LiFi quotes returned HTTP 429 (rate limited); live Relay/Across quotes used; canonical bridge/CEX fallback and exact DEX dust swap quote UNVERIFIED; other-chain sibling states not re-scanned this pass (UNVERIFIED)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

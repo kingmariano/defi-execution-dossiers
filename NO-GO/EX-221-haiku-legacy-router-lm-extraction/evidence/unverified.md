@@ -1,0 +1,7 @@
+# EX-221 UNVERIFIED / limits
+
+- Dossier-pin historical mapping on Arbitrum (block 536220752) could not be queried: dRPC returned `Unknown state` (code 27) and publicnode archive requires a personal token. Live fresh mapping and regime are verified; Base dossier pin was verified directly (cow=true, across=true, eoa=false).
+- Exhaustive Base unknown-token enumeration for the two Agents is UNVERIFIED because Blockscout MCP PRO auth is required and Etherscan V2 free tier excludes Base. All dossier-listed tokens plus common Base tokens (USDC, WETH, USDT, DAI, USDbC, cbBTC, AERO, DEGEN) were checked at pin: only 42 raw USDC on CoW Agent and 1 raw USDC on Across Agent. Dossier already inventoried the Agents via Blockscout at its pin; any unknown 1-wei airdrop would still be dust and non-economic.
+- Historical router log scan from dossier pin to fresh succeeded on Base/Sonic/Berachain/Avalanche/Gnosis (0 logs, no signer/agent/config events) but failed with archive-token restrictions on Ethereum, Polygon, BSC, Arbitrum; live state/config at fresh pins was checked on all chains.
+- Full re-run of legacy LM removeLiquidity/addLiquidity sandwich was not performed because a victim transaction cannot be manufactured and positions are holder-locked; source code inspection + live positions/valuations + negative removeLiquidity revert are recorded. Conditional execution is not currently actionable.
+- LayerZeroReceiver token balances beyond native were not re-queried at pin; dossier reports zero balances and it is not on the executeWithApproval path. No impact.

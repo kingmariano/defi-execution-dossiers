@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-274",
+  "protocol": "Axia Protocol (LonePool unfunded SPT dividend drain)",
+  "chain": "Polygon",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 99926000,
+  "state_checked_at": "2026-12-30T01:35:36Z",
+  "min_capital_usd": 18.97,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none used: atomic impossible (64800s MIN_DIVIDENDS_DUR + nextDayTime time gate); Aave V3 Polygon WETH liquidity 9492.7627 WETH (aWETH 0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8, 5 bps) and Balancer V2 262.8527 WETH verified but cannot span blocks; own capital ~0.01235 ETH (~$19) bridged via Across",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1,
+  "expected_profit_now_usd": 13.51,
+  "max_profit_usd": 13.52,
+  "maturity_days": 0.9093,
+  "maturity_date": "2026-12-30T23:24:58Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096, native ETH 0.01235 -> 0.012346151251249314 WETH (fee 0.000003848748750686 ETH ~0.031%, ~2s, min 0.000325 ETH); POL gas via QuickSwap WMATIC/WETH pair 0xadbF1854e5883eB8aa7BAf50705338739e558E5b (~0.00002 WETH swap, 0.3% fee); fallback LiFi/Across, Polygon PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 (checkpoint wait) or CEX",
+  "bridge_route_chain_to_eth": "Across SpokePool Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5, WETH 0.02114303 -> ~0.02112974 ETH (fee 0.0629%, ~6s, min 0.000325 ETH; fallback Polygon PoS bridge checkpoint 1-3h or swap to USDC + CEX)",
+  "private_mempool": "Polygon PoS has a public mempool and no canonical Flashbots Protect endpoint; use a Polygon-supporting private/priority RPC (bloXroute Protect/Merkle/Blockradar if current, or own/validator node), elevate priority fee at nextDayTime, and keep claimAndSell atomic in one tx; do not pre-announce the executor. Active bots: 0x1224bb2615d54b667ac7d01dbf23ef41ff83a21e (triggered last two emissions at exact nextDayTime) and 0xa954a54c7920fe9bf8a66e67fba5a24518257453 (drained 136,709.963 AXIA at block 99905832).",
+  "siblings": [
+    "LonePool primary 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03: 46,736.472587 AXIA balance, totalFrozen 202,843.231468 AXIA; live fork-proven residual net $13.51 base / ~$5.16 if competitor restakes",
+    "SwapPool 0xaBF1daFECc1d8b3949092BAb9DFf8da7d63C69B1: 406.2946 AXIA balance, totalFrozen 446.3036 AXIA, MINIMUM_STAKE 1 AXIA; minimum stake earns ~3,803 AXIA dividend > pool balance -> Unstake reverts; NOT viable",
+    "DevEmissionPool0 0x380e9C346D62504D6A83c9ECe88d3920EBa054d8 and DevEmissionPool1 0x64402Bc7e0cCCa3CC4b765EB512Bd837f57A4e98: 0 AXIA balance, PoolPercent 0; dust",
+    "AXIA/WMATIC QuickSwap pair 0x1d7c04ae5c9ce4f3777b1c693d279bdfd211f008: 0.000435 WPOL / 0.491 AXIA dust; unusable",
+    "Ethereum side AXIAToken 0x793786e2dd4Cc492ed366a94B88a3Ff9ba5E7546 / ASP 0x9dEd3b9d0bd9cc4DE698dcebeBb68b1f0033c0C8 / AXIA-WETH pair 0x1e0693f129D05E5857A642245185ee1fca6A5096: pair WETH reserve 0.00121874 (~$1.88 exit); 1 backlog emission TrigReward 9,132.4679 AXIA (~$0.0018); not material",
+    "Other factory pairs checked (QuickSwap, UniswapV2, SushiV2, UniswapV3 for WETH/WMATIC/USDC/USDC.e/USDT/DAI): only QuickSwap AXIA/WETH and dust AXIA/WMATIC; no other exit",
+    "Duplicate check: pocs/INDEX.csv line 275 is only Axia entry; no other EX report/dossier covers Axia/0x49690541/0x6c43cd84/0x30128d49; no duplicate GO"
+  ],
+  "blockers": [
+    "Timing gate at pin: nextDayTime=1,798,673,098 (2026-12-30T23:24:58Z, 21h49m22s = 0.9093 day after pin 99926000); MIN_DIVIDENDS_DUR=64800s; stake now matures by emission; category triggerable_conditional not maturity_gated (<24h)",
+    "Residual pool already 74.5% drained after dossier pin: 0xa954a54c... took 136,709.963279 AXIA dividend at block 99905832 (stake tx 0xabec6e... at 99862620, emission 99863177), leaving LonePool 46,736.472587 AXIA vs totalFrozen 202,843.231468 AXIA; dossier $12.34 profit and 183k pool state are stale",
+    "Dossier timing claim wrong: 'stake at or before nextDayTime-18h' is false; dividendsOf checks now-staketime>=64800 at claim time, so staking at pin 21.82h before emission is valid",
+    "Active competitor: 0xa954a54c7920fe9bf8a66e67fba5a24518257453 holds 667,193.366527 AXIA; if it restakes before emission our net falls to ~$5.16 gross net (with trigger) or ~$3.38 (if it also triggers); if it claims first our Unstake reverts and ~$19 principal can lock",
+    "Old stakers outstanding claim overhang ~188,984 AXIA from 2026-12-29 emission exceeds remaining pool balance 46,736.47 AXIA; dormant since 2022 but could claim first",
+    "Trigger bot 0x1224bb2615... triggered both recent emissions at exact block timestamp=nextDayTime (blocks 99863177, 99920775); if it triggers first we lose 6,884.6755 AXIA (~$1.83), net still ~$11.82",
+    "Oversize stake X > 66,645.476771 AXIA makes UnstakeTokens revert because TakeDividends transfer exceeds pre-existing pool balance (fork-proven test_PackageSim_OversizeReverts); package uses 0.999 safety X=66,578.831295"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: LonePool/AXIAToken deployed logic vs verified source, hidden guard, or deployer admin action (stakingStatus/MINIMUM_STAKE/MIN_DIVIDENDS_DUR)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verified source/codehash at pin; no proxy; fork-executed exact deployed bytecode at two pins; preflight stakingEnabled and dry-run before broadcast; only ~$19 at risk"
+    },
+    {
+      "risk": "Smart contract: oversize stake or pool balance change makes UnstakeTokens revert and locks principal",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Executor computes optimal X live with 0.1% safety and requires poolBal<S; stage reverts on mismatch; fork negative control for oversize; do not exceed ~$19 capital"
+    },
+    {
+      "risk": "Market: AXIA price/QuickSwap pair liquidity moves between stake and sale; large competitor sell (667k AXIA) or AXIA depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Only 120,164 AXIA sold vs 1.05M reserve after buy; reserve-based math and atomic claimAndSell; preflight reserves; profit $13.5 vs $19 at risk; scenario analysis"
+    },
+    {
+      "risk": "Execution: Polygon gas spike/RPC failure/nonce issue or claim tx reverts",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas ~0.168 POL (~$0.009) at 280 gwei; dry-run; owner-only executor; retry after gate if claim fails; funds stay in executor/LonePool"
+    },
+    {
+      "risk": "MEV/front-running: active competitor 0xa954 restakes 667k AXIA or claims first; trigger bot 0x1224 takes TrigReward; public mempool copycat",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Atomic claimAndSell in one tx; private/priority Polygon submission at nextDayTime; preflight dividendsOf; scenario table quantifies $5.16 diluted net; don't over-stake; worst-case lock accepted"
+    },
+    {
+      "risk": "Bridge: Across relayer/contract failure or quote change; ETH/POL price move",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Across quotes 0.031%/0.063% fees, min/max; fallback LiFi/Polygon PoS bridge/CEX; only ~$19; funds can remain on Polygon"
+    },
+    {
+      "risk": "Regulatory/legal: AXIA token classification, jurisdiction, sanctions, tax",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless contract path with no KYC/allowlist; self-custody treasury; assess jurisdiction/tax before using"
+    },
+    {
+      "risk": "Counterparty/admin: deployer 0x5637... EOA admin controls, dormant old stakers claim overhang",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No admin call in path; code immutable; monitor stakingEnabled/totalFrozen/pool balance; old staker claims are permissionless but dormant since 2022"
+    },
+    {
+      "risk": "Token behavior: AXIAToken emission trigger side effects, zero-value transfer, bridged MaticWETH no deposit()",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested transfer(self,0) trigger and WETH ERC20 bridge; use Across WETH not WETH.deposit; no pause in token"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/AxiaResidualDrain.s.sol",
+    "broadcast/src/AxiaResidualExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/PackageSim.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/AXIAToken_verified.sol",
+    "evidence/Distributor_verified.sol",
+    "evidence/LonePool_verified.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/axia_ethereum_state.json",
+    "evidence/axia_logs_post_dossier.json",
+    "evidence/axia_polygon_state.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_sim.log",
+    "evidence/calculations.json",
+    "evidence/competitor_actions.json",
+    "evidence/dossier_poc_repro.log",
+    "evidence/ethereum_block_header.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/polygon_block_header.json",
+    "evidence/sibling_scan.json",
+    "evidence/source_metadata.json",
+    "verdict.json"
+  ]
+}

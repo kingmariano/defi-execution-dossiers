@@ -1,0 +1,81 @@
+{
+ "as_of_utc": "2026-12-31T00:46:10Z",
+ "pin_block": 93624315,
+ "pin_block_hash": "0xfe561c86435707025a2652675585da26382eef247b97aafdc9452c4e78c67c90",
+ "pin_timestamp_iso": "2026-09-10T14:41:43Z",
+ "chain_status": "HALTED at block 93624315; latest block identical on api.harmony.one, harmony-0.drpc.org, 1rpc.io/one on 2026-12-31; 3.7 months without a block; no tx can be mined",
+ "state": {
+  "redeem_contract": "0x0D4db79a2927de0bc1C7236aeEd9096c54306c3a",
+  "redeem_ratio": 45454545454545,
+  "redeem_1usdc_balance_raw": 692000,
+  "redeem_1usdc_balance": 0.692,
+  "gmi_required_raw": "31454545454545140000",
+  "gmi_required": "31.45454545454514 GMI",
+  "gmi_bought_raw": "55537621358156083571",
+  "gmi_bought": "55.537621358156083571 GMI",
+  "leftover_gmi_raw": "24083075903610943571",
+  "wone_initial_raw": "20000000000000000",
+  "wone_spent_raw": "11089718972889347",
+  "wone_final_raw": "8910281027110653",
+  "pair_gmi_1usdc_reserves_raw": [
+   "7693082757854939273112028",
+   "276207297"
+  ],
+  "pair_1usdc_wone_reserves_raw": [
+   "1106485",
+   "6105841487496187575"
+  ],
+  "pair_gmi_wone_reserves_raw": [
+   "1818883529481558022035644",
+   "364719000215649640090"
+  ],
+  "contract_runtime_code_sha256": "c616452d1f38b1a231eb1cc3ba01b133144c480fd589b02e327d1d714d8346d6",
+  "sibling_A_1usdc_balance": 0,
+  "sibling_B_1usdc_balance": 0
+ },
+ "prices": {
+  "wone_usd_defillama": "0.0008805760346112973",
+  "wone_usd_coingecko": "0.00088943",
+  "wone_usd_dossier": "0.18122",
+  "one_usd_coingecko": "0.00030778",
+  "1usdc_defillama": "no price entry (empty coins response); no observable external market",
+  "note": "Dossier used WONE $0.18122 and implied $1/1USDC; live DefiLlama and CoinGecko independently put WONE at ~$0.00088 (200x lower)."
+ },
+ "redemption_economics_before_gas": {
+  "gross_1usdc_par_value_usd": "0.692 (only if 1USDC redeems at $1; no live redemption/market)",
+  "net_delta_vs_initial_0.02_ONE_ignoring_gas_usd_dossier": "0.68999 (0.692*1 - 0.00201 initial WONE at dossier price)",
+  "initial_value_at_live_wone_usd": "0.000017611520692225946",
+  "gas_cost_one": "0.0584865 ONE (584,865 gas at 100 gwei)",
+  "gas_cost_usd_live_wone": "0.00005150181024829363953645",
+  "gas_cost_usd_dossier_wone": "0.010598923530",
+  "net_at_dossier_price_after_gas_usd": "0.67939",
+  "net_at_live_wone_price_if_1usdc_par": "0.69194849818975170636046355",
+  "realizable_exit_value_note": "1USDC can only be sold on Harmony DEX pairs; chain is halted, so realizable now = $0. Also no bridge."
+ },
+ "exit_liquidity": {
+  "route_direct_1usdc_to_wone": {
+   "formula": "out = in*997*rWONE/(rUSDC*1000+in*997)",
+   "wone_out_raw": "2344993029103795247",
+   "wone_out": "2.344993029103795247",
+   "usd_at_live_wone": "0.0020649446627593545001612818522439331",
+   "usd_at_dossier_wone": "0.42495963673418977466134"
+  },
+  "route_via_gmi": {
+   "step1_1usdc_to_gmi_raw": "19168276263163764735156",
+   "step2_gmi_to_wone_raw": "3792210589239244902",
+   "wone_out": "3.792210589239244902",
+   "usd_at_live_wone": "0.0033393297630832654471912381306313646",
+   "usd_at_dossier_wone": "0.68722440298193596114044"
+  },
+  "best_onchain_exit_route": "1USDC->GMI->WONE (2 hops) yields ~3.86 WONE",
+  "best_exit_value_live_usd": "0.0033393297630832654471912381306313646",
+  "best_exit_value_dossier_usd": "0.68722440298193596114044",
+  "liquidity_context": "Total WONE in all exit pairs: direct 6.1058 WONE + GMI/WONE 364.719 WONE = ~370.8 WONE; at live $0.00088 total pool value \u2248 $0.33; entire 1USDC float cannot realize >$5 even if 47 contracts drained."
+ },
+ "minimum_capital": {
+  "target_chain_capital": "0.02 ONE for gas/wrap; ~0.011 WONE actually spent + 0.0585 ONE gas",
+  "usd_live": "0.000017611520692225946",
+  "note": "capital is dust; flashloan unnecessary; chain halted so no execution"
+ },
+ "verdict_conclusion": "NO-GO regardless: (1) Harmony halted at 93624315 since 2026-09-10, no tx possible; (2) gross maximum 0.692 1USDC < $5 floor even at par and zero gas; (3) live best on-chain exit ~3.86 WONE \u2248 $0.0034 (or ~$0.70 at stale dossier WONE $0.18122), no external 1USDC market/bridge; one-shot residual drained to 0, no loop."
+}

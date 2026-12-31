@@ -1,0 +1,257 @@
+EX-54 fork test logs (all at Cronos block 113361692 via https://cronos.drpc.org; note EX54Live/EX54Arb compiled with via_ir=true, EX54Route with via_ir=true after stack-too-deep tweak; broadcast/test compiled via_ir=false and also passes).
+
+================================================================================
+SOURCE EX54Live.t.sol
+COMMAND forge test --match-contract EX54Live -vv
+Compiling 20 files with Solc 0.8.20
+Solc 0.8.20 finished in 7.51s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/EX54Live.t.sol:66:23:
+   |
+66 |             (int256 p,uint256 sb,uint256 pend,uint256 fin,uint256 g)=runAttack(xs[i]);
+   |                       ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX54Live.t.sol:66:59:
+   |
+66 |             (int256 p,uint256 sb,uint256 pend,uint256 fin,uint256 g)=runAttack(xs[i]);
+   |                                                           ^^^^^^^^^
+
+
+Ran 7 tests for test/EX54Live.t.sol:EX54Live
+[PASS] test_EarlyWithdrawRevert() (gas: 438301)
+Logs:
+  early_withdraw_ok: 0
+  early_withdraw_ret: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000076e6f742079657400000000000000000000000000000000000000000000000000
+
+[PASS] test_MaturityAndBlockTime() (gas: 596230)
+Logs:
+  pin: 113359899
+  bonusEnd: 118192000
+  blocksRemaining: 4832101
+  timestamp: 1797901470
+  withdraw_at_end_ok: 1
+  withdraw_at_end_ret: 0x
+  pending_1000_single: 0
+  withdraw_at_end_plus1_ok: 0
+  withdraw_at_end_plus1_ret: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001b416d6f756e7420746f20776974686472617720746f6f20686967680000000000
+
+[PASS] test_NegLateDeposit() (gas: 1343529)
+Logs:
+  late_pending: 578559046545469083509357
+  late_profit: 9017107
+  after_end_deposit_pending: 44817611474000000000
+
+[PASS] test_OptimizeGrid() (gas: 14703895)
+Logs:
+  spend: 100000000
+    profit: 3058063
+    final: 103058063
+    pending: 169700752371113438778764
+  spend: 200000000
+    profit: 5030954
+    final: 205030954
+    pending: 286675454134860751039358
+  spend: 300000000
+    profit: 6372187
+    final: 306372187
+    pending: 372192973339400744437252
+  spend: 400000000
+    profit: 7317427
+    final: 407317427
+    pending: 437438650375153684508935
+  spend: 500000000
+    profit: 8000701
+    final: 508000701
+    pending: 488856805228888260896081
+  spend: 600000000
+    profit: 8503490
+    final: 608503490
+    pending: 530421977647152841428107
+  spend: 700000000
+    profit: 8877935
+    final: 708877935
+    pending: 564718652642205586317047
+  spend: 746000000
+    profit: 9017107
+    final: 755017107
+    pending: 578559046545469083509357
+  spend: 800000000
+    profit: 9158788
+    final: 809158788
+    pending: 593500095636713593656041
+  spend: 900000000
+    profit: 9369980
+    final: 909369980
+    pending: 617997653292064753975281
+  spend: 1000000000
+    profit: 9528449
+    final: 1009528449
+    pending: 639101509804958522137901
+  spend: 1200000000
+    profit: 9733056
+    final: 1209733056
+    pending: 673605714464638428905434
+  spend: 1500000000
+    profit: 9864648
+    final: 1509864648
+    pending: 712048210391494581969143
+  spend: 1800000000
+    profit: 9881018
+    final: 1809881018
+    pending: 740210623759176019628976
+  spend: 2000000000
+    profit: 9856683
+    final: 2009856683
+    pending: 755144078708487000370535
+  spend: 2100000000
+    profit: 9837768
+    final: 2109837768
+    pending: 761730194583576557918779
+
+[PASS] test_RaceTwoStakers() (gas: 1115459)
+Logs:
+  pA: 252549210930000000000000
+  pB: 252549210930000000000000
+  bal_before_withdrawals: 45817185389679556822926061
+  totalStaked_before: 45817185389679556822926061
+  bal_after_A: 35564636178749556822926061
+  B_second_withdraw_ok: 1
+  B_second_ret: 0x
+  bal_after_B: 25312086967819556822926061
+  B_single_final: 10252549210930000000000000
+  totalStaked_after: 25817185389679556822926061
+
+[PASS] test_Reproduce746() (gas: 922947)
+Logs:
+  single_bought: 25817573232911568079747115
+  pending: 578559046545469083509357
+  final_usdc: 755017107
+  profit_6dec: 9017107
+  gas: 674849
+
+[PASS] test_StateSnapshot() (gas: 51342)
+Logs:
+  pool_SINGLE: 25817185389679556822926061
+  totalStaked: 25817185389679556822926061
+  bonusEnd: 118192000
+  rpb: 239463000000000000
+  acc: 100631245509
+  usdc_pair: 2183464049
+  single_pair: 101610290508716345008850500
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 5.58s (14.51s CPU time)
+
+Ran 1 test suite in 5.58s (5.58s CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+
+================================================================================
+SOURCE EX54Route.t.sol
+COMMAND forge test --match-contract EX54Route -vv
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 4.05s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/EX54Route.t.sol:76:34:
+   |
+76 |             (int256 p,uint256 fn,uint256 b,uint256 pend,uint256 bo)=fullPath(xs[i]);
+   |                                  ^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX54Route.t.sol:76:57:
+   |
+76 |             (int256 p,uint256 fn,uint256 b,uint256 pend,uint256 bo)=fullPath(xs[i]);
+   |                                                         ^^^^^^^^^^
+
+
+Ran 5 tests for test/EX54Route.t.sol:EX54Route
+[PASS] test_FullPathGrid() (gas: 8064759)
+Logs:
+  spend_native: 100000000
+    profit_native: 3035725
+    final_native: 103035725
+    pending: 169718774306498396587321
+  spend_native: 200000000
+    profit_native: 4986608
+    final_native: 204986608
+    pending: 286684436833391405185336
+  spend_native: 300000000
+    profit_native: 6306190
+    final_native: 306306190
+    pending: 372184266858668129891805
+  spend_native: 400000000
+    profit_native: 7230084
+    final_native: 407230084
+    pending: 437410155149345605568946
+  spend_native: 490000000
+    profit_native: 7835211
+    final_native: 497835211
+    pending: 484164576489404501488895
+  spend_native: 500000000
+    profit_native: 7892255
+    final_native: 507892255
+    pending: 488808877638335110901618
+
+[PASS] test_LockFunctions() (gas: 479107)
+Logs:
+  withdrawAll_early_ok: 0
+  withdrawAll_early_ret: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000076e6f742079657400000000000000000000000000000000000000000000000000
+  emergency_early_ok: 0
+  emergency_early_ret: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000076e6f742079657400000000000000000000000000000000000000000000000000
+
+[PASS] test_OneBlockReward() (gas: 437577)
+Logs:
+  pending_1block_10M: 66850000000000000
+
+[PASS] test_PendingAtEnd() (gas: 556031)
+Logs:
+  pending_at_end: 322939960800000000000000
+  withdraw_bal: 10322939960800000000000000
+
+[PASS] test_V3SwapRoundtrip() (gas: 664361)
+Logs:
+  native_to_bridged_out: 500290536
+  bridged_to_native_out: 499900003
+  roundtrip_delta: -99997
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.27s (13.21s CPU time)
+
+Ran 1 test suite in 5.27s (5.27s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+
+================================================================================
+SOURCE EX54Arb.t.sol
+COMMAND forge test --match-contract EX54Arb -vv
+Compiling 20 files with Solc 0.8.20
+Solc 0.8.20 finished in 54.32s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/EX54Arb.t.sol:52:9:
+   |
+52 |         uint256 Pnum = 2183464049; uint256 Pden = 101610290508716345008850500;
+   |         ^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX54Arb.t.sol:52:36:
+   |
+52 |         uint256 Pnum = 2183464049; uint256 Pden = 101610290508716345008850500;
+   |                                    ^^^^^^^^^^^^
+
+
+Ran 1 test for test/EX54Arb.t.sol:EX54Arb
+[PASS] test_ArbRestoresPrice() (gas: 1827572)
+Logs:
+  bridged_from_500native: 500290536
+  single_bought: 18895364912189149659352630
+  arb_single_in: 18952221587389266442936951
+  arb_usdc_out: 499068765
+  reserve_single_after_arb: 101667147183916461792434821
+  reserve_usdc_after_arb: 2184685820
+  pending: 488808877638335110901618
+  single_after: 19384173789827484770254248
+  bridged_out: 348955938
+  final_native_after_arb: 348684070
+  profit_after_arb: -151315930
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 965.26ms (809.11ms CPU time)
+
+Ran 1 test suite in 968.65ms (965.26ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

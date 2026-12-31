@@ -1,0 +1,142 @@
+{
+  "ex_id": "EX-48",
+  "protocol": "Boxa V1",
+  "chain": "Elysium",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 29117106,
+  "state_checked_at": "2026-12-22T01:06:42Z",
+  "min_capital_usd": 1.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (Boxa v4 PM unlock/take flash accounting, 0 fee; gas-only)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 3.92,
+  "max_profit_usd": 4.94,
+  "maturity_days": 0,
+  "maturity_date": "none (atomic single tx; optional canonical Orbit exit ~5.6 days / 483,840 HyperEVM blocks)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->HyperEVM (chain 999) via Relay/Symbiosis (~2s; step.exchange example 0.7073 ETH->16.25 HYPE, ~$4.62 fee on $1000; fallbacks LiFi/deBridge/Hyperliquid), then HyperEVM official Inbox 0xce59f8b65ad41c9dae4c07a0571a39824bd92cff depositEth() payable (~1-3 min, HyperEVM gas + retryable, max 7d redemption); HYPE native gas on both; evm EOA same address",
+  "bridge_route_chain_to_eth": "Elysium->HyperEVM SynthraExitGateway 0x84169F9aDF4F5F0e483BfC350498a85b1d7eC638 instant exit (2% fee, min 0.01 HYPE, max 3 HYPE/exit, 10 HYPE/24h, ~1 min, unaudited 1-of-1 ISM) or Regular 0.3% official Orbit withdrawal (483,840 HyperEVM blocks ~5.6d via ArbSys/Outbox 0xec6b106d...); then HyperEVM->Ethereum via Symbiosis/Relay (~44s, ~$0.64 on $100) or Hyperliquid HYPE->USDC->Arbitrum ($1 flat) then bridge",
+  "private_mempool": "Elysium single sequencer, no public mempool, priority-fee ordering within block, no privileged lanes; no Flashbots/MEV Blocker; deploy+attack atomically in one constructor tx, submit directly to RPC with priority tip; copycats cannot see pending tx",
+  "siblings": [
+    {
+      "target": "BoxaV4Hook 0xBCc1 (1,915 launch pools, 70 nonzero)",
+      "chain": "Elysium",
+      "address": "0xBCc1f22D137C1D98DFa5548E4d4261D7AeE06acC",
+      "tvl_liquidity": "PM holds 95-99.99% of launched token supply",
+      "estimated_extractable_usd": 2.43,
+      "status": "live vulnerable; native HYPE payouts; WORTH/ETHEL fork-verified"
+    },
+    {
+      "target": "BoxaV4PairsHook 0xB3E2 (43,439 pools, 823 active, 52 nonzero)",
+      "chain": "Elysium",
+      "address": "0xB3E25cDF4a2F42e7F37Ab3ae43bFb90eE8052acc",
+      "tvl_liquidity": "23 native HYPE + 29 token0 (wNVDAx/KNTQ) pools",
+      "estimated_extractable_usd": 2.97,
+      "status": "live vulnerable; pays currency0: native HYPE $0.378 + 0.016754 wNVDAx ~$2.59 + KNTQ dust; wNVDAx exit thin"
+    },
+    {
+      "target": "BoxaV4MemePairsHook 0xD2F8 (50 pools, 1 nonzero)",
+      "chain": "Elysium",
+      "address": "0xD2F8e16ba85e9d160724e893b3ebce53d00e6Acc",
+      "tvl_liquidity": "pool 0xd47a... BDX; PM holds 999,997,715.42 BDX of 1B",
+      "estimated_extractable_usd": 0.00013,
+      "status": "live vulnerable but payout is 2.481593 BOXA not HYPE; fork-confirmed"
+    },
+    {
+      "target": "BoxaUniHookV1 0x00c0 on official PM 0xe2e1 (657 pools, 1 nonzero)",
+      "chain": "Elysium",
+      "address": "0x00c002cdae688f39a90cf2ad74c59421c9502acc",
+      "tvl_liquidity": "PRATA pool; PM holds nearly all supply",
+      "estimated_extractable_usd": 0.0015,
+      "status": "live vulnerable on official PM; 0.00002358 HYPE fork-confirmed"
+    },
+    {
+      "target": "BoxaUniHookV2gen/V3/audited V2",
+      "chain": "Elysium",
+      "address": "0x10f11002... / 0x22d63856... / 0x5125be17...",
+      "tvl_liquidity": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "fixed unlocked-state guard; no exploit"
+    }
+  ],
+  "blockers": [
+    "Complete live extractable value across all Boxa V1 hooks/pools at block 29117106 is 0.083691658 HYPE-equivalent = $5.379 gross at HYPE $64.2735 (V4 HYPE $2.43; Pairs native $0.378; Pairs wNVDAx 0.016754 ~$2.59 at thin mark; KNTQ $0.0005; Meme 2.481593 BOXA $0.00013; UniV1 PRATA $0.0015).",
+    "Gas and exit costs push net below $5: all 124 pools use 23,272,974 gas x 0.5 gwei = $0.748; optimized top57 gas ~10.7M = $0.344 gives $4.943 on-chain before exit/slippage; wNVDAx 5% exit haircut $0.130 + Elysium 2% instant exit $0.096 + HyperEVM bridge ~$0.8 => all-in $3.92. Even zero exit/bridge and Opsis HYPE $64.77 gives <=$4.98 < $5.",
+    "Dossier partial scan (1,200/5,742 calls, $2.54) missed 823 active Pairs pools (52 nonzero; currency0 wNVDAx/KNTQ), Meme pool payout currency is BOXA not HYPE, and 657 BoxaUniHookV1 pools on official PM (1 nonzero, fork-proven).",
+    "Pool pending is static since dossier pin (WORTH 20,307,201,564,806,229 and ETHEL unchanged exactly; Opsis vol24_hype=0/swaps24=0); no repeatable loop/new fees; wNVDAx Opsis mark pool 0x9f6256 has liquidity()=0 and balances 11k wei.",
+    "wNVDAx real exit pools are thin (0x306408: 0.577 wNVDAx/0.159 WHYPE, 2% fee; 0x8c2827: 0.143 wNVDAx/0.114 WHYPE, 1% fee); 0.01675 wNVDAx exit is below mark."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: immutable hooks/tokens/PM; token distribute returns false if earningSupply<1e18; claimRewards reverts if credit 0",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify codehashes pinned; fork-tested 123/124 + PRATA; skip claim/zero targets; atomic constructor reverts cleanly"
+    },
+    {
+      "risk": "Market: wNVDAx mark comes from zero-liquidity pool; real exit pools thin; value and HYPE price can fall",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Apply 5% haircut; avoid 0x9f6256 pool; consider skipping wNVDAx or selling only top pools; realize quickly"
+    },
+    {
+      "risk": "Execution: pending claimed by competitor/reverts; gas spike; constructor all-or-nothing revert",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-read storage slots immediately before send; atomic tx; dry-run; maxFee cap; top57 optimized gas"
+    },
+    {
+      "risk": "MEV/copycat: competitor calls releaseHolderRewards first; sequencer priority ordering",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No public mempool; single constructor tx; priority fee direct to sequencer; no split approve/attack"
+    },
+    {
+      "risk": "Bridge: Synthra instant exit unaudited 1-of-1 ISM, reserve pause/caps (3 HYPE/exit,10 HYPE/24h); canonical 5.6-day challenge; HyperEVM->ETH fee",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Within reserve limits; fallback Regular 0.3% / official Orbit Outbox; keep HYPE if exit paused"
+    },
+    {
+      "risk": "Regulatory/legal: launchpad holder reward token accounting; no KYC; token classifications",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No off-chain action/role; report not legal advice"
+    },
+    {
+      "risk": "Counterparty/sequencer: Boxa admin, Elysium sequencer liveness, Synthra validator/timelock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Path uses immutable PM/hooks; no admin function; official Outbox fallback permissionless"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/BoxaClaimer.sol",
+    "broadcast/script/Claim.s.sol",
+    "broadcast/targets.json",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_mempool_siblings.json",
+    "evidence/economics.json",
+    "evidence/exit_liquidity.json",
+    "evidence/external_prices.json",
+    "evidence/fork_all_124_targets.log",
+    "evidence/fork_test_BoxaAll.t.sol",
+    "evidence/fork_test_BoxaVerify.t.sol",
+    "evidence/fork_top_and_negative_controls.log",
+    "evidence/pending_scan_pairs.json",
+    "evidence/pending_scan_v4_meme_uni.json",
+    "evidence/pinned_header_and_codehash.json",
+    "evidence/raw_rpc_reads_pinned.json"
+  ]
+}

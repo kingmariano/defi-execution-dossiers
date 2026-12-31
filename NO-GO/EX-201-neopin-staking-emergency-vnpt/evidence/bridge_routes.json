@@ -1,0 +1,37 @@
+{
+  "chain": "kaia",
+  "chain_id": 8217,
+  "treasury_chain": "ethereum",
+  "chain_id_treasury": 1,
+  "eth_to_kaia": {
+    "primary_cex": {
+      "route": "ETH (Ethereum) -> CEX spot buy KAIA or deposit USDT/USDC -> withdraw KAIA on Kaia network (chain id 8217)",
+      "venues": "Binance, OKX, Bybit, KuCoin, Gate, Bitget, MEXC, HTX list KAIA spot (CEXQA snapshot 2026-12-25 03:33 Beijing)",
+      "asset": "KAIA",
+      "fee_example": "OKX Kaia-network withdrawal 0.0037 KAIA (min 0.1 KAIA); other exchanges publish larger minimums (e.g. Binance 0.005 KAIA/min 100 KAIA; Gate min ~184 KAIA)",
+      "time": "2-10 min after withdrawal/confirmation",
+      "minimum": "depends on CEX; OKX min 0.1 KAIA; some venues min 100-184 KAIA",
+      "risk": "CEX custody/KYC, withdrawal suspension, trading spread/fees",
+      "source": "https://cexqa.com/coin/kaia/"
+    },
+    "bridge_fallback": {
+      "route": "Kaia Bridge Aggregator (portal.kaia.io/trade/bridge; docs.kaia.io/build/tools/cross-chain/kaia-bridge-aggregator) / LI.FI route via Stargate-LayerZero, Wormhole, Rhino.fi, Layerswap, RocketX: Ethereum USDT/asset -> Kaia",
+      "asset": "USDT (Stargate-bridged USDT 0x9025...40ab) then swap to KAIA on Kaia DEX; or supported ETH route if aggregator offers it",
+      "fee_quote": "Step Exchange live check 2026-11-26: 1,002.07 USDT Ethereum -> 999.57 USDT Kaia, route fee $3.75, ~3 min (Stargate via LI.FI); reverse 1,031.42 USDT Kaia -> 1,028.22 USDT Ethereum fee $4.14, ~10 min",
+      "time": "~3 min Ethereum->Kaia (Wormhole claim ~20 min after Ethereum deposit); ~10 min Kaia->Ethereum",
+      "minimum": "provider minimums vary; Kaia docs note around $50 usually gets offers from all providers",
+      "risk": "bridge contract/provider risk, wrapped USDT mapping, claim step for Wormhole, quote expiry",
+      "source": "https://step.exchange/bridge/kaia ; https://docs.kaia.io/build/tools/cross-chain/kaia-bridge-aggregator ; LI.FI /chains confirms chain 1 and 8217 supported"
+    }
+  },
+  "kaia_to_eth": {
+    "primary_cex": "KAIA -> CEX deposit on Kaia network -> sell KAIA/USDT -> ETH -> withdraw ETH on Ethereum",
+    "fallback_bridge": "Kaia Bridge Aggregator/LI.FI Kaia->Ethereum USDT route (Step Exchange 2026-11-26 quote: 1,031.42 USDT -> 1,028.22 USDT, fee $4.14, ~10 min), then swap USDT->ETH on Ethereum",
+    "asset_conversion": "NPT has live NEOPIN DEX pair NPT/WKLAY 0x645Be3e348758559d7be2975e2ef4307CE50456b (reserves at pin: 13,329.668504 WKLAY / 165,964.356628 NPT) -> unwrap WKLAY to KAIA -> CEX/bridge",
+    "time": "~10 min bridge + CEX/bridge settlement; CEX 5-30 min",
+    "minimum": "CEX/bridge minimums; dust <$1 cannot be economically bridged",
+    "risk": "NPT DEX slippage/liquidity; KAIA price; bridge/CEX risk"
+  },
+  "gas_token_acquisition": "KAIA is native gas on Kaia. Acquire via CEX KAIA withdrawal on Kaia network or bridge USDT->Kaia (Stargate/Wormhole) then swap to KAIA/WKLAY. At pin KAIA=$0.026631345; gasPrice=27.5 gwei; one exploit cycle gas ~0.0006 USD.",
+  "net_repatriated": "Profit is $0 because vNPT has no market/redemption; NPT principal is recoverable and sellable back to WKLAY, net loss ~$0.002 per 100 NPT cycle before any bridge/CEX fixed fees."
+}

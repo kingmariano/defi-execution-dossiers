@@ -1,0 +1,32 @@
+{
+  "finding": "nep17Transfer on GhostMarket Incentives drains GM with zero attacker principal; action is a single Neo N3 transaction, not a capital-financed trade.",
+  "hypotheses": {
+    "atomic_flashloan_of_required_asset": {
+      "status": "not_applicable_unnecessary",
+      "detail": "Required asset (GM) is not borrowed: Incentives.nep17Transfer transfers from=Incentives using Contract.Call(transfer, CallFlags.All); GM's CheckWitness(from) succeeds because the calling script hash is Incentives. No GM purchase or loan is required. Neo N3 has no Aave/Balancer-style flashloan market used here; Flamingo N3 exposes AMM swaps through its Router and no public flashloan entrypoint. Attacker capital is only gas dust."
+    },
+    "acquisition_only_flashloan": {
+      "status": "not_applicable",
+      "detail": "No token acquisition is required before the drain. GM arrives directly to attacker recipient address in the same invocation. Exit swaps (GM->FLM->GAS) are funded by the drained GM itself; no borrowed principal or repayment is needed."
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "status": "not_applicable",
+      "detail": "No LP token, receipt token or PT token is part of the exploit path. GM is a vanilla NEP-17 token; Flamingo FLM-GM LP token is unrelated and not needed for entry. Exit uses the two AMM pairs directly."
+    },
+    "flashloan_plus_collateralized_loop": {
+      "status": "not_applicable",
+      "detail": "No leverage/collateral position exists or is needed. The attacker never posts collateral; loan would add fee with zero benefit."
+    },
+    "cross_chain_non_atomic_substitute": {
+      "status": "not_applicable",
+      "detail": "Exploit core is atomic in one N3 transaction. Only downstream swaps/withdrawal to ETH are separate transactions, and those use the already-drained GM/GAS with no debt to repay. No non-atomic funding substitute required."
+    }
+  },
+  "final_determination": {
+    "type": "unnecessary",
+    "reason": "Capital is dust: exact drain simulation gasconsumed=168777 datoshi = 0.00168777 GAS (~$0.00141 at $0.837/GAS); adding a conservative budget of 0.05 GAS for drain+2 swaps is $0.0419. Startup funding from ETH treasury needs a Binance minimum GAS/USDT order of 5 USDT (~$5.02 incl L1 gas), or ~0.15 GAS ($0.13) if GAS already held; all far below $500 budget.",
+    "flashloan_feasible": false,
+    "flashloan_provider": "",
+    "flashloan_fee_usd": 0
+  }
+}

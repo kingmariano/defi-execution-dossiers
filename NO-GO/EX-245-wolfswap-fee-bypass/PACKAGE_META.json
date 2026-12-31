@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-245",
+  "protocol": "Wolfswap (MoonSwapAggregator)",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 3.13,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No attacker cash profit: fee bypass is avoided 0.5% protocol fee on the caller's own swap, not cash received; direct VVS router swap gives same gross output without Wolfswap fee.",
+    "Actual swap P&L negative vs holding: VVS 0.3% fee + price impact; 100 CRO -> 3.137660 USDC vs VVS mid $3.1371 (-$0.0094) + gas $0.0036; 31,850 CRO -> 998.889120 USDC vs $1002.35 mid (-$3.4643). Fee avoided $5.00 requires ~31,885 CRO (~$1,004) notional where swap net is -$3.47 before bridge costs.",
+    "Cross-chain fixed/percentage costs dominate: Relay ETH->Cronos ~2.02% and Cronos->ETH ~1.56%; at $1,004 notional roundtrip ~-$36; at 0.01 ETH min quote ($15.40) funding loss $0.31; realizable value to ETH $0.",
+    "No protocol/victim custody: router native balance 0; FeeCollector EOA 0x5808… holds 82.80 CRO but owner-only withdraw/approve/updateCode and initialized; swapOrder gated by ServiceWalletRegistry active wallets + signature; swap only spends caller's own funds.",
+    "Flashloan does not help: VVS pair flash swap feasible (fork-tested, 0.3% fee) but roundtrip two VVS swaps (~0.6%+impact) > 0.5% fee saved; no positive atomic loop; input 100 CRO=$3.13 dust."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

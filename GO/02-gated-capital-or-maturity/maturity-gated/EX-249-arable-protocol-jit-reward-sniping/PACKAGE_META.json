@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-249",
+  "protocol": "Arable Protocol",
+  "chain": "Avalanche C-Chain (43114)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 8.68,
+  "max_profit_usd": 8.88,
+  "min_capital_usd": 448.02,
+  "loops": 0,
+  "maturity_days": 14.0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity gate: both pool0 and pool2 LP principals locked 14 days (TokenLocker lockupDuration=1,209,600s, no admin early release); maturity 2027-01-13T05:40:48Z from state pin 2026-12-30T05:40:48Z (if executed later add elapsed time).",
+    "Quote variance: latest live fee snapshot net $8.68; earlier snapshot $9.83; net stays >$5 but depends on AVAX price/DEX slippage/bridge fees ($0.07-$1.28 observed).",
+    "14-day price risk: $448 locked principal; ACRE->0 at constant AVAX gives ~$371 survival vs ~$447 principal (loss ~$76); AVAX drawdown adds mark-to-market loss; 5% APY opportunity cost $0.859 deducted.",
+    "Counterparty/admin: Arable deployer/ProxyAdmin controls Vesting/Farming/proxies and can pause/upgrade/change alloc/emissions during lock; ACRE ownership is renounced so blacklist cannot change (fixes dossier caveat).",
+    "UNVERIFIED: Avalanche private mempool/bloXroute Protect availability; live bridge/DEX quotes move; AFT market absence checked via Pangolin/TraderJoe factories + DexScreener/GeckoTerminal/Routescan, not exhaustive all-DEX scan."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

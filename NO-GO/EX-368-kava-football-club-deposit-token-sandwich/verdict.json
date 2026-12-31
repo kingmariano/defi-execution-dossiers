@@ -1,0 +1,135 @@
+{
+  "ex_id": "EX-368",
+  "protocol": "Kava Football Club (EventCenter / Kapaswap USDT-LION)",
+  "chain": "Kava EVM (chain id 2222)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 24179200,
+  "state_checked_at": "2026-12-30T03:59:48Z",
+  "min_capital_usd": 505.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "impossible across victim tx: 500 USDT own capital must be held across an external victim transaction; no Kava EVM flash lender exists (canonical Aave V3 Pool, Balancer V2 Vault, Uniswap V2/V3 factories, Morpho Blue, Euler addresses have 0 code at pin 24179200; Kava lending is Cosmos-side); Kapaswap pair swap callback cannot retain LION across txs. Non-atomic funding: Stargate Ethereum USDT pool 0x933597a3... -> Kava USDT pool 0x41a5b047... (147,077 USDT balance verified).",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 62.26,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Stargate Finance V2 native USDT route: Ethereum USDT pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973 (code 23,741 B; 2,540,581.802160 USDT live) -> Kava USDT pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b (code 23,741 B; token()=USDT 0x919c...; 147,077.042002 USDT live), LayerZero endpoint IDs 30101/30177. Exact fee quote UNVERIFIED (~$0.50-$2 for $100-$500, 1-5 min). Fallbacks: Axelar axlUSDT Kava 0x7f5373AE26c3E8FfC4c77b7255DF7eC1A9aF52a6; Squidrouter Kava router 0xEa749Fd6bA492dbc14c24FE8A3d08769229b896c; CEX. Celer cBridge API returns code 500 'chain forbidden'. Gas KAVA: swap ~0.2-0.5 USDT -> WKAVA on Equilibre USDT/WKAVA pair 0xbe87f2e81aa16238445651fabf62ae097498c200 (154.358 USDT / 5,755.46 WKAVA) then WKAVA 0xc86c7c0eFbd6A49B35E8714C5f59D99De09A225b withdraw(uint256), or Squidrouter; gas ~0.001-0.002 KAVA (~$0.00003).",
+  "bridge_route_chain_to_eth": "Profit is Kava USDT; Stargate Kava USDT pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b -> Ethereum USDT pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973 (same fee/time estimate, 1-5 min; exact quote UNVERIFIED, ~$5 fixed round-trip reserved). Fallbacks: Axelar axlUSDT, Squidrouter, CEX withdrawal to Ethereum. Conditional gross 67.261779 USDT at 500 front / 1,000 victim -> ~$62.26 net from ETH treasury; prefunded ~$67.26.",
+  "private_mempool": "No private mempool/bundle on Kava EVM (Cosmos SDK/CometBFT, ~1.7-2s blocks; no Flashbots Protect/MEV Blocker). Mitigation: own/dedicated low-latency Kava RPC or direct validator path, pre-sign front/back, never broadcast front without an observed public victim depositToken tx; copycat can copy front-run or back-run it; standalone loss ~$27.54 per 500 USDT plus LION inventory exposure.",
+  "siblings": [
+    {
+      "target": "EventCenter depositToken (primary)",
+      "chain": "Kava 2222",
+      "address": "0xa07deE8FF35fE2e2961a7e1006EAdA98E24aE82E (impl 0x62aC688aa6A6937A2f728E9baC0c6154824E1994)",
+      "tvl_or_balance": "USDT/LION pair 9,638.921871 USDT / 1,156,643.312389 LION at pin; EventCenter 0 logs in prior 3,700 blocks",
+      "estimated_extractable_usd": 0,
+      "status": "live bug; expected $0 now; conditional +$67.26 gross at 500/1,000; no duplicate EX",
+      "evidence": "evidence/kava_pinned_state.json; evidence/fork_sandwich_fresh.log"
+    },
+    {
+      "target": "Match factory and 14,248 Match proxies",
+      "chain": "Kava 2222",
+      "address": "factory 0xa4100067b3f01f0c419d205dba3ef823a24f2983; impl 0xC33Bd5d6E4806bf56e2cFa579acB46B557EDc292",
+      "tvl_or_balance": "14,248 match children share Match logic/beacon; supporting fuzz suite found no direct drain",
+      "estimated_extractable_usd": 0,
+      "status": "not re-fuzzed in this package; no verified extractable path",
+      "evidence": "evidence/siblings_duplicates.json; evidence/UNVERIFIED.md"
+    },
+    {
+      "target": "Other EX dossiers and reports",
+      "chain": "all",
+      "address": "416 INDEX rows",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-368 matches EventCenter/Kava Football; other Kava hit is EX-196 OCTOplace (different protocol)",
+      "evidence": "evidence/siblings_duplicates.json"
+    }
+  ],
+  "blockers": [
+    "Victim-gated with expected profit now $0: exploit requires an external public EventCenter.depositToken(amount,USDT) victim tx; EventCenter emitted 0 logs over Kava blocks 24,175,500..24,179,200 (~1.7h); cannot manufacture profitably: self-deposit control 1,500 USDT -> 1,384.383521 USDT (loss $115.62), no-victim 500 USDT round trip -> 472.456326 USDT (loss $27.543674).",
+    "Dossier conditional profit 84.130880 USDT is overstated for fresh live state: at pinned block 24,179,200 with reserves 9,638.921871 USDT / 1,156,643.312389 LION, 500 USDT front + 1,000 USDT victim yields +67.261779 USDT gross (front LION 56,822.808432; victim credited 98,394.764163 vs baseline 108,323.949448). Dossier PoC withdrew 2,000 USDT from pair + sync() making reserves ~8,150 USDT before attacking.",
+    "Pair charges 0.4% swap fee exported to 0xd25004207F7b11BF0f4677c9250C059Fb45dAaD4 on every swap (observed trace), LION charges 5% transfer tax on attacker's LION sell; both cut profit. Victim <=~250 USDT at 500 front is negative (victim 250 -> -4.62 USDT; victim 100 -> -18.43 USDT).",
+    "No Kava EVM flashloan lender: canonical Aave V3/Balancer V2/Uniswap V2-V3/Morpho/Euler addresses all have 0 code at pin; pair swap callback cannot hold LION across victim tx; atomic flashloan impossible and own capital via Stargate is required.",
+    "No private mempool/bundle on Kava EVM; front/back must be separate public txs around victim; copycat/searcher can steal spread or back-run the front leg; default package 500 front + ~$5 bridge/gas = $505 exceeds $500 budget by $5 (smaller front 495 + $5 = $500, conditional net $61.65; min front for >$5 gross is 35 USDT; unconstrained conditional max $450.30 needs 14,775 USDT front). Stargate exact fee quote/min UNVERIFIED; EventCenter verified source unavailable via public API (fork behavior + codehash verified)."
+  ],
+  "risks": [
+    {
+      "risk": "Trigger: no external public victim depositToken tx; EventCenter emitted 0 logs in prior 3,700 blocks; cannot manufacture profitably",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor public mempool/victim flow with dedicated node; abort without observed victim; self-deposit control proves -$115.62 loss; no broadcast now"
+    },
+    {
+      "risk": "Smart contract: EventCenter beacon/impl upgrade, pause/guard or frontend adds minOut",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify proxy/impl codehash (0x13a09e... / 0x01d815...) and selector 0xc310b884 before any tx; abort on change"
+    },
+    {
+      "risk": "Market: LION price, reserves drift, victim amount too small (victim <=250 USDT at 500 front is negative)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live reserves check immediately before front; require victim >=~300 USDT and projected net >=$5; recompute if pool moved"
+    },
+    {
+      "risk": "Execution/MEV: Kava no private mempool/bundle; ~1.7-2s CometBFT blocks; copycat races front/back ordering",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Own/dedicated validator RPC, pre-sign both legs, low latency, only front after observed victim; never broadcast standalone front"
+    },
+    {
+      "risk": "Smart contract/token: LION 5% transfer tax and pair 0.4% fee exported per swap; tax settings/owner changes",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Tax and fee verified on fork trace and included in exact model; abort if codehash/reserves change; negative self-deposit control"
+    },
+    {
+      "risk": "Bridge/funding: Stargate/LayerZero failure, fee mismatch, KAVA gas acquisition",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified Stargate Eth/Kava USDT pools (2.54M / 147k USDT balances) with Axelar/Squid/CEX fallbacks; Equilibre USDT/WKAVA pair + WKAVA.withdraw; small test transfer"
+    },
+    {
+      "risk": "Counterparty/admin: EventCenter owner or frontend/private routing prevents observable victim; LION tax collector changes",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor on-chain state/frontend; do not depend on admin action; abort if config changes"
+    },
+    {
+      "risk": "Regulatory/legal + worst-case loss: MEV sandwich classification; front 500 lands without victim leaves ~$500 LION inventory exposed, immediate unwind loses ~$27.54 + gas; self-trigger loses $115.62 on $1,500",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Guarded dry-run only; never front without observed victim; pre-signed back with minOut; legal review if operating; max front <=$495 to stay within $500 all-in"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Sandwich.s.sol",
+    "broadcast/src/KavaSandwich.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/KavaFreshFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/defillama_prices.json",
+    "evidence/flashloan_providers.json",
+    "evidence/fork_sandwich_fresh.log",
+    "evidence/fork_trace_fee_excerpt.txt",
+    "evidence/kava_pinned_state.json",
+    "evidence/siblings_duplicates.json",
+    "evidence/usdt_transfer_behavior.log",
+    "verdict.json"
+  ]
+}

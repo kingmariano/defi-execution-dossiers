@@ -1,0 +1,111 @@
+{
+  "ex_id": "EX-433",
+  "protocol": "SoarPLS",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 28443022,
+  "state_checked_at": "2026-12-31T00:12:35Z",
+  "min_capital_usd": 0.0932,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none feasible/necessary: balance at pin 35,195.58 PLS ($0.168); optimal X=12,144.78 PLS ($0.058 dust). Aave V3 PoolAddressProvider 0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb has no code on PulseChain; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 exists (codehash 0x9eb70db2...4e66, flash fee 0) but holds only 93.2785 WPLS vs 12,144.78 needed; PulseX V2 pair 0x6753560538ECa67617A9Ce605178F788bE7E524E could flash-swap WPLS but atomic repayment impossible (200-day accrual, 5-day cooldown, 7-day cutoff; 1 cycle returns 12.6% of X vs 28% fee); no receipt/LP/PT token; no lending market for deposits; own capital is dust.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.1155,
+  "max_profit_usd": 0.1335,
+  "maturity_days": 201,
+  "maturity_date": "2027-07-20T00:12:35Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH/WETH/ERC20 -> official PulseChain OmniBridge token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D / PLS mediator 0xe20E337DB2a00b1C37139c873B92a0AAd3F468bF (lock) -> AMB 0xd0764FAe29E0a6a96fF685f71CfC685456D5636c -> 65 ETH blocks (~13 min) + 5/8 validator sigs -> PulseChain mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef (home) / PLS 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996; protocol fee 0% ETH->PulseChain, user pays Ethereum gas; then swap bridged WETH/USDC->WPLS->PLS on PulseX (0.29%). Fallback ChangeNOW/SimpleSwap/CEX; fixed costs dwarf $0.15 value.",
+  "bridge_route_chain_to_eth": "Wrap PLS->WPLS 0xA1077a294dDE1B09bB078844df40758a5D0f9a27; swap WPLS->USDC on PulseX pair 0x6753560538ECa67617A9Ce605178F788bE7E524E (reserves 315,652.37 USDC / 65,139,556,104 WPLS, $632k liq, 0.29%); bridge bridged USDC via PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef (0.30% fee, 65 PulseChain blocks ~11 min + 5/8 sigs) -> Ethereum AMB 0xd076... then pay Ethereum claim gas ~100-200k ($0.04-0.08) to release on Ethereum. Fixed bridge/claim cost >= profit $0.12, so net repatriated value <= $0.",
+  "private_mempool": "No Flashbots Protect / MEV Blocker / bloXroute private relay on PulseChain (chain 369). Submit via trusted PulseChain RPC or own/validator node with fresh preflight; copycat prize <=$0.15 over 201 days is not economically attractive; owner EOA can rug via getAll() anyway.",
+  "siblings": [
+    "Dead byte-identical clone 0x9A5bdEc6230796Ef6757A68e8753A2a28fCd1E0e (PulseChain, code len 9726, codehash 0xe854c947...2698, balance 0 PLS, totalInvested 0) - not extractable",
+    "Auxiliary 2,760-byte contract 0x00361383eA1D79ddeb9339f1cB4E8B75aa385a6b (balance 0, 1 wei dust) - not SoarPLS family",
+    "No cross-chain deployments (DefiLlama id 3186 only Pulse; deployer nonce 8, 3 direct CREATEs, no factory)",
+    "Overlap: pocs/INDEX.csv only EX-433 for SoarPLS/0xb29201EB...; no prior EX-01..EX-416 report overlap; other ROI-miner/ponzi reports are distinct contracts/chains"
+  ],
+  "blockers": [
+    "Hard pool ceiling: contract balance at pinned block 28443022 is 35,195.57851171875 PLS = $0.1678 at live WPLS $4.7677e-6; even a zero-gas, zero-fee full drain is 30x below the $5 GO floor.",
+    "Optimized executed path (X=12,144.78 PLS, 30 withdrawals + 2 invests over 201 days) grosses 31,707.597 PLS = $0.1512, net after conservative 2x-basefee gas = 24,298.51 PLS = $0.1155 after PulseX 0.29% swap; math reproduced on fresh fork at block 28,443,022.",
+    "201-day capital lock + 5-day cooldown + 7-day cutoff; single 7-day cycle returns 12.6% of X vs 28% upfront fee (-15.4%); cumulative payout only crosses deposit at week 8 but net profit then is 97.16 PLS ($0.00046) < gas; no path reaches $5 at any date.",
+    "Single-key owner 0x1Ea19EEF3d343BdD41295Fa51cEde4afDEA91769 (nonce 8, 66,510.51 PLS) still holds getAll()/all setters and can drain the entire contract at any block during the 201 days; no logs since dossier pin.",
+    "No economic repatriation: bridge return 0.30% + fixed Ethereum claim gas ($0.04-0.08) and PulseX gas exceed $0.12 profit; all-in funding fixed costs exceed principal $0.058.",
+    "No profitable flashloan: Balancer V2 Vault WPLS balance 93.28 WPLS insufficient; PulseX flash swap cannot be repaid atomically (200-day accrual, 5-day cooldown); no receipt/LP/PT token or lending market; principal is dust $0.058 so flashloan unnecessary."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified bytecode/hidden guard/revert blocks path",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "codehash 0xb378d31d...6707 and 9,726 byte length unchanged; full exploit re-executed on fresh fork at block 28,443,022; preflight aborts on codehash/param change"
+    },
+    {
+      "risk": "Owner/admin rug via single EOA getAll()/CHANGE_OWNERSHIP during 201-day lock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "owner nonce still 8 and zero logs since dossier pin; preflight abort if nonce/balance changes; unavoidable over 201 days"
+    },
+    {
+      "risk": "Market: PLS price drop / USDC depeg; tiny pool value",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "deep PulseX WPLS/USDC pool ($632k) but whole pool only $0.168; no price exposure changes <$5 outcome"
+    },
+    {
+      "risk": "Execution: 32 txs over 201 days; missed weekly withdraw resets cutoff and forfeits accrual",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "runbook + script withdraw every 7 days; 5-day cooldown gives margin; abort if missed"
+    },
+    {
+      "risk": "MEV/front-run/copycat: no private mempool on PulseChain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "submit via trusted RPC/own node; atomic single calls; copycat value <=$0.15 over 201 days not attractive"
+    },
+    {
+      "risk": "Bridge/funding: 5-of-8 validators + single-key admins; fixed claim gas > profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "0% in / 0.30% out verified; do not bridge for this value; profit ceiling < bridge fixed cost means realizable ETH value $0"
+    },
+    {
+      "risk": "Regulatory/legal: unverified ROI/Ponzi-like contract",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "non-custodial read-only/fork proof; no KYC; do not execute"
+    },
+    {
+      "risk": "Token behavior: native PLS gas token, no freeze/blacklist; plan params mutable only by owner",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "native PLS; params verified at pin; abort on change"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/SoarPlsDrain.s.sol",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/SoarPLSFresh.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_fresh_test.log",
+    "evidence/fresh_state_summary.json",
+    "evidence/prices_liquidity.json",
+    "evidence/raw_pin_state.json",
+    "evidence/reconciliation.json",
+    "evidence/siblings.json",
+    "verdict.json"
+  ]
+}

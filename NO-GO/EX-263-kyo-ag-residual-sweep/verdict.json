@@ -1,0 +1,170 @@
+{
+ "ex_id": "EX-263",
+ "protocol": "Kyo Ag (Router.swap residual token sweep)",
+ "chain": "Robinhood Chain (chain id 4663) primary; HyperEVM/Soneium/Elysium/Monad/RISE siblings",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 149511764,
+ "state_checked_at": "2026-12-30T03:15:25Z",
+ "min_capital_usd": 0.52,
+ "flashloan_feasible": false,
+ "flashloan_provider": "not applicable/unnecessary: zero principal needed (maxAmountIn=0, msg.value=0, only ~0.000009 ETH gas ~$0.0136); no flashloan lender/callback is required or beneficial for a zero-principal sweep",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.02,
+ "max_profit_usd": 0.0049,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across SpokePool native ETH 1->4663, live quote 0.00033 ETH -> 0.000325393286789793 ETH (fee 0.000004606713 ETH, minDeposit ~0.000323-0.000325 ETH, seconds; 0.01 ETH -> 0.009994728 ETH fee 0.000005272 ETH); L1 source tx gas modelled 200k @53,665,779 wei = 0.000010733 ETH (~$0.0165). Fallback Arbitrum canonical bridge/portal contracts per Robinhood docs: bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3, inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D, rollup 0x23A19d23e89166adedbDcB432518AB01e4272D94 (~10 min deposit). Gas token native ETH.",
+ "bridge_route_chain_to_eth": "Across SpokePool native ETH 4663->1, live quote 0.000338 ETH -> 0.000330021596130261 ETH (fee 0.000007978404 ETH \u2248 $0.0123, seconds; 0.01 ETH -> 0.009983415 ETH fee 0.0000165847 ETH); source Robinhood tx gas ~$0.0002. Fallback canonical Arbitrum withdrawal via outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 (~7-day challenge then L1 claim) or keep ETH on Robinhood/CEX. All-in net from ETH treasury is -$0.0209 at deep marks (max +$0.0049 at optimistic max-pool marks).",
+ "private_mempool": "Robinhood Chain is an Arbitrum Orbit single-sequencer chain with no public peer-to-peer mempool; submit directly to sequencer RPC https://rpc.mainnet.chain.robinhood.com or own node. No documented third-party private relay for Robinhood Chain. Mitigation: single atomic call, value 0, minAmountOut=0, competitive gas price (20.09 gwei at pin), own node/direct submission; copycat can race only to sweep $0.05 dust and our call then loses only gas ~$0.014 with no principal at risk.",
+ "siblings": [
+  {
+   "target": "Robinhood current SwapLogic (primary)",
+   "chain": "Robinhood 4663",
+   "address": "0x327E6a9C4dcFD787a4238F3D605555bfF54C36a2 / Router 0xF9F3E372fC38260034a5811b41F831f1e052Afb4",
+   "tvl_or_liquidity": "8 spam tokens; $0.0535 deep marks / $0.0792 max-pool; logic ETH 0",
+   "estimated_extractable_usd": 0.0,
+   "status": "live fork PASS but dust; on-chain net $0.015 deep / $0.041 max; all-in -$0.021 deep (max +$0.0049); NO-GO",
+   "evidence": "evidence/live_state_raw.json; evidence/dexscreener_prices_raw.json; evidence/fork_poc_robinhood_fresh.log; evidence/economics.json"
+  },
+  {
+   "target": "HyperEVM current SwapLogic",
+   "chain": "HyperEVM 999",
+   "address": "0x42a21323b8B98B4f1cdb35eA09a7AD01677b046c / Router 0x463E176246c4fF727153a8b98381531df1B66b80",
+   "tvl_or_liquidity": "1 LILLY (1,000,000 raw) = $0.000417; gas 138,558 @120,000,000 wei = $0.001085",
+   "estimated_extractable_usd": -0.000667,
+   "status": "live, gas-negative; NO-GO",
+   "evidence": "evidence/siblings_chains_raw.json"
+  },
+  {
+   "target": "Soneium legacy logic + legacy2 Router dust",
+   "chain": "Soneium 1868",
+   "address": "0xB3f8F67230CbAcD5Adf297BE3F1884A845c9c3C0 / 0xf4087AFfE358c1f267Cca84293abB89C4BD10712",
+   "tvl_or_liquidity": "13,559 RSNC (transfer reverts Non-transferable, $0) + 379,335,133,903 wei ETH (~$0.00058 < gas)",
+   "estimated_extractable_usd": 0,
+   "status": "non-transferable / dust below gas; NO-GO",
+   "evidence": "evidence/siblings_chains_raw.json"
+  },
+  {
+   "target": "Elysium SwapLogic/Router",
+   "chain": "Elysium 99901",
+   "address": "0x315944ed4832a8d04ffa782e5f3ccf590aa583ee / 0xbffaa77f43b477850e76fd4c5ae59f9e14264e72",
+   "tvl_or_liquidity": "ETH 0; dossier reports 2 spam tokens transfer-reverts",
+   "estimated_extractable_usd": 0,
+   "status": "no native value; token enumeration UNVERIFIED; NO-GO",
+   "evidence": "evidence/siblings_chains_raw.json; evidence/unverified.md"
+  },
+  {
+   "target": "Monad / RISE Routers+Logics",
+   "chain": "Monad 143 / RISE 4153",
+   "address": "0x852a...e34e/0xbea1...d930; 0x36af...75d0/0xf8a7...b49",
+   "tvl_or_liquidity": "0 ETH each",
+   "estimated_extractable_usd": 0,
+   "status": "zero native balances at live blocks; NO-GO",
+   "evidence": "evidence/siblings_chains_raw.json"
+  }
+ ],
+ "blockers": [
+  "Profit below $5 floor decisively: fresh live gross $0.053455 at deepest DexScreener pools (optimistic max-pool upper bound $0.079249); sweep gas 440,474 @20,090,000 wei = $0.013633; 4 sells ~800k gas = $0.024761; on-chain net $0.015025 deep / $0.040819 max before bridge.",
+  "All-in from Ethereum treasury negative at deep marks: Across 0.00033 ETH in -> 0.000325393 ETH (fee 0.000004607 ETH) + L1 gas 0.000010733 ETH; 0.000338 ETH out -> 0.000330022 ETH (fee 0.000007978 ETH); spent $0.5249, returned ~$0.5041, net -$0.0209 (max optimistic $0.0049).",
+  "Token exit unverified/high risk: 3 of 8 tokens have no DEX pair (value $0); priced tokens are thin spam impersonators ($8.62/$5.68/$6.2 alt pools; $376k/$1.19M/$1.33M deep pools) and may be honeypots/unsellable; if unsellable realizable value is $0.",
+  "No loop/time-accrual: 8 residual balances unchanged from dossier pin 147908327 (Dec 27) to 149511764 (Dec 30); 13 post-pin incoming stock-token flows all have current balance 0; no observed stream or rate to reach $5.",
+  "Sibling chains non-viable: HyperEVM 1 LILLY $0.000417 vs gas $0.001085 (net -$0.000667); Soneium RSNC transfer reverts Non-transferable and legacy2 ETH dust 379,335,133,903 wei < gas; Elysium/Monad/RISE zero native ETH."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: Router/Logic codehash changes, owner rescue, or logic already swept",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight checks chain 4663, router hash 0x7e1355...0337, logic hash 0xd03efe...b416, exact residual sum 6030055000000000000000000; abort on change"
+  },
+  {
+   "risk": "Smart contract: swap program reverts or returns 0 if already swept",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh fork PASS at 149494166 and latest package test PASS; atomic call; loss capped at gas ~$0.014"
+  },
+  {
+   "risk": "Market/token: spam tokens are honeypots/fee-on-transfer/unsellable; thin pools",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Treat unsold spam marks as $0; gross upper bound $0.079 already << $5; NO-GO; do not broadcast"
+  },
+  {
+   "risk": "Market: exit price impact/slippage on tiny pools even if sellable",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Amounts tiny vs deep pools; some alt pools $6-$8; no reliance on mark for verdict"
+  },
+  {
+   "risk": "Execution: wrong chain/RPC/nonce/key, insufficient gas",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Chain-id 4663 preflight, sender >=0.00005 ETH, --slow, env-only key, dry-run"
+  },
+  {
+   "risk": "MEV/front-running: copycat sweeps dust first on single sequencer",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No public mempool on Orbit; direct sequencer/own node; value 0 sent; atomic tx; max loss gas"
+  },
+  {
+   "risk": "Bridge: Across quote expiry/minDeposit/fill failure; canonical 7-day withdrawal",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live quotes recorded; fallback canonical bridge/hold on Robinhood/CEX; exposure ~$0.50"
+  },
+  {
+   "risk": "Regulatory/legal: spam token characterization/sanctions/CEX",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Read-only analysis + NO-GO; no CEX needed; permitted jurisdiction; tax review"
+  },
+  {
+   "risk": "Counterparty/admin: Router owner can rescueTokens on Router only; logic has no owner",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Residuals are in immutable logic, not Router; codehash checked; owner 0x14F6... unchanged"
+  },
+  {
+   "risk": "Token behavior: ERC20 transfer/blacklist/revert",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork sweep proves transfer works today; sell not simulated; if sell reverts value $0"
+  },
+  {
+   "risk": "Worst-case loss: in-chain gas ~$0.014; from Ethereum treasury ~$0.53 spent with ~$0.50 ETH principal recoverable on Robinhood/after bridge minus ~$0.02 fees; no lock/borrow",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "NO-GO; do not broadcast; no value sent in exploit tx"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/src/KyoSweep.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/KyoSweepFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/block_pin_robinhood_149494166.json",
+  "evidence/block_pin_robinhood_149511764.json",
+  "evidence/bridge_quotes_robinhood.json",
+  "evidence/dexscreener_prices_raw.json",
+  "evidence/dossier_reconciliation.md",
+  "evidence/economics.json",
+  "evidence/fork_poc_robinhood_fresh.log",
+  "evidence/live_state_raw.json",
+  "evidence/post_pin_incoming_tokens.json",
+  "evidence/robinhood_incoming_transfer_scan.json",
+  "evidence/siblings_chains_raw.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

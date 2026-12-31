@@ -1,0 +1,32 @@
+{
+  "package": "EX-336-lens-protocol-nativehelper-sweep",
+  "verdict": "NO-GO",
+  "warning": "UNSIGNED TEMPLATE ONLY. No key, nonce, signature or gas fields. No tx signed/broadcast. Live sweep is 0.03 GHO (~$0.02996); net after gas ~$0.02943 on Lens Chain, far below $5; ETH<->Lens bridging costs exceed the gross. Use broadcast/run.sh --dry-run for the canonical local fork simulation.",
+  "chainId": 232,
+  "pinnedBlock": 6621689,
+  "pinnedBlockHash": "0x377ea411cea90bf9a2aacd847146eecb5f1a44db71a6d1568e32d77e7a5e0dfb",
+  "addresses": {
+    "LensNativePaymentHelper_proxy": "0x1cCf0A481e3824E271C4b89a79E00c838D4A465B",
+    "implementation": "0xf14155b9F77E2302A8a849038B94891F98909C7b",
+    "proxyAdmin": "0xaAFa8246dE0ae0e7b81125db325e9B39BED43B49",
+    "nativeGHO": "0x000000000000000000000000000000000000800A"
+  },
+  "expectedHelperBalanceWei": "30000000000000000",
+  "selector": "0xfa151123",
+  "function": "refundNative(address to)",
+  "calldataTemplate": "0xfa151123 + 24 hex zero padding bytes + 20-byte payout address (existing/accepting account on Lens Chain)",
+  "exampleCalldataToExistingPayout": "0xfa1511230000000000000000000000001111111111111111111111111111111111111111",
+  "transactions": [
+    {
+      "step": 1,
+      "to": "0x1cCf0A481e3824E271C4b89a79E00c838D4A465B",
+      "function": "refundNative(address)",
+      "selector": "0xfa151123",
+      "args": ["<YOUR_EXISTING_LENS_PAYOUT_ADDRESS>"],
+      "value": "0",
+      "expectedGasUnitsUpperBound": 194202,
+      "liveGasPriceWei": 2771200583,
+      "note": "Call from any existing EOA with >= ~0.00054 native GHO for gas. Sweeps entire helper balance (0.03 GHO at pin) to payout. If payout is a fresh uninitialized account like 0xBEEF, ZKsync native transfer reverts FailedToTransferNative (0x5a4ddf18); use an existing EOA/contract (0x1111... and 0x1234... succeed in eth_call at pin)."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "pin": {"block": 84793680, "timestamp": 1798594525, "chain_id": 146},
+  "required_asset": "HOGLP 0x784DD93F3c42DCbF88D45E6ad6D3CC20dA169a60 (or OS/HOG to mint it)",
+  "aave_v3_sonic": {
+    "pool": "0x5362dBb1e601abF3a4c14c22ffEdA64042E5eAA3",
+    "pool_code_size": 1853,
+    "reserves_list": ["0x50c42dEAcD8Fc9773493ED674b675bE577f2634b (WETH)", "0x29219dd400f2Bf60E5a23d13Be72B486D4038894 (USDC)", "0x039e2fB66102314Ce7b64Ce5Ce3E5183bc94aD38 (wS)", "0xE5DA20F15420aD15DE0fa650600aFc998bbE3955 (stS)"],
+    "getReserveTokensAddresses(OS/HOG/HOGLP)": ["0x0000000000000000000000000000000000000000", "0x0000000000000000000000000000000000000000", "0x0000000000000000000000000000000000000000"],
+    "conclusion": "OS, HOG and HOGLP are NOT listed reserves on Aave V3 Sonic; cannot flashloan required asset (fee would be 5 bps if listed). Could flash wS/USDC/WETH, but atomic callback contract cannot call harvest because harvest requires !Address.isContract(msg.sender)."
+  },
+  "balancer_v2_vault": {
+    "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "code_size": 24512,
+    "OS_balance_raw": "679803511655408157",
+    "OS_balance": 0.679803511655408157,
+    "HOG_balance": 0,
+    "HOGLP_balance": 0,
+    "conclusion": "Insufficient OS (need ~183 OS value for optimal D=5169.8 HOGLP at ~$4.64; 0.68 OS ~$0.017 < required); HOG and HOGLP zero. Cannot fund exploit."
+  },
+  "swapx_hog_os_pair": {
+    "address": "0x784DD93F3c42DCbF88D45E6ad6D3CC20dA169a60",
+    "reserves": {"OS": 1546.807637991129413538, "HOG": 424576.944856675227265791},
+    "factory": "0x05c1be79d3aC21Cc4B727eeD58C9B2fF757F5663",
+    "getFee(true)_bps": 1,
+    "flash_swap_supported": "Pair.swap(amount0Out,amount1Out,to,data) calls IPairCallee(to).hook if data nonempty; fee 1 bp on input (stable).",
+    "conclusion": "Technically flash-swappable OS/HOG, but exploit needs deposit->harvest->withdraw across txs (harvest rejects contract callers !contract), so atomic flashloan cannot hold HOGLP over harvest; also capital is dust ($4.8 << $500)."
+  },
+  "swapx_os_ws_pair": {
+    "address": "0xcfE67b6c7B65c8d038e666b3241a161888B7f2b0",
+    "reserves": {"wS": 246142.498318504062077708, "OS": 166559.339580682237247070},
+    "getFee(true)_bps": 1,
+    "conclusion": "Deep OS/wS exit/funding liquidity (~$4.2k OS + $6.1k wS); flash-swap doesn't change atomic harvest restriction."
+  },
+  "determination": "flashloan feasible = false; provider none usable; fee_usd=0. Exploit is EOA-only sequential and capital is dust (~$4.81 all-in << $500); flashloan unnecessary AND atomic impossible."
+}

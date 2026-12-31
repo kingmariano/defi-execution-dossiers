@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-336",
+  "protocol": "Lens Protocol (LensNativePaymentHelper)",
+  "chain": "Lens Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.029427,
+  "max_profit_usd": 0.029427,
+  "min_capital_usd": 0.000538,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live capped value < $5: helper balance 0.03 GHO = 30,000,000,000,000,000 wei; gross $0.029964 at GHO $0.998814; upper-bound gas 194,202 x 2.7712 gwei = 0.000538 GHO (~$0.000538); net $0.029427 (or ~$0.029739 with historical 81,329 gas) ~170x below $5.",
+    "One-shot static residual, no accrual/loop: balance constant 0.03 GHO at sampled archive blocks since <=6586860 (and at both dossier 6619141 and fresh 6621689); last internal tx block 6609872, last direct refund block 4878840; transient 9 GHO conduits return same-tx to 0.03; after one sweep balance=0 and loops=0.",
+    "ETH treasury funding/repatriation uneconomic: L1/L2 deposit + GHO acquisition + L2 withdrawal + L1 finalization exceed $0.02996 gross; net to ETH treasury <= $0; payout must be an existing/accepting Lens account (0x1111/0x1234/0xf456 succeed; fresh 0xBEEF reverts 0x5a4ddf18).",
+    "Flashloan cannot help: zero principal required; borrowing any GHO adds fee/repayment without increasing helper balance (5 bps on 0.03 GHO = 0.000015 GHO shortfall); no LP/receipt/PT/collateral loop exists.",
+    "Dossier correctly proved vulnerability but its EXTRACTABLE label is economically false at 0.03 GHO dust. What would flip: helper balance >= ~5.01 GHO sweepable at fresh pin, or a verified deterministic permissionless capture of >= $5 net transient/pooled funds, or a free/negligible-cost ETH exit (not possible at this size)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

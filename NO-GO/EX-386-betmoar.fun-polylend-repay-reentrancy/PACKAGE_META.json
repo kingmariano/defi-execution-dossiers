@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-386",
+  "protocol": "Betmoar.fun (PolyLend)",
+  "chain": "Polygon (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Zero current extractable value: every repay-enabled v2-v5 contract holds only CTF collateral resolving payout 0 (v4 1M 9912, v3/v2 5M b872 each; v5/v4 winning balances 0). Live fork reentrancy drains those losing positions but returns only own split capital (1M raw in -> 1M raw out; gain==c; net $0 before gas).",
+    "Only positive-value PolyLend-held collateral is 10M 72db = 10 WCOL (~$10) in v1 0xa08c, frozen: deployed v1 links InterestLib 0xd9145CCE52D386f254917e481eB44e9943F39138 which has code 0x and nonce 0, so repay(0,now) reverts; repay is borrower-only (borrower 0x9a90...) and no permissionless function transfers v1 collateral.",
+    "Historical $412 realized drain (v5 400M f169 + v4 12M 72db/3011) is already gone: obligations remain active but contract CTF balances are 0; no new value.",
+    "Flashloan not a blocker but no atomic profit: Aave V3 Polygon 5 bps/USDC.e aToken 1,731,266.679061, Balancer Vault 400,526.986453 USDC.e fee 0, Uniswap V3 115,270.815083 USDC.e exist, but there is no positive-value target in repay-enabled v2-v5 and v1 repay is frozen; self-loan drain of zero-value collateral returns own capital only.",
+    "What would change the verdict: any new accepted loan on v2-v5 holding winning CTF collateral with positive payoutNumerators/denominator and positive CTF balance in the pool (then permissionless self-loan + reentrant repay drains it in one tx; own split capital ~10% of victim, <= $500 budget for victims up to ~$5,000), or executable code deployed at 0xd914... (not permissionless) unfreezing v1 $10. Monitor LoanAccepted/CTF TransferSingle to PolyLend."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

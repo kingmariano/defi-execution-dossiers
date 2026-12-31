@@ -1,0 +1,11 @@
+Old PenPadStake implementation 0x5fc429110a64bc51b57ca86dce1714fd0fbec303 (Scroll)
+Decompiled claim selector 0x7a8d2fe2 (panoramix output) shows EIP-712 digest:
+  domain = keccak256(abi.encode(keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"), HASHED_NAME, HASHED_VERSION, chainid, address(this)))
+  HASHED_NAME    = 0x362eafaa410e28a0715a09616ec7c67e89839052e284967715bdb2514e38c8b8  (set by initialize into slot 351; verified via fork vm.load)
+  HASHED_VERSION = 0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6  (= keccak256("1"), slot 352)
+  TYPEHASH = 0xc7e5fb273a920cf503500e9cdcf43c86fe6957d85fa0c26b01b1d87b301f3218
+           = keccak256("UserAllocationData(address user,uint256 allocation,uint256 unlockAmount,uint256 expirationTime,bytes32 functionName,bytes32 activityName,bytes32 userDecision,address vaultAddress)")
+  structHash = keccak256(abi.encode(TYPEHASH, user, allocation, unlockAmount, expirationTime, functionName, activityName, userDecision, vaultAddress))
+  digest = keccak256(abi.encodePacked(hex"1901", domain, structHash))
+Before initialize slots 351/352 are zero (trace digest 0xdf0541... for fixed data); after initialize digest matches PoC 0xb75b670f... and fork-computed arbitrary digest 0x3138432a... executed successfully.
+Verified fork tests at Scroll block 37161384: test_fresh_uninitialized_claim, test_negative_reinit_fails, test_helper_atomic.

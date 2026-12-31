@@ -1,0 +1,145 @@
+{
+ "ex_id": "EX-135",
+ "protocol": "GroveCoin (GRVSFeeHandler)",
+ "chain": "BSC / Ethereum",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": "BSC 141291500; Ethereum 26702900",
+ "state_checked_at": "2026-12-24T21:55:00Z",
+ "min_capital_usd": 1.6357,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none required (zero principal; only gas dust ~$0.022 BSC + ~$0.082 ETH; Aave V3 5 bps and Balancer V2 0% checked, no loan needed)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 21.8879,
+ "max_profit_usd": 21.8879,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay v2 native ETH(Ethereum) 0.001 ETH -> native BNB(BSC) 0.003298884932134205 BNB (min 0.003177815855124879, impact $0.0310, ~1 s; depository 0x4cd00e387622c35bddb9b4c962c136462338bc31); fallback CEX/alternate bridge; leftover BNB returned via Relay 0.003251966 BNB -> 0.000945483411237591 ETH (~5 s, impact $0.0341) or kept as BSC gas.",
+ "bridge_route_chain_to_eth": "BSC profit: Relay v2 WBNB(BSC) 0.044907724584685158 -> native ETH(Ethereum) 0.013263916837174908 ETH (min 0.012998638500431410, fee+impact $0.118082, ~5 s); fallback PancakeSwap WBNB->USDT 20.5468 USDT then Relay USDT->ETH 0.012878091374851435 ETH (~5 s, impact $0.078184) or CEX. Ethereum profit: unwrap WETH 0.001009075774095847 -> ETH (~30k gas).",
+ "private_mempool": "Ethereum: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io as RPC_URL, submit via sudo broadcast/submit.sh with CONFIRM_BROADCAST. BSC: no canonical permissionless private mempool; use credentialed bloXroute BSC protected RPC or trusted validator/own node as RPC_URL. Single atomic GroveDrainer constructor tx bundles initialize+withdraw+burn+swap; copycat on public mempool would only cause revert/gas loss.",
+ "siblings": [
+  "BSC GRVSFeeHandler 0xc82F2128Dca5Ba8cd31580D6F4D1dEFA2bC1F07d: live vulnerable, $20.48 net (included in EX-135)",
+  "Ethereum GRVSFeeHandler 0xc272b6AE4aD34a6fd0349cA7D102EaD5c9193f51: live vulnerable, $1.47 net (included in EX-135)",
+  "BSC v1/v2 pairs holding fee-handler LP: 0x780F5Dd5F99f521a7a1eeb07764a7685bc27672f, 0xdB779F25f9F3CB53FAf077536582bFDf9ff86248, 0xE27f915A8A9cA6c31B193311AE76B8738b926D17 (all swept by same takeover)",
+  "Ethereum pairs: 0xDf8ef8a76C33B4F259bb72241A8697e307548C8b (fee LP 5,801,752,346,783); v1 pair fee LP 0",
+  "Grove chain 770077: dead/TVL 0, no working RPC/explorer; no live contract assumed",
+  "No other 12,544-byte GRVSFeeHandler contracts on BSC/ETH deployer lineage; no overlap in pocs/INDEX.csv or EX-01..EX-83"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: fee handler already initialized / ownership path disabled",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight owner()==0, exact codehash, and LP baselines enforced in broadcast/run.sh; abort on mismatch."
+  },
+  {
+   "risk": "Smart contract: GroveDrainer constructor reverts mid-path (hidden guard/reentrancy/DEX change)",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Exact source fork-tested at fresh BSC/ETH pins; atomic revert leaves zero state change; 5% min-out on GRV swap."
+  },
+  {
+   "risk": "Smart contract: fee handler upgrade/pause/implementation change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Direct implementation, no proxy; codehash frozen across dossier pin and two fresh pins; preflight hash check."
+  },
+  {
+   "risk": "Market: GRV sale price impact or pair illiquidity",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "GRV sold in WBNB/GRV pair with 4.8068 WBNB / 2.984M GRV; router quote impact ~0.5%; exact getAmountsOut and 5% min-out in constructor."
+  },
+  {
+   "risk": "Market: BNB/ETH price or Relay quote moves before/after broadcast",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Net $21.89 margin huge vs $5; re-quote at execution; Relay min outputs captured; 5% swap guard; fixed costs ~$0.18."
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/ordering",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Gas caps enforced (BSC 1 gwei, ETH 30 gwei); private RPC; dry-run; one atomic constructor tx per chain."
+  },
+  {
+   "risk": "MEV/front-run: public-mempool copycat calls initialize first",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Private RPC mandatory: Flashbots Protect/MEV Blocker on Ethereum, credentialed bloXroute/validator private BSC; atomic constructor; worst-case loss gas only."
+  },
+  {
+   "risk": "Bridge: Relay solver delay/quote expiry/minimum output; wrapped asset",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Captured min outputs; fallback WBNB->USDT->Relay or CEX; funding bounded to 0.001 ETH; leftover BNB return quote captured."
+  },
+  {
+   "risk": "Bridge: bridge contract/origin-chain halt; wrapped-asset depeg",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Canonical WBNB/WETH and native ETH; direct Relay route; no long lock (~5 s); fallback CEX/alternate bridge."
+  },
+  {
+   "risk": "Regulatory/legal: token classification, sanctions/KYC on fallback CEX",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Self-custody DEX/Relay path; no CEX required; lawful jurisdiction."
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA (0xb133...) / fee receiver / upgrade admin",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Exploit is permissionless and does not depend on admin, oracle or victim action; codehash preflight."
+  },
+  {
+   "risk": "Token behavior: GRV fee-on-transfer/rebase/blacklist; WBNB/WETH standard",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live support/pair burn and fork swaps confirm exact token movements; no exotic token behavior; approve exact canonical router only."
+  },
+  {
+   "risk": "Flashloan/liquidity: no working capital needed",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Zero principal; gas dust (~$0.022 BSC + ~$0.082 ETH); Aave V3 5 bps/Balancer V2 balances checked for completeness."
+  },
+  {
+   "risk": "Worst-case loss: BSC gas ~$0.022 + ETH gas/unwrap ~$0.086 + funding/bridge fees ~$0.063 + funding tx gas ~$0.004 + 5% slippage guard ~$0.01 = ~$0.19; if copycat front-runs, lost gas only and forgo profit; no principal or leverage at risk",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "GO only after preflight; abort if any check fails; never broadcast from public mempool; exit/repatriate promptly."
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/GroveDrainer.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_bsc.json",
+  "broadcast/unsigned_tx_eth.json",
+  "evidence/bridge_quotes_relay_fresh.json",
+  "evidence/calculations_ex135.json",
+  "evidence/code_verification.json",
+  "evidence/dead_token_and_fallback_quote.json",
+  "evidence/flashloan_probes_ex135.json",
+  "evidence/fork_test_fresh.log",
+  "evidence/live_state_ex135.json",
+  "evidence/prices_defillama_fresh.json",
+  "evidence/relay_leftover_bnb_quote.json",
+  "evidence/siblings_ex135.json",
+  "evidence/verified_source_chain1.sol",
+  "evidence/verified_source_chain56.sol",
+  "evidence/verified_source_check.json",
+  "verdict.json"
+ ]
+}

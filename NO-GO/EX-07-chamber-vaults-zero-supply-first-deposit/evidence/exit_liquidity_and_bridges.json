@@ -1,0 +1,31 @@
+{
+  "state_checked_at": "2026-12-22T00:50:00Z",
+  "profit_asset": "wstETH on Optimism",
+  "exit_route": {
+    "protocol": "Uniswap V3 wstETH/WETH fee=100 (0.01%) pool 0x04F6C85A1B00F6D9B75f91FD23835974Cc07E65c",
+    "liquidity": 21099780066777103771778,
+    "deep_enough_for_amount": true,
+    "swap_gas_est_usd": 0.00026908297959326097,
+    "then": "unwrap WETH -> ETH on Optimism",
+    "note": "2.345e-6 wstETH (~$0.00436) is far below practical swap/bridge minimums; swap gas ~$0.00022 leaves ~$0.0015 in-kind USDC/ETH on OP"
+  },
+  "eth_to_op_route": {
+    "route": "Ethereum L1 OptimismPortalProxy 0xbEb5Fc579115071764c7423A4f12eDde41f106Ed depositTransaction -> Optimism L2",
+    "asset": "ETH (gas token) + optional 1 micro-USDC acquired on OP",
+    "l1_gas_estimate": 130541,
+    "fee_usd": 0.017330396892310813,
+    "time": "~1-3 minutes (L1 inclusion + L2 execution)",
+    "minimum": "no protocol minimum, fixed L1 gas dominates",
+    "fallback": "Across/Stargate fast bridge (~seconds, relayer fee >= cents, > gross) or CEX withdrawal to OP (KYC, withdrawal fee)"
+  },
+  "op_to_eth_route": {
+    "route": "Optimism L2StandardBridge -> L1OptimismPortal proveWithdrawalTransaction after 7-day challenge period then finalizeWithdrawalTransaction",
+    "asset": "ETH/USDC/wstETH",
+    "fee_usd_estimate": 0.0331895666731349,
+    "time": "7 days challenge period + ~15-30 min L1 finalization",
+    "minimum": "no protocol minimum, fixed L1 gas dominates",
+    "fallback": "Across/Stargate fast bridge (minutes; relayer fee > gross), CEX deposit"
+  },
+  "gas_token_acquisition": "ETH on Optimism must be funded from L1 treasury (standard bridge ~$0.0173) or already held; USDC 1 micro-unit can be swapped from OP ETH or bridged (costs >> $0.000001 principal).",
+  "conclusion": "Profit asset cannot be repatriated economically; even one-way funding from ETH treasury makes net negative."
+}

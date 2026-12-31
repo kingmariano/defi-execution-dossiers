@@ -1,0 +1,29 @@
+{
+ "negative_controls": [
+  {
+   "test": "311th distribute after 310 mints",
+   "result": "reverts (nextReward 30,914.799770794 KRNO > excessReserves 5,266.461224298 KRNO)",
+   "evidence": "fork_test_fresh.log testBacklogCap max_successful_distribute_from_fresh=310; calculations.json emission_state"
+  },
+  {
+   "test": "state unchanged between dossier pin 236453139 and fresh pin 236467371",
+   "result": "identical core balances, code hashes, pair reserves, distributor rate",
+   "evidence": "raw_state_pin.json vs raw_state_fresh.json equal_state=true equal_codes=true"
+  },
+  {
+   "test": "overpay/sell beyond pool liquidity",
+   "result": "net profit bounded by pool native KLAY 33.155 KLAY hard ceiling; at 10,000 KLAY spend net drops to 3.12 KLAY; optimal ~400 KLAY net 16.7317 KLAY",
+   "evidence": "fork_optimize_wide.log; calculations.json liquidity_cap_proof"
+  },
+  {
+   "test": "other KRNO markets on KlaySwap factory",
+   "result": "tokenToPool(KRNO, WKLAY/KUSDT/KUSDC/KDAI/KETH) = 0; tokenToPool(KRNO, native 0x0)=0x193ce... only",
+   "evidence": "raw_state_fresh.json state? sibling evidence in siblings_overlap.json"
+  },
+  {
+   "test": "Staking warmup lock",
+   "result": "warmupPeriod=0 at fresh pin; immediate stake/unstake in same tx works",
+   "evidence": "raw_state_fresh.json Staking_warmupPeriod=0; fork_optimal400.log PASS"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+  "ex_id": "EX-205",
+  "protocol": "BlueBoxSpace",
+  "chain": "Bitkub",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 38168446,
+  "state_checked_at": "2026-12-24T20:30:14Z",
+  "min_capital_usd": 0.003586,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 no Aave/Balancer/Uniswap/Morpho deployment on Bitkub chain 96; native KUB cannot be flashloaned; capital $0.003586 is dust (flashloan unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.000737,
+  "max_profit_usd": 0.000737,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "KUB Bridge (bridge.kubchain.com) Ethereum->KUB/KKUB, variable fee displayed, ~5-10 min, fallback Bitkub CEX KUB withdrawal (KYC); fixed bridge/CEX/ETH gas cost > $0.0043 gross reward",
+  "bridge_route_chain_to_eth": "KUB Bridge KUB/KKUB->Ethereum, variable fee + Ethereum claim gas, ~5-10 min; fallback Bitkub CEX; uneconomic vs $0.000737 net",
+  "private_mempool": "No verified private relay/MEV-protected RPC on Bitkub chain 96; public/legacy mempool or self-hosted direct node; copycat can claim same 0.01 KUB quest first (loss capped $0.0043)",
+  "siblings": [
+    "0x3aCa000d5fBC7790bA2dbfDD9270a94186CF01Ca BlueBoxQuest v2 (0.6074 KUB): EIP-712 signature-gated; empty sig reverts; not exploitable",
+    "0x84a800F9e44E0b48b4055e45EbE42710e37e216F staking (0.2 KUB): only staker can unstake; non-staker reverts",
+    "0x173a92973701431a7A5FD10BaB641C4981642664 marketplace (0.11 KUB): paused; owner-only withdrawFees",
+    "0x53bcC6BF7b1345828777027027f94EB9a7075f99 pool (0 KUB): role-gated, no active deposits",
+    "No other chain deployment of BlueBox v1 found (47-contract deployer cluster on chain 96 only)"
+  ],
+  "blockers": [
+    "Live net is $0.000737 after 0.001 KUB fee + 243,189 gas at 30 gwei, below $5 threshold by $4.999263; gross reward pool is only 0.01 KUB = $0.00432",
+    "Cross-chain funding/repatriation via KUB Bridge/CEX costs more than the $0.0043 gross reward; net repatriated value is effectively $0",
+    "No other funded legacy v1 quest exists (second quest pool=0 winners=2; remaining contract balance is retained fee dust 0.0066667 KUB not claimable); other BlueBox contracts are signature-gated, staker-only, or paused"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/admin: owner can pause or withdraw legacy contract state before claim",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight paused()/pool check; single-transaction claim"
+    },
+    {
+      "risk": "Gas/execution: gas price above 37.0 gwei flips net negative; legacy tx failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Use --legacy at 30 gwei, gas limit 300k; fork-tested with evm_version paris"
+    },
+    {
+      "risk": "MEV/front-run: public mempool copycat calls claimQuestReward first, causing InsufficientRewardPool revert",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use direct/self-hosted RPC or skip (value $0.0043)"
+    },
+    {
+      "risk": "Market/cross-chain: KUB price drift and fixed bridge/CEX fee exceeds gross prize",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for this size; treat as dust"
+    },
+    {
+      "risk": "Bridge/counterparty: KUB Bridge delay/contract risk or Bitkub CEX KYC/jurisdiction",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Avoid cross-chain exit; no trustless alternative verified"
+    },
+    {
+      "risk": "Token/native behavior: native KUB no token contract; chain halt/validator liveness",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Direct RPC and receipt verification"
+    },
+    {
+      "risk": "Regulatory/legal: CEX cash-out KYC/jurisdiction",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "None needed at sub-cent size; skip cash-out"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Claim.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/dryrun_broadcast.log",
+    "evidence/duplicate_overlap_check.txt",
+    "evidence/fork_run.log",
+    "evidence/live_state_rpc.json",
+    "evidence/market_providers_routes_raw.json",
+    "verdict.json"
+  ]
+}

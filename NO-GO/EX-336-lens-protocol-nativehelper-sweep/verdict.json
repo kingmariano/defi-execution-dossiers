@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-336",
+  "protocol": "Lens Protocol (LensNativePaymentHelper)",
+  "chain": "Lens Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 6621689,
+  "state_checked_at": "2026-12-30T03:04:05Z",
+  "min_capital_usd": 0.000538,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none required (zero principal; gas only 0.000538 GHO (~$0.000538)). Any native GHO flashloan adds repayment+fee and cannot increase the helper's 0.03 GHO balance; at 5 bps a 0.03 GHO borrow costs 0.000015 GHO > added capacity. No lender relied on; result independent of lender availability.",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.029427,
+  "max_profit_usd": 0.029427,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Lens: acquire GHO on Ethereum DEX, wrap to LGHO 0x1ff1dC3Cb9eeDbC6Eb2d99C03b30A05cA625fB5a, deposit via ZKsync Shared Bridge L1AssetRouter 0x8829AD80E425C646DAB305381ff105169FeECe56 / L1NativeTokenVault 0xbeD1EB542f9a5A6419Ff3deb921A372681111f6 -> Lens native GHO (0x800A, chainId 232); fallback official Lens Bridge lens.xyz/bridge or Across/Gas.zip UI. Multiple L1/L2 txs + GHO acquisition slippage exceed $0.02996 gross; live bridge quote UNVERIFIED (Across chain list at read omitted 232).",
+  "bridge_route_chain_to_eth": "Lens->Ethereum: withdraw native GHO via Lens L2 shared bridge 0x0000000000000000000000000000000000010003 (legacy 0x8116A750e2091B2ba0D94223e7b20a6A65A279f4) -> L1AssetRouter 0x8829AD80E425C646DAB305381ff105169FeECe56 -> LGHO 0x1ff1dC3Cb9eeDbC6Eb2d99C03b30A05cA625fB5a -> unwrap/swap GHO->ETH; requires L2 burn + L1 finalize tx and hours of ZK finality. Costs exceed $0.02996 gross; net to ETH treasury $0; fast-bridge quote UNVERIFIED.",
+  "private_mempool": "Lens Chain (ZK Stack) has no known public Flashbots Protect/MEV Blocker relay; use own/operator RPC (PRIVATE_RPC_URL) or direct sequencer. Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_NET_0_03_USD PRIVATE_KEY=<env> PRIVATE_RPC_URL=<own-lens-rpc-env> ./run.sh --broadcast (env names only). Public mempool copycat can sweep the same public 0.03 GHO first; single atomic tx bounds loss to ~0.000538 GHO gas.",
+  "siblings": [
+    "LensNativePaymentHelper single proxy 0x1cCf0A481e3824E271C4b89a79E00c838D4A465B on Lens Chain (impl 0xf14155b9F77E2302A8a849038B94891F98909C7b); no sibling helper deployment found; admin/treasury EOA 0xaAFa8246dE0ae0e7b81125db325e9B39BED43B49 holds privileged funds only",
+    "Polygon Lens v2 core (LensHub 0xdb46d1dc155634fbc732f92e853b10b288ad5a1d etc.): dossier recon reports PermissionlessCreator 89,312 MATIC owner-only, Treasury Safe 3/6, v3 TokenDistributor 198 wei owner/signer-gated; no unprivileged path (not re-audited fresh, UNVERIFIED)",
+    "Helper transient balances during third-party payment txs (e.g., 9 GHO at block 6596382) are intra-tx conduit flows and return to 0.03 GHO; not standalone permissionless value",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-336 for Lens Protocol/LensNativePaymentHelper; no EX-01..EX-223 report overlaps this target"
+  ],
+  "blockers": [
+    "Live capped value < $5: helper balance 0.03 GHO = 30,000,000,000,000,000 wei; gross $0.029964 at GHO $0.998814; upper-bound gas 194,202 x 2.7712 gwei = 0.000538 GHO (~$0.000538); net $0.029427 (or ~$0.029739 with historical 81,329 gas) ~170x below $5.",
+    "One-shot static residual, no accrual/loop: balance constant 0.03 GHO at sampled archive blocks since <=6586860 (and at both dossier 6619141 and fresh 6621689); last internal tx block 6609872, last direct refund block 4878840; transient 9 GHO conduits return same-tx to 0.03; after one sweep balance=0 and loops=0.",
+    "ETH treasury funding/repatriation uneconomic: L1/L2 deposit + GHO acquisition + L2 withdrawal + L1 finalization exceed $0.02996 gross; net to ETH treasury <= $0; payout must be an existing/accepting Lens account (0x1111/0x1234/0xf456 succeed; fresh 0xBEEF reverts 0x5a4ddf18).",
+    "Flashloan cannot help: zero principal required; borrowing any GHO adds fee/repayment without increasing helper balance (5 bps on 0.03 GHO = 0.000015 GHO shortfall); no LP/receipt/PT/collateral loop exists.",
+    "Dossier correctly proved vulnerability but its EXTRACTABLE label is economically false at 0.03 GHO dust. What would flip: helper balance >= ~5.01 GHO sweepable at fresh pin, or a verified deterministic permissionless capture of >= $5 net transient/pooled funds, or a free/negligible-cost ETH exit (not possible at this size)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgrade/admin adds access control or removes public refund",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight proxy codehash (0xe2ac...406d), impl slot (0xf141...9C7b), balance == 0.03 GHO; abort on change; monitor admin 0xaAFa..."
+    },
+    {
+      "risk": "Smart contract: recipient account does not exist/accept native on ZKsync, or call reverts",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use existing/accepting EOA/contract (0x1111/0x1234/0xf456 tested); eth_call preflight; abort if FailedToTransferNative 0x5a4ddf18; loss gas only"
+    },
+    {
+      "risk": "Market: GHO depeg/price move reduces dust USD value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "GHO $0.998814 live; value changes by cents; no leverage/carry"
+    },
+    {
+      "risk": "Execution: RPC/sequencer failure, wrong chain, gas spike, nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain id 232 check; eth_estimateGas/gasPrice preflight; env-only keys; own/private RPC; worst loss ~$0.000538 gas"
+    },
+    {
+      "risk": "MEV/front-run: public refund/call copied by searcher before inclusion",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Own/private RPC; single atomic tx; no secret; accept dust race; worst loss gas"
+    },
+    {
+      "risk": "Bridge/cross-chain: ETH<->Lens L1/L2/finality fee and GHO acquisition slippage exceed gross",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for $0.03 gross; if testing use official Lens Bridge/ZKsync Shared Bridge with Across/Gas.zip fallback; treasury net $0"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/tax/venue restrictions on sweep",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, lawful venue; no KYC/allowlist on contract; keep records"
+    },
+    {
+      "risk": "Counterparty/admin: proxy admin EOA centralization and helper shared with protocol users",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No admin role needed for exploit; monitor impl slot/codehash; residual one-shot only"
+    },
+    {
+      "risk": "Token behavior: native GHO transfer semantics/account existence on Lens zkEVM",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Verified recipient tests at pin; use existing funded account; preflight eth_call; plain forge/revm cannot execute zkEVM so dry-run uses RPC"
+    },
+    {
+      "risk": "Worst-case loss: gas on reverted/front-run attempt or bridge fixed/min fee if trying to fund from ETH",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "On-chain worst case ~$0.000538 gas per attempt; do not bridge from ETH ($1-$2 fixed cost > gross); no principal locked"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/explorer_balance.json",
+    "evidence/explorer_internal_desc_p1.json",
+    "evidence/explorer_internal_desc_p2.json",
+    "evidence/explorer_txlist.json",
+    "evidence/explorer_txlist_internal.json",
+    "evidence/fresh_lens_state.json",
+    "evidence/helper_history_balance_timeline.json",
+    "evidence/lens_bridge_chain_config.json",
+    "evidence/price_reads.json",
+    "evidence/recipient_tests.json"
+  ]
+}

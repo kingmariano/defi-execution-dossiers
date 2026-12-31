@@ -1,0 +1,102 @@
+{
+ "ex_id": "EX-372",
+ "protocol": "Prynt",
+ "chain": "Robinhood Chain (chain id 4663)",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 149582527,
+ "state_checked_at": "2026-12-30T05:37:43Z",
+ "min_capital_usd": 0.83,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Morpho Blue Robinhood deployment 0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010 (not canonical 0xBBBB...; codehash 0x753b54fdb48c87c9c1ba1dcc3a330faac1a401a3bd23b43104b7b92409ecb424; live WETH balance 219.322258975081528416); flashLoan(WETH,4.35e18,data) fee 0; repayment 4.35 WETH via transferFrom after onMorphoFlashLoan; fork-tested at block 149582527 with Morpho WETH balance unchanged",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 10.93,
+ "max_profit_usd": 10.93,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH -> Robinhood Chain gas: Across native-ETH SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5, 0.0004 ETH -> 0.000395250889677496 ETH, fee 0.000004749110322504 ETH (~$0.0074), ~2s, minDeposit 0.000318438885209150 ETH; fallback Relay quote 0.00035 ETH -> 0.000336160199279050 ETH fee 0.00001383980072095 ETH ~1s; trustless fallback canonical Arbitrum Orbit Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth(address) ~10 min (retryable ticket manual redeem within 7d); gas token is native ETH",
+ "bridge_route_chain_to_eth": "Robinhood Chain -> ETH: Relay intents POST https://api.relay.link/quote/v2, 0.007342616761591987 ETH -> 0.007300504671387278 ETH, fee 0.000042112090204709 ETH (0.57%), ~4s, minOut 0.007154494577959533 ETH, rate 0.9942647026840635; applied to combined 0.007585315761269483 ETH -> ~0.007541811720143343 ETH. Across 4663->1 WETH route listed but returned LOW_BRIDGE_LIQUIDITY for 0.0001-0.01 ETH at capture; fallbacks: swap ETH->USDG then Across USDG->USDC listed route (quote UNVERIFIED), canonical ArbSys 0x...0064 -> Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 ~6.4-day challenge (confirmPeriodBlocks 45818) + L1 claim, or CEX",
+ "private_mempool": "Robinhood Chain is an Arbitrum Orbit L2 with a centralized sequencer: no public pending-tx mempool and no documented Flashbots Protect / MEV Blocker / bloXroute / Titan private endpoint. Submit the one-time deploy then single atomic attack tx directly via a trusted/private RPC (RPC_URL; own node or paid endpoint) after dry-run, never pre-publish signed tx; atomicity prevents intra-tx interleaving, copycat race on public curve state mitigated by immediate submission + priority fee + preflight abort",
+ "siblings": [
+  "Target VITALIK curve 0xc0c5f6D32B9841b76B63FC10d0Ea82DBf84f8225 / token 0xA8ffc8eF61c43569166C877fc6A385c0e82c38f5 (v1): E0 0.049772106571124903 ETH, pair absent, gross net 0.007342855598708992 ETH; LIVE positive, $10.93 net after all costs",
+  "v2 sibling curve 0x1417A6AC07764ba8939eBd520D93a37761E7E7E8 / token 0x558153c0F4fc186dAAd825137B9C8E95c3Dd236a: E0 0.031482 ETH, completion fee ~0.042614 ETH, net -0.011132 ETH (-$17.35); live but negative",
+  "v1 siblings 0x8ecB4AdA.../0x145247... and 0x73ffA44d.../0x9816...: E0 0.001089 ETH each, net ~-0.04183 ETH each; 6 other v1 curves E0 0.000099 ETH each, net ~-0.042832 ETH each; all live negative (evidence/calculations.json)",
+  "v2 siblings 0x72ad.../0x1bA8..., 0xc8b9.../0x7F61..., 0x4ce7.../0x9566...: E0 0 / 0.00099 / 0.00099 ETH, net negative ~-0.0429 / -0.04193 ETH; v0 Genesis 0xd341... already migrated E0=0, pair 0xad408...; 4 v0 dust curves E0=1 wei each, net ~-$0.09 after fee/gas",
+  "Prynt deployment is Robinhood Chain only per DefiLlama protocol chains ['Robinhood Chain'] and lineage; no other-chain factory/code found",
+  "Overlap: only EX-372 in 416 pocs/INDEX.csv and reports targets Prynt; an analogous graduation preseed drain on another chain is distinct contracts/chain (not duplicate)"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: curve/Migrator/FeeManager upgraded, paused, or hidden guard changes migration path",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash checks for v1 factory/curve impl/token impl/Migrator/Router/WETH/Morpho/FeeManager; fork proof at pin 149582527; atomic tx reverts on mismatch"
+  },
+  {
+   "risk": "Market: organic buyer completes/migrates VITALIK or sells change E0 before our tx, reducing/eliminating net",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight recomputes exact completion fee/net and aborts if expected net <0.005 ETH or curve closed/pair exists; execute immediately; atomic"
+  },
+  {
+   "risk": "Execution: gas spike, RPC 429/failure, nonce/ordering, deploy or attack revert",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Two-tx deploy+attack, dry-run simulation, trusted RPC, gas buffer; worst-case loss is gas ~$0.24 plus bridge fees, no principal"
+  },
+  {
+   "risk": "MEV/front-running: searcher notices public VITALIK curve state and submits the same atomic exploit first",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use trusted/private RPC direct to sequencer, competitive priority fee, no pre-publish signed tx; preflight state guards limit loss to gas if front-run; opportunity was unclaimed at pin"
+  },
+  {
+   "risk": "Bridge: Across funding or Relay repatriation unavailable, delayed, or fee changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live quotes captured; fallbacks Relay/Across USDG route/canonical bridge/CEX/hold on Robinhood; funding only 0.0004 ETH"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/AML or characterization of on-chain exploit/MEV",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless contract interaction, no KYC/allowlist in path, no mixer, small size; operator handles its own compliance"
+  },
+  {
+   "risk": "Counterparty/admin: Morpho owner/feeRecipient or token admin changes WETH flashloan behavior/availability",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Morpho WETH balance 219.32 verified live, zero fee fork-confirmed, codehash checked; no owner action required in tx"
+  },
+  {
+   "risk": "Token behavior: LaunchToken 1% post-graduation DEX tax/transfer semantics reduce dump proceeds or token becomes untradeable",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "1% tax included in fork-measured profit; supporting-fee router dump; token implementation immutable and codehash checked"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/AttackPrynt.s.sol",
+  "broadcast/src/PryntMigratorAttacker.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_unsigned.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/fork_PryntFresh.t.sol",
+  "evidence/fork_PryntFresh_block_149582527.log",
+  "evidence/live_state_block_149582527.json",
+  "verdict.json"
+ ]
+}

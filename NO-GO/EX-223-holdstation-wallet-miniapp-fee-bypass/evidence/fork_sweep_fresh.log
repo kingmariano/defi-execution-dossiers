@@ -1,0 +1,71 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 2.60s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/HoldSweep.t.sol:133:19:
+    |
+133 |         (bool ok, bytes memory ret) = ROUTER.call(abi.encodeCall(
+    |                   ^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/HoldSweep.t.sol:161:19:
+    |
+161 |         (bool ok, bytes memory ret) = ROUTER.call(abi.encodeCall(
+    |                   ^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/HoldSweep.t.sol:196:19:
+    |
+196 |         (bool ok, bytes memory ret) = ROUTER.call(abi.encodeCall(
+    |                   ^^^^^^^^^^^^^^^^
+
+
+Ran 6 tests for test/HoldSweep.t.sol:HoldSweepTest
+[PASS] test_fillQuoteEthToToken_buyWLD_deltaOnly() (gas: 338432)
+Logs:
+  pin: 39404207
+  router WLD before: 77871075336120266330
+  direct baseline WLD out: 9858073780855716822
+  router fill WLD gain: 896166946941501794
+  router WLD after: 77871075336120266330
+
+[PASS] test_fillQuoteTokenToEth_sellUSDCe_overpull() (gas: 610730)
+Logs:
+  pin: 39404207
+  router USDCe before: 24368866
+  call ok: no
+  owner ETH delta: 0
+  router USDCe after: 24368866
+
+[PASS] test_fillQuoteTokenToEth_sellWLD_overpull() (gas: 369033)
+Logs:
+  pin: 39404207
+  router WLD before: 77871075336120266330
+  call ok: no
+  owner ETH delta: 0
+  router WLD after: 77871075336120266330
+
+[PASS] test_fillQuoteTokenToToken_buyUSDCe_deltaOnly() (gas: 526975)
+Logs:
+  pin: 39404207
+  router USDCe before: 24368866
+  expected USDCe out: 1463840
+  owner USDCe gain: 1463840
+  router USDCe after: 24368866
+
+[PASS] test_fillQuoteTokenToToken_sellWLD_overpull() (gas: 427446)
+Logs:
+  pin: 39404207
+  router WLD before: 77871075336120266330
+  call ok: no
+  owner USDCe delta: 0
+  owner WLD delta: 0
+  router WLD after: 77871075336120266330
+
+[PASS] test_rawCallOwnerOnly_noDrain() (gas: 108119)
+Logs:
+  owner withdrawToken as non-owner ok: no
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 61.55ms (31.02ms CPU time)
+
+Ran 1 test suite in 62.11ms (61.55ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

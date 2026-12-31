@@ -1,0 +1,29 @@
+{
+  "chainId": 4663,
+  "network": "Robinhood Chain",
+  "note": "Unsigned templates only. Do not broadcast if preflight fails. The Foundry script builds and simulates these calls; the second tx uses the shares minted by the first tx at runtime.",
+  "transactions": [
+    {
+      "step": 1,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0x277Db43abE111744b1Fb7C2683c9244268ed24a6",
+      "valueWei": "2000000000000000",
+      "data": "0xd0e30db0",
+      "function": "deposit()",
+      "gasLimitEstimate": 220000,
+      "notes": "Payable deposit. At pin 145905275 the 0.002 ETH deposit minted 1,734,552,269,884,283 shares; use runtime value from V1.shares(sender)."
+    },
+    {
+      "step": 2,
+      "from": "<derived from PRIVATE_KEY>",
+      "to": "0x277Db43abE111744b1Fb7C2683c9244268ed24a6",
+      "valueWei": "0",
+      "data": "0x441a3e70<shares:uint256><minEthOut:uint256>",
+      "function": "withdraw(uint256,uint256)",
+      "exampleSharesAtPin": "1734552269884283",
+      "exampleCalldataAtPin": "0x441a3e7000000000000000000000000000000000000000000000000000062990ebe40b7b0000000000000000000000000000000000000000000000000000000000000000",
+      "gasLimitEstimate": 760000,
+      "notes": "Withdraw all shares minted in step 1. minEthOut=0 in example; set a nonzero MIN_ETH_OUT_WEI only if you accept the risk of a revert at that threshold."
+    }
+  ]
+}

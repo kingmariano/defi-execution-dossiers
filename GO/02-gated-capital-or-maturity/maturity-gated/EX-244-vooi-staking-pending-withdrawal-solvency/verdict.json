@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-244",
+  "protocol": "Vooi",
+  "chain": "Ethereum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26740323,
+  "state_checked_at": "2026-12-30T03:17:00Z",
+  "min_capital_usd": 305.51,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None: atomic flashloan impossible (stake locks VOOI; reward accrues over time at 20% APR; withdraw sets availableTimestamp=now+604800 and claimWithdraw requires block.timestamp>=availableTimestamp, so >=7 days). Live lender checks at pin: Aave V3 Ethereum Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 premium 5 bps, VOOI balance 0 and VOOI not a listed reserve; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 VOOI 0; Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb VOOI 0; Uniswap V3 VOOI/WETH 1% pool 0xBB74E44A\u2026 holds 5.4 VOOI with 0 liquidity; Uniswap V4 PoolManager holds 1,335,466 VOOI but flash accounting must settle same unlock/tx. Capital $305.51 own funds under $500 budget; no atomic or non-atomic VOOI lender path.",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 1,
+  "expected_profit_now_usd": 6.33,
+  "max_profit_usd": 18.01,
+  "maturity_days": 117,
+  "maturity_date": "2027-04-26T04:00:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->BSC (funding): Relay live quote 0.197 ETH ($304.87 at ETH $1547.55) -> 303.838659 USDT (~1s, loss $1.03), then KyberSwap BSC 300 USDT -> 59,822.306873 VOOI via PancakeSwap Infinity CLMM pool 0x7fd7046e\u20266541a2 (0.007% fee, poolManager 0xa0ffb9c1\u2026, vault 0x238a3588\u2026; 2.5 USDT -> 0.00548675 BNB for gas/CCIP); BSC->Ethereum VOOI via Chainlink CCIP router 0x34B03Cb9086d7D758AC55af71584F81A598759FE, BurnMintTokenPool 0x4d275a287b86E423E01cCEe66F4E3313b5F47Cf7 -> Ethereum LockReleaseTokenPool 0x8B8461F822FDb00943C2c7d42aa17e1CDd5626F1, fee 0.003493093293850948 BNB (~$1.60), ETA 20-30m, rateLimiter disabled. Fallback: Stargate/LayerZero or CEX (UNVERIFIED). Native Ethereum VOOI pools too thin (main V4 VOOI/USDT reserve $6,786 at 8.8% fee; DODO 6% fee, 31k VOOI; V3 1% pool 5.4 VOOI/0 liquidity).",
+  "bridge_route_chain_to_eth": "Ethereum->BSC (exit VOOI): Chainlink CCIP router 0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D, LockReleaseTokenPool 0x8B8461F8\u2026 -> BSC BurnMintTokenPool 0x4D275A287B86E423E01CceE66F4e3313B5F47Cf7, selector 11344663589394136015, fee 0.000344817547798543 ETH (~$0.53), ETA 20-30m, rateLimiter disabled; then KyberSwap BSC sell 63,428.034958 VOOI -> 310.422528 USDT (live quote; pool 0x7fd7046e\u2026), residual BNB ~$0.90, leftover USDT $1.34 -> ~312.66 USDT; Relay BSC->Ethereum 311.78 USDT -> 0.20094096 ETH (live quote, ~$0.81-0.97 fee, ~3s; scaled final ETH ~0.2015 = ~$311.84). Fallback: CCIP retry/explorer on delay; hold or thin Ethereum DEX if blocked; Across/Stargate/CEX USDT->ETH UNVERIFIED.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED or MEV Blocker https://rpc.mevblocker.io via PRIVATE_RPC_URL/BROADCAST_RPC_URL; ./submit.sh stake|exit|claim|bridge requires CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX244. BSC: no canonical Flashbots relay; use own/private BSC RPC or bloXroute/48Club private endpoint; CCIP message receiver is bound. Copycat analysis: stake/exit/claim are msg.sender-bound; withdrawRequests per-address and VS non-transferable (TransferNotAllowed); compound() credits caller only so top staker reward cannot be stolen; no victim approvals/custody. No public-mempool submission recommended.",
+  "siblings": [
+    "VooiStaking active proxy 0xC02aCddce5A54E47615c2B908707d79eCd188373 -> impl 0x3fd73dbf\u2026 (Ethereum, codehash 0x1d411561\u2026); B=4,105,209.21 VOOI, true surplus 4,419.51 VOOI; primary live bug, fork-tested @26,740,323.",
+    "VooiStaking legacy proxies 0xDC9DcF4D\u20266b0A1 and 0x5639aBC5\u2026B43E: totalSupply 0, VOOI 0, empty.",
+    "VooiStaking test proxies 0xEDf8e05a\u2026, 0x5e0Ea9EE\u2026, 0xa3Cc17e4\u2026: SCAM test token / 0 VOOI, no real value.",
+    "Vooi V1 Pool Linea 0xBc7f67fA9C72f9fcCf917cBCEe2a50dEb031462A: USDC.e/USDT/DAI ~$13.8k, prior campaign wave 30 negative, distinct contract.",
+    "VOOI BSC/Mantle tokens + CCIP pools 0x876c\u2026/0x4d275\u2026 and 0xd81a\u2026/0xe43f\u2026: no staking contract; owner Safe; standard CCIP.",
+    "VOOI MerkleDrop 0x909117\u2026 (claimEnd passed), VestingEscrow 0x0E9890\u2026 (50.04M VOOI), team Safes (2-of-3), CCIP LockReleasePool 0x8B8461\u2026 (157.78M VOOI): beneficiary/owner-gated, no unprivileged path.",
+    "Duplicate check: pocs/INDEX.csv 416 rows and EX-01..EX-223 reports contain only EX-244 for VooiStaking; no overlapping report/GO."
+  ],
+  "blockers": [
+    "Maturity-gated: reward accrues linearly at 20% APR; withdraw sets 7-day cooldown (604800s); no shortcut (VS non-transferable, cancelWithdraw only removes request). Earliest net >=$5 at T=101.57d accrual +7d cooldown = 2027-04-17T17:46Z if entered 2026-12-30T04:00Z; recommended plan T=110d+7d matures 2027-04-26T04:00Z with net $6.33.",
+    "Market/price risk: VOOI acquired/exited via BSC pool (~$25k virtual depth); 117-day VOOI price move >~2% erases expected $6.33; exit quote losing further or pool change lowers net; max solvent-capped $18.01 (S=100, T~401d) bounded by true surplus 4,419.51 VOOI.",
+    "Counterparty/admin: owner EOA 0xa33b4737\u2026 (EIP-7702 delegator) and ProxyAdmin 0xaa853b84\u2026 can pause, upgrade, change APR/rewardBuffer/cooldown (MAX 90d); recoverERC20 blocks VOOI principal sweep but pause can lock exit/claim indefinitely.",
+    "Dossier error corrected: 'existing top staker immediate $58.21' path is not accessible (compound/exit credit msg.sender only); fresh attacker must stake own VOOI for 110d; 1M VOOI ($5k) dossier path exceeds $500 budget and pool liquidity.",
+    "Cross-chain externalities: CCIP end-to-end delivery and Relay fulfillment not broadcast-tested; BSC Kyber exact fill not fork-executed (live API quotes only), quotes snapshot 2026-12-30T03:10Z."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgrade/owner pause/APR or cooldown change (owner EOA + ProxyAdmin)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight verifies impl slot/codehash, owner, stakingToken, APR=2000, rewardBuffer=0, cooldown=604800, paused=false; monitor before stages; recoverERC20 blocks VOOI sweep; exit/claim promptly at maturity"
+    },
+    {
+      "risk": "Market: VOOI price drop/depeg or BSC pool liquidity/slippage over 117 days",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Small $305 capital; live exit quote before entry; conservative current-state sell quote; 2% adverse move erases $6.33; optional split execution"
+    },
+    {
+      "risk": "Solvency race: other stakers claim 57,953 VOOI accrued rewards from 4,419 VOOI true surplus",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Our reward 3,606 VOOI fits true surplus leaving 814; claim promptly at maturity; our claim 63,428 vs B 4.1M requires near-total bank run to fail"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong chain/nonce, insufficient ETH for CCIP fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Chain id/impl prefight; L1 gas ~$0.11; private RPC; preflight + local fork dry-run; keep ETH reserve for 0.000345 CCIP fee"
+    },
+    {
+      "risk": "MEV/front-run/copycat: Ethereum public mempool or BSC sandwich",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Flashbots Protect/MEV Blocker on Ethereum; private/own BSC RPC; requests bound to msg.sender; VS non-transferable; tight slippage"
+    },
+    {
+      "risk": "Bridge/funding: Relay/CCIP fee change, message delay, BSC BNB availability, bridge counterparty",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live quotes/getFee, rateLimiter disabled, buy 2.5 USDT of BNB up front, retry CCIP via explorer, fallback CEX/other bridge UNVERIFIED; keep 20% fee buffer"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction, sanctions, token restrictions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody/DEX/Relay only; no CEX required; lawful jurisdiction"
+    },
+    {
+      "risk": "Counterparty/admin: VOOI token owner/CCIP pool Safe/Relay, EOA keys",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live owner/impl/slot reads; CCIP pool owner Safe does not affect user message; exit at maturity; accept tail risk of admin freeze"
+    },
+    {
+      "risk": "Token behavior: VOOI standard 18-dec ERC20; VS non-transferable; no fee-on-transfer observed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified source/codehash; exact approve/stake; expected TransferNotAllowed on VS transfers"
+    },
+    {
+      "risk": "Worst-case loss: principal $305.51 locked if pause/upgrade; VOOI -> $0 loses ~$305 plus ~$11.5 costs; normal revert loses gas only",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Only deploy up to $500 budget; preflight checks; no leverage; monitor contract; exit/claim as soon as eligible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/BridgeVooiToBsc.s.sol",
+    "broadcast/script/BscBridgeVooiToEth.s.sol",
+    "broadcast/script/ClaimVooi.s.sol",
+    "broadcast/script/ExitVooi.s.sol",
+    "broadcast/script/StakeVooi.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/VooiFresh.t.sol",
+    "evidence/VooiStaking.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_providers.json",
+    "evidence/fork_live_test.log",
+    "evidence/live_state_eth.json",
+    "evidence/market_quotes.json",
+    "evidence/vooi_abi.json",
+    "verdict.json"
+  ]
+}

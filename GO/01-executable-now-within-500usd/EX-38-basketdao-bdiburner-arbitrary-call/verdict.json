@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-38",
+  "protocol": "BasketDAO (BDIBurner)",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682336,
+  "state_checked_at": "2026-12-22T00:25:35Z",
+  "min_capital_usd": 0.39,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary; capital is dust; contract flashloan blocked by onlyEOA)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 59.85,
+  "max_profit_usd": 59.85,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the treasury chain: no bridge required. If funding from another chain, bridge ETH via Across/Stargate or canonical rollup bridge, or CEX withdrawal to L1; gas token is ETH.",
+  "bridge_route_chain_to_eth": "Same chain (Ethereum mainnet): sell stolen BDI on Sushi BDI/WETH pair 0x8d782C... for native ETH (router unwraps WETH); no bridge required. Fallbacks: hold WETH, hold/sell BDI later, or BDI burn to basket assets.",
+  "private_mempool": "Flashbots Protect REDACTED/fast or MEV Blocker https://rpc.mevblocker.io via ./submit.sh --send; sender must be plain EOA (onlyEOA); bundle approve+burn+sell same block via Flashbots eth_sendBundle; never public mempool.",
+  "siblings": [
+    "Ethereum DelayedBurner 0x1f316C385a5249c83f48061DE45E691ACDc98F06: arbitrary routerCalldata but requires own deposit+delay; live 0.013356 BDI allowances mostly overlapping target 0xf552; incremental ~0.000002 BDI dust",
+    "Ethereum DelayedBurner 0x27ec92851e187f86db502d3398edef93d6d7a8bf: 0.9558 BDI live allowance but burnToETH(uint256 _minETHAmount) fixed internal swap, no arbitrary calldata; not vulnerable",
+    "Ethereum older DelayedBurners 0xa4af...,0x08d2...,0xd1a8...,0x5884...: fixed selector/no arbitrary calldata; live allowances dust/overlapping; not vulnerable",
+    "Ethereum BMIZapper 0x4622aFF8E521A444C9301dA0efD05f6b482221b8: 0 BMI approvals; no live drainable balance",
+    "Ethereum BMIBurner 0x01A903c12A2Dd87A5410173A29543504DF8bD14B: 0.464378 BMI live allowance; zapToBMI arbitrary call reached victim transferFrom then reverted at Curve add_liquidity; BMI illiquid (no Sushi pair, Uni V3 holds 4 wei USDC/3 wei BMI); UNVERIFIED/excluded",
+    "Ethereum SocialBDIBurner 0xfaab8f0385D758fbb91D7AB9269a808139aFfFf9: holds 127.786 BDI + 0.418 WETH; 0.062806 BDI allowances but socialBurn/recover onlyWeavers; approvedWeavers(0xBEEF)=false; gated",
+    "Ethereum SocialBMIBurner 0x13D5505fc046A0f6818146C4140F0A0dc1026853: holds 20,580.123006 USDC + 160.043 BMI; 1530.801 BMI allowances gated onlyWeavers; no public zapToBMI function (call reverts); not drainable",
+    "Ethereum SocialBMIZapper 0xD2A1C50601df0E0a37F2f915608098022d12EB92: 795.159 BMI held; 0 live BMI approvals; socialZap onlyWeavers",
+    "Ethereum SocialWeaverV1/other lineage value holders: no unprivileged path found in lineage audit",
+    "Other chains: BasketDAO Ethereum-only; no cross-chain sibling",
+    "Duplicate/overlap: no other EX targets BasketDAO/BDIBurner; EX-66/EX-41/EX-80/EX-35/EX-37 distinct protocols"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: burnToETH arbitrary call/approval behaviour differs on live state or onlyEOA rejects sender",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven 6 tests at fresh pin on deployed bytecode; run.sh checks code hash; sender must be plain EOA"
+    },
+    {
+      "risk": "Smart contract: BDIBurner admin/pause/upgrade/blacklist change",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No pause/upgrade; isBlacklisted has no setter; rescueERC20 excludes BDI; code-hash and chain-id preflight"
+    },
+    {
+      "risk": "Market: victim revokes/transfers BDI or another actor drains allowances before inclusion",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Submit promptly via same-block private bundle; preflight rechecks 5 holders; worst case gas+dust loss ~$0.39"
+    },
+    {
+      "risk": "Market: Sushi BDI/WETH liquidity or price moves; sale slippage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live pair 84.64 BDI/3.223 WETH; selling 1.08 BDI ~1.5% slip; MIN_ETH_OUT_WEI default 0.038 ETH aborts bad fills"
+    },
+    {
+      "risk": "Execution: 5 sequential EOA txs; approval/burn/sale failure; nonce/order/key/RPC failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dry-run/preflight; private RPC; bundle all 5 same block; EOA sender; retry sale if burn landed; no key in files"
+    },
+    {
+      "risk": "MEV/front-running: copycat drains same allowances from public mempool or victim revokes",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Mandatory Flashbots Protect/MEV Blocker private submission + same-block Flashbots bundle; never public mempool"
+    },
+    {
+      "risk": "Bridge: no bridge on primary route (Ethereum same chain); cross-chain funding failure if sourced elsewhere",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Same-chain ETH; fallback Across/Stargate/CEX; chain-id check"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV jurisdiction, sanctions or off-ramp KYC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody native ETH; no KYC on-chain; user responsible for legal/jurisdiction review"
+    },
+    {
+      "risk": "Counterparty: BasketDAO governance keys / BDI Root proxy; BDI NAV components illiquid",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No governance role needed; expected value uses realized Sushi ETH exit not NAV; price quote timestamped"
+    },
+    {
+      "risk": "Sibling/unverified: BMIBurner 0.464 BMI / SocialBMIBurner 1530.8 BMI allowances",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Excluded from target; BMIBurner fork continuation reverts, BMI illiquid; Social gated onlyWeavers/no public zapToBMI"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bdi_nav.json",
+    "evidence/calculations.json",
+    "evidence/deployed_code.json",
+    "evidence/dry_run.log",
+    "evidence/fork_full_and_controls.log",
+    "evidence/fork_original_poc.log",
+    "evidence/latest_recheck.json",
+    "evidence/live_rpc_reads.json",
+    "evidence/pin_block.json",
+    "evidence/price_quote.json",
+    "evidence/raw_bdi_approvals_to_bdiburner.json",
+    "evidence/sibling_bmiburner_fork_trace.log",
+    "evidence/siblings_live.json",
+    "evidence/siblings_source_checks.txt",
+    "evidence/source_bdiburner_burnToETH.txt",
+    "evidence/source_marketmaker_burnBDIToWETH.txt",
+    "verdict.json"
+  ]
+}

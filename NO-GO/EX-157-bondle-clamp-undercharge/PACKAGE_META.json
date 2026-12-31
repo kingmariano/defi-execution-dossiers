@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-157",
+  "protocol": "Bondle",
+  "chain": "Shibarium",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.03,
+  "max_profit_usd": 2.03,
+  "min_capital_usd": 86.83,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: maximum realizable net is $2.03 (< $5 GO threshold). Fresh fork gross 62.144624647 BONE, net 62.079888676 BONE after live 1.5 gwei gas (gasUsed 43,157,314); live BONE $0.033913 gives gross $2.108 before exit; WBONE/SHIB exit 658,048 SHIB = $2.100 minus ~$0.071 Ethereum exit gas = $2.029.",
+    "WBONE/USDC and WBONE/USDT pools show ~$0.20-0.23/BONE but are not realizable: root PoS predicate holds only 0.190070 USDC vs child supply 19,793.72 USDC and 0.904373 USDT vs 12,779.52 USDT; meaningful RootChainManager.exit withdrawals would exceed backing and revert; DAI pool has ~0 liquidity.",
+    "Atomic flash swap of all 11 tokens impossible: gasUsed 43,157,314 > Shibarium block gas limit 20,000,000. Feasible top-5 slice borrow fee 7.575 WBONE (0.3%) leaves ~45.3 BONE ~$1.52 gross, still <$5; capital path needs 2525 BONE ~$86.83 but nets only $2.03.",
+    "Dossier constant wrong: live formula slope is 23,226,700,000 not claimed 23,219,818,720 (no economics effect because nonzero-supply computePriceForMinting ignores slope). Dossier no claim of <$5 net; expected net corrected from ~$2.07 to $2.03 after real SHIB exit gas.",
+    "UNVERIFIED: Shibarium public RPC returned Cloudflare 1033 after captures so broadcast dry-run/optional flash callback fork test not re-run live; Foundry package compiled (Solc 0.8.24); flash math proven from pinned reserves/interface selectors."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

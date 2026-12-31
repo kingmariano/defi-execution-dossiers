@@ -1,0 +1,99 @@
+preflight: chain=42161 proxy_len=680 impl_len=22002 impl_hash=0x75aee1e9dc64a32fef027dc275f0cec0dfe81d1822ae913817750d0f26c1ab49 paused=false
+preflight: requestId=0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4 unlockedWei=10000000000000000000000 escrowSYX=10000000000000000000000000 gasPriceWei=20124000
+preflight: WARNING NO-GO economics: SYX has no observable DEX market; realizable value is $0 (net negative after gas).
+DRY-RUN: simulating on https://arb1.arbitrum.io/rpc; no transaction will be broadcast.
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 291.43ms
+Compiler run successful!
+Traces:
+  [287002] ClaimUnlockedScript::run()
+    ├─ [0] VM::envUint("PRIVATE_KEY") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] 0x77261e19FB94C645863B19578BC6E6c92264aE19
+    ├─ [0] VM::envOr("DRY_RUN", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::deal(0x77261e19FB94C645863B19578BC6E6c92264aE19, 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [7288] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::paused() [staticcall]
+    │   ├─ [2393] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::paused() [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [5569] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::getRequestId(0x25d5c669c18C13CD09ee4576E1B5D2f35fE5d2c7, 0) [staticcall]
+    │   ├─ [668] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::getRequestId(0x25d5c669c18C13CD09ee4576E1B5D2f35fE5d2c7, 0) [delegatecall]
+    │   │   └─ ← [Return] 0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4
+    │   └─ ← [Return] 0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4
+    ├─ [11750] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::unlockRequests(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [staticcall]
+    │   ├─ [6846] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::unlockRequests(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000 [1e22], 0, 1695435176 [1.695e9]
+    │   └─ ← [Return] 10000000000000000000000 [1e22], 0, 1695435176 [1.695e9]
+    ├─ [7247] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::lockPeriod() [staticcall]
+    │   ├─ [2352] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::lockPeriod() [delegatecall]
+    │   │   └─ ← [Return] 15552000 [1.555e7]
+    │   └─ ← [Return] 15552000 [1.555e7]
+    ├─ [19676] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::unlocked(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [staticcall]
+    │   ├─ [14778] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::unlocked(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000 [1e22]
+    │   └─ ← [Return] 10000000000000000000000 [1e22]
+    ├─ [7525] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [staticcall]
+    │   ├─ [2627] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    ├─ [7222] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::totalSupply() [staticcall]
+    │   ├─ [2327] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::totalSupply() [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    ├─ emit log_named_address(key: "sender", val: 0x77261e19FB94C645863B19578BC6E6c92264aE19)
+    ├─ emit log_named_address(key: "escrowedSYX", val: 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888)
+    ├─ emit log_named_address(key: "SYX", val: 0x18Fa738852eDa3FE309459c97782c44aFa5C199b)
+    ├─ emit log_named_uint(key: "claimable_syx_wei", val: 10000000000000000000000 [1e22])
+    ├─ [7222] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::totalSupply() [staticcall]
+    │   ├─ [2327] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::totalSupply() [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    ├─ emit log_named_uint(key: "syx_total_supply_wei", val: 10000000000000000000000000 [1e25])
+    ├─ [0] VM::prank(0x77261e19FB94C645863B19578BC6E6c92264aE19)
+    │   └─ ← [Return]
+    ├─ [115742] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::claimUnlocked([0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4])
+    │   ├─ [88982] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::claimUnlocked([0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4]) [delegatecall]
+    │   │   ├─ [7525] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [staticcall]
+    │   │   │   ├─ [2627] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [delegatecall]
+    │   │   │   │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    │   │   │   └─ ← [Return] 10000000000000000000000000 [1e25]
+    │   │   ├─ [30378] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::transfer(0x77261e19FB94C645863B19578BC6E6c92264aE19, 10000000000000000000000 [1e22])
+    │   │   │   ├─ [29977] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::transfer(0x77261e19FB94C645863B19578BC6E6c92264aE19, 10000000000000000000000 [1e22]) [delegatecall]
+    │   │   │   │   ├─ emit Transfer(from: 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888, to: 0x77261e19FB94C645863B19578BC6E6c92264aE19, amount: 10000000000000000000000 [1e22])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit Unlocked(param0: 0x77261e19FB94C645863B19578BC6E6c92264aE19, param1: 0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4, param2: 10000000000000000000000 [1e22])
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [7525] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::balanceOf(0x77261e19FB94C645863B19578BC6E6c92264aE19) [staticcall]
+    │   ├─ [2627] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::balanceOf(0x77261e19FB94C645863B19578BC6E6c92264aE19) [delegatecall]
+    │   │   └─ ← [Return] 10000000000000000000000 [1e22]
+    │   └─ ← [Return] 10000000000000000000000 [1e22]
+    ├─ emit log_named_uint(key: "sender_syx_after_wei", val: 10000000000000000000000 [1e22])
+    ├─ [7525] 0x18Fa738852eDa3FE309459c97782c44aFa5C199b::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [staticcall]
+    │   ├─ [2627] 0x6ADfDa982910f9396a40524b2e18a4ca13158e91::balanceOf(0xd4b3e086ad2132aCFd51b692ee3c58DA84218888) [delegatecall]
+    │   │   └─ ← [Return] 9990000000000000000000000 [9.99e24]
+    │   └─ ← [Return] 9990000000000000000000000 [9.99e24]
+    ├─ emit log_named_uint(key: "escrow_syx_after_wei", val: 9990000000000000000000000 [9.99e24])
+    ├─ [19676] 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888::unlocked(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [staticcall]
+    │   ├─ [14778] 0x2f3a10b141b0a036Ff5c93220a46Be0B7cDa887F::unlocked(0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ emit log_named_uint(key: "unlocked_after_wei", val: 0)
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  sender: 0x77261e19FB94C645863B19578BC6E6c92264aE19
+  escrowedSYX: 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888
+  SYX: 0x18Fa738852eDa3FE309459c97782c44aFa5C199b
+  claimable_syx_wei: 10000000000000000000000
+  syx_total_supply_wei: 10000000000000000000000000
+  sender_syx_after_wei: 10000000000000000000000
+  escrow_syx_after_wei: 9990000000000000000000000
+  unlocked_after_wei: 0

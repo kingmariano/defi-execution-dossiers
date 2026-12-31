@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-207",
+  "protocol": "1delta (CallForwarder legacy/current)",
+  "chain": "Taiko Alethia (167000) / Mantle (5000)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.756512,
+  "max_profit_usd": 1.411051,
+  "min_capital_usd": 0.21,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisively: fresh gross $0.970008 conservative ($1.624546 at DefiLlama M-BTC mark; $0.452708 excluding M-BTC), on-chain net after gas $0.936512 conservative ($1.591051 at mark), all-in from ETH treasury ~$0.756512 conservative (~$1.411051 at mark) after ~$0.18 canonical bridge cost vs $5 GO floor",
+    "One-shot fixed dust: all eight forwarder balances become zero after sweep; no loop, no repeatable flow, max extractable capped by balances",
+    "M-BTC exit is thin/stale: iZiSwap pool 0x79a9ea667437e457d3b1deee2bce272a3263f910 reserve ~$827.89, $0 24h volume, pool price $29185 vs DefiLlama mark $66113; even at full mark total gross <$5",
+    "Bridge/exit fixed costs dominate: Mantle canonical withdrawal locks ~7 days; fast bridge unquoted and would exceed gross; net realizable from ETH treasury ~$0.76",
+    "No flashloan needed (zero principal required, gas only $0.033495); capital is dust/under budget but profit fails threshold"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

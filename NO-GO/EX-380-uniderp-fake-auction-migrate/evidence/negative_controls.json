@@ -1,0 +1,29 @@
+{
+  "fork_test_controls": [
+    {
+      "control": "zero-value launch",
+      "result": "PASS: creation with msg.value=0 fails; launcher balance unchanged (see fuzz/test/UniDerpExploit.t.sol test_attacker_zero_value_launch_cannot_succeed)"
+    },
+    {
+      "control": "current-state attack at block 67856398 with exact deployFee 690,000,000,000,000 wei",
+      "result": "PASS (negative control): launcher pre 901,111,808 wei; gross attacker proceeds 883,089,571 wei; net before gas -689,116,910,429 wei; expected net now -$1.0958 (on-chain) / -$1.2458 (incl. $0.15 funding reserve)"
+    },
+    {
+      "control": "synthetic launcher balances 0.004 ETH and 0.01 ETH at current fork",
+      "result": "gross proceeds exactly floor(0.98*preBalance): 0.00392 ETH and 0.0098 ETH; proves slope and break-even formula"
+    },
+    {
+      "control": "patched recipient + ExploitFactory",
+      "result": "PASS: patching last 20 bytes of historical creation bytecode to 0x...bEEF and deploying via factory still sends 187,983,600,000,000,000 wei gross to patched recipient and leaves launcher 901,111,808 wei"
+    },
+    {
+      "control": "historical replay at block 64457529",
+      "result": "PASS: launcher 191,820,000,000,000,000 -> 901,111,808 wei; gross 187,983,600,000,000,000 wei; net of 690,000,000,000,000 deployFee 187,293,600,000,000,000 wei"
+    }
+  ],
+  "evidence_files": [
+    "UniDerpFork.t.sol",
+    "fork_test_output.log",
+    "patched_recipient_test.log"
+  ]
+}

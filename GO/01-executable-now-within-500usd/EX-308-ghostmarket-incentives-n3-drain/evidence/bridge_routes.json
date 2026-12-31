@@ -1,0 +1,45 @@
+{
+  "fetched_at": "2026-12-30T02:00:00Z",
+  "treasury_chain": "Ethereum mainnet",
+  "target_chain": "Neo N3",
+  "eth_to_n3": {
+    "primary": {
+      "route": "Ethereum ETH (or USDT) -> Binance deposit (free, 5-confirmation credit) -> spot buy GAS/USDT (min notional 5 USDT, lot 0.1 GAS, taker 0.10%) -> withdraw GAS on NEO3 network to N3 address (fee 0.05 GAS, minimum 0.1 GAS, 5 confirmations)",
+      "live_inputs": {
+        "gas_usdt_ticker": 0.839,
+        "gas_usdt_ask": 0.84,
+        "gas_usdt_min_notional_usdt": 5.0,
+        "gas_usdt_lot_size_gas": 0.1,
+        "eth_usdt_ticker": 1541.19,
+        "ethereum_gas_price_wei": 48450810,
+        "l1_transfer_gas_usd_approx": 0.015
+      },
+      "fee": "0.05 GAS withdrawal (~$0.0419) + ~0.10% spot taker (~$0.005 on $5) + ~$0.015 L1 deposit gas",
+      "time": "Ethereum deposit ~2-5 min + withdrawal ~1-5 min; total ~5-15 min",
+      "minimum": "0.10 GAS withdrawal minimum; 5 USDT minimum GAS/USDT order",
+      "failure_modes": "Binance KYC/withdrawal suspension, NEO3 network maintenance, wrong memo/address; residual GAS can be sold back at exit",
+      "fallbacks": "OKX GAS-N3 withdrawal (public tracker: fee 0.071 GAS, minimum 2 GAS); HTX (fee/min 0.1 GAS); native Neo X bridge N3<->Neo X (xbridge.neo.org, GAS bridge fee ~0.01-0.03 GAS per Bane Labs 2026 notice) after acquiring GAS on Neo X via Chainlink CCIP (USDC.e/WETH); live CCIP quote UNVERIFIED"
+    }
+  },
+  "n3_to_eth": {
+    "primary": {
+      "route": "Bonus GM -> Flamingo Router GM->FLM (pair 0xf23221a92c29beffbea6e46c681c8380d9794579) -> FLM->GAS (pair 0x171d791c0301c332cfe95c6371ee32965e34b606) -> send GAS to Binance NEO3 deposit (free) -> sell GAS/USDT at bid -> withdraw USDT to Ethereum ERC20 (fee 0.60 USDT, min 5 USDT) -> Uniswap V3 USDT->ETH (0.05% fee + ~$0.02 L1 gas)",
+      "live_inputs": {
+        "gas_out_from_drain": 8.70063627,
+        "binance_bid": 0.837,
+        "binance_bid_depth_gas": 1250.1,
+        "usdt_erc20_withdraw_fee_usdt": 0.60,
+        "usdt_erc20_min_withdraw_usdt": 5.0,
+        "ethereum_gas_price_wei": 48450810,
+        "eth_usdt_ticker": 1541.19
+      },
+      "fee": "Flamingo 0.30% swap fee on each leg (plus 0.05% protocol fee taken from pool input; output formula is 0.3% per pair source); CEX taker 0.10%; USDT ERC20 withdrawal 0.60 USDT; Uniswap V3 0.05% + ~$0.02 L1 gas",
+      "time": "N3 swaps ~15-45s; Binance deposit credit ~1-5 min; USDT withdrawal to Ethereum ~2-10 min; Uniswap swap ~15s; total ~10-30 min",
+      "minimum": "USDT ERC20 withdrawal min 5 USDT; drain yield >5 USDT gross ($7.28 at bid)",
+      "failure_modes": "CEX KYC/withdrawal freeze, ERC20 USDT pause/fee change, L1 gas spike, Flamingo liquidity/price move; fallback Arbitrum USDT withdrawal (fee ~0.30 USDT, min 3) + swap + bridge to Ethereum; OKX; non-custodial N3->Neo X native bridge + Chainlink CCIP (UNVERIFIED live quote)",
+      "fallbacks": "Arbitrum One USDT withdrawal (~0.30 USDT fee, min 3) then swap USDT->ETH on Arbitrum and bridge ETH to Ethereum via Across; OKX GAS-N3 deposit; Poly Network/bridge or Neo X CCIP to Ethereum (live quote UNVERIFIED); worst case hold GAS on N3"
+    },
+    "net_repatriated_usd": 6.52,
+    "calculations": "evidence/calculations.json"
+  }
+}

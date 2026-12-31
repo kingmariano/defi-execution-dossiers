@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-421",
+  "protocol": "Empyrean DAO",
+  "chain": "Aurora",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.02774,
+  "max_profit_usd": 0.06996,
+  "min_capital_usd": 0.04222,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard cap below $5: max extractable gross = 69,974 raw USDC.e = $0.069960 at live USDC $0.999794 (deployer balance 69,978 raw minus 4 raw swap input; exact-out 49,979,921 raw EMPYR -> payout floor 69,978 raw; fresh fork test_fresh_exploit_max PASS at pin 231435955). This is 71x below $5 even with zero gas/bridge/exit cost.",
+    "On-Aurora net after fresh gas is only $0.027744: 373,834 gas (289,834 internal + 4x21,000 intrinsic) at live Aurora gas 70,000,000 wei = 0.00002616838 ETH x $1,613.21 = $0.042215; break-even 0.1160 gwei or ETH $2,673.44; margin is thin and gas/ETH sensitive.",
+    "All-in from ETH treasury is negative: Rainbow Bridge has no protocol fee but live Ethereum L1 gas 0.628 gwei makes a 100k-gas deposit call $0.1014 > $0.06996 gross, plus 2-tx withdrawal finalize (12-16h) another L1 tx; illustrative 150k+150k+gas = -$0.2764; max realizable to ETH treasury = $0.",
+    "One-shot not loopable: max path drains deployer USDC 69,978 -> 0 (49,979,922 EMPYR reverts over-cap); no time-accruing/epoch/reward stream; loops=0, cumulative profit never reaches $5.",
+    "Larger protocol value unreachable: 915 USDC locked in EMPYR token has no sweep/arbitrary-call; Treasury/Staking/Multisig admin-gated; 49,979,922 EMPYR redeem reverts; only 28 direct CREATEs, no factory/cross-chain sibling.",
+    "Dossier/metadata errors: assignment JSON and pocs/INDEX.csv say chain Avalanche but actual chain is Aurora (chainId 1313161554); dossier max amount 49,979,207 raw EMPYR -> 69,977 raw / 1 raw left is off by 714 raw EMPYR: true max 49,979,921 -> 69,978 raw / 0 left (+1 raw USDC, immaterial to verdict)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

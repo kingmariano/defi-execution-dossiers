@@ -1,0 +1,164 @@
+{
+  "ex_id": "EX-307",
+  "protocol": "Foundation",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26739869,
+  "state_checked_at": "2026-12-30T04:04:27Z",
+  "min_capital_usd": 0.07,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (WETH balance 1,215.463723539264200745, fee 0 bps); Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2 (aWETH 405,054.599363901752549895 WETH, 5 bps = $0.7731 per 1 ETH); Uniswap V3 WETH/USDC 0.05% pool; only relevant if a victim listing existed; none exists now",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the target and treasury chain: no bridge. Fund EOA with native ETH for gas (measured deploy+list+buy 1,124,485 gas = 0.0000444 ETH = $0.07 at pin baseFee 39,448,459 wei and ETH $1546.10); fallback from other chains via CEX withdrawal/canonical bridges.",
+  "bridge_route_chain_to_eth": "Already Ethereum mainnet: payouts are native ETH, no swap/bridge needed. Attacker's price is recovered same tx as ETH creator payout (protocol fee 0); profit asset is victim NFT requiring external resale (unobserved).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io. Set PRIVATE_RPC_URL, PRIVATE_KEY, CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX307_NO_GO, ACTION=buy (or deploy); submit.sh runs forge script --broadcast against PRIVATE_RPC_URL. Never public mempool; copycat buying first still pays attacker royalty but takes NFT.",
+  "siblings": [
+    {
+      "target": "Foundation NFTMarket Ethereum (primary)",
+      "chain": "Ethereum",
+      "address": "Market 0xcDA72070E455bb31C7690a170224Ce43623d0B6f / MarketUtils 0xB6D575c22872621F8C99ad5384E818Be22454af3",
+      "liquidity": "market ETH 0.2385; FETH 268,524.84 ETH; no victim listing",
+      "estimated_extractable": "$0 now (victim-gated)",
+      "status": "LIVE bug at block 26739869; fork PASS; own-collection circular $0; seller delta 0",
+      "evidence": "evidence/live_state.json; evidence/fork_test_both.log"
+    },
+    {
+      "target": "Foundation NFTMarket Base sibling",
+      "chain": "Base",
+      "address": "Market 0x7b503e206dB34148aD77e00afE214034EDF9E3fF / MarketUtils 0x564a7Fa4C159713CeCFF35C366ce6766422c22Ee",
+      "liquidity": "verified live at Base block 77063040; MarketUtils 6561 B hash 0x95ae2a72...; same buggy source",
+      "estimated_extractable": "$0 now (same victim gate)",
+      "status": "LIVE sibling; same H-02 loop; requires attacker-controlled collection + victim listing",
+      "evidence": "evidence/siblings_base.json"
+    },
+    {
+      "target": "Other Foundation chains",
+      "chain": "all",
+      "address": "addresses/foundation.json",
+      "liquidity": "only Ethereum+Base discovered",
+      "estimated_extractable": "$0",
+      "status": "no other deployments",
+      "evidence": "addresses/foundation.json"
+    },
+    {
+      "target": "Duplicate/overlap scan",
+      "chain": "all",
+      "address": "pocs/INDEX.csv (416) + EX-01..EX-223",
+      "liquidity": "only EX-307 references Foundation; EX-400/401 Keys and EX-371/EX-150 unrelated",
+      "estimated_extractable": "$0",
+      "status": "no duplicate",
+      "evidence": "pocs/INDEX.csv line 308"
+    }
+  ],
+  "blockers": [
+    "Victim-action gate cannot be manufactured: exploit requires a victim who owns a token from an attacker-controlled collection to approve NFTMarket and call setBuyPrice (escrow NFT); attacker cannot force holders to list.",
+    "Existing collections cannot be hijacked: RoyaltyRegistry.overrideAllowed is permissioned to collection owner/admin/registry owner (live overrideAllowed(FNDNFT721)=false; fresh-pin fork attacker setRoyaltyLookupAddress fails); Foundation collection royalties are creator/owner controlled.",
+    "Own-collection path is circular: fork at block 26739869 confirms seller_delta=0, attacker_eth_delta=0, attacker receives NFT, but the collection/token is attacker-created with no external market; profit requires victim-owned NFT of real value from a collection whose royalties attacker controls; none exists.",
+    "No victim listing and no external buyer observed: expected profit now $0 and max realizable $0; Base sibling has identical live bug at Base block 77063040 and same victim gate."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: MarketUtils/market upgraded or bug fixed via ProxyAdmin Safe",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight code sizes/impl slot/getters; ProxyAdmin 1-of-2 Safe ownership checked; no upgrade at pin"
+    },
+    {
+      "risk": "Smart contract: malicious collection ERC-165/royalty shape or transfer revert",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh-pin fork test with MaliciousCollection + supportsInterface and full buy; preflight royalty shape"
+    },
+    {
+      "risk": "Market: victim never lists or cancels; no realizable NFT resale",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot force victim; only execute if victim listing on attacker-controlled collection exists with external resale buyer; otherwise do not execute"
+    },
+    {
+      "risk": "Market: protocol fee nonzero or price recovery changes",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified constructor protocolFee=0 and fork attacker ETH delta 0; preflight codehash/impl slot"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/order, tx revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Guarded run.sh/submit.sh; dry-run; gas cap 2M; private RPC; only gas at risk (~$0.07)"
+    },
+    {
+      "risk": "MEV/front-running: copycat buys victim listing before attacker",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Submit via Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io; atomic buy; copycat still pays attacker royalty but takes NFT"
+    },
+    {
+      "risk": "Bridge: not applicable (Ethereum mainnet native)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; ETH is gas and treasury"
+    },
+    {
+      "risk": "Regulatory/legal: NFT theft/fraud characterization, sanctions, tax",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Path requires inducing victim to list; potential civil/criminal characterization; small-size permissionless contracts; user bears legal review"
+    },
+    {
+      "risk": "Counterparty/admin: Safe/ProxyAdmin/owner upgrade, RoyaltyRegistry owner/collection admins",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No admin privilege needed; registry override permissioned; preflight impl/code/registry checks"
+    },
+    {
+      "risk": "Token behavior: ERC-721 approval/transfer semantics, malicious collection consistency",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Attacker controls collection; standard ERC-721 functions implemented and fork-tested; victim must approve market"
+    },
+    {
+      "risk": "Worst-case loss: gas only ~$0.07 with Balancer zero-fee flashloan (or ~$0.84 Aave 1 ETH fee); self-funding price P risks P if no resale buyer",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use Balancer flashloan if path ever exists; never self-fund large price; victim gate blocks now"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/FoundationH02Demo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/FoundationFresh.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_header.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_test_both.log",
+    "evidence/fork_test_h02.log",
+    "evidence/live_state.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "evidence/royalty_gate.json",
+    "evidence/siblings.json",
+    "evidence/siblings_base.json",
+    "evidence/source_verification.json",
+    "verdict.json"
+  ]
+}

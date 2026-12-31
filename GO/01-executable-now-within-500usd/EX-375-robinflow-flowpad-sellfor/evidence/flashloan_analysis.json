@@ -1,0 +1,41 @@
+{
+ "pinned_block": 149575963,
+ "chain_id": 4663,
+ "required_principal": {
+  "asset": "none",
+  "amount": "0",
+  "reason": "sellFor pulls tokens directly from each approved holder via transferFrom(holder,factory,balance) inside the atomic call; attacker supplies no token and no ETH value; only gas is needed"
+ },
+ "hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "asset_required": "none (zero-principal path)",
+   "provider_test": "No asset needs borrowing. Flashloaning victim tokens is impossible/irrelevant because the factory already has unlimited allowance from the three victims (max uint256 each) and pulls them itself; borrowing adds a fee with zero benefit. Gas-only cost ~330,000 gas * 20.09 gwei = 0.00000663 ETH = $0.0104 at pin.",
+   "verdict": "unnecessary (zero principal)"
+  },
+  "2_acquisition_only_flashloan": {
+   "verdict": "not applicable: attacker does not acquire victim tokens or any principal; factory pulls approved balances directly and sends curve ETH to arbitrary to address"
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+   "verdict": "not applicable: no LP/receipt/PT token is needed or held by the exploit"
+  },
+  "4_flashloan_plus_collateralized_loop": {
+   "verdict": "not applicable: no collateral or leverage loop; adding one only adds fees"
+  },
+  "5_cross_chain_non_atomic": {
+   "verdict": "not needed for the exploit tx itself: three sellFor calls are atomic on Robinhood Chain; only gas-token funding is cross-chain (Ethereum ETH -> Relay/canonical -> Robinhood ETH). Funding via Relay 0.0002 ETH costs $0.109 (incl. source L1 gas quote); exploit is single-block and immediate."
+  },
+  "6_final": {
+   "determination": "unnecessary (capital is zero principal; gas dust ~$0.010); exploit is atomic and permissionless",
+   "flashloan_feasible": false,
+   "flashloan_provider": "none needed (zero principal; gas-only path)",
+   "flashloan_fee_usd": 0
+  }
+ },
+ "flashloan_fee_math": "Any hypothetical flashloan of 0.007 ETH at 0.05% (Aave V3) would cost 0.0000035 ETH=$0.0055, but no ETH is needed as principal and no flashloan can be used to pay gas (gas is charged from the sender balance before/after execution and must be native ETH), so it adds cost without enabling anything.",
+ "capital_math": {
+  "required_token_principal_usd": 0.0,
+  "exploit_gas_usd": 0.01043,
+  "funding_eth_to_rh_usd": 0.10932,
+  "total_min_capital_usd": 0.4025
+ }
+}

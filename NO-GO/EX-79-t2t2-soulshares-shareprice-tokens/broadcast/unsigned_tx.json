@@ -1,0 +1,42 @@
+{
+  "package": "EX-79-T2T2-soulshares-shareprice-tokens",
+  "warning": "UNSIGNED TEMPLATE ONLY. No keys/nonces/signatures. Canonical execution is run.sh (dry-run default). Primary must be sent from an EOA (sharesCaller requires msg.sender == tx.origin); never public mempool.",
+  "chainId": 1,
+  "primary_target": "0x1250160faC87d0a238dcE5933Cde9543962c5a7b",
+  "room": "7059689498325622784",
+  "note": "4 cycles max (buy 1 then sell 1). Cycle 5 is net-negative. Each buy uses value = getBuyPriceAfterFee(room,1) = 10455000000000000 wei at live state; sell fee = 3000 (0.3% V3 tier). Example calldata for one cycle below.",
+  "transactions": [
+    {
+      "step": "cycle1_buyShares",
+      "chainId": 1,
+      "from": "<SENDER_EOA>",
+      "to": "0x1250160faC87d0a238dcE5933Cde9543962c5a7b",
+      "value": "10455000000000000",
+      "data": "0xbeebc5da00000000000000000000000000000000000000000000000061f90e31e44120000000000000000000000000000000000000000000000000000000000000000001",
+      "decoded": "buyShares(7059689498325622784,1)"
+    },
+    {
+      "step": "cycle1_sellShares",
+      "chainId": 1,
+      "from": "<SENDER_EOA>",
+      "to": "0x1250160faC87d0a238dcE5933Cde9543962c5a7b",
+      "value": "0",
+      "data": "0x1e7b36a300000000000000000000000000000000000000000000000061f90e31e441200000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000bb8",
+      "decoded": "sellShares(7059689498325622784,1,3000)"
+    },
+    {
+      "step": "cycles2_to_4",
+      "chainId": 1,
+      "from": "<SENDER_EOA>",
+      "to": "0x1250160faC87d0a238dcE5933Cde9543962c5a7b",
+      "value": "dynamic per cycle: getBuyPriceAfterFee(room,1) = 10455000000000000 wei for buy",
+      "data": "repeat cycle1_buyShares then cycle1_sellShares 3 more times (8 txs total); 5th cycle loses ~57038215963033 wei",
+      "note": "secondary optional stage uses 0x0aae bindRoomAddr/sellToken/excuteBuySingle with EOA; see README and foundry script stage=secondary"
+    }
+  ],
+  "secondary_selectors": {
+    "bindRoomAddr": "0x27e6af0e",
+    "sellToken": "0x4e40a0f8",
+    "excuteBuySingle": "0x0239cb0c"
+  }
+}

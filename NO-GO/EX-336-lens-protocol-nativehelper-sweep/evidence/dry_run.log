@@ -1,0 +1,8 @@
+EX-336 preflight (NO-GO): chain=232 block=6621795 helper=0x1cCf0A481e3824E271C4b89a79E00c838D4A465B
+  codehash=0xe2ac9a36a68378a8554c4f33cb15a04358a2a5c8fdfff0538059521137e6406d impl=0xf14155b9f77e2302a8a849038b94891f98909c7b balance=30000000000000000 wei (0.03 GHO)
+DRY-RUN RPC-native simulation only (no key, no broadcast; Lens is zkEVM so plain forge/revm cannot execute its bytecode):
+  eth_call refundNative(0x1111...) from 0xBEEF => 0x
+  eth_call refundNative(0xBEEF) (fresh/non-existing recipient) => reverts (expected FailedToTransferNative 0x5a4ddf18)
+  eth_estimateGas(from existing EOA 0xf129...) => 194202 gas
+  gas price => 2771200583 wei
+  expected payout => 0.03 GHO (~$0.029964); upper-bound gas fee => 0.000538 GHO (~$0.000538); net => ~$0.02943 < $5

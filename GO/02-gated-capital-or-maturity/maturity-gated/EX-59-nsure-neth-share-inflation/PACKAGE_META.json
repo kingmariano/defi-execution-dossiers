@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-59",
+  "protocol": "Nsure (Nsure Network) \u2014 CapitalConverter nETH / CapitalStake",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 11.9106,
+  "max_profit_usd": 64.92,
+  "min_capital_usd": 0.09358,
+  "loops": 1,
+  "maturity_days": 365.0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Time/accrual gate: immediate claim after setup = 0 NSURE; net positive only after 2.85 days, >$5 after 154.9 days (2027-05-25T22:03:14Z), 1-year maturity 2027-12-22T01:02:47Z; no permissionless way to advance block.number/reward accrual.",
+    "Remaining capacity is only 682.642290828713010419 nETH = 0.68264229% of pool; 99.317% already held by 10 external worker contracts; cannot be looped or enlarged (loops=1, one-shot fill).",
+    "NSURE has only one on-chain DEX pool (Uniswap V2 pair 0xed19..., WETH side ~$7,665); 1-yr sale is $12.00 gross/$11.91 net; max cumulative until NSURE max supply is 176,356.28 NSURE/$64.92 net over ~5.46 years; future price/pool UNVERIFIED.",
+    "Owner EOA 0x7023... (CapitalStake) and Safe 0x1995... (converter) can pause/change nsurePerBlock/capacity/operator; no changes at pin (paused=false, canDeposit=true, 1.8 NSURE/block) but 1-year horizon counterparty risk.",
+    "Copycat risk if setup submitted publicly: a searcher can copy convert(17)+deposit to fill residual capacity first; mitigated by Flashbots Protect/MEV Blocker/atomic bundle.",
+    "1-year net uses live NSURE price ($0.0003734) and V2 reserves; future NSURE value/exit liquidity UNVERIFIED."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

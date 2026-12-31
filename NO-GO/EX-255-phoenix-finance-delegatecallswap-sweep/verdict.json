@@ -1,0 +1,107 @@
+{
+  "ex_id": "EX-255",
+  "protocol": "Phoenix Finance",
+  "chain": "Wanchain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 47970077,
+  "state_checked_at": "2026-12-30T02:35:00Z",
+  "min_capital_usd": 1.733,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Unnecessary: attack capital is 1.623249 USDT (1.523249 buyHedge2 + 0.1 SHIT seed) + ~0.10 WAN gas ($0.00078), all-in from ETH $1.733 (289x below $500) and recovered atomically. WanSwap V2 USDT/WWAN pair 0x0a886Dc4d584d55E9A1FA7eB0821762296b4ec0E holds 17,120.76 USDT and could flash-swap at 0.3% (0.00487 USDT fee) but is unnecessary and lowers the sub-$5 net; canonical Aave V3/Balancer/Morpho/UniV3 addresses have 0 code on Wanchain.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.213262,
+  "max_profit_usd": 2.213262,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "WanBridge pair 10 USDT ETH->WAN: live quotaAndFee networkFee 0.000012 ETH ($0.01849), operationFee 0, minQuota 1 raw, maxQuota 187,193.708027 USDT; lock Ethereum USDT 0xdAC17F...1ec7 -> wanUSDT 0x11e77E...fBBD on Wanchain (~minutes), acquire WAN gas via WanSwap router 0xeA30...; Relay/LI.FI/Across do not support chain 888; fallback CEX Binance/OKX WAN/USDT (KYC).",
+  "bridge_route_chain_to_eth": "WanBridge pair 10 USDT WAN->ETH: live quotaAndFee networkFee 75 WAN (~$0.589 at $0.007805/WAN) + operationFee 0.4% min 0.20 USDT, minQuota 0.4 USDT; burn wanUSDT -> Ethereum USDT. WanBridge ceases functioning as early as 2026-12-31 (nodes stop 2027-01-09; unwrap portal to 2027-06-30), so repatriate immediately; fallback CEX WAN/USDT or unwrap portal; no Relay/LI.FI/Across route.",
+  "private_mempool": "Wanchain (chain id 888) is an EVM L1 with no documented Flashbots/MEV-protected private relay and no private mempool. Submit the single atomic deploy/approve/attack transaction directly to a dedicated/validator RPC or own node; copycat can only race the same 4 XRP (~$3) residual; atomic revert protects funds.",
+  "siblings": [
+    "Wanchain USDT-WAN pool 0x63a7a5f0...FF5b: WAN stakePool 116.36 WAN (~$0.91) but buyPrices/getCurrentLeverageRate revert SafeMath subtraction overflow; pool token balances 0",
+    "Wanchain USDT-WASP pool 0xa4b3c3ee...6992: stakePool balance 0; buyPrices/levRate revert",
+    "Wanchain CollateralPool 0xb41fb001...0f41: 1,932.13 USDT but separate contract with 11 selectors and no delegateCallSwap(0x2a86b16e); not extractable via this bug",
+    "BSC 142278934: 0x66be USDT-BNB works but BNB stakePool 0.0001948 BNB (~$0.086); 0x186f BUSD-AXS works but AXS stakePool 0; 0xc4be/0x0b43/0x7a7d buyPrices revert; all other stakePools dust/empty",
+    "Polygon 99925497: 0x4636 USDC-WBTC has WBTC stakePool 312,547 raw (0.00312547 WBTC, ~$150) but buyPrices/getCurrentLeverageRate revert SafeMath overflow and buyHedge2 reverts; 0x65ba WETH stakePool 0.0000179 WETH (~$0.028); 0xfc42 AAVE stakePool 0; 0x9c53 reverts/empty",
+    "Legacy Ethereum V0.1: owner renounced, value paths revert (stranded; dossier legacy_audit.json)",
+    "EX-73 Phoenix Ergo and EX-211 BlazePhoenix are unrelated protocols; no prior report covers 0xF6A751...; no duplicate GO"
+  ],
+  "blockers": [
+    "Profit below mandatory $5 floor: fresh fork gross 3,051,861 raw USDT = $3.04883, in-chain net after gas $3.04805, all-in ETH-treasury net $2.2133 (WanBridge 0.000012 ETH in, 75 WAN ~$0.59 + 0.20 USDT min out, ETH gas, 0.3% swap); even zero-cost gross is <$5",
+    "One-shot cap: XRP stakePool holds exactly 4,000,000 raw (4 XRP); buyHedge2 borrows 3,998,000 raw; after sweep remaining 2,000 raw is dust; no loopable/time-accruing stream; reaching $5 net needs ~7.7 XRP (1.9x) in stakePool or equivalent XRP price/liquidity growth",
+    "WanBridge is the only live bridge route for chain 888 and ceases functioning as early as 2026-12-31 with 75 WAN + 0.20 USDT return fees; Relay returns UNSUPPORTED_CHAIN and LI.FI excludes 888; CEX fallback requires KYC/fixed fee",
+    "All measurable sibling residuals across Wanchain/BSC/Polygon are dust or blocked (Polygon WBTC ~$150 blocked by SafeMath overflow); unblocked siblings add ~$0.12 <$5"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (pool/proxy upgrade, guard, revert)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Pinned 3,111 B proxy codehash, impl 0x6aC13e..., version 7, state checks in preflight; atomic revert; no pause/guard on path"
+    },
+    {
+      "risk": "Market (WAN/XRP/USDT price, DEX slippage/liquidity)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "$3 size vs 17,120 USDT WanSwap pair; fork executes exact route; profit floor already failed ($2.21 < $5)"
+    },
+    {
+      "risk": "Execution (gas/RPC/nonce/approval/failed seed)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default; preflight chain/code/state; single atomic tx; Wanchain gas ~$0.0008"
+    },
+    {
+      "risk": "MEV/front-running (copycat captures same 4 XRP sweep)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic tx to dedicated/validator RPC; no private mempool exists; residual capped ~$3"
+    },
+    {
+      "risk": "Bridge (WanBridge retirement 2026-12-31, 75 WAN + 0.2 USDT fees, counterparty)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Execute and bridge out immediately; live API fees verified; fallback CEX WAN/USDT or unwrap portal to 2027-06-30; keep funding ~$1.7"
+    },
+    {
+      "risk": "Regulatory/legal (sanctions/KYC/token status)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless DeFi calls; no mixer/allowlist; comply with local law; CEX fallback requires KYC"
+    },
+    {
+      "risk": "Counterparty/admin (Phoenix owner, WanBridge nodes, WanSwap)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No admin dependency for exploit; announced WanBridge shutdown; keep exposure <$2.5 and repatriate promptly"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PhoenixWanExecute.s.sol",
+    "broadcast/src/PhoenixWanExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ForkDryRun.t.sol",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_PhoenixWanExploit.t.sol",
+    "evidence/fork_freshpin_PhoenixWanExploit.log",
+    "evidence/gas_prices_and_lenders.json",
+    "evidence/guard_dryrun.log",
+    "evidence/live_state_wanchain_pin47970077.json",
+    "evidence/overlap_check.json",
+    "evidence/prices_defillama.json",
+    "evidence/runsh_dryrun.log",
+    "verdict.json"
+  ]
+}

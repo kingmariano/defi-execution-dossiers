@@ -1,0 +1,23 @@
+{
+  "dossier_pin": 28442445,
+  "fresh_pin": 28443022,
+  "fresh_pin_timestamp_utc": "2026-12-31T00:12:35Z",
+  "checks": [
+    {"item":"runtime codehash","dossier":"0xb378d31d...6707","live":"0xb378d31d2748363354acaf9c6bd66486e89a2080d22c99749ddf35a14fb06707","match":true},
+    {"item":"code length","dossier":9726,"live":9726,"match":true},
+    {"item":"contract PLS balance","dossier":"35195.57851171875 PLS","live":"35195.57851171875 PLS","match":true},
+    {"item":"params (slots 0-6)","dossier":"1000/1800/200/1000/604800/432000/1e11","live":"1000/1800/200/1000/604800/432000/1e11","match":true},
+    {"item":"totalInvested / totalInvestorCount","dossier":"132770 PLS / 10","live":"132770 PLS / 10","match":true},
+    {"item":"owner slot16 / fee receiver slot17","dossier":"0x1Ea19... / 0x9Db7...","live":"0x1Ea19EEF3d343BdD41295Fa51cEde4afDEA91769 / 0x9Db7e2BFe12AB0aa5F967dc32c5e8896e7Dc7739","match":true},
+    {"item":"basefee","dossier_pin":"1926924204164848 wei/gas","fresh_pin":"873980472898919 wei/gas","difference":"basefee 54.7% lower; gas cost falls from ~6,874 PLS to ~3,705-7,409 PLS (1x-2x)"},
+    {"item":"PLS price","dossier_pin":"$0.000004693 (PulseScan) / $0.000005325 (DefiLlama implied)","fresh_pin":"$0.000004768 (DefiLlama) / $0.000004852 (DexScreener PulseX WPLS/USDC)","difference":"price ~7% lower than dossier DefiLlama implied; pool TVL ~$0.168 not $0.17-0.19"},
+    {"item":"profit net after gas","dossier":"$0.1165-$0.1322","live":"$0.1155 net after 2x basefee gas and 0.29% PulseX swap; $0.1335 at 1x basefee before swap","match":"same order, still ~43x below $5"},
+    {"item":"sibling 0x9A5 balance","dossier":0,"live":0,"match":true},
+    {"item":"logs since dossier pin","dossier":"n/a","live":"eth_getLogs 28442445..28443022 returns [] (no owner rug/action)","match":true}
+  ],
+  "dossier_errors": [
+    "Dossier said '29 withdrawal txs over 201 days' and intrinsic gas for '31 txs'; actual sequence is 30 withdrawals (A once + B 28 weekly + B final) + 2 invests = 32 transactions (72k more intrinsic gas than 31-tx count). Impact +~$0.00025, immaterial.",
+    "Dossier's B_total_withdrawn 43,633.771 PLS is correct; note the 10% sustainability tax is retained in contract (87.443 PLS dust at end), not transferred to any tax receiver; dossier's table shows this correctly.",
+    "Dossier calls plan2 min/max 'never used': verified by fork test that invest succeeds with 12,144.78 PLS > plan2 max field 16.935 PLS (max check indeed absent)."
+  ]
+}

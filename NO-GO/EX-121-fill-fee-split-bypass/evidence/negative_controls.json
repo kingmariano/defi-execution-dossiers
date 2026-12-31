@@ -1,0 +1,35 @@
+{
+ "fresh_slot": 485541508,
+ "controls": [
+  {
+   "name": "unpatched_creator_pro_cpi_swap",
+   "result": "PASS (negative control fails as expected)",
+   "detail": "InstructionError(2, Custom(6000)) Unauthorized; Left attacker 6QJg... Right actual creator FZwzs...; launch quote 100M model stays 100M; attacker ATA 0",
+   "evidence": "evidence/fill_fee_bypass_poc_fresh.log"
+  },
+  {
+   "name": "fresh_launch_quote_balances_all_launches",
+   "result": "all 0 raw quote units",
+   "detail": "All 7 live launches (PEEPEE, FILLTEST, TINGLE, CA, ENTRY, FILL, FAIRCOIN) exist; creator bytes [40:72] match dossier for all 7; all 7 launch quote ATAs = 0 raw balance at slot 485541508",
+   "evidence": "evidence/raw_state_fresh.json"
+  },
+  {
+   "name": "claim_fees_split_fresh",
+   "result": "PASS: 1001 raw -> platform_quote 500, creator_quote 501",
+   "detail": "confirms 50/50 split (platform_fee_bps=50, creator_fee_bps=50); fresh claim_platform_attacker fails 2012; fee vault mismatch fails 6009",
+   "evidence": "evidence/fill_claim_control_fresh.log"
+  },
+  {
+   "name": "program_elf_unchanged",
+   "result": "PASS: e677050909... matches dossier; DLMM ELF f5772ba... matches",
+   "detail": "upgrade slots unchanged 476409299 / 482848103; authority 85ceP... / JADa...",
+   "evidence": "evidence/raw_state_fresh.json"
+  },
+  {
+   "name": "modeled_profit_cap",
+   "result": "Even modeled 0.1 SOL future fees -> platform share 0.05 SOL = $3.01 < $5; requires future third-party trading on attacker launch; live fees 0",
+   "detail": "No realizable value now",
+   "evidence": "evidence/calculations.json"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "ex_id": "EX-151",
+ "protocol": "Pencils Protocol",
+ "chain": "Scroll",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 37161384,
+ "state_checked_at": "2026-12-24T22:48:00Z",
+ "min_capital_usd": 0.8,
+ "flashloan_feasible": false,
+ "flashloan_provider": "not applicable / unnecessary: zero principal, only Scroll gas (~$0.0002); no flashloan can increase fixed 662.55628 DAPP balance",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.0041,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "LiFi Layerswap 0.0005 ETH -> 0.00049709 ETH on Scroll (~11s; fees $0.004477 + L1 gas $0.0274; loss $0.0319); fallback native Scroll bridge or CEX",
+ "bridge_route_chain_to_eth": "LiFi Relay 0.0000213772 WETH -> 0.0000041212488278 ETH (~4s; fixed fees $0.0251 = 81% loss at dust); fallback native Scroll bridge withdrawal or hold WETH on Scroll",
+ "private_mempool": "Scroll has no public mempool/Flashbots relay (centralized sequencer); use own RPC/sequencer and atomic PencilsHelper initialize+claim+transfer tx; do not split initialize/claim",
+ "siblings": [
+  "Old impl V2 0x516629EC1632bd723dbB39B2C697222B612bF416: same family, 0 DAPP / 0 ETH \u2014 no value",
+  "Active PenPadStake proxy 0x8F53fA7928305Fd4f78c12BA9d9DE6B2420A2188: 0 DAPP / 0 ETH, stale TVL 327.92 accounting, stakeEnd passed \u2014 no value",
+  "VestFactoryEarlyUser 0xa92E2857730093AD8127c14247a7126ac32d97e0: 256,880.5311 DAPP; VestFactoryOther 0xfB69bC1B3Eb7bAf00f8687E4e6138F348415221E: 23,963.6748 DAPP; claim requires valid SIGNER_ROLE signature \u2014 not permissionless",
+  "15 initialized pToken vault proxies (~$44 residual per dossier; floor-rounded deposit/withdraw fuzz no profit) \u2014 not extractable",
+  "Duplicate/overlap check: no overlap with 223 pocs/INDEX.csv dossiers or prior EX-01..EX-83 reports"
+ ],
+ "blockers": [
+  "Gross exit 662.55628 DAPP -> ~0.00002138 WETH = $0.0332 at ETH $1554.12 (live iZiSwap pool TVL $51.07, 1% fee; constant-product estimate) \u2014 far below $5 threshold",
+  "Best-case net after Scroll L2+L1 fees ($0.00235) and Relay bridge out (fixed fees $0.0251; 0.0000213772 WETH -> 0.000004121 ETH = $0.0064) is $0.0041 with pre-positioned ETH; from ETH treasury including 0.0005 ETH Layerswap funding (loss $0.0319) net is -$0.0279",
+  "No larger permissionless target: other old impl/active proxy hold 0 DAPP and 0 ETH; VestFactories hold ~280k+ DAPP but require valid SIGNER_ROLE ECDSA signatures"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: initialize seized by front-runner before atomic helper execute",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Atomic helper init+claim+transfer; send via own RPC/sequencer; if seized abort (gas only)"
+  },
+  {
+   "risk": "Smart contract: digest/signature mismatch or second initialize reverts",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Digest formula verified via trace and fork at fresh pin; dry-run; revert costs gas only"
+  },
+  {
+   "risk": "Market/exit: iZiSwap concentrated fill differs from reserve estimate or liquidity thin",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live pool reserves read (TVL $51.07) cap proceeds near $0.033; even 2x estimate <$5"
+  },
+  {
+   "risk": "Execution: Scroll L2 gas and L1 data fee higher than sample",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live receipt l1Fee $0.00109/tx measured; 2-tx estimate $0.00235; small calldata helper"
+  },
+  {
+   "risk": "MEV/front-running: sequencer ordering or copycat",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No public mempool on Scroll; atomic helper; no valuable MEV; low exposure"
+  },
+  {
+   "risk": "Bridge: Layerswap/Relay fixed fees or failure exceed dust profit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Decisive NO-GO; do not execute for profit; funding capped 0.0005 ETH if reproducing"
+  },
+  {
+   "risk": "Regulatory/legal: DAPP token classification or listing restrictions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No broadcast for profit; research/repro only; permissionless on-chain path"
+  },
+  {
+   "risk": "Token behavior: DAPP transfer/pause/blacklist or pool removal",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork test confirms transfer; standard bridged ScrollStandardERC20; claim revert would cost gas only"
+  },
+  {
+   "risk": "Economics: fixed bridge/repatriation costs dwarf gross value",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "NO-GO noted; would require >100x DAPP price/market depth or near-zero bridge fee to flip"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/PencilsExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_plan.json",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/duplicate_check.json",
+  "evidence/eth_usd_chainlink_fresh.json",
+  "evidence/fork_test_atomic_helper.log",
+  "evidence/fork_test_positive_and_negative.log",
+  "evidence/fork_test_source.sol",
+  "evidence/helper_test_source.sol",
+  "evidence/live_state_scroll_dossier_pin_37112455.json",
+  "evidence/live_state_scroll_fresh.json",
+  "evidence/old_impl_digest_formula.txt",
+  "evidence/scroll_receipt_l1fee_sample.json",
+  "verdict.json"
+ ]
+}

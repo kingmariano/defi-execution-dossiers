@@ -1,0 +1,43 @@
+{
+  "chain_id": 4663,
+  "network": "Robinhood Chain",
+  "pinned_block": 143752595,
+  "note": "Unsigned transaction templates only; no keys/signatures. NO-GO: A913 is an illiquid 18-dec symbol-clone, not canonical 6-dec USDG (0x5fc536...); executing loses ~$0.47. Deploy PeepsClaimer(owner=sender) first, then substitute <CLAIMER>, <TOKEN> and <FREE_AMOUNT> (3e18 at pin).",
+  "transactions": [
+    {
+      "step": "deploy_claimer",
+      "from": "<SENDER_ADDRESS>",
+      "to": null,
+      "value": "0",
+      "decoded": "new PeepsClaimer(owner=<SENDER_ADDRESS>)",
+      "note": "compile broadcast/src/PeepsClaimer.sol; constructor arg is the broadcaster address"
+    },
+    {
+      "step": "create_token_with_referrer_claimer",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0x7aFbda8014507beF89385a61B2a81B8874FCE579",
+      "value": "250000000000000",
+      "data_selector": "0xa07ab8e4",
+      "decoded": "PeepsBondingV3Router.createToken(name,symbol,metadataHash,metadataUri,LaunchConfig(graduationCap=0,postGradCreatorShareBps=7000,antiSnipe=false),specialCodeHash=bytes32(0),referrer=<CLAIMER>,minTokensOut=0,deadline=<unix>)",
+      "note": "payable 0.00025 ETH; factory registers plans[token]=(Normal, referrer=<CLAIMER>, creator=<SENDER>)"
+    },
+    {
+      "step": "notify_fees_attribute_free_balance",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0xd72999F9feC33cDC16BcA790ED5C66026Dc81B1D",
+      "value": "0",
+      "data_selector": "0x58266a34",
+      "decoded": "PeepsProtocolFeeRouter.notifyFees(launchToken=<TOKEN>, token0=0xA913..., token1=0xA913..., amount0=<FREE_AMOUNT=3e18>, amount1=0)",
+      "note": "permissionless; attributes free A913 balance to plans[<TOKEN>] => claimable[<CLAIMER>]=0.5e18, claimable[platform]=2.5e18, reserved=3e18"
+    },
+    {
+      "step": "helper_claim_and_forward",
+      "from": "<SENDER_ADDRESS>",
+      "to": "<CLAIMER>",
+      "value": "0",
+      "data_selector": "0xa5766226",
+      "decoded": "PeepsClaimer.notifyAndClaim(launchToken=<TOKEN>, asset=0xA913..., amountCap=<FREE_AMOUNT>, minClaim=500000000000000000)",
+      "note": "the broadcast script calls this in place of a separate notifyFees + claim; helper invokes feeRouter.claim(A913) as claimable[<CLAIMER>] and forwards 0.5e18 A913 to sender. Direct claim selector is 0x1e83409a: PeepsProtocolFeeRouter.claim(0xA913...) called by <CLAIMER>."
+    }
+  ]
+}

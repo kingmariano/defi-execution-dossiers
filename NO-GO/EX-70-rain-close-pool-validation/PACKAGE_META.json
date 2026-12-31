@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-70",
+  "protocol": "Rain",
+  "chain": "Arbitrum One",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 8.18,
+  "min_capital_usd": 277.82,
+  "loops": 10,
+  "maturity_days": 0.0833,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive victim-inaction dependency: all 53/53 vulnerable non-AI pools have the pool owner as an existing voter; within the 2h DISPUTE_WINDOW any owner/voter can openDispute(), after which attacker gets 0 and loses the bond. Fork-proven: 0x729b owner dispute -> -10 USDT; big RAIN owner dispute -> -56,202.077502644738819929 RAIN (~-$93.4); live pool owner dispute -> -13 USDT (10 bond + 3 votes).",
+    "Best single target <$5: live early-close 4.458062 USDT gross; big RAIN 2,592.445 RAIN = $4.31 gross / $2.6756 net after bond DEX round-trip; 0x729b 1.192948 USDT; 0x5969 0.594 USDT. Reaching >$5 requires combining 10 pools (live + 9 ended), all assuming zero owner disputes; best-case no-dispute net ~$8.18 after gas/DEX/bridge, while any single dispute loses 10-100 USDT or $93.4 (total selected bonds at risk ~$276). At 5% per-pool dispute probability EV ~-$5; at 10% ~-$19.",
+    "Dossier bond error: claims 10 USDT bond each (~520 total); live measured bonds are 10 USDT (v1-current USDT), 20 USDT (v1-earlier 0x64c78a), 100 USDT (v2-earlier/v2-earlier2 USDT), 5,973.86 RAIN (v1-current/v2-earlier RAIN), 56,202.0775 RAIN (v2-earlier2 RAIN). All-52 parallel bond need = 3,790 USDT + 186,527.81 RAIN (~$4,100), >$500 and far above $520.",
+    "Dossier arithmetic error: says ~2,592 RAIN is ~$4.3k at implied ~$0.00165/RAIN; actual 2,592.445 RAIN x $0.0016619 = $4.31 (1000x off). Dossier also did not fork-test RAIN-base claim/bond path; we verified it works but bond is 56,202.0775 RAIN, and v1-earlier 0x64c78a pays 0 fee to resolutionProposer.",
+    "2-hour DISPUTE_WINDOW (7200 s) cannot be shortened or bypassed by unprivileged caller (tooEarly is resolver-only); claim only after endTime+7200; deliberate 95% winningPoolShare freeze (~$2.9k user principal across pools) for ~$8 best-case creates regulatory/operational/griefing risk."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

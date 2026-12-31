@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-132",
+  "protocol": "PFWA Markets",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 1.42,
+  "min_capital_usd": 0.51,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Privileged resolver gate: resolveMarket(0,1) reverts for random caller at pinned block (eth_call + fork test); only owner 0x420944b441715E34Dd672AE0Eb4526A7AD7d1EEF or relayer 0x4f77C413e6B2c6463812EFAa2033373c075cd7d9 can resolve; market has been unresolved ~112 days past expiry+grace and has no permissionless trigger or time unlock",
+    "Profit below $5 GO floor even if resolver acts NO: gross 0.000941718365738548 ETH = $1.4507 at pinned ETH $1,540.48; net after ~233k gas ($0.0071) and 1.599% Across bridge fee ($0.023) = $1.4204, shortfall $3.58",
+    "Resolution outcome NO relies on external GeckoTerminal historical data not re-queried (UNVERIFIED); if resolved YES attacker loses only gas. Live 288-market scan found no larger permissionless one-sided unresolved market; what would flip verdict is permissionless resolution plus >=$5.3 gross one-sided pool"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

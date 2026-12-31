@@ -1,0 +1,20 @@
+EX-362 LoTerra | stage=setup | mode=DRY-RUN | sender=terra1qz28vjx57ewk397gkssxdp0ldec9yy6n9s0p6g
+state height=31943176 time=2026-12-30T05:34:15.197656918Z lottery_counter=60 poll_count=22 safe_lock=false block_time_play=1648170048
+config jackpot%=30 prize_rank=[50,39,7,2,1,1] price=1000000 every=302400 holder_fee%=20
+staking total_balance=255486851970
+LOTA balance=0 micro-LOTA; staking holder balance=0
+WARN: need >=1 micro-LOTA; run acquire-lota or swap on Terraswap first
+
+[setup] bond 1 micro-LOTA + create polls 23..26 + vote yes
+  execute terra1ez46kxtulsdv07538fh5ra5xj8l68mu8eg24vr {"send":{"contract":"terra1qkvrf79gvew3f0vl02qjxar4lkqmyaxhkulhe4","amount":"1","msg":"eyJib25kX3N0YWtlIjp7fX0="}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"poll":{"description":"Set jackpot reward percentage to 100","proposal":"JackpotRewardPercentage","amount":"100"}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"poll":{"description":"Set rank 6 prize share to 100 percent","proposal":"PrizePerRank","prize_per_rank":[0,0,0,0,0,100]}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"poll":{"description":"Set ticket registration price to 1 uusd","proposal":"AmountToRegister","amount":"1"}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"poll":{"description":"Set lottery play interval to 600 seconds","proposal":"LotteryEveryBlockTime","amount":"600"}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"vote":{"poll_id":23,"approve":true}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"vote":{"poll_id":24,"approve":true}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"vote":{"poll_id":25,"approve":true}}
+  execute terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w {"vote":{"poll_id":26,"approve":true}}
+  gas=1500000 fee=42487500uluna
+  DRY-RUN: no transaction signed or broadcast
+EXPECTED poll ids=23,24,25,26; end_height=32033176 (poll_default_end_height=90000)

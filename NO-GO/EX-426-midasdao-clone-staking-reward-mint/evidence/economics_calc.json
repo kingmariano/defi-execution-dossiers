@@ -1,0 +1,73 @@
+{
+  "pinned_block": 104491238,
+  "pin_iso": "2026-12-31T00:22:27Z",
+  "prices": {
+    "AVAX_USD_TJ_WAVAX_USDC": 5.622952305442502,
+    "AVAX_USD_source": "TJ WAVAX/USDC pair 0xf4003f4efbe8691b60249e6afbd307abe7758adb reserves 29,458.263184746091265413 WAVAX / 165,642.408889 USDC",
+    "MIM_per_WAVAX_WAVAX_MIM_pair": 426.12912690108794,
+    "MIM_USD": 0.013195418830751947,
+    "CROWN_USD_via_MIM": 2.2113751319985445e-06,
+    "CROWN_USD_via_WAVAX": 2.554887710413747e-06
+  },
+  "exit_liquidity": {
+    "CROWN_MIM_pair_0x089a": "6.635415356927275205 MIM / 39,593.953772795 CROWN",
+    "CROWN_MIM_MIM_side_usd": 0.08755708475065882,
+    "CROWN_WAVAX_pair_0x9e55": "4,502.931458405 CROWN / 0.0020459864531981 WAVAX",
+    "CROWN_WAVAX_WAVAX_side_usd": 0.011504484243914386,
+    "total_observable_exit_usd": 0.0990615689945732,
+    "note": "Theoretical upper bound if all pool value drained ignoring the CROWN needed to drain it; actual fork net far below."
+  },
+  "fork_attacks_current_state": {
+    "2_rebases": {
+      "test_gas": 1981760,
+      "pre_gas_net_wavax": 0.000105027993175031,
+      "pre_gas_net_usd": 0.0005905673963595399,
+      "gas_avax_20gwei": 0.0396352,
+      "gas_usd_20gwei": 0.22286683921667466,
+      "net_usd_after_gas_20gwei": -0.22227627182031512
+    },
+    "5_rebases": {
+      "test_gas": 2840169,
+      "pre_gas_net_wavax": 0.00030718945672276,
+      "pre_gas_net_usd": 0.001727311663886873,
+      "gas_avax_20gwei": 0.05680338,
+      "gas_usd_20gwei": 0.3194026965279265,
+      "net_usd_after_gas_20gwei": -0.3176753848640396
+    },
+    "20_rebases": {
+      "test_gas": 7132331,
+      "pre_gas_net_wavax": 0.001292101612112893,
+      "pre_gas_net_usd": 0.007265425738696166,
+      "gas_avax_20gwei": 0.14264662,
+      "gas_usd_20gwei": 0.8020951407925806,
+      "net_usd_after_gas_20gwei": -0.7948297150538844
+    }
+  },
+  "historical_exploit": {
+    "tx": "0xd602574dfc8dec841fa68f97b341d38a1a0ed7f90abd265083422878bd865c8f",
+    "block": 104382153,
+    "status": "0x1",
+    "logs": 47,
+    "gasUsed": 1636221,
+    "input_wavax": 0.005,
+    "output_wavax": 0.14573404736278814,
+    "gross_avax": 0.14073404736278813,
+    "gas_avax": 0.0330516642,
+    "net_avax": 0.10768238316278814,
+    "net_usd_at_pin_avax_5.62": 0.6054929046607425,
+    "note": "Already executed 2026-12-29; pair CROWN/MIM now only 6.635 MIM vs pre-exploit ~60 MIM. Historical profit cannot be repeated at current drained state."
+  },
+  "gas": {
+    "baseFeePerGas_wei": 20000000000,
+    "observed_exploit_gas_usd_at_20gwei": 0.1840078528832687,
+    "min_tested_attack_gas_usd_at_20gwei": 0.22286683921667466,
+    "min_attack_gas_exceeds_total_exit": true
+  },
+  "corrected_verdict_economics": {
+    "expected_profit_now_usd": 0,
+    "max_profit_usd": 0,
+    "min_capital_usd": 0.224,
+    "why": "At current state residual 14,769.08 CROWN is captured by the pre-existing 1 wei circulating sCROWN dust holder on the next rebase (index jumps 402.67e9 -> 5.947e24 in fork test); a fresh attacker only earns newly minted DC rewards and must pay >$0.18 gas against total observable exit liquidity $0.099, so net is negative. Realizable net is $0.",
+    "dossier_claim": "executable_now net $0.592 (historical exploit at block 104382153); not reproducible now"
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "controls": [
+  {
+   "name": "zero-share withdrawAll reverts",
+   "result": "revert selector 0x2c5211c6; PCL USDT stays 363",
+   "evidence": "fork_tests.log EX53Live test_NegZeroShares"
+  },
+  {
+   "name": "repeat withdrawAll after sweep reverts",
+   "result": "second withdrawAll ok=0; attacker final unchanged 2,056,471 atomic",
+   "evidence": "EX53Live test_NegRepeat"
+  },
+  {
+   "name": "sibling pool 0xb974 100 USDC round trip negative",
+   "result": "delta -20,008 atomic (-$0.020008)",
+   "evidence": "EX53Live test_NegSibling; EX53Siblings test_LineaAll"
+  },
+  {
+   "name": "cross-tx front-run between deposit and withdrawAll",
+   "result": "thief deposits 0.1 USDC after victim deposit, withdrawAll sweeps 1,955,213 atomic USDT residual; thief ends +$1.956, victim USDC 0",
+   "evidence": "EX53Live2 test_NegFrontRunTinyDeposit"
+  },
+  {
+   "name": "single deposit >=320 USDC reverts",
+   "result": "320,000,000 atomic reverts 'Too much requested in swapAmount'; max single-token tested 310 USDC +8.633127",
+   "evidence": "EX53Live test_OptimizeSingle; EX53Opt3 single_310"
+  },
+  {
+   "name": "Base sibling 0xab9D deposit reverts",
+   "result": "custom error selector 0x66db931a (PriceManipulation) at Base block 73559000; idle 0, pending 6.56e18",
+   "evidence": "EX53Siblings test_Base"
+  },
+  {
+   "name": "BSC sibling 0x0B8c deposit yields no shares/profit",
+   "result": "deposit ok, shares 0, withdrawAll ok=0, delta 0 at BSC block 140743100",
+   "evidence": "EX53Siblings test_BSC"
+  },
+  {
+   "name": "Causal fork test: 0.1 USDC deposit+withdrawAll profit positive",
+   "result": "+1,956,471 atomic ($1.956471) vs dossier +1,954,163 at pin 32955500",
+   "evidence": "EX53Live test_Live_Minimal; EX53Final"
+  }
+ ],
+ "note": "All negative controls are independent of the vulnerable path (zero shares, different pool, token limit, Base/BSC siblings, post-exploit repeat, cross-tx interleaving)."
+}

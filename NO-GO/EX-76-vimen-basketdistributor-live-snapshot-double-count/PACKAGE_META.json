@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-76",
+  "protocol": "Vimen",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.7277696087574012,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 215.1501748422063,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Current pot below break-even: USDG balance 145,571 raw ($0.145571) at block 143752595 < $1.447792 fee-only break-even (30 bps fee $0.644537439 / attacker share 4/8.985=0.445186) and < $1.780342 fee+gas (5M gas = $0.148047); all-in with constituent swap costs ~$3+. Current sequence payout 64,806 raw ($0.064806) -> net before gas -$0.579731, net after gas -$0.727770.",
+    "Future trigger is agent-only, not permissionless: BasketToken2.rebalance is onlyAgent (agent 0x3a25fDAf...; last rebalance 1791477585=2026-10-08T16:39:45Z, dormant ~74d); non-agent call reverts NotAgent (fork-proven); distributor admin can only setExcluded; no public poke raises pot. No permissionless way to shorten/bypass; trigger timing/pot UNVERIFIED off-chain.",
+    "Dossier state-label error: at pin pot() storage is 616,333,606 raw (stale from historical cycleId 1 paidOut=616,333,605); live USDG balance 145,571 raw is what startCycle captures. Historical cycle1: Rebalanced block 58,690,985 swept 616.325078 USDG, CycleStarted 16s later pot 616,333,606 raw, paid 616,333,605 to 2 holders with eligible 23.883.",
+    "NAV/fee drift vs dossier pin 143614000: nav18 360.622737354->361.071950406 USD (+$0.449213); fee value $0.643735564->$0.644537439; current net before gas -$0.578930->-$0.579731; payout 64,806 unchanged. Dossier did not state VMAG guardian/feeRecipient; live guardian=0xc93B..., feeRecipient=0x659d..., agent=0x3a25... (Safe 0xc7aB... is distributor admin).",
+    "Siblings all dry: other 5 V2 distributors USDG balance 0 at pin (VVIRT/VCT stale pots paid; VBILL fee 10 bps but 0 pot; MEME/MEMEFUND 0 holders/pot); Trench family fixed (balanceOfAt checkpoints), vault nav $10.000136/curve $0.099; SRV fixed distributor $0.03 < minPot $1; V1 baskets have no distributor; no cross-chain Vimen.",
+    "Flip: observable agent rebalance sweep(s) raising USDG6.balanceOf(VDIST) >= $1.447792 fee-only (conservative package guard MIN_POT_USDG=3000000 raw=$3.00 for gas+constituent friction) while holderCount==1, holderAt(0)==H, phase Idle, canStart true. At pot $2: payout $0.890372, net before gas +$0.245952, after 5M gas +$0.097905, after Across+swap (~$0.024) ~+$0.074 before stock swap costs (~$0.21-$4.3), so realistic threshold ~$3+. Then category becomes executable_within_budget (capital $215.15 < $500, no lock)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

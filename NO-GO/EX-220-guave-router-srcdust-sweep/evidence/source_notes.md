@@ -1,0 +1,11 @@
+# Guave EX-220 source / bytecode verification
+
+- Sourcify v2 exact_match for all five current deployments (`src/GuaveRouter.sol`, solc 0.8.39 viaIR, optimizer 200, evm osaka, runtime 3,553 bytes). Runtime keccak256 on all five live deployments at fresh pins = `0x57bba799f2a98383525bd02fd7ee3b96e9401a1a92ffe2b569055101f4a86257`, identical to dossier and Sourcify.
+- Fresh pinned code hashes: Polygon 99626327 `0x57bba7…6257` (3,553 B); Base 74773568 `0x57bba7…6257` (3,553 B); Ethereum 26702647 `0x57bba7…6257`; Arbitrum 536391472 `0x57bba7…6257`; Optimism 161273111 `0x57bba7…6257`.
+- Vulnerable logic is in deployed `GuaveRouter.swap` (`evidence/GuaveRouter_deployed_source.sol` lines 81-123). With `srcAmount=0`, `IERC20(srcToken).safeTransferFrom(msg.sender,address(this),0)` and `forceApprove(router,0)` succeed for standard ERC-20s; a harmless view call `owner()` (selector `0x8da5cb5b`) on the whitelisted Kyber MetaAggregationRouterV2 `0x6131B5fae19EA4f9D964eAc0408E4408b66337b5` returns success; then `uint256 srcDust = IERC20(srcToken).balanceOf(address(this))` returns the contract's full pre-existing balance and transfers it to `msg.sender` (lines 119-120).
+- No access control on `swap` other than `whitelistedRouters[router]` and `nested nonReentrant`; owner can only rescue via `rescueToken` (not called).
+- Fresh fork test `evidence/guave_fork_test.sol` at Polygon block 99626327 and Base block 74773568:
+  - Polygon: 6/6 tokens swept to attacker, router balance 0, gas 117,833-117,884 per call.
+  - Base: 13/22 nonzero-code tokens swept; 9 tokens have 1-byte `0xef` invalid code and revert on `balanceOf` (PENGU, SNOWBALL, UNOTF, AROS, META, USOTF, NOTF, GEM, WCOR); 0 tokens fail swap among valid-code tokens.
+  - Negative controls: no-fee call reverts, non-whitelisted router reverts, high tier with tier-0 fee reverts.
+- Legacy routers with same class of code remain live (see `rpc_state.json` legacy entries): Polygon `0x297370EeAAf8729407689Ef01d922A8015e611A2` holds 50 SUT ($0.0036615); Base `0x149D72CD1ff25e04891b8F320BcD9C1dCdb73eb5`, `0x96504784D9bA3cC1c65ccEa30270f7515aD1C6Dc`, `0x9043CA05a8A47a9450A50f98B5Bd9826FE2351f4` hold known tokens totaling ~$0.0255 at fresh prices. Legacy funnels were not fork-tested (not needed for verdict; total negligible).

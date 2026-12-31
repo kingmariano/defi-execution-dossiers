@@ -1,0 +1,171 @@
+{
+ "ex_id": "EX-78",
+ "protocol": "MMO Finance (Glasses NFT lending, legacy Compound-v2 fork)",
+ "chain": "Ethereum mainnet",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26682625,
+ "state_checked_at": "2026-12-22T01:23:35Z",
+ "min_capital_usd": 15.08,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary: 0.01 ETH bid (~$14.79) + ~$0.30 gas is dust vs $500 budget; native msg.value cannot be flashloaned directly and acquired NFT has no observable exit to repay",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -15.08,
+ "max_profit_usd": 0.0,
+ "maturity_days": 1.3889,
+ "maturity_date": "2026-12-23T10:43:35Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "none - target is Ethereum mainnet (ETH treasury chain); native ETH gas/bid, 0 bridge fee, instant, no minimum, gas token ETH native",
+ "bridge_route_chain_to_eth": "none - target is Ethereum mainnet; proceeds are MMO Glasses NFT #4 which has no observable exit market (OpenSea DelistedCollection/DelistedItem; CoinGecko 404; Blur 404; 9 minted, 0 secondary sales, only two external holder EOAs + mNFT); no path to realize/repatriate; 0.01 ETH bid spent is not recoverable",
+ "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (default BROADCAST_RPC_URL) or MEV Blocker https://rpc.mevblocker.io; bundle via eth_sendBundle to https://relay.flashbots.net; stage1 atomic accrue+startGrace+bid in one tx via Ex78Executor, stage2 atomic liquidate+redeem 10,000 blocks later; cannot bundle across stages; do not submit to public mempool (copycat can startGracePeriod first or outbid 0.01 ETH)",
+ "siblings": [
+  {
+   "target": "MMO Glasses token3 / underlying NFT #4 (target)",
+   "chain": "Ethereum",
+   "address": "Mtroller 0xB960a46A104bA43d20007a2A63C327F58AFbCa40 / mEther 0xDdf26F3529CA4dC30f484b4F9d3A7ce0b7BD1562 / mNFT 0x628edd22D7064f8983674cc10b667288E4a3C968 / NFT 0xe1A6c315Ea52cC5A80AC312096fEAf490E80a410",
+   "tvl_or_liquidity": "mEther cash 0.000206 ETH / borrows 0.729059 ETH; NFT oracle 1.0 ETH (collateral 0.8); observable market $0",
+   "estimated_extractable_usd": 0,
+   "status": "live bug fork-reproduced; exit dead; 10,000-block (33.3h) grace gate",
+   "evidence": "evidence/fork_test.log; evidence/exit_liquidity_checks.json"
+  },
+  {
+   "target": "MMO Glasses token0 / underlying id 0",
+   "chain": "Ethereum",
+   "address": "mNFT token 0x2000000000000000001628EDd22D7064F8983674cc10b667288e4a3c968",
+   "tvl_or_liquidity": "borrower 0x3118 debt 0.066974 ETH; liquidity +0.733929 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "healthy after accrual; allowed=3",
+   "evidence": "evidence/sibling_scan.json; fork test"
+  },
+  {
+   "target": "MMO Glasses token1 / underlying id 1",
+   "chain": "Ethereum",
+   "address": "mNFT token 0x2000000000000000002628EDd22D7064F8983674cc10b667288e4a3c968",
+   "tvl_or_liquidity": "borrower 0xd757 debt 0.146157 ETH; liquidity +0.653843 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "healthy after accrual; allowed=3",
+   "evidence": "evidence/sibling_scan.json; fork test"
+  },
+  {
+   "target": "MMO Sandbox token1 / LAND 53135",
+   "chain": "Ethereum",
+   "address": "Mtroller 0xedf0b3E8324fF917AaFb6eeF2D6f1c130B420F4C / mEther 0xa4879aC3124436d2FCFe85aB98ad3f4499059631 / mNFT 0x0179DA4b34c1139b82Fe55B2F5b66763d5722a5e",
+   "tvl_or_liquidity": "debt 0.30678 -> 1.26865 ETH after accrual; account liquidity remains +0.335328 ETH",
+   "estimated_extractable_usd": 0,
+   "status": "NOT liquidatable after accrual (extra collateral); allowed=3",
+   "evidence": "evidence/fork_test.log; evidence/sibling_scan.json"
+  },
+  {
+   "target": "MMO Milady / Pudgy / LilPudgy / Beanz / ENS / Meebits",
+   "chain": "Ethereum",
+   "address": "per addresses/mmo-finance.json; Milady active positions 0x9eaa.../0x9142...",
+   "tvl_or_liquidity": "Milady 2 active borrowers healthy after 1.075x accrual; others no active debt or dust/healthy",
+   "estimated_extractable_usd": 0,
+   "status": "no liquidatable positions after accrual",
+   "evidence": "evidence/sibling_scan.json"
+  },
+  {
+   "target": "Cross-chain / duplicate check",
+   "chain": "all",
+   "address": "n/a",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "no other chains for MMO Finance; no other EX dossier for MMO/Glasses/Sandbox",
+   "evidence": "pocs/INDEX.csv; grep over extractables/"
+  }
+ ],
+ "blockers": [
+  "Acquired asset has zero observable exit liquidity: Glasses TestNFT 0xe1A6c315Ea52cC5A80AC312096fEAf490E80a410 has only 9 minted tokens (0-8), 14 NFT transfer logs (9 mints + 5 mNFT transfers), 0 secondary-market sales; OpenSea returns DelistedCollection/DelistedItem, CoinGecko NFT API 404, Blur 404; only two external holder EOAs + mNFT; oracle 1.0 ETH is not a market",
+  "Realizable expected net at live state is -$15.08 (0.01 ETH bid $14.79 + ~$0.30 gas) vs dossier +$1,459.6 assumption of 0.05-0.10 ETH floor; max realizable profit $0; oracle-marked +$1,463.42 is not liquid",
+  "Realization requires 10,000 blocks (~33.33h; maturity 2026-12-23T10:43:35Z) after permissionless accrueInterest + startGracePeriod; bid 0.01 ETH is locked and can be outbid/first-caller race; no way to shorten",
+  "Bug is live and fork-proven at block 26682625: debt 0.5156596605 -> 1.9421877536 ETH after accrual, shortfall 1.1421877536 ETH, liquidateERC721Allowed 3->0; 0.01 ETH legacy addOfferETH + grace roll acquires mNFT and redeems underlying token #4; code hashes unchanged",
+  "No other live liquidatable target: Glasses token0/1 remain allowed=3 after accrual; Sandbox token1 debt rises to 1.26865 ETH but liquidity +0.335328 ETH (allowed=3); Milady healthy; no loop"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: old unverified Glasses mNFT/TokenAuction implementations; quirk/revert in liquidate/redeem",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Exact fork-tested path at live pin; proxy + impl codehash checks in script/run.sh; atomic stages; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract/upgrade: proxy admin EOA 0xc90b... / deployer 0xac18... can upgrade or change oracle/auction; oracle fixed 1.0 ETH",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Proxy/impl codehash + admin/oracle/grace/minOffer preflight; monitor state during 33h grace; abort on change"
+  },
+  {
+   "risk": "Market/exit: Glasses NFT has no observable market (OpenSea delisted, 9 minted, 0 secondary sales, only two holder EOAs + mNFT); oracle 1 ETH not realizable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not execute; realizable value $0; require verified active bid/listing/sale >0.02 ETH net before any reconsideration"
+  },
+  {
+   "risk": "Market/oracle: fixed 1.0 ETH oracle vs real market; debt accrual changes with block",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Recompute debt/liquidity/shortfall live; require allowed=0 and shortfall>0 in script; abort otherwise"
+  },
+  {
+   "risk": "Execution: gas/basefee spike, RPC/nonce/key handling, 33h two-stage gap, failed deployment/stage",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Chain-id 1 + codehash preflight; env-only key; dry-run default; private RPC; atomic stage1/stage2; gas buffer"
+  },
+  {
+   "risk": "MEV/front-running: copycat calls startGracePeriod first (preferred 500-block headstart) or outbids 0.01 ETH during grace; public mempool exposure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Flashbots Protect/MEV Blocker private submission; atomic stage1; immediate stage2 after grace; check maxOfferor/maxOffer; abort if outbid"
+  },
+  {
+   "risk": "Bridge: none (Ethereum mainnet native ETH target; no bridge in path)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Keep ETH on Ethereum mainnet; no bridge dependency"
+  },
+  {
+   "risk": "Regulatory/legal: NFT lending/liquidation characterization, sanctions/KYC, jurisdiction",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless public contracts; user confirms jurisdiction; small size; not legal advice"
+  },
+  {
+   "risk": "Counterparty: central admin/deployer, pre-existing 0.1 ETH in TokenAuction, borrower/bidders, old oracle operator",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Read-only preflight; do not count auction 0.1 ETH; monitor state; no reliance on borrower action; ownership of 0.1 ETH UNVERIFIED"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Ex78Executor.sol",
+  "broadcast/script/Ex78Liquidation.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/Ex78Fork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/block_26681460.json",
+  "evidence/block_26682625.json",
+  "evidence/broadcast_dryrun_stage1.log",
+  "evidence/broadcast_dryrun_stage2_abort.log",
+  "evidence/calculations.json",
+  "evidence/code_hashes.json",
+  "evidence/decompiled_MERC721TokenUser_0x3ca0.sol",
+  "evidence/decompiled_TokenAuction_0xeaad.sol",
+  "evidence/exit_liquidity_checks.json",
+  "evidence/fork_test.log",
+  "evidence/glasses_holders.json",
+  "evidence/liveness.json",
+  "evidence/rpc_reads_live.json",
+  "evidence/sibling_scan.json",
+  "verdict.json"
+ ]
+}

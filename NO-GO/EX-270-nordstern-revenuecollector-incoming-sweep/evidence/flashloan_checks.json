@@ -1,0 +1,21 @@
+{
+ "pin": 26740572,
+ "values": {
+  "aave_flashloan_premium_total_bps": 5,
+  "aave_flashloan_premium_to_protocol_bps": 10000,
+  "aave_ausdc_liquidity_usdc": 393765300101737,
+  "balancer_vault_usdc": 243534775370,
+  "balancer_vault_weth": 1215078623750778232932,
+  "univ3_usdc_weth_usdc_bal": 8963992840814,
+  "univ3_usdc_weth_weth_bal": 31424491640371977977174,
+  "univ3_usdc_weth_liquidity": 1355320222783110287
+ },
+ "analysis": {
+  "hypothesis_1_atomic_flashloan_required_asset": "unnecessary \u2014 required principal is $0 (call sweeps tokens already held by collector); native ETH gas for 3 EOA txs (~381k gas = 0.00002445 ETH) cannot be flashloaned; any token flashloan adds fee and cannot reduce cost. Exact lenders sampled at latest block 26740572: Aave V3 premium 5 bps; aUSDC available 393,765.300101737 USDC; Balancer V2 Vault 243,534.775370 USDC + 1,215.078623750778 WETH; Uniswap V3 USDC/WETH pool 8,963,992.840814 USDC / 31,424.491640372 WETH.",
+  "hypothesis_2_acquisition_only": "not applicable \u2014 no token acquisition; sweep is zero-principal. STRCx exit requires only gas.",
+  "hypothesis_3_LP_receipt_PT": "not applicable \u2014 no LP/receipt/PT position is required; collector sweep takes existing surplus.",
+  "hypothesis_4_collateralized_loop": "not applicable \u2014 no collateral/debt loop; zero principal and no oracle/pricing dependence.",
+  "hypothesis_5_cross_chain_non_atomic": "not applicable on Ethereum treasury chain; no bridge needed. Existing surplus cannot be increased by borrowing.",
+  "final_determination": "unnecessary (capital is dust): min operating capital is gas only ~$0.038 for sweep+approve+swap (0.00002445 ETH); under $500 by >13,000x; flashloan cannot fund native gas and adds fee."
+ }
+}

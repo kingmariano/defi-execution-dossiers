@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-418",
+  "protocol": "XANA",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.487287,
+  "max_profit_usd": 0.035395,
+  "min_capital_usd": 0.522682,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard <$5 cap: the only exit is official Uniswap V2 WXETA/USDT pair 0x36f650cE22C00308c0DE01915a7d86e8EB2ACFCf holding 35,432 raw USDT; max swap output 35,430 raw = $0.0353946 (141x below $5). No other DEX/V2/V3/Sushi/Curve pool exists (evidence/exit_venues_onchain.json, DexScreener pairs=null, GeckoTerminal only this pair).",
+    "All-in net negative: fresh attack gas 340,462 x 663,774,934 wei = $0.362816; USDT->ETH exit ~150,000 gas=$0.159848 + 5 bps fee $0.0000177; net -$0.487287. Even at dossier gas price 197,555,527 wei net is -$0.120181; at zero gas gross $0.0354 still < $5.",
+    "Not loopable/time-accruing: pair USDT drains to 2 raw in one tx; repeated initialize/mint creates only worthless WXETA with no exit; cumulative profit capped at $0.0354 forever; no epochs/rewards/vesting/referral. Break-even vs fresh gas needs pair USDT >= ~$0.5227 (14.8x current).",
+    "No latent live venue/bridge: BSC sibling patched (selector 0xfe4b84df unmapped; pair 0.0765 BUSD dust); Ethereum bridge initialized, 0 WXETA, release onlyAuthorized, last functional activity 2024-12-23; off-chain CEX listing is UNVERIFIED/not an on-chain executable exit. Any new WXETA liquidity >~$5.52 would be needed to flip to GO."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

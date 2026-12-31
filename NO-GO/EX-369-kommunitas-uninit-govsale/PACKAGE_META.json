@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-369",
+  "protocol": "Kommunitas (PublicGovSaleEmergency3 uninitialized implementation)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.32,
+  "max_profit_usd": 0.36,
+  "min_capital_usd": 0.75,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Decisive live economics at pinned block 99932000: drained 30,458.6656438 KOM has only $0.377747 gross / $0.35817 net permissionless polygon DEX exit (QuickSwap KOM/WPOL 7.011808 WPOL; KOM/USDC 0.248704 USDC; Sushi 4.046885 WPOL; best $0.358 prefunded, $0.3155 from ETH treasury after Across fees and ~$0.0196 gas) -> far below $5 GO threshold.",
+    "Dossier profit $11.75 is mispriced: it used $0.0003856718/KOM (and DefiLlama now returns $0.0005525 from CEX/aggregator marks), while live Polygon on-chain KOM trades at ~$0.00001259/KOM (~30x lower) with ~$785 total QuickSwap liquidity; the dossier's 'PancakeSwap LP and Polygon/BSC bridge liquidity' claim conflates new BSC KOM with legacy Polygon KOM and omitted the manual bridge gate.",
+    "Only route to nominal $11-17 is off-chain/counterparty: KommunitasBridge 0xf584... bridge() permissionlessly burns Polygon KOM, but BSC releaseKom() is onlyExecutor with self-service swap disabled and official 3-4 day manual team processing; Polygon proxy dstToken=0, dstBridge=0, executorNumber=0; even after BSC release, the only BSC new-KOM pool 0xa8e9... yields ~$2.37 gross for 30,458 KOM (h24 volume $0).",
+    "CEX mark ~$0.000553 (TokoCrypto, nominal ~$16.83) requires KYC/CEX account and acceptance of new BSC KOM deposit after manual bridge; not permissionless and unverified; AML/compliance can freeze exploited funds.",
+    "Permissionless init() race: any caller can initialize the implementation first; fork proof shows atomic deployment works but public mempool leaks calldata; private mempool endpoint (Polygon Private Mempool/bloXroute) requires paid/authenticated access, unverified live. Non-primary 336 children off-Polygon sweep not re-run (UNVERIFIED)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

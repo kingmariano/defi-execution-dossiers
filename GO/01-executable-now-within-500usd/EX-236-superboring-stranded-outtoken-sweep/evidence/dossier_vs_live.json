@@ -1,0 +1,70 @@
+{
+ "dossier": "extractables/executable_now/EX-236-superboring-stranded-outtoken-sweep.md",
+ "dossier_pin": 76090000,
+ "dossier_pin_timestamp": 1798408375,
+ "fresh_pin": 77013600,
+ "fresh_pin_timestamp": 1798593095,
+ "fresh_pin_iso": "2026-12-30T01:11:35Z",
+ "differences": [
+  {
+   "item": "TOREX ETHx balance",
+   "dossier": "15,387,547,075,034,900 wei at 76090000",
+   "live": "15,387,547,075,034,900 wei at 77013600",
+   "reconcile": "unchanged; path still live"
+  },
+  {
+   "item": "outTokenDistributionPool totalUnits",
+   "dossier": "0",
+   "live": "0",
+   "reconcile": "unchanged"
+  },
+  {
+   "item": "durationSinceLastLME",
+   "dossier": "315811",
+   "live": "500531",
+   "reconcile": "increased by 184,720 seconds (2.14 days); non-zero so same-block guard does not block"
+  },
+  {
+   "item": "estimateApprovalRequired(1)",
+   "dossier": "315811",
+   "live": "500531",
+   "reconcile": "increased with duration; still <0.000000001 SUP"
+  },
+  {
+   "item": "ETH price",
+   "dossier": "$1,570.99 (DefiLlama 2026-12-27T23:18Z)",
+   "live": "$1,532.95800914 (Base Chainlink ETH/USD at pin, updatedAt 1798592999)",
+   "reconcile": "-2.42%; gross USD falls from $24.17 to $23.588"
+  },
+  {
+   "item": "gas",
+   "dossier": "PoC 5,736,963 gas at 0.005 gwei (~$0.045)",
+   "live": "optimized helper deploy 774,989 + sweep 4,664,211 + 2x21,000 intrinsic = 5,481,200 gas at 6,000,000 wei = 0.0000328872 ETH ($0.05041); Base L1 fee upper bound 10k bytes 48,788,784,425 wei ($0.000075)",
+   "reconcile": "similar; live uses realistic 2 tx and L1 data fee; still negligible"
+  },
+  {
+   "item": "capital / SUP acquisition",
+   "dossier": "0.0001 WETH (~$0.16) buys 110.37 SUP retained/recoverable",
+   "live": "only 1e9 wei WETH ($0.00000153) needed: swaps to 1,154,562,020,418,439 wei SUP (0.0011546 SUP), enough for approval 500,531 + buffer + 1 wei; leftover returned",
+   "reconcile": "dossier's PoC amount is 100,000x larger than required; still dust, not a material error"
+  },
+  {
+   "item": "net USD",
+   "dossier": "\u2248$24.12 after gas (no bridge cost)",
+   "live": "$23.51 after live gas, L1 fee, SUP dust, and live Across round-trip bridge fees $0.026",
+   "reconcile": "dossier overstates by ~$0.61 mainly ETH price and omitted bridge/repatriation; still GO"
+  },
+  {
+   "item": "sibling balances",
+   "dossier": "other Base TOREX out-token balances dust/non-distributable; OP/Arb no stranded outToken",
+   "live": "0xdc6e... (SUP/USDCx) holds 553.599 USDCx but totalUnits=2.321e24 >> 5.536e20 wei; fork test shows GDA actualOutAmount=0 even with 1e26 attacker units; only target has extractable value; OP/Arb all dust",
+   "reconcile": "dossier wording 'dust' imprecise for 0xdc6e balance, but conclusion non-distributable correct; verified"
+  },
+  {
+   "item": "contract code",
+   "dossier": "not given for TOREX",
+   "live": "TOREX 14,800 bytes keccak 0xdf4d509babc2ea73f92e15636c87dad024a50fa5dd3cf350ad0b58e5c93397df; ETHx proxy 1,444 bytes keccak 0xc4adb553f51654f72d7d25956e50b2f19acb0b83729cce7c00bad7e42c1af64a; impl 0x64f2... 23,796 bytes keccak 0x79e0a6caed28f5d71c84e2a33cc56655e5b2c4a50c293921be7cb50b4d055b73",
+   "reconcile": "bytecode fixed; codehash recorded in live_state_pin.json"
+  }
+ ]
+}

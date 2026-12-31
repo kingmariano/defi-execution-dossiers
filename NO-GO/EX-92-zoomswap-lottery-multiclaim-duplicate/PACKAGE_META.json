@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-92",
+  "protocol": "ZoomSwap",
+  "chain": "IoTeX",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 12.2,
+  "min_capital_usd": 0.0023,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Owner-only gate: multiClaim loops require msg.sender == lotteryNFT.ownerOf(ticketId) for every entry; all 119 unclaimed winning tickets are held by 39 EOAs (code size 0), all 119 getApproved == 0, buy/multiBuy revert at drawed()==1/issueIndex 113, and no ticket marketplace/lending/flashloan exists; a fresh wallet reverts 'not from owner' for multiClaim and claimReward.",
+    "No permissionless acquisition: winning ticket cannot be bought from the lottery while drawed; ERC-721 transfer requires the current owner's signature; no wrapper contract among 39 owners exposes a call; therefore expected net now for an external attacker is $0.",
+    "Dossier economics overstated: live ZM price $0.000783153 (DefiLlama ts 1798142872) vs dossier $0.001563547 (~2.0x stale); live DEX exit for 17,669.377 ZM max owner = 5,080.7021 WIOTX = $13.7285 gross; ticket527 k40 exit $13.6968; after gas + conservative 500 IOTX ioTube fee ($1.351) + ETH dest gas ($0.160), max net ~$12.20 (not $27.56).",
+    "Dossier gas label wrong: 851,084 gas x 1e12 wei = 0.851084 IOTX (~$0.00230), not 0.000851 IOTX (USD estimate was ~right); dossier k=2 trace narrative 58,069,803,920,813,720,000 wei is wrong; live trace = 881,416,666,663,141,000,000 wei = 2 x 440.7083333315705 ZM (its own PoC log matched this).",
+    "Flashloan cannot fix the gate: required asset is ERC-721 ownership, not fungible capital; claim needs only gas; no NFT flashloan/market/lending.",
+    "Bridge/bridge-risk for a holder: ioTube outbound fee historically 500 IOTX ($1.35) and reported Feb-2026 Ethereum-side exploit make $12.2 razor-thin; dossier-block bytecode comparison UNVERIFIED due Babel 3,000-block history pruning (fresh code hashes + impl slot + unchanged state verified)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

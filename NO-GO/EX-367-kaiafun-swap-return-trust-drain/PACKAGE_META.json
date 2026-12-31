@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-367",
+  "protocol": "KaiaFun",
+  "chain": "Kaia (chain id 8217)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0349,
+  "min_capital_usd": 0.06,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Gross extraction is 1,533,647,943,202,215,277 wei WKLAY = 1.533647943 WKLAY = $0.036365 at live KAIA $0.0237116; local net after conservative 2.3M gas * 27.5 gwei (0.06325 KAIA = $0.00150) is $0.03487, ~143x below the $5 GO threshold.",
+    "ETH-treasury net is $0.00: Kaia Bridge Aggregator provider minimums ~$0.06 (Rhino) to $0.2-1 USDT (Layerswap) and CEX withdrawal/bridge exit minimums >$0.06 exceed the entire $0.0364 gross.",
+    "No loop/repeatable stream: one functionless drain takes the entire diamond WKLAY reserve (leaves 580 wei); protocol TVL $0.036686 equals this single reserve; no other KaiaFun contracts with reserves found.",
+    "Dossier omitted mandatory two-block guard: deployed diamond reverts same-block sell with \"Modifiers: one block, one function\"; vm.roll is mandatory, so exploit is non-atomic and copycat-exposed (worst-case loss gas ~$0.0015; no principal).",
+    "Facet source is unverified on-chain; behavior re-derived from deployed bytecode/fork; Kaia Bridge aggregator API quote unavailable without API key (documented in unverified.json)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

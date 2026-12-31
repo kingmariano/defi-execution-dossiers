@@ -1,0 +1,67 @@
+Compiling 21 files with Solc 0.8.20
+Solc 0.8.20 finished in 14.77s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/NsureLive.t.sol:69:22:
+   |
+69 |         (uint256 amt,address lp,uint256 alloc,uint256 last,uint256 acc,uint256 pending) = ICapitalStake(CS).poolInfo(0);
+   |                      ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/NsureLive.t.sol:69:33:
+   |
+69 |         (uint256 amt,address lp,uint256 alloc,uint256 last,uint256 acc,uint256 pending) = ICapitalStake(CS).poolInfo(0);
+   |                                 ^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/NsureLive.t.sol:64:5:
+   |
+64 |     function test_pinned_state() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/NsureLive.t.sol:NsureLiveTest
+[PASS] test_live_exploit_1yr_claim_and_sale() (gas: 893779)
+Logs:
+  remaining capacity nETH 682642290828713010419
+  minted nETH for 17 wei 692032820924554048697 gas_convert_approx 97028
+  staked user.amount 682642290828713010419 capacity now full 100000000000000000000000
+  gas_approve_approx 49209 gas_deposit_approx 157646
+  same-block claimed NSURE 0 gas_claim_approx 67681
+  1yr claimed NSURE 32291710925361440244861 gas_claim_after_year_approx 126080
+  WETH out from sale 8114080651647591 ETH received 8114080651647591
+  gas_swap_approx 151252
+  attacker ETH net vs start 8114080651647574
+
+[PASS] test_negative_control_roundtrip_no_profit() (gas: 168254)
+Logs:
+  roundtrip 1000 wei minted 40707812995562002864582
+  ETH delta vs start -1
+
+[PASS] test_negative_controls_16wei_and_admin() (gas: 427160)
+Logs:
+  16 wei minted nETH 651325007928992045833 remaining 682642290828713010419
+
+[PASS] test_pinned_state() (gas: 132839)
+Logs:
+  block 26682521
+  converter totalSupply 99327063709171286989581
+  converter smartBalance 2440
+  converter paused false
+  pool amount 99317357709171286989581
+  pool lastRewardBlock 26615884
+  pool accNsurePerShare 225845374708985380
+  pool pending 10130000000000000000
+  capacityMax 100000000000000000000000
+  userCapacityMax 10000000000000000000000
+  nsurePerBlock 1800000000000000000
+  nsure totalSupply 74045691830000000000000000
+  CS nsure balance 16765500667856574434356913
+  CS neth balance 99317357709171286989581
+  pair token0 0x20945cA1df56D237fD40036d47E866C7DcCD2114
+  pair reserve0 NSURE 20533069456389636375159512
+  pair reserve1 WETH 5183073899312929793
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.49s (2.33s CPU time)
+
+Ran 1 test suite in 1.49s (1.49s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

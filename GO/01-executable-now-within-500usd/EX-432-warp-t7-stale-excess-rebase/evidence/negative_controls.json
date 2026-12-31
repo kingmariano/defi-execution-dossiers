@@ -1,0 +1,30 @@
+{
+ "pin_block": 99980754,
+ "controls": [
+  {
+   "name": "off-planet stake reverts",
+   "result": "off_planet_stake_succeeded=0; [PASS] test_Control_NoPlanetStakeReverts gas 1,755,018",
+   "detail": "stake(1e9, attacker) reverts before ship 28 arrives at planet 2; pool C t7 balance remains 2,526,365,882 raw"
+  },
+  {
+   "name": "main Warp distributor/staking mints 0",
+   "result": "distribute_ok=0; rebase_ok=1; WARP totalSupply 8,010,456,503,449 before and after; minted=0",
+   "detail": "evidence/main_distributor_check.log; nextRewardFor(main staking 0xA828)=0 live"
+  },
+  {
+   "name": "main Warp pair reserves unchanged, dead protocol",
+   "result": "main WARP/DAI pair reserves live at pin; main treasury excessReserves=2,024,536,438,722,066 WARP but reward rate 0 -> no mint",
+   "detail": "fresh_state.json calls"
+  },
+  {
+   "name": "alt treasury excessReserves reverts underflow",
+   "result": "eth_call reverted arithmetic underflow/overflow",
+   "detail": "fresh_state.json alt_treasury_excessReserves"
+  },
+  {
+   "name": "t7 sibling pools A/B/D paused=false; pool C smallest stake",
+   "result": "pool A 547,825,719,830 raw t7 staked; B 7,822,444,155; C 2,526,365,882; D 4,650,135,722",
+   "detail": "pool C gives largest attacker share per t7 staked; all share same treasury excess budget so one drain"
+  }
+ ]
+}

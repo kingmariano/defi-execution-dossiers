@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-291",
+  "protocol": "POWERCITY Core Protocol",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 28435298,
+  "state_checked_at": "2026-12-30T01:58:25Z",
+  "min_capital_usd": 11.61,
+  "flashloan_feasible": true,
+  "flashloan_provider": "PulseX V2 WATT/WPLS pair 0x956f097E055Fa16Aad35c339E17ACcbF42782DE6 flash swap (token0 WPLS/token1 WATT; reserves 899277213.9700351 WPLS / 252510083.7495812 WATT at pin; borrow up to 252510083.75 WATT; 0.29% fee; repayment ceil(B*10000/9971) WATT in same tx; fork-tested at pins 28435298 and 28074945); no Aave V3/Morpho code on PulseChain; Balancer V2 Vault WATT balance 0",
+  "flashloan_fee_usd": 11.6,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.12,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official PulseChain Bridge (OmniBridge+AMB): Ethereum token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D -> PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef; bridge DAI (PulseChain DAI 0xefD766cCb38EaF1dfd701853BFCe31359239F305), 0% inbound published, min 0.018 token, ~14-19 min, Ethereum gas ~$0.02; PLS gas via swap tiny DAI->PLS/WPLS or PLS mediator 0xe20E337DB2a00b1c37139c873B92a0AAd3F468bF -> 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996 (min 0.018 ETH); buy ~$11.6 WATT fee on PulseX pair 0x956f...; LiFi/Relay omit chain 369; fallback CEX",
+  "bridge_route_chain_to_eth": "Swap PLSX->WPLS 0x1b45b9148791d3a104184Cd5DFE5CE57193a3ee9, PXDC->PLSX 0xabb36512813194b12A82A319783dBB455652440A (or 9mm PXDC/DAI 0xD43Ab322...), HEXDC->HEX 0x9756F095DfA27D4c2EAE0937a7b8a6603D99Affb, HEX->WPLS 0x19BB45a7270177e303DEe6eAA6F5Ad700812bA98, WPLS->DAI 0xE56043671df55dE5CDf8459710433C10324DE0aE; bridge DAI via PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef -> Ethereum mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D; 0.30% outbound published (UNVERIFIED live), min 0.018 DAI, ~12-16 min + Ethereum claim gas ~$0.02; fallback CEX",
+  "private_mempool": "No Flashbots Protect/MEV Blocker/bloXroute Protect/Merkle/Titan or documented sequencer private endpoint on PulseChain; submit via direct RPC/own node/validator with no public announcement; attack tx atomic; on-chain MIN_REWARD guard reverts whole flash swap if copycat calls collect() first (loss gas ~$0.007); race risk material once pending approaches threshold",
+  "siblings": [
+    "only one Staker deployment 0xa42BadB71271e9A460ED93C501308ECaab770c37 (runtime 13354 B, keccak 0x57a83872fffb3835bed1b8b2d67e0c2985cc0439405b0f78be59f5f5ae61aa28); no clones/factory family; all 9 whitelisted reward assets share same bug",
+    "pending sources: LQTYStaking 0xd92DF13b6cd9eA8fc116b1865D2d72Be41d74B1a (PLSX/PXDC) collector1 0xf7f49CfC7c7935bd4aaA22706213C7AAB52aC98C pending $11.02; LQTYStaking 0xCeC2c718ceFdb3A515D3CC22e430b46933922CE4 (HEX/HEXDC) via distributor 0x6845ad29fd28c0783d1167e48f17762f91e1e489/collector2 0xc4D601506911539965184A6503bA641ae7A6b2D0 pending $6.29; collectors 0/3/4 zero at pin",
+    "no other chain deployment (DefiLlama powercity PulseChain only; result chains_covered pulse); dust LP underflow edge non-extractable",
+    "pocs/INDEX.csv only EX-291 names POWERCITY; no EX-01..EX-223 report references 0xa42Bad.../0x956f.../0xc66E...; unrelated known duplicates EX-400/401 vs EX-51 and EX-371 vs EX-150"
+  ],
+  "blockers": [
+    "Pending claimable rewards only $17.31 at pin (PLSX 2,551,795.94=$8.19, PXDC 2.5817=$2.83, HEX 3,042.36=$3.50, HEXDC 2.5961=$2.79; held as LQTYStaking gains, collector spot balances zero) vs exact break-even $298.16; 90% flash borrow yields $0.638 rewards minus $11.602 fee = -$10.964 net; optimal borrow is 0; net >=$5 requires pending $439.57",
+    "Dossier claim pending=0 at pin 28419668 false: missed LQTYStaking staked gains; pending was already $13.54 at 28419668 and $17.31 at 28435298; conclusion no-profit holds only because pending < break-even, not because pending=0",
+    "Fee accrual is event-driven via LQTYStaking increaseF_ETH/increaseF_LUSD, not time-linear: fork roll/warp 1/7/30/90/180 days changes pending by 0; no exact maturity date; last distribution block 28348758 (2026-12-19 17:15Z), last qualifying >=$298.16 event 2026-11-16 (43.3 days before pin); last 30d 6 collects $4.63-$108.59 all unprofitable; recent window 3/49 distribution blocks qualified",
+    "Trigger cannot be manufactured profitably: self-depositing rewards returns attacker ~4% (max share) while forfeiting ~96%; permissionless collect() is copycat-raceable and public mempool; wrapper collector/distributor sources unverified (bytecode stable + fork traced)",
+    "Current flash fee working capital $11.61 (fee WATT $11.602 + gas $0.0067), bridge onboarding ~$11.7 all-in; what flips verdict: live pending >= $439.57 (or WATT fee/pair depth drops >=3x lowering threshold) so one atomic attack nets >=$5"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Staker/pair behavior, upgrade/pause, unverified wrapper collectors/distributor",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "codehash pin checks at run.sh; verified Staker/Pair/Helper/LQTYStaking source; fork tests at both pins; wrapper bytecode unchanged since PoC and traced"
+    },
+    {
+      "risk": "Market: WATT price rises increasing flash fee; reward token price/slippage; shallow PXDC pool",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "live price inputs; exact integer optimizer; exit pools read; cap PXDC size; break-even monitored"
+    },
+    {
+      "risk": "Execution: missing fee WATT, tx revert, gas spike, wrong borrow",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "FEE_WATT require + script transfers fee; preflight balance check; min guards; gas ~$0.0067; borrow range validate"
+    },
+    {
+      "risk": "MEV/front-run/copycat: permissionless collect() drains pending first; no private mempool",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "MIN_REWARD guard reverts entire flash swap (loss gas ~$0.007); direct RPC/own node; atomic tx; do not broadcast public"
+    },
+    {
+      "risk": "Timing/fee accrual: pending never reaches $439.57 or fee flow decays/stops",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "only execute when live pending above threshold; preflight reads LQTYStaking pending; current NO-GO"
+    },
+    {
+      "risk": "Bridge: OmniBridge upgradeable 5-of-8 validators, relay delay, 0.30% outbound, min amount",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "bridge small profit only; verify fee live; min 0.018 DAI easily met; fallback CEX/WPLS route"
+    },
+    {
+      "risk": "Regulatory/legal: PulseChain jurisdiction, bridged assets, sanctions/securities",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "clean wallet, no mixer, small size, legal review"
+    },
+    {
+      "risk": "Counterparty/admin: operator 2-of-4 Safe with queueSeconds=0 can disable reward assets/change operator; external fee-flow controller can stop accrual",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "monitor operator/queueSeconds/codehash and pending; no funds locked in protocol; execute only atomically on live pending"
+    },
+    {
+      "risk": "Token behavior: reward tokens standard ERC20, WATT approve/transferFrom; no fee-on-transfer found",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "decimals/balances verified in fork; nonReentrant guards; exact repayment math"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/PulseJitExploit.s.sol",
+    "broadcast/README.md",
+    "broadcast/addresses.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/accrual_history.log",
+    "evidence/accrual_horizons.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.txt",
+    "evidence/cross_chain_routes.md",
+    "evidence/dist_history_since_27m.json",
+    "evidence/dist_summary.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/exit_pools_onchain.json",
+    "evidence/fork_tests.log",
+    "evidence/fork_trace_fresh.log",
+    "evidence/live_state.json",
+    "evidence/pending_rewards.json",
+    "evidence/pinned_block.json",
+    "evidence/prices.json",
+    "evidence/private_mempool.md",
+    "evidence/siblings_overlap.md",
+    "verdict.json"
+  ]
+}

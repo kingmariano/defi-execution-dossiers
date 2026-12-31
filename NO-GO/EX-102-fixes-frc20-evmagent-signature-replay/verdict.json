@@ -1,0 +1,162 @@
+{
+ "ex_id": "EX-102",
+ "protocol": "Fixes frc20 (Fixes World)",
+ "chain": "Flow Cadence mainnet",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 175446548,
+ "state_checked_at": "2026-12-24T20:04:17Z",
+ "min_capital_usd": 15.38,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - unnecessary: no principal/token acquisition required; atomic Cadence replay only needs tiny FLOW payer fee (<0.0001 FLOW) and possible ~0.001 FLOW account reserve; no flashloan lender on Flow Cadence relevant; fee $0.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.67,
+ "max_profit_usd": 0.67,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Flow Cadence: Relay quote/v2 chain1->747 Flow EVM live sample 0.01 ETH ($15.3776)->1,175.936433885018974317 FLOW ($15.2027), total impact -1.14%, ~1s, deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; then Flow Cross-VM Bridge native FLOW EVM->Cadence (Cadence bridge 0x1e4aa0b87d10b141, EVM factory 0x1c6dea788ee774cf15bcd3d7a07ede892ef0be40, escrow COA 0x00000000000000000000000249250a5c27ecab3b). Fallback: CEX FLOW withdrawal (min/fee UNVERIFIED), Flow Bridge/Superbridge, Stargate USDC/USDT/ETH; practical min $15.38 > extractable $0.67.",
+ "bridge_route_chain_to_eth": "Flow Cadence->ETH: Cadence FLOW -> Flow EVM via Cross-VM Bridge, then Relay Flow EVM (chain 747)->Ethereum (chain 1) route supported (Relay chains list includes 747 flow-evm); exact 50-FLOW quote rate-limited/UNVERIFIED. Fallback: Flow Bridge/Superbridge, CEX FLOW deposit (min/fee UNVERIFIED), Stargate USDC/USDT. 50.4002 FLOW ($0.652) is below practical bridge/CEX minimum; net to ETH treasury <=$0/uneconomic.",
+ "private_mempool": "Flow Cadence is non-EVM: no private mempool/Flashbots route exists. Mitigation: submit directly to a Flow access node/own node, atomic single transaction (signature verify+0.01 FLOW fee+withdraw+deposit), preflight immediately then submit; signature is permanently public so anyone can race to drain the 40 FLOW account; worst-case loss funding/tx fees (up to ~$0.0001 on existing account; up to ~$15.38 if funding via the 0.01 ETH Relay sample), not principal.",
+ "siblings": [
+  {
+   "target": "Victim EVMEntrustedAccount 0xb863... PoC",
+   "chain": "Flow Cadence",
+   "address": "0xb863a5c15d583baa",
+   "tvl_or_liquidity": "40.00000000 FLOW; 0.01 agency fee per call; 39.99 FLOW attacker net ($0.5173)",
+   "estimated_extractable_usd": 0.52,
+   "status": "LIVE signatureValid=true/poolMappedToVictim=true; fork at height 175446548 PASS drains 40->0, attacker +39.99",
+   "evidence": "evidence/flow_live_state.json; evidence/fork_fresh.log"
+  },
+  {
+   "target": "Other 4 profitable EVMEntrustedAccounts",
+   "chain": "Flow Cadence",
+   "address": "0xf516e21d1a6a2d7c (9 FLOW), 0xcd581a3b7062db97 (0.99+4000 fixes), 0x35aa33f3e8ae9c33 (0.32500056), 0xc89b47af254e5a94 (0.1352+4000 fixes)",
+   "tvl_or_liquidity": "10.45020056 FLOW + 8000 fixes FRC20; attacker net 10.41020056 FLOW ($0.1347) + fixes benchmark $0.0211",
+   "estimated_extractable_usd": 0.16,
+   "status": "LIVE; each requires own public creation signature; total all 5 accounts 50.40020056 FLOW + 8000 fixes = $0.6731 max",
+   "evidence": "evidence/flow_live_state.json"
+  },
+  {
+   "target": "32 dust EVMEntrustedAccounts",
+   "chain": "Flow Cadence",
+   "address": "32 addresses from FRC20AccountsPool (all other entrusted)",
+   "tvl_or_liquidity": "0.01000000 FLOW each; 0 after 0.01 fee",
+   "estimated_extractable_usd": 0.0,
+   "status": "not profitable (fee consumes balance)",
+   "evidence": "evidence/flow_live_state.json"
+  },
+  {
+   "target": "Other Fixes child accounts / treasury pools / EVM agencies / game worlds",
+   "chain": "Flow Cadence",
+   "address": "26 Market,25 FT,1 Staking,11 EVMAgency,2 GameWorld; TVL 63,104.24455727 FLOW",
+   "tvl_or_liquidity": "token treasury pools 59,202 FLOW; staking ~3,218 FLOW; lottery ~683 FLOW; agencies ~12 FLOW; gameworld ~2 FLOW",
+   "estimated_extractable_usd": 0.0,
+   "status": "not reachable via verifyAndBorrowEntrustedAccount (different child account types)",
+   "evidence": "evidence/flow_live_state.json"
+  },
+  {
+   "target": "Secondary FRC20Converter burnable bypass (same dossier)",
+   "chain": "Flow Cadence",
+   "address": "FRC20Converter.SystemBurner/FRC20Indexer",
+   "tvl_or_liquidity": "~18.8 FLOW total positive net across 113 tokens; best ordinals 0.796 FLOW",
+   "estimated_extractable_usd": 0.24,
+   "status": "separate finding not re-executed at fresh pin; <$5 excluded",
+   "evidence": "dossier only (UNVERIFIED fresh)"
+  },
+  {
+   "target": "EX-161 Fixes Launchpad reentrancy (same protocol account)",
+   "chain": "Flow Cadence",
+   "address": "FixesTradablePool / RDB",
+   "tvl_or_liquidity": "RDB pool 301.3->69.5 FLOW; attacker +221.53 FLOW +118,766 RDB (~$2.47)",
+   "estimated_extractable_usd": 2.47,
+   "status": "different bug/contract, not duplicate of EX-102; <$5",
+   "evidence": "extractables/executable_now/EX-161-fixes-launchpad-reentrant-sell.md; evidence/siblings_overlap.json"
+  }
+ ],
+ "blockers": [
+  "Profit < $5 decisive: maximum attacker-net FLOW across all 37 entrusted accounts = 50.77020056 - 37*0.01 = 50.40020056 FLOW = $0.6520 at live FLOW $0.0129356796; + 8,000 fixes FRC20 at pro-rata benchmark 0.00020408 FLOW/token = 1.63264 FLOW ($0.0211, not firm bid; conservative exit $0) = $0.6731 max gross << $5. Victim-only PoC = 39.99 FLOW = $0.5173.",
+  "Cross-chain economics: Relay ETH->Flow EVM live quote minimum sample 0.01 ETH ($15.3776)->1,175.94 FLOW ($15.2027) with -1.14% impact; funding minimum alone exceeds all extractable value $0.673. Exit Flow EVM->ETH route exists (Relay chain 747 supported) but exact 50-FLOW quote rate-limited UNVERIFIED; CEX FLOW withdrawal min/fee UNVERIFIED; net to ETH treasury <=$0/uneconomic.",
+  "No loop/repeat: 5 accounts >0.01 FLOW each drained once; after drain balance 0; 32 accounts hold exactly 0.01 FLOW consumed by agency fee (net 0); fixes FRC20 tokens have benchmark value but no verified firm bid/liquidity; total value capped by 50.7702 FLOW.",
+  "No maturity/lock/flashloan: creation signature permanently public and timestamp unchecked; one atomic Flow tx replays it; no principal needed; no flashloan on Flow Cadence relevant; flashloan_feasible=false fee $0.",
+  "Live state verified unchanged at sealed height 175446548: 38 contract hashes match dossier; 37 entrusted accounts total 50.77020056 FLOW; signatureValid=true under deployed ETHUtils; fork PASS 40->0 attacker 39.991; all 4 live Flow EVM COA native balances 0 wei.",
+  "Dust/risk: funding a Flow account from ETH treasury risks up to ~$15.38 (Relay 0.01 ETH quote) if copycat/failure, against max gain $0.673; fixes token exit value effectively $0; COA ERC20 holdings unenumerated (UNVERIFIED); secondary burnable bypass ~$0.24 and EX-161 Fixes Launchpad ~$2.47 also <$5."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: EVMAgent/ETHUtils/AccountsPool upgraded to add nonce/expiry/consumption guard or pause; hidden guard",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "38 contract hashes verified unchanged at height 175446548; signature verified live under deployed ETHUtils; fork PASS; preflight script; admin keys 3/4 active (GCP KMS, no timelock) could patch"
+  },
+  {
+   "risk": "Market: FLOW price/exit liquidity; fixes FRC20 illiquid benchmark not firm bid; $5 threshold",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Count only FLOW at live $0.0129357; exclude fixes benchmark conservatively; $0.673 total gross is 7.4x below $5 regardless"
+  },
+  {
+   "risk": "Execution: Flow payer fee/sequence, access-node failure, wrong account/receiver, key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "run.sh dry-run preflight, mainnet network, env keys only, atomic tx, abort if signature invalid/balance 0; temp 0600 flow.json deleted on exit"
+  },
+  {
+   "risk": "MEV/front-running/copycat: public creation signature, anyone can race; no private mempool on Flow",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Direct access node/own node; atomic tx; preflight then immediate submit; account value $0.52 low incentive; no secret exposed"
+  },
+  {
+   "risk": "Bridge: Relay Flow EVM min/fee/rate limit; Cross-VM Bridge storage cost; CEX min/fee; wrapped asset",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live Relay ETH->Flow EVM quote 0.01 ETH->1175.94 FLOW (-1.14%); Cross-VM Bridge documented; fallback CEX/Flow Bridge/Stargate; practical min $15.38 > extractable $0.673"
+  },
+  {
+   "risk": "Regulatory/legal: signature replay/exploit of protocol bug; KYC/AML/sanctions; disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized security research, comply local law, responsible disclosure, no fake KYC"
+  },
+  {
+   "risk": "Counterparty/admin: Fixes admin keys 3/4 active can upgrade contracts; no timelock",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verified current code/hashes; single tiny tx; do not entrust/deposit funds"
+  },
+  {
+   "risk": "Token behavior: fixes FRC20 custom token transfer/exit quirks; 0.01 FLOW agency fee charged before withdrawal",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Count FLOW only; preflight fee/balance; fork exact 39.991 delta; token benchmark excluded"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/flow.json",
+  "broadcast/run.sh",
+  "broadcast/scripts/preflight.cdc",
+  "broadcast/submit.sh",
+  "broadcast/tx/replay_entrusted.cdc",
+  "broadcast/unsigned_tx.json",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/broadcast_preflight_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/flow_account_d2abb_contracts.json",
+  "evidence/flow_evm_coa_reads.json",
+  "evidence/flow_live_state.json",
+  "evidence/fork_fresh.log",
+  "evidence/poc_evm_replay_fresh_test.cdc",
+  "evidence/prices_llama.json",
+  "evidence/relay_eth_to_flow_evm_quote.json",
+  "evidence/relay_flow_evm_to_eth_quote.json",
+  "evidence/siblings_overlap.json",
+  "verdict.json"
+ ]
+}

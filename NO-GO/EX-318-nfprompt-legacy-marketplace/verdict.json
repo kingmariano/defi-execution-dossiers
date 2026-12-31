@@ -1,0 +1,169 @@
+{
+  "ex_id": "EX-318",
+  "protocol": "NFPrompt (NftMarketplace v0 legacy)",
+  "chain": "BSC (chain id 56)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142281351,
+  "state_checked_at": "2026-12-30T01:40:05Z",
+  "min_capital_usd": 0.05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 2 wei total purchase price + ~1,029,287 gas (~0.0000515 BNB = $0.0235) dust; no borrow/lender needed",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH/USDT -> Binance -> withdraw BNB on BSC (live fee 0.00001 BNB, min 0.0001 BNB, 1 conf, enabled) -> native BNB gas. Fallback Symbiosis/Stargate USDT BSC bridge -> PancakeSwap USDT/BNB (quote UNVERIFIED).",
+  "bridge_route_chain_to_eth": "BNB -> USDT on PancakeSwap (0.25% + gas) -> Binance withdraw USDT on Ethereum (fee 0.4 USDT, min 5) or ETH (fee 0.00015 ETH, min 0.001 ETH). Fallback bridge USDT BSC->Ethereum (quote UNVERIFIED). No realizable NFT proceeds to repatriate.",
+  "private_mempool": "BSC public mempool is unsafe (copycat front-runs listItem/buyItem). Use private BSC relay: bloXroute BSC private/blxr_tx endpoint with auth (https://bsc.rpc.blxrbdn.com), BlockRazor BSC validator private relay (https://bsc.blockrazor.xyz), or own full node/validator peer. run.sh broadcast requires PRIVATE_RPC_URL and rejects bsc-dataseed/publicnode.",
+  "siblings": [
+    {
+      "target": "Legacy NftMarketplace v0 (primary)",
+      "chain": "BSC",
+      "address": "0x203B859Fc25E3b2A4E051B7524C7EC9733eA29E4",
+      "liquidity": "2 confirmed approved NFTs (8,10); no observable NFT bid; paper stale asks only",
+      "estimated_extractable": "$0 realizable (paper 2x0.01 BNB=$9.13)",
+      "status": "LIVE, fork-proven at block 142281351",
+      "evidence": "evidence/live_state_parsed.json; evidence/fork_test_fresh.log"
+    },
+    {
+      "target": "Legacy v1 paused",
+      "chain": "BSC",
+      "address": "0xfb8cd07ab53b18834491f5ce276e62725c0199cb",
+      "liquidity": "marketStatus=false",
+      "estimated_extractable": "$0",
+      "status": "paused/non-extractable",
+      "evidence": "evidence/raw_rpc_codes_storage.json"
+    },
+    {
+      "target": "Legacy v2 patched",
+      "chain": "BSC",
+      "address": "0x2239cd9e6487ce40A74d589647Ed395f5c2092a1",
+      "liquidity": "marketStatus=true; spoof reverts Not Token Owner",
+      "estimated_extractable": "$0",
+      "status": "patched control",
+      "evidence": "evidence/eth_call_results.json; evidence/fork_test_fresh.log"
+    },
+    {
+      "target": "Current marketplace v2 proxy",
+      "chain": "BSC",
+      "address": "0x27b0F2B249D48a0f48ae874646267872Dc209EDe",
+      "liquidity": "stale active asks 0.03-0.06 BNB; no observable sales/bids",
+      "estimated_extractable": "$0",
+      "status": "current family; not legacy v0; spoof path not re-tested",
+      "evidence": "evidence/listing_samples.json"
+    },
+    {
+      "target": "opBNB current proxy/impl",
+      "chain": "opBNB",
+      "address": "0x29d2655c66fc999a4FA920ED153B4d4cc76aD929 / 0x4d277eb997fab2f6846b9f32cbbf1423d21ea335",
+      "liquidity": "not re-read this pass",
+      "estimated_extractable": "$0",
+      "status": "UNVERIFIED sibling (dossier non-extractable)",
+      "evidence": "addresses/nfprompt.json"
+    }
+  ],
+  "blockers": [
+    "No realizable exit: NFPrompt announced wind-down (all AI models suspended); NFP -99.5% 1y at $0.000115 after Binance 2026-07-10 and KuCoin 2026-10-14 delistings. Current BSC v2 asks 0.03-0.06 BNB and patched-legacy token7 0.01 BNB ask are stale/unfilled; no observable bid or buyer. Realizable value = $0, max = $0.",
+    "Dossier $4.55/NFT uses a stale 0.01 BNB ask on 0x2239 token7 as if a sale; no observable sale exists. Even paper 2-token ask ($9.13) is not cash.",
+    "Bug is live and fork-proven at fresh block 142281351: legacy 0x203b marketStatus=true, tokens 8 & 10 approved and stolen for 1 wei each with Safe warming; patched/unapproved controls revert. NOT a false positive/state change; NO-GO is economic/exit.",
+    "Minimum all-in capital is dust (~$0.0235 gas + 2 wei; $0.05 Binance BNB withdrawal min+fee) under $500; expected net now $0.00; flashloan unnecessary (2 wei + gas dust).",
+    "Full residual-approval set not exhaustively enumerated (supply 3,349,896; public log range limit) but non-material: any additional approved NFTs still have $0 observable exit."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: admin Safe pauses 0x203b or victims revoke ApprovalForAll before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Re-run preflight (marketStatus, owner/approval, listItem eth_call) immediately before broadcast; atomic tx"
+    },
+    {
+      "risk": "Smart contract: Safe beneficiary 2300-gas transfer reverts without warming",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Contract calls masterCopy()+getThreshold() before buyItem; fork-proven; simulate before broadcast"
+    },
+    {
+      "risk": "Market: no buyer/bid for NFPrompt NFTs; stale asks never fill",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Treat realizable value $0; NO-GO; require verified private buyer before any execution"
+    },
+    {
+      "risk": "Market: NFT value decays further as project winds down",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No inventory held; do not count paper value"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce ordering on BSC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight chain/codehash; private relay/own node; fork simulation; dust gas only"
+    },
+    {
+      "risk": "MEV/front-running: copycat copies listItem/buyItem from public mempool",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private BSC relay (bloXroute/BlockRazor) or own node; run.sh rejects public RPC; atomic contract call; worst case gas only"
+    },
+    {
+      "risk": "Bridge: ETH<->BSC route delay/failure or CEX withdrawal disabled",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Binance BNB-BEP20 enabled; fallback Symbiosis/Stargate + PancakeSwap; capital is dust"
+    },
+    {
+      "risk": "Regulatory/legal: theft/authorization bug exploitation, sanctions/jurisdiction",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; security research only; legal review; no on-chain KYC gate"
+    },
+    {
+      "risk": "Counterparty/admin: Safe admin/upgrade keys; off-chain NFPrompt platform gone",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Re-check storage/codehash; exploit is self-contained on-chain; exit already $0"
+    },
+    {
+      "risk": "Token behavior: ERC-721 safe transfer/receiver/royalty revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Contract implements onERC721Received; uses transferFrom to EOA; fork test passes"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX318Attack.s.sol",
+    "broadcast/src/EX318Attacker.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX318Fresh.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/approvals_first20.json",
+    "evidence/bridge_fees_binance.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/eth_call_results.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/gas_and_prices.json",
+    "evidence/listing_samples.json",
+    "evidence/live_state_parsed.json",
+    "evidence/nfp_market.json",
+    "evidence/nft_storage_reads.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc_codes_storage.json",
+    "evidence/source_and_bytecode_notes.md",
+    "evidence/web_evidence.md",
+    "verdict.json"
+  ]
+}

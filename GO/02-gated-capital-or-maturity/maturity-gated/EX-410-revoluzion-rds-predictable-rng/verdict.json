@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-410",
+  "protocol": "Revoluzion",
+  "chain": "BSC",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142311845,
+  "state_checked_at": "2026-12-30T05:28:51Z",
+  "min_capital_usd": 7.63,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None usable: required capital is dust ($6.54 ticket stables; $7.63 all-in from ETH treasury) and atomic flashloan is impossible because buyTickets and claimTickets are EOA-only (notContract: !_isContract(msg.sender) && msg.sender==tx.origin) and are separated by the mandatory 86,400s lottery duration; contract flashloan receiver reverts 'Contract not allowed' (fork-tested), and EIP-7702 delegation fails extcodesize check. No flashloan fee.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 12.34,
+  "max_profit_usd": 12.34,
+  "maturity_days": 1.0,
+  "maturity_date": "2026-12-31T05:40:01Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->BSC BNB via LI.FI Relay depository (source LI.FI Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE): live quote 0.0045 ETH -> 0.015192685399490708 BNB, L1 gas 0.000357047623008 ETH (~$0.56), LiFi/relayer fees ~$0.064, ~1s; fallback LI.FI LayerSwap 0.005 ETH -> 0.01703601 BNB (~24s) or CEX BNB withdrawal. BNB is BSC gas token; swap 0.014257330167797074 BNB on PancakeSwap V2 Router 0x10ED43C718714eb63d5aA57B78B54704E256024E to 5.94 BUSD + 0.597 USDT.",
+  "bridge_route_chain_to_eth": "BSC->Ethereum: BUSD gross 14.719449822686381056 -> 0.0092436 ETH via LI.FI LayerSwap (~27s, fees ~$0.174); USDT gross 5.25376303254 -> 0.003289033744710548 ETH via LI.FI Near Intents (~44s; Relay alternative quoted 4-5s); total 0.012532633744710548 ETH (~$19.70); fallback swap profits to WBNB on PancakeSwap then Relay bridge.",
+  "private_mempool": "BSC public mempool; use 48Club Privacy RPC https://privacy.bsc-rpc.com (or builder eth_sendPrivateTransaction at https://puissant-builder.48.club/), PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance, or bloXroute Protect https://bsc.rpc.blxrbdn.com via PRIVATE_RPC_URL. Buy tickets privately in the final 1-2 blocks before endTime and finalize immediately after endTime; OP=finalize aborts if currentTicketId != 23/57.",
+  "siblings": [
+    "RevoluzionRDS BUSD 0xD4D1966740Dce06C0d1ca5C542e134BFB14062c8: 12.017873679796658107 BUSD, included primary leg, net +8.779449822686381056 BUSD",
+    "RevoluzionRDS USDT 0x2e1C15023B53B2e9C3d22ee7f3AB4Fa33a10d369: 4.757405400000000001 USDT, included second leg, net +4.65676303254 USDT",
+    "RandomNumberGenerator BUSD 0x43dA1e5efb255e6323Ba2C17F57304A434d25071 / USDT 0x35133F6cC40c9A0eEA87DA2B170b10C5E7e919ff: deterministic public keyHash, root cause",
+    "DiamondDistributor 0xA72a15369Fe9840a20c40F18b1695eF168fFFa77: 0.340103398449431927 BUSD live; secondary dossier-only bug UNVERIFIED, excluded from headline",
+    "Other RDS/RNG instances: none in inventory (2 RDS + 2 RNG); 108 owner-57 creations no other lottery custody; no cross-chain sibling",
+    "Overlap: no other pocs/INDEX.csv or EX-01..EX-409 report targets these addresses; similar RNG reports EX-160/EX-305/EX-325 unrelated"
+  ],
+  "blockers": [
+    "Maturity gate: 86,400s lottery duration after permissionless kickoff; earliest maturity 2026-12-31T05:40:01Z for T0=2026-12-30T05:40:00Z; cannot be shortened",
+    "Last-buyer ordering race: any ticket bought after yours changes currentTicketId and the predicted final; private BSC RPC + final-block buy required; worst-case loss ~$7.6",
+    "Owner 0x57b230D64e41dbF808b5b253e3366C47FBeb9cae (EIP-7702 EOA) can change keyHash/RNG or close rounds; abort on preflight mismatch; dormant since Apr 2025",
+    "Dossier overstates all-in net by ~$1.07 (omits L1 gas/bridge/swap/exit costs) and USDT profit by 1 wei; corrected expected net $12.34 from ETH treasury",
+    "DiamondDistributor secondary ~$0.34 BUSD not fork-tested and excluded"
+  ],
+  "risks": [
+    {
+      "risk": "Execution: last-buyer race - a third party buys tickets after ours, changing currentTicketId and the predicted final",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Buy 6+6 tickets privately via 48Club/Pancake MEV Guard/bloXroute in final 1-2 blocks before endTime; OP=finalize asserts currentTicketId==23/57 and aborts; keep prediction off public channels; accept worst-case ticket loss ~$6.58"
+    },
+    {
+      "risk": "Smart contract/counterparty: owner changes keyHash or randomGenerator, or operator closes rounds before kickoff",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks codehashes, keyHash, token, RNG, pool balances and round status; owner dormant since Apr 2025; changeRandomGenerator requires Claimable status; abort on any mismatch"
+    },
+    {
+      "risk": "MEV/front-running: copycat steals rollover or sandwiches BSC swaps and exit bridges",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private BSC RPC/builder; slippage limits on PancakeSwap V2; tiny trade sizes; buy near endTime; finalize immediately after"
+    },
+    {
+      "risk": "Bridge/execution: Relay or LayerSwap delay/quote change on ETH->BSC or BSC->ETH exits; BSC gas spike or RPC failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes saved; LayerSwap/Relay fallbacks and CEX fallback; 10x gas spike costs <$1.6; run.sh chain/code/state guards; residual BNB recoverable"
+    },
+    {
+      "risk": "Market: BUSD or USDT depeg/slippage on exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Exit ~$19.9 across deep PancakeSwap V2 pools (>$1M each) and LI.FI; stable price risk <$0.1; keep gross payout small"
+    },
+    {
+      "risk": "Token behavior: nonstandard transfer/fee-on-transfer stablecoin",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Canonical BSC BUSD/USDT 18 decimals; fork-tested exact transfers; no fee-on-transfer observed"
+    },
+    {
+      "risk": "Regulatory/legal: BSC lottery/gambling classification, sanctions or jurisdiction restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain small-size action; user confirms jurisdiction permits; no CEX custody needed"
+    },
+    {
+      "risk": "Smart contract: deployed code differs from verified source or unknown hidden guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Runtime codehash pinned for RDS/RNG; verified source matches; fresh fork 4/4 PASS including negative controls; run.sh rechecks codehashes"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RevoluzionRdsOps.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/dex_exit_liquidity.json",
+    "evidence/economics.json",
+    "evidence/fork/RevoluzionRdsFresh.t.sol",
+    "evidence/fork/fork_test.log",
+    "evidence/fork/foundry.toml",
+    "evidence/live_prices.json",
+    "evidence/pin_block.json",
+    "evidence/raw_reads_bsc.json",
+    "evidence/siblings_overlap.json",
+    "evidence/source/rds_busd.sol",
+    "evidence/source/rds_usdt.sol",
+    "evidence/source_verification.json",
+    "verdict.json"
+  ]
+}

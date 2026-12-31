@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-339",
+  "protocol": "Daejin — CLOB settlement program (orphan LP fee fold)",
+  "chain": "Solana (mainnet-beta)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 50.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": false,
+  "blockers": [
+    "Opportunity already captured: fresh pin slot 487644757 (2026-12-30) market 883 has lp_shares=50,000,000 raw (50 USDC) and lp_fees=0 raw, versus dossier slot 487058414 lp_shares=0 and lp_fees=880,571,499 raw; vault fell 2,120.000059 -> 1,283.050926 USDC.",
+    "Existing LP position CN4brGDZZh3ZzwGqJQApntZ3PGJRGABJXjuSunvGz6BP (owner 78m79PCcHhQ5MyuNKWPQYB4Z3Epwo6mDZJ8S4MyMYLqF) holds 50,000,000 shares, reward_debt 886,949,133 raw vs total entitlement 888,060,219 raw (pending 1,111,086 raw = $1.11); original ~880.57 USDC fees already folded/claimed by it.",
+    "Fresh LiteSVM test with deployed ELF + live pinned accounts: new attacker add_liquidity(50 USDC) succeeds but claim_lp_fees credits 0 raw (reward_debt initialized to current accrued fees); no withdraw possible -> net loss of gas/opportunity, expected profit $0.",
+    "Only remaining orphan fee markets are resolved: market 394 16.916674 USDC reverts MarketInactive (6020) on add_liquidity; markets 384/399 <$0.04; 0 active markets with orphan fees. All 55 markets scanned.",
+    "Deployed program unchanged (ELF sha256 matches dossier) so no new bug; path is closed purely by state change."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

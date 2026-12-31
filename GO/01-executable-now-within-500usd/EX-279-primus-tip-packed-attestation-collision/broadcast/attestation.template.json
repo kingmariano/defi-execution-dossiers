@@ -1,0 +1,18 @@
+{
+  "_note": "Fill from your Primus SDK attestation result. You MUST request a google-account attestation with recipient = your receiving address and additionParams = exact stdout of prepare_addition_params.py. Never commit real signatures? Signature is public calldata, but keep your own copy.",
+  "recipient": "0x000000000000000000000000000000000000bEEF",
+  "request": {
+    "url": "https://developers.google.com/_d/profile/user",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "responseResolve": [
+    {"keyName": "email", "parseType": "jsonpath", "parsePath": "$[2]"}
+  ],
+  "data": "{\"email\":\"attacker_own@example.com\"}",
+  "attConditions": "[{\"op\":\"STREQ\",\"field\":\"$[2]\",\"value\":\"attacker_own@example.com\"}]",
+  "timestamp": 1798506629808,
+  "additionParams": "REPLACE_WITH_OUTPUT_OF_prepare_addition_params.py",
+  "signature": "0x00"
+}

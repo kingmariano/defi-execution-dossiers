@@ -1,0 +1,40 @@
+== EX-52 Bunni v1 preflight (read-only) ==
+chain_id=1 head_block=26682807 head_timestamp=1797904811 age_s=10
+BunniHub codehash OK (0xdbdf3c2cae70d920fdc1bfc5a216666531effacc69dbf986cc7097bbf9749c7e)
+owner=0x9a8FEe232DCF73060Af348a1B62Cdb0a19852d13 protocolFee=100000000000000000
+Safe threshold=2
+NOTE: NO-GO. No victim deposit exists; trigger cannot be manufactured permissionlessly.
+If NO-GO override is used, FUND_USDC/FUND_WETH/SEED_USDC/SEED_WETH/DONATION_LIQUIDITY are required for STAGE=arm.
+[dry-run] Running fork verification at pinned block 26682715 (no broadcast)
+No files changed, compilation skipped
+
+Ran 5 tests for test/BunniFork.t.sol:BunniForkTest
+[PASS] test_negative_control_minInitialShares_reverts() (gas: 1118042)
+Logs:
+  dust_deposit_reverted: 1
+
+[PASS] test_negative_control_no_donation() (gas: 1995240)
+Logs:
+  noDonation victim shares: 260071932695
+  noDonation USDC delta: -1
+  noDonation WETH delta: -1
+
+[PASS] test_pin_state() (gas: 40334)
+[PASS] test_poc_firstDepositorInflation_live() (gas: 2474481)
+Logs:
+  seed addedLiquidity: 26007193269
+  victim addedLiquidity: 260071932695
+  donated liquidity: 130035966347
+  victim minted shares: 1
+  victim used liquidity: 260071932695
+  attacker removed liquidity: 195053949521
+  victim usdc loss: 10000000
+  victim weth loss: 6763741017588331
+  attacker USDC delta: 2499998
+  attacker WETH delta: 1690935254377575
+
+[PASS] test_zero_supply_owed_token_no_value() (gas: 11336)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 33.71ms (52.77ms CPU time)
+
+Ran 1 test suite in 34.09ms (33.71ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+DRY-RUN COMPLETE. EX-52 is NO-GO: do not broadcast without an observed victim deposit and CONFIRM_NO_GO_OVERRIDE=YES.

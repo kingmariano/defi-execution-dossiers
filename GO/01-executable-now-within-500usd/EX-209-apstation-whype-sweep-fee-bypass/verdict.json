@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-209",
+  "protocol": "ApStation",
+  "chain": "HyperEVM",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 54786042,
+  "state_checked_at": "2026-12-24T20:46:33Z",
+  "min_capital_usd": 1.58,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (required principal 0; HyperLend Pool 0x00A89d7a5A02160f20150EbEA7a2b5E4879A1A8b Aave V3 fork, FLASHLOAN_PREMIUM_TOTAL=4 bps, WHYPE liquidity 327049.9 in hToken 0x0D745EAA9E70bb8B6e2a0317f85F1d536616bD34; 1 WHYPE loan fee 0.0004 WHYPE = $0.0275, pure cost)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 68.05,
+  "max_profit_usd": 68.13,
+  "maturity_days": 0,
+  "maturity_date": "N/A",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> HyperEVM via LI.FI/Relay: 0.001 ETH -> 0.021907930742781215 HYPE, ~2 s, fees $0.0278 + L1 gas $0.0401 ($1.5402 total, output $1.5062, min 0.021798 HYPE); fallback Hyperliquid Bridge2 on Arbitrum 0x2df1c51e09aecf9cacb7bc98cb1742757f163df7 (min 5 USDC, $1 withdraw/3-5 min) -> HyperCore -> HyperEVM system address 0x2222222222222222222222222222222222222222, or CEX withdrawal.",
+  "bridge_route_chain_to_eth": "Unwrap WHYPE via withdraw(1e18) on 0x5555...5555 -> native HYPE; LI.FI/Relay HyperEVM -> Ethereum: 1 HYPE -> 0.044238303493660733 ETH (~$68.1358), min 0.044017111976192430 ETH, ~5 s, fees $0.4098 + source gas $0.0014; fallback HyperSwap V3 router 0x6D99e7f6747AF2cDbB5164b6DD50e40D4fDe1e77 fee-3000 pool 0xe712D505572b3f84C1B4deB99E1BeAb9dd0E23c9 quotes 68.495179 USDC for 1 WHYPE, then CCTP V2 TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d domain 19 -> Arbitrum domain 3 or HyperCore Bridge2 $1 withdrawal.",
+  "private_mempool": "No documented Flashbots/MEV Blocker/private relay on HyperEVM; transactions go directly to Hyperliquid sequencer via RPC_URL. Single atomic full-balance sweep, no pre-announcement, fresh direct RPC, adequate priority fee, preflight balance; copycat race loss bounded to ~$0.00027 gas.",
+  "siblings": [
+    {
+      "target": "ApStation legacy router (PRIMARY)",
+      "chain": "HyperEVM",
+      "address": "0x909e24e764869839e0cA8328925562a6B8C742FC",
+      "liquidity_or_cap": "1e18 WHYPE; 0 native",
+      "estimated_extractable": "$68.05 all-in from ETH treasury / $68.13 with pre-funded gas",
+      "status": "LIVE, e413 eth_call returns 0x and fork PASS at block 54786042",
+      "evidence": "evidence/raw_live_state.json; evidence/fork_test.log; evidence/calculations.json"
+    },
+    {
+      "target": "ApStation current proxy",
+      "chain": "HyperEVM",
+      "address": "0x4f4b84b42059E8CaabB211Aa8F02A9cab53A6c4e",
+      "liquidity_or_cap": "0 WHYPE; 0.01 native HYPE (not sweepable; token=0 reverts 0xfb7f5079); ~$0.0066 dust unverified",
+      "estimated_extractable": "$0",
+      "status": "LIVE proxy, native not drainable via e413",
+      "evidence": "evidence/raw_live_state.json; evidence/siblings_live.json"
+    },
+    {
+      "target": "ApStation legacy holders",
+      "chain": "HyperEVM",
+      "address": "0xd90a101a59D019dF2C8533EB889A20be6E49dAEc; 0xEDD66e33454c4E52DCDA21C8A107f4db07d36240; 0x16c0Baa8a2aA77fab8d0aeCe9B6947EE1b74B943; 0x0af8f00A6d9b2AE68025Ec8E10370919440629DE; 0x6bb33723D185e8366F61D6FB9b6c11A861d1F34C; 0x52bFBc812151c3EcB0cE307C1E78ff17d33d5803",
+      "liquidity_or_cap": "1 wei WHYPE on two addresses; 0 WHYPE/0 native on others; dust only",
+      "estimated_extractable": "~$0",
+      "status": "LIVE, negligible dust",
+      "evidence": "evidence/siblings_live.json"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy balance changed or already swept",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight WHYPE.balanceOf(legacy)==1e18, paused=false, eth_call; script aborts before sending"
+    },
+    {
+      "risk": "Smart contract: proxy native 0.01 HYPE mistakenly counted",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Excluded from economics; e413 token=0 reverts 0xfb7f5079; only 1 WHYPE counted"
+    },
+    {
+      "risk": "Market: HYPE price drop or exit slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "1 WHYPE tiny vs ~6,124 WHYPE pool and Relay quote minOut; sell immediately; still >>$5 unless >93% crash"
+    },
+    {
+      "risk": "Execution: gas/RPC failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "38,646 gas at 0.1 gwei = $0.00027; retry/alternate RPC; adequate gas limit"
+    },
+    {
+      "risk": "MEV/front-running/copycat race",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Single atomic full-balance sweep direct to sequencer RPC, no pre-announcement, check balance immediately before"
+    },
+    {
+      "risk": "Bridge: Relay/LI.FI counterparty or delay",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Quote minOut 0.044017 ETH; fallback HyperSwap->USDC->CCTP or HyperCore Bridge2"
+    },
+    {
+      "risk": "Bridge: no private mempool/sequencer ordering on HyperEVM",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Submit directly to sequencer in one atomic tx; monitor mempool not available"
+    },
+    {
+      "risk": "Regulatory/legal/sanctions and counterparty admin",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless legacy immutable contract; no KYC; comply with local law; proxy upgrade cannot alter legacy"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/Sweep.s.sol",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/dexscreener_whype.json",
+    "evidence/duplicate_overlap_check.txt",
+    "evidence/flashloan_lender_hyperevm.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/hypercore_hype_l2book.json",
+    "evidence/hyperswap_exit_quote.json",
+    "evidence/lifi_quotes.json",
+    "evidence/lifi_quotes_via_jina.json",
+    "evidence/live_calldata_estimate.json",
+    "evidence/raw_live_state.json",
+    "evidence/siblings_live.json",
+    "verdict.json"
+  ]
+}

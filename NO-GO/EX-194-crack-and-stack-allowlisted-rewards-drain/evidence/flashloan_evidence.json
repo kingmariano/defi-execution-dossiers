@@ -1,0 +1,16 @@
+{
+ "required_principal": {
+  "asset": "none",
+  "eth": "0",
+  "usd": "0",
+  "note": "RewardsCrackAndStack is called with msg.value=0; it pulls no funds from caller; caller only pays Taiko gas (189,318 gas * 0.01 gwei = 1.89318e-6 ETH = $0.00291)."
+ },
+ "hypotheses": {
+  "H1_atomic_flashloan_of_required_asset": "NOT NEEDED (unnecessary): required principal is exactly 0 ETH; no token acquisition; gas-only call. Flash loan of native gas token is not possible/relevant (gas must be prepaid in ETH).",
+  "H2_acquisition_only_flashloan": "NOT APPLICABLE: no asset acquired; rewards transferred directly to msg.sender-specified receiver by Rewards contract.",
+  "H3_LP_receipt_PT_token_flashloan": "NOT APPLICABLE: exploit does not involve any LP/receipt/PT token.",
+  "H4_flashloan_plus_collateralized_loop": "NOT APPLICABLE: no collateral/principal; single-tx drain; cannot repeat (Rewards ETH/TAIKO fully transferred to 0 after one call).",
+  "H5_cross_chain_non_atomic": "NOT APPLICABLE: exploit is atomic single tx on Taiko once an allowlisted EOA key signs; funding gas on Taiko is separate non-atomic step (official bridge L1->L2 or CEX), cost ~$0.02-0.05 > value."
+ },
+ "final": "UNNECESSARY (capital is dust: 0 principal, gas $0.0029 << $500 budget); not a capital constraint. Decisive blockers are allowlist role gate and gross value $0.4565 < $5."
+}

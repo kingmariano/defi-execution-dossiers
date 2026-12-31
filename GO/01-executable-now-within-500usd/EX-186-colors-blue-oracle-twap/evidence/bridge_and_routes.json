@@ -1,0 +1,56 @@
+{
+  "sonic_to_eth_usdc_cctp_v2": {
+    "route": "wS -> USDC on Sonic via Shadow Exchange V3 wS/USDC pool 0x324963c267C354c7660Ce8CA3F5f167E05649970 (or any deep wS/USDC venue), then Circle CCTP V2 Standard Transfer: approve USDC to TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d on Sonic domain 13, depositForBurn (burn USDC), receive Circle attestation, call MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64.receiveMessage on Ethereum domain 0 -> native USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "asset": "native USDC (Sonic 0x29219dd400f2Bf60E5a23d13Be72B486d4038894 -> Ethereum 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48)",
+    "fee": "0 bps protocol fee (Circle CCTP Standard Transfer); Sonic gas; Ethereum claim gas",
+    "time": "Sonic instant finality; Circle standard attestation ~8s for Sonic source (docs) + Ethereum claim tx; allow 1-15 min",
+    "minimum": "no protocol minimum; practical >$1 due fixed gas",
+    "contracts_live_at_pin": {
+      "ethereum_block": 26702696,
+      "token_messenger_v2_code_bytes": 4351,
+      "message_transmitter_v2_code_bytes": 4351,
+      "eth_gas_price_wei": 132059081
+    },
+    "failure_modes": "Circle attestation delay, CCTP contract pause/upgrade, USDC blacklist, Ethereum congestion; fallback Sonic Gateway native UI / third-party bridge / CEX",
+    "source": "Circle CCTP supported chains & contract addresses docs (2026-12-24); live RPC code check"
+  },
+  "eth_to_sonic_funding": {
+    "route": "ETH treasury -> swap ETH to USDC on Ethereum (0.05% fee) OR use existing USDC; approve USDC to TokenMessengerV2 0x28b5a0e9... on Ethereum domain 0; depositForBurn with destinationDomain=13, minFinalityThreshold=2000 (Standard, fee 0 bps); on Sonic claim via MessageTransmitterV2 0x81D40F21... to get native USDC; optional buy S via swapping a small USDC amount on Sonic DEX and unwrap wS",
+    "asset": "native USDC",
+    "fee": "0 bps CCTP standard; Ethereum gas ~0.132 gwei (~$0.03-0.10); 0.05% Ethereum DEX swap; Sonic gas negligible",
+    "time": "Ethereum source standard ~13-19 min to attestation (Circle docs); Fast Transfer available from Ethereum at 1 bps (~$0.0016) for faster attestation; claim on Sonic seconds",
+    "minimum": "no protocol minimum; practical >$1",
+    "failure_modes": "Circle attestation delay, Ethereum gas spike, bridge pause; fallback Sonic Gateway UI (also CCTP for USDC), third-party bridge (Stargate/Axelar), CEX",
+    "note": "Docs: Sonic Gateway uses CCTP V2 for USDC; Ethereum contracts TokenDeposit 0xa1E2481a9CD0Cb0447EeB1cbc26F1b3fff3bec20, StateOracle 0xB7e8CC3F5FeA12443136f0cc13D81F109B2dEd7f; Sonic Bridge 0x9Ef7629F9B930168b76283AdD7120777b3c895b3, StateOracle 0x836664B0c0CB29B7877bCcF94159CC996528F2C3"
+  },
+  "wS_usdc_dex_liquidity": {
+    "deepest_live_venues": [
+      {
+        "dex": "Shadow Exchange V3",
+        "pair": "0x324963c267C354c7660Ce8CA3F5f167E05649970",
+        "tvl_usd": 118700.17,
+        "note": "quoted on-chain; used for exact roundtrip"
+      },
+      {
+        "dex": "Beets",
+        "pair": "0x3849AD7f879f8b8F5f41807dC2a6940765d8F14E",
+        "tvl_usd": 44581.59
+      },
+      {
+        "dex": "DeFive",
+        "pair": "0x6eB32C8dB5Ff2878acbCB6a1Ec5e301F60884dA4",
+        "tvl_usd": 11378.23
+      }
+    ],
+    "quote_data": "DexScreener live API 2026-12-24 + Shadow V3 direct pool swap fork tests at pin 84578816"
+  },
+  "sonic_gas_token": {
+    "asset": "native S",
+    "route": "swap USDC->wS on Shadow pool then wS.withdraw(amount) to native S; or bridge native S/FTM via Sonic Gateway/third-party; need ~8 S (~$0.20) for 140M gas at 55 gwei"
+  },
+  "prices": {
+    "s_usd": 0.02500176,
+    "eth_usd": 1542.19742735,
+    "timestamp_utc": "2026-12-24T20:58:56Z"
+  }
+}

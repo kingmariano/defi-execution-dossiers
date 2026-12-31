@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-136",
+  "protocol": "Metavisor",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.6534,
+  "max_profit_usd": 0.6534,
+  "min_capital_usd": 0.16,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics / $5 threshold: fresh fork at Polygon block 99628950 optimized Balancer V2 zero-fee flash (805,000 WPOL + 400 USDC, D=800,000 WPOL) yields 0.773030 USDC gross ($0.77280). USDC.e->ETH exit yields $0.74480 (fee+impact $0.02842); funding input $0.15653 - leftover POL->ETH $0.06861 + origin gas $0.00351 nets $0.09143 (includes $0.02917 Polygon gas); all-in net = $0.6534, below the $5 GO bar by 7.6x.",
+    "Absolute mathematical ceiling: idle token1 Y=51.739092 USDC; threshold allows price ratio k<1.0251; max single/repeated-pass profit before manipulation cost is Y*(k-1)/k = $1.26685 (<$5), so no size, flash lender, own capital, or loop can reach $5.",
+    "Loopability: not loopable; single optimized pass withdraws 51.679128 of 51.739092 idle USDC (99.88%), leaving ~$0.06; second pass <=$0.0015; total across passes capped by $1.267 gross.",
+    "Fee lenders worse: Aave V3 5 bps premium costs ~$0.511 at D=10k and ~$22.95 at D=800k, exceeding gross; Uniswap V3 0.05% flash fee same; Balancer V2 0% is best feasible.",
+    "Gas arithmetic in dossier was 1000x too low (1,042,463*275 gwei = 0.286677 POL/$0.0162, not 0.000286677 POL/$0.0000162); fresh gas 1,843,056*276 gwei = 0.508684 POL ($0.02917). Even corrected, still sub-threshold; verdict would require >$200+ idle USDC at this band/cost."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

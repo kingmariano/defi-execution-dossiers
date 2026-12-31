@@ -1,0 +1,106 @@
+{
+  "ex_id": "EX-341",
+  "protocol": "DevFridge",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 487665072,
+  "state_checked_at": "2026-12-30T04:43:15Z",
+  "min_capital_usd": 0.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "n/a",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "LiFi relaydepository: 0.002 ETH ($3.0832) -> 0.051582579 SOL ($3.0611; fees $0.0077+$0.0001+$0.0235 + L1 gas $0.0147, ~1s); 0.005 ETH ($7.7081) -> 0.129464978 SOL ($7.6830). Fallback Relay/Wormhole Portal/deBridge/CEX; native SOL is gas token.",
+  "bridge_route_chain_to_eth": "LiFi relaydepository: 0.01 SOL ($0.5934) -> 0.000365574879 ETH ($0.5636; fees $0.0015+$0.0043+$0.0205 + gas $0.0013, ~4s). Fallback Wormhole Portal wSOL->ETH, deBridge, CEX (KYC); fixed fees dominate dust; accumulate >=~0.01 SOL.",
+  "private_mempool": "No general private mempool on Solana (TPU/gossip to leader). Mitigation: single atomic tx, own/staked RPC or direct TPU/Jito bundle (endpoint/tip not hardcoded/verified), priority fee/ComputeBudget, never split; no copycat value because actor recovers own principal only and victim claim needs depositor signer.",
+  "siblings": [
+    "DevFridge program 9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6 single deployment; fresh 122 locks/23 mints/122 vaults, 0 mismatches, 22 active/100 expired; PASTA locked 139,794,053.719146 (14.53% supply)",
+    "PASTA direct-fee locks (73 locks): fee burned directly; only depositor can claim; $0 outsider extraction",
+    "Existing non-PASTA locks (49 locks, 22 mints; 22 active incl. treasury GxPoKNX26GCisuH8Sdr8rtfZY98L5t5eegKtDzSA9P6W): claim requires depositor signer + lock.depositor binding; exact-ELF victim test + 1000-tx fuzz 0 victim loss",
+    "No other chain/deployment sibling found; pocs/INDEX.csv and prior EX reports mention only EX-341 for DevFridge; no duplicate"
+  ],
+  "blockers": [
+    "No external value transfer: actor locks own tokens and recovers own principal (98% remainder + 2% fee routed to own LP); gross external extraction $0; the 2% saved is actor's own fee avoidance, not protocol/victim value",
+    "PASTA is not tradable: Jupiter both directions HTTP 400 TOKEN_NOT_TRADABLE and DexScreener 0 pairs; 1 PASTA burn cannot be acquired/valued and no pool can be seeded; realizable value $0",
+    "Existing non-PASTA locks cannot be claimed by outsider: depositor signer + lock.depositor binding; exact-ELF test_attacker_cannot_claim_victim_lock and 1000-tx fuzz show 0 victim vault loss/0 attacker gain",
+    "Attempt costs >=1 PASTA burned (unpurchasable/unpriced) + AMM pool setup/rent (~0.02-0.1 SOL) + AMM trading fee + tx fees; returns own principal only, never positive, no loop; max $0",
+    "Real Jupiter v6 mainnet pool route not constructed (LiteSVM mock at JUP6; deployed fridge ELF exact); even if route works, economics remain $0 external profit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: route validation, fee rounding, overflow lockup, wrong accounts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exact-ELF LiteSVM 8/8 pass; preflight ProgramData hash; simulateTransaction; abort on err"
+    },
+    {
+      "risk": "External route model: real Jupiter v6 mainnet pool route unverified (LiteSVM mock)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Label UNVERIFIED; exact deployed ELF verified; route only moves own fee; NO-GO economics unchanged"
+    },
+    {
+      "risk": "Market/liquidity: PASTA 0 pairs/TOKEN_NOT_TRADABLE, no exit, 1 PASTA burn unacquirable",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live Jupiter/DexScreener checks; do not execute; realizable value $0"
+    },
+    {
+      "risk": "Execution: wrong cluster/RPC, blockhash expiry, CU/size, key handling",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dry-run default; env-only keys; genesis/RPC check; simulation before any forced send"
+    },
+    {
+      "risk": "MEV/front-running: copycat observes claim; leader ordering; no private mempool",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Atomic tx, own/staked RPC/Jito optional; victim claim needs signer; no stealable external value"
+    },
+    {
+      "risk": "Bridge: LiFi/Relay/Wormhole counterparty, fixed fee, route outage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Small amounts; live quotes; fallbacks Wormhole/deBridge/CEX; no profit to bridge"
+    },
+    {
+      "risk": "Regulatory/legal: Solana token rules, sanctions, PASTA meme token, KYC fallback",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "On-chain only, tiny amounts, sanctions screening; no CEX required"
+    },
+    {
+      "risk": "Counterparty/admin: upgrade authority 7rXY... single key; PASTA ecosystem illiquid; program changes",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify ELF hash each run; mint/freeze revoked; abort on hash change; no long-term funds locked"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/devfridge_guard.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/bridge_summary.json",
+    "evidence/calculations.json",
+    "evidence/devfridge_litesvm_tests_fresh.log",
+    "evidence/lifi_quotes_raw.json",
+    "evidence/liquidity_quotes_raw.json",
+    "evidence/pasta_claim_sim.log",
+    "evidence/run_dry.log",
+    "evidence/solana_fresh_state_raw.json",
+    "evidence/solana_fresh_vaults.json",
+    "evidence/submit_refuse.log",
+    "verdict.json"
+  ]
+}

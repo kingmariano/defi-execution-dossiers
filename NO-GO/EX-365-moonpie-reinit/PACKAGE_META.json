@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-365",
+  "protocol": "MoonPie",
+  "chain": "Asset Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.010057,
+  "max_profit_usd": 0.010057,
+  "min_capital_usd": 3.34e-05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live capped value < $5: total extractable 6.831832530031055982 xRWA (V2 0.001788630031055982 + legacy 6.8300439). Realizable at live Uni V3 price $0.001478056 USDT/xRWA = $0.010098 gross, $0.010057 net after DEX fees/buy/gas. Stale oracle ($0.012639, updated 2026-09-30) would imply $0.08635 but is 8.55x above DEX/Arbitrum market ($0.001409) and not realizable.",
+    "One-shot static balances: 17 clones holding xRWA are fully drained in one pass; loops=0; no time-accrual/epoch stream; 27 other clones and new deployment count zero since block 1748603.",
+    "ETH bridge/repatriation uneconomic: Asset Chain Bridge USDT fulfillment on Ethereum costs >$0.01 gross; native RWA/source gas and bridge claim exceed value; net to ETH treasury $0.",
+    "Dossier claimed legacy sub-1-token xRWA not extractable; live fork proves top-up+legacy buy unlocks all 6.8300439 xRWA (still <$5). Dossier also valued at stale oracle; live DEX is 8.55x lower. What would flip: extractable xRWA >= ~3,383,000 at current DEX price (or original-token exit liquidity plus much larger balance).",
+    "Flashloan does not change value: Uni V3 xRWA/USDT pool can flash 0.0157852 xRWA for 0.3% fee = 0.00004736 xRWA ($7e-8), repay 0.0158325 xRWA; working capital is already dust $0.0000234."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

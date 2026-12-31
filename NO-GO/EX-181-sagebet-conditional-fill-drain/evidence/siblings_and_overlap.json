@@ -1,0 +1,66 @@
+{
+ "ex_id": "EX-181",
+ "overlap_check": {
+  "pocs_index_matches": [
+   "pocs/INDEX.csv row EX-181 (this dossier) only"
+  ],
+  "existing_reports_matches": [],
+  "note": "No duplicate EX dossier or prior EX-01..EX-83 report overlaps SageBet/these markets."
+ },
+ "siblings": [
+  {
+   "target": "SageBet active USDC.e markets M0-M3 (target)",
+   "chain": "Arbitrum One",
+   "address": "M0 0x7a67A8d70F3316F608519F5AAC3fAfd52e41BE7A; M1 0x5fddE22b3a6a5B15059f47844f04424D7d981915; M2 0x77da7f75A998c0Bba3dDe2507393cBAE9B56f20d; M3 0x6Cf33B87D9818a6135751646c553a8D5F59b13eF",
+   "tvl_liquidity": "USDC.e balances 1,749,647 + 58,372 + 56,641 + 56,223 = 1,920,883 raw ($1.920883); USDC.e/USDC 0.01% pool 0x8e2957 holds 17.03M USDC.e / 10.37M USDC; Across native USDC Arb->Ethereum supports exit",
+   "estimated_extractable_usd": 1.823602,
+   "status": "NO-GO (<$5): fork-PASS gross $1.823602; all-in net ~$1.64 direct / ~$1.66 flashloan best-case; optimized boundary gross $1.831528",
+   "evidence": "evidence/raw_rpc_pinned_536389736.json; evidence/fork_fresh_pin.log; evidence/aave_flashloan_fork.log; evidence/exit_liquidity_fork.log; evidence/bids_live_check.json"
+  },
+  {
+   "target": "Other active USDC.e dust markets",
+   "chain": "Arbitrum One",
+   "address": "0x7239b45C0b0F0B5e0E92758272969C4691e82593 (14 raw), 0x14b21D5fA2FDbaeCf2af2654716949CB46AD1744 (1), 0x5B36f038DEF45DA2356f015dE03eACaa4371D7a8 (1), plus zero-balance active markets",
+   "tvl_liquidity": "16 raw USDC.e total ($0.000016)",
+   "estimated_extractable_usd": 1.6e-05,
+   "status": "Dust; total active USDC.e across all 13 active USDC markets = 1,920,899 raw ($1.920899). No meaningful addition.",
+   "evidence": "evidence/raw_rpc_pinned_536389736.json market_scan"
+  },
+  {
+   "target": "Inactive market 0xe8FB5b50E3eFC3fc61d467BBA420d3f82f96e1A1",
+   "chain": "Arbitrum One",
+   "address": "0xe8FB5b50E3eFC3fc61d467BBA420d3f82f96e1A1",
+   "tvl_liquidity": "14,793,106 raw USDC.e ($14.793106)",
+   "estimated_extractable_usd": 0.0,
+   "status": "Blocked: isMarketActive()=false; all order paths require E1; toggleMarketStatus onlyOwner (Safe 0x35475f...); fork negative control confirms E1 revert",
+   "evidence": "evidence/fork_fresh_pin.log; evidence/raw_rpc_pinned_536389736.json"
+  },
+  {
+   "target": "Inactive market 0xD0fB78baF051C03E5fF723A1eCC9402a26Dd3398 (omitted by dossier)",
+   "chain": "Arbitrum One",
+   "address": "0xD0fB78baF051C03E5fF723A1eCC9402a26Dd3398",
+   "tvl_liquidity": "1,846,155 raw USDC.e ($1.846155)",
+   "estimated_extractable_usd": 0.0,
+   "status": "Blocked: isMarketActive()=false and isMarketResolved=true; owner-only toggle; not extractable unprivileged",
+   "evidence": "evidence/raw_rpc_pinned_536389736.json market_scan"
+  },
+  {
+   "target": "Other 6 older factories (G0,G2-G6): TT test-token markets and resolved G1 markets",
+   "chain": "Arbitrum One",
+   "address": "53 markets total across 8 factories; see inventory.json/raw scan",
+   "tvl_liquidity": "TT test token (6 dec) totalSupply 1e15 with no DEX price/liquidity; G1 active resolved USDC.e markets hold 0/1 raw each",
+   "estimated_extractable_usd": 0.0,
+   "status": "Not value-bearing; TT markets have no exit/liquidity; resolved G1 markets have no collateral left",
+   "evidence": "research/.../sagebet/evidence/inventory.json; evidence/raw_rpc_pinned_536389736.json"
+  },
+  {
+   "target": "Other chains",
+   "chain": "none",
+   "address": "n/a",
+   "tvl_liquidity": 0,
+   "estimated_extractable_usd": 0.0,
+   "status": "Dossier/DefiLlama list SageBet only on Arbitrum One; deployer 0x5721... nonce 32 created all 20 contracts on Arbitrum; no cross-chain sibling found",
+   "evidence": "research/.../sagebet/evidence/inventory.json"
+  }
+ ]
+}

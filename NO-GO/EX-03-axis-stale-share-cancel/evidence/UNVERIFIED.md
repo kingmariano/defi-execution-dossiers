@@ -1,0 +1,8 @@
+# EX-03 UNVERIFIED / caveats
+
+- **Victim deposit timing/size is not observable in advance**: no third-party deposit exists at pin and no permissionless protocol function can force one. Organic deposits occur (12 Deposit events in the previous 20,000 blocks / 2 in the last 10,000 blocks at pin), but future deposits are unknown. `UNVERIFIED`: whether any third-party depositor will deposit while an attacker request is pending before `periodFinish` 2026-12-22T13:50:11Z.
+- **External permissionless deposit wrapper**: the protocol's `deposit(assets,receiver)` pulls USDx from `msg.sender`; no Axis contract/wrapper can make a third party deposit. Whether an unlisted external contract holding USDx exposes a permissionless deposit trigger was not exhaustively enumerated (`UNVERIFIED`, no such wrapper observed in Axis docs/contracts).
+- **Vault redemption servicing liveness**: `serviceRedemptions` is `REDEMPTION_SERVICER_ROLE` held by Safe `0xdeB538...`; recent live pending/claimable balances show servicing occurs, but future servicing timing during the 7-day cooldown exit is off-chain/UNVERIFIED. Curve exit of a multi-million-dollar sUSDx position is not viable (pool drains at ~$467k USDx).
+- **Exact gas for future transactions**: gas price moves; calculations use pin `eth_gasPrice` 83,833,428 wei and ~716k gas (~$0.09 at ETH $1,480.62). Actual gas may vary.
+- **Exact per-address restrictions/blacklists**: attacker address clean at test; future restriction is privileged (`RESTRICTION_ROLE` Safe).
+- **Live price snapshot**: CoinGecko BTC $44,893 / ETH $1,480.62 / USDT $0.9993 captured 2026-12-22T01:03Z; USDx Curve quote 0.999210 USDT/USDx at pinned block.

@@ -1,0 +1,56 @@
+Compiling 20 files with Solc 0.8.26
+Solc 0.8.26 finished in 25.30s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+   --> test/LiveFork.t.sol:160:5:
+    |
+160 |     function test_negative_control_seeded_vault_not_unseeded() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 5 tests for test/LiveFork.t.sol:LiveForkTest
+[PASS] testFuzz_live_victim_zero_shares(uint96) (runs: 1000, μ: 1199818, ~: 1199918)
+Logs:
+  Bound result 19000000000000007796
+
+[PASS] test_negative_control_guarded_functions_revert() (gas: 131715)
+Logs:
+  compound_reverted true
+  rescueTokens_reverted true
+  nfpm_collect_unauthorized_reverted true
+
+[PASS] test_negative_control_no_victim_no_profit() (gas: 998691)
+Logs:
+  no_victim ITP pnl -2
+  no_victim cbEGGS pnl -2
+  no_victim totalShares 0
+  pendingFees unchanged true
+
+[PASS] test_negative_control_seeded_vault_not_unseeded() (gas: 109262)
+Logs:
+  seeded totalShares 3745008985956208098
+  seeded totalLiquidity 3834932058078827614
+
+[PASS] test_positive_control_live_victim_shares_zero() (gas: 1398385)
+Logs:
+  block 73543256
+  initial totalShares 0
+  initial totalLiquidity 0
+  attacker seed shares 1
+  gas_seed 556467
+  donation liquidity 322490018577790231
+  donation used0 49999999999999999998
+  donation used1 2079996241646070
+  gas_donate 185474
+  victim shares 0
+  victim spent ITP 9999999999999999969
+  victim spent cbEGGS 415999248329214
+  gas_victim_deposit 307557
+  gas_withdraw 239515
+  attacker ITP pnl 9999999999999999967
+  attacker cbEGGS pnl 415999248329212
+  pendingFees unchanged true
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 18.76s (25.88s CPU time)
+
+Ran 1 test suite in 18.76s (18.76s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

@@ -1,0 +1,54 @@
+{
+ "eth_to_solana": {
+  "quote_source": "LI.FI /quote 2026-12-30 (public API)",
+  "params": {
+   "fromChain": 1,
+   "toChain": 1151111081099710,
+   "fromToken": "ETH native",
+   "toToken": "So11111111111111111111111111111111111111112",
+   "fromAmount": "0.01 ETH (~$15.4)",
+   "toAddress": "HSNvdhAEvXtNfMjE5h6qyVSQmqQ1weEhg8LFi8Z11vMn",
+   "slippage": 0.01
+  },
+  "tool": "relaydepository",
+  "duration_s": 1,
+  "toAmount_sol": 0.256665325,
+  "quote_toAmount": "256665325",
+  "feeCosts": [
+   {
+    "name": "LIFI Fixed Fee",
+    "amountUSD": "0.0385",
+    "percentage": "0.0025"
+   },
+   {
+    "name": "Relayer Gas fee",
+    "amountUSD": "0.0549",
+    "percentage": "0.0036"
+   },
+   {
+    "name": "Relayer Service fee",
+    "amountUSD": "0.0446",
+    "percentage": "0.0029"
+   }
+  ],
+  "total_fees_usd": 0.138,
+  "gas_token_sol_acquired": "same route outputs SOL; 0.01 ETH yields 0.256665 SOL; only ~0.000891 SOL rent floor needed; fixed fees $0.138 dwarf max profit $0.0368",
+  "fallbacks": [
+   "LI.FI/Relay/Jumper other tools",
+   "Wormhole Portal ETH/SOL wrapped route",
+   "deBridge DLN ETH->Solana",
+   "CEX (Coinbase/Binance/Kraken) ETH sell -> SOL withdraw (KYC, withdrawal fee/min)"
+  ]
+ },
+ "solana_to_eth": {
+  "live_quote": "UNVERIFIED: LI.FI /quote returned HTTP 429 rate limit (retry in 47 minutes) after earlier 0.001 SOL quote returned 422 Unprocessable Entity (below minimum); reverse fixed fee expected same order as forward ($0.138) > max profit $0.0368",
+  "routes": [
+   "LI.FI/Relay/Jumper SOL->ETH (same protocol as forward; fixed+relayer fees)",
+   "Wormhole Portal SOL->ETH/wrapped",
+   "deBridge DLN Solana->Ethereum",
+   "CEX deposit SOL -> sell -> withdraw ETH (KYC, withdraw fee/min)"
+  ],
+  "conclusion": "Any route costs >=~$0.14 fixed vs max profit $0.0368 (and typical $0.0071); net to ETH treasury negative. Max on-chain realizable value only $0.0368; repatriated value $0."
+ },
+ "conclusion": "Cross-chain funding/repatriation cannot be economic at $0.00062 SOL profit; EVM treasury route requires ~$15+ bridge ticket with ~$0.14 floor fees."
+}

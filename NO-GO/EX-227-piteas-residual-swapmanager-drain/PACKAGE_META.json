@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-227",
+  "protocol": "Piteas",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.68,
+  "max_profit_usd": 2.69,
+  "min_capital_usd": 0.25,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "At pin 28435113 PAXG residual 786,107,203,172,191 wei quotes 548,508,990,426,960,868,724,844 WPLS -> 2,694,947 raw USDC = $2.69428 gross; gross ceiling < $5",
+    "Fork sweep of all 30 ERC-20 residuals succeeds for 14 tokens totalling 550,959.113453507128281828 WPLS -> 2,706,982 raw USDC = $2.70631 gross; after target gas $0.00203, 0.30% bridge fee $0.00808, PulseChain burn gas and Ethereum claim gas $0.00414, net now = $2.67969 (all-token max $2.69168), < $5",
+    "Not loopable/time-accruing: residual is one-shot static balance; owner 0x36900BA7...6A4 can withdraw at any time; after sweep active SwapManager ERC-20 balance is zero",
+    "Flashloan cannot fix gap: required capital 1 wei WPLS + 412.38 PLS gas = $0.002; even fee-free Balancer flashloan does not create value beyond the SwapManager's own residual balances",
+    "Legacy managers holding PLS/tokens are unreachable (onlyRouter active router, whose slot1 is fixed to active SwapManager, changeSwapManager onlyOwner); router custody is delta-protected. What flips verdict: active residual >= ~$5 (PAXG >= ~0.00146 PAXG / WPLS ~1.85x) or new valuable residuals"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

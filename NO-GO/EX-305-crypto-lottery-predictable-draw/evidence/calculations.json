@@ -1,0 +1,112 @@
+{
+ "prices_usd": {
+  "POL": 0.053927,
+  "CELO": 0.04939245,
+  "AVAX": 5.51,
+  "ETH": 1542.18
+ },
+ "chains": {
+  "polygon": {
+   "chain_id": 137,
+   "pin_block": 99926046,
+   "unit": "POL",
+   "lottery_balance_raw": "5840000000000000000",
+   "lottery_balance_native": 5.84,
+   "ticket_price_raw": "1000000000000000000",
+   "payout_raw": "10000000000000000000",
+   "secret_slot30": 102,
+   "attacker_spent_raw": "4160000000000000000",
+   "attacker_spent_native": 4.16,
+   "gross_usd": 0.314934,
+   "gas_used_fork": 1455733,
+   "gas_price_wei": 275000000000,
+   "gas_native": 0.400326575,
+   "gas_usd": 0.021588,
+   "net_after_gas_usd": 0.293345,
+   "upfront_usd": 0.224336,
+   "min_capital_chain_with_gas_usd": 0.245925,
+   "loopable": false,
+   "post_exploit_balance_raw": 0,
+   "cl_token_dex_pairs": 0
+  },
+  "celo": {
+   "chain_id": 42220,
+   "pin_block": 86693844,
+   "unit": "CELO",
+   "lottery_balance_raw": "1000000000000000000",
+   "lottery_balance_native": 1.0,
+   "ticket_price_raw": "1000000000000000000",
+   "payout_raw": "10000000000000000000",
+   "secret_slot30": 0,
+   "attacker_spent_raw": "9000000000000000000",
+   "attacker_spent_native": 9.0,
+   "gross_usd": 0.049392,
+   "gas_used_fork": 1449791,
+   "gas_price_wei": 202572379428,
+   "gas_native": 0.2936876125432995,
+   "gas_usd": 0.014506,
+   "net_after_gas_usd": 0.034886,
+   "upfront_usd": 0.444532,
+   "min_capital_chain_with_gas_usd": 0.459038,
+   "loopable": false,
+   "post_exploit_balance_raw": 0,
+   "cl_token_dex_pairs": 0
+  },
+  "avalanche": {
+   "chain_id": 43114,
+   "pin_block": 104415588,
+   "unit": "AVAX",
+   "lottery_balance_raw": "100000000000000000",
+   "lottery_balance_native": 0.1,
+   "ticket_price_raw": "50000000000000000",
+   "payout_raw": "500000000000000000",
+   "secret_slot30": 0,
+   "attacker_spent_raw": "400000000000000000",
+   "attacker_spent_native": 0.4,
+   "gross_usd": 0.551,
+   "gas_used_fork": 1479267,
+   "gas_price_wei": 20000000000,
+   "gas_native": 0.02958534,
+   "gas_usd": 0.163015,
+   "net_after_gas_usd": 0.387985,
+   "upfront_usd": 2.204,
+   "min_capital_chain_with_gas_usd": 2.367015,
+   "loopable": false,
+   "post_exploit_balance_raw": 0,
+   "cl_token_dex_pairs": 0
+  }
+ },
+ "totals": {
+  "gross_usd": 0.915326,
+  "gas_usd": 0.19911,
+  "upfront_usd": 2.872868,
+  "net_after_gas_usd": 0.716217,
+  "min_capital_all_three_usd": 3.071978
+ },
+ "bridge_notes": {
+  "across_eth_to_poly_usdc_1usd_relay_fee_usd": 0.004843,
+  "across_poly_to_eth_usdc_1usd_relay_fee_usd": 0.011378,
+  "across_eth_to_avax_usdc_1usd_relay_fee_usd": 0.021233,
+  "across_avax_to_eth_usdc_1usd_relay_fee_usd": 0.011378,
+  "across_celo_routes": "ROUTE_NOT_ENABLED at quote time; fallback Relay/LiFi/Squid or CEX",
+  "lifi_relay_quote_status": "UNVERIFIED live quotes at 2026-12-30 (LiFi rate-limit 429 'retry in 1 hour'; Relay /quote 429 requires API key for /quote/v3). Route names and fallbacks documented in evidence/bridge_and_mempool_notes.md.",
+  "estimated_roundtrip_bridge_fee_usd": 0.06,
+  "reported_expected_net_after_gas_and_est_bridge_usd": 0.6562,
+  "reported_max_gross_usd": 0.9153
+ },
+ "flashloan": {
+  "decision": "unnecessary (capital is dust/under budget with exact numbers)",
+  "upfront_total_all_chains_usd": 2.8729,
+  "min_capital_total_with_gas_usd": 3.071978,
+  "budget_usd": 500,
+  "atomic_native_flashloan": {
+   "polygon": "feasible: Aave V3 aWPOL liquidity 28,370,178.27 WPOL (5bps) and Balancer V2 Vault 877,379.84 WPOL (0%); unnecessary for $0.22",
+   "avalanche": "feasible: Aave V3 aWAVAX liquidity 10,142,671.25 WAVAX (5bps); unnecessary for $2.20",
+   "celo": "no Aave V3 pool at canonical address; Balancer vault wrapped CELO 0.000429 < 9 CELO needed; self-fund dust $0.44"
+  },
+  "acquisition_only": "not needed; required native ticket+topup is $0.22/$0.44/$2.20 per chain and is recovered in the same tx",
+  "lp_receipt_pt_flashloan": "not applicable: no LP/receipt/PT token is used by the exploit",
+  "flashloan_plus_collateralized_loop": "not applicable: no collateral/leverage loop; single-shot drain of pre-existing native balance; not repeatable",
+  "cross_chain_non_atomic": "exploit is atomic per chain; no multi-block lock or cross-chain leg inside exploit"
+ }
+}

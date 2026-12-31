@@ -1,0 +1,62 @@
+{
+ "pinned_block": 142304660,
+ "simple_prices": {
+  "bnb_usd": "454.565065909567822678223342301899808334384115862137362092120",
+  "try_usd": "0.893308525248393944317633713343495776631603340616366481336360",
+  "try_BNB": "0.00196519396725068774562569147677979581682870408430350053128793",
+  "fegex_record_TRY_BNB": "0.00140661364688963401383581465815946161079519184200784947554708",
+  "fegex_vs_market_ratio": "0.715763263235277851315363047807667746577104234698629628816485"
+ },
+ "dossier_direction_A_fresh_pin": {
+  "what": "PancakeSwap buy TRY with 0.0002 BNB then Fegex SELL loop (dossier path)",
+  "fresh_fork_delta_BNB": "-0.0002",
+  "fresh_fork_delta_usd": "-0.0909130131819135645356446684603799616668768231724274724184240",
+  "first_SELL_result": "revert ERR_MATH_APPROX",
+  "reason": "Pancake TRY/WBNB reserves moved from (4.296e-3 WBNB / 7.018 TRY) at dossier pin to (0.007709 WBNB / 3.9228 TRY) at fresh pin: external TRY price rose from 0.000612 to 0.001965 BNB/TRY (3.21x), while Fegex stored records are unchanged at 0.0014066 BNB/TRY; selling TRY into Fegex is ~28.4% below market and the SELL spotPriceAfter check now reverts as fBNB actual free balance drifted +1.151e11 wei above the stale stored record."
+ },
+ "current_best_reverse_path": {
+  "what": "Fegex P_bc26 BUY TRY (constructor, noContract bypass) then sell TRY on PancakeSwap (pristine fork block 142304660)",
+  "optimal_input_BNB": "0.00015",
+  "gross_wei": "19202048166693",
+  "gross_BNB": "0.000019202048166693",
+  "gross_usd": "0.00872858029049149952198632223930259420915822859390581443489353",
+  "execution_gas_measured": "533425",
+  "assumed_tx_intrinsic_and_calldata": "27000",
+  "total_gas_est": "560425",
+  "gas_price_wei": "50000000",
+  "gas_cost_excl_intrinsic_usd": "0.0121238185141405607906065643183695452630384423501880311186995",
+  "gas_cost_incl_intrinsic_usd": "0.0127374813531184773512221658304771100042898609066019165575238",
+  "net_usd_excl_intrinsic": "-0.00339523822364906126862024207906695105388021375628221668380597",
+  "net_usd_incl_intrinsic": "-0.00400890106262697782923584359117451579513163231269610212263027",
+  "breakeven_gas_price_wei_excl_intrinsic": "35997653.2159028916904906969114683413788255143647185639968130",
+  "conclusion": "net negative at live eth_gasPrice 50,000,000 wei even with zero intrinsic gas; even at 0 gas max gross $0.0087 < $5"
+ },
+ "free_reserve_upper_bound": {
+  "free_fBNB": "0.001164303157492109",
+  "free_fBNB_usd": "0.529251541524118452469563144243551404698263950528565740324308",
+  "free_TRY": "0.707951832946855948",
+  "free_TRY_usd_at_market": "0.632419407836653238467924760890822963115222317303189687484748",
+  "total_free_reserve_usd": "1.16167094936077169093748790513437436781348626783175542780906",
+  "note": "Absolute upper bound if a buyer paid full external market value for every free unit in the pool. Below $5 regardless of gas/arb curve."
+ },
+ "bridge_and_all_in": {
+  "eth_to_bsc_quote_0.001ETH": {
+   "input_usd": "1.54164",
+   "output_BNB": "0.003323296191495527",
+   "fee_impact_usd": "0.030084",
+   "time_s": "1"
+  },
+  "bsc_to_eth_quote_0.0001BNB": {
+   "input_usd": "0.0454565065909567822678223342301899808334384115862137362092120",
+   "output_ETH": "0.000013534463094712",
+   "fee_impact_usd": "0.024612",
+   "time_s": "4"
+  },
+  "bridge_roundtrip_fee_min_usd": "~0.0547",
+  "all_in_net_usd": "negative (gross $0.0087 < bridge fees alone)",
+  "min_capital_onchain_usd": "0.0809222412395536507529556671757620812544474782859225208713418",
+  "note": "On-chain capital = 0.00015 BNB input + ~0.0000281 BNB gas = ~$0.0809; ETH->BSC bridge quote min 0.001 ETH gives 0.003323 BNB with ~$0.030 fee; bridge minimum input 0.001 ETH = $1.54 if funding from ETH treasury."
+ },
+ "max_profit_all_in_usd": 0.0,
+ "expected_profit_now_usd": 0.0
+}

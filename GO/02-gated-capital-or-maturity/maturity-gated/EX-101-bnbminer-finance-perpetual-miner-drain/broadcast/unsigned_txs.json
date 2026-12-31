@@ -1,0 +1,42 @@
+{
+ "chainId": 56,
+ "network": "BSC mainnet",
+ "note": "Unsigned templates only. No private key/signature included. from=placeholder; nonce must be filled from chain. Data calldata is exact for BNBMiner 0xce93F9827813761665CE348e33768Cb1875a9704. Recommended flow: buy once (0.329 BNB default = optimal 2-cycle live size), then call sellEggs every >=30 days after lastHatch (at least 2 sells for net profit; decay each cycle). Default RPC is read-only; submit broadcast via private route env PRIVATE_RPC_URL.",
+ "transactions": [
+  {
+   "step": 1,
+   "name": "buyEggs",
+   "to": "0xce93F9827813761665CE348e33768Cb1875a9704",
+   "valueWei": "329000000000000000",
+   "data": "0xdb6638650000000000000000000000000000000000000000000000000000000000000000",
+   "gasEstimate": 155000,
+   "from": "<SIGNER_ADDRESS>",
+   "nonce": "<NONCE>",
+   "chainId": 56
+  },
+  {
+   "step": 2,
+   "name": "sellEggs_cycle1_after_30_days",
+   "to": "0xce93F9827813761665CE348e33768Cb1875a9704",
+   "valueWei": "0",
+   "data": "0x3955f0fe",
+   "gasEstimate": 94000,
+   "from": "<SIGNER_ADDRESS>",
+   "nonce": "<NONCE+1>",
+   "chainId": 56,
+   "earliestAfter": "lastHatch+2592000 seconds"
+  },
+  {
+   "step": 3,
+   "name": "sellEggs_cycle2_after_60_days",
+   "to": "0xce93F9827813761665CE348e33768Cb1875a9704",
+   "valueWei": "0",
+   "data": "0x3955f0fe",
+   "gasEstimate": 94000,
+   "from": "<SIGNER_ADDRESS>",
+   "nonce": "<NONCE+2>",
+   "chainId": 56,
+   "earliestAfter": "cycle1 timestamp+2592000 seconds"
+  }
+ ]
+}

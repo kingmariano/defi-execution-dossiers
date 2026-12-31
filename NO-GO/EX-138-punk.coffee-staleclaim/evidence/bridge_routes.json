@@ -1,0 +1,16 @@
+{
+  "treasury_chain": "Ethereum mainnet (chain id 1)",
+  "target_chain": "BNB Smart Chain (chain id 56)",
+  "gas_token": "BNB",
+  "eth_to_bsc": {
+    "primary": "Centralised exchange route: deposit ETH/ERC20 on Ethereum to Binance, withdraw BNB BEP20 or USDT BEP20 to BSC; KYC required; fee/time/min UNVERIFIED (off-chain quote not available in session).",
+    "fallback": "Permissionless third-party bridge (Stargate/LayerZero, Orbiter, Relay); live quote APIs: Relay POST /quote returned HTTP 429 (no API key), Across returned HTTP 404 -> exact quote UNVERIFIED. Gas acquisition after bridge: swap USDT->WBNB on PancakeSwap V2 pair 0x16b9a82891338f9bA80E2d6970FDDa79D1eb0dAE (live reserves 6,203,709.08 USDT + 13,543.67 WBNB -> BNB $458.14, matches Chainlink $457.632).",
+    "failure_modes": ["CEX KYC/sanctions/withdrawal freeze", "bridge liquidity/contract risk", "BSC validator/reorg risk"]
+  },
+  "bsc_to_eth": {
+    "primary": "Sell USDT->BNB on PancakeSwap V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E (pair 0x16b9a82891338f9bA80E2d6970FDDa79D1eb0dAE) and/or withdraw via Binance BNB BEP20 -> ETH/ERC20 on Ethereum; fee/minimum UNVERIFIED.",
+    "fallback": "Stargate/LayerZero or other liquidity bridge; live quote UNVERIFIED (API errors). Single-market payout 5.57588 USDT is below typical CEX/bridge minimum/fee economics at size.",
+    "estimated_costs": "BSC gas for two txs ~300,000 gas at 50,000,000 wei (0.05 gwei) = 0.000015 BNB = $0.0069 at Chainlink $457.632; bridge/CEX fees UNVERIFIED (~$0.1-1+)."
+  },
+  "gas_token_acquisition": "Deposit ETH via CEX/bridge to BSC and keep BNB for gas; or swap a small USDT amount to WBNB on PancakeSwap and unwrap WBNB to BNB via withdraw()."
+}

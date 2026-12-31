@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-139",
+ "protocol": "BCraft",
+ "chain": "Base",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 74774630,
+ "state_checked_at": "2026-12-24T20:48:21Z",
+ "min_capital_usd": 2.62,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (WETH 0x4200000000000000000000000000000000000006, 5 bps, aWETH balance 18,702.33 WETH; fork-tested flashLoanSimple 0.0015 WETH repaid 1,500,750,000,000,000 wei; feasible but unnecessary vs own 0.001485 ETH capital)",
+ "flashloan_fee_usd": 0.001155,
+ "loopable": true,
+ "loops": 4,
+ "expected_profit_now_usd": 14.0,
+ "max_profit_usd": 14.25,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH -> Across v3 native ETH (zero token address) SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; live quote 0.005 ETH fee 0.000001918549 ETH (0.0384%), output 0.0049808145 ETH, ~2 s, min deposit 0.000323497 ETH, max instant ~179.9 ETH; fallback canonical OP L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~minutes, L1 gas) or CEX; native ETH is Base gas token",
+ "bridge_route_chain_to_eth": "Base native ETH -> Across SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (zero token address); live quote 0.009325 ETH fee 0.000018462591 ETH (0.198%), output 0.0093065374 ETH, ~6 s, min deposit 0.000323497 ETH; fallback swap ETH->USDC on Base Uniswap V3 0.05% pool 0xd0b53D9277642d899DF5C87A3966A349A798F224 then Across USDC Base->Ethereum (10 USDC fee 0.019306 USDC, 7 s), or canonical OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e 7-day withdrawal, or CEX",
+ "private_mempool": "Base OP Stack L2 has no public p2p pending-tx mempool (centralized sequencer; public RPCs do not serve txpool); Flashbots Protect/MEV Blocker are Ethereum-only. Use Blink/Merkle private gateway https://base.merkle.io (live chain id 0x2105 verified) or own/private Base RPC / direct sequencer https://mainnet-sequencer.base.org; submit command: BROADCAST_RPC_URL=https://base.merkle.io ./run.sh --broadcast or cast send --rpc-url $BROADCAST_RPC_URL. Winning attempt is atomic; copycat can pre-empt a 30% slice via own clan.",
+ "siblings": [
+  "Primary BCraft Clan proxy 0x0De0D0cF717af57D2101F6Be0962fA890c1FBeC6 (Base, 0.06562875 ETH contract balance; target clan7 treasury 0.0144875 ETH; live fork PASS)",
+  "Eligible attacker clans in same Clan: 15 (supply1, p=1%, net 0.003670 ETH), 16 (supply2, p=3%, net 0.0025475 ETH), 13 (supply1, p=6%, net 0.001830 ETH), 11 (supply4, p=11%, net 0.0012775 ETH); total 0.009325 ETH",
+  "Other clans 1-6,8-10,12,14: post-buy integer threshold 0 vs clan7 def 5395 or rewards below cycle cost -> 0 extractable; clans 1/4/6/11 high-supply cycles inefficient after early stages",
+  "Future day+1 reuse of clans 15/16/13 after 86400s battleCooldown models ~+0.0020675 ETH (~$3.19), decaying 30% per win",
+  "No other-chain BCraft deployment found; no duplicate EX dossier (only EX-139 in 223 INDEX entries/prior reports)"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: proxy upgrade/pause/implementation or hidden guard changes",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks Clan/Battle/Mine/implements/BCP codehashes, EIP-1967 impl slots and admin slot 0; fork tests PASS at live pin; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: winning fight reverts in cashout/exit or RNG path changed",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Winning tx atomically fights, loops cashout, exits share and sends ETH; failed attempt reverts all state; RNG formula and threshold fork-verified"
+  },
+  {
+   "risk": "Market: competitor/copycat drains clan7 treasury or buys candidate-clan shares first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Prepare 4 fighters before attempts; private gateway submission; preflight requires exact pinned clan7 and candidate clan state; remaining profit >$5 up to several slices"
+  },
+  {
+   "risk": "Execution: gas spike, stale RPC, nonce/key handling or wrong signer",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "MAX_GAS_PRICE_WEI 0.5 gwei, head age <=300s, env-only key, signer address/balance checks, dry-run default, confirm gate"
+  },
+  {
+   "risk": "MEV/front-running: Base sequencer/provider sees pending tx; no public mempool",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use https://base.merkle.io or own/private Base RPC; atomic winning tx; predictive timestamp scan (packed keccak) allows first-try landing; no approvals to exploit"
+  },
+  {
+   "risk": "Bridge: Across relayer delay/failure or canonical 7-day fallback",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live Across native ETH quotes 2-6 s, fees <=0.2%, min/max verified; fallbacks Uniswap V3+Across USDC, canonical bridge, CEX; small amount"
+  },
+  {
+   "risk": "Regulatory/legal: game/battle mechanics or jurisdiction/sanctions",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless on-chain interaction, self-custody, small size, not legal advice; no securities sale"
+  },
+  {
+   "risk": "Counterparty/admin: protocol owner changes fees/cooldown or users upgrade Mine powers",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Exact fee/cooldown/clan power/state checks in preflight; abort if changed; no privileged role used"
+  },
+  {
+   "risk": "Valuation/oracle: ETH/USD move or bridge cost",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Profit is native ETH; $14 gross vs $5 floor; bridge costs ~$0.03; ETH would need >65% drop to breach $5"
+  },
+  {
+   "risk": "Worst-case loss: own capital only, exitAll rescue, no leverage",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Max loss ~0.001485 ETH shares + ~$0.05 gas = ~$2.62 if all shares unsellable; exitAll recovers ~92% of share price; bridge float recoverable"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/calldata.txt",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/BcraftAttack.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/BcraftFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_gate_abort.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/flashloan_providers.json",
+  "evidence/fork_test.log",
+  "evidence/fork_test.sol",
+  "evidence/gas_measurements.json",
+  "evidence/overlap_check.txt",
+  "evidence/pinned_state.json",
+  "evidence/price_sources.json",
+  "evidence/raw_rpc.json",
+  "evidence/siblings.json",
+  "verdict.json"
+ ]
+}

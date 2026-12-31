@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-261",
+  "protocol": "Kame Aggregator (AggregationRouter v1/v2/v2-alt)",
+  "chain": "Sei (chain 1329)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.000579,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "All six dossier residual victims have balance 0 at fresh pin 251600573 (WETH, YAKA, WSEI x2, MILLI x2) and were drained together in tx 0x6e847c89a096e10191c05b81f215dc91c9b7e1d46d34baa21ef05ac05f39a35b at block 251419354 via Multicall3 0xca11bde05977b3631167028862be2a173976ca11 to 0xa0b97e96b2bf1aa1829c1dda949714a01de3bf53; current extractable value $0.",
+    "Approval log scan for routers v1/v2 from dossier pin 251195029 to fresh pin 251600573 returned 0 new Approval events across 406 chunks, so no new victim approvals since the dossier.",
+    "Even at the pre-drain dossier pin the six residual balances were only ~$0.057923 gross / $0.057344 net after ~$0.000579 gas at live prices, far below the $5 GO threshold; dossier's $0.0596 gross was also < $5.",
+    "Protocol native balance 12.395875736223585727 SEI in router v2 is locked: swap forwards only msg.value and rescueFunds is onlyOwner with owner=Arachnid; not extractable.",
+    "No loop/stream: one-shot victim balances/allowances are now zero; new approvals require external victim action; loopable=false, loops=0.",
+    "UNVERIFIED: full historical Approval log scan from deployment block 153007439 not possible under 2,000-block eth_getLogs cap (49k chunks), so an undiscovered older allowance with residual balance is not strictly excluded; MILLI balanceOf uses Sei precompile 0x1004 (verified via live eth_call/receipt, not local fork); exact Sei bridge quote unavailable (Relay unsupported, LI.FI rate-limited)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,65 @@
+== EX-04 Mezo legacy veBTC preflight (read-only) ==
+chain_id=31612 head_block=14057198 head_timestamp=1797901984 age_s=6
+legacy_impl_codehash_ok=0xc9a6627aed090eca888d930de87817834bfe468129d98c4d9f8da6f199025e01 (size=16012)
+legacy_forwarder=0xe6f919e62c370ef04edf4ca5e2a901ea1aa87085 legacy_supply=960000000000000 legacy_btc_balance=960000000000000
+current_vebtc_forwarder=0x0000000000000000000000000000000000000000 (fixed)
+legacy_nft_4 owner=0x23d8e5df699cf9a6f88dad42287163b74e72cdeb locked=10000000000000 [1e13] 1759363200 [1.759e9] false 
+legacy_nft_7 owner=0xd16f12b1c5b1cfbc14893b620578196021e97e68 locked=949000000000000 [9.49e14] 1760572800 [1.76e9] false 
+legacy_nft_14 owner=0xe776a46359cb94a8c8e9f6b253292ba9fb1143a1 locked=1000000000000 [1e12] 1762387200 [1.762e9] false 
+bridge_min_out_btc_wei=200000000000000
+bridge_outflow_capacity_btc_wei=3974104000000000000
+Using an ephemeral in-memory test signer for local dry-run (never printed/written).
+[dry-run] Fork verification at pinned Mezo block 14056563
+Compiling 21 files with Solc 0.8.24
+Solc 0.8.24 finished in 14.64s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/MezoLegacyFork.t.sol:48:5:
+   |
+48 |     function setUp() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/MezoLegacyFork.t.sol:68:5:
+   |
+68 |     function _makeItems(uint256 pk, address predicted) internal returns (MezoLegacyAtomicDrain.Item[] memory items) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 6 tests for test/MezoLegacyFork.t.sol:MezoLegacyFork
+[PASS] test_atomicConstructorDrainAllThree() (gas: 3745586)
+Logs:
+  measured_constructor_gas: 3945465
+  drained_total_wei: 960000000000000
+
+[PASS] test_liveLegacyStateAndHashesAtPin() (gas: 216649)
+Logs:
+  expired_token_wei: 10000000000000
+  expired_token_wei: 949000000000000
+  expired_token_wei: 1000000000000
+
+[PASS] test_negative_currentVeBTCRemainsFixed() (gas: 176950)
+[PASS] test_negative_directTransferAndWithdrawRevert() (gas: 289996)
+[PASS] test_negative_secondWithdrawAfterDrainReverts() (gas: 3712618)
+[PASS] test_negative_wrongSuffixThroughForwarderDoesNotTransfer() (gas: 172811)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 267.04ms (496.64ms CPU time)
+
+Ran 1 test suite in 270.99ms (267.04ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+[dry-run] Script build/simulation (--skip-simulation; local BTC precompile stub)
+Compiling 2 files with Solc 0.8.24
+Solc 0.8.24 finished in 11.68s
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  expected_btc_total_wei: 960000000000000
+
+SKIPPING ON CHAIN SIMULATION.
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: /tmp/ex04_mezo_broadcast/MezoLegacyDrain.s.sol/31612/dry-run/run-latest.json
+
+Sensitive values saved to: /tmp/ex04_mezo_cache/MezoLegacyDrain.s.sol/31612/dry-run/run-latest.json
+
+DRY-RUN COMPLETE. Expected total drain 960000000000000 wei (0.00096 BTC).

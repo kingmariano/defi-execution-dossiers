@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-107",
+  "protocol": "Super DCA (legacy SuperDCAGauge)",
+  "chain": "Unichain (chain id 130)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 3.9739,
+  "min_capital_usd": 1.5545,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: theoretical unopposed community emission 166.666666666666636330 DCA/day exits for $3.97526 gross / $3.97391 net (old ETH/DCA 0.002584394 ETH, ETH $1538.18, cycle gas 582,091 x 1.5e6 wei = $0.001343 + L1 $0.000004); first-day net $3.96981 after $0.00410 setup; immediate expected net now $0 because first add forfeits pending 0.847609 DCA to developer.",
+    "Race/JIT: canonical trigger active (5 RewardIndexUpdated logs/1000 blocks, last block 67396016 ~169s before pin; tx gas 158,816 effGasPrice 600,001 wei); competing duplicate spacing or JIT liquidity added to our spacing-60 duplicate pool before trigger dilutes L=1 share; realistic net ~$2.7-3.0/day; break-even trigger interval ~11-22s.",
+    "Exit/bridge: best live exit legacy ETH/DCA $3.975/day (new ETH $2.78, new USDC $2.77, old USDC $0.1364); Relay Unichain->ETH daily fee $0.0519 (1.35%) cuts to ~$3.92/day; min accepted 0.00002 ETH costs 86.74%; accumulating 30d (~$119 gross) is streaming yield, not immediate extractable, and needs >1.3 days + admin/race survival.",
+    "Admin/sibling gate: dev EOA 0xC07E... has DEFAULT_ADMIN/MANAGER roles on old gauge and can setMintRate(0) or return DCA ownership; new gauge blocks duplicates; OP/Base/Arbitrum old gauges have no DCA mint rights (owners new gauge/dev EOA).",
+    "What flips: DCA/ETH exit price +26% (DCA >~$0.03) or higher mintRate/community share so net >=$5/day, plus durable private ordering vs keeper/JIT; ability to capture developer 50% share (not possible in code)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

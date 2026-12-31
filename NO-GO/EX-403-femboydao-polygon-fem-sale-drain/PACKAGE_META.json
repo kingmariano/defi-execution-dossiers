@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-403",
+  "protocol": "FemboyDAO",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.0211,
+  "loops": 0,
+  "maturity_days": 2.34,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Gross extractable is only 1.2 POL = 1.2 x $0.053769 (QuickSwap WPOL/USDC.e live at block 99933180) = $0.06452, about 77x below the $5 GO threshold; single one-shot treasury, no loop/time accrual.",
+    "Fresh fork at Polygon block 99933180 proves the unauthenticated setters -> deposit -> activate -> 4% quorum proposal -> 172800s timelock -> claimETH drain works (net 1.2 POL before gas, 956,726 measured call gas); net after gas 1.2 - 0.3418885 POL = 0.8581115 POL = $0.04614 pre-bridge.",
+    "All-in ETH-treasury economics are negative: live Relay ETH->Polygon 0.001 ETH quote impact $0.033953 and Polygon->ETH 1 POL quote impact $0.027687 total $0.06164 roundtrip bridge fees; with $0.01838 gas costs exceed $0.06452 gross, all-in net ~-$0.01550.",
+    "Timing/lock: 19,636-block voting at measured 1.5s/block (380 blocks/570s) = 29,454s (8.18h) + 172,800s timelock = 202,255.5s = 2.3409 days; not executable now; maturity 2027-01-01T13:40:55Z at T0 2026-12-30T05:30:00Z (dossier's 2s/block 10.9h was wrong).",
+    "Minted FEM has no exit: QuickSwap V2, Sushi V2 and all Uniswap V3 fee tier FEM pairs are zero at pin; FEM realizable $0. Existing FEM holders delegates=0/getVotes=0 but could delegate in the snapshot block and vote Against with 1.0 FEM, defeating a 0.051 FEM For vote unless deposit is raised to >1.2 POL (1.21 POL deposit; still dust, returned in payout).",
+    "Other family balances are dust/non-extractable: ScuffedFemboysTEST 0.04 POL fixed saleReceiver; mainnet FemErecter 0 ETH immutable SUCCESS/claimed with setters reverting and executor closed; mainnet Timelock 0.000009879 ETH role-gated; Polygon Timelock 0 POL."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

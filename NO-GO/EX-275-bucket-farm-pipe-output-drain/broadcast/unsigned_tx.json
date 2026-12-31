@@ -1,0 +1,28 @@
+{
+  "chain": "sui-mainnet",
+  "checkpoint_pin": 361449745,
+  "note": "NO-GO at current state: the PTB below cannot be built/broadcast because simulation aborts code 99 in buck::assert_valid_package_version. This is the historical exploit path template (using the 2026-10-14 attacker objects) and is kept for audit/reproduction only. The runner has no secret keys; broadcast is refused while the gate aborts.",
+  "transaction_template": {
+    "sender": "0x6044c3719654bb7fc685ea2d21413bf0a7575bb90509b10ef6d6e334c331959b (historical attacker EOA; not our key)",
+    "moveCalls": [
+      {
+        "target": "0x94f42ba0cea3c5fd80dd997a9a2be86c3d7afffb9a3641587738b33a61a4391c::pond::deposit_to_center",
+        "typeArguments": [
+          "0x6da1a0c69bb1427b6d09cf27a5fd3129645c23677111da038cb7cd1ee85fc144::attack::ATTACK",
+          "0x549e8b69270defbfafd4f94e17ec44cdbdd99820b33bda2278dea3b9a32d3f55::cert::CERT"
+        ],
+        "arguments": [
+          {"kind": "sharedObject", "id": "0xb98fcc70fe176cd4a8c99558eae38ef44820019a811f682af994c56352df19f0", "name": "CenterPond<ATTACK>"},
+          {"kind": "ownedObject", "id": "0x26d4390bfe50614f9b880a2834b201a2daf00203d5ef00ad4f7e913eacbe2acc", "name": "AdminCap<ATTACK> (owner 0x6044...)"},
+          {"kind": "sharedObject", "id": "0x9e3dab13212b27f5434416939db5dec6a319d15b89a84fd074d03ece6350d3df", "name": "BucketProtocol (version=8 at pin)"},
+          {"kind": "sharedObject", "id": "0xaa365d40dfb00c8ade49f6d1cbcc2e67782f95d072c528c3045a9707795af37d", "name": "PointCenter<ATTACK>"},
+          {"kind": "sharedObject", "id": "0xe34bac954642ef1d3317e3cf979404da030453ceba6c882182002edf8ba3b6ca", "name": "DegenPool<ATTACK,vSUI>"},
+          {"kind": "sharedObject", "id": "0x0000000000000000000000000000000000000000000000000000000000000006", "name": "Clock"},
+          {"kind": "pure", "type": "u64", "value": "1295780874831", "note": "live Bucket<vSUI> collateral_vault at pin"}
+        ],
+        "live_simulation_result": "FailedTransaction: MoveAbort code 99 in 0x0b6ba988...::buck::assert_valid_package_version (instruction 45)"
+      }
+    ]
+  },
+  "second_step_after_deposit_would_be": "attack::extract<vSUI>(DegenPool<ATTACK,vSUI>, AdminCap<ATTACK>, 0) -> pool::loan_by_admin -> Sheet< SINK> -> Coin<vSUI>; positive-control simulation of this step alone SUCCEEDS because it does not touch BucketProtocol, but no vSUI enters the attacker pool while deposit_to_center is gated."
+}

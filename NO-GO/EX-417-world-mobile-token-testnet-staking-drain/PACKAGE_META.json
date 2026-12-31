@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-417",
+  "protocol": "World Mobile Token",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.053812,
+  "max_profit_usd": 0.072888,
+  "min_capital_usd": 0.368779,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard <$5 cap: maximum one-shot extraction is the contract excess 5,492,368 raw = 5.492368 WMTX = $0.0823204 gross at live WMTX $0.01498814; 60.8x below the $5 GO floor. Max on-Base net after Aerodrome fees/gas $0.072888.",
+    "Not loopable/time-accruing: unstake drains the contract WMTX balance to 0 in one tx; reward is bounded by checkRewardsAvailable(balance >= totalStake+reward), so cumulative extraction can never exceed the finite 5.492368 WMTX excess. No epochs/referral/compound. Reaching $5 needs WMTX >= $0.91035 (60.8x live).",
+    "All-in ETH-treasury economics negative: live Relay L1->Base (relayer $0.020499 + L1 gas $0.047689) and Base->L1 (relayer $0.058224 + Base gas $0.000386) plus DEX/gas make net -$0.053812 from L1; only on-Base starting ETH yields +$0.072888.",
+    "Owner race: owner 0x28aE...bd7DF retains onlyOwner withdrawRewardsByAdmin and can sweep the 5,492,368 WMTX excess any time; live balance still 5,492,368 at pin 77432197. No admin needed for exploit, but dust can vanish before inclusion."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

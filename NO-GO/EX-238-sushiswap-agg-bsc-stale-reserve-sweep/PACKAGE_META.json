@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-238",
+  "protocol": "SushiSwap Aggregator (RouteProcessor12)",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.2082,
+  "max_profit_usd": 0.2082,
+  "min_capital_usd": 0.0108,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live capped value < $5: RP12 WBNB excess is 487,740,640,610,310 wei = 0.00048774061061031 WBNB; gross $0.22229 at live Pancake V2 $455.7487/BNB; net on BSC $0.20823 after gas+swap ($0.21152 keep BNB); max_profit_usd 0.20823.",
+    "One-shot fixed gap: after sweep RP12 balance equals reserve (gap 0); no loop/time-accrual (loops=0); RP13 WBNB gap 1 wei; all other 466 BSC tokens <=1 wei; native gaps 0 (reverts proven); siblings dust/reserve-synced.",
+    "ETH treasury funding/repatriation uneconomic: round-trip bridge fixed fees ~$1-$4 exceed $0.22229 gross; net to ETH treasury $0/negative; fresh bridge quote UNVERIFIED (Relay API 429; prior live samples cited).",
+    "Flashloan cannot help: zero input principal; fixed sweep gap; any WBNB flashloan adds fee/repayment with no added sweep; Aave V3 BSC liquidity (124,924 WBNB, 5 bps) does not change value.",
+    "Dossier vulnerability is correct but its ~$0.215 net confirms dust; gross difference only from BNB price $464.29->$455.75. What would flip: live RP12/RP13 token balance gap >= ~$5.10 gross on a bridgeable chain with funded gas; re-derive fresh."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

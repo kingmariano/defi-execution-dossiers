@@ -1,0 +1,131 @@
+{
+ "checked_at": "2026-12-30T04:04:28Z",
+ "verdict": "NO-GO",
+ "realizable_net_usd": 0,
+ "max_extractable_usd": 0,
+ "min_capital": {
+  "prefunded_cronos_usd_for_100cro": 3.1336,
+  "prefunded_cronos_components": {
+   "cro_usd": 3.13,
+   "gas_usd": 0.00356
+  },
+  "from_eth_via_relay_min_tested_eth": 0.01,
+  "from_eth_via_relay_min_tested_usd": 15.4019,
+  "relay_0_01_ETH_to_CRO": {
+   "currencyIn": "ETH",
+   "amountIn": "10000000000000000",
+   "currencyOut": "CRO",
+   "amountOut": "486421577445323340686",
+   "totalImpact": {
+    "usd": "-0.312693",
+    "percent": "-2.02"
+   },
+   "fees_usd": {
+    "gas": "0.004980",
+    "relayer": "0.051117",
+    "relayerGas": "0.000340",
+    "relayerService": "0.050777",
+    "app": "0",
+    "subsidized": "0"
+   },
+   "steps": [
+    [
+     "deposit",
+     "transaction"
+    ]
+   ],
+   "timeEstimate": 1
+  },
+  "relay_0_05_ETH_to_CRO": {
+   "currencyIn": "ETH",
+   "amountIn": "50000000000000000",
+   "currencyOut": "CRO",
+   "amountOut": "2434125527447504951387",
+   "totalImpact": {
+    "usd": "-1.552701",
+    "percent": "-2.01"
+   },
+   "fees_usd": {
+    "gas": "0.004818",
+    "relayer": "0.174469",
+    "relayerGas": "0.000340",
+    "relayerService": "0.174129",
+    "app": "0",
+    "subsidized": "0"
+   },
+   "steps": [
+    [
+     "deposit",
+     "transaction"
+    ]
+   ],
+   "timeEstimate": 1
+  },
+  "return_1000_CRO_to_ETH": {
+   "currencyIn": "CRO",
+   "amountIn": "1000000000000000000000",
+   "currencyOut": "ETH",
+   "amountOut": "19815852833100812",
+   "totalImpact": {
+    "usd": "-0.485145",
+    "percent": "-1.56"
+   },
+   "fees_usd": {
+    "gas": "0.000377",
+    "relayer": "0.148136",
+    "relayerGas": "0.004340",
+    "relayerService": "0.143795",
+    "app": "0",
+    "subsidized": "0"
+   },
+   "steps": [
+    [
+     "deposit",
+     "transaction"
+    ]
+   ],
+   "timeEstimate": 5
+  },
+  "roundtrip_bridge_cost_usd_1000cro": "input 1000 CRO ~$31.30 -> 0.01981585 ETH ~$30.52 (loss ~$0.78, 2.5%) plus funding leg ~2% fixed/percentage; fixed bridge costs exceed any fee saving at small size"
+ },
+ "fee_bypass_math": {
+  "formula": "fee = floor(amountOutTotal * Fee / 10000); Fee=50 bps; caller sets amountOutTotal=1 -> fee=0; actual gross output paid to caller in full; honest call with amountOutTotal=minOut=actual output would pay 0.5% to FeeCollector",
+  "100_cro": "gross out 3.137660 USDC; honest fee 15,000 raw (0.015 USDC); bypass fee 0; gain vs honest 14,991 raw (~0.014991 USDC) after 9-unit pool-state drift",
+  "1000_cro": "gross out 31.376200 USDC; bypass fee 0; honest fee would be 0.156881 USDC; gas ~0.00356 USD",
+  "31850_cro": {
+   "cro_in": 31850,
+   "cro_mid_usd_at_vvs_spot": 1002.3534,
+   "usdc_out": 998.88912,
+   "swap_loss_vs_vvs_mid_usd": -3.4643,
+   "honest_protocol_fee_usd": 4.994445,
+   "fee_avoided_usd": 4.994445,
+   "gas_cro": 0.113625,
+   "gas_usd": 0.00356,
+   "actual_net_vs_holding_after_gas_usd": -3.4678,
+   "relative_to_honest_wolfswap_after_gas_usd": 4.9909
+  },
+  "why_not_profit": "Avoided fee is not cash received and is only relative to voluntarily using Wolfswap honestly; direct VVS router swap produces the same gross output without any Wolfswap fee. Actual one-way CRO->USDC swap loses ~0.3% VVS fee/impact vs holding CRO (at 31,850 CRO -$3.19), and a treasury roundtrip (Relay ETH->CRO ~2% + VVS fee 0.3% + Relay CRO->ETH ~2.5%) loses tens of dollars at the $1,000 notional needed for $5 fee avoided; no victim/protocol custody is touched."
+ },
+ "flashloan_math": {
+  "provider": "VVS V2 pair 0xe61Db569E231B3f5530168Aa2C9D50246525b6d6 (WCRO/USDC; reserves 69.37M CRO / 2.183M USDC; 0.30% fee; flashswap callback vvsCall selector 0x38d7b3cb)",
+  "fork_test": "test_vvs_pair_flashswap_feasible PASS: borrowed 100 WCRO, repaid 100.31 WCRO, pair kept 0.31 WCRO",
+  "roundtrip": "Borrow WCRO, swap to USDC via bypass (saves 0.5% vs honest Wolfswap), then buy WCRO back to repay flash swap: second VVS swap costs 0.3% + price impact; two VVS legs ~0.6% + impact > 0.5% fee avoided; net negative before gas. Borrow USDC -> buy WCRO -> sell? same. Borrow exact asset, repay same asset requires two DEX conversions.",
+  "determination": "feasible lender, unnecessary (100 CRO = $3.13 dust under $500) and unprofitable (no positive net)"
+ },
+ "siblings": {
+  "verified_chains": [
+   "polygon",
+   "base",
+   "avalanche",
+   "linea",
+   "chiliz",
+   "zkcronos",
+   "megaeth",
+   "robinhood",
+   "stable",
+   "ink"
+  ],
+  "blast": "UNVERIFIED (RPC DNS fail/unavailable)",
+  "note": "same owner 0xFbfF4df52bD43D7AbC1fD9c5a9A29b856C4866c5, fee 50-100 bps, versions 0.0.5-0.1.24; only Cronos v0.1.24 executed; no chain has positive realizable profit because avoided fee is not cash profit"
+ }
+}

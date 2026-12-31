@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-282",
+  "protocol": "Hand of God",
+  "chain": "Sonic",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.0159,
+  "min_capital_usd": 4.81,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit ceiling below $5: live fork at block 84793680 yields harvest LP gain 127.839495 HOGLP and 0.064074 OS callFee = $0.01891 gross at 3,097.77 HOGLP deposit; optimized D*=5,169.80 HOGLP gives max negative-fee profit (sqrt(G)-sqrt(0.006*S))^2 = 21.939 HOGLP + $0.001625 callFee = $0.02132 gross; after 3.2M gas at 55 gwei ($0.00437) and 1 bp SwapX fees ($0.001) net max = $0.0159 (shortfall $4.984)",
+    "Time-accruing stream cannot reach $5: strategy emission is 0.363851 GHOG/day (sharePerSecond 2.36e14 * 1100/10000 * 7311.1/45068.9), 1.2615 HOGLP/day = $0.001133/day; reward pool 33,858.34 GHOG caps current-alloc future windfall at 604.18 GHOG (2,094.7 HOGLP) => max JIT $1.376; even at 100% capture ignoring fees $5 takes 4,413 days (~12.1 years)",
+    "Harvest is EOA-only (require(!Address.isContract(msg.sender), '!contract')): contract flashloan receiver cannot execute deposit->harvest->withdraw atomically; Aave V3 Sonic has no OS/HOG/HOGLP reserve and Balancer V2 holds only 0.68 OS/0 HOG/0 HOGLP; capital is $4.81 dust so non-atomic own funding is sufficient but still loss-making vs $5",
+    "No real economic exit advantage: HOGLP is valued at 0.03540 OS ($0.000898); optimal principal ~$4.64 cannot exceed $5 gross even before acquisition/exit/bridge; bridge round-trip fixed cost ~$0.16 exceeds gross profit",
+    "Sibling GHogVault 1,295.386638 GHOG windfall is locked by harvest revert INSUFFICIENT_A_AMOUNT at fresh pin; unblocking needs >=1.5963x GHOG reserve (sell >=7,653 GHOG with no external GHOG market) and even free GHOG max JIT $2.30 < $5"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

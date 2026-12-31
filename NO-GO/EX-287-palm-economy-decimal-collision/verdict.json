@@ -1,0 +1,159 @@
+{
+  "ex_id": "EX-287",
+  "protocol": "Palm Economy",
+  "chain": "Cardano",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 14394512,
+  "state_checked_at": "2026-12-30T04:10:00Z",
+  "min_capital_usd": 10.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none/unnecessary - Cardano UTxO model has no EVM-style atomic flashloan; exploit capital is dust (~11.5 ADA = $1.40 on-chain, ~$10 all-in with CEX/bridge top-up, under $500 budget); fee $0",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 1264.05,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Cardano: sell ETH -> withdraw ADA via CEX (Kraken/Coinbase/Binance; KYC; 5-30 min; fee/min UNVERIFIED) to Cardano wallet; fallback Cardano bridge route UNVERIFIED. ADA is native gas; ~11.5 ADA ($1.40) covers guard UTxO/stake deposit/fee + 5 ADA collateral returned.",
+  "bridge_route_chain_to_eth": "Cardano -> ETH: swap PALM -> ADA on single Minswap V2 PALM/ADA pool (addr1z84q0...e2a, ~160.31M PALM / ~21,770 ADA; 0.3% fee; 147.02M PALM -> ~10,398 ADA gross ~$1,266); then CEX ADA->ETH withdrawal (KYC, fee ~$0.3-2 UNVERIFIED) or ADA->ETH bridge UNVERIFIED. Net if unfrozen ~$1,264; current exit blocked by field8 zero freeze so net now $0.",
+  "private_mempool": "Cardano has no EVM-style public mempool/Flashbots relay; transactions propagate via Cardano P2P/ledger mempool to stake pools and are public before inclusion. Exploit spends attacker's own guard UTxO and Merkle leaf, so copycat cannot steal tx outputs without signature; admin/owners can re-freeze; mitigation: own relay/direct node, single atomic tx, prebuild/simulate, submit fast after unfreeze, no private inclusion guarantee.",
+  "siblings": [
+    {
+      "target": "Palm staking validator b9a405 (primary)",
+      "chain": "Cardano",
+      "address": "addr1wxu6gpdsy6xv5c5r9s9t3ngyh0svvn8lqgfajwgxpry3slg86ahe3",
+      "tvl_liquidity_usd": 2464.0,
+      "estimated_extractable_usd": 0,
+      "status": "immutable PlutusV3 vulnerable decimal collision (historical tx 90177baf drained 2.547B PALM), but live datum field8=Script(00..00) admin freeze blocks all user actions; NO-GO; ~$1,264 max if unfrozen via Minswap exit",
+      "evidence": "evidence/live_state_fresh.json; evidence/calculations.json"
+    },
+    {
+      "target": "Palm reward release validator d257f3eb",
+      "chain": "Cardano",
+      "address": "addr1w8f90ultpgajay3xur4s7n2h47c93kj8wsdl5dqw4wvkk0c2uqhqv",
+      "tvl_liquidity_usd": 4970.0,
+      "estimated_extractable_usd": 0,
+      "status": "296.5M PALM live; no unprivileged payout path found; paired reward+emissions exact outputs + admin C4 2-of-5; excluded",
+      "evidence": "evidence/live_state_fresh.json; dossier simulation controls"
+    },
+    {
+      "target": "Palm emissions vault 5145396c",
+      "chain": "Cardano",
+      "address": "addr1w9g52wtvdumkar397syhgjl2cr75gaqqy0xc5evv2ghmclqftcazn",
+      "tvl_liquidity_usd": 289000.0,
+      "estimated_extractable_usd": 0,
+      "status": "17.246B PALM live; no unprivileged direct payout path found; excluded",
+      "evidence": "evidence/live_state_fresh.json"
+    },
+    {
+      "target": "Palm guard + multisig",
+      "chain": "Cardano",
+      "address": "addr1wyse4kzukl9nqreax909hprfmcz6u70gzdwrrrgap5x7dyqsep6cs / addr1wxyxxwv57mm3da9y4rslf2u356ygkx6vg99vfdhfjy80cecmjrp7k",
+      "tvl_liquidity_usd": 84.0,
+      "estimated_extractable_usd": 0,
+      "status": "282 guard UTxOs + 5,013,897.874395 PALM; 2-of-5 multisig 149.863010 ADA; no unprivileged path",
+      "evidence": "evidence/live_state_fresh.json"
+    },
+    {
+      "target": "NPALM legacy token / other chains",
+      "chain": "Cardano/other",
+      "address": "policy b5a51cf4...ae6c22; no same validator elsewhere",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "unrelated legacy token; Cardano-only protocol; BSC PALM 0x502a... is separate asset/market, not this Plutus script",
+      "evidence": "addresses/palm-economy.json; evidence/siblings_overlap.json"
+    }
+  ],
+  "blockers": [
+    "Live admin freeze active: staking UTxO e1fdaa...:0 datum field8 = Script(00000000000000000000000000000000000000000000000000000000) from 2-of-5 multisig tx e1fdaa0c...905a714a5 at block 14386104; all normal user guard actions (stake/unstake/claim/exploit) fail validator guard check (Aiken simulation 06 field8-zero REJECT).",
+    "Gate cannot be manufactured permissionlessly: zero script hash has no script preimage; existing 282 guard UTxOs carry real guard credential 219ad85... which mismatches field8; guard tokens are policy 219ad85...; admin C6 requires 2-of-5 multisig signatures (simulation 08 bogus signers REJECT). Admin unfreeze/redeploy is a privileged action outside attacker control.",
+    "Current expected net now $0. If admin unfroze, max extractable at live Minswap V2 liquidity is ~10,398 ADA gross (~$1,266) / ~$1,264 net after 1.5 ADA fee + ~$2 off-ramp from 147,023,327.969614 PALM in staking pool, NOT dossier's $17,815 (historical 2.547B withdrawal at TVL mark); min capital ~$10 all-in under $500.",
+    "UNVERIFIED: exact CEX/bridge fees; exhaustive independent source audit of reward/emissions validators (no unprivileged path found in dossier mutations, not claimed); portal maintenance page not re-fetched; on-chain freeze is decisive."
+  ],
+  "risks": [
+    {
+      "risk": "Gate/admin: field8 zero freeze remains indefinitely; admin never unfreezes; portal/protocol abandoned",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified live field8 zero; cannot manufacture; package refuses broadcast; monitor field8 each block; do not fund/execute"
+    },
+    {
+      "risk": "Smart contract: hidden guard bypass or other validator bug",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Script bytes match dossier; field8-zero mutation REJECT; admin C6 baseline/bogus signers controls; exhaustive audit of other validators not done (UNVERIFIED)"
+    },
+    {
+      "risk": "Smart contract: Merkle root/proof stale or attacker leaf collision construction error",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live root/f0 read; historical exploit and collision splits accepted in Aiken simulation; preflight checks datum; rebuild proof from live state"
+    },
+    {
+      "risk": "Market/exit: PALM single-pool depth, 48% price impact, price volatility/depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live on-chain pool PALM + Dexscreener quote; max ~$1,264 net; smaller sells reduce impact; single pool concentration acknowledged"
+    },
+    {
+      "risk": "Execution: tx build/collateral/UTxO/fee or key handling; cardano-cli signing",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Python wrapper validates gate and env-only key; temp key 0600 deleted; dry-run default; CONFIRM_BROADCAST gate; requires prebuilt tx body and cardano-cli"
+    },
+    {
+      "risk": "MEV/copycat: public Cardano mempool exposure or admin re-freeze after unfreeze",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Attacker-signed inputs not directly stealable; own relay, single atomic tx, prebuild/simulate, submit fast after unfreeze"
+    },
+    {
+      "risk": "Bridge/exit: ETH<->Cardano CEX/bridge fee/KYC/delay/counterparty",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "CEX ADA/ETH fallback; fixed costs small vs max if unfrozen; no bridge used; expected now $0"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized exploit, KYC/sanctions, stolen PALM provenance",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only analysis; no broadcast/sign/transfer; user decides jurisdiction; do not execute frozen path"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "~$10 all-in funding/fee max; ~$0.18 ADA fee if attempted while frozen; no principal/flashloan/collateral lock; do not execute"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/palm_guard.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_intent.json",
+    "evidence/broadcast_gate_without_confirm.log",
+    "evidence/broadcast_refused_frozen.log",
+    "evidence/calculations.json",
+    "evidence/dexscreener_palm_pair_live.json",
+    "evidence/dry_run_preflight.err",
+    "evidence/dry_run_preflight.json",
+    "evidence/external_reads_notes.md",
+    "evidence/historical_tx_cbor.json",
+    "evidence/live_state_fresh.json",
+    "evidence/minswap_palm_pool_utxo_live.json",
+    "evidence/palm_all_holders_script_addrs_live.json",
+    "evidence/palm_asset_utxos_live.json",
+    "evidence/palm_holders_live.json",
+    "evidence/prices_live.json",
+    "evidence/siblings_overlap.json",
+    "evidence/write_intent.log",
+    "verdict.json"
+  ]
+}

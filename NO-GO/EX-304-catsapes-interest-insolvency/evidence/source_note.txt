@@ -1,0 +1,9 @@
+EX-304 source/code equivalence (fresh checks):
+- Live eth_getCode(MasterChef, block 24178219) = 9,141 bytes, keccak 0xc9657bd58af8fba5c3419c7f3d663968e67ddfcb68041a781b0281651c94a802 (exact match to dossier codehash).
+- Dossier/reproduction text says "9142 bytes"; live code length is 9,141 bytes. The existing equivalence harness computed len(compiled)//2 including a leading 0x / newline bookkeeping artifact; recomputation in /tmp/w3ex/catsapes produced:
+  compiled_len 9142 live_len 9142 (script bookkeeping), exec_code_len 9088, exec_code_equal True,
+  exec_code_keccak 0xa17f770784b669a5a3813e2121369cf22c2426c9d4a69ec09f09f47e76a3a40e,
+  live_runtime_keccak 0xc9657bd58af8fba5c3419c7f3d663968e67ddfcb68041a781b0281651c94a802,
+  compiled_runtime_keccak 0x3b8fd4397332396a4339c213695b2d0e4879849a5959cb49aac2377b07c4a784.
+- Sourcify runtimeMatch=match for MasterChef.sol solc 0.6.2 optimizer 200 istanbul.
+- Fresh fork test against live deployed Kava state at block 24178219 passed: exploit drained exact 95,183,183 MultiUSDC units; negative control no-wait did not profit.

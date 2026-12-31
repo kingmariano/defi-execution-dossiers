@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-346",
+  "protocol": "ErgoPad (ErgoScript stakeState/stakePool/emission)",
+  "chain": "Ergo mainnet",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 1949265,
+  "state_checked_at": "2026-12-30T04:29:36Z",
+  "min_capital_usd": 10.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none / impossible atomically \u2014 Ergo is non-EVM eUTXO with no flashloan market (no Aave/Balancer/Euler/Morpho) and the exploit is 5 sequential UTXO txs whose boxes/checkpoints depend on prior landed txs, so it cannot be borrowed/repaid atomically. Acquisition-only/LP-receipt/PT/collateralized-loop hypotheses not applicable. Required capital is dust: 1001 base ERGOPAD (10.01 ERGOPAD ~$0.000048) + 0.025 ERG fees/rent (~$0.00381) = $0.0039 on-chain; all-in from ETH treasury via Rosen min $10.01.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.633,
+  "max_profit_usd": 0.841,
+  "maturity_days": 56,
+  "maturity_date": "2027-02-24",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Ergo: Rosen Bridge (Ergo<->Ethereum per docs.ergoplatform.com/eco/rosen, app.rosen.tech) fee greater of $10 or 0.5% + network fees, practical min transfer ~64.16 ERG (~$9.78), ~2h, federated guard multisig, no audits listed; exact live quote UNVERIFIED. Fallback CEX supporting ERG on Ergo (Gate/KuCoin/MEXC etc; listings/withdrawal min/fees UNVERIFIED; KYC). All-in min capital ~$10.01 (Rosen min) to ~$20 practical; on-chain-only dust $0.0039 if ERG already held (1001 base ERGOPAD + 0.025 ERG). ERG native gas.",
+  "bridge_route_chain_to_eth": "Ergo -> ETH: sell 135,653.03 ERGOPAD (or 180,870.70 at 8-week maturity) into deep ERGOPAD/ERG pool 075dd21b... -> 4.176991 ERG (immediate) / 5.541047 ERG (8w) -> Rosen ERG->ETH (min $10 fee, practical min ~64.16 ERG > 5.54 ERG) or CEX ERG deposit -> ERG/USDT -> ETH withdraw (min/fees > output). Gross $0.637/$0.845 cannot cover bridge/CEX minimum; realizable after exit/bridge <= $0; before bridge net $0.633/$0.841.",
+  "private_mempool": "none \u2014 Ergo has no Flashbots/MEV-Blocker/builder/private relay or private mempool; txs gossip over public P2P node mempools. Mitigation: own Ergo node/peer, submit sequential txs directly and monitor UTXO/mempool; copycat could mirror sequence for <$1; partial execution (S1 lands without emit/compound) corrupts totalStaked to 1000 and leaves emission for next cranker; no private inclusion guarantee.",
+  "siblings": [
+    "Primary ErgoPad singletons stakeState fd1a5bce.../stakePool 6ee44193.../emission fe57dcbb...: 18,086,070 base ERGOPAD emission, exit cap 5.541 ERG -> net now $0.633 / 8w max $0.841; NO-GO",
+    "1,774 user stake boxes at 3eiC8ca... holding ~245M ERGOPAD: not spendable; each spend requires user key box token id equal to original state box id (unique minted token in user P2PK wallets); PoC leaves untouched",
+    "ERGOPAD/ERG pools: deep 075dd21b... 272.728 ERG / 8,695,398.97 ERGOPAD; shallow 9f9d786a... 0.1549 ERG / 5,003.19 ERGOPAD; only 2 pools found in Spectrum/ErgoDEX v1 template (286 pools); total exit ~273 ERG",
+    "Native ERG dust in 3 singleton boxes 0.001 ERG each (~$0.00046): fixed by state selfReplication/min box; negligible",
+    "stakeToken 999,998,226 in state: accounting token, no pool/market; not extractable",
+    "No other ErgoPad deployment/factory/chain found (repo commit 97886c2, DefiLlama deadFrom 2026-03-01)",
+    "Duplicate check: no overlap in 416 pocs/INDEX.csv or prior reports; only EX-73 (Phoenix Ergo) shares chain; not related to EX-347/EX-400/EX-401/EX-371"
+  ],
+  "blockers": [
+    "Max extractable protocol value is only 18,086,070 base ERGOPAD (180,860.70 ERGOPAD): immediate unstake (25% penalty) gives 13,565,303 base (135,653.03 ERGOPAD) selling into deep pool for 4.176991 ERG = $0.6368 gross / $0.633 net after 0.025 ERG fees+rent; 8-week 0-penalty gives 180,870.70 ERGOPAD -> 5.541047 ERG = $0.8447 gross / $0.841 net (maturity 2027-02-24). Both < $5 floor.",
+    "Exit liquidity caps realized ERG at ~5.54: deep pool 272.728188165 ERG / 869,539,897 base ERGOPAD (0.3% fee); shallow pool 0.1549 ERG adds <=0.000014 ERG; reaching $5 requires ~5.9x deeper ERG reserve or ~5.9x ERG price.",
+    "Bridge/repatriation economics: Rosen Bridge min fee greater of $10 or 0.5% (+network fees), practical min ~64.16 ERG (~$9.78) > entire $0.84 gross; CEX minimum/fees also exceed output; ETH treasury all-in min capital $10.01 vs $0.0039 on-chain dust. Net repatriable = $0.",
+    "One-shot, non-loopable, protocol dead: drains all remaining emission (pool 18,084,994 + emission 1,076) in one sequence with no future inflow; 56-day wait only removes 25% penalty (+$0.208), still <$1; partial S1 execution corrupts state total to 1000 and leaves emission to next cranker.",
+    "Dossier errors: stale deep pool box id (3dcccfdb... vs live 075dd21b...); economics conflates 8-week 180,870.70 ERGOPAD (~5.6 ERG/$0.85) with immediate 135,653.03 ERGOPAD (4.177 ERG/$0.637); PoC synthetic helper token IDs 0x..01/0x..02 cannot exist as UTXOs so real path requires 2 extra mint txs (7 txs total, validated in signer selftest). What would flip verdict: >=5.9x exit depth/price plus bridge/CEX cost <$1, or a much larger emission/liquidity balance."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: immutable ErgoScripts; live trees validated; no upgrade/pause/role gate",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh ergo-lib validation of 5 unsigned + 7 signed txs against exact deployed ErgoTrees; preflight checks box ids/hash"
+    },
+    {
+      "risk": "Market/liquidity: only 2 shallow ERGOPAD/ERG pools; sale caps at 5.541 ERG (~$0.84); ERG price volatility",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Exact reserve math and optimal split; NO-GO; do not execute"
+    },
+    {
+      "risk": "Execution/non-atomic race: 5-7 sequential UTXO txs; state may advance or partial S1 leaves emission for next actor",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Signer validates each tx and re-verifies live state; never stop after S1; low copycat incentive (<$1)"
+    },
+    {
+      "risk": "MEV/front-run: public P2P mempool, no private relay; copycat can mirror 5-step sequence",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Own Ergo node, immediate sequential submission, monitor mempool/UTXO; profit tiny"
+    },
+    {
+      "risk": "Bridge/custody: Rosen federated guard multisig, $10 min fee, ~64 ERG practical minimum, no audits listed",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge; if ever needed use CEX/fallback with test transfer; fee dominates value"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions; exploiting abandoned protocol token",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "NO-GO; no funds move"
+    },
+    {
+      "risk": "Counterparty/admin: no admin/owner in deployed contracts; ErgoPad off-chain dead/DNS dead",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only immutable protocol boxes used; no privileged calls"
+    },
+    {
+      "risk": "Token behavior: ERGOPAD 2 decimals; helper tokens must sort fake0<fake1; stakeToken has no market; state total can change",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Signer mints two helper tokens and sorts; dynamic state read; abort if state total >=30B fake amount or box changed"
+    },
+    {
+      "risk": "Time/opportunity for 8-week wait: state change/race; only +$0.208 benefit; dust locked",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "NO-GO; if ever executing prefer immediate (less race) and recompute"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/ergo_poc/Cargo.lock",
+    "broadcast/ergo_poc/Cargo.toml",
+    "broadcast/ergo_poc/src/bin/signer.rs",
+    "broadcast/ergo_poc/src/main.rs",
+    "broadcast/poc-data/emission.json",
+    "broadcast/poc-data/headers_node.json",
+    "broadcast/poc-data/info_node.json",
+    "broadcast/poc-data/stakePool.json",
+    "broadcast/poc-data/stakeState.json",
+    "broadcast/poc-data/stakeTree.hex",
+    "broadcast/preflight_live.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_plan.json",
+    "evidence/bridge_routes.json",
+    "evidence/bridge_routes.md",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dossier_reconciliation.md",
+    "evidence/duplicate_check.json",
+    "evidence/live_state_raw.json",
+    "evidence/negative_controls.md",
+    "evidence/poc_run.log",
+    "evidence/preflight_live.log",
+    "evidence/siblings.json",
+    "evidence/signer_live_fetch_abort.log",
+    "evidence/signer_selftest.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-393",
+  "protocol": "CreateDAO",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.29,
+  "max_profit_usd": 0.29,
+  "min_capital_usd": 0.03,
+  "loops": 0,
+  "maturity_days": 3,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live gross value is 0.00045 ETH = $0.6934 at Base Chainlink ETH/USD $1,540.95 (pin block 77078364), below the $5 threshold before any cost; dossier assumed ~$3,100/ETH (~2.0x overstatement). After exploit gas ~$0.028 and estimated repatriation L1 gas ~$0.37, net is ~$0.29 on Base ~$0.66 - both far below $5.",
+    "All other 26 total v1 DAOs across Base/Arbitrum/Polygon/Gnosis/Unichain/World Chain have 0 ETH/USDC/USDT/WETH in their treasuries and no funded presales (only Base DAOForum presale has 0.00045 ETH; ShillDAO presale 0); DFT has zero DEX liquidity (Uniswap V2/V3/Sushi pairs 0, Aerodrome no pair), so 94.5M treasury DFT has no cash exit.",
+    "No permissionless repeatable stream: staking pays no rewards (only voting-power multipliers 1x/1.25x/1.5x/2x requiring 7/30/90 days, whose opportunity cost > profit); presale ETH is static 0.00045; buy/sell rounding dust totals bounded by the same 0.00045 ETH and max observed gain ~100,001 wei per loop vs ~1.8e9 wei gas (~18,000x loss); cannot manufacture external inflows.",
+    "3-day voting period maturity gate (T0=2026-12-30T04:47:28Z -> endTime 2027-01-02T04:47:28Z) is real, but with gross $0.69 it is NO-GO rather than maturity_gated. Capital gate is solved by Balancer 0-fee flashloan (fork-tested); own-capital minimum 1.270221594142851660 ETH = $1,957.35 > $500.",
+    "v2 family holds real assets (~$254 Ethereum USDC/USDT in Zenland timelocks; 9.3M DFR + LP on Arbitrum) but uses ERC20Votes checkpoints + OZ Governor/Timelock and is not permissionlessly reachable; only v1 is vulnerable and v1 is dust."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

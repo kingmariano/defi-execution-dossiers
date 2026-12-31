@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-342",
+  "protocol": "DevvE (Fias vesting proxies)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.18,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.19,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Role gate: withdrawTokenfunction withdraws to msg.sender after reading Investors[msg.sender], addInvestorDetails writes Investors[_signer.userAddress], and EIP-712 hash binds userAddress; attacker must control an existing whitelisted investor address whose historical signature is public (e.g. ALICE 0x83A7...). Fresh-EOA fork negative control PASS (BOB cannot withdraw); campaign has no such investor key.",
+    "Economics: 1,256.079446045711112646 FIAS exit via only live pool (DODO DVM 0xde599d33b23231fcd144e53b87612d20ac6cca9e) quotes 0.000004481824847168 WETH = $0.00689 at ETH $1537.45; gas 3 proxies ~1.13M gas @107,642,725 wei = 0.0001216 ETH = $0.187; net if executed = -$0.1801; max realizable net $0; gross is 27x below gas and >700x below $5.",
+    "Liquidity/dossier correction: dossier missed DODO DVM pool (0.042915 WETH + 10.823M FIAS reserve, zero 24h trades; quote $0.0069 for all 1,256 FIAS); Uni V3 0.3%/1% pools liquidity=0, no Uni V2/Sushi pair, DexScreener pairs=null, DefiLlama price empty; no Uni/Sushi exit.",
+    "No time-accruing/loop stream: one-time drain capped at 1,256.079446 FIAS; other family proxies hold 0; no recurring protocol emission."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

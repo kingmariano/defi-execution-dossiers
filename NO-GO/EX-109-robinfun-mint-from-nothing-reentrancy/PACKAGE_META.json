@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-109",
+  "protocol": "RobinFun",
+  "chain": "Robinhood Chain (4663)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.74,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim gate cannot be manufactured: exploit requires a new token with attacker-chosen feeRecipient=attacker contract and a third-party buyer to fund ~5.5 ETH to reach graduation; no permissionless way to force a victim buyer.",
+    "Self-funded path is structurally negative at fresh pin 145,900,999: full curve raise costs 5.800303412 ETH gross while pair receives lpEth 5.557064882 ETH (floor loss >=0.243238530 ETH before gas); exact fork test self-funded net -2.077331533960478412 ETH (-$3,203.04 at $1,541.90/ETH).",
+    "Existing graduated pre-V3 tokens are not reenterable by a third party: V1/V1b feeRecipients are deployer EOA 0xf94a68..., V2 feeRecipient is deployer-owned MEV bot 0x7a869280...; V6b/V7 use fixed CEI template; V1 pair is nearly empty.",
+    "No flashloan rescue: no Aave V3/Morpho/Euler on chain 4663; V2 WETH pair flash-swap liquidity insufficient (V1b pair 4.077 WETH < 5.8003 ETH need) and borrowing cannot make self-funded NPV positive; victim path needs no flashloan (attacker capital ~$1.74).",
+    "Dossier profit overstated by 0.3 ETH: PoC net +1.796539288 ETH was funded partly from test contract outside attacker accounting; corrected victim baseline is +1.496539288 ETH ($2,307.51), and realizable now is $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

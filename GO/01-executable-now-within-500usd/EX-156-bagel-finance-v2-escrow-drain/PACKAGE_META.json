@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-156",
+  "protocol": "Bagel Finance V2",
+  "chain": "TON",
+  "verdict": "GO",
+  "bucket": "GO/01-executable-now-within-500usd",
+  "subcategory": "executable_within_budget",
+  "expected_profit_now_usd": 5.13,
+  "max_profit_usd": 5.18,
+  "min_capital_usd": 0.52,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "GO caveat: expected net $5.13 is razor-thin (1% bridge-min case $5.07; max $5.18); >2% adverse price/slippage or extra fee drops below $5",
+    "GO caveat: requires CEX funding account (OKX/Binance KYC) or existing TON; permissionless Symbiosis/Changelly min 0.05 ETH roundtrip ~$2.7 makes net ~$2.45 (<$5, NO-GO)",
+    "GO caveat: STORM/NOT/DOGS/PX library wallet code cannot execute in sandbox emulator (TVM NIP unsupported); mainnet library cell exists and all four wallets' last mainnet transfer#0f8a7ea5 txs exited 0",
+    "GO caveat: CEX withdrawal fee snapshot is web data 2026-12-24, not a live exchange API quote; 1Click solver quote/availability must be rechecked before broadcast"
+  ],
+  "source_report": "GO/01-executable-now-within-500usd/REPORT.md"
+}

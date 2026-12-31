@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-333",
+  "protocol": "Fantasy.top (Base V3 Exchange/ExecutionDelegate/FantasyCards)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.0017218,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.0017218,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "DECISIVE ECONOMIC BLOCKER: attacker receives ZERO value. ExecutionDelegate.burnFantasyCard calls FantasyCards.burn(tokenId) which _burn()s victim's ERC-721 with no transfer to attacker and no payment; attacker pays 0 ETH for order but loses gas (measured 185,420 gas + 411,846,627 wei L1 fee = 0.0000011129 ETH = $0.00172 at Base pin 77053130). No asset to exit/repatriate; max profit $0.00; expected net -$0.00172.",
+    "No monetization path: no short/borrow market for FantasyCards, no burn bounty, no on-chain rarity payout; burning another holder's NFT only destroys victim value (griefing), not attacker gain. Even burning self-owned cards yields $0 and costs gas.",
+    "Bug is live/fork-proven (fresh fork pin 77053130: burn PASS 185,420 gas; non-burn transfer control reverts; nonexistent-token control reverts) and dossier's technical claims verified, but dossier itself states attacker gain <=0; that is a NO-GO under campaign rules (profit <$5).",
+    "What would flip: a verified attacker-paid bounty/insurance or liquid short/borrow market enabling profit >$5 net after gas/bridge; none exists at pin."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

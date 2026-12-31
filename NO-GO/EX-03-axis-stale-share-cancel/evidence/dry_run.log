@@ -1,0 +1,126 @@
+== EX-03 Axis preflight (read-only) ==
+chain_id=1 head_block=26682600 head_timestamp=1797902315 age_s=6
+StakedUSDx impl codehash OK (0x16a19f7582c45b67e1f16271cff626ba183e4c14c8f21ccb8698d649e00766b3)
+depositPaused=false usdxPaused=false
+getVaultState:
+(33481305018939659982118937 [3.348e25], 35618079652717871159510041 [3.561e25], 35618079652717871159510041 [3.561e25], 2490701421066271195649904 [2.49e24], 1427540018442203407306355 [1.427e24], 3918241439508474602956259 [3.918e24], 39542068182593773766625788 [3.954e25], 39542068182593773766625788 [3.954e25], 1063819932722738356 [1.063e18], 604800 [6.048e5], true)
+rewardState (accounted, unvested, rate, periodFinish, lastUpdated):
+(35618079652717871159510041 [3.561e25], 5747090367428004159488 [5.747e21], 127441244620986428 [1.274e17], 1797947411 [1.797e9], 1797902315 [1.797e9])
+unvestedRewards=5747090367428004159488 periodFinish=1797947411 head_ts=1797902315
+redemptionControls:
+(604800 [6.048e5], 0, false, false, false, false, 0x12dDC1D11605A78761c1c8475F0B487e3375CE63, 1796479535 [1.796e9])
+Wave window closes at periodFinish=1797947411; active_reward_vesting=yes
+[dry-run] Running fork verification at pinned block 26682367 (no broadcast)
+No files changed, compilation skipped
+
+Ran 12 tests for test/AxisForkVerification.t.sol:AxisForkVerification
+[PASS] test_exploit_attacker_sweep_victim_12M() (gas: 10223013)
+Logs:
+  attacker_usdx_500_gain_wei: 303134813861
+    victim_loss_wei: 21594246069436195
+  attacker_usdx_100000_gain_wei: 12066400191226015
+    victim_loss_wei: 4309843251299607898
+  attacker_usdx_500000_gain_wei: 295839134857763945
+    victim_loss_wei: 21370071139331701927
+  attacker_usdx_1000000_gain_wei: 1155193946864969432
+    victim_loss_wei: 42300570568691923943
+  attacker_usdx_1500000_gain_wei: 2538070219594008298
+    victim_loss_wei: 62804922875950199519
+  attacker_usdx_2000000_gain_wei: 4407285053127372237
+    victim_loss_wei: 82896011505860033358
+  attacker_usdx_3000000_gain_wei: 9468765672183389069
+    victim_loss_wei: 121887386165339376747
+  attacker_usdx_10000000_gain_wei: 78243502922476014339
+    victim_loss_wei: 356929034879527054058
+  attacker_usdx_20000000_gain_wei: 218736837684974267548
+    victim_loss_wei: 608282229263610548103
+
+[PASS] test_exploit_circulating_usdx_cap_sweep() (gas: 10234455)
+Logs:
+  cap_x_3500000_y_2544289_gain_wei: 3277438162594465534
+    victim_loss_wei: 36630261215298603716
+  cap_x_4000000_y_2044289_gain_wei: 3396076106412463442
+    victim_loss_wei: 33636199596918825612
+  cap_x_4200000_y_1844289_gain_wei: 3360898751770067693
+    victim_loss_wei: 31862697973387558562
+  cap_x_4400000_y_1644289_gain_wei: 3272164035405205017
+    victim_loss_wei: 29760125010294228057
+  cap_x_4500000_y_1544289_gain_wei: 3206425012980856291
+    victim_loss_wei: 28585437030213809859
+  cap_x_4800000_y_1244289_gain_wei: 2917662912764703864
+    victim_loss_wei: 24567768314083234635
+  cap_x_5000000_y_1044289_gain_wei: 2643918129167998799
+    victim_loss_wei: 21477986205289819150
+  cap_x_5500000_y_544289_gain_wei: 1647129899366200809
+    victim_loss_wei: 12313859812148716966
+  cap_x_5900000_y_144289_gain_wei: 497628191543360859
+    victim_loss_wei: 3501760816134119422
+
+[PASS] test_exploit_large_conditional_scenarios() (gas: 2271128)
+Logs:
+  x20M_y40M_attacker_gain_wei: 515633047851663744207
+  x20M_y40M_victim_loss_wei: 1433916770255775000610
+  x35M_y45M_attacker_gain_wei: 1157126058216510910659
+  x35M_y45M_victim_loss_wei: 2334674458971606419111
+
+[PASS] test_exploit_liveState_3M_12M_1day() (gas: 1152425)
+Logs:
+  attacker_gain_wei: 9468765672183389069
+  victim_loss_wei: 121887386165339376747
+  attacker_value_base: 3000474259881069954487772
+  attacker_value_exp: 3000483728646742137876841
+  victim_value_base: 11999999999999999999999999
+  victim_value_exp: 11999878112613834660623252
+  victim_shares_base: 11278434853000034919666577
+  victim_shares_exp: 11278284703236209300711013
+  attacker_shares: 2820054455681011982098896
+  request_id: 435
+
+[PASS] test_exploit_timing_curve() (gas: 4686504)
+Logs:
+  dt_s_3600: 3600
+    attacker_gain_wei: 711666644474905852
+    victim_loss_wei: 9160981496345568507
+  dt_s_21600: 21600
+    attacker_gain_wei: 4269790068203074036
+    victim_loss_wei: 54963188329487175439
+  dt_s_46800: 46800
+    attacker_gain_wei: 9250575500250311201
+    victim_loss_wei: 119078717045771183042
+  dt_s_86400: 86400
+    attacker_gain_wei: 9468765672183389069
+    victim_loss_wei: 121887386165339376747
+
+[PASS] test_exploit_victim_sweep_attacker_3M() (gas: 6818627)
+Logs:
+  victim_usdx_100000_attacker_gain_wei: 103154331790669058
+    victim_loss_wei: 1327861762440001827
+  victim_usdx_1000000_attacker_gain_wei: 1008113553174058434
+    victim_loss_wei: 12977016245656544651
+  victim_usdx_5000000_attacker_gain_wei: 4578388381036855878
+    victim_loss_wei: 58935642926905675071
+  victim_usdx_12000000_attacker_gain_wei: 9468765672183389069
+    victim_loss_wei: 121887386165339376747
+  victim_usdx_20000000_attacker_gain_wei: 13627730222489867892
+    victim_loss_wei: 175423964822087530135
+  victim_usdx_40000000_attacker_gain_wei: 20322375826126674196
+    victim_loss_wei: 261601285307241359683
+
+[PASS] test_liveStateAndBytecodeAtPin() (gas: 142836)
+[PASS] test_negative_afterRewardsFinished() (gas: 1143541)
+Logs:
+  post_period_attacker_gain: 0
+  post_period_victim_loss: 0
+
+[PASS] test_negative_cancelWithoutRequestReverts() (gas: 38154)
+[PASS] test_negative_donationDoesNotChangeRate() (gas: 169936)
+[PASS] test_negative_noVictimDeposit() (gas: 842702)
+Logs:
+  no_victim_after_value: 3000474259881069954487772
+  no_victim_hold_value: 3000474259881069954487772
+
+[PASS] test_negative_unprivilegedAdminAndServiceRevert() (gas: 162586)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 416.75ms (970.12ms CPU time)
+
+Ran 1 test suite in 421.25ms (416.75ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)
+DRY-RUN COMPLETE. EX-03 is NO-GO: do not broadcast without an observed third-party deposit and CONFIRM_NO_GO_OVERRIDE=YES.

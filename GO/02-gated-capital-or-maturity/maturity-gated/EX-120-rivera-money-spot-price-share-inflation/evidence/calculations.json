@@ -1,0 +1,89 @@
+{
+ "pinned_block": 506226021,
+ "pinned_block_hash": "0xad2c1b3fa04d60db1bd4b294b630e9ceb51989fd1942ca8c10d196f16a05afa0",
+ "pinned_timestamp_iso": "2026-12-24T20:02:14Z",
+ "dossier_block": 506018821,
+ "telos_price_usd_used": 0.00662352623038392,
+ "eth_price_usd_used": 1530.92,
+ "chosen_config": {
+  "capital_wtlos_required": "60000000000000000000000",
+  "x_to_stlos_wtlos": "45000000000000000000000",
+  "deposit_wtlos": "10000000000000000000000",
+  "push_tick_target": -60000,
+  "push_sqrt_limit": "3945129629379410362911094631",
+  "restore_sqrt_limit": "88550787793668023840983285416",
+  "depressed_total_assets_wei": "36001412492126354578",
+  "liquid_wtlos_after_share_redeem_wei": "28877134987643491495874",
+  "escrow_locked_tlos_wei": "42221076277540226192262",
+  "gross_profit_wtlos_wei": "11098211265183717688136",
+  "gross_profit_wtlos": "11098.211265183717688136",
+  "gross_profit_usd_at_tlos_price": 73.50929342528666,
+  "escrow_lock_seconds": 864000,
+  "escrow_lock_days": 10
+ },
+ "full_economics_fork": {
+  "usdc_in_micro": 425000000,
+  "wtlos_bought_wei": "60478509031906907714481",
+  "wtlos_final_before_sell_wei": "71576720297090625402617",
+  "usdc_out_micro": 494961626,
+  "target_chain_net_usdc": "69.961626",
+  "gross_exploit_wtlos_wei": "11098211265183717688136",
+  "note": "Full Foundry fork simulation at block 506226021 including USDCe->WTLOS oku pool swap, exploit, 10-day warp, escrow withdraw, wrap, WTLOS->USDCe oku pool swap."
+ },
+ "entry_bridge_quote": {
+  "source": "LiFi quote captured 2026-12-24 (https://li.quest/v1/quote)",
+  "route": "Ethereum ETH -> Paraswap ETH->USDC -> Stargate V2 USDC->USDC.e on Telos (chain 40)",
+  "example": "0.3 ETH -> 458.491129 USDCe; fromAmountUSD 459.2760; toAmountUSD 458.3688; LiFi fixed fee $1.1482 (0.25%); LayerZero native fee $0.5194; source gas $0.1900; execution ~3s",
+  "eth_price_in_quote": 1530.92,
+  "scaled_eth_for_425_usdce": "0.278087 ETH",
+  "scaled_usd_value_of_eth": 425.72,
+  "entry_lz_plus_gas_usd": 0.71,
+  "entry_all_in_usd": 426.43
+ },
+ "exit_bridge_estimate": {
+  "route": "USDC.e Telos -> Stargate V2 -> USDC Ethereum -> Paraswap USDC->ETH",
+  "live_quote_status": "UNVERIFIED: LiFi API returned HTTP 429 rate-limit (retry in 1h) on reverse quote attempts",
+  "conservative_cost_usd": 1.9568,
+  "components": "LiFi fixed 0.25% of 494.961626 = $1.2374 + LayerZero native fee ~$0.5194 + destination gas ~$0.20",
+  "assumed_received_usd": 493.0048
+ },
+ "all_in_economics": {
+  "telos_gas_estimate": "~5,000,000 gas * 5.271854303799 gwei = 26.359 TLOS = $0.1746 (use $0.20)",
+  "min_capital_all_in_usd": 426.67,
+  "target_chain_net_usdc_usd": 69.961626,
+  "exit_bridge_cost_usd": 1.9568,
+  "net_profit_usd": 66.33479999999997,
+  "budget_usd": 500,
+  "headroom_usd": 73.32999999999998,
+  "roi_percent": 15.547097288302428
+ },
+ "max_profit_cap": {
+  "vault_existing_assets_wtlos": 11360.483399020213,
+  "theoretical_upper_bound_usd": 75.24645978325145,
+  "achieved_gross_usd": 73.50929342528666,
+  "optimized_net_under_500_usd": "~66.5-67.0 (capital ~$423-427 USDCe/ETH; profit capped by the $74.5 existing vault TVL less DEX/bridge fees)"
+ },
+ "flashloan_math": {
+  "oku_pool": "0xA89C1C7d0975f1A98442E96e18a292982B12b3CD",
+  "oku_wtlos_balance_wei": "1370909787836492477428249",
+  "flash_fee_bps": 30,
+  "full_60k_loan_repay_wei": "60180000000000000000000",
+  "liquid_wtlos_without_stlos_dump_wei": "28877134987643491495874",
+  "shortfall_before_dump_wei": "31302865012356508504126",
+  "max_stlos_dump_wtlos_gain_approx": 22469164540310777395350,
+  "max_liquid_with_dump_approx": "51346299527954268891224",
+  "still_short_after_dump_approx": "8833700472045721904634",
+  "partial_flashloan_tested": {
+   "loan_wtlos": 20000,
+   "fee_wtlos": 60,
+   "own_capital_wtlos": 30000,
+   "total_capital_wtlos": 50000,
+   "depth": "tick -30000",
+   "liquid_after_redeem_wtlos": "22929.427565808397158997",
+   "repay_wtlos": 20060,
+   "feasible": true,
+   "profit_vs_30k_own_wtlos": "10095.389482421807310878",
+   "note": "Partial acquisition-only flashloan feasible and fork-proven; full required-asset loan impossible atomically due 10-day escrow lock; capital without flashloan is already under $500, so unnecessary."
+  }
+ }
+}

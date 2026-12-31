@@ -1,0 +1,26 @@
+{
+  "state_checked_at": "2026-12-22T00:50:00Z",
+  "fork_block": 161150088,
+  "controls": [
+    {
+      "control": "short cooldown 86399s then withdraw",
+      "result": "reverts (PASS)",
+      "evidence": "fork_gas_controls.log"
+    },
+    {
+      "control": "withdraw with zero shares before deposit",
+      "result": "reverts (PASS)",
+      "evidence": "fork_gas_controls.log"
+    },
+    {
+      "control": "deposit into private zero-supply vault 0x9F70d938735eAbC283544eacb860BB17F29F5dCe",
+      "result": "reverts (PASS)",
+      "evidence": "fork_gas_controls.log"
+    },
+    {
+      "control": "fuzz 1000 runs bounded deposit range on old pin",
+      "result": "PASS (research log; bug is invariant across deposit size 1..1e6 micro-USDC)",
+      "evidence": "research/.../chamber-vaults/fuzz/fuzz_run.log"
+    }
+  ]
+}

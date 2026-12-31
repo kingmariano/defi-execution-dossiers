@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-220",
+  "protocol": "Guave",
+  "chain": "Polygon/Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99626327,
+  "state_checked_at": "2026-12-24T21:22:00Z",
+  "min_capital_usd": 0.0154,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 capital is dust (0.1650625 POL = $0.0093 operating gas for 5 optimal calls); Balancer V2 Vault 0xBA12\u2026F2C8 holds 869,335.4 WPOL (0% fee) and Aave V3 Pool 0x794a\u202614aD aToken 0x6d80\u2026ea97 holds 28,307,951.6 WPOL (5 bps; fee on total $0.0000046); Base Balancer 21.19 WETH/Aave 18,706.55 WETH verified",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.030767,
+  "max_profit_usd": 0.030767,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Polygon: Across native ETH route returns ROUTE_NOT_ENABLED; Across USDC route (1 USDC) fee 5,076 micro-USDC ($0.005076), fill 1s, then swap USDC->POL on Polygon Uniswap V3 (WPOL/USDC pool ~$72k+; 0.3% fee ~$0.00003); fallback official Polygon PoS Portal (L1 deposit gas + claim gas > dust). ETH->Base: Across 0.001 ETH quote fee 1,967,432,567,555 wei ($0.00303), fill 2s; 0.0002 ETH AMOUNT_TOO_LOW; Base official L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (L1 gas > dust).",
+  "bridge_route_chain_to_eth": "Sell swept tokens on Uniswap V3 (DexScreener pools $58.6k\u2013$897k TVL; 0.3% fee + <$0.000001 impact) -> USDC, then bridge to ETH treasury: Across Polygon->ETH 1 USDC fee 19,035 micro-USDC ($0.019035), fill 7s, but actual $0.041154 USDC quote returns HTTP 400 AMOUNT_TOO_LOW; official Polygon PoS Portal claim requires Ethereum L1 gas >> $0.04. Base->ETH Across 1 USDC fee 20,560 micro-USDC ($0.02056), fill 7s, actual ~$0.033 AMOUNT_TOO_LOW; official Base bridge L1 claim gas >> dust. CEX fixed fees >$1 > gross. Net repatriated value \u2248 $0.",
+  "private_mempool": "Polygon: Polygon Private Mempool (launched 2026-04-02, paid direct-to-elected-producer endpoint, access via Polygon team) or bloXroute BDN polygon_private_tx (api.blxrbdn.com, prepaid, Authorization env BLXROUTE_AUTH; $0.24 landed/$0.06 attempted low tier); submit with cast send --private-key $PRIVATE_KEY --rpc-url $PRIVATE_RPC_URL or bloXroute JSON-RPC. Base: no traditional public mempool (OP-stack sequencer via mainnet.base.org); Flashbots Protect supports Ethereum mainnet only, not Base; bloXroute BackRunMe/Protect Base paid account (BLXROUTE_BASE_RPC_URL).",
+  "siblings": [
+    "GuaveRouter same codehash 0x57bba7\u20266257 on Ethereum 0x00d257\u2026, Optimism 0x3D888D\u2026, Arbitrum 0x428cD2\u2026, Polygon 0x00d257\u2026, Base 0x945837\u2026; live; only Polygon/Base hold dossier tokens",
+    "Polygon 0x00d257\u2026: 6 tokens gross $0.041154; optimal local net $0.0307007; fork 6/6 PASS at 99626327",
+    "Base 0x945837\u2026: 22 nonzero tokens, 9 invalid 1-byte 0xef code; 13 sweepable, only SANTA marginal +$0.000066 after $0.0094005 tier0; net ~$0",
+    "Legacy Polygon 0x297370\u2026: 50 SUT = $0.0036615 (not fork-tested)",
+    "Legacy Base 0x149D\u2026/$0.01116, 0x965047\u2026/$0.00935, 0x9043CA\u2026/$0.00499 (known tokens; not fork-tested)",
+    "Ethereum/Arbitrum/Optimism legacy routers: native 0 and 0 checked tokens"
+  ],
+  "blockers": [
+    "Economics: maximum optimized local net is $0.030767 (gross $0.041154), below the $5 GO floor by >160x; dossier $0.0412 net omitted gas and mis-scaled Polygon gas 1000x (real gas 117,883 x 280 gwei = 0.0330064 POL = $0.001857/call, not $0.00000235).",
+    "Non-repatriable: Polygon->ETH Across quote for actual $0.041154 USDC returns HTTP 400 AMOUNT_TOO_LOW; official PoS claim gas >> $0.04; Base->ETH actual ~$0.033 also AMOUNT_TOO_LOW; ETH->Polygon native Across route not enabled; ETH-treasury net <= $0.",
+    "Base token inventory/economics: 9 of 22 nonzero Base tokens have invalid 1-byte 0xef code and revert (PENGU/SNOWBALL/UNOTF/AROS/META/USOTF/NOTF/GEM/WCOR); 8 swept tokens have no DEX price/pair and MAGA has 0 liquidity; tier0 fee $0.0094005/call exceeds every Base token value except SANTA ($0.010615 -> +$0.000066 before risk).",
+    "No loop: one-time router dust pot; no epoch/victim/yield; binding constraint is available balance, not capital ($0.0154 consumed << $500).",
+    "Flashloan unnecessary (capital dust 0.1650625 POL=$0.009285; provider liquidity verified) and cannot fund gas outside loan."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner rescues dust via rescueToken or changes whitelist/fees before execution",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash, owner, feeCollector, whitelist(Kyber), tierFees0 and balances immediately before tx; abort on mismatch; execute atomically | Residual: Owner can race/remove dust at any time"
+    },
+    {
+      "risk": "Smart contract/token behavior: 9 Base tokens have invalid 1-byte 0xef code; other tokens may revert/non-standard",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fork-tested every nonzero token; only valid-code tokens with measured gas; skip invalid/no-exit tokens | Residual: Medium on Base; excluded from optimal set"
+    },
+    {
+      "risk": "Market: DEX price/liquidity/impact shifts erase the $0.03 gross before sale",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live DexScreener prices and pool liquidity checked ($58k-$897k TVL); 0.3% swap fee and 2V/L impact modeled; abort if value <= gas+tier | Residual: Profit so thin any move erases it"
+    },
+    {
+      "risk": "Execution: gas spike (Polygon 280 gwei), L1 data fee, nonce/RPC failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh eth_gasPrice; skip tokens whose value <= gas+tier; dry-run --skip-simulation preflight and chain-id checks | Residual: SANTA_P already net-negative at current gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays identical swap calldata on public Polygon mempool",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use Polygon Private Mempool/bloXroute private tx; Base sequencer has no public mempool; total at risk ~$0.03 | Residual: Bounded ~$0.03 copycat loss"
+    },
+    {
+      "risk": "Bridge/cross-chain: Across AMOUNT_TOO_LOW, official bridge L1 claim gas, bridge delay/failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge dust; only consider if >$5 value; fallback official bridge/CEX quote before action | Residual: Decisive blocker; ETH treasury net <= $0"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC on CEX exit, taxable token sale, token restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "On-chain DEX sale only; no CEX; keep records; legal review if material value | Residual: Low for dust"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA 0x1917\u2026, Kyber router upgrade/fee, token issuer blacklist",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor owner/fee events and router code; execute from fresh reads; no dependence on issuer | Residual: Owner/issuer can block or capture"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/GuaveSweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/GuaveRouter_deployed_source.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicates_check.json",
+    "evidence/finance_flashloan.json",
+    "evidence/guave_fork_test.log",
+    "evidence/guave_fork_test.sol",
+    "evidence/rpc_state.json",
+    "evidence/siblings.json",
+    "evidence/source_notes.md",
+    "evidence/token_prices_normalized.json",
+    "evidence/token_prices_raw.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

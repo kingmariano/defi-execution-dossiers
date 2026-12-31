@@ -1,0 +1,115 @@
+{
+  "ex_id": "EX-290",
+  "protocol": "Picnic (DeFi Basket)",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99926447,
+  "state_checked_at": "2026-12-30T01:46:46Z",
+  "min_capital_usd": 0.02068,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 required principal is 0 USDC (victim's standing allowance pulled by DeFiBasket); gas-only 1,396,895 gas x 275 gwei = 0.384146 POL = $0.02068; flashloan would add fee and cannot pay gas",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.64626,
+  "max_profit_usd": 0.65448,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Circle CCTP V2 TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d (code 2175 B verified on Ethereum and Polygon): Ethereum native USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 approve + depositForBurn domain 7 -> Polygon receiveMessage mints native USDC 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359; standard 0 protocol fee (fast fee UNVERIFIED live), ~15-30 min, no minimum; POL gas via swap small USDC->POL on Polygon DEX or bridge POL 0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6 via PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77; fallback CEX",
+  "bridge_route_chain_to_eth": "Polygon native USDC approve TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d depositForBurn domain 0 -> Ethereum receiveMessage mints native USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48; standard 0 fee, ~15-30 min, Ethereum mint gas ~$0.013-0.029 at live 57.4m wei; fallback swap to WETH/POL + official Polygon PoS bridge RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 (checkpoint exit delay) or CEX; roundtrip bridge/gas ~$0.034, all-in ETH-treasury net ~$0.61 (still <$5)",
+  "private_mempool": "bloXroute Polygon Protect RPC https://polygon.rpc.blxrbdn.com (public Protect endpoint; docs.bloxroute.com); submit via forge script PicnicExploit.s.sol:PicnicExploitScript --rpc-url https://polygon.rpc.blxrbdn.com --broadcast or PRIVATE_RPC_URL=https://polygon.rpc.blxrbdn.com run.sh; Flashbots Protect/MEV Blocker are Ethereum-only; tx atomic + MIN_OUT guard reverts whole tx if victim/allowance changed, copycat worst-case loss gas ~$0.021",
+  "siblings": [
+    "same DeFiBasket 0xee13C86EE4eb1EC3a05E2cc3AB70576F31666b3b: 43 live owner/token pairs / 40 owners / 12 tokens, $0.70990 stealable total at pin; top3 attacker 99.9% $0.68466; optimal top3 net $0.65448; all-43 net $0.48902; top-victim net $0.64626",
+    "15,056 Wallet clones are per-NFT EIP-1167 clones of impl 0x2b0c8762904fcce8112492a2d21ddc39e8bb5234 created by same DeFiBasket; useBridges restricted to DeFiBasket; no independent drain",
+    "interest-bearing/dust tokens: amDAI 0.01 ($0.01), jEUR 0.007284 ($0.0077), plus 40 dust pairs totaling $0.0246; all require same createPortfolio callback; only top3 exceed marginal gas $0.00475",
+    "no other chain deployment found (DefiLlama picnic Polygon only; deployers 0x13be.../0xeb81...); no sibling factory/contract holding victim allowances",
+    "pocs/INDEX.csv only EX-290 names Picnic; no EX-01..EX-223 report references 0xee13.../DeFiBasket; unrelated known duplicates EX-400/EX-401 vs EX-51 and EX-371 vs EX-150"
+  ],
+  "blockers": [
+    "Profit below $5 floor at every size: top victim net $0.64626 (667,061 USDC units *$0.999809 - $0.02068 gas), optimized top-3 net $0.65448, all-43 net $0.48902, ETH-treasury all-in ~$0.61; floor shortfall ~$4.35",
+    "Total live stealable across all 43 pairs is only $0.70990 (top victim $0.66760); attacker receives 99.9% minus gas; DeFiBasket holds 0 POL/USDC at pin and no other value-holding path exists (Wallet useBridges defibasketOnly; onlyNFTOwner guards deposit/edit/withdraw; owner EOA privileged)",
+    "Dossier gas arithmetic wrong by 1000x: claimed 1,038,391*280 gwei = 0.0002907 POL/$0.0000163; correct is 0.290749 POL/$0.01627; fresh fork measured 1,396,895 gas at 275 gwei = 0.384146 POL/$0.02068; aggregate gas 14.87M=$0.2202 (dossier claimed ~$0.7097 net after gas for all 43, actual $0.4890)",
+    "No new approvals/balances to DeFiBasket between block 99820218 and 99926447 (Etherscan V2 logs 0 records; method validated on historical range); 43 live pairs identical to dossier pin; verdict flips only if new approvals/balances push stealable value >~$5.1 after gas"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: DeFiBasket/Wallet code or hidden guard blocks exploit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "verified source; codehash pinned; fresh fork test PASS at 99926447; no role/allowlist pause on createPortfolio"
+    },
+    {
+      "risk": "Smart contract: victim balance/allowance spent or changed before tx",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "atomic tx + on-chain MIN_OUT guard reverts entire tx; only gas lost (~$0.021)"
+    },
+    {
+      "risk": "Market: stablecoin depeg / dust valuation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "USDC native $0.9998; all values dust; NO-GO regardless of price"
+    },
+    {
+      "risk": "Execution: gas spike, nonce/RPC failure, zero POL",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "preflight gas-price read and net gate; gas cost $0.021; no principal at risk"
+    },
+    {
+      "risk": "MEV/front-running/copycat: public mempool reveals victim/calldata",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "bloXroute Polygon Protect RPC; atomic tx + MIN_OUT guard; worst case gas only"
+    },
+    {
+      "risk": "Bridge: CCTP pause/attestation delay/wrong domain/USDC blacklist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "standard CCTP 0 fee; fallback official PoS bridge or CEX; bridge optional since profit <$1"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC, stablecoin/securities classification",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "clean wallet, no mixer, standard USDC, tiny size, legal review"
+    },
+    {
+      "risk": "Counterparty/admin: DeFiBasket owner 0x13be... key compromise or baseURI change",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "owner functions do not gate createPortfolio; codehash check; owner fee only 0.1% of victim amount"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC20/fee-on-transfer/reentrancy in dust tokens",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "USDC native and top-3 tokens standard; transfer failure reverts tx"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/PicnicExploit.s.sol",
+    "broadcast/README.md",
+    "broadcast/addresses.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/calculations.json",
+    "evidence/code_hashes.txt",
+    "evidence/cross_chain_routes.md",
+    "evidence/dossier_reconciliation.md",
+    "evidence/fork_live.log",
+    "evidence/live_allowances.json",
+    "evidence/pinned_block.json",
+    "evidence/private_mempool.md",
+    "evidence/rpc_reads.json",
+    "evidence/siblings_overlap.md",
+    "verdict.json"
+  ]
+}

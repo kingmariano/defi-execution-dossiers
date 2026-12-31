@@ -1,0 +1,77 @@
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 2.42s
+Compiler run successful!
+
+Ran 5 tests for test/NeopinFreshVerify.t.sol:NeopinFreshVerify
+[PASS] test_acquireFromLiveDex() (gas: 264009)
+Logs:
+  pair token0: 501357523762194868130334871099224695371181795700
+  pair token1: 1281079532719556888266004563908877475275849152533
+  pair WKLAY reserve: 13329668504152350596906
+  pair NPT reserve: 165964356628211111283408
+  WKLAY needed for 100 NPT: 8060669639610408108
+  KAIA in USD cents (x10000): 21521
+  attacker NPT after buy: 100000000000000000000
+  attacker WKLAY after buy: 0
+  approve(100e18) success: 0
+  approve revert: ERC20: transfer amount exceeds allowance
+  allowance after failed approve: 0
+
+[PASS] test_approveQuirk_then_exploit_two_cycles() (gas: 1009219)
+Logs:
+  approve success: 0
+  approve revert: ERC20: transfer amount exceeds allowance
+  enterStaking gas: 185683
+  vNPT after enter: 100000000000000000000
+  unlockBlockNumber: 236109552
+  lockup blocks: 172800
+  immediate emergency ok: 0
+  immediate emergency revert: withdraw locked
+  immediate leave ok: 0
+  immediate leave revert: withdraw locked
+  emergencyWithdraw gas: 81999
+  atk NPT after emerg1: 100000000000000000000
+  atk vNPT after emerg1: 100000000000000000000
+  userInfo amount after: 0
+  staking NPT after emerg1: 900175796338417513683006
+  atk NPT after cycle2: 100000000000000000000
+  atk vNPT after cycle2: 200000000000000000000
+  staking NPT after cycle2: 900175796338417513683006
+  vNPT supply: 900233474843812749089415
+  vNPT beef: 1000000000000000000
+
+[PASS] test_liveState() (gas: 67518)
+Logs:
+  pin block: 235936752
+  pin timestamp: 1798142751
+  staking owner: 0x24bfC8f64733e169C2c2e8B527c16AFaa080Dde9
+  poolLength: 2
+  paused: 0
+  initialized: 1
+  NPT staking bal: 900175796338417513683006
+  vNPT totalSupply: 900033474843812749089415
+  NPT rewardBar bal: 14594715612296677888281
+  IPV rewardBar bal: 1970333657238736505902
+  vNPT deci: 18
+
+[PASS] test_marketScan_vNPT_zero_pairs() (gas: 684043)
+Logs:
+  NEOPIN pairs: 31
+  NEOPIN vNPT pairs: 0
+  getPair vNPT/WKLAY: 0x0000000000000000000000000000000000000000
+  getPair vNPT/NPT: 0x0000000000000000000000000000000000000000
+  getPair vNPT/IPV: 0x0000000000000000000000000000000000000000
+  KS3 pool 100: 0x0000000000000000000000000000000000000000
+  KS3 pool 500: 0x0000000000000000000000000000000000000000
+  KS3 pool 3000: 0x0000000000000000000000000000000000000000
+  KS3 pool 10000: 0x0000000000000000000000000000000000000000
+
+[PASS] test_normalLeaveControl() (gas: 569914)
+Logs:
+  control NPT after leave: 100000000000000000000
+  control vNPT after leave: 0
+  staking NPT final: 900175796338417513683006
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 38.77s (48.27s CPU time)
+
+Ran 1 test suite in 38.77s (38.77s CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

@@ -1,0 +1,129 @@
+{
+ "ex_id": "EX-172",
+ "protocol": "Miner ERCX",
+ "chain": "Ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26702457,
+ "state_checked_at": "2026-12-24T19:56:23Z",
+ "min_capital_usd": 5.53,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2, Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8, Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb and Uni V3 WETH/USDC/USDT pools hold 0 MINER; Uni V3 MINER/WETH 0.3% pool 0x6B7eE3486ef26350cbEA40c5065231493B872E5e (liquidity=0) and 1% pool 0xb5f2aCE1CBa02D59dDe4f783753F4822801B0BF3 (holds 2,401.874 MINER but liquidity=0) both revert flash() with 'L' (fork-tested)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "same-chain Ethereum (chainId 1); no bridge required; gas paid from ETH treasury (~33.0M gas = 0.0035935 ETH = $5.53 at $1538.02/ETH and 0.108895347 gwei); MINER is ERC-20 on Ethereum and 5e-9 MINER dust must come from an existing holder/OTC (no DEX/bridge purchase market; token_acquirable=false)",
+ "bridge_route_chain_to_eth": "same-chain Ethereum; MINER is ERC-20 on Ethereum; no bridge needed but no realizable exit: DexScreener pairs=null, both Uni V3 MINER/WETH pools have liquidity()=0 and sell 1 MINER reverts SPL; no Uniswap V2/Sushi/Pancake pair; only unverified off-chain OTC/CEX counterparty could settle; realizable USD $0",
+ "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (or MEV Blocker https://rpc.mevblocker.io / bloXroute Protect); submit guarded run.sh --broadcast with RPC_URL set to the private endpoint. Public mempool copies 0x84c8a0b5 batch-wrap calldata and dilutes xMINER; atomic MinerExecutor + private bundle required. Copycat cannot steal funds inside our atomic tx but can preempt/dilute; worst-case loss gas ~$5.53.",
+ "siblings": [
+  "xMINER target 0x335D87736b4693E5ED3e5C4f6C737A5a87aFA029: live vulnerable, 1,220.28 MINER backing, no DEX exit; fork extracts 1,052.16 MINER in-kind, realizable $0",
+  "xPepe 0xDc0fE7b8579995ABf20b1FCb61Fd57986844b6Ac: tokensPerNFT=0, not vulnerable",
+  "xAndy 0x39cae2CE1bFC446d22b423D08CfC50F04DFD10b6: tokensPerNFT=0, not vulnerable",
+  "xBirdDog 0x2c9c3e7f9a7ea12e2106d4fdba25aa1fedbbc45b: tokensPerNFT=0, not vulnerable",
+  "Base xAndy 0x335D87736b4693E5ED3e5C4f6C737A5a87aFA029 at Base block 74775562: tokensPerNFT=0, not vulnerable",
+  "Third-party xMINER exploit tx 0x8cdda7fa35508401fb81592402b72e2523efcc8c9b9f441079afb1cd1d912857 block 26696743: totalSupply inflated 1,139.95 -> 243,033.96 xMINER before fresh pin",
+  "Overlap check: pocs/INDEX.csv only EX-172 for Miner ERCX/xMINER; no duplicate dossier/prior report found"
+ ],
+ "blockers": [
+  "No observable exit liquidity: DexScreener pairs=null; Uni V3 MINER/WETH 0.3% pool 0x6B7eE348... holds 1 wei MINER/2 wei WETH liquidity=0; 1% pool 0xb5f2aCE1... holds 2,401.874 MINER/0.0054259 WETH but liquidity=0 tick=-887272; sell 1 MINER reverts SPL and Quoter fails; no V2/Sushi/Pancake pair; realizable USD = $0 (nominal stale Gecko $19.71/$30.07 marks are not realizable)",
+  "No permissionless dust acquisition: Aave/Balancer/Morpho/Uni pools hold 0 MINER; both Uni V3 MINER pools liquidity=0 so flash() reverts L; token_acquirable=false for a zero-MINER attacker (holder/OTC only)",
+  "Capital/gas exceeds realizable value: ~33.0M gas = 0.0035935 ETH = $5.53 vs $0 realizable; expected_profit_now_usd=0; max_profit_usd=0",
+  "Live state changed vs dossier: third-party tx 0x8cdda7fa... block 26696743 inflated xMINER totalSupply 212.45x to 243,033.96; existing holders can unwrap 1,209 MINER backing at any time (race risk)",
+  "What would flip: verified liquid exit (DEX pool >$10 WETH depth or signed OTC/CEX bid) plus clean 5e-9 MINER dust source"
+ ],
+ "risks": [
+  {
+   "risk": "Exit liquidity / market: no MINER DEX or CEX market; stale Gecko marks $20.7k-$31.6k not realizable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use $0 realizable value; do not broadcast; require verified OTC/CEX bid and settlement before any action"
+  },
+  {
+   "risk": "State/competition: existing xMINER holders from third-party supply inflation can unwrap 1,209 MINER at any time; copycats can dilute",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Preflight fresh underlyingBalance and MINER balance; single atomic private tx; abort if backing <100 MINER"
+  },
+  {
+   "risk": "Token acquisition: zero-MINER attacker cannot acquire 5e-9 MINER permissionlessly (no DEX/flashloan/lender)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Only execute with pre-held dust from verified holder/OTC; dust nominal cost <$1e-7"
+  },
+  {
+   "risk": "Smart contract: code change/unknown guard/owner fee functions",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight live keccak codehashes f1f2072c.../1cf4d3c5..., nextId in (0,1e6), backing >=100 MINER; abort on mismatch"
+  },
+  {
+   "risk": "Execution/gas: 33M gas ~$5.53; revert/RPC/nonce failure wastes gas",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run fork at pin, preflight, private RPC, abort gates; worst-case loss gas ~$5.53"
+  },
+  {
+   "risk": "MEV/front-run: public mempool exposes 0x84c8a0b5 calldata; copycats dilute xMINER",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Flashbots Protect/MEV Blocker private submission; atomic executor; fresh preflight bundle"
+  },
+  {
+   "risk": "Valuation/oracle: stale GeckoTerminal $19.71/$30.07 quotes based on ETH $2324 and zero-liquidity pools",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Reject stale marks; use $0 realizable; verify live quote/orderbook before any valuation"
+  },
+  {
+   "risk": "Counterparty/admin: owner 0x2Bb152... can alter wrapper fees/ownership (no proxy found)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight owner/fees/codehash; execution atomic; no reliance on admin cooperation"
+  },
+  {
+   "risk": "Regulatory/legal: off-chain OTC token classification/sanctions/KYC if buyer arranged",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Lawful venue, verified counterparty, self-custody; audit/reproduction purpose only"
+  },
+  {
+   "risk": "Worst-case loss: gas ~$5.53 if broadcast with no exit; any OTC dust consideration at risk",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Do not broadcast; cap outlay to gas + <=5e-9 MINER dust; no leverage/flashloan"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/MinerExecutor.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/base_sibling_live.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_gate_abort.log",
+  "evidence/calculations.json",
+  "evidence/code_hashes.json",
+  "evidence/defillama_prices.json",
+  "evidence/dexscreener_miner.json",
+  "evidence/fork_flash_and_exit.log",
+  "evidence/fork_fresh_drain_and_state.log",
+  "evidence/geckoterminal_miner.json",
+  "evidence/historical_state_change.json",
+  "evidence/live_state_pin_26702457.json",
+  "evidence/miner_tokentx_etherscan.json",
+  "evidence/siblings.json",
+  "evidence/xminer_tokentx_etherscan.json",
+  "verdict.json"
+ ]
+}

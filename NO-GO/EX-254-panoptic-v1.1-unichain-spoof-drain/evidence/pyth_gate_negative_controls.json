@@ -1,0 +1,48 @@
+{
+ "pin_block": 67844641,
+ "pin_timestamp": 1798593000,
+ "max_age_seconds": 7200,
+ "feeds": {
+  "ETH_USD": {
+   "id": "0xff61491a931112ddf1bd8147cd1b641375f79f5825126d665480874634fd0ace",
+   "price": 161834500000,
+   "expo": -8,
+   "publishTime": 1782979802,
+   "age_at_pin_s": 15613198,
+   "age_days": 180.71,
+   "getPriceNoOlderThan_7200": "revert StalePrice"
+  },
+  "BTC_USD": {
+   "id": "0xe62df6c8b4a85fe1a67db44dc12de5db330f7ac66b72dc658afedf0f4a415b43",
+   "price": 10875139000000,
+   "expo": -8,
+   "publishTime": 1756817007,
+   "age_at_pin_s": 41775993,
+   "age_days": 483.52,
+   "getPriceNoOlderThan_7200": "revert StalePrice"
+  }
+ },
+ "singleUpdateFeeInWei": 0,
+ "hermes": {
+  "without_key": "HTTP 401 unauthorized (Hermes requires Pyth API key since 2026-08-26 per docs.pyth.network)",
+  "with_env_PYTH_API_KEY": "HTTP 403 Not entitled: feed ff61491a... (no grant accepts this feed (asset type crypto spot)) - entitlements do not include crypto spot feeds",
+  "key_handling": "API key read from env only; response body contains no key and no key-bearing URL is stored"
+ },
+ "cross_chain_vaa_replay_test": {
+  "source_tx": "0x701984f722f5f28f97309ed99ee87ef479adc5c7b4cb85dd54ff0b90182ee078",
+  "source_chain": "Arbitrum One (42161)",
+  "source_block": 537903774,
+  "source_block_timestamp": 1798592859,
+  "selector": "0xb9256d28 updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])",
+  "vaa_publishTime": 1798592858,
+  "vaa_age_at_arb_block_s": 1,
+  "vaa_guardian_set": "Pyth Core new guardian set index 1 (5 keys starting 0x41534bB176E461A3fb30479400f210549eCCE638)",
+  "unichain_wormhole_core": "0xb27e5ca259702f209a29225d0eDdC131039C9933",
+  "unichain_core_current_guardian_set_index": 7,
+  "unichain_core_set7": "19 canonical Wormhole keys starting 0x5893B5A76c3f739645648885bDCcC06cd70a3Cd3, expirationTime=0",
+  "unichain_core_set1": "19 keys, expirationTime=1732215831 (2024-11-21; expired)",
+  "replay_eth_call": "revert InvalidWormholeVaa selector 0x2acbe915",
+  "replay_fork_test": "fork at block 67844641, vm.parseBytes(calldata) -> Pyth.call(calldata) -> revert InvalidWormholeVaa; see pyth_replay_fail.log"
+ },
+ "conclusion": "Unichain Pyth freshness gate cannot be manufactured permissionlessly today: stale feeds reject getPriceNoOlderThan(7200); Hermes crypto-spot entitlement unavailable (401/403); a fresh 1-second-old Pyth Core VAA from Arbitrum fails Wormhole verification on Unichain old core (guardian set 1 expired vs current set 7). Only a legacy-format VAA signed by canonical Wormhole set 7 or a Pyth/Wormhole contract upgrade could unblock."
+}

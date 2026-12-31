@@ -1,0 +1,121 @@
+{
+  "pinned": {
+    "slot": 487617557,
+    "block_time_unix": 1798595518,
+    "state_checked_at": "2026-12-30T01:51:58Z",
+    "program_elf_sha256": "8e6443424189c528b4dd544e682fa724ce83d75e8a30d6a00d9861d0d167eba5",
+    "total_staked_godl": 1390756.32905871
+  },
+  "stream_reference": {
+    "sample": {
+      "window_start_unix": 1798560794,
+      "window_end_unix": 1798595208,
+      "span_seconds": 34414,
+      "span_hours": 9.559444444444445,
+      "signatures_fetched": 100,
+      "bury_events": 93,
+      "gold_events": 5,
+      "fetch_failed": 1,
+      "other": 1
+    },
+    "bury": {
+      "avg_shared_godl": 4.7474156610906455,
+      "avg_sol_swapped": 0.34,
+      "events_per_day": 233.4863718254199,
+      "shared_godl_per_day": 1108.456858255232,
+      "shared_usd_per_day": 477.8210014713242,
+      "interval_seconds_min": 120,
+      "interval_seconds_median": 211,
+      "interval_seconds_max": 841
+    },
+    "gold": {
+      "events_per_day": 12.814808222835277,
+      "stake_xaut_units_per_day": 45618.154311649014,
+      "stake_usd_per_day": 161.5226368692875,
+      "avg_sol_swapped": 1.2849999998
+    },
+    "combined_all_staker_usd_per_day": 639.3436383406117,
+    "note": "All 93 bury tx logs show Swapped/Shared/Buried messages; all 5 gold tx logs show Swapped ... XAUt0 / Stake gold / Distributed. No permissionless instruction calls distribute_buyback or distribute_swap; only bury/bury_tokens/buy_gold/pre_bury/pre_buy_gold require config.bury_authority signer."
+  },
+  "prices": {
+    "godl_usd_jupiter": 0.43106865,
+    "sol_usd_defillama": 59.3511841,
+    "xaut_usd_defillama": 3536.6852119,
+    "xaut_exit_usd_from_jup": 3532.999177,
+    "eth_usd_binance": 1541.19,
+    "source": "evidence/jupiter_quotes.json; evidence/stream_quotes_and_bridges.json; evidence/final_plan_quotes.json"
+  },
+  "plans": {
+    "min_90d_C100": {
+      "capital_usdc_bridged": 100,
+      "all_in_capital_usd": 100.61,
+      "horizon_days": 90,
+      "G_godl": 231.56134299224,
+      "share_frac": 0.000166,
+      "gross_rewards_usd_90d": 10.65,
+      "DEX_roundtrip_loss_usd": 1.72,
+      "exit_usdc": 107.74,
+      "exit_eth_usd": 106.94,
+      "net_after_bridges_gas_usd": 6.19,
+      "maturity": "2027-03-30T01:51:56Z"
+    },
+    "recommended_90d_C300": {
+      "capital_usdc_bridged": 300,
+      "all_in_capital_usd": 300.97,
+      "horizon_days": 90,
+      "G_godl": 686.24148971253,
+      "share_frac": 0.000493,
+      "gross_rewards_godl": 49.2,
+      "gross_rewards_xaut_units": 2020,
+      "exit_usdc": 315.31,
+      "exit_eth": 0.203524,
+      "exit_eth_usd": 313.67,
+      "net_after_bridges_gas_usd": 12.55,
+      "maturity": "2027-03-30T01:51:56Z"
+    },
+    "max_365d_within_budget_C498": {
+      "capital_usdc_bridged": 498,
+      "all_in_capital_usd": 499.33,
+      "horizon_days": 365,
+      "G_godl": 1118.11664963215,
+      "net_after_bridges_gas_usd": 141.08,
+      "maturity": "2027-12-30T01:51:56Z"
+    },
+    "two_year_lock_alt_C200": {
+      "capital": 200,
+      "lock_days": 730,
+      "weight_multiplier": 4.472135955,
+      "daily_reward_usd": 0.9449,
+      "note": "Principal locked 2 years; not recommended because exposed to price/upgrade risk and not needed for unlocked GO plan"
+    }
+  },
+  "break_even_days_to_net_5": {
+    "C100": 77.6,
+    "C150": 65.6,
+    "C200": 63.0,
+    "C250": 63.7,
+    "C300": 64.9,
+    "note": "with current stream rate $639.34/day, current total_staked, Jupiter roundtrip quotes and bridge fees; minimum horizon ~63 days at C~200"
+  },
+  "sensitivity": {
+    "stream_rate_50pct": {
+      "C300_90d_net_usd": -1.12,
+      "note": "half observed stream; costs fixed"
+    },
+    "godl_price_minus10pct": {
+      "C300_90d_net_usd": -21.9,
+      "note": "principal 686.24 GODL loses ~$28.6 at -10%; rewards also -10%; NET roughly -$21.9 vs $12.55 baseline"
+    },
+    "bridge_plus_1usd": {
+      "C300_90d_net_usd": 11.55
+    }
+  },
+  "worst_case": {
+    "stream_stops_immediately_net_loss_usd": 15.51,
+    "note": "buy $300 USDC -> 686.241 GODL; immediate unwind gives 287.818897 USDC before bridge-out (~0.88% -> ~$285.3) minus cost_in ~$301.12 => ~-$16.0; if program upgrade/rug steals stake, up to $300 principal lost"
+  },
+  "flashloan": {
+    "feasible": false,
+    "reason": "distribution is operator-only; cannot trigger atomically; no GODL lending market; own capital used; see flashloan_proof.json"
+  }
+}

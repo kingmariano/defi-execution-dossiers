@@ -1,0 +1,83 @@
+{
+ "pinned_block": 140744900,
+ "prices": {
+  "BNB_usd": "439.82312594999996",
+  "ETH_usd": "1478.01",
+  "ARB_usd": "0.10258576964999999",
+  "PEX_pair_implied_usd": "0.00192485706916273737180942064636875052151453809116853839955122",
+  "source": "DefiLlama coins API + pair reserves at pin"
+ },
+ "state": {
+  "pair_pex": "16305096.972152709681349553",
+  "pair_wbnb": "71.358187686110894143",
+  "vault_wbnb": "82.496981332158535595",
+  "mine_pex_allowance": "3985604.750259591297040394",
+  "rebase_time": 1680393600,
+  "rebase_period": 28800,
+  "block_timestamp": 1797902920
+ },
+ "max_optimized": {
+  "X_pex": "3487284981892253910316606",
+  "X_capital_usd": "6712.52514958035352831941955793247285630990444628456306178044",
+  "profit_pex": "90880.147392781482824541",
+  "profit_spot_usd": "174.9312941555469531234738611",
+  "vault_wbnb_spent": "11.842861224118586996",
+  "mine_pex_spent": "3985604.750259591296805911",
+  "allowance_remaining_wei_fork": 234483,
+  "outW_intermediate": "12.5469288021895325409934008948445359863604533735682145989650",
+  "realized_profit_slice_wbnb": "0.371722222219643499",
+  "realized_profit_slice_usd": "163.4920297617241363558868103",
+  "relay_output_eth": "0.110037605359645408",
+  "relay_output_usd_at_fresh_eth": "162.63668109760950947808",
+  "bsc_gas_usd_est": "0.024778491375895527746504",
+  "eth_to_bsc_gas_funding_fee_usd": "0.110094",
+  "net_to_eth_usd": "162.501808606233613950333496",
+  "pair_wbnb_after_cycle": "83.2010489102294811394967004474222679931802266867841072994825",
+  "vault_wbnb_after_cycle": "70.6541201080399485985032995525777320068197733132158927005175",
+  "second_cycle_immediately_triggerable": false,
+  "loopability": "one-shot: Mine allowance consumed to 234,483 wei; pair WBNB 83.20 > Vault WBNB 70.65 after cycle; no positive 2-cycle path found"
+ },
+ "thresholds": {
+  "break_even_X_pex": "852790.293728200275226430811225028567478183097342089522822435",
+  "break_even_capital_usd": "1641.49942539609351552325209474420304851544807394665352915847",
+  "min_X_for_net_5usd_after_costs_pex": "1156405.79270689445562210657647416121309057494518983607139252",
+  "min_capital_for_net_5usd_usd": "2225.91586491260487739142833787747793866678796278034758829890",
+  "max_capital_all_in_usd": "6712.66002207172942384716606193247285630990444628456306178044",
+  "budget_shortfall_vs_500_at_min_viable": "1726.05073740398077291917484187747793866678796278034758829890",
+  "budget_shortfall_vs_500_at_max": "6212.66002207172942384716606193247285630990444628456306178044",
+  "min_all_in_capital_for_net_5usd_usd": "2226.050737381706922924988493497629353098034137709540297434",
+  "break_even_all_in_capital_usd": "1641.6342"
+ },
+ "dossier_3_4m_reproduction": {
+  "X_pex": "3400000000000000000000000",
+  "profit_pex": "85029864414096946121863",
+  "spot_usd_at_pair_spot": "163.670335607423586654041651165253198725767256938392984149505",
+  "realized_profit_slice_wbnb": "0.348596454038027091",
+  "realized_slice_usd": "153.32078211009056139054694992891636",
+  "dossier_claimed_usd": 163.6,
+  "difference": "dossier valued PEX profit at spot without exit slippage; realized profit-slice sale is ~$153.3 before bridge/gas and ~$152.5 net to ETH"
+ },
+ "negative_controls": {
+  "direct_rebase_caller_gets_nothing": {
+   "vault_wbnb_spent": "5569396823023820726",
+   "mine_pex_spent": "1272587746696343381822086",
+   "caller_gain_wei": 0
+  },
+  "no_rebase_roundtrip_loses_pex": "14658922373209486469937 (fork: 3487284981892253910316606 -> 3472926059519042544823463)",
+  "under500_250k_pex_loss_pex": "930472734412000208308",
+  "same_pair_flashswap_rebase_reverts": "Pancake: LOCKED",
+  "wbnb_only_buy_from_pair_then_manipulate_best_net_wbnb_negative": "-0.001217 BNB (full simulation grid 0.25-30 BNB spend, 0-100% resale; no positive WBNB-only path)"
+ },
+ "token_acquirability": {
+  "pancake_v2_pair_reserve_usd": 60685.87,
+  "other_pex_pools_usd": {
+   "apeswap_pex_wbnb": 0.6878,
+   "cake_pex": 1.1063,
+   "pex_usdt": 0.00085,
+   "pex_busd": 0.00035
+  },
+  "aave_v3_bsc_pool_pex_balance": 0,
+  "balancer_vault_pex_balance": 0,
+  "conclusion": "required 1.14M-3.49M PEX inventory not acquirable via DEX without breaking rebase precondition (buying from target pair raises pair WBNB above Vault WBNB; full WBNB-only simulation loses); no active CEX market found; only existing PEX holders/OTC can execute"
+ }
+}

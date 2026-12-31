@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-322",
+  "pin": 149470150,
+  "determination": "impossible / not applicable: profit is a non-atomic third-party victim msg.value; no protocol pool; no usable NFT/lender flashloan on Robinhood Chain",
+  "hypotheses": {
+    "atomic_flashloan_of_required_asset": {
+      "required_asset": "one PixelDeed ERC-721 token (owned) + native ETH gas; 0 protocol ETH exists to borrow/steal",
+      "provider_search": {
+        "AaveV3_Pool_canonical_0xA238": "no code at pin 149470150 (eth_getCode = '0x')",
+        "MorphoBlue_0xBBBB": "no code at pin 149470150",
+        "Euler_0x2718": "no code at pin 149470150",
+        "BalancerVault_0xBA12": "code 2,110 B; getAuthorizer()/getProtocolFeesCollector() decode-fail; does not match Base Balancer Vault codehash 0xf73f7f7f…c16dc / 24,512 B; not a verified Balancer Vault",
+        "WETH_0x4200": "no code on Robinhood Chain (eth_getCode='0x'); native ETH only",
+        "NFT_lending": "none found/verified; no ERC-721 flashloan provider"
+      },
+      "repayment_math": "Even if an NFT could be flash-borrowed and listed, its only revenue is rent paid by a separate victim transaction later; cannot repay in the same tx. Self-rental returns 0.975*price, losing 2.5% before gas; repaying principal+flash fee is impossible.",
+      "feasible": false,
+      "fee_usd": 0
+    },
+    "acquisition_only_flashloan": {"applicable": false, "reason": "Acquiring an NFT via flashloan cannot be repaid from attacker-controlled rent because renter must be a distinct paying victim; self-rent is negative."},
+    "lp_receipt_pt_token_flashloan": {"applicable": false, "reason": "No LP/receipt/PT token or AMM pool for the ERC-721; no lending market."},
+    "flashloan_plus_collateralized_loop": {"applicable": false, "reason": "No lender/loop; no yield; protocol contracts hold 0 ETH."},
+    "cross_chain_or_non_atomic": {"applicable": true, "reason": "Exploit is inherently non-atomic on Robinhood Chain: attacker must own token, wait for a third-party renter to send msg.value in a separate tx. No permissionless trigger exists. Best non-atomic path would be to buy cheapest listing (0.001 ETH ≈ $1.55) and hope for a victim; expected value is negative given 0 Rented events ever."}
+  }
+}

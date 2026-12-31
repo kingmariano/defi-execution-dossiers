@@ -1,0 +1,32 @@
+{
+  "note": "Unsigned message templates only. No keys/signatures. Chain: Terra Classic columbus-5.",
+  "chain_id": "columbus-5",
+  "contracts": {
+    "lottery": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w",
+    "staking": "terra1qkvrf79gvew3f0vl02qjxar4lkqmyaxhkulhe4",
+    "LOTA": "terra1ez46kxtulsdv07538fh5ra5xj8l68mu8eg24vr",
+    "ALTE": "terra15tztd7v9cmv0rhyh37g843j8vfuzp8kw0k5lqv",
+    "terrand_step1": "terra1s90fm6hmh5n9drvucvv076ldemlqhe032qtjdq",
+    "pair_LOTA_USTC": "terra1pn20mcwnmeyxf68vpt3cyel3n57qm9mp289jta",
+    "pair_ALTE_USTC": "terra18adm0emn6j3pnc90ldechhun62y898xrdmfgfz"
+  },
+  "templates": [
+    {"stage": "acquire-lota", "execute": "terra1pn20mcwnmeyxf68vpt3cyel3n57qm9mp289jta", "funds": [{"denom":"uusd","amount":"1000"}], "msg": {"swap":{"offer_asset":{"info":{"native_token":{"denom":"uusd"}},"amount":"1000"},"belief_price":null,"max_spread":"0.05","to":null,"deadline":null}}},
+    {"stage": "setup-bond", "execute": "terra1ez46kxtulsdv07538fh5ra5xj8l68mu8eg24vr", "funds": [], "msg": {"send":{"contract":"terra1qkvrf79gvew3f0vl02qjxar4lkqmyaxhkulhe4","amount":"1","msg":"eyJib25kX3N0YWtlIjp7fX0="}}},
+    {"stage": "setup-polls", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msgs": [
+      {"poll":{"description":"Set jackpot reward percentage to 100","proposal":"JackpotRewardPercentage","amount":"100"}},
+      {"poll":{"description":"Set rank 6 prize share to 100 percent","proposal":"PrizePerRank","prize_per_rank":[0,0,0,0,0,100]}},
+      {"poll":{"description":"Set ticket registration price to 1 uusd","proposal":"AmountToRegister","amount":"1"}},
+      {"poll":{"description":"Set lottery play interval to 600 seconds","proposal":"LotteryEveryBlockTime","amount":"600"}}
+    ]},
+    {"stage": "setup-votes (poll ids current poll_count+1 .. +4)", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"vote":{"poll_id":23,"approve":true}}},
+    {"stage": "present", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"present_poll":{"poll_id":23}}},
+    {"stage": "play1", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"play":{}}},
+    {"stage": "play1-register-atomic (combos c0aaaa,c1aaaa for c=0..f; price=1 -> 32 uusd funds)", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [{"denom":"uusd","amount":"32"}], "msg": {"register":{"address":null,"altered_bonus":null,"combination":["00aaaa","01aaaa","10aaaa","11aaaa","20aaaa","21aaaa","30aaaa","31aaaa","40aaaa","41aaaa","50aaaa","51aaaa","60aaaa","61aaaa","70aaaa","71aaaa","80aaaa","81aaaa","90aaaa","91aaaa","a0aaaa","a1aaaa","b0aaaa","b1aaaa","c0aaaa","c1aaaa","d0aaaa","d1aaaa","e0aaaa","e1aaaa","f0aaaa","f1aaaa"]}}},
+    {"stage": "play2-drand", "execute": "terra1s90fm6hmh5n9drvucvv076ldemlqhe032qtjdq", "funds": [], "msg": {"drand":{"round":0,"previous_signature":"<base64 hex from https://api.drand.sh/public/{round}>","signature":"<base64 hex>"}}},
+    {"stage": "play2", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"play":{}}},
+    {"stage": "claim", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"claim":{"addresses":null}}},
+    {"stage": "collect", "execute": "terra1q2k29wwcz055q4ftx4eucsq6tg9wtulprjg75w", "funds": [], "msg": {"collect":{"address":null}}},
+    {"stage": "swap", "execute": "terra15tztd7v9cmv0rhyh37g843j8vfuzp8kw0k5lqv", "funds": [], "msg": {"send":{"contract":"terra18adm0emn6j3pnc90ldechhun62y898xrdmfgfz","amount":"3096081253","msg":"<base64 {\"swap\":{\"belief_price\":null,\"max_spread\":\"0.03\",\"to\":null,\"deadline\":null}}>"}}}
+  ]
+}

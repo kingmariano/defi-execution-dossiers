@@ -1,0 +1,54 @@
+{
+ "dossier_pin_block": 28419072,
+ "fresh_pin_block": 28435178,
+ "differences": [
+  {
+   "claim": "WETH balance in EmitZap",
+   "dossier": "14,568,083,612,769,649 wei at block 28419072",
+   "live": "14,647,856,750,286,778 wei at block 28435178 (+79,773,137,517,129 wei = +0.000079773 WETH)",
+   "reconcile": "Zap received additional WETH from ongoing zaps/fees between pins; fresh pin used; increases profit slightly"
+  },
+  {
+   "claim": "PLSX balance in EmitZap",
+   "dossier": "775,173,813,946,162,813,328,112 wei at block 28419072",
+   "live": "775,173,929,035,228,285,720,221 wei at block 28435178 (+115,089,065,472,392,109 wei)",
+   "reconcile": "small ongoing accumulation; re-derived from fresh pin"
+  },
+  {
+   "claim": "Token count in EmitZap",
+   "dossier": "34 ERC-20 token balances",
+   "live": "Blockscout token-balances returns 40 non-zero ERC20 entries at fresh snapshot; all 12 dossier-cited balances verified on-chain at pin (ACTR dossier text had comma typo but on-chain 12,722,984,999,090,805,289,026 matches)",
+   "reconcile": "6 additional small/spam tokens; none change accessible value; full list in rpc_state.json"
+  },
+  {
+   "claim": "Headline profit",
+   "dossier": "~$4.83 per pool-10 call (WPLS $4.9034e-6; vPLS $6.1096e-6)",
+   "live": "Pool-10 call fork-realized 983,991.964 WLPS + vPLS sale = $4.88; full optimized multi-pool sweep realizes 11,044,245.207 WPLS = $54.79 before gas/bridge ($54.25 after all costs)",
+   "reconcile": "Dossier understated max extractable by ~11x: only counted pool 10; mentioned pool 86 WETH/71 WBTC in prose but did not compute/execute multi-pool EMIT-prefund sweep. Also dossier prices stale: fresh WETH $1536.60, WPLS $4.96106e-6, WBTC $48,128.62, GEL $6.865e-6"
+  },
+  {
+   "claim": "Stranded tokens without pool",
+   "dossier": "did not flag inaccessible token UFO 0x49eD ($4.8)",
+   "live": "40 tokens include UFO 0x49eD $4.826 with no current EMISSIONS pool; excluded from max",
+   "reconcile": "dossier's >$60 marked subset included/unclear; our max excludes unreachable assets"
+  },
+  {
+   "claim": "Pool 10 vPLS/WPLS capture amounts",
+   "dossier": "397,598.130077209 vPLS and 490,554.374250115 WPLS, LP credited 433,389.005782117",
+   "live": "at fresh pin: staked 434,333.696753376 LP; removeLiquidity returned 397,598.130075370 vPLS + 492,842.987540583 WPLS; sold vPLS to 491,148.976854730 WPLS; total 983,991.964395313 WPLS",
+   "reconcile": "pair reserves changed slightly (more WPLS in pair), same bug; fresh fork log is authoritative"
+  },
+  {
+   "claim": "V1/Farm pools",
+   "dossier": "pools 3,4,6,13 router-pair mismatch (amountLPAdded=0)",
+   "live": "confirmed token0/token1 pair != router factory getPair for pids 3,4,6,13; skipped",
+   "reconcile": "matches; avoid these to prevent LP stranding"
+  },
+  {
+   "claim": "Old EmitZaps",
+   "dossier": "only 0x61BA non-zero",
+   "live": "verified 0xb66c9d... and 0xd74a3b... hold 0 WPLS/WETH/WBTC/vPLS at pin; same EMISSIONS/owner",
+   "reconcile": "matches"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+== EX-153 P2PFlip preflight (read-only) ==
+chain_id=698 head_block=190114681 head_timestamp=1798145967
+proxy/impl codehashes OK
+owner=0x8C5e70A65F6Ad1cAe7f9F242e43eE40116d5AF43 feeBP=50 activeFlipCount=0 nextFlipId=460 gasPriceWei=1000000
+native custody=82593758515683156 USDT custody=11020000 [1.102e7]
+MIN_NATIVE_STAKE=100000000000000 [1e14] minERC20Stake_USDT=1000000 [1e6]
+NO ACTIVE VICTIM FLIP at head (activeFlipCount=0); exploit cannot execute until a third party creates one.
+[dry-run] Running fork verification at block 190099567 (no broadcast)
+No files changed, compilation skipped
+
+Ran 6 tests for test/P2PFlipForkVerification.t.sol:P2PFlipForkVerificationTest
+[PASS] test_cancelAndHonestResolutionAccounting() (gas: 841342)
+[PASS] test_flashSwapLenderAndFlashAttackUSDT() (gas: 2670225)
+Logs:
+  mswap_usdt_reserve: 964544353
+  flash_borrow_usdt: 1000000
+  flash_repay_usdt: 1003010
+  flash_attack_stake: 10000000
+  flash_repay: 10030091
+  flash_attack_net_profit: 9869909
+
+[PASS] test_liveStateFresh() (gas: 252273)
+Logs:
+  fresh_block: 190099567
+  nextFlipId: 460
+  activeFlipCount: 0
+  game_native: 82593758515683156
+  game_usdt: 11020000
+
+[PASS] test_noActiveVictim() (gas: 781138)
+[PASS] test_selectiveRevertNativeFresh() (gas: 1385040)
+Logs:
+  native_stake_wei: 1000000000000000000
+  native_fee_wei: 10000000000000000
+  native_payout_wei: 1990000000000000000
+  native_losing_gas: 178426
+  native_winning_gas: 201567
+  native_gasprice_wei: 1000000
+
+[PASS] test_selectiveRevertUSDTFresh() (gas: 3866463)
+Logs:
+  usdt_stake_units: 10000000
+  usdt_fee_units: 100000
+  usdt_payout_units: 19900000
+  usdt_losing_gas: 246571
+  usdt_winning_gas: 286725
+  usdt_gasprice_wei: 1000000
+  usdt_min_stake: 1000000
+  usdt_min_fee: 10000
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 10.29ms (29.10ms CPU time)
+
+Ran 1 test suite in 12.63ms (10.29ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+DRY-RUN COMPLETE. EX-153 is NO-GO (no_go): no active victim flip; protocol dormant since 2025-07-08.

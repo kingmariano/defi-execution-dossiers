@@ -1,0 +1,126 @@
+{
+ "ex_id": "EX-95",
+ "protocol": "Ethereum Classic Stable Dollar (Djed legacy zero-supply RC deployments)",
+ "chain": "Ethereum Classic (chain id 61)",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 25990578,
+ "state_checked_at": "2026-12-24T19:59:08Z",
+ "min_capital_usd": 0.1749540065205946,
+ "flashloan_feasible": true,
+ "flashloan_provider": "ETCswap V2 WETC/USC pair 0x8B48dE7cCE180ad32A51d8aB5ab28B27c4787aaf (etcswapV2Call callback 0x0ddcdc16; token0 WETC 0x1953cab0E5bFa6D4a9BaD6E05fD46C1CC6527a5a; live reserves 87.533401699293639408 WETC / 468.675182 USC at block 25,990,724) \u2014 feasible and fork-proven: borrow 0.02 WETC, 0.3% fee 0.000060180541624875 WETC, repay 0.020060180541624875 WETC, net after fee 2.977651251863475756 ETC \u2014 but UNNECESSARY: own seed 0.006 ETC + gas 0.01194 ETC = $0.088 on-chain; flash adds ~283k gas + $0.0003 fee. Aave V3/V2, Balancer V2, Morpho Blue, Euler EVK, Uniswap V2 factory have zero code on ETC; no lending loop",
+ "flashloan_fee_usd": 0.0003,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 14.243184977207143,
+ "max_profit_usd": 14.243184977207143,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->ETC primary Binance (live public API 2026-12-24): Ethereum ETH deposit (ETH network deposit enabled, fee 0, 6 conf; L1 gas 21,000*0.248299 gwei = 0.000005214 ETH = $0.00802 at ETH $1538.24) -> trade ETH/USDT -> buy ETC/USDT (ETCUSDT TRADING; ETC also USDC/TRY/FDUSD; standard 0.1% taker/leg) -> withdraw ETC on ETC network (fee 0.004 ETC=$0.01960, min 0.02 ETC=$0.098, 70 confirmations, est 15 min, enabled/busy=false, public warning Low Hot Wallet Balance). Withdraw 0.03-0.06 ETC; gas token ETC acquired by same withdrawal. Signer needs >=0.02 ETC for 0.006 seed + 0.01194 gas. Fallbacks: Kraken ETC/USD ($4.905 live), Coinbase ETC-USD ($4.908), OKX/Bitfinex/Gate (fees/min UNVERIFIED); on-chain NerveBridge ETC TVL ~$960 UNVERIFIED. Min all-in capital $0.175.",
+ "bridge_route_chain_to_eth": "ETC->ETH primary Binance: send ~2.99 ETC to Binance ETC deposit (ETC network deposit enabled, fee 0, dust 0.00004, 70 conf ~15 min at 11.6 s blocks; ETC send gas 21,000*10.17 gwei = $0.00105) -> sell ETC/USDT (0.1% ~$0.01468) -> sell USDT/ETH (0.1% ~$0.01468) -> withdraw ETH on Ethereum network (fee 0.00015 ETH=$0.23074, min 0.001 ETH, 6 conf, est 2 min, enabled/busy=false). Fallback hold ETC or Kraken/Coinbase ETC sale; USDT/USDC ETH withdrawals fee 0.4/0.7 worse. Net after all ETC gas $0.05955 + ETC withdraw $0.01960 + L1 deposit $0.00802 + trades $0.02969 + ETH withdraw $0.23074 = $14.24319 at ETC $4.90.",
+ "private_mempool": "Ethereum Classic has NO private mempool/builder relay: no Flashbots Protect, MEV Blocker, bloXroute, Merkle or Titan ETC endpoint (canonical Aave/Balancer/Morpho/Euler/Uniswap V2 factory code is 0 on ETC; DefiLlama ETC has only DEXs/bridge/CEX/Nyke $8 TVL lending). Mitigation: single contract-creation tx whose payable constructor drains all six targets atomically (no pre-deployed helper/multi-tx sniping); submit directly to own/trusted ETC RPC (e.g. https://etc.etcdesktop.com or https://geth-at.etc-network.info), never pre-publish signed tx, gas 1.3M at ~10.17 gwei. Copycat seeing public tx can copy bytecode and race with higher gas; worst case our tx reverts (loss gas ~0.01194 ETC=$0.0585; seed not spent on revert).",
+ "siblings": [
+  "D1 0x621e39a1A4e64f6C3279e55d6EAc97B7Ee8A37b5: 0.003047226621416765 ETC, code 9,464 B hash 0x83a03e0a37..., fee 1.25% + treasury 0.25%, profit 0.002984055722156024 ETC \u2014 drained-able (fork PASS)",
+  "D2 0xC45C9E450a1Cbe0A9EF675A8d1a0aDd454E5e6FD: 0.012626586294416243 ETC, code 9,464 B hash 0x83a03e0a37..., fee 1.25% + 0.25%, profit 0.012419725000004297 ETC \u2014 drained-able",
+  "D3/D4/D5 0x0699c23A6CAB375DA8368702372f5EC005371Ee0 / 0x5F510FBB62F4c5b9edcA9fD86cF47eF43207ed6A / 0x44336c9E7376293fACe767Dc8E85910BeE71C792: 1.0 ETC each, code 9,464 B hash 0xb6b28375e6..., fee 1.50% + 0.25%, profit 0.982480043750000626 ETC each \u2014 drained-able",
+  "D6 0x847CceD1eF8Dde95FaB8Eb11B281aAA23Dd014D6: 0.015152648023335863 ETC, code 9,464 B hash 0xb6b28375e6..., fee 1.50% + 0.25%, profit 0.014867520432938432 ETC \u2014 drained-able",
+  "Main ECSD 0xCc3664d7021FD36B1Fe2b136e2324710c8442cCf: 312.179631283945134650 ETC, sSC 1,498.899987, sRC 303.009991, code 9,464 B hash 0x6bc60fa1b9...; NOT drainable (fork negative control loss 3,230,585,661,661 wei)",
+  "Deployer CREATE scan nonces 0-22 (deployer 0xBf7bA8c120AF5881219d98326Fbea39168735470 nonce 23): exactly 7 Djed contracts + 2 oracle code-bearing contracts; no missed legacy sibling",
+  "ERUSD (Veritas CDP on ETC) is a different CDP protocol/code, not Djed zero-supply RC bug; other Djed Alliance deployments on other chains not ETC",
+  "Duplicate/overlap: pocs/INDEX.csv and execution reports contain no other EX targeting these addresses/ETC Stable Dollar/Djed legacy"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: deployed code/state changed, paused/upgraded, or six legacy reserves already drained by another actor",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks chain id 61, code exists, sSC=0 and sRC=0 all six, exact fee 12,500e18/15,000e18, treasuryFee, rcInitialPrice, thresholdSupplySC, per-target reserve floors and sum>2.9 ETC; atomic constructor reverts on no-profit"
+  },
+  {
+   "risk": "Market: ETC price falls or Binance ETCUSDT slippage/spread during extraction/repatriation",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "~2.99 ETC sale vs deep ETC market; sell immediately; live prices Binance $4.90/Kraken $4.905/Coinbase $4.908/CoinGecko $4.91; net $14.24 has >$9 cushion above $5"
+  },
+  {
+   "risk": "Execution: workspace RPC_URL is Ethereum chain 1; wrong chain, RPC failure, gas spike above 10.17 gwei, key mishandling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "run.sh aborts unless chain id 61; preflight balances/sum; keys env only never files; 1.3M gas; at 50 gwei gas cost ~$0.29 still net ~$14"
+  },
+  {
+   "risk": "MEV/front-run: no ETC private mempool; public P2P copycat races atomic constructor tx",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "One atomic constructor tx, no pre-deployed helper; direct/trusted RPC; competitive gas; worst case tx reverts for gas ~$0.06"
+  },
+  {
+   "risk": "Bridge/CEX: Binance ETC withdrawal Low Hot Wallet Balance warning/maintenance, 70-conf deposit ~15 min, KYC/region freeze",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live API deposit/withdraw enabled/busy=false; withdraw only 0.03-0.06 ETC; fallbacks Kraken/Coinbase/OKX/Bitfinex/Gate; ETH withdrawal 0.00015 ETH vs USDT 0.4/USDC 0.7"
+  },
+  {
+   "risk": "Regulatory/legal: CEX KYC/sanctions, exploit legal/regulatory treatment",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use lawful jurisdiction, own KYC account, self-custody until sale, small size; not legal advice"
+  },
+  {
+   "risk": "Oracle/valuation: HebeSwap oracle feed stale (last 2025-04-07) and ETC/USD price volatility",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Exploit does not rely on oracle correctness (only amountRC>0; live readData 69,389,154,998,905,322); exit is native ETC at live CEX prices, not oracle mark"
+  },
+  {
+   "risk": "Counterparty/admin/token: Djed immutable no admin; Coin ERC20 6dp mint/burn standard; zero supply before exploit",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork tests on deployed bytecode; constructor checks rcBal>0 and per-target profit; burn/mint pass; main negative control"
+  },
+  {
+   "risk": "Worst-case loss: gas-only revert ~$0.06, or post-extraction ~3.0 ETC (~$14.8) stuck/frozen on ETC/CEX during 15-min deposit",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No leverage/flashloan; max pre-drain on-chain capital 0.01794 ETC ($0.088); atomic tx returns seed+profit; split/withdraw ETH promptly; fallback CEX/hold self-custody"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Drain.s.sol",
+  "broadcast/src/EcsdBatchDrain.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/deployer_create_scan.json",
+  "evidence/dossier_pin_state_25981500.json",
+  "evidence/flashloan_lender_scan.json",
+  "evidence/fork_batch_test_25990578.log",
+  "evidence/fork_flashswap_test_25990724.log",
+  "evidence/fork_single_tx_test_25990578.log",
+  "evidence/fork_test_fresh_25990578.log",
+  "evidence/gas_price_evidence.json",
+  "evidence/live_binance_summary.json",
+  "evidence/live_block_25990578.json",
+  "evidence/live_codes_25990578.json",
+  "evidence/live_eth_binance.json",
+  "evidence/live_eth_coinbase.json",
+  "evidence/live_llama_etc_protocols.json",
+  "evidence/live_price_binance.json",
+  "evidence/live_price_coinbase.json",
+  "evidence/live_price_coingecko.json",
+  "evidence/live_price_kraken.json",
+  "evidence/live_state_25990578.json",
+  "evidence/raw_rpc_calls_25990578.json",
+  "evidence/recent_blocks_blocktime.json",
+  "verdict.json"
+ ]
+}

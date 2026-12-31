@@ -1,0 +1,134 @@
+{
+  "ex_id": "EX-337",
+  "protocol": "Sushi Furo (FuroStream)",
+  "chain": "Ethereum/multi-chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26740537,
+  "state_checked_at": "2026-12-30T03:48:35Z",
+  "min_capital_usd": 0.000619,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none required (zero principal; gas only ~0.000619 USD on Core). Aave V3 Ethereum WETH aToken 0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8 holds 2,329,835.92 WETH, but FuroStream BentoBox shares are internal accounting (not ERC20/flashloanable) and borrowing WETH cannot increase FuroStream shares; exploit is non-atomic across two blocks (timestamp > startTime), so atomic flashloan impossible; LP/PT/collateral loop not applicable.",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.021181,
+  "max_profit_usd": 0.021181,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->target: Core Bridge (bridge.coredao.org, LayerZero; Ethereum OriginalTokenBridge 0x52e75d318cfb31f9a2edfa2dfee26b161255b233, supports WETH/USDC/USDT/WBTC; source gas + LayerZero fee; swap to CORE for gas), fallback CEX. Optimism: OP Standard Bridge (7-day withdrawal delay) or Relay/Across (live Relay /chains supports id 10). Moonbeam/Moonriver: migrated GLMR/MOVR 1:1 to Base ERC20s (GLMR 0xB3846fD356c2149ee8D30b0449088Dc74e265459, MOVR 0x43fEB74608334DDa8c1a6500D185cFC3Ea962B83); migration deadline 2026-07-31 passed, RPCs frozen 2026-08-10. Fantom: legacy Squid/Axelar/Stargate (V1 deprecated 2026-12-15, Opera retiring). BTTC: official bridge discontinued June 2026 (CEX only). All fixed costs exceed $0.02193 gross.",
+  "bridge_route_chain_to_eth": "target->ETH: reverse Core Bridge/LayerZero (Core CORE/WETH/USDT; fee + gas > $0.01594 gross), Optimism OP Standard Bridge 7-day delay or Relay/Across, Moonbeam/Moonriver legacy migration stranded/UNVERIFIED (deadline passed), Fantom Squid/Stargate legacy, BTTC bridge discontinued (CEX only); every verified route cost exceeds sub-$0.0219 gross; net to ETH treasury $0.",
+  "private_mempool": "Multi-chain EVM: no single private relay; Ethereum use Flashbots Protect (REDACTED) or MEV Blocker; Optimism use sequencer/Flashbots Protect/MEV Blocker; Core use own/private/validator RPC (PRIVATE_RPC_URL); Moonbeam/Moonriver/Fantom/BTTC use own/direct node. Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_NET_0_02_USD PRIVATE_KEY=<env> PRIVATE_RPC_URL=<own-private-rpc-env> TARGET_CHAIN=core ./run.sh --broadcast (env names only). Two-tx sequence; copycat can run own exploit to drain public dust first; worst loss gas ~$0.0006 Core.",
+  "siblings": [
+    "Ethereum FuroStream 0x4ab2fc6e258a0ca7175d05ff10c5cf798a672cae: BentoBox WETH shares 0 at block 26740537, WETH balance 0, native 0, streamIds=1367 (no new streams); historical exploit 0.570587388434290214 WETH on 2026-10-24 verifies bug",
+    "Core FuroStream 0x33d91116e0370970444B0281AB117e161fEbFcdD: 2,000,000,000,000,000,000 shares (2 WCORE) at block 41761721 / fork 41762225; gross $0.01594 net $0.01532; LIVE fork-proven",
+    "Moonbeam FuroStream 0x4ab2...: 1,000,000,000,000,000,000 shares (1 WGLMR) block 16796699 ts 2026-08-10; gross $0.00146 net $0.00140; fork-proven; chain migrated to Base/RPC stale",
+    "Moonriver FuroStream 0x4ab2...: 40,195,751,351,006,857 shares (0.0402 WMOVR) block 17381654 ts 2026-08-10; gross $0.00450 net $0.00445; chain migrated to Base/RPC stale",
+    "Fantom FuroStream: 100,000,041,232,375,074 shares (0.00000164 WFTM) block 124561596; gross $0.00000004 net -$0.0000326; Opera legacy",
+    "BTTC FuroStream 0x3DB9...: 69,000,000,000,000,000,000 shares (69 WBTT) block 77258214; gross $0.000027 net -$0.000226; bridge discontinued",
+    "Optimism FuroStream: 2 wei WETH shares block 161500967; gross ~$0 net -$0.00206 (L2+L1 data gas)",
+    "Polygon/BSC/Avalanche/Arbitrum/Gnosis/Harmony/HAQQ FuroStream: 0 wrapped-native shares at fresh pins; FuroVesting not affected by path (stopVesting delete-before-transfer)",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-337 for Sushi Furo; only EX-238 report references EX-337 as different protocol; no duplicate GO"
+  ],
+  "blockers": [
+    "Live extractable value < $5 decisively: total readable residual shares gross $0.02193 (Core $0.01594, Moonriver $0.00450, Moonbeam $0.00146, BTTC $0.000027, Fantom $0.00000004, Optimism ~$0) at live prices; net after gas across positive chains $0.02118 (Core only $0.01532), ~236x below $5.",
+    "Ethereum already drained: BentoBox WETH shares 0, WETH balance 0, streamIds=1367 at block 26740906; historical txs 26259538/26259540 status 1 moved 0.570587388434290214 WETH to 0x97928...; no new streams/WETH deposits since.",
+    "All exits/bridges uneconomic or unavailable: Core Bridge fee/gas > $0.01594 gross; Optimism 2 wei; Moonbeam/Moonriver migrated to Base with 2026-07-31 deadline passed and RPCs frozen 2026-08-10; BTTC Bridge discontinued June 2026; Fantom Opera legacy/Stargate V1 deprecated; net to ETH treasury $0.",
+    "One-shot/no loop: each successful exploit zeroes that chain's FuroStream wrapped-native BentoBox shares; no time accrual; future value requires third-party victim streams (not permissionless; Ethereum streamIds stuck 1367); loops=0.",
+    "Flashloan unnecessary/impossible atomically: zero principal (gas only); updateStream sets startTime=block.timestamp and withdraw in same block sees recipientBalance=0, so requires later block; BentoBox shares are not ERC20; borrowing WETH cannot increase shares. Dossier vulnerability is correct; what would flip: accessible bridgeable chain FuroStream wrapped-native shares >= ~$5 net (e.g., new victim WETH/WCORE streams) and viable exit."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: FuroStream fixed/replaced or wrong bytecode on target chain",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight live FuroStream codehash equals pinned per-chain hash; contracts immutable; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: BentoBox balance drained by competitor or whitelist/approval behavior",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight balanceOf(wrapped,FuroStream)==pinned shares; abort if zero/changed; fork proof on actual Core/Moonbeam BentoBox"
+    },
+    {
+      "risk": "Smart contract: two-block timestamp gate (same-block withdraw reverts recipientBalance 0)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "run.sh broadcast polls for later block/timestamp > startTime; retry execute with state file; fork-tested warp/roll"
+    },
+    {
+      "risk": "Market: wrapped-native price moves and DEX/CEX exit slippage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live prices used; residual <$0.022; Core DEX/CEX depth ample; net changes by cents"
+    },
+    {
+      "risk": "Execution: gas spike/revert/nonce/RPC failure/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain-id/codehash/shares preflight; env-only keys; private/own RPC; fork dry-run; worst gas ~$0.0006 Core"
+    },
+    {
+      "risk": "MEV/front-run: copycat drains public FuroStream shares first",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Own/private RPC, fast prepare->execute; loss capped at dust + gas"
+    },
+    {
+      "risk": "Bridge/cross-chain: Moonbeam/Moonriver migration closed/stranded, BTTC discontinued, Fantom retiring, Core fees > gross",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge; treat legacy chains as $0 realizable; net ETH treasury $0"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/tax; third-party stream obligations affected",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, lawful venue; no KYC/allowlist on path; record proceeds"
+    },
+    {
+      "risk": "Counterparty/admin: Sushi owner/protocol migration; BentoBox admin pause",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No admin dependency for exploit; FuroStream immutable; monitor codehash/balances"
+    },
+    {
+      "risk": "Token behavior: wrapped-native unwrap (WETH/WCORE/WGLMR/WMOVR/WFTM/WBTT) and malicious ERC20 determinism",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested actual BentoBox unwrap on Core and Moonbeam; controlled malicious token; standard wrapped-native interfaces"
+    },
+    {
+      "risk": "Worst-case loss: gas for failed/premature/front-run 2-tx attempts or bridge fixed fee if funding from ETH",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "On-chain worst case ~$0.0006-$0.001 gas per chain (no principal/lock); do not bridge from ETH (>$1 loss)"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Attack.s.sol",
+    "broadcast/src/FuroExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/FuroFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork_poc_fresh.log",
+    "evidence/fresh_core_state.json",
+    "evidence/fresh_ethereum_state.json",
+    "evidence/fresh_harmony_state.json",
+    "evidence/fresh_multichain_state.json",
+    "evidence/post_attack_activity_check.json",
+    "evidence/price_reads.json"
+  ]
+}

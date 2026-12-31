@@ -1,0 +1,133 @@
+{
+  "ex_id": "EX-85",
+  "protocol": "Atrofarm (NFTStaking)",
+  "chain": "PulseChain (chainId 369)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 28391367,
+  "state_checked_at": "2026-12-24T19:51:05Z",
+  "min_capital_usd": 0.34,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 zero ERC-20/NFT principal required; only 43,550,712 gas = 26,753.89 PLS (~USD 0.1337) at pinned gas price or 33,349.61 PLS (~USD 0.1667) latest; no Aave/Balancer/Uniswap V3/Morpho code on PulseChain; flashloan cannot cover upfront native gas and cannot be repaid from USD 0 exit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.34,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> wrap WETH -> Uniswap V3 WETH/WPLS fee-10000 pool 0x8cd6c8c449918d92d2ad4658c32f2e2ff1e7096d exactOutput 50,000 WPLS costs 0.000166274714516715 WETH (~USD 0.2569) -> approve WPLS to Ethereum PLS mediator 0xe20E337DB2a00b1C37139c873B92a0AAd3F468bF -> relay -> PulseChain PLS mediator 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996 mints native PLS; forward fee 0% live verified; minPerTx 50,000 WPLS ($0.2569); maxPerTx 500B, daily 1T; time 65 Ethereum blocks (~13 min) + 5/8 validators (~16-19 min typical); plus Ethereum gas ~USD 0.0866 => min capital USD 0.3436; fallback token mediator 0x4fD0... bridge WETH-from-Ethereum 0x02DcdD04... or USDC-from-Ethereum 0x15D38573... then swap to PLS on PulseX; bridge admin/validator risk",
+  "bridge_route_chain_to_eth": "No realizable exit: PulseMarket totalListings/Offers/Auctions=0 at pin 28391367; Mintra 0 active marketplace events and 0 external listings across all 888 PASS tokens and 0 forSale; last sale 2025-10-20 token 125 at 500,000 PLS (~USD 2.50), 56 lifetime sales; realizable USD 0. Hypothetical paper path: native PLS -> PulseChain PLS mediator 0x0e18... 0.30% fee live verified -> 65 PulseChain blocks (~12 min) + signatures + Ethereum claim gas -> WPLS 0xA882... on Ethereum -> Uniswap V3 fee-10000 WPLS/WETH pool quote for 213.8565M PLS gives 0.685571776 WETH (~USD 1,059.29) before claim gas; NOT realizable without buyer; min reverse 50,000 WPLS, leftover ~23,246 PLS dust below min",
+  "private_mempool": "No private mempool/relay verified on PulseChain (no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan endpoint for chain 369). Public RPC exposes tx; mitigate with owner-only PassBatchStealer two atomic batches under 45M gas limit (215+214 IDs) broadcast back-to-back via direct/own node, preflight slot2==0 and count 429, FORK_BLOCK=28391367 simulation; copycat can front-run remaining batch; worst-case loss ~USD 0.34 funding/gas.",
+  "siblings": [
+    "Primary NFTStaking 0x3C2A21C970c44d3BA00A368d29E914C97a019b98: codehash 0x047154ef... exact verified bytecode match, unlocked slot2=0, 429 of 888 PASS staked; exploit fork-confirmed (two helper batches 19.58M+19.40M gas); realizable USD 0",
+    "Deployer 0x39f42B4ED9099f71683DbCC1069a455Fb97b41da created 260 contracts / 195 unique codehashes; NFTStaking codehash cluster count=1 only at this address; no clone sibling",
+    "Other Atrofarm families (MegaStaking v1/v2, PLPStaking, StakingVaults, DualGGCLamb0, MasterDegen, Compounder, zappers, StimulusStakingProxy): verified sources reviewed; only NFTStaking has ungated onERC721Received/stakedTokens spoof; no equal unprivileged extraction found",
+    "PASS ERC-721 0x797070501C4DFd22962a426346E9Ad95d91B216f: 888 supply, 121 owners, 45-byte EIP-1167 clone to 0xd7fa7a779ea8c969f3976384d347e434826b8c90; 0 active listings/offers/auctions; 56 lifetime sales; last sale 2025-10-20 500,000 PLS (~$2.50)",
+    "Duplicate check: pocs/INDEX.csv 223 dossiers and EX-01..EX-83 reports only have EX-85 for Atrofarm/NFTStaking; unrelated Jiko NFTStaking on another chain is not overlap; no same-protocol duplicate"
+  ],
+  "blockers": [
+    "ZERO observable exit: PulseMarket on-chain totalListings=0, totalOffers=0, totalAuctions=0 at pin 28391367; Mintra floor=0, 0 forSale tokens, 0 active marketplace events and 0 external listings across all 888 PASS tokens; no DEX pool; last sale 2025-10-20 at 500,000 PLS (~USD 2.50) and 56 lifetime sales => realizable value USD 0",
+    "All-in minimum capital USD 0.34 (50,000 WPLS min bridge exactOutput = 0.0001662747 WETH = USD 0.2569 + Ethereum gas ~USD 0.0866; forward fee 0%); expected net now -USD 0.34; max profit now USD 0.00; last-sale paper mark USD 1,071.99 is not a bid",
+    "Single-tx all-429 theft is impossible on PulseChain: 102,940,059 gas exceeds 45,000,000 block gas limit; package uses 2 atomic helper batches 215+214 IDs (19,580,967 + 19,395,215 gas; total script 43,550,712 gas = 26,754 PLS ~USD 0.1337 at pin gas price, ~USD 0.1667 latest); 102.9M gas would cost ~USD 0.316 not sub-cent",
+    "Dossier creation tx wrong: live creation tx is 0xa3c179dac9724844e50da597117f16df6f2f4f64da81ff75e2e7aa9072cfc2d7 at block 19847799 (2024-03-13); cited 0x2af88d... is block 18751928 (2023-11-05)",
+    "No flashloan benefit: zero principal, only dust PLS gas; no Aave/Balancer/Uniswap V3/Morpho code on PulseChain; cannot fund upfront native gas or repay from USD 0 exit",
+    "What would flip: verified active buyer/bid/listing with real depth netting >USD 5 after gas/bridge (e.g. >=~USD 0.02/NFT clear bid) or credible OTC buyer; also abort if owner sets locked=true"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner calls changeLockStatus(true) before/during execution or staked count changes",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight verifies codehash, nft()=PASS, slot2=0, PASS.balanceOf(staking)=429; two atomic batches back-to-back; script aborts on count/ownership mismatch; owner is EOA 0x39f4..."
+    },
+    {
+      "risk": "Market/liquidity: zero active listings/offers/buyers; last sale 14 months old; paper last-sale mark not cash",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified PulseMarket totalListings/Offers/Auctions=0 and Mintra 0 active events/external listings across 888 tokens; count realizable USD 0; decisive NO-GO"
+    },
+    {
+      "risk": "Execution: naive all-429 tx 102.94M gas exceeds 45M PulseChain block gas limit; RPC/gas failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use owner-only helper with two atomic batches 215+214 IDs (19.58M/19.40M execution gas; Forge gasLimits 21.6M/21.4M; deploy 524k); fork-tested; gas guard in run.sh"
+    },
+    {
+      "risk": "MEV/front-running: public PulseChain mempool copycat spoofs onERC721Received+withdraw for remaining NFTs",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic per-batch helper, direct/own node, back-to-back txs, minimal funding; no private relay on PulseChain; worst-case loss ~USD 0.34 gas/funding"
+    },
+    {
+      "risk": "Bridge/funding: 5/8 validator delay, mutable admin key upgrade, PulseChain gas spike, thin Uniswap WPLS pool",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Official bridge live-verified 0% forward fee and 50k WPLS min; bridge only 50k WPLS ($0.257) + ETH gas ($0.087); fallback token mediator + PulseX swap; gas spike would require ~100k PLS ($0.514)"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/theft of user NFTs, collectible classification, sanctions/venue terms",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody, lawful jurisdiction, no CEX reliance, not legal advice; no profit exists anyway"
+    },
+    {
+      "risk": "Counterparty/admin: deployer owner can lock withdrawals; bridge/admin keys mutable; PASS implementation unverified source",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify codehash/slot2 live; fork proves PASS transferFrom works at pin; use minimal bridge amount; act quickly; do not trust owner/token admin"
+    },
+    {
+      "risk": "Token behavior: PASS is 45-byte EIP-1167 clone to unverified 0xd7fa...; possible pause/freeze/upgrade by implementation admin",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test at pin steals all 429 and verifies transferFrom/ownerOf; helper checks ownerOf each id; only gas at risk if token changes"
+    },
+    {
+      "risk": "Valuation/oracle: last-sale 500,000 PLS ($2.50) is not a floor or bid; 429 x $2.50 = USD 1,071.99 paper mark",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use active listings/offers reads (0) and DEX scans; report realizable USD 0 and label paper mark explicitly unrealizable"
+    },
+    {
+      "risk": "Worst-case loss: executing loses ~USD 0.34 funding/gas and gets USD 0; partial batch could leave 215 NFTs in helper",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast (NO-GO); if testing, bridge minimal 50k WPLS, verify preflight, accept helper custody and optional sweep; residual loss capped ~USD 0.34"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/src/PassBatchStealer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/Batch.t.sol",
+    "evidence/Exploit.t.sol",
+    "evidence/HelperBatchTest.t.sol",
+    "evidence/NFTStaking_verified.sol",
+    "evidence/bridge_reads.json",
+    "evidence/bridge_route_notes.json",
+    "evidence/broadcast_abort_no_key.log",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_all429_direct.log",
+    "evidence/fork_batches_100_150_215.log",
+    "evidence/fork_helper_two_batches.log",
+    "evidence/hypothetical_exit_quotes.json",
+    "evidence/live_state_pin.json",
+    "evidence/mintra_all_tokens_scan.json",
+    "evidence/mintra_collection_raw.json",
+    "evidence/mintra_events_summary.json",
+    "evidence/pulsemarket_plugin_reads.json",
+    "evidence/uniswap_wpls_quotes.json",
+    "evidence/verified_source_comparison.txt",
+    "verdict.json"
+  ]
+}

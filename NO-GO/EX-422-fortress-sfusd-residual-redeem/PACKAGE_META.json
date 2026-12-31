@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-422",
+  "protocol": "Fortress",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.03074,
+  "max_profit_usd": 0.10117,
+  "min_capital_usd": 0.07043,
+  "loops": 0,
+  "maturity_days": 30,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard value cap below $5: max gross = 101,194 raw USDC.e = $0.101173 at live USDC $0.999789 (sFUSD balance 101,194 raw; min burn 101,295,295,295,295,296 FUSD; fresh fork drains sFUSD USDC.e 101,194 -> 0). 49x below $5 even at zero gas/bridge.",
+    "On-Avalanche net after fresh gas/swap only $0.030740: 615,831 gas at live 20,000,000,150 wei = 0.01231662009 AVAX x $5.718 = $0.070426 + swap 1,040,093,555,581 wei AVAX ($0.00000595); break-even 28.73 gwei or AVAX $8.21; thin margin closes with gas/price move.",
+    "30-day non-transferable claim lock: claimDelay 2,592,000s; if burn at pin timestamp 2026-12-31T00:20:30Z earliest claim is 2027-01-30T00:20:30Z; cannot shorten, no secondary market/early exit; owner 0x57E0... can withdraw USDC.e or change fee/delay during lock; first-come competition; one-shot drains balance to 0, no loop/stream reaches $5.",
+    "All-in from ETH treasury negative: live Relay quote 0.001 ETH -> 0.26226 AVAX fees $0.117 + L1 gas $0.0841 (~$0.20 fixed) > $0.10117 gross; LayerSwap 0.0001 ETH -> 0.01196655 AVAX (less than required 0.01231766 AVAX) costs ~$0.37; exit/repatriation of 0.101 USDC.e below bridge/CEX minimums (exact exit quote UNVERIFIED due LI.FI 429) => net ETH treasury $0.",
+    "Flashloan cannot rescue: Aave V3 (5 bps, 10.15M WAVAX) and Balancer V2 (0 bps, 1,548.52 WAVAX) exist but 30-day delayed claim cannot repay same-tx; acquisition-only cost $0.00000595 dust; Morpho/Euler/UniswapV3 not deployed.",
+    "Dossier corrections: full drain is 101,194 (not 101,188 leaving 6); live 1.3e12 wei quote 0.12660 FUSD vs dossier 0.10672 (WAVAX/MIM moved); AVAX $5.718 raises gas cost -> net $0.03074 vs $0.03264; dossier omitted negative bridge/repatriation all-in."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

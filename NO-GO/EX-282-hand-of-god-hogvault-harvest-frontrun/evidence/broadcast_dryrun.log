@@ -1,0 +1,37 @@
+== EX-282 Hand of God HogVault harvest JIT (NO-GO; dry-run default) ==
+Preflight OK: chain=146 vault_size=8021 strategy_size=8670 supply=3339375921397854251833 balance=7311564497691976380982 strategyGHOG=29957095246151913708
+Expected all-in: gross <= ~$0.0213, net ~$0.016 (dust; threshold $5). VERDICT NO-GO.
+DRY-RUN mode (default). No transaction will be sent.
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 553.36ms
+Compiler run successful!
+Traces:
+  [57616] EX282NoGoDemo::run()
+    ├─ [2427] 0x95857D206f12384913B90dD88257A35901F3651D::strategy() [staticcall]
+    │   └─ ← [Return] 0xA5dFe9fB3E56845c31cd9C086a604aD86cb57e52
+    ├─ [2355] 0xA5dFe9fB3E56845c31cd9C086a604aD86cb57e52::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2419] 0xA5dFe9fB3E56845c31cd9C086a604aD86cb57e52::harvestInterval() [staticcall]
+    │   └─ ← [Return] 10800 [1.08e4]
+    ├─ [2351] 0xA5dFe9fB3E56845c31cd9C086a604aD86cb57e52::lastHarvestTime() [staticcall]
+    │   └─ ← [Return] 1790197609 [1.79e9]
+    ├─ [2635] 0x0e899dA2aD0817ed850ce68f7f489688E4D42D9D::balanceOf(0xA5dFe9fB3E56845c31cd9C086a604aD86cb57e52) [staticcall]
+    │   └─ ← [Return] 29957095246151913708 [2.995e19]
+    ├─ [2385] 0x784DD93F3c42DCbF88D45E6ad6D3CC20dA169a60::totalSupply() [staticcall]
+    │   └─ ← [Return] 87385839825733391772970 [8.738e22]
+    ├─ [0] console::log("DRY_RUN: preflight OK. Hand of God HogVault JIT harvest windfall is live but DUST (<$0.03 gross, net ~$0.016 << $5). VERDICT NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX282_NO_GO and PRIVATE_KEY only to reproduce the dust NO-GO sequence.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN: preflight OK. Hand of God HogVault JIT harvest windfall is live but DUST (<$0.03 gross, net ~$0.016 << $5). VERDICT NO-GO.
+  Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX282_NO_GO and PRIVATE_KEY only to reproduce the dust NO-GO sequence.

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-172",
+  "protocol": "Miner ERCX",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 5.53,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No observable exit liquidity: DexScreener pairs=null; Uni V3 MINER/WETH 0.3% pool 0x6B7eE348... holds 1 wei MINER/2 wei WETH liquidity=0; 1% pool 0xb5f2aCE1... holds 2,401.874 MINER/0.0054259 WETH but liquidity=0 tick=-887272; sell 1 MINER reverts SPL and Quoter fails; no V2/Sushi/Pancake pair; realizable USD = $0 (nominal stale Gecko $19.71/$30.07 marks are not realizable)",
+    "No permissionless dust acquisition: Aave/Balancer/Morpho/Uni pools hold 0 MINER; both Uni V3 MINER pools liquidity=0 so flash() reverts L; token_acquirable=false for a zero-MINER attacker (holder/OTC only)",
+    "Capital/gas exceeds realizable value: ~33.0M gas = 0.0035935 ETH = $5.53 vs $0 realizable; expected_profit_now_usd=0; max_profit_usd=0",
+    "Live state changed vs dossier: third-party tx 0x8cdda7fa... block 26696743 inflated xMINER totalSupply 212.45x to 243,033.96; existing holders can unwrap 1,209 MINER backing at any time (race risk)",
+    "What would flip: verified liquid exit (DEX pool >$10 WETH depth or signed OTC/CEX bid) plus clean 5e-9 MINER dust source"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

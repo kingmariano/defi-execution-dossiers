@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-182",
+  "protocol": "Cronos Bet",
+  "chain": "Cronos (25)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 3.12,
+  "max_profit_usd": 3.12,
+  "min_capital_usd": 0.53,
+  "loops": 155,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Max net below $5 on live state: full-drain fork at block 113835014 extracts 111.162026545620039313 CRO gross (pool 112.105 -> residual 0.942973454379960687); profit after 0.003009 CRO flash fee 111.159017518538795581 CRO; gas 42,771,600 (+42k tx bases = 42,813,600) at 378.75 gwei = 16.215651 CRO ($0.532); net 94.943367 CRO = $3.116 at CRO $0.0328166. Even zero-gas gross $3.648 < $5; CRO needs >= $0.04498 gross / $0.05269 net for $5.",
+    "Other pools not permissionlessly extractable: paused legacy GamePool 0x9Cf9Bb2526e23783002bd5d774987268c2Ddc115 holds 60.448305 CRO (paused=true; unpause() from attacker reverts 0x118cdaa7, onlyOwner EOA 0xB6F1...); new GamePool 0xdF697B906AE26a5dB263517c3d1CAf52d19bD8Ac holds 54.360529 CRO but minPoolBalance=18,000 CRO and maxPayoutRatio=1000 (10 CRO test payout=0); P2/new-pool games hold 0 CRO.",
+    "Dossier overstates drain/profit: it claims essentially the entire 112.105 CRO (>90 CRO net) but misses the 0.942973 CRO residual from minPoolBalance=1 CRO + 10% payout cap and does not subtract gas; live gross $3.648 / net $3.116. Dossier's gas matrix/single 250k EOA win is block/player-dependent; helper retry works but consumes 42.8M gas for 155 wins/407 attempts."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

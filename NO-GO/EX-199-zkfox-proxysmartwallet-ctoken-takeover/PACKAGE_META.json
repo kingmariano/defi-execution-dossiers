@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-199",
+  "protocol": "zkFox",
+  "chain": "zkSync Era (chain id 324)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.1823,
+  "max_profit_usd": 0.1823,
+  "min_capital_usd": 0.0069,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: expected net now $0.1823 (gross exact MuteSwitch MUTE/WETH getAmountOut 123,721,277,247,981 wei = $0.18919 at ETH $1529.20; gas 99,898 gas × 45,250,000 wei = 0.0000045204 ETH = $0.00691; gas-limit-bound fee $0.02608 -> net $0.1631) is ~27x below the $5 minimum-profit threshold",
+    "One-shot non-loopable: after takeover+withdrawToken market MUTE = 0 and other affected markets hold only $0.000003 dust; no repeat; no lock/maturity",
+    "Dossier gas undercounted slightly: live trace 49,492 + 50,406 = 99,898 gas ($0.0069 actual / $0.0261 limit) vs dossier ~80k (~$0.0055); still dust; dossier MUTE price $0.00007329 -> $0.18514 vs live exact $0.18919",
+    "Front-run window between tx1 and tx2 because _becomeImplementation overwrites owner and requires direct EOA (msg.sender==tx.origin); zkSync sequencer-only no public mempool but no atomic bundle; worst-case loss gas only $0.007",
+    "ETH treasury repatriation uneconomic: Across minDeposit 0.000325 ETH (~$0.50) and 0.0002 ETH quote fails Sent amount is too low relative to fees; canonical withdrawal >=24 h + L1 claim gas > profit; target-chain net only $0.182",
+    "Flashloan unnecessary (principal 0 MUTE; all-in min capital gas $0.0069) — no capital gate, only economics fail"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

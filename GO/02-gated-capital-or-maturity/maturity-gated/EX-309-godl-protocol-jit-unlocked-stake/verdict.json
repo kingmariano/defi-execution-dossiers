@@ -1,0 +1,155 @@
+{
+  "ex_id": "EX-309",
+  "protocol": "GODL Protocol",
+  "chain": "Solana",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 487617557,
+  "state_checked_at": "2026-12-30T01:51:58Z",
+  "min_capital_usd": 100.61,
+  "flashloan_feasible": false,
+  "flashloan_provider": "impossible atomically: all Bury/BuryTokens/PreBury/PreBuyGold/BuyGold distribution instructions require config.bury_authority signer (BURYidVvq6XSnn8xomnZjctA4ubdp9REE6t13S5J4Qyp), so an attacker cannot trigger a distribution inside a flashloan tx; no GODL lending market found; own capital $100.61-$498 used",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 90,
+  "expected_profit_now_usd": 12.55,
+  "max_profit_usd": 141.08,
+  "maturity_days": 90,
+  "maturity_date": "2027-03-30T01:51:56Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH->USDC Uniswap V3 0.05% (L1 gas ~0.048 gwei) -> deBridge DLN USDC Ethereum(1)->Solana(7565164) live quote 200 USDC -> 199.513091 USDC (0.243% fee, ~seconds; 250 -> 249.475917; 500 -> 499.275957; 0.2 ETH -> 306.19 USDC); Jupiter swap 300 USDC -> 686.24148971253 GODL (route BisonFi+Meteora DAMM v2; 1.41% impact at 200 USDC), ~$2 USDC->SOL for fees/rent; fallback deBridge native ETH, Wormhole, Mayan, CEX USDC withdrawal (KYC).",
+  "bridge_route_chain_to_eth": "Solana: sell principal+XAUT0 via Jupiter to USDC (recommended C300 90d: 315.31 USDC exit; XAUT0 0.001->$3.5376 deep) -> deBridge DLN Solana(7565164)->Ethereum(1) native ETH live quote 250 USDC -> 0.160784843713781172 ETH (~$247.78, ~0.89% incl quote), C300 quote 315.31 USDC -> 0.203524 ETH (~$313.67); fallback CEX USDC withdrawal (~$0.30-0.60 + network), Wormhole, Mayan, hold USDC.",
+  "private_mempool": "Solana has no EVM-style public mempool; rewards are pro-rata (no first-come steal). Use own/staked RPC, optional Jito bundle endpoint https://mainnet.block-engine.jito.wtf/api/v1/bundles with priority fee; exit is one atomic tx (ClaimStakeGold+WithdrawV2+CloseStakeV2); no key in files.",
+  "siblings": [
+    {
+      "target": "GODL program / unlocked StakeV2",
+      "chain": "Solana",
+      "address": "mineWsRs2Rmw2jPMkVbgAbDjV1E23yQ8TEodaX3iza4",
+      "tvl": "Treasury GODL ATA 762,097.48 GODL + 2.174843 XAUT0 + 0.1936 SOL; total_staked 1,390,756.33 GODL",
+      "estimated_extractable": "$12.55 net recommended C300 90d; max $141.08 at C498/365d",
+      "status": "LIVE verified source commit 25a627e; fresh state + 93 Bury/5 BuyGold stream"
+    },
+    {
+      "target": "OtcTreasury",
+      "chain": "Solana",
+      "address": "qud6NY96dzx3uspubuwgbU7fuEGR1U8cTWixHwrLtT2",
+      "tvl": "40 SOL + 4,260.85 GODL",
+      "estimated_extractable": "0 via this bug",
+      "status": "ExecuteOtcTrade requires OTC_ORACLE_SIGNER co-sign and creates 1-month locked stake"
+    },
+    {
+      "target": "GoldVault unclaimed miner XAUT0",
+      "chain": "Solana",
+      "address": "3ZDjTFDqN4a67PGmCA2tjziysjC1A6E8aj9yZtNyJM6u",
+      "tvl": "2.174843 XAUT0 (0.074401 staker outstanding)",
+      "estimated_extractable": "0 via staker JIT",
+      "status": "miner ClaimGold requires accrued miner rewards"
+    },
+    {
+      "target": "Other chains / duplicates",
+      "chain": "all",
+      "address": "n/a",
+      "tvl": "0",
+      "estimated_extractable": "0",
+      "status": "verify.osec.io Solana mainnet only; pocs/INDEX.csv only EX-309; no prior GODL report; no overlap with other staking reports"
+    }
+  ],
+  "blockers": [
+    "Maturity/time gate: 90-day reward accrual to reach >=$5 net after DEX roundtrip, bridges and gas; maturity 2027-03-30T01:51:56Z from pin 2026-12-30T01:51:58Z (earliest ~63d at C~200; min tested 90d plan C100 all-in $100.61 nets $6.19)",
+    "Operator/counterparty dependency: all distribution triggers require bury_authority signer BURYid...; stream was active (93 Bury + 5 BuyGold in 9.4-9.6h = $639.34/day; recheck 18.5 min later confirmed more), but can stop or change; 50% stream cuts C300 90d net to -$1.12",
+    "Market/upgrade risk: 90-day GODL price exposure on ~$300 principal dwarfs $12.55 reward margin (10% GODL drop => ~-$21.9 net); upgrade authority 3sPEBs... active can patch/steal; atomic flashloan impossible; confidence MEDIUM"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: active upgrade authority patches/removes bug or drains/locks program accounts; hidden guard",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Pin fresh ELF sha256 8e644342...; preflight aborts on hash/config mismatch; monitor ProgramData; unlocked stake can exit anytime"
+    },
+    {
+      "risk": "Smart contract: reward accounting/rounding/claim or gold sync revert",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified source commit 25a627e; dossier local PoC PASS for deposit/withdraw/claim; preflight decode/state checks; atomic exit bundle; test small amount"
+    },
+    {
+      "risk": "Market: GODL price falls / DEX liquidity or spread widens before exit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Exit principal any time (lock=0); daily monitoring; 90d reward margin $19 gross vs $12.18 spread; early exit if stream/price break; no hedge available"
+    },
+    {
+      "risk": "Execution: RPC/blockhash failure, wrong key, missed tx, ATA creation failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Env-only key, CONFIRM_BROADCAST gate, fresh blockhash/retry, exit atomic bundle, own RPC/Jito; no key material in files"
+    },
+    {
+      "risk": "MEV/front-run: copycat stakers dilute share; sandwich on Jupiter swap",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Pro-rata rewards prevent theft; own RPC/Jito priority; slippage \u22640.5-1%; exit in one tx; total_staked growth already monitored"
+    },
+    {
+      "risk": "Bridge: deBridge downtime/quote degradation/contract risk; CEX fallback KYC",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live quotes 0.21-0.89%; split amounts; fallback Wormhole/Mayan/CEX USDC; small $300"
+    },
+    {
+      "risk": "Regulatory/legal: yield/staking characterization or CEX KYC/sanctions on off-ramp",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody contract calls; no on-chain KYC; small size; legal review before CEX off-ramp"
+    },
+    {
+      "risk": "Counterparty/admin: bury authority stops distributions or changes Bury/BuyGold sizes; admin changes config",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Observed high-frequency stream (93+5 events/9.5h; continued at recheck); monitor events; unlocked exit any time; worst-case reward lost, principal recoverable"
+    },
+    {
+      "risk": "Token behavior: XAUT0 depeg/liquidity or GODL transfer/slippage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "XAUT0 exit quote deep (1 -> $3,533); SPL standard token; no freeze authority; Jupiter quotes at execution"
+    },
+    {
+      "risk": "Worst-case loss: zero-reward immediate unwind ~-$15.5 (DEX spread $12.18 + bridges/gas) at C300; 10% GODL drop ~-$21.9; upgrade/rug up to $300 principal",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Start with min/bounded capital; preflight/dry-run; exit early if stream stops; monitor upgrade authority; no locked principal"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/godl_strategy.py",
+    "broadcast/requirements.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx_intent.json",
+    "evidence/bridge_routes.json",
+    "evidence/bury_authority_recent_txs.json",
+    "evidence/bury_authority_signatures.json",
+    "evidence/bury_authority_tx_logs.json",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/dry_run_preflight.log",
+    "evidence/extra_plan_quotes.json",
+    "evidence/final_plan_quotes.json",
+    "evidence/flashloan_proof.json",
+    "evidence/jupiter_quotes.json",
+    "evidence/max_plan_quotes.json",
+    "evidence/print_deposit_instructions.json",
+    "evidence/siblings.json",
+    "evidence/solana_fresh_state.json",
+    "evidence/state_decoded.json",
+    "evidence/strategy_calculations.json",
+    "evidence/stream_history_summary.json",
+    "evidence/stream_quotes_and_bridges.json",
+    "verdict.json"
+  ]
+}

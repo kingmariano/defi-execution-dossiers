@@ -1,0 +1,53 @@
+{
+  "pin_block": 26307995,
+  "prices_usd": {
+    "USDT": 0.9992942101847845,
+    "IP(proxy via coingecko:story-2)": 0.058190585,
+    "source": "DefiLlama coins API live quote",
+    "timestamp_utc": "2026-12-30T~02:10Z"
+  },
+  "executor_residue_raw": {
+    "USDT": 9998,
+    "WIP": 1
+  },
+  "nominal_residue_usd": {
+    "USDT": 0.009990943513427475,
+    "WIP": 5.8190585e-20,
+    "total": 0.009990943513427475
+  },
+  "gas": {
+    "gas_units": 1434721,
+    "gas_price_wei": 113135711,
+    "cost_wei": 162318180421631,
+    "cost_IP": 0.000162318180421631,
+    "cost_usd": 9.445389874870256e-06,
+    "note": "deployment 1,084,733 + attack 307,988 from fork PoC + 2 tx intrinsic 21,000 each"
+  },
+  "nominal_net_if_liquid_usd": 0.009981498123552604,
+  "realizable_exit_value_usd": 0.0,
+  "exit_checks": {
+    "mimboku_v2_factory": "0x6d3e2f58954bf4e1d0c4ba26a85a1b49b2e244c6; getPair(USDT,WIP)=0x0; getPair(USDT,USDC.e)=0x0",
+    "geckoterminal_story": "top_pools=[], price_usd=null, volume_usd h24=0",
+    "dexscreener": "returned a pair labelled chainId=telos at 0x45B4... but eth_getCode on Story = 0x (not a Story contract)",
+    "token_type": "USDT code 2227 bytes; no quoteSend/send/lzReceive selectors => not a direct LayerZero OFT",
+    "conclusion": "No observable Story DEX exit/pool for 0.009998 USDT at pin; fixed bridge fees exceed nominal value => realizable $0"
+  },
+  "bridge_routes_documented": {
+    "eth_to_story": "deBridge (app.debridge.finance, ETH->IP) or Stargate (LayerZero EID 30364, USDC.e/USDT OFTs) or Orbiter; docs storyprotocol.xyz; live LI.FI quote hit HTTP 429 rate limit at read time (UNVERIFIED live fee)",
+    "story_to_eth": "deBridge or Stargate USDC.e/USDT OFT back to Ethereum/Arbitrum; minimum/fixed fee > $0.01 nominal balance"
+  },
+  "max_profit_usd_realizable": 0.0,
+  "min_capital_usd": 9.445389874870256e-06,
+  "min_capital_note": "gas only; mock token self-minted, fake router contract deploy, no seed capital. ~$0.0000094.",
+  "flashloan_analysis": {
+    "required_capital_usd": 9.445389874870256e-06,
+    "atomic_flashloan": "unnecessary (capital is gas dust ~$0.00001; no principal needed)",
+    "acquisition_only": "unnecessary; input token self-minted for free",
+    "lp_receipt_pt": "N/A; no LP/receipt/PT token",
+    "collateralized_loop": "N/A; one-shot residual",
+    "cross_chain_non_atomic": "N/A; single-chain atomic call",
+    "conclusion": "unnecessary (gas-only capital)"
+  },
+  "loopable": false,
+  "loop_reason": "Executor residue 9,998 USDT raw / 1 wei WIP unchanged from dossier pin 26224404 through 26207995 (and fork block 26308063). No repeatable accrual path/source visible; one-shot residual dust."
+}

@@ -1,0 +1,23 @@
+# Haiku EX-221 source / bytecode / entry-point verification
+
+- Main Router `0x24aC999FF132B32c5b3956973b6213B0d07eB2C7`: fresh pinned runtime 18,828 B on Base (hash 0x9d91d7…d90f, block 74778088), Arbitrum (0x7ee484…8459, block 536394467), Ethereum (0x32a375…1957, block 26702723), BSC (0x178b29…a243, block 141284800), Sonic (0x65ea85…a1ba, block 84580922), Berachain (0xbaa4d7…1241, block 30565592), Optimism (0xee84e7…2ecc), Avalanche, Gnosis. Polygon main Router address is `0x2d1f05273292378A8CE938628dA7D8bDbCA4D9FF` (18,828 B, hash 0x18d608…a97d); `0x24aC…` has no code on Polygon.
+- `executeWithApproval` in `evidence/source_Router.sol` (lines 255-263) checks only `approvalSigners[msg.sender]`, sets transient `currentUser = msg.sender` via `whenReady`, and invokes `_executeWithApproval(msg.sender, funds, logics, tokensReturn)` (lines 380-394); no user signature, no fee charge. `feeRate=20` bps on all checked chains; `currentUser=address(1)` (unpaused); owner/pauser `0x6b5a557ae9231b3a54a2fd31abb5e782747e7d62` on Base/Arb/Eth/Poly/BSC/Berachain, `0x6a8683…5fcf` on Sonic.
+- `AgentImplementation.executeWithApproval` (`evidence/source_AgentImplementation.sol` lines 94-103, 205-218, 220-320) is callable only by its Router. It pulls `Fund` entries from `currentUser` via `safeTransferFrom` (currentUser = approvalSigner contract) and executes arbitrary `Logic` calls from the user's Agent (including `token.transfer(attacker, balance)`), then returns requested tokens to `currentUser`. No signature or allowlist on `logics`.
+- Fresh `evidence/haiku_fork_test.sol` at Base block 74778088: both live public approval signers execute arbitrary logic from their Haiku Agents:
+  - CoW ERC20Router `0xeeeeee9eC4769A09a76A83C7bC42b185872860eE` (permissionless `delegatecallMulticall`) -> `executeWithApproval` -> Agent `0x07DE36CdE226beC3A26DBCDBe60CfEBF7d0FA9ac` drained 42 raw USDC (gas 112,334).
+  - Across MulticallHandler `0x924a9f036260DdD5808007E1AA95f08eD08aA569` (permissionless `handleV3AcrossMessage` with crafted `Instructions.calls`) -> `executeWithApproval` -> Agent `0x1b36092e57A41D867D748b1291bD2DE98Ef7631C` drained 1 raw USDC (gas 124,306).
+  - Cleanup: across handler also drains any balance of token passed in `token` argument to `fallbackRecipient`; handler USDC/WETH/etc. balance is 0 at pin.
+- CoW ERC20Router `delegatecallMulticall` is permissionless no-signature path (`src/v1/ERC20RouterV1.sol`, Sourcify 8453 exact_match); despite name it performs regular `call`s (comment lines 137-148), so msg.sender at Haiku Router is the CoW router. Across `MulticallHandler.handleV3AcrossMessage` is external nonReentrant with no caller check; calls `this.attemptCalls` and drains leftover `token` to `fallbackRecipient` (Sourcify 8453 exact_match).
+- Dossier-listed EOA `0x0aD6Cea45f98444a922a2b4fE96b8C90F0862D2F`: live and at dossier pin `approvalSigners=false`, `agents=0`, direct call reverts. Dossier claim wrong/overstated.
+- Legacy `UniswapV3LiquidityManager` source (`evidence/source_UniswapV3LiquidityManager_legacy.sol`) has `amount0Min:0, amount1Min:0, deadline:block.timestamp` in `addLiquidity` and `removeLiquidity`; `removeLiquidity` requires `msg.sender == keyToOwner[uniqueKey]`; `addLiquidity` pulls tokens from msg.sender (the caller). No unprivileged path to withdraw another user's key/position. Fixed `0x210bb5…dcad8` (10,362 B) adds caller-supplied amount0Min/1Min/deadline, scoped keys, nftToKey and nonReentrant.
+- Live manager positions at fresh pins (`evidence/lm_positions_valuations.json`, block Base 74782007, Arbitrum 536397015):
+  - Arbitrum legacy `0x580a…f224` 24 NFTs = $18.22; `0xfb00…70c2` 2 NFTs = $0.309; fixed `0x210b…cad8` 3 NFTs = $0.998.
+  - Base legacy `0xfb00…70c2` 1 NFT = $0.736; fixed `0x210b…cad8` 8 NFTs = $711.55.
+  - Legacy total = $19.26 (conditional on holder/user tx; fixed manager not legacy bug).
+- Newer routers `0x9bd4ae…1df5` and `0x190554…fa80` are 19,180 B fixed variants; raw call through CoW multicall reverts (negative control). Legacy 0x68bb/615f/ead1/7784 variants have code but no approvalSigner-held funds observed; not part of active drain.
+
+## Sourcify verification requests (no API keys)
+- `https://sourcify.dev/server/v2/contract/8453/0xeeeeee9eC4769A09a76A83C7bC42b185872860eE?fields=sources,metadata` -> ERC20RouterV1 source exact.
+- `https://sourcify.dev/server/v2/contract/8453/0x924a9f036260DdD5808007E1AA95f08eD08aA569?fields=sources,metadata` -> MulticallHandler source exact.
+- `https://sourcify.dev/server/v2/contract/42161/0x580a64420415ecfd3449a097f4c0c862f11ff224?fields=sources,metadata` -> UniswapV3LiquidityManager legacy source exact.
+- Main Router source from Sourcify/everychain matches `evidence/source_Router.sol` (18,828 B).

@@ -1,0 +1,106 @@
+{
+ "ex_id": "EX-281",
+ "protocol": "Golden Otter Hub (Otterverse Hub)",
+ "chain": "World Chain",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 39629520,
+ "state_checked_at": "2026-12-30T01:37:59Z",
+ "min_capital_usd": 0.0003024,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed \u2014 zero principal (gas-only: 130,079 gas x 1,500,000 wei + 905,227,438 wei L1 fee = $0.0003024); canonical Aave V3 Pool and Morpho Blue have 0 code on World Chain, canonical Balancer/Uniswap V3 addresses are non-canonical code sizes; flashloan cannot fund gas and no flashloan improves negative-EV mint",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.0003006,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> World Chain canonical OP Stack L1StandardBridgeProxy 0x470458C91978D2d929704489Ad730DC3E3001113 (Ethereum) / OptimismPortalProxy 0xd5ec14a83B7d95BE1E2Ac12523e2dEE12Cbeea6C -> L2StandardBridge 0x4200000000000000000000000000000000000010; ETH is gas token; ~2s L2 fill + L1 inclusion; L1 deposit gas ~$0.02 + L2 gas ~$0.0003; no protocol fee. Fallback: Across/Superbridge/Alchemy bridge interface.",
+ "bridge_route_chain_to_eth": "World Chain BOTR -> swap to WLD on Uniswap pair 0x22181A38Dd008Db4CFF15bf4A8C7b95333Db3E05 ($53.7 liquidity, 112.018 WLD reserve) -> WLD/USDC ($178k pool) -> Across/CCTP bridge USDC to Ethereum, or WLD->ETH via WETH/WLD ($115k) and Across/canonical L1StandardBridge; canonical withdrawal ~7-day challenge + prove/finalize gas; fixed bridge/CEX fees > $0.01 >> one claim's $1.841e-6 gross => net repatriated value $0.",
+ "private_mempool": "World Chain is an OP Stack L2 with single Alchemy-hosted sequencer, 2s blocks, standard ordering plus PBH lane for verified World ID txs; no Flashbots Protect/MEV relay. Submit one atomic tx directly via sequencer RPC (RPC_URL, Alchemy or own node); PBH unavailable without valid World ID proof. Copycat value $1.841e-6 below gas.",
+ "siblings": [
+  "BOTR/WLD pair 0x22181A38Dd008Db4CFF15bf4A8C7b95333Db3E05: 14,517,761.7356 BOTR / 112.0184 WLD (~$53.7); max gross selling one reserve ~$13.34; other BOTR pairs dust/uninitialized (USDC 7,896 raw, WETH 4,571,714,031 wei ~$0.000007)",
+  "OTTER staking 0x566c...1e982 formula-exact no excess; GOTR staking 0xc631...aEb has 3,155,140 GOTR stuck because BOTR MINTER_ROLE revoked (hasRole=0), owner-only rescue",
+  "pocs/INDEX 416 rows and local reports contain only EX-281 for Golden Otter/BOTR/0xE970563e; no cross-chain sibling"
+ ],
+ "blockers": [
+  "Economics: 1 claim mints 1 BOTR worth $1.841e-6 (BOTR/WLD pair reserves 14,517,761.7356 BOTR / 112.0184 WLD, WLD $0.2386) but costs $0.0003024 (130,079 gas x 1.5M wei = $0.0003010 + 905,227,438 wei L1 fee = $0.0000014 at ETH $1542.79): net -$0.0003006 per claim, 164.27x negative",
+  "Time-accruing stream never profitable: 20,000 BOTR/day cap grosses $0.03682/day but gas+L1 costs $6.04847/day => net -$6.01165/day (30d -$180.35, 1y -$2,194.25); per-address 1 BOTR/day nets -$0.0003006/day; cumulative never reaches +$5",
+  "Break-even requires BOTR price $0.0003024 (164.27x current) or L2 gas <=2,214 wei at current L1 fee (678x lower than live 1,500,000 wei; 9,174 wei even if L1 fee zero); zero-gas $5 needs 3,350,911 BOTR = 167.55 days at cap and ~$1,013 gas to mint; pool slippage caps selling one full reserve at ~$13.34",
+  "Exit/repatriation: only liquid BOTR/WLD pool has $53.7 liquidity (112 WLD); World Chain->Ethereum bridge/CEX fixed fees >$0.01 are >5,000x one-claim gross reward"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: owner/deployer 0x8afa... revokes DAILY MINTER_ROLE, pauses BOTR or upgrades config",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash 0x28aea5..., hasRole/paused reads; monitor; abort if changed"
+  },
+  {
+   "risk": "Smart contract: daily cap/cooldown/reentrancy blocks claims or bulk mint",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "ReentrancyGuard and cap verified; fork tested cap override revert 'Contract daily limit reached'; 1e18 mint constant"
+  },
+  {
+   "risk": "Market: BOTR price/liquidity dust ($53.7 pool) and slippage",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Only liquid pair measured; treat max exit $13.34; no realizable value at current price"
+  },
+  {
+   "risk": "Execution: gas/L1 fee exceeds reward; failed tx burns gas",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Measured gas+L1 $0.0003024 vs $1.841e-6 reward; do not broadcast; dry-run only"
+  },
+  {
+   "risk": "MEV/front-running: copycat replays dummy calldata with own sender",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Single atomic sequencer tx; value <=$1.841e-6 below gas; no approvals/funds at risk"
+  },
+  {
+   "risk": "Bridge/cross-chain: fixed bridge/CEX fees, 7-day canonical withdrawal, wrapped-asset risk",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not bridge for dust; if price rises 164x use Across/Superbridge and batch; fallback CEX"
+  },
+  {
+   "risk": "Regulatory/legal: airdrop/tax/World ID terms; sybil address farming",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No KYC/CEX needed; legal review before any farming at scale (uneconomic)"
+  },
+  {
+   "risk": "Token/counterparty: BOTR pause, single Alchemy sequencer, 3-of-8 multisig upgrades, WorldID router changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Codehash/paused checks; own node or alternate RPC; no value locked"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/ClaimDaily.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_and_private.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/reconciliation.json",
+  "evidence/rpc_state.json",
+  "evidence/siblings_duplicates.json",
+  "evidence/unverified.md",
+  "evidence/world_fork.log",
+  "evidence/world_fork_harness.t.sol",
+  "verdict.json"
+ ]
+}

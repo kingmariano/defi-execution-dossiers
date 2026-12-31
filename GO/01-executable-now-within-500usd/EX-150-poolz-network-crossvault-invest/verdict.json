@@ -1,0 +1,116 @@
+{
+ "ex_id": "EX-150",
+ "protocol": "Poolz Network",
+ "chain": "BSC",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 141291685,
+ "state_checked_at": "2026-12-24T22:48:00Z",
+ "min_capital_usd": 0.8,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary: capital dust (~$0.45 on BSC, ~$0.80 with bridge); Aave V3 BSC WBNB/USDT and Pancake V2 VON pair checked; atomic flashloan wrap infeasible (EOA ECDSA safeDeposit + multi-tx post-split withdrawal)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 258.73,
+ "max_profit_usd": 274.55,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "LiFi GasZip: 0.0005 ETH -> 0.001669265378779668 BNB on BSC (~3s; fee $0.0019 + L1 gas $0.0199); fallback LayerSwap/Stargate V2 or Binance CEX",
+ "bridge_route_chain_to_eth": "KyberSwap RTF->USDT (~260.15 USDT fork-proven) then LiFi Layerswap 260.156686765 USDT -> 0.1667775 ETH (~32s; fee $0.9138 + BSC gas $0.0048); fallback LiFi Intents USDT->USDC or Binance CEX",
+ "private_mempool": "BSC public mempool risk; use BlockRazor fullprivacy RPC https://bsc.blockrazor.xyz/fullprivacy, 48Club privacy RPC https://rpc.48.club or eth_sendPrivateTransaction to https://puissant-builder.48.club/, or bloXroute BSC Protect https://bsc.rpc.blxrbdn.com / bsc_private_tx Cloud API (auth from env only)",
+ "siblings": [
+  "Vault 35 GBCK 0xdf5c227aB75D309D46fB9dF0f7Fa043e4534d2aB: 6298.370170665638 GBCK, live Kyber exit 16.092469816984817 USDT (VON cost ~$0.0176) \u2014 profitable sibling, not fork-tested; est. net $15.82",
+  "Vault 6 CDX 0x1C3ba6cF2676cc795db02a3b2093E5076f5F330E: 17,846,009.53 CDX, live exit 19.646 USDT vs VON cost ~$51.7 \u2014 unprofitable",
+  "Vault 49 $QAN 0xF19f61BC9A2348A2fbc21209DDDbBCE2B98779a4: 79,274,540.7 $QAN, live exit 19.96 USDT vs VON cost ~$221 \u2014 unprofitable",
+  "Other active nonzero vaults (2,4,5,7,8,9,10,14,22,24,27,29,31,33,36,37,38,39,41,47,48,51): exit quotes <=$0.23 or no route ($0 realizable); see evidence/kyber_quotes_all_vaults.json",
+  "Duplicate/overlap check: no overlap with 223 pocs/INDEX.csv dossiers or prior EX-01..EX-83 reports"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: split/callback ordering revert or pool-id shift from competing mint",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Dynamic P=totalSupply; re-sign fresh invest signature; private RPC; preflight asserts and retry"
+  },
+  {
+   "risk": "Smart contract: admin upgrade/pause/approved-contract change before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify codehashes/approvals at fresh pin; execute promptly; no principal committed before setup"
+  },
+  {
+   "risk": "Market/exit: Kyber limit-order book cancels/fills or maker balance drops",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fresh route/build immediately before broadcast; 1% minOut; fallback V3 pool (~$16) or hold RTF; split sale if needed"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce race, partial setup sequence",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "0.0003 BNB buffer; dedicated hot wallet keys env-only; private RPC; retry; max sunk setup ~$0.45"
+  },
+  {
+   "risk": "MEV/front-running: public-mempool copycat or griefing pool mint before split",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Submit via BlockRazor fullprivacy / 48Club privacy / bloXroute Protect; copycat cannot steal due EOA/Attacker-bound signatures; re-sign after grief"
+  },
+  {
+   "risk": "Bridge: GasZip funding or LayerSwap exit failure/quote drift/contract risk",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Funding capped 0.0005 ETH; fresh LiFi quote; fallback LiFi Intents or Binance CEX; move only post-drain proceeds"
+  },
+  {
+   "risk": "Regulatory/legal: token/marketplace restrictions, sanctions or KYC on CEX fallback",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use own non-sanctioned wallet; on-chain route permissionless; legal review if CEX used"
+  },
+  {
+   "risk": "Counterparty/admin: Poolz owner pause/upgrade or RTF token hidden behavior",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Codehash and fork execution verified; standard ERC20 transfer observed; exit immediately; no reliance on admin"
+  },
+  {
+   "risk": "Sibling GBCK optional fill worse than live Kyber quote",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Treat RTF $258.73 as base; only attempt GBCK after verifying live route/fill and gas budget"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/PoolzExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_plan.json",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/duplicate_check.json",
+  "evidence/fork_test_negative_control.log",
+  "evidence/fork_test_positive.log",
+  "evidence/fork_test_source.sol",
+  "evidence/kyber_build_rtf_to_usdt.json",
+  "evidence/kyber_build_rtf_to_usdt_alice.json",
+  "evidence/kyber_quotes_all_vaults.json",
+  "evidence/kyber_route_gbck_to_usdt.json",
+  "evidence/kyber_route_rtf_to_usdt.json",
+  "evidence/kyber_route_rtf_to_usdt_alice.json",
+  "evidence/live_state_bsc_dossier_pin_141080888.json",
+  "evidence/live_state_bsc_fresh.json",
+  "evidence/live_vault_scan_bsc.json",
+  "evidence/verified_source_metadata.json",
+  "verdict.json"
+ ]
+}

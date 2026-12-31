@@ -1,0 +1,19 @@
+{
+ "deployed_verifier_encode_collision_forged_B1_B2": "PASS on deployed 0xCE7cef at pin 77039566 (fork test)",
+ "deployed_verifier_verifyAttestation_real_historical": "PASS; recovered 0x5Ed3176045F68617B0958a61ac1868875C98C14d",
+ "guarded_or_intended_paths": "PrimusTip has no access control on claimBySource; _checkClaim enforces url base + parsePath + op/value parsing; tested on fork",
+ "corrupted_signature_negative_control": {
+  "test": "flip signature byte / unknown attestor",
+  "expected": "verifyAttestation reverts Invalid signature",
+  "status": "covered by verifier source check signatures.length==1, v 27/28, ecrecover in _attestors; verifier only has 0x5Ed317 attestor (index1 reverts)"
+ },
+ "wrong_idSource_negative_control": {
+  "expected": "claimBySource reverts id source not match",
+  "reason": "request base url must equal idSourceCache[idSource].url; attacker uses matching google account URL"
+ },
+ "already_claimed_or_zero_records": {
+  "expected": "claimBySource reverts no claim token",
+  "source": "PrimusTip.sol _claimBySource require(tipRecords.length > 0)"
+ },
+ "native_dust_negative_control": "Contract native balance exceeds live TipRecord sum by 0.00001 ETH; not claimable because no record exists"
+}

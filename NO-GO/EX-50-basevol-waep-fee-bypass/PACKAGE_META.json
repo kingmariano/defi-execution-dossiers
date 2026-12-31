@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-50",
+  "protocol": "BaseVol Genesis Vault (Under101 / gVAULT-under101)",
+  "chain": "Base mainnet (chain ID 8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 2.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: Under101 settlement frozen at epoch 359 since 2026-06-26T08:01:13Z (178.68 days / 179 epochs); zero settlements epochs 361-538 across all 4 vaults.",
+    "onRoundSettled is onlyKeeper (sole keeper EOA 0x38B3Ed1018AEf0590D0fBf54a2fe3C2c78F99e5a) and reverts even for keeper on Under101/Genesis/99Over: StrategyLiquidityRequestFailed: Withdraw from ClearingHouse failed.",
+    "ClearingHouse USDC balance 243.948749 vs Under101 BVM claim 1,287.713378 (shortfall 1,043.764629; 4 BVM claims 2,475.882504); BVM 0xe912... absent from getOperators(); HighVol only vault whose keeper eth_call succeeds, still keeper-only.",
+    "Holder-only value: fee avoidance 24.6598 USDC on PoC holder 0x2Dd22 and 740.8633 USDC on owner Safe 0xfc48 (765.5231 known two); attacker cannot move holder shares, no permissionless DEX market (Uniswap V3/Aerodrome zero pools), and requestDeposit mint requires frozen settlement.",
+    "Calling requestRedeem now burns shares into an unprocessable request (live fork claimable=0); no cancel; worst-case full position loss 1,123.299 USDC (PoC holder) or 14,204.3166 USDC (owner Safe).",
+    "Full live holder enumeration / aggregate fee at risk UNVERIFIED due archive eth_getLogs blockers (publicnode token required; Etherscan free key no Base logs; Blockscout Cloudflare; Alchemy quota)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

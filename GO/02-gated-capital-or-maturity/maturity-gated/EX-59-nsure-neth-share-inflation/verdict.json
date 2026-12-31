@@ -1,0 +1,167 @@
+{
+  "ex_id": "EX-59",
+  "protocol": "Nsure (Nsure Network) \u2014 CapitalConverter nETH / CapitalStake",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26682521,
+  "state_checked_at": "2026-12-22T01:02:47Z",
+  "min_capital_usd": 0.09358,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 11.9106,
+  "max_profit_usd": 64.92,
+  "maturity_days": 365.0,
+  "maturity_date": "2027-12-22T01:02:47Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None \u2014 Ethereum mainnet is both treasury and target chain; native ETH is gas. Off-Ethereum treasury would bridge to Ethereum via canonical/Across/CEX (not needed/priced).",
+  "bridge_route_chain_to_eth": "None \u2014 same chain. Profit NSURE sold via Uniswap V2 Router02 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D and NSURE/WETH pair 0xed196f5f01e8c99eF4c6d77B83CCaF629032A8f2 (0.3% fee + ~0.16% impact; 32,291.71092536144 NSURE -> 0.008114080651647591 ETH = $12.0042 at pinned ETH $1,479.4314); no other DEX NSURE pool found (Sushi/V3 zero); fallback hold NSURE/OTC (unverified).",
+  "private_mempool": "Ethereum mainnet: default BROADCAST_RPC_URL REDACTED (Flashbots Protect) or https://rpc.mevblocker.io; atomic setup bundle via eth_sendBundle to https://relay.flashbots.net; never public mempool (copycat could fill residual 682.642 nETH capacity first).",
+  "siblings": [
+    {
+      "target": "Nsure Ethereum CapitalConverter + CapitalStake (primary)",
+      "chain": "Ethereum",
+      "address": "0xa6b658Ce4b1CDb4E7d8f97dFFB549B8688CAFb84 / 0xB98eD9800fCD2982d26Cf0E4a6B53C96bbeff6A6",
+      "tvl_or_balance": "converter 2,440 wei ETH + 99,327.0637 nETH; CS 99,317.3577 nETH + 16,765,500.67 NSURE; remaining capacity 682.642290828713010419 nETH",
+      "estimated_extractable_usd": 11.9106,
+      "status": "live, unpaused, residual 0.68264229% share; 1-yr $11.91 net, max $64.92; fork PASS",
+      "evidence": "evidence/fork_test.log + raw_rpc_reads.json"
+    },
+    {
+      "target": "10 external attacker worker contracts",
+      "chain": "Ethereum",
+      "address": "0xe83db6... , 0xa452a3... , 0xa4c487... , 0xa09ecc... , 0xf6b986... , 0xb00868... , 0xed1677... , 0x711a8e... , 0xd6183f... , 0xa4174b...",
+      "tvl_or_balance": "99,317.3577 nETH staked (99.317% pool); NSURE balance 0 each; pending sum 188,659.327 NSURE (~$70.5)",
+      "estimated_extractable_usd": 0,
+      "status": "external positions; claim only by msg.sender; source/ownership not reversed; no unprivileged path",
+      "evidence": "evidence/raw_rpc_reads.json"
+    },
+    {
+      "target": "Nsure Polygon nETH converter + CapitalStake pool0",
+      "chain": "Polygon",
+      "address": "0x05F9583926CD311FE960F9Fe8B83bAB3E13AffC1 / 0x3c438CBEC8CF581f6843191228402B9A5801Fb76",
+      "tvl_or_balance": "21,985.1201 nETH == 21,985.1201 MATIC; pool 21,934.1201 nETH; NsureMint only 3,374.985 NSURE vs 962,181 reward",
+      "estimated_extractable_usd": 0,
+      "status": "1:1 backed; mint returns false silently; accumulator frozen; fresh pending 0",
+      "evidence": "evidence/polygon_checks.json"
+    },
+    {
+      "target": "Nsure Polygon nUSDC converter + CapitalStake pool1",
+      "chain": "Polygon",
+      "address": "0x96FE3b9B4f99C2bAD5102434128cdE68553b6242 / 0x3c438CBEC8CF581f6843191228402B9A5801Fb76",
+      "tvl_or_balance": "978.667466 nUSDC == 978.667466 USDC; pool 978.462882 nUSDC",
+      "estimated_extractable_usd": 0,
+      "status": "1:1 backed; mint insufficient; no fresh rewards",
+      "evidence": "evidence/polygon_checks.json"
+    },
+    {
+      "target": "Nsure Ethereum Underwriting/Treasury/Surplus/ClaimPurchaseMint/MerkleDistributor",
+      "chain": "Ethereum",
+      "address": "0x1a66f0... , 0xfd0D28... , 0x80E711... , 0x200dB9... , 0x66270E...",
+      "tvl_or_balance": "WETH/NSURE protocol balances per dossier",
+      "estimated_extractable_usd": 0,
+      "status": "admin/signer/merkle gated; no unprivileged drain",
+      "evidence": "dossier + raw_rpc_reads.json"
+    },
+    {
+      "target": "Other EX dossiers duplicate/overlap check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-59 references Nsure/CapitalConverter/CapitalStake; EX-68 match unrelated substring",
+      "evidence": "grep extractables pocs"
+    }
+  ],
+  "blockers": [
+    "Time/accrual gate: immediate claim after setup = 0 NSURE; net positive only after 2.85 days, >$5 after 154.9 days (2027-05-25T22:03:14Z), 1-year maturity 2027-12-22T01:02:47Z; no permissionless way to advance block.number/reward accrual.",
+    "Remaining capacity is only 682.642290828713010419 nETH = 0.68264229% of pool; 99.317% already held by 10 external worker contracts; cannot be looped or enlarged (loops=1, one-shot fill).",
+    "NSURE has only one on-chain DEX pool (Uniswap V2 pair 0xed19..., WETH side ~$7,665); 1-yr sale is $12.00 gross/$11.91 net; max cumulative until NSURE max supply is 176,356.28 NSURE/$64.92 net over ~5.46 years; future price/pool UNVERIFIED.",
+    "Owner EOA 0x7023... (CapitalStake) and Safe 0x1995... (converter) can pause/change nsurePerBlock/capacity/operator; no changes at pin (paused=false, canDeposit=true, 1.8 NSURE/block) but 1-year horizon counterparty risk.",
+    "Copycat risk if setup submitted publicly: a searcher can copy convert(17)+deposit to fill residual capacity first; mitigated by Flashbots Protect/MEV Blocker/atomic bundle.",
+    "1-year net uses live NSURE price ($0.0003734) and V2 reserves; future NSURE value/exit liquidity UNVERIFIED."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: converter/CapitalStake pause, setter change, or codehash change",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "run.sh checks codehashes, paused=false, canDeposit=true, capacity, smartBalance; abort on mismatch; monitor before claim"
+    },
+    {
+      "risk": "Smart contract: copycat fills last 682.642 nETH residual capacity before deposit",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private Flashbots Protect/MEV Blocker or eth_sendBundle atomic setup; preflight remaining>0; never public mempool"
+    },
+    {
+      "risk": "Smart contract: NSURE mint returns false at max supply or reward set to 0",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "1-yr reward 4.73M << 25.95M remaining; claim periodically; stop if lastRewardBlock stale or pending=0"
+    },
+    {
+      "risk": "Market: NSURE price collapse / thin exit liquidity",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Live V2 pair ~$7.7k WETH; sell only 0.157% reserve at 1yr; 1% slippage cap; monitor price/pool before sale; threshold $5 at 155d"
+    },
+    {
+      "risk": "Execution: gas spike / RPC / nonce / key handling failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas $0.094 at 0.0836 gwei; dry-run default; private RPC; PRIVATE_KEY env only; no keys in files"
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat takes residual capacity",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect default; run.sh blocks non-private broadcast RPC without explicit override; atomic bundle option"
+    },
+    {
+      "risk": "Bridge: none required (Ethereum treasury=target)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Native ETH same chain; no bridge/exposure"
+    },
+    {
+      "risk": "Regulatory/legal: token/securities status or DeFi yield claim",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain claim, no KYC/allowlist, 17 wei dust; legal characterization UNVERIFIED"
+    },
+    {
+      "risk": "Counterparty: owner EOA/Safe updates reward, pauses, or changes capacity over 1-year horizon",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Check paused/reward/canDeposit at setup and each claim; claim early after meaningful accrual; max loss gas ~$0.01-0.05"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX59Nsure.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/negative_controls.json",
+    "evidence/pinned_block_26682521.json",
+    "evidence/polygon_checks.json",
+    "evidence/price_sources.json",
+    "evidence/raw_rpc_reads.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,42 @@
+== EX-373 Rainbow Token Launchpad (Base) — NO-GO package (dry-run default) ==
+Preflight OK: chain=8453 factory=0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229 size=19991 codehash=0x27d7da3e3bb7aa7bc2e6b86adfcaa8c6517b1cbbf40e6f3bb7ecd7f69f6e0a8b owner=0xe4aEb08ccef4b9740289d752f3677c59d7536e65 POOL_FEE=10000 TICK=200
+Factory WETH balance=377261526983912417 wei (owner/creator-claimable only; not attacker-extractable)
+NOTE: latest RainbowSuperTokenCreated event was 2025-10-13 (block 36783927); no launches for ~14.5 months; no public Base pending mempool. NO-GO.
+DRY-RUN mode (default): running preflight simulation only; no transaction will be sent.
+Compiling 1 files with Solc 0.8.25
+Solc 0.8.25 finished in 301.88ms
+Compiler run successful!
+Traces:
+  [54014] RainbowFrontrun::run()
+    ├─ [2686] 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229::owner() [staticcall]
+    │   └─ ← [Return] 0xe4aEb08ccef4b9740289d752f3677c59d7536e65
+    ├─ [2944] 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229::POOL_FEE() [staticcall]
+    │   └─ ← [Return] 10000 [1e4]
+    ├─ [2484] 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229::TICK_SPACING() [staticcall]
+    │   └─ ← [Return] 200
+    ├─ [2884] 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229::defaultPairToken() [staticcall]
+    │   └─ ← [Return] 0x4200000000000000000000000000000000000006
+    ├─ [2457] 0x4200000000000000000000000000000000000006::balanceOf(0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229) [staticcall]
+    │   └─ ← [Return] 377261526983912417 [3.772e17]
+    ├─ [0] console::log("PREFLIGHT_factory", 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("PREFLIGHT_factory_weth_balance_wei", 377261526983912417 [3.772e17]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("PREFLIGHT_VERDICT: NO-GO - requires victim pending launch; latest launch event 2025-10-13; no public Base mempool.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("DRY_RUN OK: NO transaction broadcast. No victim params supplied; NO-GO stands.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  PREFLIGHT_factory 0x48033c4a1c834AA1aEf91ef6FBfa8fD68fb54229
+  PREFLIGHT_factory_weth_balance_wei 377261526983912417
+  PREFLIGHT_VERDICT: NO-GO - requires victim pending launch; latest launch event 2025-10-13; no public Base mempool.
+  DRY_RUN OK: NO transaction broadcast. No victim params supplied; NO-GO stands.

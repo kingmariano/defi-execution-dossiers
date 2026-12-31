@@ -1,0 +1,26 @@
+{
+  "ex_id": "EX-409",
+  "same_wrapper_deployments": [
+    {
+      "chain": "Base mainnet (8453)",
+      "address": "0x9A73b3774183d07d4a2b585B04982F2Ec672B03b",
+      "status": "LIVE vulnerable, zero usage/balance, NO-GO conditional on victim signature",
+      "evidence": "live_state_raw.json; req_deployments.json"
+    },
+    {
+      "chain": "Sepolia testnet",
+      "address": "0xc9b2eCBc2bfb38908f0Ee59729875959A09E6Ea5",
+      "status": "testnet only; no real value",
+      "evidence": "req_repo_deployments.json"
+    }
+  ],
+  "other_collectors": [
+    {
+      "target": "ERC3009PaymentCollector / PreApprovalPaymentCollector / SpendPermissionPaymentCollector",
+      "status": "Same unbound merchant/operator pattern if used with wrapper, but no other wrapper instance deployed; no live value",
+      "evidence": "dossier + wrapper code storage logic"
+    }
+  ],
+  "other_chains": "Dossier 245 deployment rows / 19 readable chains show no other ERC20CommerceEscrowWrapper instance; live repo deployment JSON confirms only Base + Sepolia. Tombchain dead/TVL 0 excluded.",
+  "conclusion": "No additional extractable sibling; all other Request Network payment/escrow proxies are distinct older contracts without this unbound wrapper path."
+}

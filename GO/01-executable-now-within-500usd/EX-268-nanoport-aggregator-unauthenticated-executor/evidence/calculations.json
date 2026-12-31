@@ -1,0 +1,55 @@
+{
+  "pinned_blocks": {
+    "base": 77020876,
+    "arb": 537918451
+  },
+  "tokens": {
+    "base": {
+      "usdc_raw": 54089185,
+      "usdc": "54.089185",
+      "weth_raw": 4728973567248727,
+      "weth": "0.004728973567248727",
+      "eth_usd_pool_500": "1542.014154947574176710761727209443576191",
+      "value_usd": "61.38132917907046110715462449465946097671"
+    },
+    "arb": {
+      "usdc_raw": 39942622,
+      "usdc": "39.942622",
+      "weth_raw": 2443458292142389,
+      "weth": "0.002443458292142389",
+      "eth_usd_pool_500": "1541.130793211892860818065679443914487140",
+      "value_usd": "43.70831081594957699629615270039687035657"
+    }
+  },
+  "gross_usd": "105.0896399950200381034507771950563313333",
+  "costs": {
+    "gas": {
+      "base_max_fee_eth": "0.000014968250548982",
+      "arb_max_fee_eth": "0.000063003657246320",
+      "base_l1_fee_eth": "1.0778235398E-8",
+      "arb_l1_fee_eth": "1.06361842752E-7",
+      "total_eth": "0.000078089047873452",
+      "total_usd": "0.1204144171672417500884215377182276704196",
+      "note": "Forge dry-run max-fee estimates (gasLimit*maxFee) + Base GasPriceOracle getL1Fee(deployment data) + Arbitrum perL1Calldata*4444 bytes; conservative upper bound."
+    },
+    "dex_swap_fee_usd": "0.0470159035",
+    "bridge": {
+      "base_eth_in": "0.03978840556665084635773165530494001636509",
+      "arb_eth_in": "0.02834823604679138233350173147292557798745",
+      "base_fee_eth": "0.00002749810664645643220840413965466218296428",
+      "arb_fee_eth": "0.00002182581810777833841150527254170486992021",
+      "funding_fee_eth": "0.000008295469503512",
+      "total_fee_eth": "0.00005761939425774677061990941219636705288449",
+      "total_usd": "0.08884992154495049452004885577483788318955",
+      "note": "Across quotes captured 2026-12-30: eth->base 0.01 ETH fee 2.864e12 wei, eth->arb 0.01 ETH fee 5.431e12 wei, base->eth fee 0.06911%, arb->eth fee 0.07699%."
+    },
+    "total_cost_usd": "0.2562802422121922446084703934930655536092"
+  },
+  "net_now_usd": "104.8333597528078458588423068015632657797",
+  "max_profit_usd": "104.8333597528078458588423068015632657797",
+  "min_capital_usd": "1.012995503172683418503138441276328136377",
+  "min_capital_formula": "2 x Across minDeposit 0.000324317 ETH ($0.50 each) + funding fees; covers target gas; returned principal so not consumed",
+  "threshold_usd": 5,
+  "verdict_reason": "gross $105.09 on static live residuals; net $104.83 after all conservative costs; atomic permissionless; no principal/flashloan; > $5 and < $500.",
+  "dossier_comparison": "Dossier claimed $101.35 direct extraction using canonical-pool swap for Arb b904 (3.709307 USDC + 0.006308 WETH). Fresh fake-pool callback drains b904 full balances (10 USDC + 0.002342345 WETH), raising target gross by ~$0.03. Base e46c also holds 0.00970909 native ETH omitted by dossier; owner-gated 0x2e1a7d4d (slot4=0x29e9...) so not extractable by unprivileged caller. Extra owner-gated siblings 0x3488c (0.004996 WETH) and 0x485d (10 USDC) discovered and fork-proven reverting."
+}

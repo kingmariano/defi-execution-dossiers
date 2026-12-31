@@ -1,0 +1,39 @@
+### EX-268 fresh-pin fork test log
+command: BASE_RPC=https://mainnet.base.org ARB_RPC=https://arb1.arbitrum.io/rpc forge test -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.78s
+Compiler run successful!
+
+Ran 4 tests for test/Drain.t.sol:NanoPortForkTest
+[PASS] test_arb_drains_all() (gas: 1224092)
+Logs:
+  arb attacker USDC gain: 39942622
+  arb attacker WETH gain: 2443458292142389
+  arb drained USDC: 29942622
+  arb drained WETH: 101113008430155
+  arb drained USDC: 10000000
+  arb drained WETH: 2342345283712234
+
+[PASS] test_base_drains_all() (gas: 1253343)
+Logs:
+  base attacker USDC gain: 54089185
+  base attacker WETH gain: 4728973567248727
+  base drained USDC: 50000017
+  base drained WETH: 4728973567248727
+  base drained USDC: 227005
+  base drained WETH: 0
+  base drained USDC: 3862163
+  base drained WETH: 0
+
+[PASS] test_base_owner_gated_helpers_revert() (gas: 80251871)
+Logs:
+  owner-gated helper reverted: 0x3488C372895b490B63Ca473b4f7F3C21fA02218D
+  owner-gated helper reverted: 0xBf07eCE17d0F9f7CEbCa8f956b82c85A7c952073
+  owner-gated helper reverted: 0x485D284CAaAfDBB9Bd7F33FB7fE0c23C81c3246B
+  owner-gated helper reverted: 0x7021DdCbC1593B219c2192B9436E63dEA8aCD797
+  owner-gated helper reverted: 0x1BB115EdE7D2a558DF5Ab5692326d8E7b5ed86E0
+
+[PASS] test_owner_withdraw_reverts() (gas: 57676)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 710.00ms (2.16s CPU time)
+
+Ran 1 test suite in 713.33ms (710.00ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

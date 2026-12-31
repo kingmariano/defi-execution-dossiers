@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-37",
+  "protocol": "BasedBid (old BasedBidHook)",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682336,
+  "state_checked_at": "2026-12-22T00:25:35Z",
+  "min_capital_usd": 0.84,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary; capital is dust)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.28,
+  "max_profit_usd": 1.28,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet is the treasury chain: no bridge required. If funding from another chain, bridge ETH via Across/Stargate or canonical rollup bridge, or CEX withdrawal to L1; gas token is ETH.",
+  "bridge_route_chain_to_eth": "Same chain (Ethereum mainnet): profit is native ETH returned by run() after WETH unwrap; no bridge or swap needed. Fallback: hold WETH or send ETH via Across/Stargate/CEX.",
+  "private_mempool": "Flashbots Protect REDACTED/fast or MEV Blocker https://rpc.mevblocker.io via ./submit.sh --send (forge script --broadcast --rpc-url $PRIVATE_RPC_URL); bundle deploy+run same block to avoid copycats; never public mempool.",
+  "siblings": [
+    "Ethereum 0x72ec860218a711e54c7ca5a390c9a625947890cc: live claims 44,207,942,959,446 wei; fixed uint256 validation (F-01); not vulnerable",
+    "Ethereum 0x558c8768a17ddcabbdbdd75a99433609933fdacc: live claims 31,940,253,119,599,784 wei; fixed uint256 validation (F-01); not vulnerable",
+    "Base 0x4d667e420bd4a42969cb27251a3f9a24661fd0cc: vulnerable uint16, live native claims 58,484,712 wei dust (~$0)",
+    "Base 0xea6e57d5fa362c1fba4f52ee19138a4e79f310cc: vulnerable uint16, live native claims 10,008 wei dust (~$0)",
+    "BSC 0x80daefefb1fc0942c7ac6cc65766a9bb085990cc: vulnerable uint16, live native claims 0",
+    "BSC 0x8e6b0a1b73f8ecf08bbb910c283cb3f4077d50cc: vulnerable uint16, live native claims 90,896,090,117 wei BNB dust (~$0.00004)",
+    "Robinhood 0x2485f30207230128276da25ca030c77ea3ddd0cc: vulnerable uint16, live native claims 3,183,863,930,145 wei dust (~$0.0047)",
+    "Arc 0x2ff97f...,0x543651...,0x0be4c8...: fixed uint256 validation; larger native claims not vulnerable",
+    "Other network hooks (Base 0xcb9d, BSC 0x30f2/0x6b71, Robinhood 0x037b/0x7358): fixed source generations; not vulnerable",
+    "Duplicate/overlap: no other EX targets BasedBid/hook; other arbitrary-call EXs are distinct protocols"
+  ],
+  "blockers": [
+    "Profit below binding $5 GO threshold: expected net now $1.28 (gross 0.001204104671969233 ETH = $1.788; max net $1.28)",
+    "One-shot/non-loopable: remaining hook claims after one run 6,889,625,330 wei (~$0.01), below gas; no repeat",
+    "UNVERIFIED: source-to-bytecode compile equivalence not locally recompiled (full dependency tree not archived); deployed behaviour fork-verified at block 26682336"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: reentrant callback/config mechanics revert or differ from fork",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven at fresh pin 26682336 on deployed bytecode; negative controls for invalid split/no reentrancy; code-hash preflight"
+    },
+    {
+      "risk": "Smart contract: old hook admin config/claim custody state changes",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Code hash checked; attacker uses own pool/config; global ERC-6909 claims remain in canonical PoolManager"
+    },
+    {
+      "risk": "Market: ETH/USD price falls / profit below $5 threshold",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Verdict already NO-GO; report gives exact flip thresholds (ETH >~$5,821 or claims >=3.08x at current gas)"
+    },
+    {
+      "risk": "Market: gas price spike makes net negative or eats profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live base-fee net $1.28; user could abort; one-shot; no DEX/bridge cost; worst case gas-only loss"
+    },
+    {
+      "risk": "Execution: deploy succeeds but run() reverts / nonce/order/RPC failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Seed attached only to run() and returned on revert; owner-only retry; preflight aborts on code/claims mismatch"
+    },
+    {
+      "risk": "MEV/front-running: copycat observes deployment or drains claims",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private RPC Flashbots Protect/MEV Blocker; same-block Flashbots bundle of deploy+run; owner-only run; never public mempool"
+    },
+    {
+      "risk": "Bridge: no bridge used on Ethereum treasury; cross-chain funding failure if sourced elsewhere",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Same-chain; fallback Across/Stargate/CEX; chain-id check; no bridge on primary route"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV jurisdiction or sanctions exposure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody native ETH; no KYC on-chain; user responsible for jurisdiction/legal review"
+    },
+    {
+      "risk": "Counterparty: PoolManager/Uniswap v4 or project-token dependency",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Canonical PoolManager; attacker-controlled project token; no oracle"
+    },
+    {
+      "risk": "Verification: source-to-bytecode compile equivalence not locally recompiled",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Direct fork execution on deployed bytecode; archived source hashes recorded; labeled UNVERIFIED"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/BasedBidExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/deployed_code.json",
+    "evidence/dry_run.log",
+    "evidence/fork_final_contract.log",
+    "evidence/fork_optimized_and_controls.log",
+    "evidence/fork_original_poc.log",
+    "evidence/latest_recheck.json",
+    "evidence/live_rpc_reads.json",
+    "evidence/pin_block.json",
+    "evidence/price_quote.json",
+    "evidence/siblings_live.json",
+    "evidence/siblings_source_checks.txt",
+    "evidence/source_old_hook_distributeFees.txt",
+    "evidence/source_old_hook_validateAndSetDistribution.txt",
+    "verdict.json"
+  ]
+}

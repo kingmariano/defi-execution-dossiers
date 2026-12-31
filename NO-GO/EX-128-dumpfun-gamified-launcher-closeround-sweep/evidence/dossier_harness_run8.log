@@ -1,0 +1,1247 @@
+=== TEST fulfill_random_words with attacker as coordinator_config
+[fulfill_random_words] ERR InstructionError(0, Custom(6045))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: FulfillRandomWords
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:396. Error Code: InvalidCoordinator. Error Number: 6045. Error Message: Invalid VRF coordinator signer.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 7014 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x179d
+
+=== TEST crank_claim victim miner_wallet DMF8 -> attacker token account
+before: attacker token=0 vault token=828000000000000 miner rewards fields? miner lamports=8416380
+[crank_claim_stolen] ERR InstructionError(0, Custom(2015))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CrankClaim
+    log: Program log: AnchorError occurred. Error Code: ConstraintTokenOwner. Error Number: 2015. Error Message: A token owner constraint was violated.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 16489 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x7df
+after: attacker token=0 vault token=828000000000000 miner lamports=8416380
+
+=== TEST distribute_global_motherlode with attacker signer
+gm before lamports=8491316
+[distribute_gm] ERR InstructionError(0, Custom(6050))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: DistributeGlobalMotherlode
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/global_motherlode.rs:58. Error Code: UnauthorizedDistributor. Error Number: 6050. Error Message: Unauthorized: caller is not the distribution authority.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 5971 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x17a2
+gm after lamports=8491316 attacker lamports=99999995000
+
+=== TEST force_close_global_motherlode with attacker signer
+gm before lamports=8491316
+[force_close_gm] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: ForceCloseGlobalMotherlode
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/global_motherlode.rs:215. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 4598 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+gm after lamports=8491316 attacker lamports=99999995000
+
+=== TEST close_round current expired round HHupr (LC 7P8 rid15) with attacker
+round before lamports=3698240 attacker=100000000000
+[close_round_current] ERR InstructionError(0, Custom(6025))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CloseRound
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:1260. Error Code: RoundNotCompleted. Error Number: 6025. Error Message: Round not completed.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 17605 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1789
+round after lamports=3698240 attacker=99999995000
+
+=== TEST checkpoint / crank_checkpoint variants on DMF8
+[claim_sol_attacker_as_authority] ERR InstructionError(0, Custom(2006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: ClaimSol
+    log: Program log: AnchorError caused by account: miner. Error Code: ConstraintSeeds. Error Number: 2006. Error Message: A seeds constraint was violated.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 10603 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x7d6
+
+=== TEST reset with model-changed VRF fulfilled/winner_picked, creator_fee_recipient=ATTACKER
+before: attacker=100000000000 creator_real=0 treasury=0 gm=8491316 board=2713160880 round=3698240
+[reset_creator_attacker] ERR InstructionError(0, Custom(6010))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program log: AnchorError caused by account: creator_fee_recipient. Error Code: InvalidRecipient. Error Number: 6010. Error Message: Invalid recipient address.
+    log: Program log: Left:
+    log: Program log: CVDFLCAjXhVWiPXH9nTCTpCgVzmDVoiPzNJYuccr1dqB
+    log: Program log: Right:
+    log: Program log: FRs6bEk77UGVWrPy1NnryZyCmMeXZ3yEKKWhwj9F3KyC
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 29244 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x177a
+after: attacker=99999995000 creator_real=0 treasury=0 gm=8491316 board=2713160880 round=3698240 next_round=0
+
+=== TEST reset same but creator_fee_recipient=real creator
+[reset_creator_real] ERR InstructionError(0, Custom(6030))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program log: AnchorError occurred. Error Code: SlotHashUnavailable. Error Number: 6030. Error Message: Slot hash unavailable for round; retry reset later.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 31506 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x178e
+after: attacker=99999995000 creator_real=0 treasury=0 gm=8491316 board=2713160880 round=3698240 next_round=0
+
+=== TEST update_fee_split with attacker signer on victim launch config
+[update_fee_split_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: UpdateFeeSplit
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/admin.rs:133. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 7667 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST add_admin with attacker signer on victim launch config
+[add_admin_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: AddAdmin
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/admin.rs:16. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 7664 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST deploy with attacker as admin_fee_recipient (model clock inside round 15, LC 7P8)
+before: attacker=100000000000 treasury=0 creator=0 round=3698240
+[deploy_adminfee_attacker] ERR InstructionError(0, Custom(6010))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Deploy
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:228. Error Code: InvalidRecipient. Error Number: 6010. Error Message: Invalid recipient address.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 34128 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x177a
+after: attacker=99999995000 treasury=0 creator=0 round=3698240
+
+=== TEST claim_fees attacker signer (victim LC 7P8, real pool/vaults, bogus position)
+[claim_fees_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: ClaimFees
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/fees.rs:26. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 14557 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST lock_position attacker signer/payer (victim LC 7P8)
+[lock_position_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: LockPosition
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/pool.rs:29. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 11232 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST add_distribution_authority attacker signer
+[add_dist_authority_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: AddDistributionAuthority
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/global_motherlode.rs:105. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 5352 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST propose_admin attacker signer
+[propose_admin_attacker] ERR InstructionError(0, Custom(6006))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: ProposeAdmin
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/global_motherlode.rs:170. Error Code: UnauthorizedAdmin. Error Number: 6006. Error Message: Unauthorized: caller is not an admin.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 5369 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1776
+
+=== TEST buy_and_burn attacker with wrong lp_pda_wsol_account (real other accounts)
+[buy_and_burn_wrong_wsol_acct] ERR InstructionError(0, Custom(3007))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: BuyAndBurn
+    log: Program log: AnchorError caused by account: lp_pda_wsol_account. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected.
+    log: Program log: Left:
+    log: Program log: 11111111111111111111111111111111
+    log: Program log: Right:
+    log: Program log: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 8936 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0xbbf
+
+=== TEST pick_winner with model-changed VRF fulfilled + randomness; then reset
+[pick_winner_model] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+vrf flags ful=0 bump=255 wp=1 ws=4
+round slot_hash=[1, 2, 3, 4] top_miner_off=[0, 0, 0, 0, 0, 0, 0, 0]
+before reset: attacker=99999995000 creator=0 treasury=0 gm=8491316 board=2713160880 round=3698240
+[reset_after_pick] ERR InstructionError(0, Custom(6048))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:499. Error Code: ResetCooldownNotElapsed. Error Number: 6048. Error Message: Reset cooldown not elapsed; wait for the countdown to finish.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 32097 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x17a0
+after reset: attacker=99999990000 creator=0 treasury=0 gm=8491316 board=2713160880 round=3698240 next_round=0
+
+=== TEST crank_checkpoint current round HHupr (LC 7P8 rid15, miner CCke old round14)
+before: attacker=100000000000 round=3698240 miner=5066880
+[crank_checkpoint_current] ERR InstructionError(0, Custom(6025))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CrankCheckpoint
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:978. Error Code: RoundNotCompleted. Error Number: 6025. Error Message: Round not completed.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 21776 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1789
+after: attacker=99999995000 round=3698240 miner=5066880
+
+=== TEST crank_checkpoint current round HF1yt (LC Anf rid35, miner DMF8 rid25)
+before: attacker=100000000000 round=3698240 miner=8416380
+[crank_checkpoint_anf35] ERR InstructionError(0, Custom(6025))
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CrankCheckpoint
+    log: Program log: AnchorError thrown in programs/mining_launcher/src/instructions/mining.rs:978. Error Code: RoundNotCompleted. Error Number: 6025. Error Message: Round not completed.
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 17276 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd failed: custom program error: 0x1789
+after: attacker=99999995000 round=3698240 miner=8416380
+
+=== TEST full reset simulation after pick_winner + cooldown (no bets, LC 7P8 board pot 2.67 SOL)
+[pick_seed0] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 0 ws=23
+[reset_seed0] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 0 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed1] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 1 ws=9
+[reset_seed1] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 1 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed2] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 2 ws=4
+[reset_seed2] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 2 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed3] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 3 ws=21
+[reset_seed3] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 3 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed4] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 4 ws=16
+[reset_seed4] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 4 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed5] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 5 ws=20
+[reset_seed5] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 5 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed6] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 6 ws=15
+[reset_seed6] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 6 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+[pick_seed7] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+--- seed 7 ws=6
+[reset_seed7] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 7 reset_ok=true attacker_delta=-1879600 board_delta=0 gm_delta=0 creator_delta=0
+
+=== BRUTE reset seeds for motherlode trigger on LC 7P8 (60 seeds)
+[pick0] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset0] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick1] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset1] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick2] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset2] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick3] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset3] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick4] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset4] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick5] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset5] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick6] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset6] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick7] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset7] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick8] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset8] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick9] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset9] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick10] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset10] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick11] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset11] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick12] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset12] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick13] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset13] OK cu=39805 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAA3BLT58AAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAABwS0+fAAAAAAAAAAAAAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39805 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+SEED 13 board_delta=-2672774000 gm_delta=0 attacker_delta=-1879600 ws=3
+[pick14] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset14] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick15] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset15] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick16] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset16] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick17] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset17] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick18] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset18] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick19] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset19] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick20] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset20] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick21] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset21] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick22] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset22] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick23] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset23] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick24] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset24] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick25] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset25] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick26] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset26] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick27] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset27] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick28] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset28] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick29] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset29] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick30] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset30] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick31] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset31] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick32] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset32] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick33] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset33] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick34] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset34] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick35] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAGA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset35] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick36] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset36] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick37] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset37] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick38] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset38] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick39] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset39] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick40] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset40] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick41] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset41] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick42] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset42] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick43] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset43] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick44] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset44] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick45] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset45] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick46] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset46] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick47] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset47] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick48] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset48] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick49] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset49] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick50] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset50] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick51] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset51] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick52] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset52] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick53] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset53] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAFwAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick54] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset54] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick55] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset55] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick56] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset56] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick57] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset57] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick58] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEA==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset58] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[pick59] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[reset59] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEgAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+hits=1
+
+=== TEST buy_and_burn real accounts on LC 7P8 (payer attacker, min_out=0)
+before: attacker=100000000000 board=2713160880 lp_wsol_lamports=2039280 lp_tok_amt=0 vaultA=9762202792593 vaultB=5183422068
+[buy_and_burn_real] OK cu=64546 logs=26
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: BuyAndBurn
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 201 of 174473 compute units
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG invoke [2]
+    log: Program log: Instruction: Swap
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 112 of 144787 compute units
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 105 of 143503 compute units
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG invoke [3]
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG consumed 73 of 140541 compute units
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG success
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG consumed 14147 of 154591 compute units
+    log: Program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG success
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 123 of 137341 compute units
+    log: Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    log: Program data: NOvhmoy9s39e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6keRLXwIAAAAAb/U3FhEAAAA=
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 64546 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+after: attacker=99999995000 board=2673361100 lp_wsol_lamports=2039280 lp_wsol_amt=1284805 lp_tok_amt=0 vaultA=9688815582498 vaultB=5223221848
+
+=== TEST reset + close_round with seed13 (motherlode trigger) and seed0 (no trigger)
+[p0] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQ==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[r0] OK cu=39650 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAEQAAAAAAAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAAAAAAAAAAAAAHBLT58AAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39650 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 0 after reset: round_lamports=3698240 attacker_delta=-1879600 board_delta=0
+[c0] OK cu=16533 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CloseRound
+    log: Program data: WLsZp48VQBxe0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAQG44AAAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 16533 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 0 after close: ok=true attacker_total_delta=1813640 board_total_delta=0 round_lamports=0
+[p13] OK cu=22839 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: PickWinner
+    log: Program data: cJi/QkFTalle0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAAw==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 22839 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+[r13] OK cu=39805 logs=7
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: Reset
+    log: Program 11111111111111111111111111111111 invoke [2]
+    log: Program 11111111111111111111111111111111 success
+    log: Program data: fBbTvY8vnN5e0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAA3BLT58AAAAAAAAAAAAAAAAAoHJOGAkAAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqAAAAAAAAAABwS0+fAAAAAAAAAAAAAAAA
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 39805 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 13 after reset: round_lamports=2676472240 attacker_delta=-1879600 board_delta=-2672774000
+[c13] OK cu=16533 logs=5
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd invoke [1]
+    log: Program log: Instruction: CloseRound
+    log: Program data: WLsZp48VQBxe0d2ciIzVqPvdjN4NQbp7xPJcTQElUkU2hft/bvH6kQ8AAAAAAAAAsLmHnwAAAACqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd consumed 16533 of 200000 compute units
+    log: Program Minefw2Nic7LBvSw9rN59e8wycUzrKMBF2PZzFHKsqd success
+seed 13 after close: ok=true attacker_total_delta=2674587640 board_total_delta=-2672774000 round_lamports=0

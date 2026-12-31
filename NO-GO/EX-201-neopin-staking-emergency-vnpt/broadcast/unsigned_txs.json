@@ -1,0 +1,38 @@
+{
+  "note": "Unsigned templates only. No private keys, no signed transactions. Chain id 8217 (Kaia). Fill nonce/gas from live RPC. Prefer the staged script/EX201Stake.s.sol.",
+  "chain_id": 8217,
+  "stage_enter": [
+    {
+      "step": 1,
+      "description": "Buy NPT with WKLAY on NEOPIN DEX pair (or substitute NPT_AMOUNT_WEI if already held)",
+      "to": "0x57D1a61e4fD09fBf16E35b04959e94DCF2032974",
+      "data": "0xd0e30db0",
+      "value_wei_template": "<exact WKLAY quote from pair getReserves>"
+    },
+    {
+      "step": 2,
+      "description": "Approve staking contract using increaseAllowance (NPT approve() reverts at zero allowance)",
+      "to": "0xE06597D02A2C3AA7a9708DE2Cfa587B128bd3815",
+      "data_template": "0x39509351<STAKE_LEFT_PADDED><MAX_UINT256>",
+      "value_wei": 0
+    },
+    {
+      "step": 3,
+      "description": "enterStaking(100e18) -> mints 100e18 vNPT",
+      "to": "0x306ee01a6bA3b4a8e993fA2C1ADC7ea24462000c",
+      "selector": "0x41441d3b",
+      "data_template": "0x41441d3b0000000000000000000000000000000000000000000000056bc75e2d63100000",
+      "value_wei": 0
+    }
+  ],
+  "stage_exit": [
+    {
+      "step": 1,
+      "description": "After block.number > depositBlock+172800 (~2 days), emergencyWithdraw(0) restores NPT without burning vNPT",
+      "to": "0x306ee01a6bA3b4a8e993fA2C1ADC7ea24462000c",
+      "selector": "0x5312ea8e",
+      "data_template": "0x5312ea8e0000000000000000000000000000000000000000000000000000000000000000",
+      "value_wei": 0
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 6.56s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/EX234LiveState.t.sol:155:10:
+    |
+155 |         (uint256 dg, uint256 ag, uint256 fbal) = _runExploit();
+    |          ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/EX234LiveState.t.sol:155:22:
+    |
+155 |         (uint256 dg, uint256 ag, uint256 fbal) = _runExploit();
+    |                      ^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/EX234LiveState.t.sol:109:5:
+    |
+109 |     function test_live_state_at_pin() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  revertTo(uint256): replaced by `revertToState`
+  snapshot(): replaced by `snapshotState`
+Ran 2 tests for test/EX234LiveState.t.sol:EX234LiveStateTest
+[PASS] test_exploit_exit_uniswap_fee500() (gas: 1211850)
+Logs:
+  exec FUSDC before: 91328
+  exec FUSDC after: 0
+  attacker FUSDC: 91328
+  deploy gas: 623277
+  attack gas: 313186
+  swap fee: 500
+  fusdc in: 91328
+  usdc out: 23399
+  swap gas: 167814
+  fee500 usdc out: 23399
+
+[PASS] test_probe_fluid_partial_redeem() (gas: 1748779)
+Logs:
+  exec FUSDC before: 91328
+  exec FUSDC after: 0
+  attacker FUSDC: 91328
+  deploy gas: 623277
+  attack gas: 313186
+  probe amount: 10000
+  probe ok: 0
+  probe amount: 30000
+  probe ok: 0
+  probe amount: 32500
+  probe ok: 0
+  probe amount: 32700
+  probe ok: 0
+  probe amount: 32734
+  probe ok: 0
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.03s (2.04s CPU time)
+
+Ran 1 test suite in 2.03s (2.03s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

@@ -1,0 +1,21 @@
+EX-17 UNVERIFIED ITEMS AND EXACT BLOCKERS
+- UNVERIFIED: live pending/private orderflow and matching/sequencer ordering. Soneium's
+  mempool is private to the sequencer; read-only RPC cannot observe pending txs or prove no
+  competing bot will land first. Blocker: no public mempool / no sequencer order feed.
+- UNVERIFIED: actual bridge execution (Relay Soneium->Ethereum and native Superbridge
+  deposit/withdraw) was not executed; fee/time outputs are live API/doc quotes (2026-12-22)
+  and address/code checks only. Blocker: read-only campaign rule (no funds/txs).
+- UNVERIFIED: Kyo/Sonex router acquisition/sale transactions were quoted via QuoterV2
+  view calls and direct pool swaps on fork, but the full wrap->router->execute->router->wrap
+  sequence was not run as a single fork transaction. Blocker: no WETH-funded fork test for
+  the router path; arithmetic uses the verified QuoterV2 outputs.
+- UNVERIFIED: native OP Stack canonical withdrawal prove/finalize gas and exact 7-day
+  timeline (docs say ~7 days); not simulated on an L1 fork. Blocker: no withdrawal tx.
+- UNVERIFIED: GasPriceOracle getL1Fee returned a constant 1,568,181,959 wei for empty/100B/
+  1000B payloads at pinned block; exact per-tx L1 data fee not reproduced from a user L2
+  receipt. Blocker: RPC/test payload behavior; magnitude < $0.001 and does not affect verdict.
+- UNVERIFIED: off-chain USD prices are DefiLlama snapshots (timestamps in defillama_prices.json),
+  not execution quotes. Minor for a $0.03 edge.
+- UNVERIFIED: Astar-side Neemo CampaignRouter path (dossier noted ActionPaused revert) and
+  other-chain Neemo deployments were not re-queried live in this package. Blocker: separate
+  chain RPC/bytecode review not executed; not needed for Soneium verdict.

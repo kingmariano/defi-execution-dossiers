@@ -1,0 +1,138 @@
+{
+  "ex_id": "EX-406",
+  "protocol": "Loreum",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26741652,
+  "state_checked_at": "2026-12-30T07:33:35Z",
+  "min_capital_usd": 82.86,
+  "flashloan_feasible": false,
+  "flashloan_provider": "impossible \u2014 no LORE DEX/lending venue; 8 tested lenders/routers (Aave V2/V3, Balancer V2, Morpho, Maker, Uni V2/V3 routers) hold 0 LORE and 24 DEX pair/pool reads are zero; atomic flashloan cannot source 1 LORE + 1 wei; non-atomic requires holder/OTC transfer",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -82.86,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "none",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "N/A \u2014 target chain is Ethereum mainnet (chain id 1), the treasury chain; no bridge needed and native ETH is the gas token; upfront ETH cost 0.05 ETH NFT mint + ~0.00282 ETH conservative gas (~0.00061 ETH at live priority).",
+  "bridge_route_chain_to_eth": "N/A \u2014 target is Ethereum mainnet. Profit asset LORE has no DEX pair (9 V2 + 12 V3 factory reads zero), Dexscreener pairs=null, GeckoTerminal 404, DefiLlama no price, no bridge listing; cannot be swapped/bridged; realizable USD $0 (OTC/CEX UNVERIFIED, not permissionless).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED (fallback MEV Blocker https://rpc.mevblocker.io); submit signed raw tx via forge script --broadcast --rpc-url $RPC_URL (or cast send --rpc-url REDACTED ...); never submit to public mempool.",
+  "siblings": [
+    {
+      "target": "Chamber proxy Treasury A (primary)",
+      "chain": "Ethereum",
+      "address": "0xe716690d6Ee06e83944B6eECE5ED7888c9dC692E",
+      "liquidity_or_cap": "1 LORE vault + 369,998.999999999999999995 LORE victim allowance; no DEX liquidity (realizable $0)",
+      "estimated_extractable": "369,999.999999999999999995 LORE token; $0 realizable USD",
+      "status": "live 1.3.0; fork-proven at 26741652",
+      "evidence": "evidence/raw_live_state.json; evidence/fork_test.log"
+    },
+    {
+      "target": "Old Factory/impl/libs",
+      "chain": "Ethereum",
+      "address": "0x4fd7836c7c3cb0ee140f50eeaecef1cbe19d8b55 / 0xAABc9b2DF2Ed11A3f94b011315Beba0ea7fB7D09",
+      "liquidity_or_cap": "0 Chambers, 0 LORE",
+      "estimated_extractable": "$0",
+      "status": "deprecated; no funds",
+      "evidence": "dossier lineage evidence"
+    },
+    {
+      "target": "Sepolia/Base Sepolia test Chambers",
+      "chain": "Sepolia/Base Sepolia",
+      "address": "testnet factories",
+      "liquidity_or_cap": "testnet only",
+      "estimated_extractable": "$0",
+      "status": "no mainnet value",
+      "evidence": "dossier lineage evidence"
+    },
+    {
+      "target": "TeamSafe / other LORE holders",
+      "chain": "Ethereum",
+      "address": "0x5d45A213B2B6259F0b3c116a8907B56AB5E22095",
+      "liquidity_or_cap": "7,000,000 LORE; no allowance to Chamber; no DEX",
+      "estimated_extractable": "$0 via this bug",
+      "status": "holder not victim; no new approvals in fresh logs",
+      "evidence": "evidence/raw_live_state.json; evidence/lender_and_log_checks.json"
+    }
+  ],
+  "blockers": [
+    "No permissionless acquisition of required LORE working capital: exact minimum 1,000,000,000,000,000,001 wei (1 LORE + 1 wei) to mint 1,000,000,000,000,000,001,000 shares > incumbent 1e21; 24 DEX pair/pool reads zero and 8/8 tested lenders/routers hold 0 LORE; only holder/OTC transfer can supply it.",
+    "No observable exit: LORE has no DEX pair (UniswapV2/Sushi/Shiba/UniswapV3 all zero), Dexscreener pairs=null, GeckoTerminal 404, DefiLlama no price, no bid/bridge listing; realizable value $0. Executing costs ~$82.86 (0.05 ETH mint + conservative gas; $79.39 at live priority) and returns illiquid LORE -> expected net now -$82.86, max realizable $0.",
+    "Not loopable: single Chamber, single victim max allowance spent to 0 after drain; fresh logs 26737028..26741652 show 0 new ChamberCreated events and 0 new approvals to Chamber; no time-accruing or repeatable permissionless action."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Chamber/ProxyAdmin upgraded to 1.4.0 or paused, CHAMBER_ID check strengthened, or implementation changed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight VERSION()==1.3.0, paused false, impl/admin EIP-1967 slots/code hashes, quorum 1, victim allowance/balance; abort on change"
+    },
+    {
+      "risk": "Market/exit: LORE has zero DEX/bid liquidity; OTC sale fails or token has no realizable value",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Mark realizable USD $0 and do not execute; require verified OTC buyer and legal review before spending any ETH"
+    },
+    {
+      "risk": "Execution: phase2 fails due seat not mature or top-seat displacement; partial phase1 leaves NFT/shares; gas spike",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Check getSeatedAt <= block.number and getTop(1)==tokenId before phase2; retry stored nonce; private RPC; loss bounded to 0.05 ETH mint + gas"
+    },
+    {
+      "risk": "MEV/front-run: copycat holding LORE races top seat or builder reorders phase2 upgrade/drain",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use Flashbots Protect/MEV Blocker; dynamic tokenId via tokenOfOwnerByIndex; atomic helper optional; LORE not permissionlessly available to copycats"
+    },
+    {
+      "risk": "Bridge: target is Ethereum treasury (no bridge); LORE cannot be bridged/sold",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No bridge used; do not attempt LORE bridge or count any DEX/oracle mark as cash"
+    },
+    {
+      "risk": "Regulatory/legal: OTC token transfer, securities/sanctions/allowlist questions",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; legal review before any OTC sale; no KYC/allowlist claims"
+    },
+    {
+      "risk": "Counterparty/admin: TeamSafe 2/7 can pause/upgrade or victim can revoke max allowance; LORE owner can mint/burn",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight live state and act immediately after verification; abort if allowance/vault/implementation changes"
+    },
+    {
+      "risk": "Token behavior: victim or vault balances change or approval revoked; nonstandard ERC20 behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight exact balances and allowance at send; standard ERC20 verified no fee-on-transfer observed; abort on mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex406LoreumTakeover.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex406Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/code_hash_comparison.json",
+    "evidence/control_1lore.txt",
+    "evidence/control_nondirector.txt",
+    "evidence/fork_test.log",
+    "evidence/fresh_result.txt",
+    "evidence/lender_and_log_checks.json",
+    "evidence/market_prices_and_pairs.json",
+    "evidence/raw_live_state.json",
+    "verdict.json"
+  ]
+}

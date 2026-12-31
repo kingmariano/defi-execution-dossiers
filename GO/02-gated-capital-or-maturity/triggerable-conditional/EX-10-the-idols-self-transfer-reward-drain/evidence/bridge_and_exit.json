@@ -1,0 +1,39 @@
+{
+  "target_chain": "Ethereum mainnet (chain id 1) = treasury chain",
+  "eth_to_chain": "none required \u2014 Ethereum mainnet is the treasury chain; gas token is native ETH. If starting from another chain, bridge ETH to Ethereum via Across/Stargate/canonical rollup bridge (~2-10s across, canonical L2->L1 ~7 days); sample Across Arbitrum->Ethereum 0.002 ETH fee 0.0000129 ETH (~0.65%, 6s, min 0.000338 ETH); Base->Ethereum 0.002 ETH fee 0.0000140 ETH (~0.70%, 6s)",
+  "chain_to_eth": "none required \u2014 proceeds are stETH on Ethereum mainnet",
+  "steth_to_eth_swap": {
+    "primary": "Curve stETH/ETH pool 0xDC24316b9AE028F1497c275EB9192a3Ea0f67022 (coins[0]=ETH, coins[1]=stETH); get_dy(1,0,0.2 stETH)=0.199764723916618677 ETH at block 26682250 (~0.12% slippage/fee); pool balances 11,660.19 ETH / 25,056.32 stETH",
+    "alternatives": "Uniswap V3 stETH/WETH 0.05%/0.3% pools or Lido withdrawal queue (finalization 1-5 days, validator exit queue); for 0.1468 stETH Curve is immediate and negligible slippage",
+    "one_cycle_output_usd": "~217.55 gross stETH value at $1481.57/stETH; drawdown if swapping 0.2 stETH via Curve ~0.12% ($0.26)"
+  },
+  "nft_liquidity": {
+    "marketplaces": {
+      "old": "0x0dD5A35fe4cd65FE7928c7b923902b43d6ea29E7",
+      "new": "0x4CE4f4c4891876fFc0670BD9a25FCc4597db3bBF"
+    },
+    "live_owner_matching_listings": 245,
+    "buyable_now": 0,
+    "chosen_listing": {
+      "tokenId": 521,
+      "marketplace": "old",
+      "price_eth": "0.18",
+      "seller": "0x05FC9D69A1c7076C7D6089D640B81134FD32204D",
+      "sellerBalance": 1,
+      "sellerPendingWei": "23684446366436392",
+      "approvedOld": true,
+      "expected_after_update_net_seller_pending": 0.0237,
+      "reason": "cheapest approved live listing with low seller pending that becomes buyable after update; leaves 3 main self-transfers + top-up claim"
+    },
+    "resale_floor_estimate": "post-buy cheapest approved listing 0.16 ETH (token 9138, seller pending high, not buyable until update) and next 0.18 ETH; 7.5% marketplace royalty on sale; conservative resale at 0.16 ETH -> 0.148 ETH proceeds, loss 0.032 ETH (~$47.58); worst-case illiquidity loss full 0.18 ETH (~$267.61)",
+    "listing_scan_evidence": "evidence/listings_scan.json"
+  },
+  "gas": {
+    "current_eth_gasprice_wei": "68357937",
+    "current_basefee_wei": "62000779 to 95283961",
+    "assumed_effective_gwei": "1.5 (conservative for priority + base)",
+    "helper_gas_used_measured_test": 1011720,
+    "gas_cost_usd": 2.256
+  },
+  "market_impact": "none on exploit; IdolMain stETH transfer; Curve 0.147 stETH swap <0.15% slippage"
+}

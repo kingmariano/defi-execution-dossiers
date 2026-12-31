@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-119",
+  "protocol": "JamFrens",
+  "chain": "polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.28,
+  "max_profit_usd": 0.39,
+  "min_capital_usd": 1.31,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit is dust: live fork-proven net +4.93223052 POL = $0.27878 at $0.05652/POL and 280 gwei (pre-gas +5.425 POL); max contract-balance-capped ceiling 6.98723052 POL = $0.39494, both far below the $5 GO floor",
+    "No loop: one-shot sequence is capped by v1 contract balance 7.48 POL; remainder ~1.77 POL cannot exceed contract balance and fees leak; loopable=false",
+    "Repatriation to ETH treasury uneconomic: Across Polygon->ETH minDeposit 0.000323022 WETH (~$0.500) exceeds entire net profit 0.00018021 WETH (~$0.279), and live relay fee 0.000478771 WETH (~$0.741) exceeds profit; standalone realizable to ETH treasury <= $0",
+    "Verdict would flip only if POL price rose above ~$1.01 (current sequence) / ~$0.72 (full balance ceiling), or v1 held substantially more funds, or a cheap bridge route below profit existed"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

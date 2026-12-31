@@ -1,0 +1,56 @@
+{
+ "ex_id": "EX-211",
+ "protocol": "BlazePhoenix",
+ "chain": "Base",
+ "pin_block": 74760000,
+ "eth_usd_chainlink": 1533.35,
+ "gas_price_wei": 6000000,
+ "gas_usd_per_gas": 9.2001e-09,
+ "gross_net_weth": {
+  "preexisting_router_WETH_wei": 76749516707846,
+  "input_WETH_wei": 1000000000000,
+  "net_WETH_wei": 75749516707846,
+  "net_WETH": 7.5749516707846e-05,
+  "gross_usd": 0.11615052144397565
+ },
+ "flashloan": {
+  "feasible": true,
+  "provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (aWETH 0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7)",
+  "amount_wei": 1000000000000,
+  "premium_bps": 5,
+  "premium_wei": 500000000,
+  "repayment_wei": 1000500000000,
+  "net_after_fee_wei": 75749016707846,
+  "net_after_fee_usd": 0.11614975476897565,
+  "fee_usd": 7.666750000000001e-07,
+  "fork_proof": "test_aave_flashloan_feasible_exact_repay PASS"
+ },
+ "gas": {
+  "swapExactIn_measured": 180269,
+  "wrap_approve_unwrap_est": 120000,
+  "total_gas_used_model": 300000,
+  "gas_usd": 0.00276003,
+  "l1_fee_usd": 3e-06,
+  "note": "300k gas total model: deposit~45k + approve~46k + swapExactIn 180,269 + unwrap~30k; $0.002760 at 6 gwei"
+ },
+ "base_net_usd": 0.11338749144397565,
+ "all_in_from_eth_treasury": {
+  "funding_quote": {
+   "in_wei": 100000000000000,
+   "out_wei": 86681876354497,
+   "in_usd": 0.153335,
+   "out_usd": 0.13291365510816797,
+   "loss_usd": 0.020378
+  },
+  "final_base_ETH_wei": 160631393062343,
+  "final_base_ETH": 0.000160631393062343,
+  "final_base_usd": 0.24630414655214364,
+  "repatriation_quote_0.00015_eth_loss_usd": 0.029216,
+  "final_eth_treasury_usd": 0.21708814655214365,
+  "net_vs_start_usd": 0.06375314655214365
+ },
+ "min_capital_usd": 0.024674,
+ "expected_profit_now_usd": 0.063753,
+ "max_profit_usd": 0.113387,
+ "verdict_reason": "Real bug live and fork-proven; gross $0.11615, Base net ~$0.1134 if already funded, all-in from ETH treasury ~$0.064; both <$5 GO floor by ~44x. NO-GO."
+}

@@ -1,0 +1,112 @@
+{
+  "ex_id": "EX-264",
+  "protocol": "LI.FI DEX Aggregator",
+  "chain": "Nibiru/multi-chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 53863438,
+  "state_checked_at": "2026-12-30T02:14:04Z",
+  "min_capital_usd": 0.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary \u2014 zero principal; no lender needed (Nibiru has no verified Aave V3/Balancer V2 deployment; 0 borrowed, 0 fee)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0538,
+  "max_profit_usd": 0.0538,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Nibiru via Stargate (LayerZero) canonical bridge (USDC/USDT/ETH supported per Nibiru docs); live quote/fee/min UNVERIFIED; any bridge minimum > $0.054 profit; fallback Oku/Squid/Swing also uneconomic. Exploit needs zero funding.",
+  "bridge_route_chain_to_eth": "Nibiru->Ethereum via Stargate reverse or Oku/Nibiru bridge router (NIBI/WNIBI); UNVERIFIED live fee/min; fixed cost exceeds $0.05 gross so realizable value is $0 (even at CoinGecko mark net $0.0538 < $5).",
+  "private_mempool": "Nibiru has no public Flashbots/MEV Blocker/bloXroute Protect RPC; no private mempool exists. Single atomic tx, zero capital, $0.05 dust; submit via Nibiru RPC only if ever executed.",
+  "siblings": [
+    "Nibiru LiFiDiamond 0x926c22Dc753E543Cf9CaB75CeEB46ecf865d006a: 100.000003 NIBI ($0.034839), net after zero gas $0.034839, NO-GO",
+    "0g Diamond 0x213A83c67E1Fc0334eF684571ABCB820708A6536: 929497718108 wei WETH, net $0.001396, NO-GO",
+    "Fuse Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE: 1399421549728 wei WETH, net $0.002146, NO-GO",
+    "Kaia Diamond 0x1255d17c1BC2f764d087536410879F2d0D8772fD: 6871232828295 wei WETH, net $0.010498, NO-GO",
+    "Optimism Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE: 3980000000 wei WETH, negative after gas, excluded",
+    "Plume/Rootstock/Telos Diamonds: WETH dust negative after gas, excluded",
+    "Sei Diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE: 678529107919 wei WETH, net $0.000826, NO-GO",
+    "Stable Diamond 0x026F252016A7C47CDEf1F05a3Fc9E20C92a49C37: 750000000000 wei WETH, net $0.001006, NO-GO",
+    "Vana Diamond 0x198FC70Dfe05E755C81e54bd67Bff3F729344B9b: 698430336414 wei WETH, net $0.001010, NO-GO",
+    "XDC Diamond 0x055d4612Ec74aD799C6cB4dF72C0Ab8dbDBCBAfa: 1384650891591 wei WETH, net $0.002091, NO-GO",
+    "Mainnet/Base/Monad/Polygon/BSC/Unichain/etc dust: 1-57 wei per token or negative after gas; total <$0.001"
+  ],
+  "blockers": [
+    "Verified all-in net at fresh pinned state is $0.0538 < $5 GO floor: Nibiru 100.000003 NIBI = $0.034839 at CoinGecko $0.00034839 plus 7 WETH dust chains net $0.018946 after gas.",
+    "No economical exit/repatriation for NIBI or the WETH dust: bridge minimum/fee exceeds total $0.054; realizable value is $0 if no local exit. Even at CoinGecko marks total net is $0.0538.",
+    "One-shot sweep of pre-existing balances, not loopable/time-accruing; every checked sibling Diamond holds <= $0.011 net. Verdict would flip only if >= $5 of new value arrives in a Diamond balance."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Diamond upgraded/paused or FeeForwarder selector removed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight code size 5,176, owner read, decoded whitelist selector 0x0e8ae67f; abort on change"
+    },
+    {
+      "risk": "Market: NIBI price falls or no exit liquidity (marked value not cash)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Value already <$0.04; no bridge/swap; verdict NO-GO regardless"
+    },
+    {
+      "risk": "Execution: RPC failure / wrong chain / base-fee spike",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Check chainId 6900 and code sizes; scripts abort; baseFee=0 at pin, 73k gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat copies public sweep",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic call; zero capital; ~$0.05 dust; use private RPC if provider offers it"
+    },
+    {
+      "risk": "Bridge: Stargate/LayerZero outage or minimum fee > profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No bridge needed for exploit; do not bridge below minimum; fallback CEX also uneconomic"
+    },
+    {
+      "risk": "Regulatory/legal: sweeping stranded protocol balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain sweep of contract own residual, not user allowance; local law review"
+    },
+    {
+      "risk": "Counterparty: LiFi Timelock rescues/reassigns balance",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Execute promptly if ever viable; balance unchanged 3+ days; no owner rescue call present in path"
+    },
+    {
+      "risk": "Token behavior: NIBI/WETH dust transfer/exit quirks",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Native sweep no token transfer; standard WETH; CI/fork verified drains"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/encode_tx.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/SweepERC20.s.sol",
+    "broadcast/src/SweepNibiru.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_nibiru.calldata.txt",
+    "broadcast/tx_nibiru.json",
+    "evidence/broadcast_dryrun_sim.log",
+    "evidence/economics.json",
+    "evidence/live_state.json",
+    "evidence/mainnet_dust_fresh.json",
+    "evidence/nibiru_fork_test.log",
+    "evidence/nibiru_raw_rpc.json",
+    "verdict.json"
+  ]
+}

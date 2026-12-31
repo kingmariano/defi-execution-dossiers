@@ -1,0 +1,28 @@
+{
+  "pinned_block": 26740774,
+  "required_asset": "OPEN (payout asset) / zero principal",
+  "required_principal_open": 0,
+  "hypotheses": {
+    "1_atomic_flashloan_required_asset": {
+      "feasible": false,
+      "reason": "No principal is required at all: requestUnstakeWithCommitment pays from Bank balance after manager-signature verification. Atomic flashloan of OPEN cannot bypass EIP-712 signing/recipient gate. Lenders: Aave V3 Ethereum data provider 0x41393e5e337606dc3821075Af65AeE84D7688CBD getReserveTokensAddresses(OPEN) returns (0,0,0) unlisted; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 OPEN balance = 0; Morpho Blue 0xBBBB... OPEN balance = 0; Uniswap V3 OPEN/WETH/USDC/USDT pools all liquidity=0 (dust balances only); no Uniswap V2/Sushi pair. No flashloan market exists."
+    },
+    "2_acquisition_only_flashloan": {
+      "feasible": false,
+      "reason": "Nothing to acquire: exploit pays tokens from Bank to the signed recipient. A flashloan cannot create or transfer a manager-signed EIP-712 permit or set msg.sender to the signed recipient."
+    },
+    "3_LP_receipt_PT_token_flashloan": {
+      "feasible": false,
+      "reason": "Staking positions are internal mappings (stakes/stakeCommitments), not ERC20 receipt tokens; no secondary market or loanable position token."
+    },
+    "4_flashloan_collateralized_loop": {
+      "feasible": false,
+      "reason": "No lending market accepts OPEN or staking positions; no principal/collateral needed."
+    },
+    "5_cross_chain_non_atomic": {
+      "feasible": false,
+      "reason": "Same Staking source on BSC main (0x701491.../0xaDB85... same addresses) has independent EIP-712 domain (chainId + verifyingContract), so ETH signatures do not replay on BSC; BSC historical permits still require BSC signed recipient key/manager permit. OpenLedger L2 Vault/Credit unaffected."
+    }
+  },
+  "final_determination": "impossible (recipient/manager signature gate, not asset-funding gate) and unnecessary (zero principal required); flashloan_feasible=false, flashloan_fee_usd=0"
+}

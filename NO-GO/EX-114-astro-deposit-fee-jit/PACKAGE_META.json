@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-114",
+  "protocol": "Astro",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 2.96,
+  "min_capital_usd": 490.98,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No trigger: vault/game logs 0 since dossier pin 144,923,656 through fresh pin 145,880,000; CrashGame round 4497 COMMITTED with 0 players since 1792680923 (63.24d). No external victim deposit exists or can be manufactured (self-deposit control loses -4.702003 USDG at A=490).",
+    "Sub-threshold economics under $500 budget: A=490/B=10k fork profit only +4.341182 USDG; max case A=498/B=1,000,000 gives +5.318380 gross but ~$2.35 bridge round-trip + ~$0.01 gas => net ~+$2.96, below $5 floor.",
+    "Dossier profits +$90.07 (A=10k,B=10k), +$172.40 (A=100k,B=10k), +$1,811.71 (A=1M,B=100k) require 20x-2000x the $500 budget and omit bridge fees; dossier USDG address is a 39-hex typo and vault.operator differs from AC operator.",
+    "Atomic Morpho 0-fee USDG flashloan (63.7M USDG idle, fork-proven) is feasible but cannot fund exploit because shares must be held across a later victim deposit transaction; owned capital required.",
+    "What would flip verdict: an actual large victim USDG deposit (or much larger capital budget >$500) plus explicit acceptance of bridge/MEV risk; even then current under-budget net <$5."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

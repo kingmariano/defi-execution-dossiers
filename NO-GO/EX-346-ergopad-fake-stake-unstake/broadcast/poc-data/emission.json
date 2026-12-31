@@ -1,0 +1,41 @@
+{
+ "boxId": "fe57dcbb79faff6d83e2093c5dabc0b555ae6a460a9cfdf27cec8f8efce57993",
+ "transactionId": "e276b39f9bd9c58ca477355c37134861966464e6b2409c690500ec81efbef453",
+ "blockId": "67fcfc1a14a92a7ed09d9cc94ae4aa924d3a31fda6ac4b345a01456a71d41a82",
+ "value": 1000000,
+ "index": 0,
+ "globalIndex": 12115981,
+ "creationHeight": 1472080,
+ "settlementHeight": 1472082,
+ "ergoTree": "102d04000e20d71693c49a84fbbecd4908c94813b46514b18b67a99952dc1e6e4791556de41304000e2005cde13424a7972fbcd0b43fccbb5e501b1f75302175178fc86d8f243f3f312504040404040604020400040204040402050004020400040004020402040404040400040004000402040004000e201028de73d018f0c9a374b71555c5b8f1390994f2f41633e7b9d68f77735782ee040004020100040604000500040204000400040204020400040204020404040404060100d802d601b2a4730000d602730195ed938cb2db6308720173020001730393c5b2a4730400c5a7d80ad603b2a5730500d604e4c672030411d605e4c672010411d606b27204730600d607b2a4730700d608b2e4c672070411730800d609db6308a7d60a9a8cb2db63087207730900029592b17209730a8cb27209730b0002730cd60bdb63087203d60cb2720b730d00d19683080193c27203c2a793b27204730e00b27205730f0093b27204731000b2720573110093b27204731200b27205731300937206958f7208720a7208720a938cb2720b731400018cb2720973150001938c720c017202938c720c0272069593c57201c5a7d80ad603b2a5731600d604db63087203d605db6308a7d6068cb2720573170002d607b5a4d9010763d801d609db630872079591b172097318ed938cb2720973190001731a93b2e4c672070411731b00b2e4c6a70411731c00731dd608e4c6a70411d609b27208731e00d60ab27208731f00d60bb072077320d9010b41639a8c720b019d9c8cb2db63088c720b02732100027209720ad60ce4c672030411d19683070193c27203c2a7938cb27204732200018cb272057323000195907206720b93b172047324d801d60db27204732500ed938c720d017202928c720d02997206720b93b2720c732600720a93b2720c732700b2720873280093b2720c73290099b27208732a007eb172070593b2720c732b007209d1732c",
+ "ergoTreeConstants": "0: 0\n1: Coll(-41,22,-109,-60,-102,-124,-5,-66,-51,73,8,-55,72,19,-76,101,20,-79,-117,103,-87,-103,82,-36,30,110,71,-111,85,109,-28,19)\n2: 0\n3: Coll(5,-51,-31,52,36,-89,-105,47,-68,-48,-76,63,-52,-69,94,80,27,31,117,48,33,117,23,-113,-56,109,-113,36,63,63,49,37)\n4: 2\n5: 2\n6: 3\n7: 1\n8: 0\n9: 1\n10: 2\n11: 1\n12: 0\n13: 1\n14: 0\n15: 0\n16: 1\n17: 1\n18: 2\n19: 2\n20: 0\n21: 0\n22: 0\n23: 1\n24: 0\n25: 0\n26: Coll(16,40,-34,115,-48,24,-16,-55,-93,116,-73,21,85,-59,-72,-15,57,9,-108,-14,-12,22,51,-25,-71,-42,-113,119,115,87,-126,-18)\n27: 0\n28: 1\n29: false\n30: 3\n31: 0\n32: 0\n33: 1\n34: 0\n35: 0\n36: 1\n37: 1\n38: 0\n39: 1\n40: 1\n41: 2\n42: 2\n43: 3\n44: false",
+ "ergoTreeScript": "{\n  val box1 = INPUTS(placeholder[Int](0))\n  val coll2 = placeholder[Coll[Byte]](1)\n  if ((box1.tokens(placeholder[Int](2))._1 == placeholder[Coll[Byte]](3)) && (INPUTS(placeholder[Int](4)).id == SELF.id)) {(\n    val box3 = OUTPUTS(placeholder[Int](5))\n    val coll4 = box3.R4[Coll[Long]].get\n    val coll5 = box1.R4[Coll[Long]].get\n    val l6 = coll4(placeholder[Int](6))\n    val box7 = INPUTS(placeholder[Int](7))\n    val l8 = box7.R4[Coll[Long]].get(placeholder[Int](8))\n    val coll9 = SELF.tokens\n    val l10 = box7.tokens(placeholder[Int](9))._2 + if (coll9.size >= placeholder[Int](10)) { coll9(placeholder[Int](11))._2 } else { placeholder[Long](12) }\n    val coll11 = box3.tokens\n    val tuple12 = coll11(placeholder[Int](13))\n    sigmaProp(\n      allOf(\n        Coll[Boolean](\n          box3.propositionBytes == SELF.propositionBytes, coll4(placeholder[Int](14)) == coll5(placeholder[Int](15)), coll4(placeholder[Int](16)) == coll5(\n            placeholder[Int](17)\n          ), coll4(placeholder[Int](18)) == coll5(placeholder[Int](19)), l6 == if (l8 < l10) { l8 } else { l10 }, coll11(placeholder[Int](20))._1 == coll9(\n            placeholder[Int](21)\n          )._1, tuple12._1 == coll2, tuple12._2 == l6\n        )\n      )\n    )\n  )} else { if (box1.id == SELF.id) {(\n      val box3 = OUTPUTS(placeholder[Int](22))\n      val coll4 = box3.tokens\n      val coll5 = SELF.tokens\n      val l6 = coll5(placeholder[Int](23))._2\n      val coll7 = INPUTS.filter({(box7: Box) =>\n          val coll9 = box7.tokens\n          if (coll9.size > placeholder[Int](24)) { (coll9(placeholder[Int](25))._1 == placeholder[Coll[Byte]](26)) && (box7.R4[Coll[Long]].get(placeholder[Int](27)) == SELF.R4[Coll[Long]].get(placeholder[Int](28))) } else { placeholder[Boolean](29) }\n        })\n      val coll8 = SELF.R4[Coll[Long]].get\n      val l9 = coll8(placeholder[Int](30))\n      val l10 = coll8(placeholder[Int](31))\n      val l11 = coll7.fold(placeholder[Long](32), {(tuple11: (Long, Box)) => tuple11._1 + tuple11._2.tokens(placeholder[Int](33))._2 * l9 / l10 })\n      val coll12 = box3.R4[Coll[Long]].get\n      sigmaProp(allOf(Coll[Boolean](box3.propositionBytes == SELF.propositionBytes, coll4(placeholder[Int](34))._1 == coll5(placeholder[Int](35))._1, if (l6 <= l11) { coll4.size == placeholder[Int](36) } else {(\n              val tuple13 = coll4(placeholder[Int](37))\n              (tuple13._1 == coll2) && (tuple13._2 >= l6 - l11)\n            )}, coll12(placeholder[Int](38)) == l10, coll12(placeholder[Int](39)) == coll8(placeholder[Int](40)), coll12(placeholder[Int](41)) == coll8(placeholder[Int](42)) - coll7.size.toLong, coll12(placeholder[Int](43)) == l9)))\n    )} else { sigmaProp(placeholder[Boolean](44)) } }\n}",
+ "address": "xhRNa2Wo7xXeoEKbLcsW4gV1ggBwrCeXVkkjwMwYk4CVjHo95CLDHmomXirb8SVVtovXNPuqcs6hNMXdPPtT6nigbAqei9djAnpDKsAvhk5M4wwiKPf8d5sZFCMMGtthBzUruKumUW8WTLXtPupD5jBPELekR6yY4zHV4y21xtn7jjeqcb9M39RLRuFWFq2fGWbu5PQhFhUPCB5cbxBKWWxtNv8BQTeYj8bLw5vAH1WmRJ7Ln7SfD9RVePyvKdWGSkTFfVtg8dWuVzEjiXhUHVoeDcdPhGftMxWVPRZKRuMEmYbeaxLyccujuSZPPWSbnA2Uz6EketQgHxfnYhcLNnwNPaMETLKtvwZygfk1PuU9LZPbxNXNFgHuujfXGfQbgNwgd1hcC8utB6uZZRbxXAHmgMaWuoeSsni99idRHQFHTkmTKXx4TAx1kGKft1BjV6vcz1jGBJQyFBbQCTYBNcm9Yq2NbXmk5Vr7gHYbKbig7eMRT4oYxZdb9rwupphRGK4b2tYis9dXMT8m5EfFzxvAY9Thjbg8tZtWX7F5eaNzMKmZACZZqW3U7qS6aF8Jgiu2gdK12QKKBTdBfxaC6hBVtsxtQXYYjKzCmq1JuGP1brycwCfUmTUFkrfNDWBnrrmF2vrzZqL6WtUaSHzXzC4P4h346xnSvrtTTx7JGbrRCxhsaqTgxeCBMXgKgPGud2kNvgyKbjKnPvfhSCYnwhSdZYj8R1rr4TH5XjB3Wv8Z4jQjCkhAFGWJqVASZ3QXrFGFJzQrGLL1XX6cZsAP8cRHxqa7tJfKJzwcub7RjELPa2nnhhz5zj5F9MU1stJY4SBiX3oZJ6HdP9kNFGMR86Q6Z5qyfSRjwDNjVyvkKNoJ6Yk9nm367gznSVWkS9SG3kCUonbLgRt1Moq7o9CN5KrnyRgLrEAQU83SGY7Bc6FcLCZqQn8VqxP4e8R3vhf24nrzXVopydiYai",
+ "assets": [
+  {
+   "tokenId": "0549ea3374a36b7a22a803766af732e61798463c3332c5f6d86c8ab9195eed59",
+   "index": 0,
+   "amount": 1,
+   "name": "ergopad Emission",
+   "decimals": 0,
+   "type": "EIP-004"
+  },
+  {
+   "tokenId": "d71693c49a84fbbecd4908c94813b46514b18b67a99952dc1e6e4791556de413",
+   "index": 1,
+   "amount": 1076,
+   "name": "ergopad",
+   "decimals": 2,
+   "type": "EIP-004"
+  }
+ ],
+ "additionalRegisters": {
+  "R4": {
+   "serializedValue": "11049a8f919ec3018c1100c0d4f81b",
+   "sigmaType": "Coll[SLong]",
+   "renderedValue": "[26204054477,1094,0,29300000]"
+  }
+ },
+ "spentTransactionId": null,
+ "mainChain": true
+}

@@ -1,0 +1,46 @@
+{
+ "required_principal": "0 wei \u2014 the 0x51d3 path spends the portal's own 69,858,300,865,675 wei ETH; caller sends msg.value=0 and only pays Ink gas",
+ "required_ETH_for_gas": {
+  "gas_units": "111978",
+  "gas_price_wei": "2109244",
+  "gas_eth": "0.0000002361757",
+  "gas_usd": "0.000362"
+ },
+ "hypotheses": [
+  {
+   "id": 1,
+   "hypothesis": "Atomic flashloan of required asset",
+   "result": "NOT APPLICABLE/UNNECESSARY",
+   "detail": "Required asset amount = 0 (portal supplies its own ETH). Caller needs only ~$0.00036 of Ink native ETH gas. No Ink Aave/Balancer lender was verified; even if exists, fee on 0 principal is irrelevant and flash overhead > gas."
+  },
+  {
+   "id": 2,
+   "hypothesis": "Acquisition-only flashloan",
+   "result": "NOT APPLICABLE",
+   "detail": "No token/position acquisition; direct call to portal.sendSwapRequest(address(0),0,'',data)."
+  },
+  {
+   "id": 3,
+   "hypothesis": "LP/receipt/PT token flashloan",
+   "result": "NOT APPLICABLE",
+   "detail": "No LP, receipt, or principal token involved."
+  },
+  {
+   "id": 4,
+   "hypothesis": "Flashloan + collateralized loop",
+   "result": "NOT APPLICABLE",
+   "detail": "No loop; single call moves portal balance to an Across deposit claim; no collateral."
+  },
+  {
+   "id": 5,
+   "hypothesis": "Cross-chain / non-atomic variant",
+   "result": "ATOMIC single call on Ink; cross-chain only for claim realization",
+   "detail": "0x51d3 sendSwapRequest executes atomically. Claim is on Base and Across API rejects 69,858,300,865,675 wei as AMOUNT_TOO_LOW; no flashloan helps."
+  },
+  {
+   "id": 6,
+   "hypothesis": "Final determination",
+   "result": "unnecessary \u2014 zero principal; Ink gas ~$0.000362 is dust. flashloan_feasible=false, fee_usd=0."
+  }
+ ]
+}

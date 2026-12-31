@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-17",
+  "protocol": "Neemo Finance",
+  "chain": "Soneium",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 32382099,
+  "state_checked_at": "2026-12-22T00:22:29Z",
+  "min_capital_usd": 5.96,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.123,
+  "max_profit_usd": -0.017,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Native OP Stack Superbridge: Ethereum L1StandardBridge 0xeb9bf100225c214Efc3E7C651ebbaDcF85177607 -> Soneium L2StandardBridge 0x4200000000000000000000000000000000000010 (no fee, ~$0.01 L1 gas, few min); fallback Relay depository 0x4cD00E387622C35bDDB9b4c962C136462338BC31 (0.005 ETH -> 0.00498367 ETH, ~$0.024 fee, seconds). Soneium gas token is ETH. Acquire ASTR on Soneium via Kyo V3 fee-3000 pool 0x38c5ecB00b719E52beF611ed48Bb2507b2C26344 / QuoterV2 0x60eb4B04932797374a291380349008dc8cc40426 (0.004 WETH -> 1,735.985 ASTR).",
+  "bridge_route_chain_to_eth": "Swap ASTR->WETH on Kyo V3 fee-3000 pool 0x38c5ecB00b719E52beF611ed48Bb2507b2C26344, then Relay depository 0x4cD00E387622C35bDDB9b4c962C136462338BC31 Soneium->Ethereum (0.003955781 ETH -> 0.003931733 ETH, $0.0357 fee, seconds); fallback canonical OP withdrawal via OptimismPortal 0x88e529a6ccd302c948689cd5156c83d4614fae92 (~7-day challenge + L1 prove/finalize gas, uneconomic for dust); Relay minimum ~$0.0267 > $0.029 gross.",
+  "private_mempool": "Soneium private sequencer-only mempool (no public mempool; no Flashbots Protect/MEV Blocker builder market for Soneium); submit directly to Soneium sequencer RPC https://rpc.soneium.org with adequate priority fee (Soneium orders txs by priority fee); atomic MIN_PROFIT/LOSS guard; copycats can front-run via sequencer priority.",
+  "siblings": [
+    "Sonex V3 ASTR/nsASTR fee-500 pool 0xA220915d382D249FCD60E340cCD26958B17345cA: live price 0.8595 ASTR/nsASTR; max 8.646 ASTR gross = $0.02924 at 1,725 ASTR input; primary route; fork-proven.",
+    "Velodrome Slipstream ASTR/nsASTR fee-100 pool 0xD756D54Ec07eb0dfd136c0D5749Cd22b67310066: price 0.8456; max 0.2128 ASTR = $0.00072 at 15 ASTR; live fork-proven dust.",
+    "Sonus V2 ASTR/nsASTR pair 0xd818B4DE18E7d657e24E7398631fE4Bc60F7810E (swapFee=30): price 0.8233; max 1.234 ASTR = $0.00417 at 50 ASTR; live fork-proven dust.",
+    "Sonex V3 fee-10000 pool 0xA64306cB7924936368a4fBA265e880625D3614a5: 1% fee; 1,000 ASTR quote refunds ~974 ASTR (negative); fee-100 pool 0x62f7...bfFc has zero liquidity; fee-3000 pool 0xba31...bB25 dust.",
+    "Sonefi V2 ASTR/nsASTR 0x5261ae3FC3Cc53f6Df36f37B11cf80b07FE2A366: price 0.8639, 0.3% fee test reverts/loss; <=$0.0001 gross.",
+    "NeemoRefundManagerNrETH 0xcd032d5aAE626D97f6e6556e3f8F07B289FAC7Bd (rate 0.69465585203 ETH/nrETH) + Sonex nrETH/WETH 0x6d8b2fc2111C65514eDC3EF7becC05849AF6f61E: spot 0.6942, WETH side 0.1859 WETH; live 0.001 WETH -> 0.001438677 nrETH refunds <0.001 WETH (no positive route).",
+    "Old refund managers 0x6114E59151254bbf307c9ba4374D6D246542C786 and 0xa6c52aD39D9B2A057b7C7B037354a527aa9708Bd: refund inactive, zero balances.",
+    "Astar CampaignRouter path: blocked PAUSE ActionPaused per dossier, not re-queried live (UNVERIFIED)."
+  ],
+  "blockers": [
+    "Gross optimized extraction at live block 32382099 is 8.646092658897601995 ASTR = $0.02924 (1,725 ASTR input, Sonex fee-500 pool), far below the $5 NO-GO threshold; dossier's 10.9268 ASTR/$0.0372 at old block 32350475 is stale and pool spot moved 0.8585 -> 0.8595.",
+    "Fresh all-in ETH-treasury net = -$0.123 (0.004 WETH $5.931 -> 1,735.985 ASTR -> final 1,744.632 ASTR -> 0.003955781 WETH $5.866 -> Relay output 0.003931733 ETH $5.838, minus $0.01996 L2 gas and ~$0.010 L1 deposit gas); even with ASTR already held and only profit repatriated net = -$0.017 (Relay minimum $0.0267 > $0.029 gross).",
+    "One-shot / non-loopable: second immediate 1,725/2,000 ASTR round reverts LOSS because swap moves pool to/through fixed refundRate 0.8686257; 0 repeatable loops.",
+    "Dossier net ignored acquisition/repatriation and swap round-trip friction (~$0.095 on $5.93); no positive all-in ETH-treasury path exists at live state."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: refund manager paused/rate changed/upgraded or hidden guard",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight reads active/rate/owner; atomic helper; MIN_PROFIT guard; abort on any change"
+    },
+    {
+      "risk": "Smart contract: pool swap revert/rounding/slippage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-tested at pin; atomic execute; ASTR_IN<=3000; minProfit=8 ASTR"
+    },
+    {
+      "risk": "Market: pool gap disappears or price moves before landing",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Submit immediately/atomically with minProfit; abort if quote<=0"
+    },
+    {
+      "risk": "Execution: gas spike or tx revert erases $0.029 edge",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live gas preflight; EIP-1559 cap; built-in LOSS/MIN_PROFIT revert"
+    },
+    {
+      "risk": "MEV: copycat/priority ordering on sequencer-only mempool",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Direct sequencer RPC with priority fee; atomic tx; no builder privacy exists"
+    },
+    {
+      "risk": "Bridge: Relay minimum fee/native 7-day withdrawal/contract risk",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Native deposit; avoid repatriating dust; accumulate before bridging"
+    },
+    {
+      "risk": "Regulatory/legal: token classification/KYC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless DEX/contracts; no CEX/KYC needed; counsel if material"
+    },
+    {
+      "risk": "Counterparty: Neemo admin/Sonex owner upgrade or pause",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Pinned code hashes; owner preflight; atomic execution; residual admin trust"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata/execute_default.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/NeemoArb.s.sol",
+    "broadcast/src/NeemoArbExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/NeemoRefundManagerNrETH.source.sol",
+    "evidence/NeemoRefundManagerNsASTR.source.sol",
+    "evidence/bridge_docs.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.txt",
+    "evidence/defillama_prices.json",
+    "evidence/dexscreener_astr.json",
+    "evidence/dexscreener_nreth.json",
+    "evidence/dexscreener_nsastr.json",
+    "evidence/fork_tests/ArbExecutor.sol",
+    "evidence/fork_tests/NeemoLive.t.sol",
+    "evidence/fork_tests/NeemoLive2.t.sol",
+    "evidence/fork_tests/NeemoLive3.t.sol",
+    "evidence/fork_tests/V2Executor.sol",
+    "evidence/live_fork_test.log",
+    "evidence/live_fork_test2.log",
+    "evidence/live_fork_test3.log",
+    "evidence/negative_controls.txt",
+    "evidence/pinned_block_32382099.json",
+    "evidence/prior_NeemoArbProof.t.sol",
+    "evidence/relay_quote_eth_to_soneium_0.005.json",
+    "evidence/relay_quote_soneium_to_eth.json",
+    "evidence/relay_quote_soneium_to_eth_0.00002.json",
+    "evidence/relay_quote_soneium_to_eth_0.003956.json",
+    "evidence/rpc_reads.txt",
+    "evidence/siblings.txt",
+    "evidence/unverified.txt",
+    "verdict.json"
+  ]
+}

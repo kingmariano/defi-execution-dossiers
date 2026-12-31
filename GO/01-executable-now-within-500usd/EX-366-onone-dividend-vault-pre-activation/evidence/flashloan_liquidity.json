@@ -1,0 +1,63 @@
+{
+  "final_determination": "unnecessary",
+  "required_asset": "native ETH on Base (WETH unwrap if flashloaned)",
+  "required_amount_wei": 4900000000000,
+  "reason": "Working capital is dust: seed 0.0000049 ETH + ~0.0000153 ETH Base gas/L1 = ~$0.03 local; well under $500 budget. Exploit is atomic in one constructor tx; flashloan would add callback gas (~$0.002) and repayment complexity for no capital benefit.",
+  "hypotheses": [
+    {
+      "hypothesis": "atomic flashloan of required asset via Aave V3",
+      "provider": "Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 on Base",
+      "asset": "WETH 0x4200000000000000000000000000000000000006; aToken 0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7",
+      "live_liquidity": "aWETH WETH balance 20,981.623604708681744169 WETH at pin 77072284",
+      "fee_bps": 5,
+      "amount_wei": 4900000000000,
+      "fee_wei": 2450000000,
+      "repay_wei": 4902450000000,
+      "repayment_path": "withdraw WETH->ETH, execute exploit, wrap payout to WETH, approve Pool and repay",
+      "feasible": true,
+      "net_after_fee_wei": 5082322588575340,
+      "net_after_fee_usd": 7.8366,
+      "assessment": "technically feasible but unnecessary; adds receiver callback gas and wrap/unwrap"
+    },
+    {
+      "hypothesis": "atomic flashloan via Balancer V2 Vault",
+      "provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 on Base",
+      "asset": "WETH",
+      "live_liquidity": "20.977164630998647636 WETH at pin 77072284",
+      "fee_bps": 0,
+      "amount_wei": 4900000000000,
+      "fee_wei": 0,
+      "repay_wei": 4900000000000,
+      "feasible": true,
+      "assessment": "feasible at zero fee; still requires callback and wrap/unwrap, unnecessary vs dust own capital"
+    },
+    {
+      "hypothesis": "atomic flashloan via Uniswap V3 WETH/USDC pool",
+      "provider": "Uniswap V3 pool 0xd0b53D9277642d899DF5C87A3966A349A798F224 (fee=500)",
+      "asset": "WETH",
+      "live_liquidity": "2,473.419235427334125187 WETH balance at pin 77072284",
+      "fee_bps": 5,
+      "amount_wei": 4900000000000,
+      "fee_wei": 2450000000,
+      "repay_wei": 4902450000000,
+      "feasible": true,
+      "assessment": "feasible via flash(); unnecessary and callback gas > fee saving"
+    },
+    {
+      "hypothesis": "acquisition-only flashloan",
+      "assessment": "Not applicable/needed: only asset acquired is 0.0000049 ETH of SPIKE via router.buy, recovered by selling retained SPIKE in the same tx; own dust capital is sufficient."
+    },
+    {
+      "hypothesis": "LP/receipt/PT token flashloan",
+      "assessment": "Not applicable: exploit does not require an LP/receipt/PT token; the attack is vault accounting abuse plus a small native-ETH buy."
+    },
+    {
+      "hypothesis": "flashloan + collateralized loop",
+      "assessment": "Not applicable: no collateral/borrow loop; native ETH profit, no locked position."
+    },
+    {
+      "hypothesis": "cross-chain / non-atomic variant",
+      "assessment": "Not needed: entire exploit is one atomic Base transaction (constructor). Cross-chain only for funding ETH to Base and repatriating profit."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-194",
+  "protocol": "Crack And Stack",
+  "chain": "Taiko",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.4407,
+  "max_profit_usd": 0.4407,
+  "min_capital_usd": 0.0291,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive role gate: RewardsCrackAndStack is onlyAllowed; live allowlist re-derived from deployer's full txlist = 55 bulkAllowAndDisallowAccount txs (all allow=true), 108,230 entries, 100,230 unique EOAs; full eth_getCode scan at block 15748594 shows all 100,230 code=0x (0 errors); owner-only allowAndDisallowAccount reverts for unprivileged attacker; 11 sampled allowed=true nonce 34-184. We control no allowlisted key and no allowlisted contract exists to route through; cannot manufacture membership (dossier undercounted 15 txs/20,230 by 4.95x).",
+    "Decisive profit ceiling below $5: absolute maximum gross value is 10 TAIKO * $0.04555063 = $0.4555063 + 650,157,696,790 wei ETH * $1536.23515743 = $0.0009988 => $0.4565051 gross; Taiko gas 189,318 * 10,000,000 wei = 0.00000189318 ETH ($0.0029084) => net $0.4535967; DEX exit into Ritsu WETH/TAIKO pool yields 0.000288084 WETH ($0.4425647) + dust = $0.443564 gross / $0.440655 after gas — below $5 before any costs; no loop (balances drained to 0).",
+    "Cross-chain funding/repatriation economics: L1->Taiko funding gas ~$0.0232 + L2->L1 claim ~$0.07-$0.15 (700k-990k L1 gas) or CEX minimums exceed $0.4565 gross (~$0.32 net if bridged); minimum all-in capital $0.0291 from ETH treasury (or $0.0029 if Taiko gas pre-held) fits $500 but return is sub-$5. Owner EOA can withdraw/change allowlist first."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

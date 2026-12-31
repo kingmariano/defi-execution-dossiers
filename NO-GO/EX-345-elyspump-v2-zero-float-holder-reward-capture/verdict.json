@@ -1,0 +1,137 @@
+{
+ "ex_id": "EX-345",
+ "protocol": "ElysPump V2",
+ "chain": "Elysium",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 33376030,
+ "state_checked_at": "2026-12-30T05:42:31Z",
+ "min_capital_usd": 1.0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary \u2014 required capital is ~$0.175 on-chain (0.002655 HYPE gas + 0.000000367 HYPE buy spend), far below $500; no Aave/Balancer/Morpho/Euler/Uniswap V3 flash lender verified on Elysium chain 99901; v4 PoolManager unlock requires own native HYPE settlement",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.114,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum -> HyperEVM (chain 999) via Relay/Symbiosis (~0.46% fee, ~2s; fallbacks LiFi/deBridge/Symbiosis/Hyperliquid) -> HyperEVM official Inbox 0xce59f8b65ad41c9dae4c07a0571a39824bd92cff depositEth() payable (~1-3 min, retryable valid 7d; verified code 2242B on HyperEVM 999) -> Elysium 99901; HYPE native gas on both; practical funding minimum ~$0.5-2",
+ "bridge_route_chain_to_eth": "Elysium -> Synthra ElysiumExitGateway 0x84169F9aDF4F5F0e483BfC350498a85b1d7eC638 (verified code 7067B) instant exit: 2% fee, MINIMUM 0.01 HYPE, max 3 HYPE/exit, 10 HYPE/24h, ~1 min, 1-of-1 ISM unaudited; regular 0.3% Orbit withdrawal challenge 483,840 HyperEVM blocks ~5.6d; then HyperEVM->Ethereum via Relay/Symbiosis or Hyperliquid HYPE->USDC ($1 flat). Our net 0.001734 HYPE is below the 0.01 HYPE minimum and fixed bridge/gas cost, so realizable value is $0",
+ "private_mempool": "Elysium single sequencer, no public mempool and no Flashbots/MEV Blocker/builder relay; priority-fee ordering within block; submit the single atomic deploy+attack tx directly to sequencer RPC with priority tip; copycat cannot see pending but can be reordered ahead by sequencer/competitor",
+ "siblings": [
+  {
+   "target": "ElysPump V2 12-token zero-float batch",
+   "chain": "Elysium",
+   "address": "0xe11CaFA5901B0aaB51eB78251488400f9e4320Cc",
+   "tvl_liquidity": "326 V2 launches; 12 targets pending 0.004389 HYPE; 237 zero-eligible native tokens total pending 0.0045004 HYPE + 0.0004172 undistributed",
+   "estimated_extractable": "$0.114 on-chain after deploy gas at pin; $0 realizable after exit min/bridge",
+   "status": "LIVE, fork-verified at block 33376030",
+   "evidence": "evidence/fork_test_deploy_and_batch.log, evidence/economics.json"
+  },
+  {
+   "target": "ElysPump V3 hook/tokens",
+   "chain": "Elysium",
+   "address": "0xbacf71bf02b8cfe171853c5ec4a060ba2ac1e0cc",
+   "tvl_liquidity": "1,088 launches; total pending 36,858,206,360,075 wei = 0.00003686 HYPE; low-eligible 17,333,748,351,648 wei; zero undistributed",
+   "estimated_extractable": "$0 (below gas)",
+   "status": "LIVE; full 1,088-token scan at pin",
+   "evidence": "evidence/v3_scan_summary.json"
+  },
+  {
+   "target": "V2 KNTQ-quote tokens (4)",
+   "chain": "Elysium",
+   "address": "0xfe7cf2348cdd998f32346cb5fd2f8c28326184da etc.",
+   "tvl_liquidity": "zero-eligible Hypercat has 0 pending; others have eligibleSupply 1.48e25 / 2.84e23",
+   "estimated_extractable": "$0",
+   "status": "no capturable pending",
+   "evidence": "evidence/v2_scan_summary.json"
+  },
+  {
+   "target": "Boxa V1/V2/V4 hooks (same chain, different protocol)",
+   "chain": "Elysium",
+   "address": "0xBCc1..., 0xB3E2..., 0xD2F8... etc. (EX-48/EX-355)",
+   "tvl_liquidity": "separate Boxa protocols",
+   "estimated_extractable": "$0 here; covered separately by EX-48/EX-355",
+   "status": "no overlap/duplicate with EX-345",
+   "evidence": "pocs/INDEX.csv, EX-48/EX-355 reports"
+  }
+ ],
+ "blockers": [
+  "On-chain net after mandatory deployment gas is 0.001734193 HYPE = $0.114 at live HYPE $65.75 (fork-measured 5,309,418 total deploy-tx gas at pinned 500,050,000 wei; claimed 4,389,535,047,855,818 minus buy 367,254,051,628 minus gas 2,654,974,470,900,000), >40x below the $5 GO threshold; at base fee >=1 gwei net is negative (-$0.060).",
+  "Realizable value after mandatory exit is $0: net 0.001734 HYPE is 5.8x below Synthra ElysiumExitGateway instant-exit minimum 0.01 HYPE (2% fee) and below fixed HyperEVM->Ethereum bridge/gas (~$0.3-0.6); regular Orbit withdrawal has ~5.6-day challenge and still costs more than proceeds.",
+  "No time-accruing/repeatable stream: 35.8h after dossier pin all 326 token states and launchCount=326 are byte-identical (no new launches/fees); all zero-eligible native pending totals only 0.0045004 HYPE + 0.0004172 undistributed = $0.323 gross < $5; 13th-best token has 0.000083 HYPE pending < ~0.00019 HYPE per-token gas.",
+  "Self-trading cannot manufacture rewards: currentBuyFeeBps=200 (2%) plus sell fee, split into platform/receiver/holder/buyback buckets; buybackPending (e.g. 138,320,000,000,000 wei on Miko) is not captured by this path, so self-trading loses more than it captures; V3 dust and KNTQ are negligible.",
+  "Dossier overstated net by omitting Attacker/Runner deployment gas and mandatory exit minimum/bridge costs and using HYPE $68.965 (net $0.1582 claimed vs $0.114 live on-chain and $0 realizable)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: hook/token upgrade/pause or fee-receiver change; flush/claim accounting changed",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verify codehashes, eligibleSupply<1e18 and pending floors before broadcast; atomic revert loses only gas"
+  },
+  {
+   "risk": "Market/exit: HYPE price falls, base fee rises >=1 gwei makes net negative, no economic exit (0.01 HYPE min)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Already NO-GO; cap gas price, keep funding ~$1 max, do not attempt exit at this size"
+  },
+  {
+   "risk": "Execution: RPC/sequencer failure, nonce/ordering, wrong chain/recipient",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "run.sh chain-id 99901 check, codehash/pending preflight, single atomic tx, RECIPIENT nonzero; dry-run first"
+  },
+  {
+   "risk": "MEV/front-running: sequencer or copycat orders same 12-token tx ahead",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Single atomic deployment+attack; direct sequencer RPC with priority tip; no public mempool"
+  },
+  {
+   "risk": "Bridge: HyperEVM->Elysium retryable delay/failure, address alias, Synthra unaudited 1-of-1 ISM/caps",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Use EOA, verify Inbox/gateway code, fallbacks Relay/Symbiosis/Hyperliquid; exit not relied on"
+  },
+  {
+   "risk": "Regulatory/legal: dust sweep of launch-token fee dust; no KYC/securities at this size",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Keep size dust, no marketing/transfer of claimant rights, standard on-chain interaction"
+  },
+  {
+   "risk": "Counterparty/admin: hook owner 0x892E...68d5 can set fee receiver/pause/upgrade; no recourse",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight and atomic tx; value is dust"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Attack.s.sol",
+  "broadcast/src/ElyspumpExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/targets.json",
+  "broadcast/test/Fork.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/code_and_launch.json",
+  "evidence/economics.json",
+  "evidence/fee_params_pin.json",
+  "evidence/fork_test_deploy_and_batch.log",
+  "evidence/hyperevm_inbox_and_route.json",
+  "evidence/pin_header_33376030.json",
+  "evidence/prices_live.json",
+  "evidence/v2_all_token_state_pin_33376030.json",
+  "evidence/v2_scan_summary.json",
+  "evidence/v3_scan_summary.json",
+  "verdict.json"
+ ]
+}

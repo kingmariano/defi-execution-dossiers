@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-304",
+  "protocol": "CatsApes",
+  "chain": "Kava (chain id 2222)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.41,
+  "max_profit_usd": 2.23,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 31,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive economic error: pool2 token 0xfA9343C3897324496A05fC75abeD6bAC29f8A40f is Multichain-bridged USDC (owner 0x639A647fbe20b6c8ac19E48E2de44ea792c62c5C, same owner/code as MultiDAI/MultiUSDT; Multichain ceased operations 2023) trading at ~$0.0185/unit, not $1.",
+    "Profit < $5 decisively: full drain 95.183183 MultiUSDC = $1.77 gross at max verified exit price $0.018594 (LINE pool); flash-path net upper bound after 0.3% flash fee + optimal MultiDAI/MultiUSDC arb = $1.4113 before bridge (concrete WKAVA route $1.33); even free-principal upper bound $2.2268 < $5; shortfall >= $2.77.",
+    "Kava Lend hard params set erc20/multichain/usdc borrow cap 0 and loan_to_value 0 (same for multiUSDT); no $1 collateral/borrow exit; Kava Swap pools omit USDC; all other pools tiny/illiquid.",
+    "31-day seed maturity: seed deposit sets nextHarvestUntil=t0+2,678,400; from pin ts 1798597600 maturity is 2027-01-30T02:26:40Z; harvest itself is atomic at maturity (no 2h capital lock); flash swap feasible and fork-proven.",
+    "Exact Kava ETH bridge quote UNVERIFIED (no keyless endpoint); bridge fixed fee only reduces the already <$2.23 gross; verdict does not depend on quote.",
+    "What would flip the verdict: MultiUSDC regaining a funded redemption/exit >= ~$0.06/unit (~$5.71 gross on 95.183 units) or new principal deposits raising balance with exit >$0.0525/unit after costs."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

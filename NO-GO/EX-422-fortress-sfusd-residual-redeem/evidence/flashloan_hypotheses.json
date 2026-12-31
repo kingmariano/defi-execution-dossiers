@@ -1,0 +1,46 @@
+{
+ "asset_required": "FUSD 0.101295295295295296 (18 dp) to mint/burn sFUSD and record max 101,194 raw USDC.e claim; or AVAX 0.000001040093555581 (1,040,093,555,581 wei) to buy that FUSD on TraderJoe WAVAX->MIM->FUSD. Claim (USDC.e) is only received after 2,592,000 s (30 days).",
+ "hypotheses": [
+  {
+   "id": 1,
+   "name": "Atomic flashloan of required asset (FUSD or AVAX/WAVAX)",
+   "tested": true,
+   "result": "feasible lenders exist but atomic flashloan cannot repay from claim because claim is delayed 30 days; acquisition-only amount is dust so unnecessary",
+   "providers_live_at_pin_104491104": {
+    "AaveV3Pool_0x794a61358D6845594F94dc1DB02A252b5b4814aD": "code 2,400 B; FLASHLOAN_PREMIUM_TOTAL = 5 bps (0.05%); aWAVAX 0x6d80113e533a2c0fe82eabd35f1875dcea89ea97 holds 10,154,324.177796356857778253 WAVAX (~$58.06M at $5.718); USDC.e not listed (getReserveData all zero, aToken=0x0); FUSD not listed/not a reserve; flashLoanSimple/flashLoan interface standard Aave V3",
+    "BalancerV2Vault_0xBA12222222228d8Ba445958a75a0704d566BF2C8": "code 24,512 B; protocolFeesCollector 0xce88686553686da562ce7cea497ce749da109f9f getFlashLoanFeePercentage = 0 (0 bps); WAVAX balance 1,548.522390693481029835 WAVAX (~$8,855); USDC.e balance 99,113 raw ($0.0991); FUSD balance 0; sFUSD balance 0; flashLoan(receiver,tokens,amounts,userData) interface",
+    "MorphoBlue_0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": "0 bytes code on Avalanche (not deployed)",
+    "EulerEVault_0x27182842E098f60e3D576794A5bFFb0777E025d3": "0 bytes code on Avalanche (not deployed)",
+    "UniswapV3Factory_0x1F98431c8aD98523631AE4a59f267346ea31F984": "0 bytes code on Avalanche (not deployed)",
+    "TraderJoe_MIMFUSD_pair_0xc24cda5Fcde3e76f7195B7519a8E36f061c123a3": "V2 pair reserves 2.610088891613253947 MIM / 600.224791746412261893 FUSD; supports flash swap (30 bps) of FUSD up to 600 FUSD, but FUSD out must be repaid in same tx; claim arrives 30 days later"
+   },
+   "repayment_math": "Aave 5 bps on FUSD 0.101295 (if it were listed, it is not; and no FUSD liquidity on Pool): fee 0.0000506 FUSD; Balancer 0 fee but FUSD balance = 0; TJ pair flash swap 0.101295 FUSD needs fee ~0.000304 FUSD or repayment in MIM/WAVAX; in every case repayment must occur in the same tx while the 101,194 raw USDC.e claim is recorded only for msg.sender and locked until block.timestamp+2,592,000. You would need separate pre-held collateral equal to principal+fee to repay, which defeats the flashloan; the only AVAX needed to buy FUSD is 1.040093555581e-6 AVAX ($0.00000595), so borrowing it is unnecessary and receiver/callback gas > value.",
+   "verdict": "atomic flashloan impossible for repayment from claim (30-day claimDelay); acquisition-only unnecessary (AVAX swap cost is $0.000006 dust)"
+  },
+  {
+   "id": 2,
+   "name": "Acquisition-only flashloan",
+   "tested": true,
+   "result": "unnecessary: 1.040093555581e-6 AVAX = $0.00000595 buys 0.101295295295295296 FUSD (live Router.getAmountsIn) from WAVAX->MIM->FUSD; borrowing that dust adds receiver gas/callback > value; claim still 30 days delayed"
+  },
+  {
+   "id": 3,
+   "name": "LP/receipt/PT token flashloan",
+   "tested": true,
+   "result": "not applicable/does not help: sFUSD is the receipt/rebasing token itself but has no AMM or lending market (Balancer Vault sFUSD balance 0; no sFUSD pair on TraderJoe); wsFUSD wrapper totalSupply 469,530,000 raw (~4.7e-10 token) and holds 0 USDC.e; no PT/wrapper market exists. Even flash-borrowing sFUSD would need repayment with sFUSD in same tx while claim is 30 days later"
+  },
+  {
+   "id": 4,
+   "name": "Flashloan + collateralized loop",
+   "tested": true,
+   "result": "not applicable: no lending/leverage market accepts sFUSD/FUSD; sFUSD owner can withdraw backing and change fee/delay; exploit is one-shot capped at 101,194 raw USDC.e ($0.10117 gross), one claim drains contract to 0; no loop/leverage"
+  },
+  {
+   "id": 5,
+   "name": "Cross-chain / non-atomic variant",
+   "tested": true,
+   "result": "attack is inherently non-atomic due 30-day claimDelay. Best non-atomic funding: hold AVAX on Avalanche (min capital $0.07043 = gas $0.070426 + swap $0.000006) or bridge ETH->AVAX via Relay/LayerSwap (live quotes: 0.001 ETH -> 0.26226 AVAX, fees $0.117 + L1 gas $0.0841 = ~$0.20 fixed > entire $0.10117 gross; LayerSwap 0.0001 ETH -> 0.01197 AVAX, fees $0.0937 + L1 gas $0.1142 + input $0.162 = ~$0.37 for $0.0684 AVAX, less than required 0.01232 AVAX). Non-atomic funding + exit is deeply negative."
+  }
+ ],
+ "final_determination": "unnecessary (capital is dust: Avalanche min capital $0.07043 incl gas, swap asset cost $0.00000595; live lenders exist — Balancer Vault 0 bps 1,548.52 WAVAX, Aave V3 5 bps 10.15M WAVAX — but atomic flashloan cannot repay from the 30-day-delayed claim, and acquisition-only flashloan is unnecessary and gas-negative). flashloan_feasible=false; flashloan_provider='Aave V3 Pool 0x794a... (5 bps, FUSD not listed) / Balancer V2 Vault 0xBA12... (0 bps, FUSD balance 0, WAVAX 1548.52) exist but unused; atomic repayment impossible due claimDelay 2,592,000s; acquisition-only unnecessary ($0.00000595 dust)'; flashloan_fee_usd=0"
+}

@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-111",
+  "protocol": "Crossbow Finance (ManifoldCoreRH)",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 151.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No live profitable vault at fresh pin 145903774: all 52 vaults have zero open profit; default b3a contributed $2,517.396 > withdrawn $1,509.173 + live position $633.629 = $2,142.80; API net −$322.08; 7a676e and 46659a also underwater; 7 closed positive-history vaults have value $0/no positions/no dust and taxes already paid.",
+    "Fresh fork test of live b3a owner withdrawInKind at pin: taxedUSD delta = 0 and treasury fee = 0 (live underwater); bug reproduces only under a model-change storage override setting $8 profit (taxed delta $9.60, fee $1.6002, later undercharge $0.3200).",
+    "The bug is an owner-only fee undercharge on the owner's own realised profit: max saving = r²·P = 0.04·P, not third-party principal theft; all value-moving surfaces are owner-gated (fork-tested non-owner reverts) and existing profitable history belongs to other owners.",
+    "To reach $5 net bug benefit needs realised profit P>=5/0.04=$125 and loose dust >=F=0.2P=$25 at an in-kind exit plus a later outbound; requires earning $125 profit (>25% net return on $500 capital) with market risk, no live trigger/permissionless manufacture; theoretical min capital ~$151 (P $125 + dust $25 + gas/bridge) vs live executable $0.",
+    "Flashloan not usable: Morpho Blue 0x9D53... has zero-fee flashLoan with live USDG 64.39M/WETH 238.33/TSLA 30.43/cbBTC 0 (fork-tested 1,000 USDG repay, 100M reverts) but cannot create profit P or span non-atomic time; no Aave/Balancer core live on Robinhood.",
+    "Expected net now $0; non-loopable; no maturity/lock; no permissionless trigger exists live."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

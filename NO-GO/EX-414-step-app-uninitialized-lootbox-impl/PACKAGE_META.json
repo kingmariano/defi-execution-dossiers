@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-414",
+  "protocol": "Step App",
+  "chain": "Avalanche C-Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.42475106991107386,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Realizable exit below $5 and below gas: deepest Pangolin FITFI/WAVAX pool (65,347,994 FITFI / 10.2701 WAVAX, $118.07 TVL at pin 104430302) quotes 0.001802496 WAVAX = $0.01005 for all 11,505.673 FITFI; zero-slippage upper bound across pools with >=$1 TVL is $0.01928 (1.6754e-6/FITFI). Gas at 20,000,000,150 wei and AVAX $5.576 is $0.02312 direct (207,351 gas) to $0.02991 atomic deployer (268,187 gas) -> net -$0.0131 to -$0.0199.",
+    "Dossier headline $7.27/$14.15 uses CoinGecko cached $0.000632 or DefiLlama mcap mark with no tradable market: CoinGecko search returns [] and /coins/step-app-fitfi returns coin not found; DefiLlama coins API returns no FITFI price; Bybit (Apr 2026), Bithumb (Aug 2026), KuCoin (Jul 2026), HTX (Jun 2026), DigiFinex (Jun 2026) delisted FITFI. Even the dust pool's $0.000111052/FITFI mark in a $0.0006-TVL pool gives $1.2777 < $5 and cannot absorb size.",
+    "BSC-side liquidity unreachable: ChainPort native bridge shut down 2026-12-01, pool is private, and both ChainPort FITFI pool contracts hold 0 FITFI live (0x118cbd... Avalanche, 0xe4bb... BSC); Multichain AnyswapV6ERC20 minters 0xABd3.../0x92C0... have no Avalanche code; BSC PancakeSwap Infinity $6,554.86 pool cannot be accessed from Avalanche FITFI.",
+    "Other Step App balances not unprivileged-extractable: proxy 495,300 FITFI initialized/role-gated; ProxyAdmin 6,077.738 FITFI owner-only/no sweep; 10 distributors ~22,905 FITFI owner-only/paused; staking proxy 53.311879 USDC owner-only; FITFI token contract 854,985.055981 FITFI stuck; old impl 0xfbd112... also uninitialized but zero balance/no withdraw(address,uint256).",
+    "One-shot first-caller-wins: uninitialized implementation can be initialized by any observer at any time; no recovery if copycat initializes first; value $0.010 is below gas so no rational attacker, but the path cannot be made economic."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

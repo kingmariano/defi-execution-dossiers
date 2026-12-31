@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-142",
+  "protocol": "NLYRA",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145905275,
+  "state_checked_at": "2026-12-24T20:37:14Z",
+  "min_capital_usd": 3.125,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Uniswap V3 WETH/USDG 0.01% pool 0x52e65B17fB6E5BA00Ed806f37Afcd2DaA50271Ca (flash 0.002 WETH, unwrap to ETH; fee 1 bp = 0.0000002 WETH; NLYRA/WETH 1% pool reverts LOK)",
+  "flashloan_fee_usd": 0.00031,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0205,
+  "max_profit_usd": 0.0205,
+  "maturity_days": 0,
+  "maturity_date": "n/a (instant on L2; canonical bridge withdrawal ~7 days if repatriated)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Robinhood Chain canonical Arbitrum Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() selector 0x439370b1 (ETH, L1 gas ~$0.015, ~10 min); fallback third-party bridge/CEX",
+  "bridge_route_chain_to_eth": "Robinhood Chain ArbSys 0x0000000000000000000000000000000000000064 withdrawEth -> Ethereum Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 claim after 7-day challenge (~130k L1 gas ~$0.021); fallback leave ETH on L2 or third-party bridge",
+  "private_mempool": "Robinhood Chain Arbitrum Orbit single sequencer 0xA4b000000000000000000073657175656e636572; no public mempool or Flashbots-style private relay; submit direct to sequencer/RPC; atomic flashloan path minimizes window",
+  "siblings": [
+    {
+      "target": "LYRA Liquidity Vault v1",
+      "chain": "Robinhood Chain",
+      "address": "0x277Db43abE111744b1Fb7C2683c9244268ed24a6",
+      "estimated_extractable_usd": 0.0205,
+      "status": "primary live one-shot"
+    },
+    {
+      "target": "LYRA Liquidity Vault v2",
+      "chain": "Robinhood Chain",
+      "address": "0xAa633E2Ed66A90d39a58cF183df01B7EC3d6756A",
+      "estimated_extractable_usd": 0,
+      "status": "same bug, net-negative -$0.0449 after gas"
+    },
+    {
+      "target": "NLYRA suite contracts",
+      "chain": "Robinhood Chain",
+      "address": "77 wave-22 addresses scanned",
+      "estimated_extractable_usd": 0,
+      "status": "no other LYRA Liquidity Vault family"
+    }
+  ],
+  "blockers": [
+    "All-in expected net ~$0.0205 < $5 GO threshold",
+    "Gross on-chain profit $0.0885; L2 gas $0.0291 leaves $0.0595; canonical bridge funding/repatriation gas ~$0.039 consumes most value",
+    "One-shot only: second deposit/withdraw loses 10,114,852,610,060 wei principal plus ~$0.0287 gas (~-$0.0443); break-even basefee 0.061 gwei vs current 0.020 gwei",
+    "Canonical withdrawal to Ethereum requires 7-day challenge period"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: vault path/position state, hidden guard, collect/withdraw revert",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh fork at pin, require positive delta, verify code hash/nav; no role in path"
+    },
+    {
+      "risk": "Market: NLYRA/ETH price move changes hidden fee value/share math",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Execute atomically with tiny $3.13 capital; dry-run at current state"
+    },
+    {
+      "risk": "Execution: L2 basefee spike above break-even 0.061 gwei, RPC/nonce failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Abort above 0.04 gwei basefee; dry-run preflight; retry withdraw from same EOA"
+    },
+    {
+      "risk": "MEV/copycat: competing deposit/withdraw or sequencer ordering",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Direct sequencer, atomic flashloan path, no pre-announcement; profit too small for copycats"
+    },
+    {
+      "risk": "Bridge: canonical deposit delay, 7-day withdrawal challenge, L1 gas spike",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use canonical Delayed Inbox/Outbox; fallback keep ETH on L2 or verified bridge/CEX"
+    },
+    {
+      "risk": "Regulatory/legal: token/vault jurisdiction, sanctions/KYC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless read/write contract; no KYC path; assess jurisdiction before use"
+    },
+    {
+      "risk": "Counterparty/admin: vault retired, owner/pause/upgrade or external NPM behavior",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Runtime code immutable and hash unchanged; no admin role in deposit/withdraw; fork-proven"
+    },
+    {
+      "risk": "Token behavior: NLYRA non-standard transfer/blacklist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork execution shows standard transfer behavior and positive delta"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit142.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/economics.json",
+    "evidence/fork_nlyra_flash.log",
+    "evidence/fork_nlyra_fresh.log",
+    "evidence/fork_nlyra_loop_negative.log",
+    "evidence/raw_state_reads.json",
+    "verdict.json"
+  ]
+}

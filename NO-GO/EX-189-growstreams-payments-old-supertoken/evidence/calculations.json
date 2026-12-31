@@ -1,0 +1,174 @@
+{
+ "pinned_block": 38793810,
+ "pinned_block_hash": "0x600b748726dadd9e61254ad9c3de9457fcfba724ff55e60ed84a8f39b1d0d8cc",
+ "pinned_timestamp_ms": 1798149132000,
+ "pinned_iso": "2026-12-24T21:52:12Z",
+ "vuln_supertoken": {
+  "address": "0x71de1ef1f4dec1a4fe862aa6c92747c8499bbf1af128625749027392709f4a72",
+  "free_planck": 76000000000000,
+  "free_vara": 76.0,
+  "frozen_planck": 1000000000000,
+  "reserved_planck": 0,
+  "spendable_vara": 75.0,
+  "code_id": "0xd275fb3d1c64c7dcbe50fd33dcc12f1aea318c1f190a4f80d5b60635755a26e0",
+  "code_id_matches_dossier": true,
+  "is_paused": true
+ },
+ "vuln_stream_core": {
+  "address": "0xfbd656f8082749bc4d8949718d539b5affd76f3004857f889d73fba61013cfe4",
+  "free_planck": 1000000000000,
+  "free_vara": 1.0,
+  "frozen_planck": 1000000000000,
+  "reserved_planck": 0,
+  "spendable_vara": 0.0,
+  "code_id": "0xd65c7f3d3ca8320d426c8de0fe75aed9102227bc31bfaa70df6aa1bc2155875a",
+  "code_id_matches_dossier": true,
+  "total_streams": 3,
+  "get_supertoken_wvara_hex": "0171de1ef1f4dec1a4fe862aa6c92747c8499bbf1af128625749027392709f4a72"
+ },
+ "meta": {
+  "name": "GrowStreams VARA",
+  "symbol": "gVARA",
+  "decimals": 12,
+  "underlying_token": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "is_native_wrapper": true,
+  "admin": "0x868111d85b4c429dbf5f2d54111c580cd9bc12a53ac377760d89bfe2813e7410",
+  "total_supply_planck": 75000000000000,
+  "total_supply_vara": 75.0,
+  "flow_controller_count": 1
+ },
+ "total_supply_vara": 75.0,
+ "admin_balance_vara_now": 130364.936,
+ "admin_account_state_decode": {
+  "static_balance_vara": 848.648,
+  "net_flow_rate_vara_per_sec": 0.008,
+  "updated_at_unix": 1781959596,
+  "arithmetic": "848.648 + 0.008*(1798149132.0 - 1781959596) = 130364.936 VARA; matches fresh BalanceOf 130364.936 VARA; total_supply still 75.0 VARA",
+  "dossier_balance_vara": 129868.232,
+  "difference_vs_dossier": 496.704,
+  "note": "Dossier balance was at block 38774271; fresh balance higher purely from dynamic accrual 0.008 VARA/s on the unbacked admin flow; same bug live."
+ },
+ "dossier_differences": [
+  {
+   "claim": "admin BalanceOf 129,868.232 VARA at block 38774271",
+   "live": "130364.936 VARA at block 38793810",
+   "difference": "+496.704 VARA (elapsed dynamic accrual; total_supply remains 75 VARA)"
+  },
+  {
+   "claim": "free 76 VARA / frozen 1 VARA",
+   "live": "free 76.0 VARA / frozen 1.0 VARA (spendable 75.0 VARA)",
+   "difference": "none"
+  },
+  {
+   "claim": "TotalStreams=3, next id 4",
+   "live": "TotalStreams=3; CreateStream simulation returns id 4",
+   "difference": "none"
+  }
+ ],
+ "simulations": {
+  "create_stream_A_to_B": {
+   "result_hex": "0400000000000000",
+   "decoded": "stream id 4 (0400000000000000)",
+   "source": "fresh zero-balance A"
+  },
+  "control_below_min_buffer": {
+   "payload_ascii": "panicked with 'Initial deposit must cover minimum buffer'"
+  },
+  "update_flow_from_controller": {
+   "result_hex": "00",
+   "decoded": "Ok (00)"
+  },
+  "control_update_flow_from_A": {
+   "result_hex": "0130556e617574686f72697a6564",
+   "decoded": "Unauthorized (01 30 ...)"
+  },
+  "unwrap_75_from_inflated_admin": {
+   "result_hex": "00",
+   "decoded": "Ok (00)"
+  },
+  "control_unwrap_76_from_admin": {
+   "result_hex": "01504e61746976655472616e736665724661696c6564",
+   "decoded": "NativeTransferFailed"
+  },
+  "control_unwrap_75_from_zero_A": {
+   "result_hex": "014c496e73756666696369656e7442616c616e6365",
+   "decoded": "InsufficientBalance"
+  },
+  "sibling_pure_gvara_unwrap_30": {
+   "result_hex": "01404e6f744e617469766557726170706572",
+   "decoded": "NotNativeWrapper"
+  }
+ },
+ "fee_payment_info": {
+  "partial_fee_CreateStream_planck": "142370155000",
+  "partial_fee_UnwrapNative_planck": "142364485300",
+  "weights": {
+   "CreateStream": {
+    "ref_time": 1316627261,
+    "proof_size": 6196
+   },
+   "UnwrapNative": {
+    "ref_time": 1316570641,
+    "proof_size": 6196
+   }
+  },
+  "class": "Normal",
+  "gas_limit_tested": [
+   50000000000,
+   750000000000
+  ],
+  "note": "get_payment_info with random local keypair; no tx signed/broadcast for submission"
+ },
+ "economics": {
+  "gross_vara": 75.0,
+  "vars_usd_price": 0.0003311209306506002,
+  "gross_usd": 0.02483407,
+  "tx_fee_vara_two_messages": 0.2847346403,
+  "tx_fee_usd": 9.428e-05,
+  "net_vara": 74.7152653597,
+  "net_usd_prebridge": 0.02473979,
+  "bridge_fee_vara_quoted": 2250,
+  "bridge_fee_usd_quoted": 0.74502209,
+  "bridge_fee_multiple_of_gross": 30.0,
+  "realizable_to_eth_treasury_usd_at_quoted_bridge": -0.7203,
+  "min_capital_two_fresh_accounts_vara": 2.2847346403,
+  "min_capital_two_fresh_accounts_usd": 0.00075652,
+  "min_capital_existing_accounts_vara": 0.2847346403,
+  "min_capital_existing_accounts_usd": 9.428e-05,
+  "below_5_usd_threshold_by_factor": 0.005
+ },
+ "max_profit": {
+  "target_net_vara": 74.715265,
+  "target_net_usd": 0.02473979,
+  "siblings": {
+   "pure_gvara_0x4b67": {
+    "free_vara": 31.0,
+    "spendable_vara": 30.0,
+    "total_supply_vara": 0.0,
+    "is_native_wrapper": false,
+    "status": "NotNativeWrapper; no proven native exit; $0 extractable via unwrap"
+   },
+   "grow_wrapper_0x4a97": {
+    "free_vara": 1.0,
+    "spendable_vara": 0.0,
+    "total_supply_vara": 0.0,
+    "status": "non-native GROW wrapper, 0 balance, $0"
+   },
+   "buffer_aware_gvara_0x1edc": {
+    "free_vara": 109.0,
+    "spendable_vara": 108.0,
+    "total_supply_vara": 108.0,
+    "flow_controller_count": 2,
+    "status": "newer buffer-aware code 0xdcd9..., not legacy unbounded flow; not affected by this bug; $0 via legacy path"
+   }
+  },
+  "all_growstreams_related_native_usd_upper_bound_note": "Only 75 VARA target is proven extractable; even adding 30 VARA stuck in non-native sibling at spot gives 105 VARA = $0.0350, still < $5."
+ },
+ "siblings_check_vs_223_dossiers": "Only EX-189 covers GrowStreams/Vara; no duplicate report in EX-01..EX-83 or other EX-190..223.",
+ "price_snapshot": {
+  "defillama_fetched_unix": 1798151832,
+  "coingecko_fetched_unix": 1798151832,
+  "VARA_defillama": 0.0003311209306506002,
+  "VARA_coingecko": 0.00033261
+ }
+}

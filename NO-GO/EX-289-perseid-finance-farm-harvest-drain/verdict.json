@@ -1,0 +1,173 @@
+{
+  "ex_id": "EX-289",
+  "protocol": "Perseid Finance",
+  "chain": "Scroll",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 37384070,
+  "state_checked_at": "2026-12-30T01:35:15Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 PED is not a listed reserve on Aave V3 Scroll Pool 0x11fCfe756c05AD438e312a7fd934381537D3cFfe (premium 5 bps; getReserveData(PED) config/id 0, aToken 0); canonical Balancer address 0xBA12222222228d8Ba445958a75a0704d566BF2C8 non-decodable/not a usable vault with PED balance 0; Morpho Blue code 0 on Scroll; stake userInfo non-transferable and fresh deposit/withdraw revert 'Farm: not start yet'",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "ETH treasury -> Scroll: Relay quote 0.001 ETH ($1.541492) -> 0.000959874053236407 ETH on Scroll (out $1.479638, impact $0.061854, ETA ~2 min, chain 1->534352); 0.01 ETH -> 0.009946374053236407 ETH. Scroll uses native ETH gas (no wrap). Fallback: official Scroll L1GatewayRouter 0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6 depositETH (L1 gas + small L2 fee, longer) or CEX withdrawal (KYC).",
+  "bridge_route_chain_to_eth": "Scroll -> ETH treasury: Relay quote 0.001 ETH ($1.541492) -> 0.000984528296703747 ETH on Ethereum (out $1.517642, impact $0.023850, ETA ~4 min). Fallback: official Scroll L2GatewayRouter 0x4C0926FF5252A435FD19e10ED15e5a249Ba19d79 withdrawal (proof/finalization delay + L1 claim gas) or CEX. USDC Scroll->Ethereum Relay quote 5 USDC -> 4.948731 (fee $0.05092). PED itself has NO bridge/CEX exit; only iZiSwap PED/USDT pool 0x47ED4E0a52716e91a4F37914b04B2252B5B5fcDF holds 4.817651 USDT with zero active liquidity, so realizable PED value <=$4.817651 gross.",
+  "private_mempool": "Scroll centralized sequencer with private FCFS transaction queue: no public pending-tx mempool and no Flashbots Protect/MEV Blocker endpoint. Submit directly to official sequencer RPC https://rpc.scroll.io (PRIVATE_RPC_URL) or own node; no bundle API. Copycat cannot redirect harvest payout because it is fixed to the staker to address.",
+  "siblings": [
+    {
+      "target": "Perseid new farm pools 0-7",
+      "chain": "Scroll",
+      "address": "Farm proxy 0xC692CA3066C84012C616989Bc7fD9659f16DDCFd / impl 0x55fc34Fca0756B3E2D605000E5AeacB196DC6C90",
+      "liquidity_or_cap": "single farm PED balance 18,480,744.311445967855686808; pool1 vault 912,557.108596039123383207 PED",
+      "estimated_extractable": "$0 attacker (payout only to existing staker to address; fresh deposits disabled)",
+      "status": "live, same bug branch, single balance shared across all pools",
+      "evidence": "evidence/live_state_fresh.json; evidence/forge_fresh_poc.log"
+    },
+    {
+      "target": "Pool-1 vault PED custody",
+      "chain": "Scroll",
+      "address": "0x5b3e4986Ff936e990edA27E47b1D80FdBC80A12e",
+      "liquidity_or_cap": "912,557.108596039123383207 PED",
+      "estimated_extractable": "$0",
+      "status": "vault deposit/withdraw only callable by farm; no public drain",
+      "evidence": "evidence/live_state_fresh.json; dossier recon"
+    },
+    {
+      "target": "Old farm 0xD21De5dDEa60039100A67876932A6Aa418155013 (MMT)",
+      "chain": "Scroll",
+      "address": "impl 0x1845a832... / MMT 0x34EECCd54c35c52cf012FC427AdD369CdC31252E",
+      "liquidity_or_cap": "4,842,119.3 MMT; ~$75 MMT liquidity",
+      "estimated_extractable": "$0 (no repeated-harvest bug per dossier PoC, not re-run)",
+      "status": "old/dead, different impl/token",
+      "evidence": "dossier recon UNVERIFIED re-run"
+    },
+    {
+      "target": "Vesting contracts 0x2B17E2DCDb59386D6Faf41de2A85965293B068f0 / 0x66Ff60A25B8d79804940220E940a2C944E4fd102",
+      "chain": "Scroll",
+      "address": "5M PED / 500k MMT",
+      "liquidity_or_cap": "5,000,000 PED / 500,000 MMT",
+      "estimated_extractable": "$0",
+      "status": "owner/beneficiary fixed; claim reverts per dossier (not re-run)",
+      "evidence": "dossier recon UNVERIFIED"
+    },
+    {
+      "target": "BSC $PED token 0x274fa852e02fe97ac80be39e952a8311d302e286",
+      "chain": "BSC",
+      "address": "0x274fa852e02fe97ac80be39e952a8311d302e286",
+      "liquidity_or_cap": "separate token; farm 0xC692 has 0 code on BSC",
+      "estimated_extractable": "$0",
+      "status": "unrelated token, no farm/path on BSC; INDEX.csv chain 'BSC' is wrong",
+      "evidence": "evidence/live_state_fresh.json bsc_crosscheck"
+    },
+    {
+      "target": "Duplicate EX check",
+      "chain": "all 416 pocs + existing EX reports",
+      "address": "none",
+      "liquidity_or_cap": "none",
+      "estimated_extractable": "$0",
+      "status": "only EX-289 references these contracts; no duplicate",
+      "evidence": "pocs/INDEX.csv and reports grep"
+    }
+  ],
+  "blockers": [
+    "Attacker access: harvest(1,to) computes pending for and pays only the existing staker 'to'. Fresh fork proof: KEEPER PED before=0/after=0 while staker gained 18,480,744.311445967855686808 PED; fresh harvest(1,self) pays 0. Requires victim/existing-staker private key \u2014 not permissionless.",
+    "Fresh stake impossible: tokenPerBlock()=0 and deposit()/withdraw() revert 'Farm: not start yet' (verified eth_call + fork), so an attacker cannot create userInfo[1].amount>0; flashloan cannot create historical state or transfer stake (no LP/receipt token).",
+    "Exit liquidity <$5: only PED market iZiSwap pool 0x47ED4E0a52716e91a4F37914b04B2252B5B5fcDF holds 4.817651 USDT total (raw 4817651) with state liquidity/liquidityX words 0; max gross realizable for all 18.48M PED is $4.817651 before gas/bridge, below $5 even for a cooperating staker.",
+    "CoinGecko/DefiLlama nominal ~$363,946 at $0.01969 is a mark from the 9.96M PED pool side with $0 24h volume and ~$198 TVL; not cash. No bridge/CEX PED route; BSC token is unrelated.",
+    "Dossier/INDEX errors: INDEX.csv says chain BSC (actual Scroll, BSC farm code 0); headline 'permissionless harvest drains' requires existing staker identity (payout fixed to to). Would flip only with attacker-controlled existing staker key AND >$5 active PED exit liquidity, or owner re-enabling deposits plus a funded buyer."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: farm upgraded/fixed or owner changes implementation",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks EIP-1967 impl slot 0x55fc... and code; abort if changed"
+    },
+    {
+      "risk": "Smart contract: harvest revert/underflow at final call or balance changes",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "5-call loop stops at farm balance 0; fork-tested exactly at pin; empty script holds no funds"
+    },
+    {
+      "risk": "Market: PED exit pool only 4.817651 USDT and zero active liquidity",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Treat realizable value as <=$4.82; do not mark at $0.01969; no market-making exists"
+    },
+    {
+      "risk": "Execution: Scroll RPC/sequencer failure, nonce ordering, partial 5-call sequence",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Each harvest atomic and sends PED to staker; loop stops when balance 0; retry; own sequencer RPC"
+    },
+    {
+      "risk": "MEV/front-running: copycat calls harvest first",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Payout fixed to staker to address; copycat cannot receive PED; no third-party profit"
+    },
+    {
+      "risk": "Bridge: Relay/official Scroll bridge delay/failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback L2GatewayRouter withdrawal or CEX; funding quote only $1.54; gas dust at risk"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions, token classification, exploiting abandoned protocol",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "On-chain only, legal review; upside <$5 makes activity irrational"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA 0x938ce9... controls upgrade/pause/tokenPerBlock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight impl/PED; accept owner can stop or change farm at will; no funds locked"
+    },
+    {
+      "risk": "Victim-cooperation: requires existing staker private key or victim action",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No permissionless substitute; do not pursue; verdict NO-GO"
+    },
+    {
+      "risk": "Token behavior: PED fixed supply, no bridge, dead/illiquid market",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Only iZiSwap pair with $4.82 USDT; cap by actual USDT balance; no oracle mark accepted"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes_relay.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/forge_fresh_poc.log",
+    "evidence/lender_checks.json",
+    "evidence/live_fork_test.sol",
+    "evidence/live_state_fresh.json",
+    "evidence/negative_controls.json",
+    "evidence/reconciliation.md",
+    "evidence/submit_dryrun.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

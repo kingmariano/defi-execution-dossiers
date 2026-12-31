@@ -1,0 +1,61 @@
+DRY RUN / simulation only (no --broadcast). Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX351_NO_GO and use submit.sh to broadcast.
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 428.26ms
+Compiler run successful!
+Traces:
+  [107791] EX351SellShares::run()
+    ├─ [2568] 0xE2035f04040A135c4dA2f96AcA742143c57c79F9::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2515] 0xE2035f04040A135c4dA2f96AcA742143c57c79F9::isUsingWhitelist() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2473] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::protocolFeePercent() [staticcall]
+    │   └─ ← [Return] 5
+    ├─ [2475] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::subjectFeePercent() [staticcall]
+    │   └─ ← [Return] 15
+    ├─ [2581] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::settlementTokenAddress() [staticcall]
+    │   └─ ← [Return] 0xE2035f04040A135c4dA2f96AcA742143c57c79F9
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SUBJECT", 0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("LOOPS", 1)
+    │   └─ ← [Return] <env var value>
+    ├─ [2902] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::sharesSupply(0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84) [staticcall]
+    │   └─ ← [Return] 8580
+    ├─ [2947] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::sharesCapitals(0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84) [staticcall]
+    │   └─ ← [Return] 120001000000000000000000 [1.2e23]
+    ├─ [3168] 0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a::sharesBalance(0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84, 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] console::log("EX-351 NO-GO preflight OK. Subject:", 0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Subject sharesSupply:", 8580) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Subject sharesCapital (wei UXUY):", 120001000000000000000000 [1.2e23]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2978] 0xE2035f04040A135c4dA2f96AcA742143c57c79F9::_whitelist(0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] console::log("Sender is UXUY-whitelisted (usually false for fresh EOA):", false) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [2974] 0xE2035f04040A135c4dA2f96AcA742143c57c79F9::balanceOf(0x171Aeb58336aB8d51F0DA7d3fb97E1D886B85B4a) [staticcall]
+    │   └─ ← [Return] 1963750000000000000000000 [1.963e24]
+    ├─ [0] console::log("UXGroupShares UXUY balance (wei):", 1963750000000000000000000 [1.963e24]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("DRY RUN - no broadcast unless CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX351_NO_GO + PRIVATE_KEY.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("UXUY has no DEX/bridge exit; whitelist blocks transfers to unwhitelisted pools; realizable USD = $0. NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  EX-351 NO-GO preflight OK. Subject: 0xe94D1A17CD4Bf636aa3F22e03b40423bC586AF84
+  Subject sharesSupply: 8580
+  Subject sharesCapital (wei UXUY): 120001000000000000000000
+  Sender is UXUY-whitelisted (usually false for fresh EOA): false
+  UXGroupShares UXUY balance (wei): 1963750000000000000000000
+  DRY RUN - no broadcast unless CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX351_NO_GO + PRIVATE_KEY.
+  UXUY has no DEX/bridge exit; whitelist blocks transfers to unwhitelisted pools; realizable USD = $0. NO-GO.

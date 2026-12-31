@@ -1,0 +1,173 @@
+{
+ "ex_id": "EX-156",
+ "protocol": "Bagel Finance V2",
+ "chain": "TON",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 113972725,
+ "state_checked_at": "2026-12-24T20:56:34Z",
+ "min_capital_usd": 0.52,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed (0.7 TON dust ~$0.52 << $500; TON TVM has no atomic flashloan wrapper; exploit is sequential async messages); no lender used",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 5.13,
+ "max_profit_usd": 5.18,
+ "maturity_days": 0,
+ "maturity_date": "none (immediate; ~19s NEAR Intents exit)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH L1 treasury -> OKX/Binance CEX primary (deposit ETH ~$0.003 L1 gas; sell ETH->TON ~0.1%; withdraw 0.7 TON/GRAM on TON network: OKX fee 0.0013 TON min 0.01 TON, ~1-5 min; Binance fallback fee 0.02 TON min 0.06 TON) => ~$0.517 all-in for 0.7 TON. Fallback: existing TON balance; Symbiosis/Changelly ETH->GRAM min 0.05 ETH ($77.22 -> 103.75798 TON, spread $1.42, roundtrip ~$2.7, makes net <$5); official TON bridge shut down 2026-09-01. Failure modes: KYC/withdrawal pause, memo/address error, CEX spread.",
+ "bridge_route_chain_to_eth": "TON -> Ethereum ETH via NEAR Intents 1Click (POST https://1click.chaindefuser.com/v0/quote; originAsset nep245:v2_1.omni.hot.tg:1117_ GRAM, destinationAsset nep141:eth.omft.near ETH, depositType INTENTS, recipientType DESTINATION_CHAIN, refundType ORIGIN_CHAIN): live quote 7.835625791 TON -> 0.003656346352596904 ETH = $5.648214 expected ($5.591715 min at 1% slippage), est 19s, fee ~1.56%; fallback OKX/Binance TON sale->ETH (0.1-0.6% + withdrawal), or TON->USDT on STON.fi/DeDust then USDT0 0.03%+LZ gas ~1d. Failure modes: solver pause/quote expiry, CEX freeze, gas spike.",
+ "private_mempool": "TON has no public EVM-style mempool and no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay; external messages go directly to liteservers/validators ordered by wallet seqno/validator policy. No private submission endpoint exists beyond own liteserver/low-latency Toncenter RPC. Mitigation: pre-funded/pre-deployed wallet, sequential seqno polling, send REGISTER_DEPOSIT then WITHDRAW_JETTON immediately per escrow; copycat cannot steal queryId (owner-bound error 411/413), can only race other escrows; worst-case loss gas only.",
+ "siblings": [
+  {
+   "target": "TDI_Es (TDI escrow)",
+   "chain": "TON",
+   "address": "EQBRBreA0bxgUMSzl-C4mWMaEMlne4R1e3ne8TlBcn2Eq8SY",
+   "liquidity": "8.519551749 STON + 4.260690925 DUST + 413.370137867 STORM (~$4.55)",
+   "estimated_extractable": "6.255447 TON (~$4.58) DEX share",
+   "status": "LIVE, exploited in package",
+   "evidence": "evidence/fresh_states.json, sandbox_fresh_result.json"
+  },
+  {
+   "target": "Escrow-001 (hidden)",
+   "chain": "TON",
+   "address": "EQAKnUqMsh3P2bOjJZiiPXlQiJVlBwE5vjNRjbtWx-8snmXf",
+   "liquidity": "1.495987495 DUST (~$0.430)",
+   "estimated_extractable": "0.595095 TON (~$0.435)",
+   "status": "LIVE, exploited",
+   "evidence": "evidence/fresh_states.json, sandbox_fresh_result.json"
+  },
+  {
+   "target": "Escrow-002 (hidden)",
+   "chain": "TON",
+   "address": "EQAmXbOJ1TLcRxiG9Wk_ikBq4MrMKy5S4Z9jn6s7uS-nc4mX",
+   "liquidity": "1.291191642 STON + 0.859162717 DUST (~$0.625)",
+   "estimated_extractable": "0.861661 TON (~$0.631)",
+   "status": "LIVE, exploited",
+   "evidence": "evidence/fresh_states.json, sandbox_fresh_result.json"
+  },
+  {
+   "target": "TOI_Es (TOI escrow)",
+   "chain": "TON",
+   "address": "EQCMGkRrPf_v_ocdlR2b-M1YEPT2VEnOY1bwYRbPj50MsQtH",
+   "liquidity": "5 dust baskets DOGS/REDO/CATS/NOT/PX (~$0.072)",
+   "estimated_extractable": "negative after 0.25 TON exploit + 0.30 TON swap gas",
+   "status": "LIVE but skipped economically; dossier had REDO/CATS basket indices swapped",
+   "evidence": "evidence/sandbox_fresh_result.json"
+  },
+  {
+   "target": "TON+_Es / main vaults",
+   "chain": "TON",
+   "address": "EQCfnnCTntIRTK-dLpzkJnwJqnUsmxfOXCDEzFFgwAcncYXb; VDmains EQAnERLO.../EQBYFBWk.../EQD-Kyn.../EQC2Moin...",
+   "liquidity": "empty escrow; main vaults ~$32 TVL",
+   "estimated_extractable": "0 (no escrow baskets; main vaults correctly collateralized)",
+   "status": "not vulnerable",
+   "evidence": "evidence/fresh_states.json, dossier decomp"
+  },
+  {
+   "target": "All 223 dossiers / EX-01-83 reports",
+   "chain": "all",
+   "address": "grep Bagel/escrow/TON",
+   "liquidity": "none shared",
+   "estimated_extractable": "0",
+   "status": "no duplicate/overlap; EX-140 Balus is TON but different contracts",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "GO caveat: expected net $5.13 is razor-thin (1% bridge-min case $5.07; max $5.18); >2% adverse price/slippage or extra fee drops below $5",
+  "GO caveat: requires CEX funding account (OKX/Binance KYC) or existing TON; permissionless Symbiosis/Changelly min 0.05 ETH roundtrip ~$2.7 makes net ~$2.45 (<$5, NO-GO)",
+  "GO caveat: STORM/NOT/DOGS/PX library wallet code cannot execute in sandbox emulator (TVM NIP unsupported); mainnet library cell exists and all four wallets' last mainnet transfer#0f8a7ea5 txs exited 0",
+  "GO caveat: CEX withdrawal fee snapshot is web data 2026-12-24, not a live exchange API quote; 1Click solver quote/availability must be rechecked before broadcast"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: escrow code/data changed or library wallet behavior on STORM",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight aborts on any code/data hash mismatch for 3 escrows + 6 basket wallets; mainnet library exists and last 0x0f8a7ea5 tx exit 0"
+  },
+  {
+   "risk": "Market: TON/ETH/jetton price move or DEX slippage before exit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Execute and bridge in minutes; use 1% min quote; live quotes in economics.json; thin margin flagged"
+  },
+  {
+   "risk": "Execution: RPC 429/outage, seqno ordering, failed message",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Retry reads, sequential seqno polling, abort if registration/basket data hash unchanged; worst-case gas ~0.05 TON"
+  },
+  {
+   "risk": "MEV/front-run: copycat drains other escrows before attacker",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "No TON private mempool; owner-bound queryId cannot be stolen; pre-fund wallet and execute all three escrows promptly"
+  },
+  {
+   "risk": "Bridge/CEX: 1Click quote expiry/solver pause, CEX withdrawal pause, KYC denial, memo error",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Live 1Click quote 19s; fallback OKX/Binance sale or USDT0; small test withdrawal; verified TON address/memo"
+  },
+  {
+   "risk": "Regulatory/legal: KYC/sanctions/reporting; CEX account requirement",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use compliant OKX/Binance account; permissionless fallback documented but net <$5; document taxable disposal"
+  },
+  {
+   "risk": "Counterparty: CEX custody of 0.7 TON funding; RPC provider censoring",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fund only 0.7 TON, withdraw immediately to self-custody; multiple RPCs; no large CEX balance"
+  },
+  {
+   "risk": "Token/Funding: no CEX account means Symbiosis min 0.05 ETH costs ~$2.7 and flips net below $5",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Confirm CEX funding or existing TON balance before acting; otherwise treat as NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/exploit.cjs",
+  "broadcast/exploit_plan.json",
+  "broadcast/run.sh",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_refusal.log",
+  "evidence/cex_funding_fee_notes.json",
+  "evidence/dedust_relevant_pools.json",
+  "evidence/dedust_router_quote_raw.json",
+  "evidence/dedust_router_quotes_all.json",
+  "evidence/economics.json",
+  "evidence/economics_calc.py",
+  "evidence/fetch_fresh_state.py",
+  "evidence/fresh_head_after.json",
+  "evidence/fresh_head_before.json",
+  "evidence/fresh_states.json",
+  "evidence/fresh_vs_dossier.json",
+  "evidence/library_wallet_last_tx.json",
+  "evidence/llama_prices_raw.json",
+  "evidence/llama_ton_eth_price_raw.json",
+  "evidence/masterchain_head_raw.json",
+  "evidence/near_intents_exit_quote_7836.json",
+  "evidence/near_intents_funding_quotes.json",
+  "evidence/near_intents_quotes_raw.json",
+  "evidence/sandbox_fresh.js",
+  "evidence/sandbox_fresh.log",
+  "evidence/sandbox_fresh_result.json",
+  "evidence/stonfi_combined_quotes.json",
+  "evidence/stonfi_quotes_raw.json",
+  "evidence/stonfi_relevant_pools.json",
+  "evidence/storm_library_boc.json",
+  "evidence/symbiosis_funding_quote_archive.json",
+  "verdict.json"
+ ]
+}

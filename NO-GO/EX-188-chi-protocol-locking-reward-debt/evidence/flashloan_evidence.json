@@ -1,0 +1,72 @@
+{
+ "pin_block": 26702442,
+ "required_principal": {
+  "figure": "LP_USC acquisition capital",
+  "eth_wei": 25841850639620465,
+  "eth": 0.025841850639620464,
+  "usd": 39.69915948563989,
+  "weth_needed_approx": 25841850639620465
+ },
+ "providers_read_at_pin": [
+  {
+   "provider": "Aave V3 Pool",
+   "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+   "flash_fee_bps": 5,
+   "flash_asset": "WETH",
+   "available_weth_wei": 372886555778991122211813,
+   "available_weth": 372886.5557789911,
+   "interface": "flashLoanSimple(address,address,uint256,bytes,uint16) / flashLoan",
+   "hypothetical_fee_on_002584_weth_wei": 12920925319810,
+   "hypothetical_fee_usd": 0.01984957974281959,
+   "aave_listed_CHI": false,
+   "aave_listed_USC": false,
+   "aave_listed_LP_USC": false,
+   "aave_listed_stLP_USC": false,
+   "fork_proof": "test_aave_flashloan_live_003_weth: 0.03 WETH flashLoanSimple succeeded at pin; premium=15000000000000 wei (0.000015 WETH = 5 bps); repaid 0.030015 WETH same tx with 0.00002 WETH fee seed"
+  },
+  {
+   "provider": "Balancer V2 Vault",
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "flash_fee_bps": 0,
+   "flash_asset": "WETH",
+   "available_weth_wei": 1231023284400290303291,
+   "available_weth": 1231.0232844002903,
+   "CHI_balance_wei": 0,
+   "LP_USC_balance_wei": 0,
+   "STLP_USC_balance_wei": 0,
+   "interface": "flashLoan(IFlashLoanRecipient,address[] tokens,uint256[] amounts,bytes userData)",
+   "note": "Balancer V2 flash loans are 0-fee; interface standard; no CHI/LP liquidity held"
+  },
+  {
+   "provider": "Morpho Blue",
+   "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+   "flash_fee_bps": 0,
+   "flash_asset": "WETH",
+   "available_weth_wei": 23854491526883043882014,
+   "available_weth": 23854.491526883045,
+   "CHI_balance_wei": 0,
+   "LP_USC_balance_wei": 0,
+   "STLP_USC_balance_wei": 0,
+   "interface": "flashLoan(address token,uint256 assets,bytes data)",
+   "fee_note": "Morpho Blue FLASH_FEE=0"
+  },
+  {
+   "provider": "Uniswap V3 USDC/WETH 0.05% pool",
+   "pool": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+   "flash_fee_bps": 5,
+   "flash_asset": "WETH",
+   "available_weth_wei": 31488291753568041247658,
+   "available_weth": 31488.29175356804,
+   "interface": "flash(address recipient,uint256 amount0,uint256 amount1,bytes data)",
+   "note": "can flash WETH via swap/fee tier 500"
+  }
+ ],
+ "hypotheses": {
+  "H1_atomic_flashloan_of_required_asset": "IMPOSSIBLE for repayment: atomic flashloan of 0.02584 WETH from Aave/Balancer/Morpho requires repayment in same tx. LockingManager.lock stores endEpoch=currentEpoch+1 (lockPeriod min 1); withdrawAllUnlockedPositions requires currentEpoch>=endEpoch, and _updateEpoch derives epoch only from block.timestamp. In one tx block.timestamp is fixed, so locked LP/stLP cannot be withdrawn; only immediate cash is CHI sale 0.0023487 WETH (9.09% of principal). Shortfall 0.0258548 - 0.0023487 = 0.023506 WETH (91%) before gas. Even zero-fee Balancer/Morpho cannot be repaid.",
+  "H2_acquisition_only_flashloan": "IMPOSSIBLE as atomic acquisition-only: acquiring USC/LP without lock gives claim=0 (fork negative control); acquiring + lock leaves principal locked across epoch -> cannot repay same tx.",
+  "H3_LP_receipt_PT_token_flashloan": "NOT AVAILABLE: Aave getConfiguration(LP_USC)=0 and stLP_USC=0 (unlisted); Balancer Vault & Morpho hold 0 LP_USC/stLP_USC/CHI; Uniswap V2 pair cannot flash-lend its own LP token; no PT/receipt lending venue found.",
+  "H4_flashloan_plus_collateralized_loop": "NOT FEASIBLE/ECONOMIC: no verified lending market for LP_USC/stLP_USC/CHI (Aave unlisted; Balancer/Morpho no balance). Even if an OTC/obscure collateral loan existed, max extraction is $3.61 gross (<$5) and loan fees/interest exceed edge; any cross-epoch collateralized loan is non-atomic with worst-case lock. Detailed obscure lending-market scan UNVERIFIED (no on-chain evidence of market).",
+  "H5_cross_chain_non_atomic": "Not applicable cross-chain; Ethereum mainnet is treasury chain. Best non-atomic funding: own capital 0.02584185 ETH + 0.00079520 ETH gas = 0.02663705 ETH (~$40.92) from treasury, fits $500; funds locked ~2.44h until epoch 747 boundary 2026-12-24T22:20:02Z then recovered in phase2.",
+  "final": "IMPOSSIBLE atomically (epoch lock prevents principal unwind in same tx); non-atomic own capital required ~$40.92 within budget; extraction gross $3.61, net after gas $2.30 < $5 => NO-GO."
+ }
+}

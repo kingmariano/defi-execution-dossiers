@@ -1,0 +1,117 @@
+{
+  "pinned_block": 26682367,
+  "block_timestamp_iso": "2026-12-22T00:31:47Z",
+  "prices": {
+    "btc_usd": 44893,
+    "eth_usd": 1480.62,
+    "usdt_usd": 0.9993,
+    "source": "evidence/prices.json (CoinGecko snapshot)"
+  },
+  "gas": {
+    "gas_price_wei": 80086989,
+    "assumed_gas_units": 716000,
+    "gas_cost_eth": 5.7342284124e-05,
+    "gas_cost_usd": 0.08490213271967686,
+    "note": "~6 tx (approve, deposit, request, cancel, re-request, claim) at pin gas price; approval/deposit/request/cancel/claim ~0.7M gas estimated"
+  },
+  "scenarios": {
+    "3M_attacker_12M_victim_1d": {
+      "attacker_usdx": "3000000",
+      "victim_usdx": "12000000",
+      "attacker_gain_wei": 9468765672183389069,
+      "victim_loss_wei": 121887386165339376747,
+      "attacker_gain_usdx": 9.468765672183387,
+      "attacker_gain_usd_gross": 9.454662447559251
+    },
+    "500_attacker_12M_victim_1d": {
+      "attacker_usdx": "500",
+      "victim_usdx": "12000000",
+      "attacker_gain_wei": 303134813861,
+      "victim_loss_wei": 21594246069436195,
+      "attacker_gain_usdx": 3.03134813861e-07,
+      "attacker_gain_usd_gross": 3.026833106218992e-07
+    },
+    "100k_attacker_12M_victim": {
+      "attacker_usdx": "100000",
+      "victim_usdx": "12000000",
+      "attacker_gain_wei": 12066400191226015,
+      "victim_loss_wei": 4309843251299607898,
+      "attacker_gain_usdx": 0.012066400191226016,
+      "attacker_gain_usd_gross": 0.012048427927660395
+    },
+    "1M_attacker_12M_victim": {
+      "attacker_usdx": "1000000",
+      "victim_usdx": "12000000",
+      "attacker_gain_wei": 1155193946864969432,
+      "victim_loss_wei": 42300570568691923943,
+      "attacker_gain_usdx": 1.1551939468649695,
+      "attacker_gain_usd_gross": 1.1534733467063931
+    },
+    "2M_attacker_12M_victim": {
+      "attacker_usdx": "2000000",
+      "victim_usdx": "12000000",
+      "attacker_gain_wei": 4407285053127372237,
+      "victim_loss_wei": 82896011505860033358,
+      "attacker_gain_usdx": 4.407285053127373,
+      "attacker_gain_usd_gross": 4.400720635626848
+    },
+    "circulating_cap_best_x4M_y2044289": {
+      "attacker_usdx": "4000000",
+      "victim_usdx": "2044289",
+      "attacker_gain_wei": 3396076106412463442,
+      "victim_loss_wei": 33636199596918825612,
+      "attacker_gain_usdx": 3.3960761064124636,
+      "attacker_gain_usd_gross": 3.391017831043996
+    },
+    "circulating_cap_x3M_y3044289": {
+      "attacker_usdx": "3000000",
+      "victim_usdx": "3044289",
+      "attacker_gain_wei": 2918422484262940953,
+      "victim_loss_wei": 37567609195142481195,
+      "attacker_gain_usdx": 2.9184224842629414,
+      "attacker_gain_usd_gross": 2.9140756486490234
+    },
+    "theoretical_unbounded_x20M_y40M": {
+      "attacker_usdx": "20000000",
+      "victim_usdx": "40000000",
+      "attacker_gain_wei": 515633047851663744207,
+      "victim_loss_wei": 1433916770255775000610,
+      "note": "requires >live circulating USDx; not live-feasible",
+      "attacker_gain_usdx": 515.6330478516637,
+      "attacker_gain_usd_gross": 514.8650397554402
+    }
+  },
+  "conditional_optimized_under_circulating_usdx_cap": {
+    "attacker_usdx": 4000000,
+    "victim_usdx": 2044289,
+    "attacker_share_of_pre_existing": "x/(A+x) approx 10.1% of A? shares from 4M deposit ~3.76M of 37.24M ~10.1%",
+    "gross_gain_usdx": 3.3960761064124636,
+    "gross_gain_usd": 3.391017831043996,
+    "gas_usd": 0.08490213271967686,
+    "net_usd_after_gas_and_exit_fee": 3.296115698324319,
+    "note": "Max of live circulating-USDx-constrained sweep (attacker+victim <= USDx outside vault 6,044,289.27). Below $5 floor."
+  },
+  "under_500_budget": {
+    "max_attacker_usdx": 500,
+    "gross_gain_usdx": 3.03134813861e-07,
+    "gross_gain_usd": 3.026833106218992e-07,
+    "gas_usd": 0.08490213271967686,
+    "net_usd": -0.08490183003636624,
+    "note": "Even assuming an impossible 12M victim, gross gain is 3.03e-7 USDx; with real external USDx cap ~1.5e-7; net deeply negative after gas."
+  },
+  "min_capital_for_gas_breakeven_usd": 352164.37015994795,
+  "min_capital_shortfall_vs_500_usd": 351664.37015994795,
+  "usdx_external_cap": 6044289267385138808067674,
+  "reward_window": {
+    "periodFinish": 1797947411,
+    "periodFinish_iso": "2026-12-22T13:50:11Z",
+    "unvested_we": 6104945382323734049312,
+    "unvested_usdx": 6104.9453823237345,
+    "remaining_seconds_at_pin": 47904
+  },
+  "exit": {
+    "curve_susdx_to_usdx_1e24_out": "466350806427057202311699 wei (~466,350.81 USDx)",
+    "curve_susdx_to_usdx_3e24_out": "466805349734654624842022 wei (~466,805.35 USDx)",
+    "note": "Full $4M principal cannot exit via Curve; vault redeem needs 7d cooldown + REDEMPTION_SERVICER Safe service."
+  }
+}

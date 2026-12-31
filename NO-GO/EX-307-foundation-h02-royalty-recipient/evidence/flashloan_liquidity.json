@@ -1,0 +1,36 @@
+{
+  "pinned_block": 26739869,
+  "hypothetical_only": "Only relevant if a victim listing existed; no victim listing exists now.",
+  "aave_v3_ethereum": {
+    "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+    "pool_code_bytes": 4803,
+    "aWETH": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+    "aWETH_weth_balance_wei": 405054599363901752549895,
+    "aWETH_weth_balance": 405054.5993639018,
+    "flashloan_premium_total_bps": 5,
+    "fee_on_1_eth_usd": 0.7730501908,
+    "path": "flashLoanSimple(WETH, P, ...) -> WETH.withdraw(P) -> Market.buyV2{value:P} -> receives ETH payout P (fee=0) -> WETH.deposit(P) -> approve/repay P + 0.0005*P"
+  },
+  "balancer_v2": {
+    "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "vault_weth_balance_wei": 1215463723539264200745,
+    "vault_weth_balance": 1215.4637235392643,
+    "protocolFeesCollector": "0xce88686553686DA562CE7Cea497CE749DA109f9F",
+    "flash_loan_fee_percentage": 0,
+    "fee_on_1_eth_usd": 0,
+    "path": "Vault.flashLoan(recipient, [WETH], [P], userData) -> unwrap WETH -> buyV2 -> ETH payout -> wrap WETH -> approve/repay exact P (0 fee)"
+  },
+  "uniswap_v3_weth_usdc_005": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 liquidity=1356086332472183795 (flash fee 0.05% if used)",
+  "repayment_math": {
+    "example_price": "1 ETH",
+    "attacker_receives_from_market": "1 ETH (protocol fee 0; creator recipient 0 receives price - fee)",
+    "seller_receives": "0",
+    "flashloan_repayment": {
+      "balancer": "1 ETH (fee 0)",
+      "aave": "1.0005 ETH (fee 0.0005 ETH = $0.773)"
+    },
+    "gas_measured_units_deploy_list_buy": 1124485,
+    "gas_usd_at_pin": 0.06858377669469153
+  },
+  "final_determination": "feasible (Balancer V2 zero-fee WETH; Aave 5 bps) only if a victim listing exists; no victim listing exists now, so no live use. Min capital with Balancer = gas ~$0.07; with Aave 1 ETH = $0.84."
+}

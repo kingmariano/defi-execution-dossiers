@@ -1,0 +1,34 @@
+{
+  "pin": 26740056,
+  "executeSwap_empty_routes_rpc_error": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+      "code": 3,
+      "message": "execution reverted",
+      "data": "0x0a4f9ef2"
+    }
+  },
+  "cancelAndRecoverSodax_nonoperator_error": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "error": {
+      "code": 3,
+      "message": "execution reverted",
+      "data": "0x9e5c42e8"
+    }
+  },
+  "decoded_reverts": {
+    "0x0a4f9ef2": "SwapDisabled()",
+    "0x9e5c42e8": "NotAuthorizer()"
+  },
+  "selectors": {
+    "SwapDisabled()": "0x0a4f9ef2",
+    "NotAuthorizer()": "0x9e5c42e8",
+    "SoftAttemptOnlySelf()": "0xcf433759",
+    "SodaxOpenDisabled()": "0x49761064",
+    "BadRouteKind(uint8)": "0x0df8c631",
+    "AllSoftAttemptsFailed()": "0xff5c7184"
+  },
+  "note": "swapEnabled=false is the first check in executeSwap, so executeSwap reverts SwapDisabled() before route parsing; cancelAndRecoverSodax operator gate also verified."
+}

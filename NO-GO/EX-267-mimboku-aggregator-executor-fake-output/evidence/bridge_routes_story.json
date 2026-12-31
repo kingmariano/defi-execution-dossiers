@@ -1,0 +1,32 @@
+{
+  "documented_routes": {
+    "eth_to_story": {
+      "primary": [
+        "deBridge DLN (https://app.debridge.finance, ETH -> IP on chain 1514)",
+        "Stargate LayerZero V2 (EID 30364; USDC.e/USDT OFTs, token_messaging=true)",
+        "Orbiter Finance (ETH -> Story)",
+        "thirdweb Universal Bridge"
+      ],
+      "source": "Story docs FAQ / LayerZero lz-address-book STGAddresses.sol / Story build page",
+      "fee_time_note": "deBridge/Stargate fixed relayer/gas fees typically exceed $0.01; exact live quote attempt hit HTTP 429 rate limit at 2026-12-30T02:10Z (UNVERIFIED).",
+      "minimum": "bridge minimum likely > $0.01 residue; gas token IP needed for the exploit itself."
+    },
+    "story_to_eth": {
+      "primary": [
+        "deBridge DLN Story -> Ethereum",
+        "Stargate USDC.e OFT (0xF1815bd50389c46847f0Bda824eC8da914045D14) -> Ethereum",
+        "Orbiter Finance"
+      ],
+      "source": "Story docs FAQ / LayerZero address book",
+      "fee_time_note": "Fixed bridge fee dominates the 0.009998 USDT nominal residue -> not economical for this dust; repatriate only aggregated with larger funds."
+    }
+  },
+  "live_quote_status": "UNVERIFIED: LI.FI /v1/quote returned HTTP 429 (rate limit) for ETH->Story and Story->ETH; no quote saved as fact. Verdict does not depend on it because nominal residue is $0.009998 << $5.",
+  "exit_liquidity_checks": {
+    "mimboku_v2_factory_getPair_USDT_WIP": "0x0000000000000000000000000000000000000000 at Story latest (factory 0x6d3e2f58954bf4e1d0c4ba26a85a1b49b2e244c6)",
+    "mimboku_v2_factory_getPair_USDT_USDC_E": "0x0000000000000000000000000000000000000000",
+    "geckoterminal_story_token": "top_pools=[], price_usd=null, volume_usd.h24=0.0",
+    "dexscreener": "only returned pair labelled chainId=telos at 0x45B47C9207Fa8298863991f1b02a5b0e77bab7b6; eth_getCode on Story = 0x (not a Story pair)",
+    "usdt_token_code": "2227 bytes; no quoteSend/send/lzReceive selectors (not a direct LayerZero OFT)"
+  }
+}

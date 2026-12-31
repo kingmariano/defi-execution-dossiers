@@ -1,0 +1,11 @@
+function hook(address sender, uint256 amount0Out, uint256 amount1Out, bytes calldata data) external {
+    if (sender != address(this)) revert Unauthorized();
+
+    VelodromeCallbackData memory v = abi.decode(data, (VelodromeCallbackData));
+    uint256 maxRepay = amount0Out == 0 ? amount1Out : amount0Out;
+    uint256 actualRepay = EXA_USDC.repayAtMaturity(v.maturity, v.positionAssets, maxRepay, v.borrower);
+    assert(actualRepay == maxRepay);
+    v.collateralMarket.withdraw(v.collateralAssets, msg.sender, v.borrower);
+  }
+
+  

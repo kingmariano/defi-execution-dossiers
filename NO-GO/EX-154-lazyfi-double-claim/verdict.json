@@ -1,0 +1,112 @@
+{
+ "ex_id": "EX-154",
+ "protocol": "LazyFi",
+ "chain": "NEAR",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 230532365,
+ "state_checked_at": "2026-12-24T21:05:38Z",
+ "min_capital_usd": 0.05,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (unnecessary: exploit needs only gas dust; trigger is missing signed payload)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 13.53,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> CEX Kraken/Coinbase sell ETH->NEAR, withdraw NEAR to attacker account (1-5 min, small NEAR withdrawal fee ~UNVERIFIED exact); fallback Wormhole WTT Ethereum token bridge 0x3ee18B2214AFF97000D974cf647E7C347E8fa585 -> NEAR (15-30 min guardians; source gas + NEAR fee). NEAR is native gas token; 0.05-0.1 NEAR ($0.11-0.22) covers batch gas.",
+ "bridge_route_chain_to_eth": "NEAR -> CEX Kraken/Coinbase deposit NEAR, sell NEAR/ETH, withdraw ETH (fixed ETH withdrawal fee ~$0.3-1 UNVERIFIED exact); on-chain fallback Ref Finance swap NEAR -> Wormhole-supported wrapped asset then Wormhole WTT NEAR->Ethereum (under minute to 15-30 min; source fee + Ethereum gas). Not executable now: trigger missing.",
+ "private_mempool": "NEAR has no public mempool or private relay/Flashbots equivalent; transactions go via RPC to block producers. Exploit is one atomic transaction with N FunctionCall actions; payload is ed25519-bound to sender=predecessor so copycat cannot reuse for its own account; replace-by/nonce replay rejected; direct RPC submission; worst-case gas dust (~0.01 NEAR).",
+ "siblings": [
+  "No same-code contract on NEAR or other chains: code hash B8xdABd7dZeszDfHbetRAptUXo1ch38FJEmGz7Mp7BJr sole deployment app-rewards.lazyfi-wallet.near; parent lazyfi-wallet.near and lazyfi.near/ludero.near are EOAs/no code.",
+  "pocs/INDEX.csv has only EX-154 for LazyFi; no EX-01..EX-83 report mentions LazyFi; no duplicate overlap."
+ ],
+ "blockers": [
+  "No valid unclaimed backend-signed reward payload for an attacker-controlled account: get_rewards requires signed sender field == predecessor_account_id; live mutations of id/amount/sender/timestamp all return 'Sorry, invalid signature'; 33/33 historical payload senders exist (third-party accounts); cannot forge ed25519.",
+  "Trigger API is dead: api.lazyfi.gg and app.lazyfi.gg fail DNS resolution (curl http=000) on 2026-12-24; no public backend to sign a payload for attacker account.",
+  "Cannot install key/change state: owner is contract itself app-rewards.lazyfi-wallet.near with one FullAccess key held by protocol; add_public_key/change_owner require predecessor==owner; new() view stops at ProhibitedInView predecessor read; ft_transfer_callback requires predecessor==current account."
+ ],
+ "risks": [
+  {
+   "risk": "Trigger unavailable: no signed payload for attacker account; API DNS dead",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified blocker; do not execute; only valid flip is supply a valid signed payload for attacker's own account from off-chain history"
+  },
+  {
+   "risk": "Signature/contract bypass: forge or mutate payload/sender",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Live mutation tests all invalid signature; ed25519 over full data; predecessor==sender; contract owner/key immutable without protocol key"
+  },
+  {
+   "risk": "Contract/admin: owner upgrades/keys state",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Owner=self, one FullAccess key protocol-held; no admin/upgrade export; add_public_key predecessor==owner"
+  },
+  {
+   "risk": "Smart contract: async callback race/claimed map",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Bug confirmed in exact live Wasm sandbox (10x payout); requires valid payload to exploit; replay after callback blocked"
+  },
+  {
+   "risk": "Execution: RPC failure, bad signature, gas over 1000 TGas, nonce",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Preflight view signature check; single atomic tx; batch gas checked <=1000 TGas; stop on invalid signature or missing env; gas dust <0.05 NEAR"
+  },
+  {
+   "risk": "MEV/copycat: replay of signed tx/payload by another account",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No public mempool; sender-bound signature prevents other-account reuse; nonce replay rejected; direct RPC"
+  },
+  {
+   "risk": "Bridge/exit: NEAR->ETH route delay or fee",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Only conditional if trigger exists; CEX fallback or Wormhole NEAR->Ethereum; tiny size"
+  },
+  {
+   "risk": "Regulatory/legal: unauthorized reward claim",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Read-only analysis; no broadcast; user decides; contract bug, not executed"
+  },
+  {
+   "risk": "Counterparty/token behavior: 19 FT tokens include spam/unpriced, storage opt-in",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Count only liquid NEAR/USDT.e/USDC.e/WBTC; ignore unpriced spam; FT opt-in dust"
+  },
+  {
+   "risk": "Historical claimed-set membership cannot be read in view",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "UNVERIFIED but irrelevant: sender binding prevents attacker use of others' payloads; tested valid payload stops at predecessor host call"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/lazyfi_double_claim.js",
+  "broadcast/package.json",
+  "broadcast/run.sh",
+  "evidence/api_dns_check.txt",
+  "evidence/calculations.json",
+  "evidence/compute_economics.py",
+  "evidence/fetch_lazyfi_live.py",
+  "evidence/live_state.json",
+  "evidence/near_protocol_config.json",
+  "evidence/poc_rerun.log",
+  "evidence/raw_view_code.json",
+  "verdict.json"
+ ]
+}

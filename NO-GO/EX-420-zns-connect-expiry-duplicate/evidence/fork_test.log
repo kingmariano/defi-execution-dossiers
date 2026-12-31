@@ -1,0 +1,48 @@
+Compiling 3 files with Solc 0.8.28
+Solc 0.8.28 finished in 3.29s
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> src/EX420Expiry.s.sol:90:67:
+   |
+90 |     function _mint(IRegistry r, address who, string memory label, uint256 exp, uint256 price) internal {
+   |                                                                   ^^^^^^^^^^^
+
+
+Ran 6 tests for test/EX420Fork.t.sol:EX420ForkTest
+[PASS] test_boundary_exact_expiry_takeover() (gas: 585655)
+Logs:
+  domain: t
+  victim: 0x7d477EA91aBc560c1E5f36821C140B96cADa766e
+  expiry: 1803242789
+  price_wei: 1763341067285382
+  new_token_id: 3492
+  register_gas_used: 466736
+  canonical_owner_after: 0x00000000000000000000000000000000000A11cE
+
+[PASS] test_duplicate_survives_victim_renewal() (gas: 650421)
+[PASS] test_expiry_minus_one_reverts() (gas: 106743)
+[PASS] test_expiry_plus_one_reverts() (gas: 106911)
+[PASS] test_pinned_state() (gas: 284926)
+Logs:
+  tokenID: 3492
+  price_len1_wei: 1763341067285382
+  zns_oracle_eth_usd_1e18: 2155000000000000000000
+  expiry_2845: 1803169099
+  owner_2845: 0x12b581d51C95aD0Bb8824e31cE588df0429a5c0c
+  expiry_3085: 1803242789
+  owner_3085: 0x7d477EA91aBc560c1E5f36821C140B96cADa766e
+  expiry_3190: 1803390175
+  owner_3190: 0x63A3BB359Ec36656B0D1c242099483110CAAC839
+  expiry_3230: 1803470441
+  owner_3230: 0x286438884Aadabd18058edA12EFE3FDFf840eFf3
+
+[PASS] test_unprivileged_admin_reverts_and_lender_balances() (gas: 73066)
+Logs:
+  registry_eth_balance: 867749419953596
+  balancer_vault_weth: 19698337700988775624
+  aave_base_pool_weth: 171659052948867
+  weth_total_supply: 281865180753730393081940
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 97.24ms (8.35ms CPU time)
+
+Ran 1 test suite in 98.33ms (97.24ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

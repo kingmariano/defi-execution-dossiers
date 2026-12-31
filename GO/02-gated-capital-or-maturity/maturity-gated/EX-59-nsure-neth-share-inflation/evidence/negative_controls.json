@@ -1,0 +1,51 @@
+{
+ "block": 26682521,
+ "fork_command": "ETH_RPC=<ethereum archive rpc> forge test -vv (pinned 26682521)",
+ "cases": [
+  {
+   "name": "16_wei_insufficient",
+   "result": "PASS (negative control)",
+   "detail": "convert{value:16 wei}(16) mints 651.325007928992045833 nETH < remaining capacity 682.642290828713010419 nETH; deposit(0, remaining) reverts exceed total limit"
+  },
+  {
+   "name": "17_wei_setup_and_capacity_full",
+   "result": "PASS",
+   "detail": "convert 17 wei mints 692.032820924554048697 nETH; deposit 682.642290828713010419 nETH fills capacity to 100000e18"
+  },
+  {
+   "name": "same_block_exit_rejected",
+   "result": "PASS (negative control)",
+   "detail": "exit(1) same block reverts due depositAt < block.number check (flashloan rejected)"
+  },
+  {
+   "name": "additional_deposit_over_capacity_reverts",
+   "result": "PASS (negative control)",
+   "detail": "deposit(0,1) after capacity full reverts"
+  },
+  {
+   "name": "same_block_claim_zero",
+   "result": "PASS",
+   "detail": "claim(0) immediately after deposit yields 0 NSURE"
+  },
+  {
+   "name": "1yr_claim",
+   "result": "PASS",
+   "detail": "after 2,628,000 blocks claim(0) yields 32,291.710925361440244861 NSURE"
+  },
+  {
+   "name": "uniswap_v2_sell_1yr",
+   "result": "PASS",
+   "detail": "swapExactTokensForETH of 32,291.710925361440244861 NSURE returns 8,114,080,651,647,591 wei ETH against live reserves"
+  },
+  {
+   "name": "convert_exit_roundtrip_no_profit",
+   "result": "PASS (negative control)",
+   "detail": "convert 1000 wei then exit all minted next block; ETH delta vs start -1 wei; no ETH profit"
+  },
+  {
+   "name": "admin_owner_paths_revert",
+   "result": "PASS (negative control)",
+   "detail": "unprivileged updateBlockReward/setSigner/setCapacityMax/switchDeposit/setOperator/setMaxConvert all revert"
+  }
+ ]
+}

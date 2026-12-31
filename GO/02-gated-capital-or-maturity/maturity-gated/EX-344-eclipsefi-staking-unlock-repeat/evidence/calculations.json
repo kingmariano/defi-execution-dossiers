@@ -1,0 +1,128 @@
+{
+ "pin_block": 62813546,
+ "state_checked_at": "2026-12-30T05:42:31Z",
+ "contract": {
+  "staking": "neutron19q93n64nyet24ynvw04qjqmejffkmyxakdvl08sf3n3yeyr92lrs2makhx",
+  "code_id": 3076,
+  "code_sha256": "F9039F712F211439876069BF486622E5207DD2C1E410B9F8303D7AF3960D3B25",
+  "eclip_denom": "factory/neutron10sr06r3qkhn7xzpw3339wuj77hu06mzna6uht0/eclip",
+  "eclip_balance_base": 31579372864377,
+  "eclip_balance_tokens": 31579372.864377,
+  "internal_principal_base": 30401532639924,
+  "internal_principal_tokens": 30401532.639924,
+  "reward_surplus_base": 1177840224453,
+  "reward_surplus_tokens": 1177840.224453,
+  "eclip_per_second_base": 54612,
+  "decreasing_rewards_date_unix": 1765182275,
+  "total_essence_base": 28881804766502,
+  "total_essence_tokens": 28881804.766502,
+  "paused": false,
+  "lock_schedule": [
+   [
+    2592000,
+    1495896909
+   ],
+   [
+    7776000,
+    33600522921
+   ],
+   [
+    15552000,
+    65472738514
+   ],
+   [
+    23328000,
+    171338795515
+   ],
+   [
+    31536000,
+    2798267560524
+   ]
+  ],
+  "penalty_multiplier": "0.5"
+ },
+ "decay": {
+  "decreasing_period_seconds": 604800,
+  "steps_to_catch_up": 56,
+  "eps_after_56_floor_base": 31087,
+  "eps_floor_eclip_per_s": 0.031087,
+  "note": "update_eclip_per_second decays 1% and advances date 7d per execute while date<block_time; 56 calls from current stale date reach floor; used as conservative per-call payout."
+ },
+ "plan": {
+  "capital_C_eclip": 50000,
+  "buy_cost_from_pool_atom": 6.060689,
+  "buy_cost_basis": "pin reverse_simulation 50,000 ECLIP",
+  "funding_usdc_to_buy_atom": 5.6,
+  "funding_basis": "live SQS Osmosis USDC->ATOM quote 5.5 USDC -> 5.998292 ATOM at spot; 5.60 USDC covers 6.060689 ATOM + 0.012 ATOM->NTRN gas; exact tx quote must be re-run",
+  "accrual_days": 1,
+  "accrual_seconds": 86400,
+  "per_unlock_floor_eclip_base": 4641806,
+  "per_unlock_floor_eclip": 4.641806,
+  "target_rewards_Q_eclip": 200000,
+  "unlock_messages_N": 43087,
+  "assumed_gas_per_msg": 800000,
+  "total_gas_est": 34469600000,
+  "max_block_gas": 330000000,
+  "block_time_s_est": 6.9,
+  "execution_blocks_est": 104.45333333333333,
+  "execution_minutes_est": 12.0,
+  "sell_Q_conservative_atom": 22.220526,
+  "sell_Q_conservative_basis": "pin simulation of 200,000 ECLIP on current pool (pre-buy state; post-buy state is deeper/higher price, so this is a lower bound)",
+  "exit_atom_to_usdc_sqs": 20.251913,
+  "exit_quote_raw": "SQS tokenIn=22220526 ibc/2739... -> 20251913 micro USDC (0.902% cumulative route fee/slippage)",
+  "fixed_bridge_exit_gas_buffer_usd": 0.75,
+  "expected_net_usd": 13.9019,
+  "min_capital_usd": 5.75,
+  "min_capital_breakdown": "5.60 USDC funding + ~0.10 Ethereum/CCTP/Noble/Osmosis/OSMO gas; Neutron gas funded by 0.012 ATOM swapped to ~209 NTRN (ATOM/NTRN 1 ATOM -> 17,427 NTRN; tx gas ~30B*0.0065 untrn=195 NTRN)",
+  "maturity_days": 1,
+  "maturity_note": "T0+24h accrual then ~12-15 min batched unlock execution",
+  "worst_case_loss_usd": 5.75
+ },
+ "max_case": {
+  "drain_tokens_Qmax_eclip": 31629372.864377,
+  "sell_Qmax_conservative_atom": 338.490066,
+  "exit_atom_to_usdc_sqs": 308.379367,
+  "fixed_buffer_usd": 0.75,
+  "funding_usd": 5.6,
+  "max_net_usd": 302.0294,
+  "unlock_messages_1d": 6814024,
+  "execution_hours_1d": 31.66,
+  "unlock_messages_7d_accrual": 973432,
+  "execution_hours_7d": 4.52,
+  "note": "Max drains entire contract balance including our 50k bonded principal; requires 7d accrual + ~4h execution (or 1d accrual + ~28h execution). Exit capped by the single ECLIP/ATOM pool (373.63 ATOM / 3,177,147 ECLIP, ~$340 side)."
+ },
+ "top_account_checks": {
+  "address": "neutron15fhr3305rajmmt8g48h9hnnnxt9qm4az2jwh0j",
+  "bonded_creation_date": 1750355055,
+  "stored_accumulated_rewards_base": 49641951661,
+  "stored_claim_date": 1758998668,
+  "unlock_1_call_base": 113076973829,
+  "unlock_3_calls_total_base": 341809332755,
+  "unlock_10_calls_total_base": 1142372588996,
+  "per_subsequent_call_base": 114366179463,
+  "gas_10_calls": 6882890,
+  "note": "live REST simulation proves repeated Unlock pays same bonded tier-4 reward every call (penalty 0)."
+ },
+ "negative_controls": {
+  "atomic_stake_lock_bond_unlock_same_tx": "FAILS at message index 3 (unlock): invalid coins (zero payout; accrued_rewards=0 because block_time-claim_date=0) -> atomic flashloan cannot repay",
+  "unlock_without_locker": "FAILS: It is required to lock before unlocking!",
+  "bond_for_non_whitelisted": "FAILS: Sender does not have access permissions!"
+ },
+ "dossier_reconciliation": {
+  "dossier_pin": 62795215,
+  "live_pin": 62813546,
+  "eps_dossier": 55164,
+  "eps_live": 54612,
+  "eps_change": "-1% (one decay step)",
+  "balance_dossier_base": 31607212245590,
+  "balance_live_base": 31579372864377,
+  "surplus_dossier_base": 1185195456666,
+  "surplus_live_base": 1177840224453,
+  "eclip_price_dossier_usd": 0.00106207,
+  "eclip_price_live_onchain_usd_per_eclip": 0.0001016,
+  "eclip_price_error": "CoinGecko eclipse-fi last_updated_at=1794801504 (stale, ~44d old) and ~10.4x above live on-chain ECLIP/ATOM pool price; dossier $33.6k valuation and $1,212 10-call estimate are ~10x overstated and ignore exit depth.",
+  "payout_dossier_10calls_base": 1141055622980,
+  "payout_live_10calls_base": 1142372588996,
+  "payout_diff": "+0.115% (state/time drift)"
+ }
+}

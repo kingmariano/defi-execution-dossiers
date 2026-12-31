@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-08",
+  "protocol": "Set Protocol V1",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.3327776170487297,
+  "max_profit_usd": 4.20820419461079,
+  "min_capital_usd": 62627.7,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Capital-gated far beyond $500: break-even $1,436.04; min net-positive after gas $62,627.70 (profit $0.3367, gas $0.3158, net +$0.0209); min net>$5 $970,304.08; $500 attempt loses $0.3328 (1 baseSet unit $0.0561 + gas $0.2767).",
+    "cUSDC token not acquirable at required size: mintGuardianPaused(cUSDC)=true and cDAI paused; DEX inventory only 22,987.80 cUSDC ($582); zero-fee Balancer flashloan max 39,358.75 cUSDC ($996.69) below break-even; Aave/Morpho/Maker/dYdX hold 0 cUSDC.",
+    "Dossier 'executable_now' relies on Foundry vm.prank from EOA holder 0xAa2c...bd10 (12,400,669 cUSDC = $314,026) not controlled by the attacker; demo net at live state is +$1.3675, not $1.4752 (gas $0.3158 vs $0.2076).",
+    "Dossier max bound $13,152.19 requires ~94.4B cUSDC tokens, exceeding total cUSDC supply 290,086,685.75 tokens ($7.35M); supply-capped max ~$40.40 gross (requires 100% of cUSDC); largest observable single holder (30.4M cUSDC contract) yields only $4.2082 gross/$3.8924 net <$5; EOA holder $1.6833 gross.",
+    "One-shot, not loopable: donation threshold grows by prior profit; same capital gives 0 next cycle; extracting more needs capital growing by ~181,763x leverage; no trivial loop exceeds $5.",
+    "No sibling better: 10 live d18a siblings all entryFee=0/Default but u>=173,698 (INTBTC best efficiency) and all use cUSDC/cDAI (mint paused); cross-chain none (Set V1 Ethereum only)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

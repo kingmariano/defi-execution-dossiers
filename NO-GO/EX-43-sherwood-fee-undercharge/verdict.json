@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-43",
+  "protocol": "Sherwood",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 143723357,
+  "state_checked_at": "2026-12-22T00:34:57Z",
+  "min_capital_usd": 1000.0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (flashloan cannot turn negative fee carry positive; round-trip short by pFee)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Arbitrum Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() ~10 min (L1 gas ~$0.01); Across Ethereum USDC->Robinhood USDG 1000->999.294 USDG fee 0.705778 USDC (0.071%), ~1s, min 0.500152 USDC; gas token ETH on Robinhood Chain",
+  "bridge_route_chain_to_eth": "Across USDG->Ethereum USDC 1000 USDG->999.282999 USDC fee 0.717001 USDG (0.0717%), fill ~8s, min 0.500152 USDG; then Uniswap V3 0.05% USDC/WETH mainnet 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640; fallback canonical 7-day Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9",
+  "private_mempool": "Robinhood Chain (Arbitrum Nitro) has no public mempool/known private relay; submit via sequencer https://rpc.mainnet.chain.robinhood.com/ or trusted RPC; FIFO ordering; proof bound to recipient",
+  "siblings": [
+    "SherwoodVault primary 0xf54013b8BE8fdFcF0CD1fD727c803F16c2450736 (Robinhood; ~$49.4k+ TVL; same fee-undercharge, $0 extractable)",
+    "SherwoodVault Ethereum 0xF5Ba889964FFC6a90797F1fdDA0c8df713281D23 (live 1.267727834513 ETH / 12 leaves at ETH block 26682440; same own-note fee formula, $0 extractable; changed vs dossier)",
+    "legacy vault 0xf5Ba889964FFC6a90797F1fdDA0c8df713281D23 Robinhood (0.0001 ETH + 0.018668 USDG dust)",
+    "legacy vault 0xe8843fa56945ebe802d1bad972b02374f5b34a82 Robinhood (0.000375333 ETH dust)",
+    "qVault 0x3f1Cc50ee664e82608E9Bb1fAA4c77daF72c0743 Robinhood (0.001 ETH dust)",
+    "zkcash Solana GiZYK8HpC75FGAAamAiJryMrykGQAJ91gEGGtxzgtCmJ (15.2707 SOL claim; source unavailable UNVERIFIED)"
+  ],
+  "blockers": [
+    "Fee undercharge is an own-note fee discount, not profit: own 1000 USDG deposit -> 997.5 USDG withdrawal, absolute net -2.5 USDG before gas (-$2.59 incl 2.9M gas at 0.0201 gwei), max positive extraction $0",
+    "Dossier net_usd=2.5 counted whale-gifted principal as profit; PoC funded attacker via vm.prank and measured ending balance from zero; own-capital live fork at block 143723357 proves negative net",
+    "Value conservation caps outflow at input note: sumIns+publicAmount=sumOuts and publicAmount=extAmount-fee, so payout = V - pFee < V at every size",
+    "Ethereum sibling state changed vs dossier (0.00023 ETH claimed -> live 1.267727834513 ETH at block 26682440) but same own-note fee formula gives no positive extraction"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (proof state/root changes or revert)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight tree/root/fee checks, immutable verified bytecode, regenerate proof if tree state changes"
+    },
+    {
+      "risk": "Market (USDG depeg or exit liquidity)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across quote 0.0717%, USDG/WETH pool ~$8M; own-capital negative even at par"
+    },
+    {
+      "risk": "Execution (gas/RPC/revert or note stuck)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run default, preflight checks, atomic transact, proof regeneration; note remains spendable"
+    },
+    {
+      "risk": "MEV/front-running/copycat",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No public mempool on Robinhood Chain; proof binds recipient/feeRecipient; replay non-stealable"
+    },
+    {
+      "risk": "Bridge (Across/canonical delay or failure)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across ~8s with min/max limits; canonical 7-day Outbox fallback and mainnet USDC/WETH pool"
+    },
+    {
+      "risk": "Regulatory/legal (privacy mixer AML/sanctions)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not operate; no positive economics; transaction not broadcast"
+    },
+    {
+      "risk": "Counterparty/admin",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Vault immutable; admin can only change fees/quote list, cannot move funds or replay proof"
+    },
+    {
+      "risk": "Accounting false positive",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live own-capital fork shows -2.5 USDG absolute; verify net formula before any execution"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/gen_fee_proofs.js",
+    "broadcast/run.sh",
+    "broadcast/script/FeeProofData.sol",
+    "broadcast/script/FeeUndercharge.s.sol",
+    "broadcast/submit.sh",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_test.log",
+    "evidence/calculations.md",
+    "evidence/deployed_SherwoodVault.sol",
+    "evidence/ethereum_vault_reads.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_FeeUnderchargeLive.t.sol",
+    "evidence/fork_test_generated_proof.log",
+    "evidence/pinned_block_143723357.json",
+    "evidence/raw_rpc_live.json",
+    "verdict.json"
+  ]
+}

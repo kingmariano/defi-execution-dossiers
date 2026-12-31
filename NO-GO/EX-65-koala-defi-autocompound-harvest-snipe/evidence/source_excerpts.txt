@@ -1,0 +1,169 @@
+Source: archived verified source research/campaigns/remaining-defi-categories/waves/wave_13/work/koala-defi/src/bsc/NALISAutoCompound_0xf7fad1cd5744e0a4c041761a9fa81b1c6f81f6cd_047a1e78ce39f28b__NALISAutoCompound.sol
+Deployed runtime keccak 0x83cb61666d26f942fb8bd2f50d41be452ac552d12d11def06afd4252f0a9e407 (10,760 bytes)
+--- deposit / withdraw / _earn ---
+    modifier notContract() {
+        require(!_isContract(msg.sender), "contract not allowed");
+        require(msg.sender == tx.origin, "proxy contract not allowed");
+        _;
+    }
+
+    /**
+     * @notice Deposits funds into the NALIS Vault
+     * @dev Only possible when contract not paused.
+     * @param _amount: number of tokens to deposit (in NALIS)
+     */
+    function deposit(uint256 _amount) external whenNotPaused notContract {
+        require(_amount > 0, "Nothing to deposit");
+
+        uint256 pool = balanceOf();
+        // manage nalis burn trsf tax
+        uint256 balanceBefore = token.balanceOf(address(this));
+        token.safeTransferFrom(msg.sender, address(this), _amount);
+        _amount = token.balanceOf(address(this)).sub(balanceBefore);
+        
+        // Manage the 2% lost with the deposit on the masterchef and count/substract them into the shares value
+        // Tokens will be added into the Masterchef and never count but this have no impact on Masterchef
+        uint256 burnTax = _amount.mul(nalis.burnRateTax()).div(10000); //TODO Need test
+        _amount = _amount.sub(burnTax);
+
+        uint256 currentShares = 0;
+        if (totalShares != 0) {
+            currentShares = (_amount.mul(totalShares)).div(pool);
+        } else {
+            currentShares = _amount;
+        }
+        
+        UserInfo storage user = userInfo[msg.sender];
+
+        user.shares = user.shares.add(currentShares);
+        user.lastDepositedTime = block.timestamp;
+
+        totalShares = totalShares.add(currentShares);
+
+        user.nalisAtLastUserAction = user.shares.mul(balanceOf()).div(totalShares);
+        user.lastUserActionTime = block.timestamp;
+
+        _earn();
+
+        emit Deposit(msg.sender, _amount, currentShares, block.timestamp);
+    }
+
+    /**
+     * @notice Withdraws all funds for a user
+     */
+    function withdrawAll() external notContract {
+        withdraw(userInfo[msg.sender].shares);
+    }
+
+    /**
+     * @notice Reinvests NALIS tokens into MasterChef
+     * @dev Only possible when contract not paused.
+     */
+    function harvest() external notContract whenNotPaused {
+        //Call the deposit harvest tokens to this contract
+        IMasterChef(masterchef).deposit(masterchefPID, 0, referrer, false);
+
+        uint256 bal = available();
+        uint256 currentPerformanceFee = bal.mul(performanceFee).div(10000);
+        token.safeTransfer(treasury, currentPerformanceFee);
+
+        uint256 currentCallFee = bal.mul(callFee).div(10000);
+        token.safeTransfer(msg.sender, currentCallFee);
+
+        _earn();
+
+        lastHarvestedTime = block.timestamp;
+
+        emit Harvest(msg.sender, currentPerformanceFee, currentCallFee);
+    }
+
+    /**
+     * @notice Sets admin address
+    }
+
+    /**
+     * @notice Calculates the price per share
+     */
+    function getPricePerFullShare() external view returns (uint256) {
+        return totalShares == 0 ? 1e18 : balanceOf().mul(1e18).div(totalShares);
+    }
+
+    /**
+     * @notice Withdraws from funds from the NALIS Vault
+     * @param _shares: Number of shares to withdraw
+     */
+    function withdraw(uint256 _shares) public notContract {
+        UserInfo storage user = userInfo[msg.sender];
+        require(_shares > 0, "Nothing to withdraw");
+        require(_shares <= user.shares, "Withdraw amount exceeds balance");
+
+        uint256 currentAmount = (balanceOf().mul(_shares)).div(totalShares);
+        user.shares = user.shares.sub(_shares);
+        totalShares = totalShares.sub(_shares);
+
+        uint256 bal = available();
+        if (bal < currentAmount) {
+            uint256 balWithdraw = currentAmount.sub(bal);
+            IMasterChef(masterchef).withdraw(masterchefPID, balWithdraw);
+            uint256 balAfter = available();
+            uint256 diff = balAfter.sub(bal);
+            if (diff < balWithdraw) {
+                currentAmount = bal.add(diff);
+            }
+        }
+
+        if (block.timestamp < user.lastDepositedTime.add(withdrawFeePeriod)) {
+            uint256 currentWithdrawFee = currentAmount.mul(withdrawFee).div(10000);
+            token.safeTransfer(treasury, currentWithdrawFee);
+            currentAmount = currentAmount.sub(currentWithdrawFee);
+        }
+
+        if (user.shares > 0) {
+            user.nalisAtLastUserAction = user.shares.mul(balanceOf()).div(totalShares);
+        } else {
+            user.nalisAtLastUserAction = 0;
+        }
+
+        user.lastUserActionTime = block.timestamp;
+
+        token.safeTransfer(msg.sender, currentAmount);
+
+        emit Withdraw(msg.sender, currentAmount, _shares);
+    }
+
+    /**
+     * @notice Custom logic for how much the vault allows to be borrowed
+     * @dev The contract puts 100% of the tokens to work.
+     */
+    function available() public view returns (uint256) {
+        return token.balanceOf(address(this));
+    }
+
+    /**
+     * @notice Calculates the total underlying tokens
+     * @dev It includes tokens held by the contract and held in MasterChef
+     */
+    function balanceOf() public view returns (uint256) {
+        (uint256 amount, ) = IMasterChef(masterchef).userInfo(masterchefPID, address(this));
+        return token.balanceOf(address(this)).add(amount);
+    }
+
+    /**
+     * @notice Deposits tokens into MasterChef to earn staking rewards
+     */
+    function _earn() internal {
+        uint256 bal = available();
+        if (bal > 0) {
+            IMasterChef(masterchef).deposit(masterchefPID, bal, referrer, false);
+        }
+    }
+
+    /**
+     * @notice Checks if address is a contract
+     * @dev It prevents contract from being targetted
+     */
+    function _isContract(address addr) internal view returns (bool) {
+        uint256 size;
+        assembly {
+            size := extcodesize(addr)
+        }

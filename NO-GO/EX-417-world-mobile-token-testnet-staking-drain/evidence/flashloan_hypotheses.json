@@ -1,0 +1,97 @@
+{
+ "pinned_block": 77432197,
+ "required_capital": {
+  "asset": "WMTX",
+  "amount_raw": 10784247,
+  "amount_tokens": 10.784247,
+  "usd_at_pin": 0.161636,
+  "recovered_in_same_unstake": true
+ },
+ "hypotheses": [
+  {
+   "id": "H1_atomic_flashloan_of_WMTX",
+   "verdict": "FEASIBLE via Morpho Blue (0 fee); unnecessary because capital is dust",
+   "providers": {
+    "aave_v3_base": {
+     "pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+     "pool_code_bytes": 1933,
+     "getConfiguration_WMTX": "0 (not listed)",
+     "flashloan_fee_bps": 5,
+     "result": "cannot lend WMTX (not a reserve)"
+    },
+    "balancer_v2_vault": {
+     "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+     "vault_code_bytes": 24512,
+     "wmtx_balance_raw": 0,
+     "flashloan_fee_pct": "0 (getProtocolFeesCollector 0xce88...9f9f)",
+     "result": "zero WMTX liquidity"
+    },
+    "morpho_blue": {
+     "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+     "code_bytes": 15623,
+     "wmtx_balance_raw": 93160097721,
+     "wmtx_balance_tokens": 93160.097721,
+     "flashloan_interface": "flashLoan(address token,uint256 assets,bytes data); callback onMorphoFlashLoan(uint256,bytes); repayment via transferFrom(msg.sender, morpho, assets); fee = 0 (verified source)",
+     "fork_test": "test_morpho_zero_fee_flashloan_drain_feasible PASS (gas 881,216): borrow 10,784,247 WMTX, stake/addSomeDays/unstake, approve exact repayment; Morpho balance unchanged; profit 5,492,368 WMTX",
+     "fee_usd": 0.0,
+     "result": "feasible 0-fee WMTX loan"
+    },
+    "uniswap_v3_wmtx_weth_3000": {
+     "pool": "0x28368FcD3feFDf9082E0e7Ed0eFcF19B53359f42",
+     "wmtx_balance_raw": 1,
+     "weth_balance_raw": 1,
+     "liquidity": 0,
+     "result": "empty/dust, unusable for 10.784247 WMTX"
+    },
+    "aerodrome_wmtx_weth_pair": {
+     "pair": "0x1DDa8b6469df243971381f1f3F4137814ca68722",
+     "wmtx_balance_raw": 16816412377,
+     "weth_balance_raw": 158101111817160500,
+     "fee_bps": 30,
+     "flash_swap_needed_repay_raw": 11107774,
+     "fee_tokens": 0.0323527,
+     "fee_usd": 0.000485,
+     "result": "mechanically feasible via pair flash swap callback (not fork-tested; Morpho 0-fee already proven)"
+    }
+   },
+   "math": "Borrow 10,784,247 WMTX, stake, advance 99 months, unstake -> 16,276,615 WMTX; repay 10,784,247 (Morpho fee 0) -> net 5,492,368 WMTX = $0.08232 gross; Morpho loan fee $0."
+  },
+  {
+   "id": "H2_acquisition_only_flashloan",
+   "verdict": "FEASIBLE (Aave V3 WETH 5 bps or Balancer/Morpho 0 fee) but unnecessary",
+   "weth_needed_wei": 101759471475336,
+   "weth_needed_usd": 0.16337,
+   "aave_v3_weth_liquidity_raw": "aWETH 0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7 holds 20,983.397088234825777249 WETH",
+   "aave_fee_bps": 5,
+   "aave_fee_eth": 50879735737,
+   "aave_fee_usd": 8.2e-05,
+   "balancer_v2_weth_balance_raw": 19761045930371639722,
+   "balancer_fee_pct": 0,
+   "morpho_weth_balance_raw": 93093978590170789985582,
+   "morpho_fee_pct": 0,
+   "repayment_math": "Borrow ~0.00010181 WETH, buy 10.784247 WMTX, drain, sell 16.276615 WMTX for 0.000152616 WETH, repay 0.000101810 WETH -> net ~0.0000508 WETH = $0.0816 before ~$0.0088 gas; loan sizes are dust and do not change the $0.0823 cap.",
+   "result": "mechanically feasible, unnecessary"
+  },
+  {
+   "id": "H3_LP_receipt_PT_token_flashloan",
+   "verdict": "NOT APPLICABLE",
+   "reason": "stake() requires plain WMTX ERC20 (transferFrom); no LP/receipt/PT token can be staked. WMTX is not a receipt token; Aerodrome LP token 0x1DDa... totalSupply 51556255833845 raw cannot substitute for WMTX principal."
+  },
+  {
+   "id": "H4_flashloan_plus_collateralized_loop",
+   "verdict": "NOT APPLICABLE",
+   "reason": "No WMTX collateral market on Base (Aave getConfiguration(WMTX)=0; Balancer/Morpho hold lender inventory, no WMTX market/oracle on Aave). One-shot extraction is capped by the contract's 5,492,368 pre-existing WMTX balance; no leverage/loop can raise the cap or create a repeatable stream."
+  },
+  {
+   "id": "H5_cross_chain_non_atomic_substitute",
+   "verdict": "NOT APPLICABLE",
+   "reason": "The vulnerable WMTStakingContractTestnet code exists only on Base (same-address code absent on Ethereum/BSC/Arbitrum/Optimism/Polygon/Avalanche; siblings_scan.json). Attack is atomic in one block on Base; cross-chain is only treasury funding/repatriation and loses money (bridge fees exceed gross)."
+  }
+ ],
+ "final_determination": "unnecessary (capital is dust): 10.784247 WMTX = $0.1617 principal << $500; principal is recovered atomically in unstake(); a 0-fee Morpho Blue WMTX flashloan was fork-proven feasible (881,216 gas) but is unnecessary and only adds contract overhead. Hard one-shot extraction cap 5.492368 WMTX = $0.08232 gross.",
+ "verdict_fields": {
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (capital is dust): required principal 10.784247 WMTX=$0.1617 <<$500, recovered in same unstake(). Mechanically a 0-fee Morpho Blue flashLoan of 10,784,247 WMTX is feasible and fork-proven (Morpho 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb, 93,160.097721 WMTX live balance, test gas 881,216), but unnecessary and not used. Aave V3 Base config(WMTX)=0 (not listed), Balancer V2 Vault WMTX=0, UniV3 WMTX/WETH pool empty. Acquisition-only WETH flashloan also feasible (Aave aWETH 20,983.4 WETH at 5 bps; Balancer/Morpho 0 fee). Final determination: unnecessary (capital dust).",
+  "flashloan_fee_usd": 0.0
+ }
+}

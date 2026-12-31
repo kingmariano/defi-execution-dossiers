@@ -1,0 +1,173 @@
+{
+  "ex_id": "EX-217",
+  "protocol": "EISEN Finance",
+  "chain": "Monad/BSC/Soneium/Mode",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 133677139,
+  "state_checked_at": "2026-12-24T20:01:53Z",
+  "min_capital_usd": 1.542,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: gas-only capital <$0.006/chain; no principal)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.034,
+  "max_profit_usd": 0.191,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay Ethereum->Monad: 0.001 ETH -> 171.060159571672288669 MON (in $1.541821, out $1.500101, impact $0.041720, ~1s); gas token MON. BSC: 0.001 ETH -> 0.0033016455 BNB ($1.541821 -> $1.510598, impact $0.031223). Mode: 0.001 ETH -> 0.0009613004 Mode ETH ($1.541024 -> $1.481387, impact $0.059637). Soneium quote not captured (429); fallbacks official bridges, Monad/BSC bridges, CEX.",
+  "bridge_route_chain_to_eth": "Monad->Ethereum Relay: combined 185.35 MON -> 0.00102096781887168 ETH (in $1.632841, out $1.576464, impact $0.056377, ~4s); separate 14.285 WMON quote out $0.094338 on $0.125255. BSC->Ethereum Relay: 0.0034218 BNB -> 0.000994028450654015 ETH (in $1.569402, out $1.534868, impact $0.034534). Mode/Soneium tiny exits rejected HTTP 400 below minimum; official OP bridge ~7-day and fixed cost > value.",
+  "private_mempool": "BSC: bloXroute BSC Protect or 48Club private RPC via PRIVATE_RPC_URL. Monad: no canonical Flashbots relay; submit through private RPC/provider. Soneium/Mode are OP Stack with no public mempool (FCFS sequencer ordering; direct RPC is the private path). Atomic single calls; copycat only possible on public RPC/mempool and limited to dust.",
+  "siblings": [
+    {
+      "chain": "Monad",
+      "address": "0x787C474B8A86354d0F5f19FB599a5FC7662A265f",
+      "estimated_extractable": "$0.12524 gross / $0.12468 on-chain net; $0.03408 all-in",
+      "status": "fork PASS; USDC->7.408819 WMON + WSOL->6.854669 WMON + 0.021592 WMON; pin 133677139"
+    },
+    {
+      "chain": "BSC",
+      "address": "0xf1afD3bbEeFE61042b2B29F42d65F71ac5bC881e",
+      "estimated_extractable": "$0.06082 gross / $0.05509 on-chain net; -$0.00695 all-in",
+      "status": "fork PASS; USDT->0.000129868 WBNB + USDC->0.000002787 WBNB; pin 141277078"
+    },
+    {
+      "chain": "Soneium",
+      "address": "0x7E36665858D17FD1CbFd4Fd464d2a3Da49aa3B9d",
+      "estimated_extractable": "$0.00591 gross / $0.00477 on-chain net",
+      "status": "fork PASS; 3,837,053,739,807 wei WETH unwrap; pin 32503871"
+    },
+    {
+      "chain": "Mode",
+      "address": "0x37Cb37b752DBDcd08A872e7dfec256A216C7144C",
+      "estimated_extractable": "$0.00261 gross / $0.00252 on-chain net",
+      "status": "fork PASS; 1,691,126,418,997 wei WETH unwrap; pin 48987453"
+    },
+    {
+      "chain": "Taiko",
+      "address": "0xFA0e9251503DaE51670d10288e6962d63191731d",
+      "estimated_extractable": "WETH unwrap +$0.00237 net; TAIKO -$0.026 and USDC -$0.015 gas-negative",
+      "status": "eth_call PASS; pin 15748834"
+    },
+    {
+      "chain": "Arbitrum",
+      "address": "0xf1afD3bbEeFE61042b2B29F42d65F71ac5bC881e",
+      "estimated_extractable": "-$0.00044 net (ARB 0.03843 -> 0.000002642 WETH)",
+      "status": "eth_call PASS; gas exceeds output; pin 536382651"
+    },
+    {
+      "chain": "Scroll",
+      "address": "0xA06568773A247657E7b89BBA465014CF85702093",
+      "estimated_extractable": "$0.00156 gross (USDT 1,528 raw + USDC 31 raw); unbridged",
+      "status": "live balances; pin 37158091"
+    },
+    {
+      "chain": "Hemi",
+      "address": "0x3E257bD80C5e73f9A5D30D3D1a734251c4809Ad4",
+      "estimated_extractable": "~$0.0032 gross UNVERIFIED exit",
+      "status": "live balances; pin 6022979"
+    },
+    {
+      "chain": "Other 15 chains (Base, Linea, Core, Mantle, Berachain, Rootstock, Zircuit, Hyperliquid, Abstract, Plume, Flow, Katana, Bitlayer, Cronos, Megaeth)",
+      "address": "see evidence/code_hashes.json",
+      "estimated_extractable": "$0 (dust/zero)",
+      "status": "live code/selectors and wrapped/stable reads checked"
+    }
+  ],
+  "blockers": [
+    "Profit < $5: maximum verified on-chain net after target-chain gas across all chains is $0.19098 (Monad $0.12468, BSC $0.05509, Soneium $0.00477, Mode $0.00252, Taiko WETH $0.00237, Scroll $0.00156); best all-in ETH-treasury route (Monad) nets only +$0.03408.",
+    "BSC is all-in negative (-$0.00695) after Relay funding and exit; Soneium/Mode residuals ($0.0059/$0.0026) are below Relay minimum (HTTP 400) and official 7-day OP exit costs exceed value; Taiko/Arbitrum/Scroll/Hemi dust is gas-negative or below fixed bridge fees.",
+    "One-shot non-loopable mutable dust: fixed residual balances become zero after sweep; owner EOA can upgrade facets; no flashloan lever because principal is $0 and gas-only capital is <$0.006 per chain (flashloans cannot pay native gas or scale fixed diamond balances).",
+    "Dossier omitted the Monad WSOL residual (1,114,297 raw = 0.001114297 SOL -> 6.854669 WMON, ~$0.0601) and used stale prices; corrected max on-chain net is still $0.19098, far below $5.",
+    "UNVERIFIED: Hemi exit route (~$0.0032 gross) not simulated; per-chain ERC20 inventory beyond the dossier's 1,234-token scan plus live wrapped/stable checks was not re-enumerated on all 23 chains; Blast excluded dead chain."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract owner upgrades facets or removes selectors",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight code length 935 and immediate fork simulation before broadcast; monitor state"
+    },
+    {
+      "risk": "Smart contract revert/pause/reentrancy guard",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork tests pass on 4 primary chains; negative controls confirm only sentinel validation"
+    },
+    {
+      "risk": "Token behavior/non-standard WSOL/USDT",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Only use fork/eth_call verified swap outputs; standard wrapped tokens; failed paths excluded"
+    },
+    {
+      "risk": "Market/liquidity shallow WSOL/WMON pool (~10% slippage)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Used exact live quote 6.854669 WMON; small size; immediate execution"
+    },
+    {
+      "risk": "Gas spike/RPC failure/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Gas-price abort in submit.sh; dry-run default; env-only keys; private RPC"
+    },
+    {
+      "risk": "MEV/copycat on BSC/public mempool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "bloXroute BSC Protect/48Club or Monad private RPC; atomic calls; dust cap"
+    },
+    {
+      "risk": "Bridge failure/minimum or 7-day official exit strands funds",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live Relay quotes, skip uneconomic chains, fallback bridges/CEX; max funded 0.001 ETH"
+    },
+    {
+      "risk": "Regulatory/sanctions/allowlist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless public functions, no KYC/allowlist; dust; legal review if scaling"
+    },
+    {
+      "risk": "Counterparty/admin EOA and multi-chain operations",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Owner risk acknowledged; single-chain best execution; no keeper dependence"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/approved_contracts_and_extra_calls.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run_bsc.log",
+    "evidence/dry_run_mode.log",
+    "evidence/dry_run_monad.log",
+    "evidence/dry_run_soneium.log",
+    "evidence/flashloan_lenders.json",
+    "evidence/forge_fork_bsc_soneium_mode.log",
+    "evidence/forge_fork_monad.log",
+    "evidence/forge_tests/EisenFork.t.sol",
+    "evidence/forge_tests/MonadFork.t.sol",
+    "evidence/negative_controls.json",
+    "evidence/pinned_live_state.json",
+    "evidence/prices_snapshot.json",
+    "evidence/relay_quotes_combined.json",
+    "evidence/relay_quotes_final.json",
+    "evidence/sweep_call_simulations.json",
+    "evidence/vulnerable_source_excerpt.md",
+    "verdict.json"
+  ]
+}

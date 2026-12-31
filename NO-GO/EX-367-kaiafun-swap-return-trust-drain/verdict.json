@@ -1,0 +1,126 @@
+{
+  "ex_id": "EX-367",
+  "protocol": "KaiaFun",
+  "chain": "Kaia (chain id 8217)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 236393763,
+  "state_checked_at": "2026-12-30T03:57:45Z",
+  "min_capital_usd": 0.06,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed/impossible as atomic loan: required principal is 0 (bad token/swapper free-mints curve tokens); only cost is gas 2.3M * 27.5 gwei = 0.06325 KAIA (~$0.0015); same-block guard \"one block, one function\" requires sell in block N+1 and prevents atomic repayment; no verified Kaia flashloan lender used or needed.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0349,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Kaia: Kaia Bridge Aggregator (portal.kaia.io/trade/bridge; API bridge-aggregator-api.kaia.io needs key) providers Rhino.fi (min ~0.06 USDT), Layerswap (~0.2-1 USDT), RocketX, Chainlink CCIP, Wormhole (~20 min from ETH/Base), Stargate; fallback Binance/CEX withdraw KAIA direct to Kaia (KYC, fixed fee) or Stargate USDT/ETH then DragonSwap to KAIA. Gas token KAIA; fixed bridge/CEX minimum ~$0.06+ exceeds $0.0364 gross.",
+  "bridge_route_chain_to_eth": "Kaia: unwrap WKLAY->KAIA via canonical 0x19Aac5f612f524B754CA7e7c41cbFa2E981A4432; swap 1.5336 KAIA->USDT/ETH on DragonSwap KAIA/USDT v3 pool (TVL ~$231.78k, 24h vol ~$66.06k, fee 0.1%) or KlaySwap; bridge out via Kaia Bridge Aggregator (min ~$0.06-$1, Wormhole claim gas) or CEX deposit (~$1+). Net to ETH treasury ~$0.00; local KAIA net ~$0.0349.",
+  "private_mempool": "Kaia has no known private bundle/mempool relay (no Flashbots/MEV Blocker/bloXroute Kaia verified). Use a direct low-latency Kaia node RPC (PRIVATE_RPC_URL) and execute STEP=mint then STEP=drain in the earliest next block; monitor block number and state; do not use slow shared public RPC. Two-block race bounded to gas (~$0.0015) with no principal at risk.",
+  "siblings": [
+    "KaiaFun diamond 0x080F8b793FE69Fe9e65b5aE17b10F987c95530Bf / trading facet 0x7bfdb9245b6016635cfbfcc87fd43a51ff5e1b1b: live WKLAY 1,533,647,943,202,215,857 wei = $0.03637; fork drains 1,533,647,943,202,215,277 wei; local net $0.03487, ETH treasury net $0.00; NO-GO.",
+    "DefiLlama KaiaFun TVL $0.036686472508631544 on 2026-12-30 matches the single diamond WKLAY reserve * KAIA price within timestamp timing; no additional tracked pool/TVL.",
+    "Other KaiaFun curve tokens (469 tokens per dossier) share the same diamond; sell path pays from the same 1.5336 WKLAY reserve; total cap unchanged.",
+    "Cross-chain siblings: no KaiaFun deployment on Ethereum/Base/BSC/etc found; DefiLlama protocol chains=[Klaytn] only; owner 0x3321d87c... EOA.",
+    "Duplicate check: pocs/INDEX.csv only EX-367 line 368 for KaiaFun; no existing EX report for KaiaFun; no overlap EX-01..EX-223."
+  ],
+  "blockers": [
+    "Gross extraction is 1,533,647,943,202,215,277 wei WKLAY = 1.533647943 WKLAY = $0.036365 at live KAIA $0.0237116; local net after conservative 2.3M gas * 27.5 gwei (0.06325 KAIA = $0.00150) is $0.03487, ~143x below the $5 GO threshold.",
+    "ETH-treasury net is $0.00: Kaia Bridge Aggregator provider minimums ~$0.06 (Rhino) to $0.2-1 USDT (Layerswap) and CEX withdrawal/bridge exit minimums >$0.06 exceed the entire $0.0364 gross.",
+    "No loop/repeatable stream: one functionless drain takes the entire diamond WKLAY reserve (leaves 580 wei); protocol TVL $0.036686 equals this single reserve; no other KaiaFun contracts with reserves found.",
+    "Dossier omitted mandatory two-block guard: deployed diamond reverts same-block sell with \"Modifiers: one block, one function\"; vm.roll is mandatory, so exploit is non-atomic and copycat-exposed (worst-case loss gas ~$0.0015; no principal).",
+    "Facet source is unverified on-chain; behavior re-derived from deployed bytecode/fork; Kaia Bridge aggregator API quote unavailable without API key (documented in unverified.json)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: diamond/facet code changed/upgraded or guard blocks sell",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks chain id 8217, diamond codehash 0x9552e6cf...a33f8, facet codehash 0x0f9dcc7c...e942, WKLAY balance exact, owner exact; fork proof at pin"
+    },
+    {
+      "risk": "Timing/copycat: searcher sees mint tx in block N and sells first in block N+1",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Direct low-latency Kaia node; execute drain in earliest next block; state monitor; worst-case loss gas ~$0.0015 only"
+    },
+    {
+      "risk": "Market/exit: KAIA price move, DragonSwap slippage/liquidity, WKLAY unwrap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "KAIA/USDT v3 TVL ~$232k, fee 0.1%; unwrap canonical 0x19Aac5...; value $0.036 makes price immaterial to NO-GO"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, helper deploy/drain revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas at 27.5 gwei; measured deploy+drain 2.15M gas; default dry-run; abort on revert; no resend blindly"
+    },
+    {
+      "risk": "MEV/front-run: no private mempool on Kaia",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Accept bounded gas-only risk; two-step earliest next block; no principal/position locked"
+    },
+    {
+      "risk": "Bridge/repatriation: bridge/CEX minimums > gross, Wormhole claim gas, destination delay",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not bridge; keep dust on Kaia; live bridge docs show minimums ~$0.06-$1 exceed $0.0364 gross; verdict NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: exploit classification, KYC on bridge/CEX fallback",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Small self-custody dust; no CEX/bridge path selected; lawful jurisdiction"
+    },
+    {
+      "risk": "Counterparty/admin: diamond owner EOA has owner-only selectors but no need to act",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight owner/codehash; exploit needs no owner action; deployed bytecode fork executed"
+    },
+    {
+      "risk": "Token behavior: WKLAY canonical unwrap/ERC20 return",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live decimals/symbol verified; fork WKLAY.withdraw succeeds; standard canonical wrapper"
+    },
+    {
+      "risk": "Worst-case loss: gas only; no principal",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Deploy+drain gas ~0.0619 KAIA ~$0.0015; abort on failure; cold bridge/CEX minimum ~$0.06 not recommended"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex367.s.sol",
+    "broadcast/src/KaiaDrain.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex367Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/README.md",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/dryrun.log",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_tests.log",
+    "evidence/negative_control_same_block_revert.log",
+    "evidence/pinned_block.json",
+    "evidence/price_snapshot.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/siblings_scan.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

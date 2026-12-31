@@ -1,0 +1,24 @@
+{
+ "AaveV3_Polygon": {
+  "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "weth": "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619",
+  "aWETH": "0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8",
+  "aWETH_WETH_balance_human": 9492.76267332718,
+  "flash_premium_bps": 5,
+  "raw_note": "9,492.76267332718 WETH liquidity sufficient for 0.0123 WETH flash, but tx cannot span 18h stake maturity + emission gate"
+ },
+ "BalancerV2_Polygon": {
+  "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "WETH_balance_human": 262.8527315014634,
+  "flash_fee_bps": 0,
+  "note": "sufficient liquidity; non-atomic time gate still blocks"
+ },
+ "UniswapV2_AXIA_WETH_pair": {
+  "pair": "0xFa447eeC17206c4948cba28a229346AF925C2B07",
+  "AXIA_reserve": 1169637.2538897176,
+  "WETH_reserve": 0.202873172508294,
+  "note": "Flash-swap of AXIA/WETH possible in principle, but stake must remain 18h (MIN_DIVIDENDS_DUR) and emission must trigger at nextDayTime; atomic repayment impossible"
+ },
+ "Aave_AXIA_reserve": "No AXIA reserve/lender verified on Aave V3 Polygon; Aave/Balancer WETH liquidity ample for funding but time-locked; UniswapV2 pair flash-swap of AXIA also time-locked",
+ "verdict": "unnecessary (min capital ~$19 < $500) and atomic impossible (MIN_DIVIDENDS_DUR 64800s + nextDayTime gate); flashloan_feasible=false"
+}

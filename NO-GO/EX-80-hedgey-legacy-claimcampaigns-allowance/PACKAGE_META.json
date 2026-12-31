@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-80",
+  "protocol": "Hedgey (legacy ClaimCampaigns)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0262,
+  "max_profit_usd": 0.0262,
+  "min_capital_usd": 0.0848,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: single-chain expected net now $0.02623 (gross $0.055524 = 0.03 USDC + 0.1 WPOL + 0.02 USDT minus gas 1,920,739 \u00d7 275 gwei = 0.528203 POL = $0.029291) is far below the $5 minimum-profit threshold",
+    "Repatriation to Ethereum treasury uneconomic: Across Polygon->Ethereum minDeposit 0.500115 USDC (> residual 0.055524 by ~9x); 0.055 USDC quote HTTP 400 Sent amount is too low relative to fees; 1 USDC fee 0.014645/output 0.985355 (~7s); canonical PoS bridge exit gas >$0.5; treasury net <=~$0.012 or negative after swaps/gas",
+    "Dossier passing PoC/economics omitted USDT; live 3-token test includes it (net $0.0262 vs dossier $0.0179 for 2 tokens), still ~190x below $5; 2-token path net $0.01609 on live gas",
+    "One-shot fixed dust residual: after drain legacy balance 0, no loop; not capital-gated ($0.0848 all-in on Polygon; $0.51 min Across deposit if funding from Ethereum), no lock/maturity",
+    "BSC/Base/Optimism/Avalanche token residual balances UNVERIFIED due free Etherscan V2 chain restriction/Cloudflare; native 0 and identical code verified live on all 8 chains; no evidence of material unenumerated value"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

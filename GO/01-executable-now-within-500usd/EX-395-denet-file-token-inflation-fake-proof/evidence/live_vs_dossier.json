@@ -1,0 +1,60 @@
+{
+ "differences": [
+  {
+   "item": "DE exit liquidity",
+   "dossier": "No observable market/DEX pair found via DefiLlama/DexScreener; realizable value not shown",
+   "live": "DexScreener pairs=null, but GeckoTerminal + on-chain shows >20 DE pools; main real exit: Uniswap V4 DE/USDT pool id 0xb122... fee 20% with ~$131 USDT quote liquidity; Balancer WPOL pools; Uniswap V3 DE/DAI pool has 20.73 DAI but unreachable (sell quote ~8.5e-12 DAI)",
+   "impact": "Dossier understated realizable exit; corrected live gross ~$23.60, net ~$23.23 -> GO not NO-GO"
+  },
+  {
+   "item": "getSystemReward at pin",
+   "dossier": "148.753883197132203997 TBY at block 99895952",
+   "live": "149.123636415890665496 TBY at block 99933040 (+0.36975 TBY from elapsed time)",
+   "impact": "Profit scales slightly; fresh fork payout 72,396.97 DE vs dossier 72,219.97 DE"
+  },
+  {
+   "item": "fresh fork DE final",
+   "dossier": "72,219.969660238263961226 DE (profit 72,194.96966 DE)",
+   "live": "72,396.971323975426928149 DE (profit 72,371.971324 DE)",
+   "match": "exploit still live; difference from ~0.37 TBY more stale reward"
+  },
+  {
+   "item": "PoS state",
+   "dossier": "lastProofTime 1776167175, difficulty 567185059430, nextNodeID 75, minTimeToInflation 5727, min_storage_require 116517",
+   "live": "identical at block 99933040",
+   "match": true
+  },
+  {
+   "item": "Code hashes",
+   "dossier": "DE 0x16d963..896f, POS 0x52b66f..808c, etc",
+   "live": "identical at block 99933040 (all nine checked contracts)",
+   "match": true
+  },
+  {
+   "item": "TBY supply / pair backing",
+   "dossier": "TBY totalSupply 10585.351589741979698701; pairTokenBalance 5211854.528577209959207222 DE",
+   "live": "identical at block 99933040",
+   "match": true
+  },
+  {
+   "item": "NodeNFT nextNodeID",
+   "dossier": 75,
+   "live": 75,
+   "match": true
+  },
+  {
+   "item": "DE pool depth note",
+   "dossier": "unverified no market",
+   "live": "Verified pools: U4 DE/USDT (reserve ~$252), Balancer e3cab DE/WPOL (160.23 WPOL ~$8.8 + 78,221 DE), Balancer da53 (40.47 WPOL ~$2.2 + 473,385 DE), V4 POL/DE (~1.67 POL), many WBTC/WETH dust pools; all live quotes recorded in evidence/liquidity_pools.json",
+   "impact": "Exit value finite (~$23.6 verified main pools); max upper bound with dust <$24.1 net"
+  }
+ ],
+ "poc_fresh": "evidence/fork_test_fresh.log block 99933040 PASS test_fullInflateExploit; proof block 99933039 hash 0xbbaec41cb2de23602ef0b9472846899ac1973a6edb938a70242d5b6c3e9e641f; fresh ground files recorded in fresh_proof_grind.json",
+ "contracts_checked": {
+  "DE": "0x081Ec4c0e30159C8259BAD8F4887f83010a681DC",
+  "TBY": "0x1a9b54A3075119f1546C52cA0940551A6ce5d2D0",
+  "POS": "0x4d37D386462D16e25079E5c6d24f5176E64C4118",
+  "NODE": "0x9e8e137DCFd05aEC8208D379c5f5792b7aCf65c1",
+  "STAKER2": "0x0F872713510626ECAfA51B8fb4c6c5D969840856"
+ }
+}

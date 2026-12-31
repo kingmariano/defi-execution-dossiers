@@ -1,0 +1,191 @@
+{
+  "ex_id": "EX-67",
+  "protocol": "YFDAI legacy YfDAIstaking reward-pool drain",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682540,
+  "state_checked_at": "2026-12-22T01:06:35Z",
+  "min_capital_usd": 76.71,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 30.43-day lock (72h cliff, ~14d all-in breakeven for fees/DEX/gas) makes atomic repayment impossible; Aave V3 5 bps / Balancer 0 / Uni V3 0.3% unusable; acquisition-only flashloan cannot unwind",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.31,
+  "max_profit_usd": 4.32,
+  "maturity_days": 30.43,
+  "maturity_date": "2027-01-21T11:23:43Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None: target is Ethereum mainnet (treasury chain); native ETH is gas; no bridge, fee, time or minimum; fallback native rollup bridge/Across/Stargate only if capital starts elsewhere.",
+  "bridge_route_chain_to_eth": "No cross-chain bridge. On-chain exit: YFDAI -> WETH -> native ETH via Uniswap V2 Router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D swapExactTokensForETH on pair 0x84E34df6F8F85f15D24Ec8e347D32F1184089a14 (0.3% + price impact measured; <1 min; min any); fallback V3 pools dust, Sushi no pair; no CEX verified. Net 30d cycle $2.3134 after $0.1111 conservative gas, zero bridge cost.",
+  "private_mempool": "Flashbots Protect REDACTED (default BROADCAST_RPC_URL; alt MEV Blocker https://rpc.mevblocker.io; bundle eth_sendBundle https://relay.flashbots.net). Do not use public mempool: thin YFDAI/WETH pair sandwich and copycat/larger-stake race for the 3.6065 YFDAI legacy balance; stages enter/exit separated by 30.43-day lock cannot share a bundle.",
+  "siblings": [
+    {
+      "target": "Legacy YfDAIstaking (primary)",
+      "chain": "Ethereum",
+      "address": "0xbeB955A0Af41C6553221DAeC9c9BeB9B7Ec216D9",
+      "tvl_or_balance": "3606510658501163750 wei (3.606510658501163750 YFDAI) at block 26682540",
+      "estimated_extractable_usd": 4.29,
+      "status": "live vulnerable, unchanged codehash 0x72bbf4bf\u2026; gross ceiling $4.4483; fork grid 30d net $2.3134, max grid 1 YFDAI/5.09y net $4.2881, ceiling net ~$4.32",
+      "evidence": "live_state_26682540_raw.json, fork_test.log, calculations.json"
+    },
+    {
+      "target": "YfDAIstaking staking 0x44d7",
+      "chain": "Ethereum",
+      "address": "0x44d771D0C998f524ff39aB6Df64B72bce1d09566",
+      "tvl_or_balance": "6695851241187226 wei (0.006695851241187226 YFDAI)",
+      "estimated_extractable_usd": 0,
+      "status": "same template, dust, gas-negative",
+      "evidence": "sibling_balances_26682540.json"
+    },
+    {
+      "target": "YfDAIstaking safetrade 0x4599",
+      "chain": "Ethereum",
+      "address": "0x4599cDa238Fb71573fd5A0076C199320e09BCfF0",
+      "tvl_or_balance": "32436247557516194 wei (0.032436247557516194 YFDAI)",
+      "estimated_extractable_usd": 0,
+      "status": "same template, dust, gas-negative",
+      "evidence": "sibling_balances_26682540.json"
+    },
+    {
+      "target": "Bridge proxy 0xe9Dd",
+      "chain": "Ethereum",
+      "address": "0xe9Dd4B1E832845e3c3d0D677033Ef0632EC018E6",
+      "tvl_or_balance": "200000000000000000 wei (0.2 YFDAI)",
+      "estimated_extractable_usd": 0,
+      "status": "signer-gated claim, getClaimCount=0, replay guard; not unprivileged",
+      "evidence": "sibling_balances_26682540.json + dossier lineage re-check"
+    },
+    {
+      "target": "WETH/DAI vaults + VaultProRata + FarmProRata + ConstantReturnStaking + tokens",
+      "chain": "Ethereum",
+      "address": "0x290e5484\u2026/0x7e537E8B\u2026/0x75E9F410\u2026/0xc0c135D2\u2026/0x6579f9cC\u2026/0x510bCA78\u2026",
+      "tvl_or_balance": "reward YFDAI dust (0.191913658484355612 / 0.000090429944875298 / etc.); VEN farms outside window/closed",
+      "estimated_extractable_usd": 0,
+      "status": "no unprivileged YFDAI path; claim self-DoS only",
+      "evidence": "sibling_balances_26682540.json, pool_venues_26682540.json"
+    },
+    {
+      "target": "YFDAI V3 pools 0xe3df\u2026 (0.3%) / 0x00ef\u2026 (1%)",
+      "chain": "Ethereum",
+      "address": "0xe3df1cf82757aa29664289992e9ec7e50ec48d13 / 0x00ef3b7e122853ba088a1833f7bd3b5ad3dd0d32",
+      "tvl_or_balance": "0.031298444639749328 YFDAI / 0.000115660913411274 WETH; 23/20 wei",
+      "estimated_extractable_usd": 0,
+      "status": "dust, not viable exit/entry; Sushi V2 pair absent",
+      "evidence": "yfdai_v3_pools_26682540.json, pool_venues_26682540.json"
+    },
+    {
+      "target": "Other EX dossiers overlap",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-67 covers YFDAI across extractables/pocs/reports",
+      "evidence": "grep duplicate check"
+    }
+  ],
+  "blockers": [
+    "Decisive: gross ceiling of the entire legacy 3.606510658501163750 YFDAI balance is $4.4483 (YFDAI $1.2334 at ETH $1,479.4314) \u2014 below $5 before any fees/slippage/gas; no size can exceed it.",
+    "30-day 61 YFDAI cycle: gross $2.4245, conservative gas $0.1111 (912,106 gas at pinned 0.082329 gwei), net $2.3134; max fork-grid net $4.2881 at 1 YFDAI but 1,856 days (5.09y) lock; theoretical S\u21920 net ~$4.32.",
+    "Dossier error: claimed Chainlink ETH/USD $1,797.88 at its pin, but actual Chainlink answer at block 26,680,785 is $1,478.86813762; dossier overstates gross/net USD by ~21.6% ($2.9463/$2.7708 claimed vs live $2.4245/$2.3134).",
+    "Lock >24h and one-shot/unloopable: full legacy accrual at 61 YFDAI takes 30.43 days (maturity 2027-01-21T11:23:43Z); after drain, replay loses fees (loops=0); 24 existing holders can claim/withdraw the same legacy balance first.",
+    "Flashloan impossible: atomic repayment cannot span >72h cliff / 30-day lock; acquisition-only flashloan cannot unwind; no YFDAI lending/LP flash venue.",
+    "Breakeven base fee ~1.8\u20132.1 gwei (dossier said ~10x pinned ~1.28 gwei); gas spike kills the already-subthreshold edge; CEX/cross-chain liquidity and exact priority fee UNVERIFIED."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: claimDivs/withdraw revert when legacy balance is drained or pending+credited exceeds balance",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight poolBal>=pending+credited, getStakingAndDaoAmount=0, codehash; private tx; monitor legacy balance; abort if drained"
+    },
+    {
+      "risk": "Smart contract: source/bytecode mismatch or hidden owner guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verified Etherscan source v0.6.12 + live codehash 0x72bbf4bf\u2026; fork execution and negative controls (owner sweep reverts)"
+    },
+    {
+      "risk": "Market: ETH/USD or YFDAI price move and thin V2 slippage lower already-subthreshold profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live getAmountsIn/getAmountsOut and fork quotes; EX67_MIN_ETH_OUT=1; cap size; recompute ceiling before entering"
+    },
+    {
+      "risk": "Execution: base fee >~1.8\u20132.1 gwei, RPC/nonce failure, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight basefee print; chain-id/codehash/balance gates; dry-run default; private RPC; key never stored; failed tx loses gas only"
+    },
+    {
+      "risk": "MEV/front-running: copycat deposits larger stake or holders claim legacy first; sandwich of 61-YFDAI buy/sell",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker private stages; check old-staking balance immediately before exit; avoid public mempool; split not helpful"
+    },
+    {
+      "risk": "Bridge: none (Ethereum->Ethereum base path)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge in base path; native ETH gas; fallback bridge only if capital originates elsewhere"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized protocol access characterization, jurisdiction/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public permissionless contract, no KYC on V2; user confirms jurisdiction; dust value; not legal advice"
+    },
+    {
+      "risk": "Counterparty: 24 existing stakers race for the same fixed legacy balance during lock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor on-chain balance and act at chosen maturity via private orderflow; cannot eliminate race"
+    },
+    {
+      "risk": "Counterparty: owner/admin can transfer non-YFDAI tokens or transfer ownership; YFDAI sweep blocked now",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Non-proxy codehash fixed; getStakingAndDaoAmount=0 verified; ownership transfer does not unlock YFDAI sweep"
+    },
+    {
+      "risk": "Cash-flow/time: 30.43-day lock at 61 YFDAI or 5.09y at optimum; opportunity cost and protocol abandonment",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Reject at current state (ceiling <$5); only consider if ETH/YFDAI price rises; set stop condition and abort on holder drain"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex67Yfdai.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex67YfdaiFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/YfDAIfinance_source_meta.json",
+    "evidence/YfDAIfinance_verified.sol",
+    "evidence/YfDAIstaking_old_source_meta.json",
+    "evidence/YfDAIstaking_old_verified.sol",
+    "evidence/block_26680785.json",
+    "evidence/block_26682540.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/exit_and_bridge_checks.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/live_state_26682540_raw.json",
+    "evidence/liveness.json",
+    "evidence/pool_venues_26682540.json",
+    "evidence/sibling_balances_26682540.json",
+    "evidence/yfdai_v3_pools_26682540.json",
+    "verdict.json"
+  ]
+}

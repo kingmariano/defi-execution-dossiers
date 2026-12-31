@@ -1,0 +1,110 @@
+{
+ "ex_id": "EX-93",
+ "pinned_block": 26702554,
+ "pinned_hash": "0x1b1dc01c98b4408d9c286bbe9ca49f0c9ccfabe2fef39dae3489f9a5539e9561",
+ "timestamp": 1798143359,
+ "prices": {
+  "eth_usd": 1530.02589245,
+  "source": "DefiLlama coingecko:ethereum timestamp 1798143309",
+  "coingecko_eth_usd": 1529.54
+ },
+ "live_state": {
+  "token_count": 76,
+  "status_counts": {
+   "Trading": 70,
+   "Graduated": 6,
+   "Frozen": 0
+  },
+  "sum_realEth_wei": "1185069808273550473",
+  "curve_eth_balance_wei": "1185069808273550473",
+  "moto_weth_pair": "0x302C53B6176F750e5547D775645dc8778524fCc1",
+  "pair_reserves": {
+   "MOTO": 125575251700622499582398916,
+   "WETH": 1864879247473568532,
+   "blockTimestampLast": 1798010999
+  },
+  "pair_unchanged_since_dossier": true,
+  "config": {
+   "maxTwapDeviationBps": 400,
+   "protocolFeeBps": 70,
+   "creatorFeeBps": 50,
+   "factory_swapFeeBps": 30,
+   "graduationBounty_wei": 15000000000000000,
+   "launchesPaused": false,
+   "allBuysPaused": false,
+   "motoPriceTimestampLast": 1795494347,
+   "motoPriceTimestampPrev": 1795494083,
+   "twapRef_ok": false
+  },
+  "top_token": "0x95F9203951D06abaB5EeEc516A8F526295Bc86Fe",
+  "top_token_realEth_wei": 114478983747741540,
+  "top_token_tokenReserve": 915658324911934952303197824,
+  "top_token_params": {
+   "virtualEth": 1333333333333333333,
+   "floorSupply": 200000000000000000000000000,
+   "virtualTokens": 66666667000000000000000000
+  },
+  "launch_transaction_unavailable": "no TokenCreated events since dossier; same 76 tokens/70 Trading/6 Graduated"
+ },
+ "conditional_sandwich": {
+  "trigger": "third-party floor-hitting buy (e.g. buy{value:6 ETH}(0x95f9...,0) reaches Frozen); permissionless graduate after",
+  "optimal_x_weth": 0.0522,
+  "accepted_boundary": "x=0.0522 accepted, x=0.0525 reverts floor check (MotoOutBelowFloor); dossier claim x=0.05 reverts is WRONG",
+  "gross_pnl_eth_excluding_bounty": 0.15313996780658548,
+  "keeper_bounty_eth": 0.015,
+  "gross_pnl_eth_including_bounty": 0.16813996780658547,
+  "gross_pnl_usd": 257.25850429978516,
+  "atomic_gas": 2213738,
+  "gas_cost": {
+   "basefee_only_wei": 247361724,
+   "basefee_only_eth": 0.000547594048164312,
+   "basefee_only_usd": 0.8378330722429098,
+   "basefee_plus_1gwei_tip_eth": 0.002761332048164312,
+   "basefee_plus_1gwei_tip_usd": 4.224909531343387,
+   "basefee_plus_5gwei_tip_eth": 0.011616284048164312,
+   "5gwei_usd": 17.773215367745298,
+   "basefee_plus_10gwei_tip_eth": 0.022684974048164313,
+   "10gwei_usd": 34.70859766324769
+  },
+  "net_usd": {
+   "basefee_only": 256.42067122754224,
+   "plus_1gwei_tip": 253.03359476844176,
+   "plus_5gwei_tip": 239.48528893203985,
+   "plus_10gwei_tip": 222.54990663653746
+  },
+  "min_capital": {
+   "weth_needed": 0.0522,
+   "weth_usd": 79.86735158589,
+   "gas_plus_1gwei_tip_eth": 0.002761332048164312,
+   "gas_plus_1gwei_tip_usd": 4.224909531343387,
+   "total_usd_plus_1gwei_tip": 84.09226111723339,
+   "total_usd_basefee_only": 80.70518465813292
+  }
+ },
+ "forced_trigger_negative_ev": {
+  "best_fork_pnl_eth_including_bounty": -0.6435868932284383,
+  "best_fork_pnl_usd": -984.7046106809642,
+  "best_scenario": "token 0x95f9..., frontrun 0.05 WETH, 50% tokens sold to TOKEN/WETH pool, 50% to TOKEN/MOTO then MOTO->WETH, attacker self-graduates and takes 0.015 bounty",
+  "gross_to_floor_eth_est": 4.048582990890688,
+  "capital_usd_est": 6194.4368037954155,
+  "top_3_tokens_best_loss_eth": {
+   "0x95f9": -0.6435868932284383,
+   "0x2479": -0.650718756634162,
+   "0xc716": -0.6538514527981876
+  },
+  "conclusion": "Any self-manufactured trigger requires ~4.05 ETH ($6,196) and loses at least ~0.644 ETH ($985) before gas; >$500 budget and negative EV."
+ },
+ "exit_and_funding": {
+  "target_chain": "Ethereum mainnet chain id 1; treasury ETH is native gas/profit; no bridge; WETH 0xWETH wrap/unwrap 1:1 gas only; no acquisition of MOTO/TOKEN needed (frontrun buys MOTO with WETH and sells back).",
+  "gas_token": "ETH native; gas ~2.21M at basefee 0.247 gwei => 0.00055 ETH (~$0.84); 1 gwei tip => 0.00276 ETH (~$4.22)",
+  "max_profit_at_current_state_usd": 0.0,
+  "max_profit_if_trigger_occurs_usd": 253.03359476844176
+ },
+ "dossier_reconciliation": {
+  "dossier_x_claim": "dossier said x=0.05 WETH reverts floor check; live fork at 26702554 x=0.05 succeeds (+0.147124 ETH ex-bounty, +0.162124 incl bounty); x=0.0522 succeeds, x=0.0525 reverts",
+  "dossier_best_pnl_ex_bounty": "0.090740308513856980 ETH (x=0.03, ex-bounty); live max x=0.0522 ex-bounty 0.153140 ETH (1.69x higher)",
+  "dossier_forced_loss_ex_bounty": -0.6585868932284383,
+  "live_forced_loss_incl_bounty": -0.6435868932284383,
+  "difference": "exactly +0.015 ETH keeper bounty because our attacker self-graduates"
+ }
+}

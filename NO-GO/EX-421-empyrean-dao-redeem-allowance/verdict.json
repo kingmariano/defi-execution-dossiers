@@ -1,0 +1,126 @@
+{
+  "ex_id": "EX-421",
+  "protocol": "Empyrean DAO",
+  "chain": "Aurora",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 231435955,
+  "state_checked_at": "2026-12-31T00:20:28Z",
+  "min_capital_usd": 0.04222,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none used / unnecessary: 4 raw USDC.e = $0.000004 dust; canonical Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2, Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8, Uniswap V3 Factory, Morpho Blue, Euler and Aave V2 are all 0 bytes code on Aurora at pin; Trisolaris TLP pair 0x6e46... supports V2 flash swap (30 bps, reserves 78,806 raw USDC) but receiver gas exceeds the $0.06996 gross",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.02774,
+  "max_profit_usd": 0.06996,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Aurora via official Rainbow Bridge (rainbowbridge.app; no protocol fee per help.aurora.dev/article/15-bridge-fee; ~10-20 min; minimum undocumented/UNVERIFIED); native ETH is Aurora gas token so same deposit funds gas + 4 raw USDC swap. Live Ethereum L1 gas 0.628 gwei (628,489,642 wei): 100k-gas deposit contract call = $0.1014 > entire $0.06996 gross; 150k=$0.1521. Fallback: CEX supporting Aurora ETH/USDC (KYC/min unknown) or Near Intents (fixed fee > value). LI.FI does not support Aurora (verified).",
+  "bridge_route_chain_to_eth": "Aurora -> ETH requires Rainbow Bridge 2-transaction withdrawal (Aurora initiate + Ethereum finalize after challenge; up to 16h, 12h average per doc.aurora.dev/bridge/to-ethereum; cannot cancel). Ethereum finalize L1 gas >=$0.10 at live 0.628 gwei; gross $0.06996 cannot cover deposit+finalize, so net repatriated to ETH treasury <= $0 (illustrative 150k+150k+gas = -$0.2764). Fallback: leave on Aurora (net $0.02774) or CEX/Near Intents (fixed fee > value).",
+  "private_mempool": "No verified Flashbots Protect/MEV Blocker/bloXroute private relay on Aurora mainnet. Submit directly to trusted Aurora RPC/own node with fresh nonce and immediate timing; 4-step EOA sequence is visible and copyable for 4 raw USDC + gas. An atomic helper contract adds >200k gas (~$0.023+) > gross. Copycat front-run causes RD4.redeem revert on depleted deployer balance; worst-case loss 4 raw USDC + gas (~$0.042).",
+  "siblings": [
+    "RD4 primary exploit 0x134DADF075cB331f22934D318D5D463C9c0Fb932 on Aurora: deployer USDC 69,978 raw + allowance 999,107,354,379,646 raw; max gross 69,974 raw USDC ($0.06996), net Aurora $0.02774; LIVE fork-proven at pin 231435955 (3/3 tests PASS)",
+    "RD3 redeem 0xE3dEcE49F7474234F8a6F87cF12DC90676Bd536C: slot4 enabled 1.400142e18 but zero-address burn reverts; USDC balance 0; $0 (fresh fork negative control PASS)",
+    "RD1 0xf1f5F2292dE7D51Ce0a3a9Ac1C116E53B07a1Ecc and RD2 0xcA1789B31CdF4536c49E5c82963236387c5D7488: slot4=0 disabled; USDC balance 0; $0 (fresh fork reverts)",
+    "EMPYR token contract 0xE9F226a228Eb58d408FdB94c3ED5A18AF6968fE1 holds 915,000,000 raw USDC.e ($915): permanently locked, EMPYR 5,239 B runtime has no sweep/arbitrary call; unchanged in fresh fork",
+    "Treasury 0x4606f4e6D43d501b86Fc583f44ae27097A1F9EA7 (10M XYZ, 0 USDC), TimeStaking 0xD080CBc2885c64510923Ac6F5c8896011f86a6aF (320,986.213 EMPYR + 52.37M sEMPYR), Multisig 0x25C55b69E41Ce992425385523EBFbF0a29b389ad (117,751 EMPYR+188,003 sEMPYR): admin/multisig gated, $0 unprivileged",
+    "No cross-chain/factory sibling: DefiLlama empyrean-dao id 1227 chains=['Aurora'], deadFrom 2022-05-09; 28 direct CREATEs by deployer 0xD6b8..., 21 runtime code hashes",
+    "Duplicate/overlap: only EX-421 in all 435 pocs/INDEX.csv rows and no EX-01..EX-416 report mentions Empyrean/addresses; same fixed-rate-redeem-vs-dust-DEX family as EX-423 Jade/BSC and EX-431 WagmiDAO/Harmony but distinct contracts/chains"
+  ],
+  "blockers": [
+    "Hard cap below $5: max extractable gross = 69,974 raw USDC.e = $0.069960 at live USDC $0.999794 (deployer balance 69,978 raw minus 4 raw swap input; exact-out 49,979,921 raw EMPYR -> payout floor 69,978 raw; fresh fork test_fresh_exploit_max PASS at pin 231435955). This is 71x below $5 even with zero gas/bridge/exit cost.",
+    "On-Aurora net after fresh gas is only $0.027744: 373,834 gas (289,834 internal + 4x21,000 intrinsic) at live Aurora gas 70,000,000 wei = 0.00002616838 ETH x $1,613.21 = $0.042215; break-even 0.1160 gwei or ETH $2,673.44; margin is thin and gas/ETH sensitive.",
+    "All-in from ETH treasury is negative: Rainbow Bridge has no protocol fee but live Ethereum L1 gas 0.628 gwei makes a 100k-gas deposit call $0.1014 > $0.06996 gross, plus 2-tx withdrawal finalize (12-16h) another L1 tx; illustrative 150k+150k+gas = -$0.2764; max realizable to ETH treasury = $0.",
+    "One-shot not loopable: max path drains deployer USDC 69,978 -> 0 (49,979,922 EMPYR reverts over-cap); no time-accruing/epoch/reward stream; loops=0, cumulative profit never reaches $5.",
+    "Larger protocol value unreachable: 915 USDC locked in EMPYR token has no sweep/arbitrary-call; Treasury/Staking/Multisig admin-gated; 49,979,922 EMPYR redeem reverts; only 28 direct CREATEs, no factory/cross-chain sibling.",
+    "Dossier/metadata errors: assignment JSON and pocs/INDEX.csv say chain Avalanche but actual chain is Aurora (chainId 1313161554); dossier max amount 49,979,207 raw EMPYR -> 69,977 raw / 1 raw left is off by 714 raw EMPYR: true max 49,979,921 -> 69,978 raw / 0 left (+1 raw USDC, immaterial to verdict)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hidden guard/upgrade or bytecode change blocks redeem",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh codehash RD4 0xdf081dfc... (1,144 B) verified; no proxy/pause; Solidity+shell preflight aborts if codehash or slot4 multiplier changes"
+    },
+    {
+      "risk": "Market: ETH/gas rise above break-even (0.116 gwei or ETH $2,673) erases thin profit",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fresh gas 70M wei and ETH $1,613.21 used; economics already <$5 so do not execute (NO-GO)"
+    },
+    {
+      "risk": "Execution: 4 separate EOA txs partial landing/revert or RPC failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight verifies exact allowances/balances/reserves; --slow broadcast; abort on mismatch; cap principal at 4 raw USDC"
+    },
+    {
+      "risk": "MEV/front-running: copycat drains deployer first; no Aurora private relay verified",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No private relay on Aurora; atomic helper gas > profit; submit direct trusted RPC/own node only; copycat loss limited to gas+4 raw USDC (~$0.042); NO-GO"
+    },
+    {
+      "risk": "Bridge/funding: L1 deposit gas >=$0.10 exceeds gross; withdrawal 2-tx 12-16h finalize adds another L1 tx",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Rainbow no fee but L1 cost > gross; fallbacks CEX/Near Intents; leaving on Aurora nets only $0.02774; all-in negative"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML/sanctions or token classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use compliant venue if any; no token issuance/sale; tiny dead-protocol residual"
+    },
+    {
+      "risk": "Counterparty/admin: deployer revokes allowance/moves 69,978 raw USDC or owner disables RD4",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight requires exact deployer balance 69,978, allowance >=69,978 and slot4 multiplier; abort if changed; no funds at risk beyond gas"
+    },
+    {
+      "risk": "Token behavior: USDC.e blacklist/fee or non-standard EMPYR transfer",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh fork transfer/approve/redeem succeeded; USDC.e 5,179 B and EMPYR 5,239 B standard runtime; locked 915 USDC unchanged; no callbacks"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex421Redeem.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex421Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/FreshPinPoC.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/all_rpc_raw.json",
+    "evidence/bridge_quote_probe.json",
+    "evidence/bridge_routes.md",
+    "evidence/code_hashes_fresh.json",
+    "evidence/collect_live.py",
+    "evidence/dossier_reconciliation.md",
+    "evidence/economics_calc.json",
+    "evidence/economics_calc.py",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/flashloan_providers_fresh.json",
+    "evidence/fork_test.log",
+    "evidence/gas_fresh.json",
+    "evidence/l1_gas_fresh.json",
+    "evidence/pin_block_raw.json",
+    "evidence/prices_fresh.json",
+    "evidence/rd4_storage_fresh.json",
+    "evidence/sibling_overlap_check.md",
+    "evidence/sibling_scan.py",
+    "evidence/sibling_scan_fresh.json",
+    "evidence/state_reads_raw.json",
+    "evidence/swap_math_fresh.json",
+    "verdict.json"
+  ]
+}

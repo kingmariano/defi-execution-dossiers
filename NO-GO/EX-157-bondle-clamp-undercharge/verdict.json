@@ -1,0 +1,157 @@
+{
+ "ex_id": "EX-157",
+ "protocol": "Bondle",
+ "chain": "Shibarium",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 20462624,
+ "state_checked_at": "2026-12-24T19:54:46Z",
+ "min_capital_usd": 86.83,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Shibaswap V1 WBONE/USDC pair 0x856e62a7551390c9F6a0C805d0c9bd46F98aa776 (token0 WBONE 0xC76F4c819D820369Fb2d7C1531aB3Bb18e6fE8d8, token1 USDC 0xf010f12dcA0b96D2d6685bf4dB3dbB4Ad500B6Ad, reserves 4978.218948716 WBONE / 1140.561695 USDC, swap(uint256,uint256,address,bytes) selector 0x022c0d9f, 0.3% fee; borrow 2525 WBONE repay 2532.598 WBONE = fee 7.575 WBONE=$0.2569). All-11 atomic impossible: 43.16M gas > 20M Shibarium block gas limit; top-5 slice net ~45.3 BONE ($1.52) still <$5",
+ "flashloan_fee_usd": 0.26,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 2.03,
+ "max_profit_usd": 2.03,
+ "maturity_days": 0,
+ "maturity_date": "none (SHIB PoS bridge ~30 min checkpoint <24h; BONE Plasma exit up to 7 days alternative unused)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH L1 treasury -> Shibarium: buy BONE on Ethereum (ShibaSwap/Uniswap, live BONE $0.033913) ~2525 BONE = $85.63 + ~$0.2 Ethereum gas; approve root BONE 0x9813037ee2218799597d83D4a5B6F3b6778218d9 -> DepositManagerProxy 0x885fcE983b6a01633f764325B8c3c5D31032C995.depositERC20ForUser(BONE, recipient, amount) (non-POS Shibarium bridge; root DepositManager holds 12.413M BONE; deposit wait UNVERIFIED). Fallback flash swap on Shibaswap V1 WBONE/USDC pair 0x856e... (no principal, borrows WBONE, fee 0.3%) or buy WBONE with USDC on Shibaswap V1 (~$0.229/WBONE => 2525 WBONE ~$578 > $500 budget). Failure modes: bridge deposit delay, BONE price move, flash gas cap.",
+ "bridge_route_chain_to_eth": "Shibarium -> Ethereum ETH: wrap BONE to WBONE (0xC76F4c819D820369Fb2d7C1531aB3Bb18e6fE8d8 deposit/withdraw) -> swap WBONE to SHIB on Shibaswap V1 pair 0xe1812d1484fC58E7C0d8380D1cC4EeB336670B66 (343,923,675 SHIB / 32,286.327 WBONE, 0.3% fee): 62.079889 BONE -> 658,048 SHIB ($2.100) -> withdraw SHIB via official Shibarium PoS bridge (child SHIB 0x495eea66B0f8b636D441dC6a98d8F5C3D455C4c0 withdraw(uint256) -> RootChainManagerProxy 0x08C4b60fda8aA6239b7de7d165BCF6F1686Cad82 exit; predicate 0x6Aca26bFCE7675FF71C734BF26C8c0aC4039A4Fa holds 90,946,554.613 SHIB >= 658,048; lastChildBlock 20463132 current; ~30 min checkpoint) -> sell SHIB on Ethereum (~$0.071 gas) => ~$2.03 net. WBONE/USDC/USDT pools show $0.20-0.23/BONE but root predicate only has 0.190070 USDC / 0.904373 USDT vs child supplies 19,793.72 USDC / 12,779.52 USDT, not redeemable; DAI pair illiquid. Fallback BONE Plasma exit UI up to 7 days.",
+ "private_mempool": "Shibarium (EVM chain 109) has no verified public Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay; those target Ethereum mainnet. No private submission endpoint documented/confirmed; public RPC rpc.shibarium.shib.io used at pin (later Cloudflare 1033). Mitigation: send each buy+approve+swap back-to-back atomically per token via direct RPC, execute promptly, use private/validator endpoint if one becomes available; copycat can see buy(token) and copy, worst-case loss gas (~0.004 BONE/tx) plus missed profit, total value only ~$2.",
+ "siblings": [
+  {
+   "target": "Bondle v2b manager",
+   "chain": "Shibarium",
+   "address": "0xc4d1a89d5BCC5A13c59fe2f3820E20B4f5d3095e",
+   "liquidity": "124.757424284285838242 BONE across 26 tokens; 11 profitable pools",
+   "estimated_extractable": "62.144625 BONE gross, 62.079889 net after live 1.5 gwei gas = $2.03 realizable",
+   "status": "LIVE vulnerable, fresh fork PASS 11/11",
+   "evidence": "evidence/live_state.json, fork_result.json"
+  },
+  {
+   "target": "Bondle v1 manager",
+   "chain": "Shibarium",
+   "address": "0x97b962Ab399beBF439a4a303d9754e79d6925EDa",
+   "liquidity": "712.199849207967141053 BONE native",
+   "estimated_extractable": "0 (inline Bancor formula, no clamp branch; code hash 0xaf1606...0231 unchanged)",
+   "status": "not vulnerable",
+   "evidence": "evidence/live_state.json, dossier decomp"
+  },
+  {
+   "target": "Bondle v2a manager",
+   "chain": "Shibarium",
+   "address": "0x9272ddC213739Dad3B499C2C1245FF4a2cDe313A",
+   "liquidity": "49.129164675427871256 BONE native",
+   "estimated_extractable": "0 (formula 0x11970 prices all-token buys at full curve cost; code hash 0xe86a18...9393 unchanged)",
+   "status": "not vulnerable",
+   "evidence": "evidence/live_state.json, dossier decomp"
+  },
+  {
+   "target": "Other Bondle managers/factories",
+   "chain": "all",
+   "address": "same deployer EOA 0xb827de7aec32743fdcc44ee12945b8e3412aa3a8; only 3 managers (nonce 98/211/238)",
+   "liquidity": "none other",
+   "estimated_extractable": "0",
+   "status": "no sibling deployment",
+   "evidence": "dossier raw logs, pocs/INDEX.csv"
+  },
+  {
+   "target": "All 223 dossiers / EX-01-83 reports",
+   "chain": "all",
+   "address": "grep Bondle/Shibarium/Bancor clamp",
+   "liquidity": "none shared",
+   "estimated_extractable": "0",
+   "status": "no duplicate/overlap; only EX-157 is Shibarium",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Decisive: maximum realizable net is $2.03 (< $5 GO threshold). Fresh fork gross 62.144624647 BONE, net 62.079888676 BONE after live 1.5 gwei gas (gasUsed 43,157,314); live BONE $0.033913 gives gross $2.108 before exit; WBONE/SHIB exit 658,048 SHIB = $2.100 minus ~$0.071 Ethereum exit gas = $2.029.",
+  "WBONE/USDC and WBONE/USDT pools show ~$0.20-0.23/BONE but are not realizable: root PoS predicate holds only 0.190070 USDC vs child supply 19,793.72 USDC and 0.904373 USDT vs 12,779.52 USDT; meaningful RootChainManager.exit withdrawals would exceed backing and revert; DAI pool has ~0 liquidity.",
+  "Atomic flash swap of all 11 tokens impossible: gasUsed 43,157,314 > Shibarium block gas limit 20,000,000. Feasible top-5 slice borrow fee 7.575 WBONE (0.3%) leaves ~45.3 BONE ~$1.52 gross, still <$5; capital path needs 2525 BONE ~$86.83 but nets only $2.03.",
+  "Dossier constant wrong: live formula slope is 23,226,700,000 not claimed 23,219,818,720 (no economics effect because nonzero-supply computePriceForMinting ignores slope). Dossier no claim of <$5 net; expected net corrected from ~$2.07 to $2.03 after real SHIB exit gas.",
+  "UNVERIFIED: Shibarium public RPC returned Cloudflare 1033 after captures so broadcast dry-run/optional flash callback fork test not re-run live; Foundry package compiled (Solc 0.8.24); flash math proven from pinned reserves/interface selectors."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: manager/formula code change, owner changes formula/fee/feeRecipient, token listed/paused",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks code hashes, slot2 formula, tokenList length 26, live token state and clamp branch before each buy; abort on mismatch"
+  },
+  {
+   "risk": "Market: BONE/SHIB price moves or DEX slippage; premium USDC/USDT exit non-redeemable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use only deep WBONE/SHIB aligned exit and PoS bridge; ignore undercollateralized WBONE/USDC/USDT premium pools; skip dust tokens; expected net still $2.03 < $5"
+  },
+  {
+   "risk": "Execution: RPC outage (observed Cloudflare 1033), nonce/tx failure, gas spike",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use alternate chain-109 RPC; each buy/approve/swap atomic; gas ~0.065 BONE; skip failed token; package compiled in temp copy"
+  },
+  {
+   "risk": "MEV/front-run: copycat sees buy(token) and copies or front-runs pool migration",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "No verified private relay on Shibarium; send back-to-back per token via direct RPC; total $2 profit limits incentive; worst-case gas/missed profit only"
+  },
+  {
+   "risk": "Bridge: SHIB PoS checkpoint delay or predicate drained by other claimers",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "RootChain lastChildBlock current (20463132); predicate has 90.95M SHIB vs 0.66M needed; test small exit; fallback BONE Plasma exit up to 7 days or hold WBONE"
+  },
+  {
+   "risk": "Capital: 2525 BONE temporary balance (~$86.8) tied up during sequential buys; bridge deposit delay",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Flash swap slice avoids most principal; each buy refunds excess same tx; check balance/allowance before each token"
+  },
+  {
+   "risk": "Counterparty: owner EOA admin keys can patch formula/fee; official bridge validator set",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Package pins state and aborts on change; owner fix only removes exploit; bridge is official Shibarium but non-POS deposit timing unverified"
+  },
+  {
+   "risk": "Regulatory/legal: token sale/tax/reporting; no KYC/allowlist required",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless self-custody execution; document taxable disposal if applicable"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/BroadcastBondle.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/anvil_fork.log",
+  "evidence/compute_live_math.py",
+  "evidence/dex_exit_pairs.json",
+  "evidence/economics.json",
+  "evidence/economics_calc.py",
+  "evidence/fork_exploit.log",
+  "evidence/fork_exploit.py",
+  "evidence/fork_result.json",
+  "evidence/live_math.json",
+  "evidence/live_math_rpc.json",
+  "evidence/live_state.json",
+  "evidence/llama_prices_raw.json",
+  "evidence/pos_bridge_backing_eth.json",
+  "evidence/raw_rpc_calls.json",
+  "evidence/read_live_state.py",
+  "evidence/scan_dex_pairs.py",
+  "evidence/shibaswap_exit_reads.json",
+  "verdict.json"
+ ]
+}

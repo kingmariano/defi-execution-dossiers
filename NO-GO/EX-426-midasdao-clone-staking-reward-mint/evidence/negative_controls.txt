@@ -1,0 +1,8 @@
+EX-426 negative / live checks at pin 104491238 (2026-12-31T00:22:27Z):
+1. Fresh state matches dossier post-exploit pin 104478875: E2 totalSupply 2,013,350,098,187,258,871 raw; E2 circulating 1 wei; E3 CROWN balance 14,769,082,148,791 raw; CROWN totalSupply 2,476,282,773,613,952 raw; T2 excessReserves 1,006,291,530,644,453,171 raw; DC nextEpochTime 1,642,075,200; T2 holds 0 WAVAX/MIM/USDC and 1,008,781,461.242823407 CROWN V1.
+2. Historical exploit tx 0xd602574dfc8dec841fa68f97b341d38a1a0ed7f90abd265083422878bd865c8f receipt re-fetched at fresh RPC: status 0x1, 47 logs, gasUsed 1,636,221, block 104,382,153; confirms it already executed and drained CROWN/MIM pool to 6.635 MIM.
+3. Fork test current-state attack with 0.0001 WAVAX seed: n=2 rebases pre-gas net +0.000105027993175031 WAVAX ($0.00059) vs gas $0.223; n=5 pre-gas +0.000307189456722760 WAVAX ($0.00173) vs gas $0.319; n=20 pre-gas +0.001292101612112893 WAVAX ($0.00726) vs gas $0.802 -> all negative after gas.
+4. Residual 14,769.08 CROWN is NOT captured by a fresh staker: E3.stake triggers rebase first; E2 index jumps from 402,670,019,637 to 5,947,066,598,880,810,416,081,371 distributing residual to existing 1 wei sCROWN dust holder; fresh attacker only gets ~1.67% share with 251 CROWN stake.
+5. Aave V3 Avalanche Pool 0x794a... has no CROWN reserve (getReserveData(CROWN) aToken=0); WAVAX reserve aToken 0x6d80113E533a2C0Fe82EaBD35f1875DcEA89Ea97.
+6. Total observable CROWN exit liquidity: CROWN/MIM 6.635415356927275205 MIM ($0.0876) + CROWN/WAVAX 0.0020459864531981 WAVAX ($0.0115) = $0.0991 < minimum gas $0.184.
+7. T2 holds 0 WAVAX/MIM/USDC; only 1,008,781,461.242823407 CROWN V1; no public reserve withdrawal path (mintRewards restricted to rewardManagers, manage/deposit manager-only).

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-58",
+  "protocol": "Rujira Liquidations (rujira-ghost-credit)",
+  "chain": "THORChain mainnet (thorchain-1, CosmWasm)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.0446,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: no positive-net unprivileged extraction exists. SetPreferenceMsgs is owner-only; attacker can only arm their own overcollateralized account while adjusted_ltv < 0.9; max safe borrow ~0.63C vs threshold collateral ~0.9C > debt, so abandoning loses ~0.37C and forfeits residual equity; DoS harms lenders/liquidators, not attacker profit.",
+    "No live armed state / no permissionless trigger: 0/505 accounts have preferences; 3 liquidatable accounts are already unsafe (LTV 1.41-1.58) so Account CheckAccount (<0.9) reverts if armed now; none attacker-owned. Trigger requires future ~10% collateral decline or interest accrual against THORChain enshrined oracle (not attacker-manipulable).",
+    "Dossier economic claim wrong: it says borrower net gain equals debt shortfall/lost recovery; actual borrower has overcollateralized collateral > debt at threshold (collateral ratio 0.7, adjustment 0.9) and loses collateral on default; 23 liquidatable in dossier became 3 live (20 below threshold) with all prefs empty.",
+    "Dossier pinned state stale: 23 liquidatable (dossier) -> 3 live; 181 -> 180 non-empty; debt $389,842.58 -> $384,666.64; collateral $779,334.97 -> $775,682.39; code hashes unchanged.",
+    "Flashloan impossible (non-atomic persistent preference state + multi-block price/interest gate; no THORChain flash lender) and unnecessary (capital ~$1.04 dust); loops=0; no maturity lock but event-gated indefinite wait."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

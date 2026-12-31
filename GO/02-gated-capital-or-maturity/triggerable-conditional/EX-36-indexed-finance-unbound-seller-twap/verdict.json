@@ -1,0 +1,107 @@
+{
+  "ex_id": "EX-36",
+  "protocol": "Indexed Finance UnboundTokenSeller (DEGEN pool)",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26682333,
+  "state_checked_at": "2026-12-22T00:24:59Z",
+  "min_capital_usd": 169.29,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 30.24,
+  "max_profit_usd": 124.13,
+  "maturity_days": 0.0139,
+  "maturity_date": "T0+1200s (20-minute TWAP window; no lock)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet native; no bridge. Starting ETH wraps to WETH inside attack contract; RGT bought atomically on UniV2+SushiSwap with capital.",
+  "bridge_route_chain_to_eth": "Ethereum mainnet native; RUNE sold to WETH on SushiSwap and leftover RGT sold on UniV2+Sushi, then WETH unwrapped to native ETH and returned to owner in same execute tx. No bridge.",
+  "private_mempool": "Flashbots Protect RPC REDACTED (or MEV Blocker https://rpc.mevblocker.io); two separate private txs 20 min apart; 20-min gap cannot be atomic-bundled",
+  "siblings": [
+    "Other 6 Indexed UnboundTokenSellers (0xe487.., 0xd7bc.., 0x3b08.., 0xc6ee.., 0x9d8f.., 0x7fbb..) have no meaningful RUNE/value; one-shot stash",
+    "SushiSwap RGT/WETH 0x18A797C7C70c1Bf22fDee1c09062aBA709caCf04 (1.7263 WETH/261,461.8 RGT) and RUNE/WETH 0xcc39592f5cB193a70f262aA301f54DB1d600e6Da (2.97753 WETH/341,953.8 RUNE): live venues, source of dossier error and exit depth",
+    "UniV2 RGT/WETH 0xDc2b82Bc1106C9c5286e59344896fB0ceb932f53 (0.06334 WETH/9,599.2 RGT) and RUNE/WETH 0x8d2A4cC2E2cA0f7ab011b686449DC82C3aF924c7 (0.480615 WETH/55,306.5 RUNE): oracle source / thinner exit",
+    "No cross-chain Indexed deployment; no duplicate EX finding"
+  ],
+  "blockers": [
+    "20-minute non-atomic TWAP hold required (SHORT_TWAP_MIN_TIME_ELAPSED=1200s); atomic flashloan impossible; capital 0.311 WETH is exposed across blocks",
+    "Gas break-even ~1.44 gwei at recommended size and ~0.39 gwei at min size; at pin 0.0572 gwei net $30.24",
+    "External RGT holders (12.48M supply vs 271k in pools) can sell into pumped price during 20-min window; live TWAP persistence UNVERIFIED",
+    "Dossier single-venue UniV2-only strategy invalid: deeper SushiSwap RGT pair enables immediate arbitrage (fork arb 0.4416 WETH) collapsing TWAP to 1.32x; dual-venue pump corrected"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: seller lock, oracle revert, calcOutGivenIn/seed bounds, FakeToken pair edge",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exact broadcast contract fork-tested at min/rec/max sizes; 1200-172800s checks; 1.05xD seed; recover()"
+    },
+    {
+      "risk": "Market: RGT price collapse / external holders selling into pumped pools during 20-min hold",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Dual-venue atomic alignment, minimum 1200s window, monitor and abort/recover; worst-case loss capital at risk"
+    },
+    {
+      "risk": "Execution: gas price spike above 1.44 gwei (recommended) or 0.39 gwei (min) erodes/flips ROI",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight cast gas-price; execute only at low gas; min size limits exposure; skip/recover if gas high"
+    },
+    {
+      "risk": "MEV/front-running: copycat pokes oracle or external arb if venues misaligned; sandwiching settle",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "One-tx dual-pool alignment, Flashbots Protect/MEV Blocker, tight 1200s; consider min-out guard"
+    },
+    {
+      "risk": "Bridge: none (Ethereum-only); no wrapped-asset/bridge risk",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; profit native ETH"
+    },
+    {
+      "risk": "Regulatory/legal: oracle manipulation and draining stranded seller funds may violate rules/laws",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Legal/compliance review before execution; private tx does not remove legal risk"
+    },
+    {
+      "risk": "Counterparty: seller controller could change premiumPercent; oracle observation competition; no pause observed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Re-read premiumPercent/oracle/balances in preflight; execute quickly"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/IndexedFinanceTwap.s.sol",
+    "broadcast/src/FakeToken.sol",
+    "broadcast/src/IndexedFinanceTwapAttack.sol",
+    "broadcast/src/Interfaces.sol",
+    "broadcast/test/Ex36DualVenue.t.sol",
+    "broadcast/test/IndexedSellerFork.t.sol",
+    "broadcast/test/IndexedTwapAttackContract.t.sol",
+    "broadcast/unsigned_tx_execute.json",
+    "broadcast/unsigned_tx_prepare.json",
+    "evidence/calculations.json",
+    "evidence/chain_liveness.json",
+    "evidence/dry_run.log",
+    "evidence/fork_tests.log",
+    "evidence/liquidity_exit.md",
+    "evidence/negative_controls_and_checks.md",
+    "evidence/pinned_block.json",
+    "evidence/raw_reads.json",
+    "evidence/source_and_code.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

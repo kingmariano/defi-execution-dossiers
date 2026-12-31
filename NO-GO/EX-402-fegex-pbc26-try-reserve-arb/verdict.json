@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-402",
+  "protocol": "Fegex",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142304660,
+  "state_checked_at": "2026-12-30T05:14:32Z",
+  "min_capital_usd": 0.0809,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 unnecessary (capital is dust): on-chain capital 0.00015 BNB input + 0.000028021 BNB gas = $0.0809 (<< $500). Live lenders verified at block 142304660: Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB premium 5 bps, aWBNB 0x9b00a09492a626678e5a3009982191586c444df9 holds 124,921.077596402567545822 WBNB; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 0.000435286748097377 WBNB + 6.337938839667689949 native BNB. A flashloan could lend 0.00015 WBNB (fee 7.5e9 wei) only via constructor/callback workaround for noContract, but turns a net-negative dust trade (max gross $0.00873 < gas $0.01274) into a larger loss; no positive-net use.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay (api.relay.link/quote live 2026-12-30): 0.001 ETH -> 0.003323296191495527 BNB, totalImpact -$0.030084 (relayer $0.026342 + gas $0.005681), ~1s; 0.01 ETH -> 0.033644848126775155 BNB, impact -$0.113549. Native BNB is BSC gas token. Fallbacks: Stargate V2/LayerZero or CEX (Binance/OKX) BNB withdrawal; fixed bridge fee ~$0.030 exceeds dust profit.",
+  "bridge_route_chain_to_eth": "Relay: 0.0001 BNB -> 0.000013534463094712 ETH, totalImpact -$0.024612 (~54% fixed-fee loss on $0.0455 input), ~4s. Fallbacks: CEX (Binance/OKX) or cross-chain swap; fixed fee ~$0.025+ dwarfs max gross $0.0087 and makes repatriation uneconomic.",
+  "private_mempool": "BSC has a public mempool. Use bloXroute Protect RPC https://bsc.rpc.blxrbdn.com (live eth_chainId 0x38 verified) as RPC_URL, or bloXroute Cloud API bsc_private_tx at https://api.blxrbdn.com (Authorization from env, paid/dedicated). Copycat sees constructor BUY(self,minOut) and can race the same stale pool; max edge is $0.0087 gross (< gas), so theft value is bounded by gas loss.",
+  "siblings": [
+    "P_bc26 primary BSC 0xbc26Fac021Ee15dEE618c5B67c17a2Fc6eFA430D: stored records unchanged; free TRY 0.708 ($0.632) + free fBNB 0.001164 ($0.529); free-reserve upper bound $1.1617; SELL direction reverts ERR_MATH_APPROX; reverse BUY max gross $0.00873 < gas",
+    "P_314e BSC 0x314edd03DA57c040F58129067634B56243bB9940 (FEG/fBNB): free fBNB 0.0025196 BNB ($1.145) + free FEG 23.079e18 raw ($0.812); native 0.002795 BNB stuck; dossier fork gross 0.000058 BNB (~$0.026) pre-gas; bound <$2",
+    "P_baa BSC 0xbAa6635D10dCf8E760766Ed53E9F4C15347e6ede (FEG/fUSDT): actualWrap 79.04 fUSDT < _totalSupply2 233.17 fUSDT -> insolvent/bricked; SELL reverts, no permissionless withdraw path; $0",
+    "P_1a3e BSC 0x1A3ED2237DF7a9987aCF38f4a293589A84c7106F (RICH/fBNB): free fBNB 0.0001669 BNB ($0.076); no >$5 path",
+    "P_8974 BSC 0x897429A1D70c5d72CD391C29af54915981B9e81d (FEG/f$GOLD): free f$GOLD 1.707 (~$0.00009) + free FEG (~$0.021); no >$5 path",
+    "P_f1e47 Ethereum 0xf1E4712c44B24d5633972a6B0EDCa99b967d989e (FEG/fETH): free fETH 0.0020997 ETH ($3.237); native 0.331191 ETH permanently stuck (receive() only, no native sweep); fresh fork external sell gross 0.00005514 ETH ($0.085) at 0.0003 ETH, gas ~$0.074 -> ~$0.011 pre-bridge",
+    "P_a404 Ethereum 0xa40462266dC28dB1d570FC8F8a0F4B72B8618f7a (TRY/fETH): free fETH 0.1101 ETH ($169.7) but fresh fork BuyTryArb negative at every size 0.00001..0.05 ETH and 0.1 ETH reverts MAX_IN_RATIO; 2% TRY fee + spread -> $0 extractable",
+    "P_42fdd Ethereum 0x42fDd09fcA12359f32E3D36f1700E480Ff6eBb49 (INU/fETH): free fETH 0.07529 ETH ($116) but only 4.864 INU accessible on sole Uni V2 pair 0xAe0FD242029b383D325d4828E9fa36cA935Da5b3 (1.001e-10 WETH); no Sushi/V3; ~$0.004 max",
+    "P_dc802 Ethereum 0xdC802873cF9f1Ce3a5921224CD0a2c3DaEE0ACfF (FEG/fETH): free fETH 0.00002658 ETH ($0.041); no >$5 path",
+    "Overlap: pocs/INDEX.csv 416 rows has only EX-402 for Fegex; no prior EX report matches target; no overlap with EX-400/401 or EX-371/EX-150"
+  ],
+  "blockers": [
+    "Dossier SELL direction is dead at fresh block 142304660: Pancake TRY/WBNB reserves moved from 0.004296 WBNB/7.018 TRY (0.0006121 BNB/TRY) to 0.007709 WBNB/3.9228 TRY (0.0019652 BNB/TRY, 3.21x), while P_bc26 records stayed at 0.0014066 BNB/TRY; fresh fork first SELL reverts ERR_MATH_APPROX and the 0.0002 BNB input is lost (-$0.0909).",
+    "Best alternative reverse path (Fegex BUY TRY -> PancakeSwap sell) yields max gross 19,202,048,166,693 wei = 0.000019202 BNB = $0.00873 at 0.00015 BNB input; execution gas 533,425 + ~27,000 intrinsic = 560,425 x 50,000,000 wei = 0.000028021 BNB = $0.01274 -> net -$0.00401; gross is < $5 even at zero gas.",
+    "Absolute free-reserve upper bound in P_bc26 is $1.1617 (0.70795 TRY at $0.8933 + 0.0011643 fBNB at $454.57), below the $5 GO threshold; no loop or time accrual exists and each trade resyncs records/consumes reserves.",
+    "Cross-chain fixed fees exceed gross: Relay ETH->BSC 0.001 ETH quote impact -$0.030084 and BSC->ETH 0.0001 BNB quote impact -$0.024612; all-in net negative before/after on-chain gas.",
+    "Sibling pools capped below $5 each: P_314e bound <$2 (dossier gross $0.026), P_f1e47 free fETH $3.24 (fresh fork gross $0.085, gas ~$0.074), P_a404 fork-negative, P_42fdd INU only 4.864 tokens on DEX (~$0.004), P_baa bricked, P_1a3e $0.076, P_8974 $0.03, P_dc802 $0.041; stuck native 0.331191 ETH on P_f1e47 and 0.002795 BNB on P_314e unsweepable."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (revert/hidden guard/upgrade)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fresh fork + codehash/size/record preflight; SELL currently reverts ERR_MATH_APPROX; constructor-only bypass for noContract; abort on mismatched records"
+    },
+    {
+      "risk": "Market (TRY repriced/depeg, pool state moves)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live reserves/records read; abort if price/records change; max gross $0.0087 < gas; no trade recommended"
+    },
+    {
+      "risk": "Execution (gas/RPC/nonce/key handling)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, env-only key, atomic CREATE, gas cap 650k, preflight abort conditions"
+    },
+    {
+      "risk": "MEV/front-running (copycat races stale pool)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use bloXroute Protect https://bsc.rpc.blxrbdn.com or bsc_private_tx; edge < gas, theft bounded by gas loss"
+    },
+    {
+      "risk": "Bridge (fixed fee/delay/wrapped asset)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live Relay quotes saved; fallbacks Stargate/CEX; fixed fees ~$0.055 > gross so skip execution"
+    },
+    {
+      "risk": "Regulatory/legal (sanctions/terms)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Ordinary DEX interaction; no KYC contract gate; comply local law/ToS"
+    },
+    {
+      "risk": "Counterparty/admin (controller/poolOwner/whitelist)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "noContract, saveLostTokens/setController controller-only; immutable bytecode; no pause found; preflight state checks"
+    },
+    {
+      "risk": "Token behavior (TRY 2% fee-on-transfer, 18 dec)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Fork-tested exact fee-on-transfer; router SupportingFeeOnTransferTokens; fee included in negative economics"
+    },
+    {
+      "risk": "Accounting false positive (stored record vs actual balance)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Reconciled stored vs actual free balances; +1.151e11 drift explains SELL revert; corrected dossier profit"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/FegexPbc26Demo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fresh_fork.log",
+    "evidence/fresh_fork_multi.log",
+    "evidence/live_state.json",
+    "evidence/negative_controls.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/sell_revert_trace.log",
+    "evidence/siblings_eth_fork.log",
+    "evidence/siblings_live.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-360",
+  "protocol": "CoChilli (CochilliGameBeta)",
+  "chain": "Base (8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.04,
+  "max_profit_usd": 0.89,
+  "min_capital_usd": 0.12,
+  "loops": 20,
+  "maturity_days": 1.0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Max extractable net after all costs is $0.89, below $5: game holds 64,219,736.9 old TOSHI whose live spot value 64.2M*$1.673e-8=$1.074; fork aggregate exit for 73.9758M TOSHI across all 8 live WETH/TOSHI pools returns 0.000771819763 WETH=$1.18783; minus 10M acquisition 0.00010883 WETH=$0.16749 and 20-round gas $0.12539 leaves $0.89495 ($0.89). Absolute cap <$5 at any loop count/time.",
+    "No unpaused same-family clone with >$5 real extractable value: 0x9Dbc holds 1.0 USDC vs 195.5 locked liabilities; 0x8D5b holds 10.5 USDbC but is paused=true with admin-only unPause; 0x0F95/0x3D05 balances 0; mock-token clones 0xc765/0xe466 have no DEX pairs; new TOSHI 64.2M (~$4,386) is stranded because game has no arbitrary-token sweep.",
+    "Timing/gas: each paired round needs at least endTime=now+60s then cancelBuffer 86400s; first round earliest unlock 2026-12-31T03:54:02Z; gas-optimized full drain 18 max+2 min rounds ~20.01 days; overlapping min pairs drain in ~9.8 days but gas per token ~7x worse. Cumulative net never reaches $5.",
+    "UNVERIFIED: live Pyth PNAU/VAA payload acquisition for a real executeBet. Receiver proxy impl 0x30dc... validates update data (dummy/historical VAA reverts InvalidUpdateData 0xe69ffece; Hermes API HTTP 401 unauthorized). Fork PoC mocks external Pyth only; if no valid live payload, winner execute fails and both bets are refundable after buffer (net 0 minus gas), reinforcing NO-GO.",
+    "What would flip verdict: old TOSHI exit price/liquidity rises above ~$7.8e-8/token (~4.7x live $1.673e-8) making 64.2M tokens >$5 gross/net, or admin unpauses 0x8D5b enabling 10.5 USDbC extraction (~$10.5), or a new unpaused clone with >$5 real stable token/liquidity."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

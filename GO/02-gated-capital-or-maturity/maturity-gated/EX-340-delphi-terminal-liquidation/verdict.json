@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-340",
+  "protocol": "Delphi",
+  "chain": "Gensyn",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 19943033,
+  "state_checked_at": "2026-12-30T03:43:45Z",
+  "min_capital_usd": 86.88,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 33.47,
+  "max_profit_usd": 33.47,
+  "maturity_days": 46.5,
+  "maturity_date": "2027-02-14",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay (api.relay.link, depository 0x4cd00e387622c35bddb9b4c962c136462338bc31): 0.06 ETH ($92.38) -> 92.035856 USDC on Gensyn (min 90.195139; impact 0.39%, ~2s) + 0.002 ETH ($3.08) -> 0.001960805 native gas ETH (impact 1.96%, ~2s). Fallbacks: OP Stack L1StandardBridge 0x611718beda147c549bdfddf7b92d74da4407d63f depositETH (~minutes, 7-day withdrawal challenge), Stargate V2 (LayerZero) native Ethereum USDC -> Gensyn USDC.e; Delphi UI uses Relay.",
+  "bridge_route_chain_to_eth": "Relay Gensyn USDC.e 0x5b32c997211621d55a89Cc5abAF1cC21F3A6ddF5 -> Ethereum ETH: 120 USDC -> 0.077696226 ETH ($119.628, min 0.0761423 ETH, impact -0.29%, ~4s); 50 USDC -> 0.032364193 ETH ($49.831). Fallbacks: Relay to Base/Arbitrum/Ethereum USDC, Stargate V2 to Ethereum USDC then swap, CEX (KYC). L2 gas at pin ~250 wei base fee + negligible L1 data fee.",
+  "private_mempool": "Gensyn OP Stack L2 (Conduit); no Flashbots/MEV Blocker/bloXroute/Merkle/Titan private relay documented on chain 685689 and Conduit RPC has no MEV-protected endpoint. Mitigation: atomic buy via dedicated RPC/direct sequencer 0x4200000000000000000000000000000000000011, no pre-announcement, maxTokensIn 50bps slippage cap; liquidate callable only by shareholder so copycat cannot steal exit.",
+  "siblings": [
+    "Super Bowl LXI LMSR 0xd8AEa125276F27CeB868962E55dF6cEDf83D36ac: bal 37.14 USDC, pool 36.32, target GO; optimized 121 shares on-chain net +34.272376 USDC, all-in $33.47",
+    "Other 108 open LMSR markets: 5,748.72 USDC total; metadata 101 parseable all have settlement_starts >= criteria end; $0 deterministic extraction (stochastic only if oracle fails)",
+    "22 FAILED LMSR (11.70 USDC) + 9 AWAITING LMSR (752.84 USDC): $0 to outsider (no shares / trading closed)",
+    "5 open DPM-auto (234.49 USDC) + 38 FAILED DPM-auto (1,959.70): automated settlement after event window, $0 deterministic; 4 long-dated 2027",
+    "16 open legacy (5,806.04 USDC; 4 top markets by creator 0x14c003 = 5,343.14 USDC): submitWinner only creator; creator 78 settled/0 expired -> not permissionless, $0 deterministic",
+    "73 expired legacy (189.02 USDC), 257 settled legacy (1,417.88): holders only; 4 LMSR v1 expired (1,008.13 USDC) holders only",
+    "Fresh pin 19,943,033 total 1,752 market proxies (346 legacy + 479 DPM-auto + 923 LMSR + 4 LMSR-v1); dossier total 1,681 omitted 4 LMSR v1 and sum rows=1,685",
+    "Overlap: only EX-340 in pocs/INDEX.csv for Delphi/Gensyn; no prior EX report mentions Delphi or Gensyn"
+  ],
+  "blockers": [
+    "Funds locked until earliestResolveTime 1802620800 = 2027-02-14 16:00 UTC (~46.5 days) if bought at pin; category maturity_gated",
+    "Oracle failure is off-chain: permissionless resolveMarket triggers relayer but attacker cannot force failMarket; if oracle settles normally instead of FAILED position is an outcome bet, worst-case loss ~86.45 USDC principal + bridge/gas (~$87.27)",
+    "Must buy before tradingDeadline 1802592000 (2027-02-14 08:00 UTC); abort if market not OPEN/quote changed/game concluded; no secondary exit for ERC-6909 shares",
+    "No private mempool on Gensyn; atomic buy with 0.5% maxTokensIn cap bounds copycat slippage to ~$0.43"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: gateway/market upgrade, pause, liquidation guard, pool insolvency",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight code hashes at pin; 3-day timelock owners; fork-verified payout <= pool after buy; abort on change"
+    },
+    {
+      "risk": "Oracle/off-chain relayer resolves normally instead of failing at earliest",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Target has 40h window/settlement_starts misalignment; 60 historical failed markets, active keeper/relayer; call resolve at earliest+1; monitor marketStatus; abort if game concluded"
+    },
+    {
+      "risk": "Market: price/pool/other traders change target before buy; USDC.e depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic buy with 50bps maxTokensIn; re-quote immediately before send; abort if net < $5; USDC.e Stargate canonical, exit via Relay"
+    },
+    {
+      "risk": "Execution: wrong chain/RPC, gas, nonce/ordering, key handling, failed tx",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Chain id 685689 check; env-only key never in files; dry-run run.sh + forge simulation; abort conditions"
+    },
+    {
+      "risk": "MEV/front-running: copycat buys ahead, sequencer ordering, no private relay",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic buy, 50bps maxTokensIn cap ($0.43), small size, dedicated RPC; liquidate only by shareholder"
+    },
+    {
+      "risk": "Bridge: Relay/Stargate counterparty, quote failure, wrapped asset, delay",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small amount; live quotes; fallbacks canonical L1StandardBridge + Stargate V2 + CEX; split funding"
+    },
+    {
+      "risk": "Regulatory/legal: prediction market geoblock (US etc), securities/tax",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Check jurisdiction/eligibility; on-chain path; tiny size; no KYC venue in primary route"
+    },
+    {
+      "risk": "Counterparty/admin: 3-day timelocks, oracle operator/relayer policy, creator behavior",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify code/timelocks; monitor relayer/keeper; no privileged role needed; target creator cannot block terminal liquidation"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Broadcast.s.sol",
+    "broadcast/script/Settle.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_summary.json",
+    "evidence/calculations.json",
+    "evidence/delphi_fork_fresh.log",
+    "evidence/delphi_fork_hist.log",
+    "evidence/delphi_fork_opt.log",
+    "evidence/delphi_fresh_dpm_legacy_open.json",
+    "evidence/delphi_fresh_lmsr_open.json",
+    "evidence/delphi_fresh_lmsr_open_metadata.json",
+    "evidence/delphi_fresh_scan_raw.json",
+    "evidence/delphi_fresh_target_state.json",
+    "evidence/delphi_legacy_creator_status.json",
+    "evidence/historical_fail_tx.json",
+    "evidence/relay_quotes_raw.json",
+    "evidence/run_buy.log",
+    "evidence/run_liquidate.log",
+    "evidence/run_resolve.log",
+    "evidence/submit_refuse.log",
+    "verdict.json"
+  ]
+}

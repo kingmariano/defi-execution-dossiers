@@ -1,0 +1,82 @@
+{
+  "pinned_block": 26682350,
+  "chain_id": 1,
+  "contracts": [
+    {
+      "role": "PanopticPoolV2 implementation",
+      "address": "0x000000000000fb2D57fc55f94a69cFfD01d13268",
+      "code_size_bytes": 24576,
+      "keccak256": "0x0bcd84a94656eeb5171c554231a32072f2722e74a490298142f3c3e4320c233e",
+      "verified_source": "Etherscan V2 getsourcecode chainid=1",
+      "contract_name": "PanopticPoolV2",
+      "compiler": "v0.8.28+commit.7893614a",
+      "optimizer": "enabled runs 133",
+      "source_json_chars": 638432,
+      "key_lines": {
+        "dispatch 743-760": "PositionBalance positionBalanceData = s_positionBalance[msg.sender][tokenId]; if (PositionBalance.unwrap(positionBalanceData)==0) { if (riskParameters.safeMode()>2) revert Errors.StaleOracle(); ... _mintOptions(...) } else { if (positionSize==positionSizes[i]) _settleOptions(msg.sender,...); }",
+        "_getPremia ~2294-2320": "unchecked { LeftRightUnsigned premiumAccumulatorLast = s_options[owner][tokenId][leg]; premiaByLeg[leg] = ...((premiumAccumulatorsByLeg[leg][0] - premiumAccumulatorLast.rightSlot()) * liquidityChunk.liquidity())/2**64 ... }",
+        "_updateSettlementPostBurn short-leg gate": "if (commitLongSettledAndKeepOpen.leftSlot()==0 || msg.sender==owner) { ... settle short premium ... }",
+        "s_positionBalance mapping": "mapping(address => mapping(TokenId => PositionBalance)) internal s_positionBalance; no ERC20/ERC721 transfer function for positions"
+      }
+    },
+    {
+      "role": "PanopticPool proxy (beacon)",
+      "address": "0x00000000000011a63e9aDe4C4983F3Da97D2ca9D",
+      "code_size_bytes": 691,
+      "keccak256": "0x29fe5afc4d9b77f1ee8c3e7320e7278c57ed8925758ba62aa1d2347c6ccd4784",
+      "beacon": "0x000000000000B0EDEAEEEB30dD448DD4afdB9BAB",
+      "beacon.implementation()": "0x000000000000fb2D57fc55f94a69cFfD01d13268",
+      "beacon.owner()": "0x00000000000070C2f16d658cad7EB7Ce1CD69A6C"
+    },
+    {
+      "role": "Beacon",
+      "address": "0x000000000000B0EDEAEEEB30dD448DD4afdB9BAB",
+      "code_size_bytes": 912,
+      "keccak256": "0xc2f069c8408753ab79e2e7b00bf407be6af130b5d827b6641d8afba04b97deec"
+    },
+    {
+      "role": "RiskEngineV2 implementation",
+      "address": "0x000000000000f69c150aFEa8Cc4f8fC4462AdBB4",
+      "code_size_bytes": 24262,
+      "keccak256": "0x3d73c200979c8c761e5ac9179bcd9cd060f3380a8196fe1138e1ce8dc37a468f",
+      "verified_source": "Etherscan V2 getsourcecode chainid=1",
+      "contract_name": "RiskEngineV2",
+      "compiler": "v0.8.28+commit.7893614a",
+      "key_lines": {
+        "onlyGuardian": "modifier onlyGuardian() { _onlyGuardian(); }",
+        "lockPool": "function lockPool(PanopticPoolV2 pool) external onlyGuardian { pool.lockSafeMode(); }",
+        "unlockPool": "function unlockPool(PanopticPoolV2 pool) external onlyGuardian { pool.unlockSafeMode(); }",
+        "safeMode 1138-1146": "uint8 lockMode = oraclePack.lockMode(); safeMode = ... + lockMode; // guardian lock adds 3; pool forces covered mints/burns >1 and refuses new mints >2"
+      }
+    },
+    {
+      "role": "CollateralTrackerV2 implementation",
+      "address": "0x0000000000001d9c38CA405A2e04420865A08A33",
+      "code_size_bytes": 21611,
+      "keccak256": "0x1d0e9fae5a04332c09c1cfb109f07c0f2cf5d5b6cfab96c13ab8884ac016f1a1"
+    },
+    {
+      "role": "RiskEngine proxy (Ethereum)",
+      "address": "0x000000000000ffE5eFdB5AE76b9200263C58b4c0",
+      "code_size_bytes": 1529,
+      "keccak256": "0x66cac56c5ca70178a46358bac05aa54e31ed670e0ba013b0caa8d02b08f8ee4c"
+    },
+    {
+      "role": "SFPM V3 proxy",
+      "address": "0x0000000000000190c42e22C0f3b72bb8f988b0e6",
+      "code_size_bytes": 1529,
+      "keccak256": "0x34119c7eb0e5f9971e89c820caae4724edd1f2266d792ec60de905387b2315be"
+    }
+  ],
+  "historical_tx": {
+    "hash": "0x374992939e993607f34e942c1ff30ac543eeb797d0524e73b6825ada5e2bc45d",
+    "block": 26660515,
+    "status": 1,
+    "from": "0xadaa9de625c73ec8565290497a532ce9af2fa798",
+    "to": "0x5714e9f17ea7660450f03f241574ef6d05940163",
+    "gasUsed": 7260385,
+    "note": "historical exploit against own newly-minted positions pre-lock; historical contract 0x5714e9f17EA7660450F03F241574ef6D05940163 has numberOfLegs==0 at pinned block"
+  },
+  "dossier_claim": "EXTRACTABLE/HIGH conditional; at block 26678119 pool 0x11a6 safeMode=3, CT0=85,152.725254 USDC, CT1=72.0674226978 WETH; fork test dispatch succeeds for C084 5 legs; dossier says residual needs existing short leg or guardian unlock",
+  "live_state_difference": "At block 26682350 safeMode=3 unchanged, CT0/CT1 absolute unchanged, implementation code hash matches; C084 legs=5, D4E2 legs=10 vs dossier 8/10 active, 236D legs=6 vs dossier 4 active; historical attacker has 0 legs; fork settlement of C084 reduced collateral by 2.693203 USDC + 0.000553309 WETH instead of crediting inflated premium; fresh attacker mint/settle reverts StaleOracle; dispatchFrom reverts AccountInsolvent(0,4). No unprivileged profit."
+}

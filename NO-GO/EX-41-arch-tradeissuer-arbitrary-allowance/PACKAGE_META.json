@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-41",
+  "protocol": "Arch (TradeIssuerV3 / TradeIssuerV2 periphery)",
+  "chain": "Polygon (chain ID 137); Ethereum sibling (chain ID 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.61,
+  "max_profit_usd": 1.61,
+  "min_capital_usd": 0.15,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 GO threshold: full-token exit $1.7679 gross; $1.6569 on Polygon after dry-run gas (6,617,770 gas @300 gwei=$0.111); net repatriated $1.613 after Relay WETH->ETH quote (output 0.001170405333161355 ETH) and origin gas $0.0194. Below $5 by ~$3.39.",
+    "One-shot and not loopable: after drain TradeIssuerV3 holds 0 value tokens; only 11 wei WPOL dust and 50 POL native remain. Native is owner-only (transferEthToOwner reverts for non-owner, fork control). loops=0.",
+    "Repatriation cost: canonical Polygon PoS withdrawal needs checkpoint + L1 claim gas ~0.008 ETH (~$12 at 80 gwei), > entire gross $1.77; only small Relay/Across intent route leaves ~$1.61; paid private submission may add $0.06-$0.24.",
+    "State re-verified unchanged vs dossier pin (codehash 0x56aaf5...4d1c, exact balances, allowed targets, wizard; 0 inbound Transfer logs); no fix/exploit. Sibling Ethereum V2 yvUSDT only 0.01588 USDT; no material sibling.",
+    "UNVERIFIED: source-to-bytecode equivalence not locally recompiled (archived verified source not self-contained); deployed behavior fork-proven. bloXroute polygon_private_tx live auth/fee and Polygon native Private Mempool endpoint not live-tested; Relay quotes not executed."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

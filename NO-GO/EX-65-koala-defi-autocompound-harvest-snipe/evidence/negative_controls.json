@@ -1,0 +1,20 @@
+{
+ "independent_negative_controls": [
+  {
+   "test": "test_neg_harvest_first_removes_opportunity",
+   "result": "PASS",
+   "observation": "Calling harvest() first transfers pending rewards out of MasterChef (pendingNalis=0; caller call fee 3.455275506438 NALIS) and subsequent deposit/withdraw of 42,600 NALIS returns 42,599.999999999999999999 NALIS (no profit). Confirms profit comes from stale pre-harvest share price, not normal vault mechanics."
+  },
+  {
+   "test": "test_neg_contract_deposit_reverts",
+   "result": "PASS",
+   "observation": "Helper contract calling deposit reverts 'contract not allowed' (notContract)."
+  },
+  {
+   "test": "test_neg_zero_shares_withdraw_reverts",
+   "result": "PASS",
+   "observation": "withdraw(0) reverts 'Nothing to withdraw'."
+  }
+ ],
+ "known_positive_from_dossier": "Dossier's known-positive mock vault/double-withdraw and mock duplicate-lock controls passed in fuzz_poc_controls.log (read-only reference); our fresh fork positive tests independently reproduce extraction."
+}

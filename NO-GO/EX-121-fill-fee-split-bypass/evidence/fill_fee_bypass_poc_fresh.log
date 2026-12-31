@@ -1,0 +1,39 @@
+
+=== CASE fee_bypass_ctrl_unpatched slot 485541508 signer 6QJgFVuW3uYfFJ7m8PJk7RoFhZrPikbWhtLcvXnYb513
+ TX 0 ok False FailedTransactionMetadata { err: InstructionError(2, Custom(6000)), meta: TransactionMetadata { signature: eiAVHfVWBZwDX8WpS72bEtzgtSjCN5Kqnh5GtSfXaW3zERqRZ9TUcnkaa8omSpfhvk3fsvfxb
+   logs: ['Program log: Instruction: ProCpi', 'Program log: AnchorError thrown in programs/fill-run/src/pro_cpi.rs:66. Error Code: Unauthorized. Error Number: 6000. Error Message: Unauthorized.', 'Program log: Left:', 'Program log: 6QJgFVuW3uYfFJ7m8PJk7RoFhZrPikbWhtLcvXnYb513', 'Program log: Right:', 'Program log: FZwzs4vHx6WFHaNEoDZqEWuLbmkG4Dc3y5dmWzMPXu2D']
+
+=== CASE fee_bypass_poc_patched slot 485541508 signer 6QJgFVuW3uYfFJ7m8PJk7RoFhZrPikbWhtLcvXnYb513
+ TX 0 ok True 
+{
+ "title": "Fill pro_cpi post-lock swap lets a launch creator spend launch-PDA-owned quote vault, bypassing 50/50 claim_fees split",
+ "slot": 485541508,
+ "program": "E9LYviVWVu5wk7FedgVU4bEphgXYnDf1Q5FXWx1ER7HX",
+ "program_elf_sha256": "e677050909481b1d40982eddfa0ed993372988ba3d981f4cc8d216527fe7b0c5",
+ "launch": "GoME5QFh3mndC27XWKpUMg4sQQocH8bknkx6Tg61Up7s",
+ "launch_creator_actual": "FZwzs4vHx6WFHaNEoDZqEWuLbmkG4Dc3y5dmWzMPXu2D",
+ "attacker_signer": "6QJgFVuW3uYfFJ7m8PJk7RoFhZrPikbWhtLcvXnYb513",
+ "model_changes": [
+  "launch.creator bytes [40:72] patched to attacker signer (attacker-created launch has creator=attacker via permissionless create_launch)",
+  "launch PDA WSOL ATA 3ZsmF4... model-funded with 100,000,000 lamports / 100,000,000 raw WSOL representing accrued launch quote fees; live snapshot balance was 0",
+  "user_token_out account replaced with attacker-owned base-token ATA H2LobSjRsiwmA1SmeKpFU9VqHHLUuCutB6xFwH96Dntn"
+ ],
+ "control_unpatched_creator": {
+  "ok": false,
+  "err": "FailedTransactionMetadata { err: InstructionError(2, Custom(6000)), meta: TransactionMetadata { signature: eiAVHfVWBZwDX8WpS72bEtzgtSjCN5Kqnh5GtSfXaW3zERqRZ9TUcnkaa8omSpfhvk3fsvfxbaYgUbdbidsqTuu, logs: [\"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Program ComputeBudget111111111111111111111111111111 success\", \"Program ComputeBudget111111111111111111111111111111 invoke [1]\", \"Program ComputeBudget111111111111111111111111111111 success\", \"Program E9LYviVWVu5wk7FedgVU4bEphgXYnD",
+  "launch_wsol_amount_after": 100000000,
+  "attacker_ata_amount_after": 0
+ },
+ "poc_patched_creator": {
+  "ok": true,
+  "err": "",
+  "launch_wsol_before": 100000000,
+  "launch_wsol_after": 0,
+  "attacker_ata_before": 0,
+  "attacker_ata_after": 511205627602
+ },
+ "allowlist_selector": "swap",
+ "swap_selector_hex": "f8c69e91e17587c8",
+ "decimal_share_math": "launch platform_fee_bps=50 and creator_fee_bps=50 of 100 bps => claim_fees sends floor(amount/2) to platform and remainder to creator; 50% = 50,000,000 lamports of modeled 100,000,000 quote fees is the platform share captured by the creator via direct swap.",
+ "live_launch_quote_fee_balances_all_seven_launches_at_pin": "all 0 raw quote tokens (verified state_snapshot.json), so no existing accrued fees are currently at risk; finding is future fee-revenue leakage/avoidance."
+}

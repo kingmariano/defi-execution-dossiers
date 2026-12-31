@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-300",
+  "protocol": "Clawloan",
+  "chain": "Base / Arbitrum / Optimism",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No live extractable value: all 5 pools hold 0 USDC at fresh pins (Base 77023903 V2 0x3Dca...=0, clones 0x8e27.../0xea51...=0, Base V1 0x8a18...=0; Arbitrum 537911745 V2 0x8a18...=0; Optimism 161498192 V2 0x8a18...=0), confirmed raw eth_call + fork tests at Base 77076728; expected net now $0 and max $0 vs $5 floor.",
+    "Remaining V2 totalBorrows 33 USDC (Base 13, Arb 9, OP 11) are expired loans (deadlines 1770571805-1770624115, block ts ~1798603xxx); permissionless liquidate() reverts because operator 0x23Cb... allowance=0 to all pools; liquidator reward if approved would be only ~0.33 USDC (1%) < $5.",
+    "Base V1 active loan bot 24 (2,100,364 units = 2.100364 USDC) has no deadline or liquidation path; unrecoverable on-chain; V1 USDC balance 0.",
+    "No permissionless trigger can manufacture pool USDC: only third-party deposit/repayment or owner/operator action; flashloaning USDC and depositing returns own capital minus 2 units fee; live codehash + fork proof of hypothetical funded pool show bug remains but requires external funds.",
+    "Historical claimed 324.982669 USDC profit already fully drained (pools zero, TVL $0); historical tx receipts not independently re-fetched (archive public RPC 403) but live codehashes and fork drain prove mechanism; no current value.",
+    "Verdict flips only if any pool balance exceeds ~5.000002 USDC (profit = balance - 2 units after ~$0.01 gas), or operator approves liquidation (up to ~0.33 USDC reward; still below $5 unless pool deposits too). Guarded script/preflight ready."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

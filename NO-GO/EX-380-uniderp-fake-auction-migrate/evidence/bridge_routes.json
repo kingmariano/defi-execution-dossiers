@@ -1,0 +1,35 @@
+{
+  "eth_to_unichain": {
+    "route": "Ethereum ETH -> Unichain ETH via OP Stack canonical bridge",
+    "l1_bridge_proxy": "0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA",
+    "l2_bridge_predeploy": "0x4200000000000000000000000000000000000010",
+    "optimism_portal_proxy": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
+    "asset": "native ETH (L2 ETH is gas token)",
+    "fee": "L1 gas for deposit (~$0.10-0.30 at 0.78 gwei L1 gas price) + L2 execution gas (~$0.001); reserved $0.15 in min capital / net",
+    "time": "~1-5 minutes (L1 inclusion + L2 mint)",
+    "minimum": "no protocol minimum; practical >= deployFee + gas (~0.00071 ETH / ~$1.12)",
+    "failure_modes": [
+      "L1 congestion",
+      "deposit tx reorg",
+      "L2 sequencer outage"
+    ],
+    "fallback": "Relay/Across fast bridge or centralized exchange withdrawal to Unichain ETH; all UNVERIFIED for exact live quotes"
+  },
+  "unichain_to_eth": {
+    "route": "Unichain ETH -> Ethereum ETH via OP Stack standard bridge (withdraw) or fast third-party bridge",
+    "withdrawal_contracts": [
+      "0x4200000000000000000000000000000000000010 (L2StandardBridge)",
+      "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2 (OptimismPortalProxy)"
+    ],
+    "fee": "L2 withdrawal + L1 finalization gas (~$0.10-0.50); canonical withdrawal waits 7-day challenge period",
+    "time": "7 days canonical; Relay/Across fast bridge minutes (fee 0.1-1%, UNVERIFIED)",
+    "failure_modes": [
+      "7-day delay",
+      "bridge contract risk",
+      "proof/finalization failure"
+    ],
+    "fallback": "Relay/Across fast bridge or CEX deposit from Unichain ETH"
+  },
+  "gas_token": "ETH on Unichain; fund with small ETH from Ethereum bridge",
+  "private_mempool": "No canonical Flashbots Protect/MEV Blocker relay verified for Unichain; OP Stack sequencer direct RPC https://mainnet-sequencer.unichain.org and public https://mainnet.unichain.org; atomic single-transaction exploit; front-runner can only copy a negative-EV attack (~-$1.09) at current state"
+}

@@ -1,0 +1,169 @@
+{
+  "ex_id": "EX-380",
+  "protocol": "UniDerp",
+  "chain": "Unichain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 67856398,
+  "state_checked_at": "2026-12-30T04:25:57Z",
+  "min_capital_usd": 1.2458,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none/unnecessary: deployFee 690,000,000,000,000 wei ($1.0835) is dust; current gross proceeds 883,089,571 wei < deployFee by 689,116,910,429 wei so an ETH flashloan cannot be repaid from proceeds; exploit mints its own mock token; no LP/receipt/PT token or collateralized loop relevant; flashloan fee 0",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -1.2458,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Unichain ETH via OP Stack canonical L1StandardBridgeProxy 0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA (L2StandardBridge predeploy 0x4200000000000000000000000000000000000010, OptimismPortalProxy 0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2); fee ~$0.10-0.30 L1 gas at 0.78 gwei + ~$0.001 L2, ETA ~1-5 min, practical min ~0.00071 ETH (~$1.12), reserved $0.15 in min capital; fallback Relay/Across fast bridge or CEX ETH withdrawal (live quote UNVERIFIED); gas token is ETH on Unichain.",
+  "bridge_route_chain_to_eth": "Unichain ETH -> Ethereum ETH via L2StandardBridge predeploy 0x4200000000000000000000000000000000000010 -> Ethereum OptimismPortalProxy 0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2; 7-day challenge period + L1 finalization gas ~$0.10-0.50; fast fallback Relay/Across (minutes, fee 0.1-1%, UNVERIFIED). No positive profit to repatriate (expected all-in -$1.2458).",
+  "private_mempool": "No canonical Flashbots Protect/MEV Blocker relay verified for Unichain; use OP Stack sequencer direct RPC https://mainnet-sequencer.unichain.org or public https://mainnet.unichain.org; single atomic creation tx. Copycat/front-run only copies negative-EV attack (~-$1.25). Not broadcast/signed in this work.",
+  "siblings": [
+    {
+      "target": "Current launcher 0xb42B...",
+      "chain": "Unichain",
+      "address": "0xb42B41140d921b621246016eC0ecb8dbE3216948",
+      "liquidity_or_cap": "ETH 901,111,808 wei; 30B e7ca + 30B c36f no market",
+      "estimated_extractable": "$0 (gross 883,089,571 wei < deployFee 690e12 wei)",
+      "status": "LIVE bug / NO-GO",
+      "evidence": "evidence/raw_state_unichain_block_67856398.json"
+    },
+    {
+      "target": "Old launcher proxy 1 (impl 0x970d...)",
+      "chain": "Unichain",
+      "address": "0x505e4baf3227d4b89c6a64b6a48e543c779b55ee",
+      "liquidity_or_cap": "ETH 2,760,000,000,000,000 wei (~$4.33)",
+      "estimated_extractable": "$0",
+      "status": "admin-only withdrawETH; no migrate selector",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Old launcher proxy 2 (impl 0x54a7...)",
+      "chain": "Unichain",
+      "address": "0x56c3de7b88ec1e159015e7b1bc42493aae36e949",
+      "liquidity_or_cap": "ETH 1,380,000,000,000,000 wei (~$2.17)",
+      "estimated_extractable": "$0",
+      "status": "admin-only withdrawETH; no migrate selector",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Old launcher proxy 3 (impl 0xbadac...)",
+      "chain": "Unichain",
+      "address": "0x1392b12d07d441aec729375a5e7902c33e10933a",
+      "liquidity_or_cap": "ETH 2,070,000,000,000,000 wei (~$3.25)",
+      "estimated_extractable": "$0",
+      "status": "admin-only withdrawETH clade; no migrate selector",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Old launcher proxy 4 (impl 0x9fc3...)",
+      "chain": "Unichain",
+      "address": "0xe3bf45c4455618dbedb215a1fdc543c40a82171a",
+      "liquidity_or_cap": "ETH 1,380,000,000,000,000 wei (~$2.17)",
+      "estimated_extractable": "$0",
+      "status": "admin-only withdrawETH clade; no migrate selector",
+      "evidence": "evidence/sibling_checks.json"
+    },
+    {
+      "target": "Base deployments",
+      "chain": "Base",
+      "address": "same addresses",
+      "liquidity_or_cap": "0 code",
+      "estimated_extractable": "$0",
+      "status": "not deployed",
+      "evidence": "evidence/raw_state_unichain_block_67856398.json"
+    }
+  ],
+  "blockers": [
+    "Launcher live ETH balance 901,111,808 wei at fresh pin 67856398 vs deployFee 690,000,000,000,000 wei; fork-replayed current exploit gross 883,089,571 wei = floor(0.98*balance), net before gas -689,116,910,429 wei (-0.0006891169 ETH \u2248 -$1.0958); all-in expected net -$1.2458. Max extractable now $0.",
+    "No launch fees accrued: launcher balance identical 901,111,808 wei from historical post-exploit block 64457530 to fresh pin 67856398 for 3,398,868 s (39.34 days). Break-even needs launcher balance >=0.0007120263 ETH; >=$5 net needs >=0.0039610298 ETH (~6 new launches at 0.00069 ETH); no permissionless way to manufacture launch fees.",
+    "Launcher-held tokens 30,000,000,000 e7ca (DONCCA) and 29,999,999,999.999999999955 c36f (mock AAAA/BBBB) have no observable DEX market (DexScreener pairs null); realizable value $0.",
+    "Four old launcher proxies holding total 0.00759 ETH are not extractable via this path: implementations lack migrate(address)/0xce5494bb and only expose role-gated withdrawETH(address) (admin Safe 0xb275...); Base zero code; no other vulnerable sibling.",
+    "Flashloan cannot repair negative EV: proceeds 883,089,571 wei cannot repay 690,000,000,000,000 wei deployFee (shortfall 689,116,910,429 wei) even at zero fee; capital $1.25 is dust under $500."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: launcher implementation upgraded/fixed or guard added",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Re-check impl slot/code hash/deployFee/hooks at fresh block and fork replay; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: bug path changes/reverts on new launcher version",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test current bytecode; old proxies lack migrate selector; preflight checks code hashes"
+    },
+    {
+      "risk": "Market/liquidity: launcher-held 30B tokens have no observable exit",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Value at $0; do not count token balances; DexScreener pairs null verified"
+    },
+    {
+      "risk": "Execution: Unichain gas/L1 fee (~$0.012) already exceeds 883,089,571 wei proceeds (~$0.0000014) by ~10,000x",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "NO-GO; do not broadcast; if future balance >=0.003961 ETH re-evaluate after gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays creation",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Current attack negative EV; if later profitable use direct sequencer/private route and atomic tx"
+    },
+    {
+      "risk": "Bridge: ETH->Unichain delay/failure; Unichain->Ethereum 7-day challenge period",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fallback Relay/Across/CEX; no bridge needed for NO-GO; reserve $0.15"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting protocol fee custody, sanctions/KYC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Do not execute; no broadcast/sign/transfer performed"
+    },
+    {
+      "risk": "Counterparty/admin: Safe owner can upgrade or change deployFee/hooks",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight state/code hash at pin; no admin role used; monitor before any future attempt"
+    },
+    {
+      "risk": "Token behavior: mock token/factory edge cases",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Historical and fork replay PASS; exploit mints its own token; no external acquisition"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/exploit_creation.hex",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX380.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/UniDerpFork.t.sol",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dry_run_preflight.log",
+    "evidence/broadcast_simulate_attack.log",
+    "evidence/calculations.json",
+    "evidence/duplicate_check.json",
+    "evidence/exploit_creation.hex",
+    "evidence/fork_test_output.log",
+    "evidence/negative_controls.json",
+    "evidence/patched_recipient_test.log",
+    "evidence/raw_state_unichain_block_67856398.json",
+    "evidence/sibling_checks.json",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

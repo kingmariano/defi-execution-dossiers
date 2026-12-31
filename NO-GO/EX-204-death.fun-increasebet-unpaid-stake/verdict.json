@@ -1,0 +1,115 @@
+{
+  "ex_id": "EX-204",
+  "protocol": "death.fun",
+  "chain": "Abstract",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 90371247,
+  "state_checked_at": "2026-12-24T20:01:31Z",
+  "min_capital_usd": 1.5846,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Not applicable/impossible: both increaseBet and cashOut require off-chain backend ECDSA signatures; a flashloan cannot forge signatures or hold across signing/outcome. Live check: no Aave V3/Balancer/Euler on Abstract per DefiLlama; canonical Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb has code size 0 (not deployed); working capital 0.001 ETH base bet + gas ~ $1.58 dust; residual proxy $0.0955 dust.",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0401,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Abstract native bridge (https://bridge.abs.xyz / native-bridge.abs.xyz): ETH on Ethereum -> ETH native gas on Abstract (Limited Operational Mode since 2026-12-15; exact current deposit fee/minimum not quoted live; bridge still operational at pin). No USDC/PENGU route needed; Stargate V2 exists for USDC/PENGU but USDC excluded from post-cutoff claim plan.",
+  "bridge_route_chain_to_eth": "Abstract native bridge ETH withdrawal -> Ethereum claim, ETA up to 24h+ in Limited Operational Mode, requires ETH gas on Ethereum; final service cutoff unannounced and block production stops permanently at cutoff. Realizable value is $0 (residual $0.0955 < bridge/claim gas); no profit to repatriate.",
+  "private_mempool": "No public mempool or Flashbots/MEV Blocker/bloXroute private relay exists on Abstract (centralized sequencer orders transactions); direct RPC https://api.mainnet.abs.xyz only. Moot: NO-GO, no live signature, residual dust.",
+  "siblings": [
+    "DeathFun proxy 0x27EDd16eE56958fddCBA08947f12C43DDeC2B20C Abstract balance 0.0000624233 ETH ($0.0955) - current target, NO-GO dust",
+    "Legacy DeathRaceGame 0x0d55076685ecb11c0caf4fa749d26823b509d03e Abstract balance 0.045173739 native ETH - verified source owner/server-only, no unprivileged withdrawal path",
+    "Legacy early 0x337c37962463faac50e08d8a4e0adfc4c826e849 Abstract 0 ETH; implementations v1 0xa0cecfbf51b80e73cd2a27494de6949ac0b67927, v2 0xaa2f22f5481b432fbc11f7a0448375fb2d96d20a, v3 0x403e61d903a2c653c892d7a23342cbdaba7fc0d2 all 0 ETH; self-destructed legacy 0x3ed668c24eac57ed0d8e5ee4efc99035c29f1a76 no code 0 ETH",
+    "No other chains: deployer 0x937CddeCf00cD7f1f667f385deDFaE275A0f2Ea7 lineage only Abstract; DefiLlama death.fun chains=[Abstract]",
+    "Duplicate check: pocs/INDEX.csv only EX-204 for death.fun; no prior EX-01..EX-83 report overlap"
+  ],
+  "blockers": [
+    "Residual value dust: proxy holds 62,423,266,286,571 wei = 0.0000624233 ETH = $0.09546 at ETH $1529.17 (block 90371247); theoretical max net after 0.6-0.8M gas ($0.0415-$0.0554) is $0.0401, below $5 floor; realizable now $0",
+    "Off-chain server signature gate not permissionless: increaseBet and cashOut require backend ECDSA signatures; death.fun site serves Abstract shutdown notice; historical signature deadline 1773209320 (2026-03-11T06:08:40Z) expired -> fresh eth_call at block 90371247 reverts SignatureExpired (0x0819bdcd); game 4191810 status=2 settled",
+    "Bankroll drained: proxy balance fell from 17.309762423266286571 ETH at block 88,000,000 to 0.0000624233 ETH at block 89,000,000; last activity block 88,026,900; owner-only withdrawFunds (selector 0x744bfe61) moves funds, unprivileged call reverts OwnableUnauthorizedAccount",
+    "Abstract is in Limited Operational Mode since 2026-12-15 with 24h+ native bridge withdrawals and unannounced final cutoff; abscan.org discontinued; no live signer or active game found",
+    "Flashloan hypotheses impossible/not applicable: requires server signature (cannot be atomic or forged); no Aave/Balancer/Euler on Abstract per DefiLlama; canonical Morpho Blue has no code; min capital $1.5846 dust",
+    "What would flip verdict: live backend signer with valid new signed games and funded proxy/contract with >=$5 net extractable bankroll on an operational chain"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: increaseBet missing msg.value check and signature replay still present in bytecode",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Do not execute; code-hash guard; residual value only $0.0955 so impact capped"
+    },
+    {
+      "risk": "Access/off-chain gate: backend signer shut down, historical signature expired, game settled",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot manufacture backend ECDSA signature; fresh eth_call reverts SignatureExpired; abort NO-GO"
+    },
+    {
+      "risk": "Economic: residual dust $0.0955 is below $5 floor and below gas costs",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cap by live proxy balance; expected net now $0; do not broadcast"
+    },
+    {
+      "risk": "Execution: Abstract zkSync RPC/gas/nonce error or chain cutoff during tx",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Direct RPC, chain-id/code-hash/balance preflight; dry-run only"
+    },
+    {
+      "risk": "MEV/front-running: centralized sequencer ordering, no public mempool or private relay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No value to front-run; direct RPC only; moot NO-GO"
+    },
+    {
+      "risk": "Bridge/exit: Abstract Limited Operational Mode, 24h+ withdrawal, unannounced final cutoff, no USDC rescue",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No profit to repatriate; do not fund or bridge"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized exploit or audit reproduction; sanctions/jurisdiction",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only analysis; NO-GO; do not broadcast"
+    },
+    {
+      "risk": "Counterparty/admin: owner-only withdrawFunds can sweep bankroll; owner EOA controls proxy admin",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Observed owner withdrawals; no attacker edge; treat bankroll as owner-controlled dust"
+    },
+    {
+      "risk": "Token behavior: native ETH gas and legacy CORE label ambiguity",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No token acquisition; legacy server/owner-only; not relied on"
+    },
+    {
+      "risk": "Worst-case loss: base bet plus gas if a fresh signed game existed, or gas for expired replay",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not broadcast; max loss ~$0.05 for expired replay or $1.58 if a new valid game and authorized signature existed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/DeathFunOps.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/fork_poc.log",
+    "evidence/raw_reads.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-188",
+  "protocol": "Chi Protocol",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.27,
+  "max_profit_usd": 2.27,
+  "min_capital_usd": 40.95,
+  "loops": 0,
+  "maturity_days": 0.1,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive profit ceiling below $5: maximum realizable gross is draining 100% of StakingManager CHI (658,488.986109544001879107) sold into the sole live Uniswap V2 CHI/WETH exit (reserves 25,437,950.024317871761155827 CHI / 0.093355003807269029 WETH): 0.002348728954622431 WETH = $3.6082 at Chainlink ETH $1536.23515743 — below $5 even at zero gas; net after atomic 8,105,665 gas at pinned base fee 0.100610014 gwei (+10 wei priority) = 0.000815511 ETH ($1.2528) => $2.2737 now.",
+    "Atomic flashloan impossible and non-atomic epoch lock: LockingManager.lock(amount,1) sets endEpoch=currentEpoch+1 and withdraw requires block.timestamp-derived epoch>=endEpoch, so locked principal cannot unwind same tx; immediate CHI sale is only 0.0023487 WETH (9.09% of 0.0258419 WETH principal; shortfall ~0.0235 WETH vs Aave 5 bps repayment 0.0258548 WETH). Best funding is own 0.026657362 ETH ($40.95) capital locked until epoch 747 boundary 2026-12-24T22:20:02Z (2h26m39s at pin; <=24h to daily boundary).",
+    "No loop/second exit: after one claim only 220,147 wei CHI remains in StakingManager; Uniswap V3 CHI/WETH 1% pool 0xdCb075EDa5F7203018668B9413d06a5b6dBA0466 has liquidity=0 with 13 wei WETH + 2.6e-5 CHI dust; CoinGecko tickers empty; LP_CHI_ETH high-R pool not wired to StakingManager (fork negative control claim=0); owner/admin can pause/upgrade."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

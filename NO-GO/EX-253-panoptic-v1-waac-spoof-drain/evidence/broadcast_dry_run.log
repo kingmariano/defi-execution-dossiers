@@ -1,0 +1,26 @@
+== EX-253 Panoptic V1 preflight (read-only) ==
+chain_id=1 head_block=26740169
+impl codehashes OK
+CT0.s_poolAssets=2 pool_waac_balance=4 unipool_waac_balance=472449 basefee_wei=62342085
+Economics: gross cycle ~+0.000198 WETH (~$0.30); gas ~3.5-3.9M * basefee; expected net now ~$0.03 (Aave WETH flash) / ~-$0.00 (buy-sell cycle); max ~$0.42 for pre-existing WAAC holder. NO-GO (<$5).
+[dry-run] Fork verification at block 26739804 (no broadcast); output/cache in /tmp.
+No files changed, compilation skipped
+
+Ran 1 test for test/PanopticFork.t.sol:FreshEconomicsTest
+[PASS] test_buy_exploit_sell_cycle() (gas: 3917958)
+Logs:
+  wethSpent_buy12: 2727036851404488
+  waac_after_buy: 12
+  ct0_poolAssets_after_mint: 3
+  waac_withdrawn: 14
+  waac_after_withdraw: 14
+  wethOut_sell14: 2924735167457343
+  wethStart: 10000000000000000
+  wethEnd: 10197696316052855
+  cycle_gross_weth: 197696316052855
+  cycle_net_weth_signed: 197696316052855
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 13.47ms (13.16ms CPU time)
+
+Ran 1 test suite in 16.15ms (13.47ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+DRY-RUN COMPLETE. EX-253 is NO-GO (expected net < $5); do NOT broadcast without CONFIRM_NO_GO_OVERRIDE=YES.

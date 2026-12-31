@@ -1,0 +1,6 @@
+# EX-69 UNVERIFIED / residual items
+
+- **UNVERIFIED (non-blocking):** exact real-world latency/fee of Relay may vary with amount and block; live quotes captured at 2026-12-22 ~01:23 UTC are used and raw JSON is in `evidence/bridge_quotes.json`. Both official Base bridge (`depositETH` 661,376 gas estimate, L1 gas only, ~1–3 min) and Relay (`0.0038 ETH → 0.003783589 ETH`, ~1 min) are documented alternatives; even +$0.20 routing cost leaves net ≈ $6.98 > $5.
+- **UNVERIFIED (non-blocking):** exact inclusion time/priority ordering on Base is sequencer-dependent (no public mempool); tx is single atomic constructor so no partial-state risk. Peak Base mempool/priority fee upside would be sub-cent at 0.005 gwei base fee.
+- **UNVERIFIED:** whether the owner EOA `0x6b155…` will ever call `setProtocolFeePercent`/`setChannelFeePercent`/`setFeeDestination` before our tx; there is no pause/kill or direct withdraw function, and owner nonce has been 13 since creation. Fee changes are included in abort conditions via preflight `getPrice`/`getBuyPriceAfterFee` checks.
+- Everything material (bug codehash, live balance, path-dependent price, fork profit, optimized schedule, gas, negative controls) is verified live at pin 73560201 or on a fork at that pin.

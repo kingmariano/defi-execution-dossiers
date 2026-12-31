@@ -1,0 +1,188 @@
+{
+ "ex_id": "EX-118",
+ "protocol": "CALC",
+ "chain": "osmosis",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 78988544,
+ "state_checked_at": "2026-12-24T21:50:13Z",
+ "min_capital_usd": 0.3,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary \u2014 zero trading principal; only ~0.95 OSMO gas (~$0.021); Cosmos SDK path needs no atomic flashloan",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 276.93,
+ "max_profit_usd": 276.93,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum USDC -> Circle CCTP TokenMessenger 0xBd3fa81B58Ba92a82136038B25aDEC7066af3155 -> Noble CCTP domain 4 -> IBC Noble channel-1 <-> Osmosis channel-750 (ibc/498A0751...B876BA6E4) -> swap ~0.10 USDC to OSMO on Osmosis for gas; fallback Axelar Gateway 0x4F4495243837681061C4743b74B3eEdf548D56A5 -> Osmosis channel-208 -> swap to OSMO; ~15-20 min primary, CCTP standard fee ~0, min dust (exact quote UNVERIFIED)",
+ "bridge_route_chain_to_eth": "Swap 6 non-stable IBC assets on Osmosis DEX via live quotes -> USDC; D189 USDC via IBC channel-208 -> Axelar -> Ethereum USDC (fee ~0.1-0.5% exact quote UNVERIFIED); Noble USDC via IBC channel-750 -> Noble channel-1 -> CCTP domain 4->0 -> Ethereum USDC (standard fee 0); Ethereum USDC -> WETH via Uniswap V3; fallback keep USDC on Osmosis/CEX; modeled 1% total buffer $2.798",
+ "private_mempool": "No permissionless private mempool/relay on Osmosis/CometBFT; submit single atomic 49-message tx directly to own Osmosis node or trusted validator/dedicated RPC (not public shared RPC); do not split; preflight immediately before broadcast",
+ "siblings": [
+  {
+   "target": "CALC DCA code 575 (24 escrow vaults)",
+   "chain": "Osmosis",
+   "address": "osmo1zacxlu90sl6j2zf90uctpddhfmux84ryrw794ywnlcwx2zeh5a4q67qtc9",
+   "tvl_liquidity": "24 escrow vaults $279.817801 gross exit value",
+   "estimated_extractable": "$276.93 net",
+   "status": "LIVE, simulated 49-msg tx at 78988544",
+   "evidence": "evidence/simulate_response_fresh_78988544.json, evidence/vaults_live_summary.json"
+  },
+  {
+   "target": "CALC Exchange code 884 (genuine TWAP/swap helper)",
+   "chain": "Osmosis",
+   "address": "osmo12f3qn6lgeqmwt8g09mkaa0s8t7lsme8k284ddwrqv5he4g5uuxyswn0sn7",
+   "tvl_liquidity": "code 884 live, used for 24/24 TWAP queries",
+   "estimated_extractable": "n/a",
+   "status": "LIVE, 24/24 twap Ok",
+   "evidence": "evidence/escrow_twap_checks.json, evidence/fresh_pin_78988544.json"
+  },
+  {
+   "target": "CALC active vaults 4712/5384/7483",
+   "chain": "Osmosis",
+   "address": "DCA vault IDs 4712,5384,7483",
+   "tvl_liquidity": "28 WHALE / 360,052.63 HUAHUA / 1 udgn; route pools 1172/1465 zero tick liquidity, quote queries fail",
+   "estimated_extractable": "$0 live",
+   "status": "not drainable without custom exchange; code upload whitelisted AnyOfAddresses",
+   "evidence": "evidence/active_vault_route_checks.json"
+  },
+  {
+   "target": "CALC DCA Neutron code 1074",
+   "chain": "Neutron",
+   "address": "neutron1cc5adah6vekm2nz5yp6qs332g704q90jgc03v8zxpzaqh297jvqqae2eez",
+   "tvl_liquidity": "11 untrn dust",
+   "estimated_extractable": "$0",
+   "status": "LIVE vulnerable code hash FDAFDE7F..., no funds",
+   "evidence": "evidence/siblings_live_checks.json"
+  },
+  {
+   "target": "CALC DCA Archway code 785",
+   "chain": "Archway",
+   "address": "archway1delmknshmvfuhv07uetes90crzrj32za23pgd9cvjtc5mrzfjauq3jqrpa",
+   "tvl_liquidity": "325 ARCH + 15M + 9M IBC (~$24 est.)",
+   "estimated_extractable": "$0 currently (frozen)",
+   "status": "chain halted/stalled at block 18,751,633 since 2026-12-17T09:45:19Z; cannot broadcast",
+   "evidence": "evidence/siblings_live_checks.json"
+  },
+  {
+   "target": "CALC Kujira / other deployments",
+   "chain": "Kujira / other",
+   "address": "retired / none found",
+   "tvl_liquidity": "$0",
+   "estimated_extractable": "$0",
+   "status": "dead/deprecated; no live deployments found",
+   "evidence": "dossier/results, repo code search"
+  },
+  {
+   "target": "Duplicate check vs 223 dossiers and EX-01..EX-83 reports",
+   "chain": "\u2014",
+   "address": "pocs/INDEX.csv EX-118 only; prior reports no CALC/Osmosis DCA exploit",
+   "tvl_liquidity": "\u2014",
+   "estimated_extractable": "\u2014",
+   "status": "no overlap/duplicate",
+   "evidence": "pocs/INDEX.csv, execution-campaign/reports EX-01..EX-83 grep"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart-contract state drift: CALC admin migrates/fixes code 575, changes exchange/admin, or pauses before execution",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight verifies code 575/884 sha256, admin/config/paused/exchange, 24 escrow IDs/sums and 24/24 TWAP immediately before broadcast; abort on change; atomic tx"
+  },
+  {
+   "risk": "Smart-contract execution: revert/overflow in performance fee or TWAP query, unknown denom, bank-balance shortfall",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "24/24 live exchange TWAP queries Ok, fee math verified, bank balances cover sums, read-only simulation exact-receipt proof; atomic revert loses gas only"
+  },
+  {
+   "risk": "Market: DEX exit slippage/price impact, stablecoin depeg, price move during exit/bridge",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Exact-size live quotes ($279.817801 gross), small size vs deep Osmosis pools, 1% conservative cost buffer ($2.798), split swaps with min-outs, exit promptly"
+  },
+  {
+   "risk": "Execution: gas spike, LCD/RPC timeout/rate-limit, account sequence/nonce, key handling, insufficient gas",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Conservative 0.05 uosmo/gas (0.9485 OSMO), preflight balance check, env-only key, dedicated/trusted LCD, adaptive gas limit, abort on fee > budget"
+  },
+  {
+   "risk": "MEV/front-running: copycat replays spoofed Receive tx from public mempool or validator reorders/censors",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Single atomic 49-message tx; submit direct to own node/trusted validator/private orderflow; preflight immediately before broadcast; never split; zero principal at risk (worst loss gas+funding <=$0.30)"
+  },
+  {
+   "risk": "Bridge: CCTP/Noble/Axelar liveness, attestation delay, wrapped-asset liquidity, exact fee/min UNVERIFIED",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Dual routes (CCTP+Noble IBC primary, Axelar fallback, CEX fallback), small amount, 1% fee buffer, keep USDC on Osmosis if delayed and retry later"
+  },
+  {
+   "risk": "Regulatory/legal: CEX KYC/sanctions/withdrawal freeze, tax reporting, jurisdiction on exploited funds",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use on-chain CCTP/Axelar/IBC routes avoiding CEX; legal/tax review before any CEX; sanctions screening; base case does not rely on CEX"
+  },
+  {
+   "risk": "Counterparty/admin: Osmosis validator liveness/upgrade/halt, CALC admin EOA, exchange ownership/upgrade",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Public Cosmos chain, immediate atomic execution, preflight code/config hashes, fallback LCD endpoints, no long lock"
+  },
+  {
+   "risk": "Token behavior: IBC denom validity, CW20 transfer behavior, fee-on-transfer/blacklist on IBC assets",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "All target denoms are IBC bank denoms verified live; BankMsg::Send path; read-only simulation confirms exact attacker receipts for all 8 denoms; skip cancelled dust"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/osmosis_attack.py",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/active_vault_route_checks.json",
+  "evidence/block_78981330.json",
+  "evidence/block_78987020.json",
+  "evidence/bridge_and_mempool.md",
+  "evidence/broadcast_script_dryrun.log",
+  "evidence/broadcast_script_dryrun_fresh.log",
+  "evidence/calculations.json",
+  "evidence/code_575_meta.json",
+  "evidence/code_884_meta.json",
+  "evidence/config_live.json",
+  "evidence/consensus_params.json",
+  "evidence/contract_info.json",
+  "evidence/dca_balances.json",
+  "evidence/deployed_wasm_poc_output.log",
+  "evidence/dossier_diff.md",
+  "evidence/escrow_twap_checks.json",
+  "evidence/exit_quotes_exchange.json",
+  "evidence/fresh_pin_78988544.json",
+  "evidence/ibc_channels.json",
+  "evidence/neg_control_direct_update_config.json",
+  "evidence/perf_fee_calc.json",
+  "evidence/prices_twap.json",
+  "evidence/siblings_live_checks.json",
+  "evidence/simulate_received.json",
+  "evidence/simulate_received_fresh_78988544.json",
+  "evidence/simulate_request.json",
+  "evidence/simulate_response.json",
+  "evidence/simulate_response_fresh_78988544.json",
+  "evidence/source_excerpts.md",
+  "evidence/vaults_live_all.json.gz",
+  "evidence/vaults_live_summary.json",
+  "evidence/wasm_params.json",
+  "verdict.json"
+ ]
+}

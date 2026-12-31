@@ -1,0 +1,33 @@
+{
+ "eth_to_iotex_primary": {
+  "route": "Ethereum ETH/USDC -> bridge to BNB Smart Chain (Stargate/Across/CEX) OR buy USDC/USDT on BSC -> ioTube BSC->IoTeX TokenCashier -> USDC_b 0x037346e5a5722957ac2cab6ceb8c74fc18cea91d / USDT_b 0x42c9255d5e522e83b16ea11a3ba04c2d3afca079 on IoTeX -> swap to IOTX/WIOTX on Mimo v2/v3",
+  "contracts": {
+   "bsc_token_cashier": "0x78de1E0b76523Ac6E190F89FFC46571346940204",
+   "bsc_token_safe": "0xFBe9A4138AFDF1fA639a8c2818a0C4513fc4CE4B",
+   "bsc_mintable_token_list": "0xa6ae9312D0AA3CC74d969Fcd4806d7729A321EE3",
+   "iotex_token_cashier": "0xa016f866a606221E9C9E6ab3a942Bfc81F6074f4",
+   "iotex_token_safe": "0xc4a29a94f12be03033daa4e6ce9b9678c26275a2",
+   "bsc_mimc_router": "0x147CdAe2BF7e809b9789aD0765899c06B361C5cE (Mimo v2, IoTeX side only)"
+  },
+  "asset": "USDC_b / USDT_b (BSC-bridged)",
+  "fee_time_min": "Modeled $3 input leg: BSC gas dust + bridge/relayer fee + Mimo swap slippage (~0.3-1%); time ~5-15 min (witness/relayer + BSC finality). Live ioTube fee/min UNVERIFIED (no public quote API queried).",
+  "failure_modes": "ioTube witness/relayer delay, token-list pause, incorrect chain/address, BSC congestion, slippage; fallback CEX."
+ },
+ "eth_to_iotex_fallback": {
+  "route": "Binance/CEX: ETH -> USDT -> buy IOTX -> withdraw native IOTX on IoTeX network to 0x address (IOTX ERC20 on Ethereum is NOT bridgeable to native IOTX; ioTube Ethereum-side assets are deprecated after Feb-2026 incident per docs). KYC/regional restrictions; withdrawal fee/min UNVERIFIED.",
+  "time": "minutes to hours"
+ },
+ "iotex_to_eth_primary": {
+  "route": "After exploit: unwrap WIOTX -> native IOTX; swap most IOTX to USDT_b/USDC_b on Mimo v2/v3; withdraw USDT_b/USDC_b via ioTube IoTeX TokenCashier 0xa016f866a606221E9C9E6ab3a942Bfc81F6074f4 -> BSC TokenSafe -> BSC USDT/USDC; bridge BSC->Ethereum via Stargate/Across or CEX; keep ~0.5-5 IOTX for IoTeX/Ethereum fees",
+  "fee_time_min": "Modeled $3 output leg (IoTeX swap slippage + ioTube fee/relayer + BSC/ETH gas); time ~5-20 min. Live quotes UNVERIFIED. Note: native IOTX ERC20 can no longer be bridged directly via ioTube to Ethereum; use BSC stablecoin route or CEX.",
+  "failure_modes": "ioTube relayer/witness outage, BSC congestion, DEX slippage, CEX suspension; fallback keep IOTX/OTC or CEX."
+ },
+ "total_modeled_bridge_funding_repatriation_usd": 6.0,
+ "min_capital_composition_usd": {
+  "buy_gft_for_tokens": 41.95,
+  "gas_iotx": 23.4,
+  "modeled_bridge": 6.0,
+  "total": 71.35
+ },
+ "note": "No key-bearing URLs; public endpoints used for reads. IoTeX chain token list: USDT_b/USDC_b supported from BSC per docs.iotex.io; Ethereum ioUSDC/ioUSDT/USDC.e listed as no longer supported."
+}

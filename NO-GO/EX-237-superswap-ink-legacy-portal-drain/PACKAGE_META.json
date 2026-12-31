@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-237",
+  "protocol": "Superswap Ink DEX Aggregator",
+  "chain": "Ink",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0913,
+  "max_profit_usd": 0.1071,
+  "min_capital_usd": 0.50258,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Primary live value is gone: 0x8763 WETH balance 999,681,582,479,183 wei at dossier pin 64914560 is 0 at fresh pin 65094680, drained permissionlessly at block 64914940 tx 0x474fb8692671f082c628449213ac45c36e544c33185e60fc406522b6daf8e249 (0xd96aa3fd... via Multicall3).",
+    "Only remaining live extractable value is 0x51d3 native ETH 69,858,300,865,675 wei = 0.0000698583 ETH = $0.10709 gross ($0.091 net), 46.7× below the $5 GO floor; it creates only an Across SpokePool deposit claim on Base, not cash.",
+    "Live Across API rejects 69,858,300,865,675 wei with AMOUNT_TOO_LOW for both destination Ethereum (1) and Base (8453); fixed bridge/CEX costs approach or exceed the $0.107 face value, so realizable value is ≤$0.107 and effectively ~$0.09.",
+    "0x6b2d holds ~$3.06 WETH but is a fork-proven non-drainable negative control (handler never transfers WETH; 0 native ETH); 0xC8e4 ETH ~$0.003 is owner-only; even hypothetically combining all accessible values <$5.",
+    "No loop/epoch/accrual: 0x51d3 balance becomes 0 after one call; 0x8763 already 0; nothing repeats. What would flip: a legacy portal receives >~0.0033 ETH (~$5) of exploitable value or a new authless portal is funded."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

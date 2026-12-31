@@ -1,0 +1,119 @@
+{
+ "ex_id": "EX-97",
+ "protocol": "InoVaults",
+ "chain": "Cronos (chainId 25)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 113836948,
+ "state_checked_at": "2026-12-24T20:22:01Z",
+ "min_capital_usd": 2.03,
+ "flashloan_feasible": true,
+ "flashloan_provider": "VVS V2 USDC/WCRO pair 0xB2C5CA2ca47cc26575aC89EDc15CA4Af5744cfDB (USDC reserve 472.616999 at pin; 0.3% fee; borrow 450 -> repay 451.354063 via vvsCall; fork-proven at historical block 112984658 and synthetic-live pending state)",
+ "flashloan_fee_usd": 1.354063,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 116.3,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum USDC -> Cronos: Relay chain 25 native USDC 0x3D7F... supportsBridging=true (baseFees deposit 0 bps, withdrawal 1 bps; solver quote UNVERIFIED without API key, $0.50 spread buffer) or live-quoted Symbiosis: 500 USDC -> 499.105312 USDC.e (fee 0.25 USDC, priceImpact -0.07%, estimatedTime=24 API units; 2 USDC -> 1.498621 USDC.e) then VVS V3 fee-100 pool 0xe384... 499.105312 USDC.e -> 498.649972 native USDC; gas CRO via VVS V2 USDC/WCRO pair (472.617 USDC / 14,390 WCRO) swap ~0.5 USDC -> ~15 CRO; fallback Kraken CRO/USD (withdrawal network fee UNVERIFIED).",
+ "bridge_route_chain_to_eth": "Cronos native USDC 0x3D7F... -> Ethereum USDC: Relay native USDC withdrawalFee 1 bps = 0.01% ($0.0107 on $107.39) + solver spread buffer $0.50 (exact solver quote UNVERIFIED; requires API key); fallback Kraken CRO/USD or split Symbiosis (<$10 max reverse; Symbiosis returned 400 Amount is too high at 10/50/100 USDC); no profit to repatriate at pin because expected net now $0; conditional max net $116.30 includes $0.5617 outbound cost and $0.026 Ethereum funding gas.",
+ "private_mempool": "No verified public private mempool/relay on Cronos EVM chainId 25 (Flashbots Protect/MEV Blocker/Merkle/Titan are Ethereum-only; bloXroute/Relay no verified Cronos private tx endpoint). Submit atomic InoAttack.attack tx directly to trusted Cronos RPC/own validator via RPC_URL; no explorer/public mempool submission. Copycat can copy pending calldata and land first (our tx reverts, loses gas ~$0.10; copycat takes upside); keep tx single atomic and low-profile, use private validator RPC if available.",
+ "siblings": [
+  "Round 15 / series 6 Active, NftMarket 0x681CbdC19d25705A03E71D431CC47693c69f0299, vault 0x0F7AA5b029d86596f44875F98EfD9713F9C377B4, CANDY stock 386,075.894, escrow 25/25 no pending, stock 0 pending; live extractable now $0, conditional synthetic-75 max $116.30",
+  "Round 14 / series 1 Active, same market/vault, INO 0x025f1575908d85815198390B2e5366FE754F8207 stock 6,899,084.718, escrow 11/11 no pending; live extractable now $0; same minOut=1 bug but no trigger",
+  "Rounds 16/17 Ready (no tickets), rounds 1-13 settled/closed, all validated==lastSeq at pin 113836948",
+  "Oasis Sapphire VaultLock and USD rewards family (0x4caB..., 0x7ba8..., 0xab40..., 0xeC3a..., 0x89e1..., ~$838 reserves) audited in dossier; no unprivileged extraction; no pending trigger",
+  "Other chains: DefiLlama /protocol/inovaults chains=['Cronos'] TVL $800.62; deployer scan 108 Cronos contracts + 1 Sapphire VaultLock; no other chain sibling; no duplicate EX dossier (EX-114 mention unrelated)"
+ ],
+ "blockers": [
+  "No pending authenticated ticket prefix at fresh pin 113836948: all 17 escrow rounds have validated==lastSeq; round 15=(lastSeq 25, validated 25, cash 0, closed false), round 14=(11,11,0,false); pending count 0, so processValidated cannot release any validated prefix.",
+  "Trigger cannot be manufactured permissionlessly: submitCheckpoint requires a valid LockMessages.checkpointDigest ECDSA signature from LOCK_SIGNER 0xa11dfa8592d7bb5c18f3eeb62e4695b269dbabc6 (EOA code 0x); playMany requires EIP-712 NftPlayAuthorization signature from authorizer 0xbe0c0a895005dfc40d035784a3b0d2d9e630060d (EOA code 0x); neither signature is forgeable or callable.",
+  "Category rule: victim/privileged action required and cannot be forced; no fixed lock/maturity date => no_go, not triggerable_conditional/maturity_gated.",
+  "At current state expected net is $0; conditional synthetic 75-ticket pending prefix fork test (cheatcode state, not live) max net $116.30 requires an external pending prefix; dossier historical block 112984658 re-run gives profit 2.630307 not dossier 2.798779 (-0.168472)."
+ ],
+ "risks": [
+  {
+   "risk": "Gate absent: no pending authenticated prefix and cannot manufacture LOCK_SIGNER/PLAY_AUTH signatures",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Monitor only; preflight aborts when validated==lastSeq; do not broadcast at pin; re-evaluate only if live pending prefix appears"
+  },
+  {
+   "risk": "Smart contract upgrade/pause/adapter/floor change (upgradeable proxies, SAFE 0x64e7..., off-chain signer)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight checks impl slot/code hashes, marketFloorBps==0, ADAPTER==0x5FE0..., deactivated==false, hashes/round state; abort on mismatch"
+  },
+  {
+   "risk": "Atomic exploit reverts (through>answeredUpTo, route/profit failure, BadState)",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Single atomic tx with on-chain guards and simulated fork preflight; NoProfit/BadState checks; only gas lost ~$0.10"
+  },
+  {
+   "risk": "Market/exit liquidity thin (CANDY/WCRO V2 ~$432; V3 active USDC $4,814.78) and slippage/price move",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Fork-tested size sweep against live reserves; cap front at flash 450/own budget; atomic back-run; control loss -0.266601 on 20 USDC"
+  },
+  {
+   "risk": "MEV/copycat/front-running: no public private mempool on Cronos",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "One atomic tx; use own/validator RPC; low profile; copied tx landing first makes ours revert (gas loss only)"
+  },
+  {
+   "risk": "Bridge/funding failure or caps (Relay solver quote UNVERIFIED; Symbiosis reverse cap <$10; Kraken fee UNVERIFIED)",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use small $2.03 bridge funding for flash path; Relay base fees verified 0/1 bps; fallback split/Kraken; test small transfer"
+  },
+  {
+   "risk": "Regulatory/legal/sanctions/KYC on bridge/CEX and token classification",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Self-custody DEX bridge; no KYC on Cronos bridge; small size; legal advice; avoid restricted jurisdictions"
+  },
+  {
+   "risk": "Token behavior (ERC20 blocklist/fee-on-transfer/nonstandard) and USDC/CANDY/XTC depeg",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live balance-delta checks; standard tokens verified; atomic revert; preflight quotes"
+  },
+  {
+   "risk": "Worst-case loss: own-capital $500 + fees if bridge/trade fails or assets stuck; flash path ~$2.03+gas",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use flash-only path to cap principal at ~$2.03; do not use $500 own capital unless willing to lose it; preflight abort"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Common.sol",
+  "broadcast/script/Deploy.s.sol",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/script/Preflight.s.sol",
+  "broadcast/src/InoAttack.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/ForkEx97.t.sol",
+  "evidence/bridge_quotes_symbiosis.json",
+  "evidence/broadcast_preflight_abort.log",
+  "evidence/calculations.json",
+  "evidence/fork_tests.log",
+  "evidence/gates_and_auth_pin_113836948.json",
+  "evidence/liquidity_and_pools_pin_113836948.json",
+  "evidence/live_state_full_pin_113836948.json",
+  "evidence/relay_cronos_chain_config.json",
+  "evidence/symbiosis_forward_2_usdc.json",
+  "evidence/symbiosis_forward_500_usdc.json",
+  "verdict.json"
+ ]
+}

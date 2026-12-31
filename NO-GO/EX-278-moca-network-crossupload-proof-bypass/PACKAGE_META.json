@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-278",
+  "protocol": "Moca Network",
+  "chain": "Moca Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.28,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No on-chain value-bearing consumer: all 410 verified Moca Chain contracts scanned; only UniversalVerifier proxy/impl, legacy UV (no requests), and VerifierLib contain isProofVerified/getProofStatus/crossUploadStatus; no reward/vault/Points/Airdrop/relayer consumes proof status. Direct on-chain USD = $0.",
+    "No observable exit/market: forged credential status is non-transferable and has no DEX/order-book/marketplace; realizable value $0, below the $5 floor.",
+    "All 3 PaymentsController contracts have TOTAL_CLAIMED_VERIFICATION_FEES=0, TOTAL_PROTOCOL_FEES_UNCLAIMED=0, TOTAL_VOTING_FEES_UNCLAIMED=0; AIR docs state credential fees disabled (410) and verifier incentive endpoints retired (404).",
+    "Off-chain realization requires a third-party relying app to honor forged KYC/identity status: not permissionless, not verifiable read-only, and dominated by legal/regulatory risk. Secondary emitCrossChainEvent has zero VCCrossChainPackage events and no on-chain relayer consumer.",
+    "Attack gas is only $0.00000053 (122,756 gas * 1 gwei MOCA @$0.00433349), but min capital from ETH treasury ~$1.28 via Base MocaOFT LayerZero quote (0.000818658 ETH fee) recovers $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

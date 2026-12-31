@@ -1,0 +1,28 @@
+Compiling 20 files with Solc 0.8.27
+Solc 0.8.27 finished in 2.39s
+Compiler run successful with warnings:
+Warning (3628): This contract has a payable fallback function, but no receive ether function. Consider adding a receive ether function.
+  --> test/BscDrain.t.sol:13:1:
+   |
+13 | contract BscDrainer {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+Note: The payable fallback function is defined here.
+  --> test/BscDrain.t.sol:43:5:
+   |
+43 |     fallback() external payable {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 1 test for test/BscDrain.t.sol:BscDrainTest
+[PASS] test_drainBscFundedAllowancesViaHelper() (gas: 753436)
+Logs:
+  victim BUSD_1 before 78459730484853209
+  victim USDT before 21812066293846564
+  victim BUSD_2 before 100000000000000
+  total gas deploy+3 drains+2 sweeps 674778
+  BUSD drained 78559730484853209
+  USDT drained 21812066293846564
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 402.32ms (316.65ms CPU time)
+
+Ran 1 test suite in 402.82ms (402.32ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-162",
+  "protocol": "Vaultfire (AIAccountabilityBondsV2)",
+  "chain": "Polygon (primary); Arbitrum (top-up variant); Base/Avalanche latent",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.126,
+  "max_profit_usd": 0.22,
+  "min_capital_usd": 4.04,
+  "loops": 0,
+  "maturity_days": 7,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics: max gross across live positive targets is only 0.0941+0.1836=$0.278; local net after gas $0.215; all-in ETH-treasury net after bridge spreads is $0.126 (Polygon $0.0163 + Arbitrum $0.1096), far below the $5 GO floor.",
+    "7-day DISTRIBUTION_TIMELOCK (604800s) makes the path non-atomic; atomic flashloan impossible despite ample Aave/Balancer/Uniswap liquidity (Polygon 28.3M WPOL, Arbitrum 14.85k WETH). Capital $4.04 under $500 is not binding.",
+    "Copycat race: pending distribution is public for 7 days and any rival bond can consume yieldPool via _trackPendingDistribution; no public private-mempool relay on Polygon/Arbitrum; worst-case loss stake+topup+gas ~$4.0.",
+    "Dossier overstated usability: per-chain gross ~$0.28 total is dust; Base negative (-$6.43) and Avalanche gas-negative; legacy/current AIPartnership yieldPool=0; no loopability (one-shot drain per pool).",
+    "Not a false positive: deployed code hash unchanged and fresh fork test at Polygon 99624650 drains 10 POL pool to 1 wei (net 1,666,666,666,666,666,666 wei) and Arbitrum 536382850 matches 118,956,032,214,143 wei."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

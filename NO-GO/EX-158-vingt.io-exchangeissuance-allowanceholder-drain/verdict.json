@@ -1,0 +1,167 @@
+{
+  "ex_id": "EX-158",
+  "protocol": "Vingt.io (ExchangeIssuanceZeroEx + 0x AllowanceHolder residual drain)",
+  "chain": "Arbitrum One (42161) / BNB Chain (56)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Arbitrum 536381000 / BSC 141276100 (fresh state pins; fork pins 536391669 / 141283292; provider pins 536392730 / 141283636)",
+  "state_checked_at": "2026-12-24T21:06:44Z",
+  "min_capital_usd": 0.6034,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 capital is dust (on-chain gas ~$0.25; all-in from ETH treasury ~$0.60); Aave V3 Arb/BSC (5 bps) and Balancer V2 Vault (0%) have live liquidity for 1-wei components but flashloan would add gas/fee and leave component dust trapped",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.0748,
+  "max_profit_usd": 2.7474,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> target chain: (Arb) Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A, native ETH, live 0.005 ETH quote fee 0.00496333965565 ETH (~$7.65 fixed-gas dominated), ~2s, isAmountTooLow=false; fallback canonical Arbitrum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f (~7d exit) or Binance CEX ETH Arbitrum withdraw min 0.0003 ETH ($0.4624) fee 0.00005 ETH ($0.0771), 1 conf. (BSC) Across WETH route Ethereum WETH -> BSC Binance-Peg ETH 0x2170Ed0880ac9A755fd29B2688956BD959F933F8 (allowUnmatchedDecimals), live 0.005 ETH quote fee 0.002222707959 ETH (~$3.43), ~2s; fallback Binance CEX BNB BSC withdraw min 0.0001 BNB ($0.0458) fee 0.00001 BNB ($0.0046) or BSC Token Hub 0x0000000000000000000000000000000000001004. Gas tokens ETH/BNB acquired via same CEX/Across.",
+  "bridge_route_chain_to_eth": "Arbitrum/BSC -> ETH: (Arb) swap USDC/WBTC/ARB to USDC on deep Uniswap V3 pools (USDC pool >$19M, ARB >$1.2M; 0.3% fee ~$0.0007) then Across Arbitrum 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live 2 USDC quote fee 0.027426 USDC (~1.37%), ~7s; fallback canonical Arbitrum bridge ~7d or Binance deposit USDC Arb (free) trade to ETH 0.1% withdraw ETH Ethereum fee 0.00015 ETH ($0.2312) min 0.001 ETH ($1.541). (BSC) swap six tokens to USDC/USDT on PancakeSwap V3 deep pools (>$1.4M-$35.8M; 0.3% ~$0.0075) then Across BSC 0x4e8E101924eDE233C13e2D8622DC8aED2872d505 -> Ethereum 0x5c7B...: live 2.5 BSC-USDC (18dp) quote fee 0.025362 USDC (~1.01%), ~8s allowUnmatchedDecimals=true; fallback Binance USDT/USDC BEP20 deposit free, trade ETH 0.1%, withdraw ETH Ethereum fee 0.00015 ETH min 0.001 ETH. Net after gas/DEX/CEX fees ~$2.0748 (<$5); even ignoring CEX/bridge ~$2.53.",
+  "private_mempool": "Arbitrum One: no canonical private mempool; sequencer orders by arrival and feed is public; submit direct to sequencer https://arb1.arbitrum.io/rpc or private relay (bloXroute/Merkle paid, UNVERIFIED); single atomic tx per chain; copycat can replay quote after feed but first tx drains residual to <=20 wei. BSC: public validator mempool, no canonical private mempool; use bloXroute/NodeReal/Merkle private RPC or direct validator submission; public mempool copycat risk HIGH because calldata is self-contained; NO-GO so do not broadcast.",
+  "siblings": [
+    {
+      "target": "Vingt new ExchangeIssuanceZeroEx",
+      "chain": "Arbitrum 42161",
+      "address": "0x72A476AB4085228F31562210E9B28D5C21Cb4d2E",
+      "tvl_or_balance": "USDC 0.221492 + WBTC 0.00000028 + ARB 0.122754793083177044 = $0.2480",
+      "estimated_extractable_usd": 0.248,
+      "status": "Live; fork PASS at 536391669; codehash 0xf0af64c7...815c",
+      "evidence": "evidence/vingt_live_state.json; evidence/fork_arb_drain.log"
+    },
+    {
+      "target": "Vingt new ExchangeIssuanceZeroEx",
+      "chain": "BSC 56",
+      "address": "0x0d098EA275531eB2C4d82773A48C31524e035E3B",
+      "tvl_or_balance": "USDT 0.749597398690208136 + USDC 0.205360105346901125 + DAI 0.19826941466327329 + WBNB 0.001786893596544581 + ETH 0.000126561532771145 + BTCB 0.00000690234977261 = $2.4994",
+      "estimated_extractable_usd": 2.4994,
+      "status": "Live; fork PASS at 141283292; codehash 0x34060e7a...f925",
+      "evidence": "evidence/vingt_live_state.json; evidence/fork_bsc_drain.log"
+    },
+    {
+      "target": "Vingt old ExchangeIssuanceZeroEx",
+      "chain": "BSC 56",
+      "address": "0xaa8BfcB1Bc18F0710699ba6852f1F91379266216",
+      "tvl_or_balance": "$6.7094 locked (USDT 2.4190, USDC 0.09294, DAI 0.09839, WBNB/ETH/BTCB + 0.001 BNB native)",
+      "estimated_extractable_usd": 0,
+      "status": "Non-realizable: legacy 0x proxy 0xDef1C0ded9bec7F1a1670819833240f027b25EfF getFunctionImplementation=0 for tested selectors, transformERC20 call reverts, withdrawTokens onlyOwner; fork testOldBscDead PASS",
+      "evidence": "evidence/legacy_old_router_dead.json; evidence/fork_old_bsc_dead.log"
+    },
+    {
+      "target": "Vingt old router / FlashMintLeveragedExtended / BatchFlashMint",
+      "chain": "Arb 42161 / BSC 56",
+      "address": "0x4f90E3AE9492679C31ac72b51b258A62D3c22a8c; 0xB8616F988B9Dbb4A1C01450B429b243f654610dC; 0x7f170013dE6a2434391752e21b09d4961ddE2cB9; 0xdBB2878eAFefD9E99b2601a8412Fb85D27B7F36d",
+      "tvl_or_balance": "0 tracked tokens / 0 ETH",
+      "estimated_extractable_usd": 0,
+      "status": "Not drainable / zero balance",
+      "evidence": "evidence/vingt_live_state.json"
+    },
+    {
+      "target": "Other Vingt / other EX dossiers",
+      "chain": "other",
+      "address": "n/a",
+      "tvl_or_balance": "0",
+      "estimated_extractable_usd": 0,
+      "status": "No other Vingt chain deployment in adapter/codehash inventory; no duplicate in pocs/INDEX.csv (EX-158 only)",
+      "evidence": "research/waves/wave_23/work/vingt.io/adapter.js; pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Economic threshold: live gross extractable $2.7474 (Arb $0.2480 + BSC $2.4994) and all-in net $2.0748 (on-chain before CEX fees ~$2.53) are both below the $5 GO floor.",
+    "Residual balances are finite one-shot dust: Arbitrum USDC 221492 units/WBTC 28 sat/ARB 0.12275 and BSC ~$2.4994; after drain router balances <=20 wei, no loop; max extractable capped at router balances.",
+    "Old BSC router $6.7094 sibling is non-realizable: legacy 0x ExchangeProxy returns address(0) implementations for transformERC20/sellToUniswap/sellToPancakeSwap/multicall/bootstrap/migrate and direct call reverts; onlyOwner withdrawTokens unavailable.",
+    "Flashloan not needed and cannot increase value: component dust <$0.001, Aave V3/Balancer V2 liquidity live (5 bps/0%) but 1-wei components leak to router in redemption and flashloan gas/fee exceeds dust cost; working capital ~$0.25 on-chain.",
+    "Workable path requires 1 wei of each SetToken component externally sourced (WBTC dust ~$0.000484, USDC etc negligible) plus helper deploy/approvals; dossier gas estimate (<$0.10) understated measured 2.35M Arb + 5.18M BSC gas (~$0.19) and CEX exit fees (~$0.46) making net $2.0748."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Vingt owner sweeps router residuals or upgrades/changes router/AllowanceHolder",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks router codehash, swapTarget=AllowanceHolder, live residual balances just before tx; abort on mismatch; exploit contract immutable"
+    },
+    {
+      "risk": "Smart contract: AllowanceHolder callback/interface behavior changes or reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live AllowanceHolder code 1009 B and swapTarget verified; fork test executes exact redeem/quote callback; abort if codehash changes"
+    },
+    {
+      "risk": "Market: token price/depeg/slippage on exit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "All six assets major stables/WETH/WBTC/ARB/BNB with >$1.2M top-pair liquidity vs <$2.75 notional; live DefiLlama marks; 0.3% DEX fee included"
+    },
+    {
+      "risk": "Execution: gas spike/L1 data fee, RPC failure, helper deployment failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Conservative 1M-gas buffer + $0.05 Arb L1 estimate included; chain id/codehash/balances preflight; atomic per-chain tx; no borrow/lock; retry"
+    },
+    {
+      "risk": "MEV/copycat/front-run on public mempool",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Arbitrum direct sequencer/private RPC; BSC private relay/own RPC; single atomic tx per chain; preflight immediately before submission; no victim dependency; NO-GO so do not broadcast"
+    },
+    {
+      "risk": "Bridge/repatriation: fixed Across/CEX minimum and withdrawal fees exceed tiny profit; CEX outage",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live Across/Binance quotes priced; Binance CEX route ~$0.60 all-in; keep tokens on target chain or accumulate if fees dominate; canonical bridge fallback"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions/account freeze or DeFi access restriction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless self-custody contract calls; lawful wallet use; small notional; no anonymity claims"
+    },
+    {
+      "risk": "Counterparty/admin: Vingt owner/role keys can withdrawTokens or upgrade",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight live balances/codehash; no admin path used; value is one-shot residual; abort if balances moved"
+    },
+    {
+      "risk": "Token behavior: nonstandard ERC20 transfer/hooks or blacklist",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "All tracked tokens standard on Arb/BSC; fork tests prove transfer/return behavior for exact path; amounts dust-small"
+    },
+    {
+      "risk": "Economic: gross $2.7474 and net $2.0748 below $5 threshold",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verdict NO-GO; complete package gated by CONFIRM_BROADCAST and ACKNOWLEDGE_NO_GO; do not broadcast"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX158Attack.s.sol",
+    "broadcast/src/VingtDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/VingtFresh.t.sol",
+    "evidence/bridge_routes.json",
+    "evidence/broadcast_dryrun_arb.log",
+    "evidence/broadcast_dryrun_bsc.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/fork_arb_drain.log",
+    "evidence/fork_bsc_drain.log",
+    "evidence/fork_old_bsc_dead.log",
+    "evidence/fork_pin_state.json",
+    "evidence/legacy_old_router_dead.json",
+    "evidence/prices_exit_liquidity.json",
+    "evidence/provider_liquidity.json",
+    "evidence/vingt_live_state.json",
+    "verdict.json"
+  ]
+}

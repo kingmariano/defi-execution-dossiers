@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-423",
+  "protocol": "Jade Protocol",
+  "chain": "BSC (chain id 56)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.019551,
+  "max_profit_usd": 0.019551,
+  "min_capital_usd": 1.72,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard <$5 cap: JadeRedeem holds only 32,011,997,384,412,537 wei BUSD = $0.032011997384412537; max redeem 32,011,996,200,000,000 wei = $0.0320119962 gross ($0.031979984 at live USDT price) -> 156.3x below $5 even at zero cost.",
+    "Non-loopable one-shot dust: after max redeem residual 1,184,412,537 wei BUSD < minimum payout 8,350,000,000 wei per 1 raw JADE unit; contract has no refill/accrual function; JADE balance 0 at REDEEM; loops=1, cumulative profit stays $0.01955, no maturity/time accrual.",
+    "All-in exit/funding economics: fresh fork exact 4-tx gas 527,545 at 0.05 gwei = $0.012357; BUSD/USDT exit 31,975,570,038,470,072 wei USDT = $0.03194359; net chain-level $0.019551. ETH->BSC funding minimum ~$1.72 > gross; BSC->ETH has no route at $0.032 and 1 USDT fixed fee ~$0.0472 > gross, so net to ETH treasury <= $0.",
+    "Sibling cap: AVAX JadeRedeem 0xaeA6B4... holds 7,953 USDC units (6 dec) = $0.007953 (live Avalanche block 104,492,215); sum with BSC = $0.03993 < $5; no other JadeRedeem deployment; code/config/residual unchanged at pins 142435000 and 142463548."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

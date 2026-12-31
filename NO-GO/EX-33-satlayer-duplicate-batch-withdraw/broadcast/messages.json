@@ -1,0 +1,87 @@
+{
+  "network": {
+    "chain_id": "bbn-1",
+    "name": "Babylon Genesis"
+  },
+  "contracts": {
+    "hub": "bbn1tng5u7fls4lyg356zkh2g32e80a286m8p2n0hqugc5467n9y6nksamehyj",
+    "cbaby": "bbn17y5zvse30629t7r37xsdj73xsqp7qsdr7gpnh966wf5aslpn66rq5ekwsz",
+    "code_id": 142,
+    "expected_data_hash": "A7D949501909FABA40A939C12C18F7C0F18ED71298C3CA04E9A766BF9ED854B0"
+  },
+  "pinned_state": {
+    "height": 5400983,
+    "block_time_utc": "2026-12-22T00:42:37Z",
+    "unclaimed_unstaked_balance_ubbn": "122852493",
+    "lst_exchange_rate": "1.18586665979148382",
+    "epoch_length_s": 36000,
+    "unstaking_period_s": 183600,
+    "current_batch_id": 249,
+    "paused": false
+  },
+  "note": "Examples below are computed at pinned height 5400983 with default SAFETY_BPS=100 (1% rate buffer). tx.cjs recomputes all amounts from live state; never hardcode these for broadcast.",
+  "messages": [
+    {
+      "step": "stake",
+      "contract": "bbn1tng5u7fls4lyg356zkh2g32e80a286m8p2n0hqugc5467n9y6nksamehyj",
+      "msg": {
+        "stake": {}
+      },
+      "funds": [
+        {
+          "denom": "ubbn",
+          "amount": "121623968"
+        }
+      ],
+      "fee": {
+        "denom": "ubbn",
+        "amount": "2000",
+        "gas": "500000"
+      }
+    },
+    {
+      "step": "unstake",
+      "contract": "bbn1tng5u7fls4lyg356zkh2g32e80a286m8p2n0hqugc5467n9y6nksamehyj",
+      "msg": {
+        "unstake": {
+          "amount": "102561250"
+        }
+      },
+      "funds": [],
+      "fee": {
+        "denom": "ubbn",
+        "amount": "2000",
+        "gas": "500000"
+      },
+      "note": "amount is cBABY base units (6 decimals); scripts uses min(cBABY balance, safe computed amount)"
+    },
+    {
+      "step": "withdraw",
+      "contract": "bbn1tng5u7fls4lyg356zkh2g32e80a286m8p2n0hqugc5467n9y6nksamehyj",
+      "msg": {
+        "withdraw_unstaked_for_batches": {
+          "batch_ids": [
+            249,
+            249
+          ]
+        }
+      },
+      "funds": [],
+      "fee": {
+        "denom": "ubbn",
+        "amount": "2000",
+        "gas": "500000"
+      },
+      "preconditions": "batch_id from user's unstake request; block time >= request.time + 183600s; duplicate id is the bug"
+    }
+  ],
+  "max_theoretical": {
+    "unclaimed_baby": "122.852493",
+    "max_cbaby_base_units": "103597223",
+    "gross_usd_at_0.00437011": "0.536878908"
+  },
+  "safety_1pct": {
+    "safe_target_baby": "121.623968",
+    "safe_cbaby_base_units": "102561250"
+  }
+}

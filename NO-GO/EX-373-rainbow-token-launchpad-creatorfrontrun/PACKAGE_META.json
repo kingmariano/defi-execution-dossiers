@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-373",
+  "protocol": "Rainbow Token Launchpad (RainbowSuperTokenFactory)",
+  "chain": "Base (chain id 8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim gate cannot be manufactured permissionlessly: launchRainbowSuperToken lacks creator==msg.sender binding (fork-confirmed at block 77095776), but value is 50% of future LP fees on a victim's intended token and requires observing a pending victim launch with matching params; latest Base RainbowSuperTokenCreated is block 36783927 (2025-10-13T12:06:41Z), 442.7 days (14.5 months) before pin, and checked sibling chains show no launches since Sep-Oct 2025",
+    "Base uses a centralized sequencer with no public pending-tx mempool; an unannounced victim call is not broadly observable and the race cannot be forced by an ordinary wallet",
+    "No at-rest capturable value: existing tokens' tokenFeeConfig.creator is fixed; fork tests show attacker claimCreatorFees and claimProtocolFees revert Unauthorized; CREATE2 collision blocks overwriting config; latest token unclaimed creator fees are 49,849,999,999 wei WETH (~4.98e-8 WETH, <$0.001); factory 0.3772615 WETH is creator/owner-claimable only",
+    "Even if a victim existed, PoC 0.01 WETH fee came from a synthetic attacker-funded 2 ETH trader; self-generated volume pays 1% pool fee of which attacker recovers 50%, so looping self-trades is net negative after protocol share/slippage/tax/gas and no repeatable stream exists"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

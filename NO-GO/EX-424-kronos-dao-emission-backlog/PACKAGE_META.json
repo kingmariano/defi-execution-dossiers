@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-424",
+  "protocol": "Kronos DAO",
+  "chain": "Kaia (Klaytn), chain id 8217",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.4110649384,
+  "max_profit_usd": 0.4110649384,
+  "min_capital_usd": 1.78,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Hard <$5 liquidity cap: single KRNO exit pool 0x193CE4066AEBe1911FEb03425d4312A7B6514081 holds 33.155148785507234814 native KLAY; net profit = proceeds - spend <= initial pool KLAY (final pool KLAY >=0) = $0.81456 ceiling, 6.14x below $5. Fork-optimized 400 KLAY spend nets 16.731715893328004204 KLAY after 27.5 gwei gas = $0.411065 chain-level; after live gasZip bridge 0.000237973585315031 ETH = $0.3873.",
+    "One-shot non-loopable emission backlog: testBacklogCap proves max successful distribute() = 310; 311th reverts (nextReward 30,914.799770794 KRNO > excessReserves 5,266.461224298 KRNO). No time-accruing stream/loop; cumulative stays $0.4111; reaching $5 would require 203.52 KLAY profit / 6.14x pool depth, impossible; no other KRNO market (KlaySwap factory tokenToPool KRNO vs WKLAY/KUSDT/KUSDC/KDAI/KETH all 0; only native pair), no other chains.",
+    "No usable flashloan provider on Kaia (Aave/Morpho/Euler canonical code size 0; Balancer canonical address unrelated 1456B code, 0 WKLAY/KRNO; no lending market); capital is dust anyway (min $0.00881 on-chain, $9.83 optimal under $500); gas KLAY cannot be flash-borrowed.",
+    "Cross-chain economics/funding: ETH->Kaia native gasZip route fails INSUFFICIENT_LIQUIDITY; Layerswap ETH->Kaia USDT works (0.005 ETH->8.065785 USDT, 0.001 ETH->1.559540 USDT); Kaia->ETH gasZip 16.73 KLAY->0.000237974 ETH (~$0.3873); live state/code identical at dossier pin 236453139 and fresh pin 236467371; legacy bond sibling internals UNVERIFIED/not counted."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

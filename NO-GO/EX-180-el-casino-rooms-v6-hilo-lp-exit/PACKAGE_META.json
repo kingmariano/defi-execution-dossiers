@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-180",
+  "protocol": "EL-Casino Rooms",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.0262,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 5.9,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Dossier profit is unrealizable: live WTF/WETH 1% pool 0x8c0C holds only 0.000180423 WETH ($0.2761), not $2,108.58; live slot0 WTF price $1.537e-6 not $2.332e-6",
+    "Fork round trip at pin 145888100: buy WTF->exploit->sell yields +0.000143423 WETH=$0.2195 pre-gas; gas 6,690,021 @20,046,000 wei=$0.2052; Across round-trip fees $0.0403; all-in net -$0.0262; max_profit_usd=0",
+    "Hard exit ceiling across both verified HiLo pools (WTF+TEST) is 0.000422534 WETH=$0.6465 < $5 GO floor; WTF is unsupported by Across and single-room profit is below minDeposit; canonical Outbox gas > profit",
+    "Other 42 V6 rooms share CasinoGameBaseV6 but game-specific SAFE payout paths UNVERIFIED; even if all exploitable, all WTF/TEST exit liquidity remains $0.6465 total and gas ~$0.205/room",
+    "Flip: WTF/WETH pool needs >= ~$5.4 WETH-side depth (or real WTF exit market of that depth) to exceed $5 net after gas/buy fees; V6 bug being live is not enough"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

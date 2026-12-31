@@ -1,0 +1,114 @@
+{
+  "ex_id": "EX-270",
+  "protocol": "Nordstern.Finance",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26740262,
+  "state_checked_at": "2026-12-30T02:53:23Z",
+  "min_capital_usd": 0.0237,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary \u2014 required principal is $0 (sweeps existing unaccounted tokens); native ETH gas ~$0.024 cannot be flashloaned. Aave V3 premium 5 bps (aUSDC liquidity 393,765.30 USDC), Balancer V2 Vault 0 fee (243,534.78 USDC / 1,215.08 WETH), Uniswap V3 USDC/WETH pool 8,963,992.84 USDC / 31,424.49 WETH exist but add fee/receiver gas for zero benefit; no token acquisition/LP/receipt/PT/collateral loop.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0334,
+  "max_profit_usd": 0.0334,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 target is Ethereum mainnet (chain id 1), the ETH treasury chain itself; no bridge/funding or gas-token acquisition route required; gas is native ETH. Minimum operating capital is gas only ~$0.0237.",
+  "bridge_route_chain_to_eth": "same chain (Ethereum treasury): swept STRCx (1298072091814627 raw) -> Uniswap V2 router 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D swapExactTokensForTokens via STRCx/USDC pair 0x797Ceb66A09f7EF182859A7714d2bb4259e6C5e8 -> 57133 raw USDC ($0.057133 exact live getAmountsOut and fork swap) -> keep canonical USDC on Ethereum or optional USDC->WETH (~$0.01 extra gas). All-in gas 381944 x 40287658 wei = 0.0000153876 ETH = $0.02369 at ETH $1539.34 -> net $0.0334 USDC (~$0.0215 if WETH). No bridge/repatriation friction; other tokens net-negative after exit gas; iDoge unsellable ($0).",
+  "private_mempool": "Ethereum mainnet Flashbots Protect REDACTED (no auth, private until inclusion) or MEV Blocker https://rpc.mevblocker.io; submit via forge script --rpc-url \"$PRIVATE_RPC_URL\" --broadcast (script reads PRIVATE_KEY env). Never public mempool. Exact guarded command: RPC_URL=https://ethereum-rpc.publicnode.com PRIVATE_RPC_URL=REDACTED PRIVATE_KEY=\"$PRIVATE_KEY\" CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX270 TOKEN=0x1aad217b8f78dba5e6693460e8470f8b1a3977f3 ./submit.sh --send (NO-GO; do not broadcast). Single-call sweep atomic; copycat can only steal ~$0.057 gross; worst loss gas ~$0.008.",
+  "siblings": [
+    "Ethereum target 0x28BF6006d87De7F44445905Aa4f5CB8C0D8cbA02: live, code 2650 B sha256 90e583db..., owner 0x2Bfd...; 34 diff tokens; marks $0.1823; STRCx exit $0.057133; max net $0.0334.",
+    "Base 0x9a972D8C3a8DD27E5811CbCB75EbdaC924FB53a1 (4663 B sha256 1ffe3b93...): selector live; top-8 unaccounted marks $0.2470 at Base pin 77050302 (VVV diff grew 14x to 0.003694 VVV = $0.134; REPPO 1.985 = $0.0324; WTIAU/WTNKE/NVDAC/GOOGLC/SPCXC/STONKEX); not executed, dust.",
+    "Base 0xAe0562f6349e1b574a75248BD53848A3039751AA (2650 B sha256 5221b3ec...): selector live; tested top tokens diff 0 -> $0.",
+    "Arbitrum 0xAe0562f6... (4663 B sha256 1ffe3b93...), Optimism 0x28BF... (sha256 e36a825e...), Polygon 0x28BF... (sha256 90e583db...), BSC 0x28BF... (sha256 8f8a3524...), Avalanche 0x28BF... (sha256 90e583db...), HyperEVM 0x9a97... (sha256 90e583db...): selector 0x48d9eb36 live on all; balances not exhaustively inventoried (UNVERIFIED); code hash variant differences due metadata; Robinhood listed only in dossier RPC unavailable.",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-270 matches Nordstern.Finance/collector/selector; no EX-01..EX-269 report matches address 0x28bf6006... or selector 0x48d9eb36; 'nordstern' appears only as aggregator label in 18 bridge-quote contexts in other reports (EX-282/EX-56 etc.) with no overlap to this contract."
+  ],
+  "blockers": [
+    "Live full inventory at pin 26740262 (2,706 tokens ever sent, 421,026 incoming logs) finds 34 tokens with diff>0; Ethereum priced marks total $0.1823, Base top-8 marks $0.2470 (combined $0.4294 marks). iDoge 92095.9116 raw has no Uniswap V2/Sushi/V3 pair and no observable liquid exit; scored $0. Even dossier's $1.27 iDoge mark plus all marks is <$1.70, far below $5.",
+    "Max realizable net now ~$0.0334: STRCx diff 1298072091814627 raw has only Uniswap V2 STRCx/USDC quote 57133 raw USDC ($0.057133; pool holds just $0.101238 USDC); sweep+approve+swap 381,944 gas x 40,287,658 wei = $0.02369 at ETH $1539.34; net $0.0334 (or ~$0.0215 to WETH). Every other token value <=$0.0129 vs ~$0.025-0.038 exit gas is net-negative; iDoge $0. Far below $5.",
+    "Recurring stream absent: nextRequestId/collector state shows no observable fee inflow stream; only 25 incoming logs since block 26234617 (Oct 20); last real inflow WETH 0.0225 on 2026-12-16 now tracked (diff 0); 411,001 of 421,026 logs are May-Sep spam dust. Historic live exploit tx 0x4cde... at block 26659371 ($2.30 one-off) is not repeatable; not maturity_gated, loops=0.",
+    "Dossier overstated current economics: used oracle marks ($0.278 priced Eth+Base + iDoge mark $1.27) and missed $0.101 USDC STRCx exit depth, 381,944 gas all-in, and that iDoge is unsellable; Base marks live grew (VVV 14x) to $0.247 but still dust. No path to $5 without >=~2.2 USDC sweepable liquid inflow (need ~$5.05 gross) or ~150x value/exit jump."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: selector guard added, owner withdraws/updates baseline, or contract changed",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight code size 2650 + sha256/keccak + owner check; fork test at pin 26740453; abort on mismatch; residual: Owner could withdraw STRCx before sweep; gas-only loss ~$0.008"
+    },
+    {
+      "risk": "Market: STRCx share/rebasing rounding, $0.101 USDC thin pool, quote/price change",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Live getAmountsOut preflight; accept 1 raw share rounding; abort if quote <$0.04; fork-verified swap 57133 raw USDC; residual: Exit proceeds ~$0.057 max; dust value"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/approve/swap failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Sampled gas guard; private RPC; fork simulation; separate approve/swap; abort on revert; residual: Max loss gas ~$0.024 for all 3 tx"
+    },
+    {
+      "risk": "MEV/front-running: copycat sweeps STRCx/iDoge before us",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Flashbots Protect / MEV Blocker private submission; single-call atomic sweep; preflight incoming>0; residual: If copied, tx reverts; gas loss ~$0.008; no principal at risk"
+    },
+    {
+      "risk": "Bridge/repatriation: none (same Ethereum chain); USDC depeg or USDC->WETH cost",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Keep canonical USDC on Ethereum treasury; optional WETH swap only if needed; residual: ~$0.01 conversion cost if WETH required"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV classification, sanctions screening oracle on STRCx",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody small value; token isSanctioned check in trace; avoid sanctioned addresses; lawful jurisdiction; residual: Token could blacklist destination; tx reverts, gas loss only"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0x2Bfd... EIP-7702 delegated; can update balances via withdraw",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Check owner/code at execution; sweep atomically before admin action; tracked principal untouched; residual: Admin race/withdraws surplus; gas-only loss"
+    },
+    {
+      "risk": "Token behavior: ERC-4626-style share token (STRCx) rounding; spam/hook tokens",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Only configured token; allow +/-1 raw rounding; never sweep unvetted spam; fork-tested STRCx; residual: 1 raw share rounding; no principal loss; worst-case loss $0.024 gas"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex270Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex270Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/block_pin.json",
+    "evidence/balances_unaccounted.json",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dryrun.log",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_tests.log",
+    "evidence/historical_inflows.json",
+    "evidence/live_exploit_tx.json",
+    "evidence/negative_controls.txt",
+    "evidence/raw_rpc_reads.json",
+    "evidence/siblings_scan.json",
+    "evidence/token_prices.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

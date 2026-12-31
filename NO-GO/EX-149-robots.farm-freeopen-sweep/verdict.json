@@ -1,0 +1,143 @@
+{
+  "ex_id": "EX-149",
+  "protocol": "Robots.Farm (FreeOpen)",
+  "chain": "Robinhood Chain (chain id 4663)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145905804,
+  "state_checked_at": "2026-12-24T20:38:20Z",
+  "min_capital_usd": 0.14,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed/not applicable: 0 principal (FreeOpen pays 2,500 OIL crate cost); only native ETH gas (~0.000018-0.000028 ETH) which cannot be flashloaned; trigger requires external pending victim batch across non-atomic txs",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.48,
+  "maturity_days": 0,
+  "maturity_date": "n/a (no lock; conditional on external pending FreeOpen batch; none at pin)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Robinhood Chain (4663) native ETH via LiFi/Across: live quote 0.01 ETH -> 0.009969653099339105 ETH, execution ~2s; fees LiFi fixed 0.000025 ETH ($0.0384) + relayer 0.000000695 ETH ($0.0011) + relayer gas 0.000004652 ETH ($0.0072) + L1 gas est 0.000023808 ETH ($0.0366), total ~$0.083 (~0.54%). Fallback canonical Robinhood/Arbitrum Orbit Delayed Inbox deposit (~10 min); Relay; CEX/other bridges unverified. Gas token is native ETH itself.",
+  "bridge_route_chain_to_eth": "Robinhood Chain native ETH -> Ethereum ETH via LiFi/LayerSwap: live quote 0.001 ETH -> 0.00099023 ETH, execution ~19s; fees fixed 0.0000025 ETH ($0.0038) + LayerSwap 0.00000726 ETH ($0.0112) + source gas 0.00000357 ETH ($0.0055), ~1.5-2% total. Fallback canonical Orbit/Arbitrum withdrawal ~7-day challenge + L1 claim; or retain ETH on Robinhood. OIL profit is first sold on Pons curve 0xA646B7b5E7Fe2fe68C34867aC11d417a5Aa00A6F for native ETH (fork-verified 150,000 OIL -> 0.000352721303021668 ETH).",
+  "private_mempool": "Robinhood Chain is single-sequencer Arbitrum Orbit L2 with no public pending-tx mempool and no documented Flashbots/MEV Blocker/private bundle endpoint; submit directly to sequencer https://rpc.mainnet.chain.robinhood.com or own node, optional Priority Gas Auction tip. Trigger race remains: anyone can poll pendingBatches(FreeOpen) and /reveal; after Farm.revealBatch mints to FreeOpen, first own-batch revealAndClaim sweeps; copycats can front-run; sequencer sees txs.",
+  "siblings": [
+    {
+      "target": "Legacy 0xE2CA6b88D6C7678EB046e06B1b96Ae063386a02f same revealAndClaim class",
+      "chain": "Robinhood Chain",
+      "address": "0xE2CA6b88D6C7678EB046e06B1b96Ae063386a02f",
+      "tvl_or_balance": "5,890,000 OIL; 4 pending crate3 batches x25 (IDs 3531732240114956, 3879567108302074, 5193164364862785, 2595990917681052)",
+      "estimated_extractable_usd": 0,
+      "status": "proof-gated eligible caller for own batch; not sweepable via FreeOpen",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "Base Robots.Farm old deployment (RBF/LRBF/Staking)",
+      "chain": "Base",
+      "address": "0x15De59489de5e7F240D72F787dC4a292b8199339 RBF etc.",
+      "tvl_or_balance": "legacy token/staking; no FreeOpen item contract",
+      "estimated_extractable_usd": 0,
+      "status": "no equivalent bug",
+      "evidence": "dossier lineage/docs"
+    },
+    {
+      "target": "FreeOpen sponsored crate budget",
+      "chain": "Robinhood Chain",
+      "address": "0x76F6DAb224225Ab5F9c7a5C5F14BC34af08aDd29",
+      "tvl_or_balance": "130,150 OIL (~$0.478 at curve spot); 52 crate3 opens max",
+      "estimated_extractable_usd": 0.46,
+      "status": "intended sponsorship/EV ~97% RTP, not a theft bug; requires item liquidation; <$1",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "Historical FreeOpen item inventory 109 ids",
+      "chain": "Robinhood Chain",
+      "address": "0xb9754377F3F07d2750F41B4f5A72792d0F1D24f0",
+      "tvl_or_balance": "balanceOfBatch(FreeOpen,109 ids)=0",
+      "estimated_extractable_usd": 0,
+      "status": "empty",
+      "evidence": "evidence/live_state_pin.json"
+    }
+  ],
+  "blockers": [
+    "No trigger now: at fresh pin 145905804 pendingCount(FreeOpen)=0, pendingFee=0, and FreeOpen item balances are 0 across all 109 historical ids; exploit requires an external user to open a FreeOpen batch and leave it pending (historical single EOA opens crate3 and reveals within ~5s every 1-3 days). Cannot manufacture another user's pending batch for profit.",
+    "Conditional max below $5: even best-case crate3 mythic egg with attacker already owning the 3 mythic recipe parts [1004000001,1004000003,1004000004] yields 150,000 OIL -> curve sell 0.000352721303021668 ETH = $0.53933 gross; after ~1.4M gas ($0.04282) and bridge (~$0.013) net ~$0.48.",
+    "Raw stolen bundle has no observable exit: sellRobot(part) reverts 'FARM: class?'; hatchEgg requires burning 3 mythic recipe parts not present in stolen bundle (fork revert without parts); no ERC-1155 market/order book/bids found; realizable value now $0. Expected crate3 egg value ~2424.89 OIL=$0.0089 < gas; mythic egg probability only 1.17%.",
+    "Trigger/race risk: /commit and /reveal endpoints live off-chain (commit 200, reveal 409 on old batch; pending reveal untested), Robinhood single-sequencer no public mempool/no private relay; copycats can sweep first; 4 pending Legacy batches are proof-gated and not FreeOpen-sweepable.",
+    "LEGAL/TOS: robots.farm Terms of Use explicitly prohibit abuse of game vulnerabilities for profit (account suspension/liability). Dossier OIL spot was wrong (~6.1x understated by using realQuoteReserve vs virtual getReserves) and ETH $3000 vs live $1529; corrected economics remains NO-GO."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hatchEgg/recipe requirement, item storage/approval, Farm/FreeOpen owner pause or upgrade; unknown item behavior",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork tests deployed bytecode at pin; verify eggRecipe live; preflight paused/codehash; abort if state changes"
+    },
+    {
+      "risk": "Market: OIL curve liquidity/2% fee, no raw ERC-1155 market/bids, parts illiquid; value capped",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use live curve quote; only execute on predicted high-rarity drop; do not value notional marks as cash"
+    },
+    {
+      "risk": "Execution: multi-tx sequence, RPC/nonce/gas/key, own batch interval 86400 per address; failure mid-way",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default; chain/codehash preflight; env-only key; fresh address/interval check; small gas at risk"
+    },
+    {
+      "risk": "MEV/front-running: copycat poll /reveal and sweeps first; victim reveals first; sequencer ordering; no private relay",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Direct sequencer RPC; minimize txs; pre-screen drops; prepare own batch before reveal; no exclusivity possible"
+    },
+    {
+      "risk": "Bridge: Across/LiFi fixed fees, LayerSwap 1-2% or canonical 7-day challenge rollback; destination/counterparty risk",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live quotes saved; small ETH amounts; fallback canonical bridge or retain ETH on Robinhood"
+    },
+    {
+      "risk": "Regulatory/legal: game Terms of Use prohibit exploiting vulnerabilities for profit; account ban/legal exposure; CEX KYC if used",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not execute; report vulnerability to project; defensive simulation only"
+    },
+    {
+      "risk": "Counterparty/admin: owner/keeper keys pause/sponsorship stop; off-chain /commit /reveal availability; sequencer censorship",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Check paused and endpoints; monitor pendingCount; abort if offline or paused"
+    },
+    {
+      "risk": "Token/market: OIL Pons launch token low liquidity (836M reserve), fees/creator tax 2%, price drift while waiting",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact curve sell math/fork verification; sell immediately; small size relative reserve"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RobotsFarmSweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/RobotsFarmForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fork_fresh_pin_145905804.log",
+    "evidence/freeopen_recent_activity.json",
+    "evidence/keeper_endpoint_probe.json",
+    "evidence/lifi_quotes.json",
+    "evidence/live_state_pin.json",
+    "evidence/pin.txt",
+    "evidence/prices_defillama.json",
+    "verdict.json"
+  ]
+}

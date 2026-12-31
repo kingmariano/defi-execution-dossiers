@@ -1,0 +1,26 @@
+{
+ "checked_at": "2026-12-24T20:55Z",
+ "eth_to_pulsechain": {
+  "route": "Ethereum ETH -> wrap WETH -> Uniswap V3 WETH/WPLS pool fee 10000 0x8cd6c8c449918d92d2ad4658c32f2e2ff1e7096d (or fee 3000 0x4a2987c255ad7f9409c54a4fce7823441e14f08b) exactOutput 50,000 WPLS costs 0.000166274714516715 WETH (~$0.2569) -> approve WPLS to Ethereum PLS mediator 0xe20E337DB2a00b1C37139c873B92a0AAd3F468bF -> relayTokens -> PulseChain PLS mediator 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996 mints native PLS",
+  "bridge_fee_bps": 0,
+  "bridge_fee_verified": "getFee(F2H)=0 live at PulseChain block ~28391722 (fee manager 0x91fd47...)",
+  "time": "65 Ethereum blocks (~13 min) + 5/8 validator confirmations (typical 16-19 min; 369scanner observed ~16 min; spike risk hours)",
+  "minimum": "50,000 WPLS (minPerTx(address) live = 50,000e18); maxPerTx 500B; daily 1T; verified on both mediators",
+  "implementation": "HomeOmnibridge 0xE38a... (PulseChain side), ForeignOmnibridge; proxies; admin/owner mutable key 0x4792...",
+  "failure_modes": [
+   "bridge validators 5/8 / admin key compromise or upgrade",
+   "Ethereum gas spike",
+   "PulseChain gas spike delays (observed hours)",
+   "Uniswap V3 WPLS/WETH 0.3% pool shallow (~$474 TVL); 1% pool ~$59k TVL",
+   "no private mempool on PulseChain"
+  ]
+ },
+ "pulsechain_to_eth": {
+  "route": "Sell PASS for PLS (no active buyers/orders: realizable $0) -> send native PLS to PulseChain PLS mediator 0x0e18... -> 0.3% fee (fee manager getFee(H2F)=0.3e16 = 0.30%) -> after 65 PulseChain blocks (~12 min) + 5/8 signatures, claim on Ethereum at Ethereum PLS mediator 0xe20E... (ETH gas) -> receive WPLS 0xA882606494D86804B5514E07e6Bd2D6a6eE6d68A -> swap WPLS->WETH via Uniswap V3 fee 10000 pool",
+  "fee": "0.30% bridge fee live verified; plus Ethereum claim gas and Uniswap 1% fee + price impact",
+  "time": "~12 min + signatures + claim tx",
+  "minimum": "50,000 WPLS minPerTx; residual below minimum uneconomic to bridge",
+  "fallback": "if no ETH for claim, hold WPLS/PLS; no PLS CEX pair verified (Binance PLSUSDT invalid symbol); alternative hold bridged WETH-from-Ethereum on PulseChain or swap to USDC-from-Ethereum then official bridge",
+  "net_if_paper_sale_at_last_500k_pls": "214,500,000 PLS gross -> 213,856,500 PLS after 0.3% -> Quoter 0.685571776 WETH (~$1,059.29 at ETH $1545.12) before Ethereum claim gas; NOT realizable because zero active exit exists now"
+ }
+}

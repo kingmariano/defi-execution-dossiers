@@ -1,0 +1,175 @@
+{
+  "ex_id": "EX-392",
+  "protocol": "Zapfi",
+  "chain": "Arbitrum One (also Base/Optimism/Ethereum patched siblings)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 537948818,
+  "state_checked_at": "2026-12-30T04:47:31Z",
+  "min_capital_usd": 0.13,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not applicable/unnecessary: zero principal required; only Arbitrum gas 4,284,331 gas x 20,000,000 wei = 0.00008568662 ETH (~$0.132). Exploit requires a victim's valid Groth16 withdrawal witness (note secret), not a fungible asset; flashloans cannot manufacture it and all pools have zero balance. Aave/Balancer/Uniswap borrowing would only add a fee.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum treasury -> Arbitrum One: canonical Arbitrum bridge Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f / L1 Gateway Router 0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef, deposit native ETH (~10 min, L1 gas only, no minimum; send ~0.001 ETH ~$1.54 gas buffer); fallbacks Across/Relay/LiFi instant bridge (~seconds, fee, live quote UNVERIFIED) or CEX ETH withdrawal to Arbitrum. Gas token is native ETH.",
+  "bridge_route_chain_to_eth": "No live profit to repatriate ($0). Future profit only: Arbitrum ETH or USDT (swap USDT->ETH via Uniswap V3/Curve) -> canonical Arbitrum Outbox (7-day challenge + L1 finalize gas) or instant relay Across/Stargate/LiFi; fallback CEX; fixed L1/relay costs are material for ~$5; live quotes UNVERIFIED. Current realizable value $0.",
+  "private_mempool": "Arbitrum One centralized FCFS sequencer; no canonical permissionless Flashbots-Protect/MEV-Blocker builder relay. Submit directly to sequencer RPC https://arb1.arbitrum.io/rpc or own node/commercial protected RPC (e.g. bloXroute Protect if supported) via PRIVATE_RPC_URL. Copycats observing victim withdrawal calldata/proof in the sequencer feed can copy and substitute their own recipient; race risk high; atomic single tx caps loss at gas ~$0.13.",
+  "siblings": [
+    {
+      "target": "Zapfi v1 ETH pool (vulnerable code, enabled, empty)",
+      "chain": "Arbitrum One",
+      "address": "0x12A9C918008686b5dA394D127d57eC188729BA82",
+      "liquidity_or_cap": "0 ETH; nextIndex=0",
+      "estimated_extractable": "$0",
+      "status": "LIVE vulnerable 4-signal verifier, no deposits/balance",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "Zapfi v1 USDT pool (vulnerable code, emergency, swept)",
+      "chain": "Arbitrum One",
+      "address": "0xB3bE18D9264C0F51c1aed3f8823387f3F2Eb15d1",
+      "liquidity_or_cap": "0 USDT; nextIndex=4; isEmergencyMode=true",
+      "estimated_extractable": "$0 live (historical 4.995 USDT replay proven at block 370824330)",
+      "status": "LIVE code, withdrawals blocked, nullifier 0x04f0... spent",
+      "evidence": "evidence/historical_fork_test.log; evidence/live_state_probe.json"
+    },
+    {
+      "target": "Zapfi v2 ETH/USDT pools (patched)",
+      "chain": "Arbitrum One",
+      "address": "0xcc0997014260204ad989196f58bf73532822c80f; 0x0bde957623ef4945a907930e3ef11cb5d816bfbf",
+      "liquidity_or_cap": "0",
+      "estimated_extractable": "$0",
+      "status": "patched 5-signal verifier 1750 B; nextIndex=0",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "Zapfi ETH/ERC20 pools (patched)",
+      "chain": "Base",
+      "address": "0x911d0a91f929b08e23dac2e49a8aba366c0816d0; 0xb3be18d9264c0f51c1aed3f8823387f3f2eb15d1",
+      "liquidity_or_cap": "0",
+      "estimated_extractable": "$0",
+      "status": "patched 5-signal; nextIndex=0",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "Zapfi ETH/ERC20 pools (patched)",
+      "chain": "Optimism",
+      "address": "0x12a9c918008686b5da394d127d57ec188729ba82; 0xb3be18d9264c0f51c1aed3f8823387f3f2eb15d1",
+      "liquidity_or_cap": "0",
+      "estimated_extractable": "$0",
+      "status": "patched 5-signal; nextIndex=0",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "Zapfi ETH/USDT pools (patched, missed by dossier)",
+      "chain": "Ethereum",
+      "address": "0x12A9C918008686b5dA394D127d57eC188729BA82; 0xB3bE18D9264C0F51c1aed3f8823387f3F2Eb15d1",
+      "liquidity_or_cap": "0 ETH / 0 USDT",
+      "estimated_extractable": "$0",
+      "status": "verified source has recipientPublic 5-signal; nextIndex=0; Ethereum deployer nonce 9",
+      "evidence": "evidence/live_state_probe.json; evidence/source_v1_vs_patched.txt"
+    },
+    {
+      "target": "RelayReceiver (same deployer)",
+      "chain": "Ethereum",
+      "address": "0xa5f565650890fba1824ee0f21ebbbf660a179934",
+      "liquidity_or_cap": "0 ETH",
+      "estimated_extractable": "$0",
+      "status": "forwards ETH to immutable SOLVER; makeCalls solver-only",
+      "evidence": "evidence/live_state_probe.json"
+    },
+    {
+      "target": "Other chains (BSC/Polygon/Avalanche/Gnosis)",
+      "chain": "multiple",
+      "address": "none",
+      "liquidity_or_cap": "0",
+      "estimated_extractable": "$0",
+      "status": "deployer nonce 0; no code at known addresses",
+      "evidence": "evidence/live_state_probe.json"
+    }
+  ],
+  "blockers": [
+    "All Zapfi pools are empty at fresh pins: Arbitrum v1 ETH 0x12A9 nextIndex=0/0 ETH; Arbitrum v1 USDT 0xB3bE isEmergencyMode=true, nextIndex=4, 0 USDT, historical nullifier 0x04f0...9b04 spent; Arbitrum v2, Base, Optimism, Ethereum pools nextIndex=0 with 0 balances. Live extractable now = $0.",
+    "Trigger is not permissionless: the exploit needs a victim's valid Groth16 withdrawal proof/calldata (note witness secret) broadcast to the public mempool/sequencer. A new deposit by the attacker only returns the attacker's own funds minus the 0.1% fee; no note witness exists to steal, and no flashloan/LP/collateral loop can supply it.",
+    "Historical replay proves code-level exploitability only (2/2 fork tests at Arbitrum block 370824330, attacker +4,995,000 USDT units, victim 0, pool -5,000,000), but that state is gone: historical victim tx 0xee80...504e at block 370824331, pool now emergency/empty and nullifier spent.",
+    "Dossier error: it claimed no code/deployer nonce 0 on Ethereum. Live Ethereum deployer nonce is 9 with patched 0x12A9.../0xB3bE... pools (verified source recipientPublic 5-signal, nextIndex=0, 0 balances) and RelayReceiver 0xa5f5...; no value and not vulnerable, but dossier recon was wrong.",
+    "Zero live TVL means max_profit_usd=0; a future victim would need withdrawal amount >= ~5.14 USDT/ETH to clear $5 net after ~$0.13 gas (99.9% payout), and any public victim calldata is a competitive front-run on Arbitrum's FCFS sequencer with no canonical private mempool (copycats can steal the same proof)."
+  ],
+  "risks": [
+    {
+      "risk": "Market/target availability: all pools empty; no live victim note or withdrawal event exists",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight checks pool balance>0 and unspent nullifier; do not broadcast against empty/emergency pools; monitor only"
+    },
+    {
+      "risk": "Smart contract: governance toggles withdrawals/emergency or upgrades/patches pools",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight reads isEmergencyMode, isWithdrawalsEnabled, code hash; abort on change"
+    },
+    {
+      "risk": "MEV/front-run: copycat sees victim proof in Arbitrum sequencer feed and races with own recipient",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Direct FCFS sequencer submission with priority fee or commercial protected RPC; atomic single tx; cap loss at gas"
+    },
+    {
+      "risk": "Execution: wrong chain, stale calldata, spent nullifier, insufficient gas/nonce failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Script checks chainId 42161, 516-byte calldata, unspent nullifier, balance>=amount; env-only key; dry-run default"
+    },
+    {
+      "risk": "Smart contract/token behavior: USDT blacklist/fee or ETH transfer failure to recipient contract",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use EOA recipient; preflight balance; standard USDT/ETH transfers"
+    },
+    {
+      "risk": "Bridge/funding: bridging ETH for gas or repatriating future USDT/ETH incurs L1/relay fees and delay",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Keep 0.001 ETH gas buffer on Arbitrum; use canonical/relay route only if profit>$5; fallback CEX"
+    },
+    {
+      "risk": "Regulatory/legal: privacy-pool theft, USDT sanctions/blacklist, jurisdiction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Legal review before executing; no live profit; avoid sanctioned addresses"
+    },
+    {
+      "risk": "Counterparty/admin: deployer governance 0x7299... can sweep/disable; operator relayer trust",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No privileged role used; pools empty; operator status UNVERIFIED and no funds at risk"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/FrontRunWithdraw.s.sol",
+    "broadcast/README.md",
+    "broadcast/calldata_fixture_patched.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/economics.json",
+    "evidence/historical_fork_test.log",
+    "evidence/historical_victim_tx.json",
+    "evidence/live_state_probe.json",
+    "evidence/negative_controls.json",
+    "evidence/preflight_abort.log",
+    "evidence/rpc_raw_key_calls.json",
+    "evidence/source_v1_vs_patched.txt",
+    "verdict.json"
+  ]
+}

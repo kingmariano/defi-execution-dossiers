@@ -1,0 +1,5 @@
+EX-271 negative controls (fork pin 35483527):
+1) non-operator direct fulfill(101) reverts NotAnOperator (PASS test_negative_control_non_operator_cannot_fulfill_and_refund_races).
+2) refundIfTimedOut(101) is permissionless and succeeds for any caller, status Pending->Refunded; this is the competing public path that can shrink escrow by 0.018 BOT per request.
+3) owner resolveChallenge(101,true) after operator withdraws 0.1 BOT during 1h unbonding slashes zero and requester refund is 0 (PASS test_challenge_escape_after_unbonding).
+4) Coordinator has no code at Aave/Balancer/Morpho/Euler/UniV2/UniV3 canonical addresses on chain 677 (0 bytes) — no external flash lender.

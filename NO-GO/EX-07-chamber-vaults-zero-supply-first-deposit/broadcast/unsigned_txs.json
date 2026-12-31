@@ -1,0 +1,32 @@
+{
+  "chain_id": 10,
+  "network": "Optimism mainnet",
+  "note": "Unsigned transaction templates. Replace <SENDER_ADDRESS> with the broadcaster EOA and for withdraw replace AMOUNT with vault.balanceOf(sender) at execution. No keys, no signatures.",
+  "transactions": [
+    {
+      "step": "approve_usdc",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+      "value": "0",
+      "data": "0x095ea7b3000000000000000000000000a5d8b370578f9e9eeb9cf7b7fad6cd5ab7d99a640000000000000000000000000000000000000000000000000000000000000001",
+      "decoded": "USDC.approve(VAULT, 1)"
+    },
+    {
+      "step": "deposit",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0xA5d8b370578f9E9EEb9Cf7B7fad6cd5Ab7D99a64",
+      "value": "0",
+      "data": "0x47e7ef240000000000000000000000000b2c639c533813f4aa9d7837caf62653d097ff850000000000000000000000000000000000000000000000000000000000000001",
+      "decoded": "vault.deposit(USDC, 1)"
+    },
+    {
+      "step": "withdraw_after_86400s",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0xA5d8b370578f9E9EEb9Cf7B7fad6cd5Ab7D99a64",
+      "value": "0",
+      "data": "0x2e1a7d4d000000000000000000000000000000000000000000000000000000e8c66a54f0",
+      "decoded": "vault.withdraw(999761270000) [template amount from live pin 161150088; replace with vault.balanceOf(sender)]",
+      "warning": "AMOUNT MUST BE REPLACED WITH ACTUAL balanceOf(sender); do not use if deposit minted a different share amount"
+    }
+  ]
+}

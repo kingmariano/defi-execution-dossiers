@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-314",
+  "protocol": "Megamine",
+  "chain": "MegaETH",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.27,
+  "max_profit_usd": 0.27,
+  "min_capital_usd": 0.5233,
+  "loops": 12,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No counterparty deposits: round 19346 has been ended/empty/unsettled for 10.73 days (since 2026-12-19T11:00:13Z); totalDeployed=0, settled=false; full 16-range eth_getLogs scan 35651575..35808466 returned 0 events and 0 errors. The conditional-revert bug yields $0 without a third-party deposit; for >=$5 net a victim deposit of >=0.003715 ETH is required (0.05 ETH net $67.34 hypothetical, not present).",
+    "Live permissionless self-mining stream is hard-capped by sole MINE/WETH Uniswap V3 1% pool (only 0.000231040879257534 WETH = $0.3564; no other pool across factory fee tiers 100/500/3000/10000; DexScreener no pairs). Optimal 12 rounds (10.8 MINE -> 0.000211333802428613 WETH = $0.3260 gross) nets $0.27 after stake $0.00139, gas $0.01335, Across roundtrip $0.01976 and L1 gas $0.01805; curve declines after 12 rounds and can never reach $5 at current liquidity.",
+    "Flashloan is unnecessary and no verified lender exists: required stake is 0.0000025 ETH ($0.00386) plus ~0.0000087 ETH gas; Aave canonical Provider/Pool and Morpho Blue have no code on MegaETH; canonical Balancer Vault address holds unrelated recovery-contract code (codehash 0x0631eb...); Across minDeposit $0.5002 dominates."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

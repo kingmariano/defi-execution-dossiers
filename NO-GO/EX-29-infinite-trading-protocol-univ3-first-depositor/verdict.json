@@ -1,0 +1,185 @@
+{
+  "ex_id": "EX-29",
+  "protocol": "Infinite Trading Protocol (UniV3AutoCompounder)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73543256,
+  "state_checked_at": "2026-12-22T01:05:00Z",
+  "min_capital_usd": 0.31,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> wrap WETH on Ethereum -> Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> unwrap WETH to Base ETH (gas token). Live Across quotes 2026-12-22: 0.01 WETH fee 0.0000038595 WETH (~$0.00572), 2s; 0.001 WETH fee ~$0.00306, 2s; min practical 0.0005 WETH (~$0.74 retained, fee ~$0.00292); 0.0001 WETH too low. Fallback canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (~1-2min, L1 gas only). ITP acquisition: Base DEX dust; buy on Optimism Velodrome (ITP/OP 0x79F1af622FE2C636a2d946F03A62D1DfC8cA6de4, ITP/VELO 0xC04754F8027aBBFe9EeA492C9cC78b66946a07D1, ITP/USDC 0xB84C932059A49e82C2c1bb96E29D59Ec921998Be, aggregate TVL ~$9k) then Hyperlane router 0xb231e9c3bc267db389e3bf5d6ab26ca078c6123b transferRemote(8453,...)->Base HypERC20 ITP 0xBA8CD87120aCA631F59231f9fD6c5469BbEE3440 (quoteGasPayment(10)=7,823,745,067,994 wei ~$0.0116, minutes); cbEGGS via buy{value} on Base (start=true, lastPrice 0.001090105 ETH=$1.6156). Min all-in capital $0.31 (donation $0.2574 recoverable + gas $0.0087 + acquisition/bridge ~$0.045).",
+  "bridge_route_chain_to_eth": "Stolen ITP/counter-asset on Base (ITP/cbEGGS etc) -> bridge ITP Base->Optimism via Hyperlane Base ITP transferRemote(10,...) (~$0.0116 gas payment, minutes) or sell counter-asset cbEGGS via cbEGGS.sell; sell ITP on Optimism Velodrome (thin: ITP/USDC $14.57, ITP/OP $772, ITP/VELO $5,610 TVL) for USDC/WETH -> Across Base SpokePool -> Ethereum SpokePool: live quotes USDC 1 USDC fee 0.013439 USDC (1.34%, 7s), 100 USDC fee 0.033239 USDC (0.033%, 7s); 0.1 USDC too low for Across; WETH 0.001 fee 0.0000104644 WETH (~$0.0155, 6s), 0.01 WETH fee ~$0.0256. Fallback canonical L2StandardBridge 0x4200000000000000000000000000000000000010 withdrawal (7-day challenge + L1 gas) or CEX. For 10 ITP victim (~$0.0515) bridge/exit costs exceed gross; only large conditional victims (>~$5, >1000 ITP) could exit economically, limited by thin ITP liquidity.",
+  "private_mempool": "Base has no public P2P mempool and no Flashbots Protect (mainnet only); nodes forward txs to the single sequencer. Submit directly to a trusted Base sequencer/private RPC via env RPC_URL (own node/dedicated endpoint; cast send --rpc-url $RPC_URL / forge script --rpc-url $RPC_URL --broadcast). Sequencer sees plaintext and orders txs; no public mempool to front-run but trusted RPC/sequencer sees orderflow. Copycat can see arm+donation and beat first-depositor or harvest; arm only with private RPC/close to a known victim and harvest promptly; live NO-GO so no broadcast.",
+  "siblings": [
+    {
+      "target": "UniV3AutoCompounder ITP/USDC",
+      "chain": "Base",
+      "address": "0xf0e3305e81744e4dfa2d01c0a145814357a89018",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "same impl 0x1c0D; totalShares=0,totalLiquidity=0,pendingFees=0; unseeded; victim gate; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "UniV3AutoCompounder ITP/cbXRP",
+      "chain": "Base",
+      "address": "0x2fe57c7a0978d5bA39461572b87db41131b43646",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "same impl 0x1c0D; totalShares=0,totalLiquidity=0,pendingFees=0; unseeded; victim gate; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "UniV3AutoCompounder ITP/cbEGGS",
+      "chain": "Base",
+      "address": "0xa1bCA9F6d9618348e7C33284082e2959a3449aA8",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "same impl; totalShares=0,totalLiquidity=0; pendingFees ~$0.135 locked (keeper/owner/collect revert); fork-positive with simulated victim only; NO-GO",
+      "evidence": "evidence/decoded_state.json; evidence/fork_simulation.log"
+    },
+    {
+      "target": "UniV3AutoCompounder ITP/AERO",
+      "chain": "Base",
+      "address": "0xd75d5d3ef0880ff25fd66d4fdf5b461ffb97674d",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "same impl; totalShares=0,totalLiquidity=0; pendingFees ~$0.279 locked; unseeded; victim gate; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "UniV3AutoCompounder WETH/cbEGGS (seeded)",
+      "chain": "Base",
+      "address": "0xD248B1e882c4444674D83eF912713113B719f7Ce",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "seeded totalShares=3.745e18/totalLiquidity=3.834e18; first deposit done; not first-depositor path; shares internal non-transferable; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "Legacy UniV3AutoCompounder implementations 0x20e202/0x578621",
+      "chain": "Base",
+      "address": "0x20e202c3074998b82e27161db58b255011b601cc,0x578621734b779162A954256cb2903632B8144D5E",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "not referenced by any of 5 live proxies; no value custody",
+      "evidence": "evidence/decoded_state.json; dossier addresses/infinite-trading-protocol.json"
+    },
+    {
+      "target": "Same-class different protocols: EX-12 ICHI, EX-52 Bunni v1, EX-07 Chamber, EX-74 Firebird, EX-39 Fractional Art",
+      "chain": "multi",
+      "address": "distinct contracts",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate/overlap; different protocols/addresses; class siblings only",
+      "evidence": "grep overlap check in REPORT.md section 6"
+    }
+  ],
+  "blockers": [
+    "No victim depositor exists: all four unseeded UniV3AutoCompounder proxies have totalShares()==0, totalLiquidity()==0 at pinned block 73543256 (rechecked block 73554669), no Deposited logs in recent ~320k blocks; expected net now $0 and max extractable now $0.",
+    "The trigger is a future third-party deposit into an unseeded vault; attacker cannot manufacture a victim signature/token deposit permissionlessly (not triggerable_conditional).",
+    "Pending fees on unseeded vaults (~$0.41 aggregate) are uncollectable unprivileged: compound() reverts Not authorized (onlyKeeper), rescueTokens() reverts Not owner, unauthorized NFPM.collect() reverts, withdraw leaves tokensOwed unchanged (fork-proven).",
+    "Even conditional on a 10 ITP victim deposit, gross is only $0.05148 and net after attacker gas is ~$0.0427 (<$5 economic threshold); needs victim loss >~$5 (>~1000 ITP + counter-asset) to clear floor.",
+    "Base ITP DEX pools have zero/dust liquidity (Aerodrome/UniV3 balances ~0; Uniswap ITP/USDC liq=0); ITP must come via thin Optimism Velodrome (~$9k aggregate TVL) + Hyperlane (quoteGasPayment 7.823745e12 wei), and exit liquidity is thin; large conditional extraction cannot be repatriated at quoted value.",
+    "Implementation is still vulnerable (bytecode exact match to 393e6a6d after immutable patch; no MINIMUM_LIQUIDITY) but owner Safe 0xb5dB... can upgrade/seed/retire at any time; do not arm on live NO-GO state.",
+    "Not loopable: each successful victim cycle resets totalShares to 0 and requires a new victim; no protocol yield loop; loops=0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgrade/pause by owner Safe, hidden guard, compound/rescue/collect restrictions, position revert",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight verifies impl slot 0x1c0D and totalShares==0; fork-proven path at pin; abort on mismatch; monitor owner/impl before arm/harvest"
+    },
+    {
+      "risk": "Token behavior: ITP is upgradeable HypERC20 proxy; cbEGGS owner/fees/sell tax; cbXRP/AERO quirks",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use tiny donation, fork-tested actual tokens, verify balances/decimals, revoke approvals after exit"
+    },
+    {
+      "risk": "Market: thin ITP liquidity/price impact, cbEGGS sell tax, pool price drift, exit slippage",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Donation ~$0.26 dust; use ITP/OP deeper pool; keep value on Base or exit tiny size; accept dust economics"
+    },
+    {
+      "risk": "Execution: Base gas/L1 data fee spike, RPC failure, nonce ordering, failed arm/harvest, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-measured gas 981,456; preflight balances/allowances; simulate; fresh EOA; abort if gas > $5; never store key"
+    },
+    {
+      "risk": "MEV/front-running: copycat first depositor/donation, sequencer ordering, victim sandwich, public RPC orderflow",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Base no public mempool; trusted private sequencer RPC; arm close to victim only; private submission; tiny live economics"
+    },
+    {
+      "risk": "Bridge/repatriation: Across min 0.0005 WETH / 1 USDC, canonical 7-day wait, Hyperlane relayer, thin ITP exit, bridge failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Test small; keep proceeds on Base; use canonical/CEX fallback; only bridge > costs; live quotes in evidence"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/securities, exploiting third-party victim liability, jurisdiction",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "NO-GO read-only; no sanctioned addresses; obtain legal review before exploiting any victim; comply with user jurisdiction"
+    },
+    {
+      "risk": "Counterparty: owner Safe/DAO upgradeability, ITP Hyperlane owner/ISM, ITP token admin, cbEGGS owner",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify owner/impl at preflight; minimize donation exposure; abort/withdraw if impl changes; revoke approvals"
+    },
+    {
+      "risk": "Operational: no victim ever appears, capital locked, $5 threshold, opportunity cost",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Hard abort deadline withdraw donation; do not pre-arm live NO-GO; no broadcast; worst loss gas + recoverable donation"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/foundry.toml",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/test/FirstDepositor.t.sol",
+    "broadcast/unsigned_tx.json",
+    "broadcast/calldata/approve_templates.txt",
+    "broadcast/calldata/donate_increase_liquidity.txt",
+    "broadcast/calldata/seed_deposit.txt",
+    "broadcast/calldata/withdraw_1.txt",
+    "evidence/broadcast_fork_test.log",
+    "evidence/broadcast_preflight_run.log",
+    "evidence/calculations.json",
+    "evidence/code_evidence.json",
+    "evidence/decoded_state.json",
+    "evidence/deposited_logs_recent_300k.json",
+    "evidence/fix_commit_ce5c2126.diff",
+    "evidence/fork_simulation.log",
+    "evidence/latest_recheck.json",
+    "evidence/market_bridge.json",
+    "evidence/mempool_notes.md",
+    "evidence/pinned_block.json",
+    "evidence/rpc_raw.json",
+    "evidence/source_UniV3AutoCompounder_393e6a6d.sol",
+    "evidence/unverified.md"
+  ]
+}

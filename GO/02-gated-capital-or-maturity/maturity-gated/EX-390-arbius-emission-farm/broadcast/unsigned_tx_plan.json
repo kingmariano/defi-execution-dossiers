@@ -1,0 +1,79 @@
+{
+  "chain_id": 42161,
+  "network": "Arbitrum One",
+  "note": "Unsigned intent/calldata templates only; no keys, no signatures. Sign locally from env PRIVATE_KEY with forge script.",
+  "pinned_block": 537958746,
+  "pinned_block_hash": "0x4aaa039bf5f51654bdcdf477fea3155cbb7a3a8e0a1335a0ae75fb4d44b09d68",
+  "primary_plan": {
+    "tasks": 1700,
+    "chunk_size": 50,
+    "chunks": 34,
+    "deposit_aius_wei": "800000000000000000000",
+    "task_fee_aius_wei_per_task": "3500000000000000",
+    "total_task_fees_aius_wei": "5950000000000000000"
+  },
+  "steps": [
+    {
+      "phase": "deploy",
+      "to": "CREATE",
+      "contract": "ArbiusFarmer",
+      "value_wei": "0",
+      "purpose": "deploy batching helper; owner = broadcaster"
+    },
+    {
+      "phase": "stake",
+      "to": "0x9b51Ef044d3486A1fB0A2D55A6e0CeeAdd323E66",
+      "function": "approve(AIUS,engine,max) then validatorDeposit(FARMER,800e18)",
+      "value_wei": "0",
+      "note": "AIUS 0x4a24B101728e07A52053c13FB4dB2BcF490CAbc3"
+    },
+    {
+      "phase": "stake",
+      "to": "FARMER",
+      "function": "approveEngine(); transfer 5.95 AIUS task fees to FARMER",
+      "value_wei": "0"
+    },
+    {
+      "phase": "submit",
+      "to": "FARMER",
+      "function": "submitChunk(50) x34",
+      "note": "each chunk emits 50 tasks + 50 signalCommitment; wait >=1 ArbSys block before solve"
+    },
+    {
+      "phase": "solve",
+      "to": "FARMER",
+      "function": "solveChunk(i) x34",
+      "note": "bulkSubmitSolution per chunk; solutionRateLimit=1s/solution so spacing >50s between 50-task chunks (~30 min total); use submit.sh --phase solve-all"
+    },
+    {
+      "phase": "claim",
+      "to": "FARMER",
+      "function": "claimChunk(i) x34",
+      "note": "only after minClaimSolutionTime=3600s from each solution blocktime"
+    },
+    {
+      "phase": "withdraw-init",
+      "to": "FARMER",
+      "function": "initiateWithdraw(min(totalHeld,staked))",
+      "note": "unlockTime = now + 259200s (3 days)"
+    },
+    {
+      "phase": "withdraw",
+      "to": "FARMER",
+      "function": "withdraw(count)",
+      "note": "after unlockTime; sends AIUS to owner EOA"
+    },
+    {
+      "phase": "sell",
+      "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "function": "exactInputSingle(AIUS->WETH,fee=10000,recipient=owner) then WETH.withdraw(all)",
+      "note": "set MIN_WETH_OUT; pool 0xD177F2e74813C86300CBEB76aaB4bb4E97E113C4"
+    },
+    {
+      "phase": "bridge",
+      "to": "Across/Relay",
+      "function": "bridge WETH/ETH Arbitrum->Ethereum",
+      "note": "Across WETH 0x82aF... to WETH 0xC02a... or Relay native; see README"
+    }
+  ]
+}

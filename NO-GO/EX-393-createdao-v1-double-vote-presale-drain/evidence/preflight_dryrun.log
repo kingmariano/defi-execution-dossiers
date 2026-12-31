@@ -1,0 +1,43 @@
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 209.42ms
+Compiler run successful!
+Traces:
+  [3675136] → new CreateDAOExploitScript@0x9f7cF1d1F558E57ef88a59ac3D47214eF25B6A06
+    └─ ← [Return] 18355 bytes of code
+
+  [53644] CreateDAOExploitScript::run()
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envString("RECIPIENT")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::parseAddress("0x000000000000000000000000000000000000dEaD") [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000000000000000dEaD
+    ├─ [0] VM::envOr("BORROW_WEI", 1270221594142851660 [1.27e18])
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("ALLOW_SUB_THRESHOLD", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [18454] 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70::latestRoundData() [staticcall]
+    │   ├─ [10221] 0x05c84a58FE042275b37db038bAAcD15F410c7bB0::latestRoundData() [staticcall]
+    │   │   └─ ← [Return] 27868 [2.786e4], 156984230000 [1.569e11], 1798609646 [1.798e9], 1798609659 [1.798e9], 27868 [2.786e4]
+    │   └─ ← [Return] 55340232221128682716 [5.534e19], 156984230000 [1.569e11], 1798609646 [1.798e9], 1798609659 [1.798e9], 55340232221128682716 [5.534e19]
+    ├─ [5637] 0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70::decimals() [staticcall]
+    │   ├─ [295] 0x05c84a58FE042275b37db038bAAcD15F410c7bB0::decimals() [staticcall]
+    │   │   └─ ← [Return] 8
+    │   └─ ← [Return] 8
+    ├─ emit log_named_uint(key: "presale_eth_wei", val: 450000000000000 [4.5e14])
+    ├─ emit log_named_uint(key: "eth_usd", val: 1569)
+    ├─ emit log_named_uint(key: "gross_usd_cents", val: 70)
+    ├─ emit log_named_uint(key: "borrow_wei", val: 1270221594142851660 [1.27e18])
+    ├─ emit log_named_uint(key: "min_buy_wei", val: 1270221594142851660 [1.27e18])
+    └─ ← [Revert] ABORT: gross profit below $5 threshold (NO-GO at live state); set ALLOW_SUB_THRESHOLD=1 only for technical audit simulation
+
+
+
+== Logs ==
+  presale_eth_wei: 450000000000000
+  eth_usd: 1569
+  gross_usd_cents: 70
+  borrow_wei: 1270221594142851660
+  min_buy_wei: 1270221594142851660
+Error: script failed: ABORT: gross profit below $5 threshold (NO-GO at live state); set ALLOW_SUB_THRESHOLD=1 only for technical audit simulation
+exit=1

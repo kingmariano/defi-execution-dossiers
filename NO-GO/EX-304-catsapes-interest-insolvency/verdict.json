@@ -1,0 +1,127 @@
+{
+ "ex_id": "EX-304",
+ "protocol": "CatsApes",
+ "chain": "Kava (chain id 2222)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 24178219,
+ "state_checked_at": "2026-12-30T02:26:40Z",
+ "min_capital_usd": 0.01,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Equilibre USDC/axlUSDC pair 0x7a08708E06A118F2B22C9000A990155bdEdC31d1 flash swap (0.3% fee; 16,422.81 MultiUSDC live at pin; full exploit fork-proven at block 24178219)",
+ "flashloan_fee_usd": 0.82,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 1.41,
+ "max_profit_usd": 2.23,
+ "maturity_days": 31,
+ "maturity_date": "2027-01-30T02:26:40Z (seed at pinned ts 1798597600 + harvestInterval 2678400s; shift +31d if seeded later)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Kava via Axelar Satellite/Squid (ETH USDC -> axlUSDC on Kava) or Stargate inbound (Kava destination supported); acquire KAVA for gas and tiny MultiUSDC seed on Kava DEX; exact Kava bridge quote UNVERIFIED (LiFi has no Kava chain 2222; keyless Squid/Relay quote endpoints unavailable); fallback CEX/IBC. Fixed fee expected ~$0.5-2.",
+ "bridge_route_chain_to_eth": "Swap MultiUSDC -> WKAVA/LION/LINE on Kava Equilibre/SurfSwap pools -> genuine USDt/WKAVA -> Axelar Satellite/Squid (axlUSDC) or Stargate/IBC/CEX back to ETH; fallback swap to axlUSDC then Axelar redeem; fixed bridge fee will consume most of the <= $2.23 gross; exact live quote UNVERIFIED.",
+ "private_mempool": "Kava EVM has no canonical Flashbots/MEV-Blocker relay; submit stage 2/3 via PRIVATE_RPC_URL = private/direct-validator or self-hosted node (chain id 2222) with CONFIRM_BROADCAST=YES; harvest is atomic (flash borrow+deposit A+deposit 0+withdraw+repay one tx); copycat could seed 1 unit and race harvest, mitigated by private submission and dust-only value at risk.",
+ "siblings": [
+  "BROADCAST_PROOF: Equilibre USDC/axlUSDC pair 0x7a08708E06A118F2B22C9000A990155bdEdC31d1 holds 16,422.809270 MultiUSDC; fork flash swap at block 24178219 repaid A+43,863,218 units and left borrower 51,319,966 units with MasterChef 0.",
+  "EX-297 Verified Credits Kava 0x0a3b0C346cEE826aa0eBEf78c1eBcB9BE07aD2eb: distinct MasterChef contract, same unfunded-interest family; 948.670924 MultiUSDC nominal + 1.1 MultiUSDT nominal; depegged -> economically <$5; no exact duplicate.",
+  "EX-298 Weld Finance Kava 0xAbF3edbDf79dAfBBd9AaDBe2efEC078E557762D7: distinct 33-pool MasterChef, same family; 391.915353 MultiUSDC nominal + other pools; depegged -> economically <$5; no exact duplicate.",
+  "EX-326 Rising Undead Kava 0xc732471083342a842a728221878327c8DeE8aEDB: distinct MasterChef, same family; dossier already notes anyUSDT/anyUSDC DEX value ~$0.0635; no exact duplicate.",
+  "CatsApes Polygon token 0x38B501279F1b78f2aA8F2117Bf26f64252fe3F2f: fixed 10M supply, no DEX pairs; not affected."
+ ],
+ "blockers": [
+  "Decisive economic error: pool2 token 0xfA9343C3897324496A05fC75abeD6bAC29f8A40f is Multichain-bridged USDC (owner 0x639A647fbe20b6c8ac19E48E2de44ea792c62c5C, same owner/code as MultiDAI/MultiUSDT; Multichain ceased operations 2023) trading at ~$0.0185/unit, not $1.",
+  "Profit < $5 decisively: full drain 95.183183 MultiUSDC = $1.77 gross at max verified exit price $0.018594 (LINE pool); flash-path net upper bound after 0.3% flash fee + optimal MultiDAI/MultiUSDC arb = $1.4113 before bridge (concrete WKAVA route $1.33); even free-principal upper bound $2.2268 < $5; shortfall >= $2.77.",
+  "Kava Lend hard params set erc20/multichain/usdc borrow cap 0 and loan_to_value 0 (same for multiUSDT); no $1 collateral/borrow exit; Kava Swap pools omit USDC; all other pools tiny/illiquid.",
+  "31-day seed maturity: seed deposit sets nextHarvestUntil=t0+2,678,400; from pin ts 1798597600 maturity is 2027-01-30T02:26:40Z; harvest itself is atomic at maturity (no 2h capital lock); flash swap feasible and fork-proven.",
+  "Exact Kava ETH bridge quote UNVERIFIED (no keyless endpoint); bridge fixed fee only reduces the already <$2.23 gross; verdict does not depend on quote.",
+  "What would flip the verdict: MultiUSDC regaining a funded redemption/exit >= ~$0.06/unit (~$5.71 gross on 95.183 units) or new principal deposits raising balance with exit >$0.0525/unit after costs."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: MasterChef upgraded/owner changes code or pauses",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks runtime keccak 0xc965...a802 at pin/current and aborts on change; no proxy/upgrade path verified"
+  },
+  {
+   "risk": "Smart contract: another user harvest drains MultiUSDC balance before attacker",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Monitor MasterChef balance; harvest atomically at maturity; abort if balance below required"
+  },
+  {
+   "risk": "Market: MultiUSDC has no $1 exit; already depegged to ~$0.0185/unit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Valued at live DEX implied price and pooled exit math; NO-GO; do not count $1 face value"
+  },
+  {
+   "risk": "Market: Kava DEX slippage/fees reduce exit proceeds",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Upper bound computed ignoring slippage; concrete WKAVA split route $1.33; still below $2.23/$5"
+  },
+  {
+   "risk": "Execution: Kava RPC state pruning, gas, nonce, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Use archive RPC/own node; env-only PRIVATE_KEY; guarded run.sh dry-run; fork-tested; tiny gas cost"
+  },
+  {
+   "risk": "MEV/front-run: copycat seeds same 1-unit position or front-runs harvest tx",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Private/direct-validator RPC (no public Kava relay); atomic harvest tx; only seed/gas at risk"
+  },
+  {
+   "risk": "Bridge: Axelar/Squid/Stargate failure, delay, fixed fee exceeding small profit",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Multiple route/CEX fallback; gross <$2.23 before bridge; NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/KYC on bridge or CEX, token classification",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain path; user handles jurisdiction/tax; no KYC on-chain"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA changes pool params or Multichain token admin burns/mints",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Owner has no principal sweep; monitor owner/pool params; obtain seed immediately before maturity; token is defunct Multichain owner"
+  },
+  {
+   "risk": "Token behavior: Multichain anyToken transfer/fee/blacklist/redemption failure",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fork tests confirm transferFrom/transfer succeed today; no redemption exists; value heavily discounted; NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/CatsApesAttacker.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/broadcast_simulate.log",
+  "evidence/calculations.json",
+  "evidence/calculations.py",
+  "evidence/dexscreener_multiusdc.json",
+  "evidence/duplicate_check.txt",
+  "evidence/fork_exploit_fresh_pin.log",
+  "evidence/fork_flashswap_fresh_pin.log",
+  "evidence/kava_hard_params.json",
+  "evidence/kava_pools_state_pin_24178003.json",
+  "evidence/kava_state_pin_24178219.json",
+  "evidence/multichain_depeg_evidence.md",
+  "evidence/prices_coingecko.json",
+  "evidence/source_equivalence.log",
+  "evidence/source_note.txt",
+  "verdict.json"
+ ]
+}

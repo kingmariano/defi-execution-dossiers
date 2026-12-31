@@ -1,0 +1,26 @@
+{
+ "run_at_utc": "2026-12-31T00:42:00Z",
+ "note": "Executed in /tmp/ex435_broadcast (copy) so no out/cache artifacts remain in the deliverable. No key, no broadcast, no signing.",
+ "default_dry_run": {
+  "command": "./run.sh",
+  "exit_code": 0,
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "fuzz_runs": 1000,
+  "stolen_xfi_wei": "145502950933771649672",
+  "staking_residual_wei": "13431966",
+  "lp_recovered": "2357113441022",
+  "stdout_tail": "No files changed, compilation skipped\n\nRan 6 tests for test/PinnedStatePoc.t.sol:XAppRewardTheftFreshTest\n[PASS] testFuzz_receiptTransferRetroactiveReward(uint64) (runs: 1000, \u03bc: 399463, ~: 399455)\n[PASS] test_exploit_transferReceiptToFreshAddress() (gas: 477485)\nLogs:\n  stolen_xfi_wei: 145502950933771649672\n  staking_residual_wei: 13431966\n  lp_recovered: 2357113441022\n\n[PASS] test_negative_control_freshWithNoReceipt() (gas: 27074)\n[PASS] test_negative_control_patchedPaidSync() (gas: 272780)\nLogs:\n  patched_earned: 0\n\n[PASS] test_negative_control_transferFromNeedsAllowance() (gas: 235584)\nLogs:\n  transferFrom_blocked: 1\n\n[PASS] test_pinned_state_matches() (gas: 59541)\nSuite result: ok. 6 passed; 0 failed; 0 skipped; finished in 130.87ms (118.02ms CPU time)\n\nRan 1 test suite in 131.41ms (130.87ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)\n"
+ },
+ "guard_broadcast_without_env": {
+  "command": "./run.sh --broadcast",
+  "exit_code": 2,
+  "stdout": "REFUSING: RPC_URL is required for --broadcast; current public CrossFi RPC is dead (HTTP 525)"
+ },
+ "guard_simulate_rpc_without_env": {
+  "command": "./run.sh --simulate-rpc",
+  "exit_code": 2,
+  "stdout": "REFUSING: RPC_URL is required for --simulate-rpc; current public CrossFi RPC is dead (HTTP 525)"
+ },
+ "script_compile": "forge build succeeded in /tmp copy (script/XAppExploit.s.sol + test/PinnedStatePoc.t.sol, solc 0.8.24 via_ir=true; 2 files)"
+}

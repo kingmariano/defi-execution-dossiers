@@ -1,0 +1,96 @@
+{
+ "pinned_block": 32957423,
+ "live_liquidity": {
+  "pcl_totalSupply1": 222083473,
+  "pcl_pending_reward_wei": "1834202522751340136",
+  "pcl_totalRewards": "84974471866377369",
+  "hypervisor_getTotalAmounts": {
+   "token0": 236070,
+   "token1": 289596368,
+   "liquidity": "1931013108358"
+  },
+  "tvl_usd_approx": 290.0
+ },
+ "single_token_grid": {
+  "note": "USDC only deposit -> withdrawAll; 320e6 atomic reverts 'Too much requested in swapAmount'; profit max at 310 USDC = +8,633,127 atomic",
+  "rows": {
+   "100000": 1956471,
+   "500000": 1974777,
+   "1000000": 1997588,
+   "5000000": 2177186,
+   "10000000": 2394737,
+   "50000000": 3897755,
+   "100000000": 5328632,
+   "200000000": 7279344,
+   "300000000": 8532673,
+   "310000000": 8633127,
+   "320000000": "REVERT"
+  }
+ },
+ "pair_grid_symmetric_total": {
+  "rows": {
+   "50000000": 3052880,
+   "100000000": 3988285,
+   "200000000": 5492219,
+   "300000000": 6648384,
+   "400000000": 7564903,
+   "500000000": 8309290
+  }
+ },
+ "pair_grid_under_500_optimized": {
+  "note": "total 500e6 units split a0/a1; profit maximized near a0=11e6 USDC + a1=489e6 USDT (delta 10,534,496); strict budget package uses 12 USDC + 481 USDT (493 total) -> +10,482,550 units",
+  "rows": {
+   "a0_8e6_a1_492e6": 9522313,
+   "a0_9e6_a1_491e6": 9912269,
+   "a0_10e6_a1_490e6": 10254401,
+   "a0_11e6_a1_489e6": 10534496,
+   "a0_12e6_a1_488e6": 10528062,
+   "a0_13e6_a1_487e6": 10521611,
+   "a0_14e6_a1_486e6": 10515144,
+   "a0_14e6_a1_481e6": 10469392,
+   "a0_12e6_a1_481e6": 10482550,
+   "a0_12e6_a1_483e6": 10495639
+  }
+ },
+ "pair_grid_larger": {
+  "note": "a0 = P/45, a1 = P-a0; gross profit saturates toward 15.491853 USD as P -> infinity (tested symmetric 1e15 each -> +15,491,853 units)",
+  "rows": {
+   "P_500e6": 10533783,
+   "P_700e6": 11536560,
+   "P_1000e6": 12457204,
+   "P_1500e6": 13305408,
+   "P_2000e6": 13783035,
+   "P_3000e6": 14302612,
+   "P_5000e6": 14752327,
+   "P_10000e6": 15111710,
+   "asymptote_at_1e15_each": 15491853
+  }
+ },
+ "max_profit_model": {
+  "formula": "gross(P) ~= 15.40*P/(P+236); route cost ~= 0.0010*P + fixed (Across ~0.21 + L1/L2 gas + Relay 0.118 + Linea gas 0.68 at 0.1gwei)",
+  "optimal_unconstrained_P_usd": 1670,
+  "optimal_unconstrained_net_usd_low_gas_0.1gwei": 11.4,
+  "optimal_unconstrained_net_usd_0.5gwei": 8.1,
+  "budget_constrained_net_usd_low_gas_0.1gwei": 11.34,
+  "budget_constrained_net_usd_0.5gwei": 8.03,
+  "note": "Budget path with Aave flashloan yields net $11.39 at 0.1gwei / $8.08 at 0.5gwei; max flashloan size near $3k total pair notional is optimal. Values rounded; see calculations.json."
+ },
+ "flashloan_scaling": {
+  "provider": "Aave V3 Linea Pool 0xc47b8C00b0f69a36fa203Ffeac0334874574a8Ac",
+  "premium_bps": 5,
+  "aToken_liquidity_pin": {
+   "USDC": "298673824311",
+   "USDT": "85293312035"
+  },
+  "own_a0_a1": "12 USDC + 481 USDT",
+  "borrow_55_USDC_2455_USDT": {
+   "total_pair_size_usd": 3003,
+   "gross_before_flashloan_fee": 14303,
+   "flashloan_fee": 1.255,
+   "profit_after_flashloan_repay": 13.048598,
+   "delta_vs_no_flashloan": 2.566048,
+   "fork_evidence": "EX53Flash test_FlashLoan; broadcast/test EX53Fork test_FlashLoanProfit"
+  },
+  "note": "Aave flashloan is atomic and improves net by ~$2.57 over own-capital path; own capital stays $493 and fits $500. Larger borrows beyond ~$2.5-3k total have diminishing profit minus 0.05% fee."
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "ex_id": "EX-62",
+  "protocol": "Alt Fun (Bonding finalizeGraduation direct-mint pre-seed LP subsidy)",
+  "chain": "HyperEVM mainnet (chain ID 999)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 54538575,
+  "state_checked_at": "2026-12-22T01:35:10Z",
+  "min_capital_usd": 21.5,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.9,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay live quote 1->999 native ETH->native HYPE: 0.01 ETH ($14.791) -> 0.2279186925 HYPE ($14.681), fee relayer 0.0000344744 ETH + L1 gas 0.0000037122 ETH = $0.1110 (0.75%), ~2s, minOut 0.2233603187 HYPE, 1.99% slippage; deposit to 0x4cd00e387622c35bddb9b4c962c136462338bc31. Fallback: Ethereum/Arbitrum USDC -> Hyperliquid legacy Bridge2 on Arbitrum 0x2df1c51e09aecf9cacb7bc98cb1742757f163df7 (min 5 USDC, <1min, code verified 19,394 B) or Circle CCTP preferred -> HyperCore -> HyperEVM via CoreDepositWallet 0x6b9e773128f453f5c2c60935ee2de2cbc5390a24/system 0x2000...0000 USDC or 0x2222...2222 HYPE; CEX fallback. Gas token HYPE via Relay or swap USDC->HYPE HyperSwap pair 0x3212945c...8641.",
+  "bridge_route_chain_to_eth": "Relay live quote 999->1 native HYPE->native ETH: 0.01 HYPE -> 0.0004157817 ETH, fee $0.026667 (4.54%), ~4s, minOut 0.0003974874 ETH; 0.001 HYPE -> 0.0000264629 ETH, fee $0.0250 (39.24%). Fallback Hyperliquid withdrawal to Arbitrum USDC (min 5 USDC, 3-4 min validator signature) then Arbitrum->Ethereum Relay/CEX. Round-trip bridge fees ~$0.14 eat ~16% of $0.90 theoretical max profit.",
+  "private_mempool": "HyperEVM (Hyperliquid L1, chain 999): permissioned validator/sequencer set, no public mempool and no documented Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private endpoint. Submit directly to official RPC https://rpc.hyperliquid.xyz/evm (BROADCAST_RPC_URL) or own node. Keeper race: finalizeGraduation permissionless and keeper calls within ~60s; attacker must pre-seed pair before finalize; if keeper finalizes first attacker LP still exists and can burn. Copycat has no public pending-tx pool but RPC/sequencer sees tx; max gain <$1.5.",
+  "siblings": [
+    {
+      "target": "Alt Fun NOPONS top curve token",
+      "chain": "HyperEVM",
+      "address": "0x56bef6fe79ea2F83D2b833f89E02594b62c00000 (pair 0xb6bec808...4e71, LT 0xAe65...F313)",
+      "tvl_or_balance": "realLtRaised 445.4266 LT * exchangeRate 2.51369 = $1,119.66; 12.4066% filled; tokensForLP if grad 112.567M",
+      "estimated_extractable_usd": 0.11197,
+      "status": "curve, canGraduate=false, isGraduating=false; 0 current extraction; max $0.90 at $9k; forcing grad loses ~$2,300",
+      "evidence": "state_live_pin.json, nopons_calc.json, calculations.md, API"
+    },
+    {
+      "target": "All 7,707 Alt Fun curve tokens",
+      "chain": "HyperEVM",
+      "address": "Factory 0xd5E5Fef4cFeFb67bbA0aA1dc74B2Cd196B4786AC pairCount 7991",
+      "tvl_or_balance": "max curveRaisedUsd $1,116.596962 (API) vs $9,000 threshold; 0 Graduating",
+      "estimated_extractable_usd": 0,
+      "status": "no live trigger; latest graduation 2026-12-15T19:57Z; 0 events in 25,516 blocks",
+      "evidence": "altfun_api_stats.json, altfun_top_curve_tokens.json, bonding_recent_logs.json"
+    },
+    {
+      "target": "97 graduated Alt Fun tokens",
+      "chain": "HyperEVM",
+      "address": "e.g. HYPEZEC 0x2D6d14F3...0000",
+      "tvl_or_balance": "post-graduation pools already seeded/locked",
+      "estimated_extractable_usd": 0,
+      "status": "bug passed; only finalize window exploitable",
+      "evidence": "altfun_top_curve_tokens.json, source equivalence"
+    },
+    {
+      "target": "Same code other chains",
+      "chain": "n/a",
+      "address": "none found",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "single-chain HyperEVM deployment; no other chain in DefiLlama/address recon",
+      "evidence": "addresses/alt-fun.json, dossier"
+    },
+    {
+      "target": "Other EX dossiers overlap",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate for Alt Fun; EX-51 fan.fun HyperEVM is different protocol/contracts",
+      "evidence": "grep extractables/, reports"
+    }
+  ],
+  "blockers": [
+    "No live Graduating token: live API status=graduating returns [] (dataSource live); 0 TokenLaunched/TokenGraduating/TokenGraduated events over blocks 54,514,660..54,540,176; pendingGraduation count 0; latest graduation 2026-12-15T19:57Z (6.2 days ago).",
+    "Max curve value $1,119.66 (NOPONS on-chain at pin; API $1,116.60) at 12.4066% filled vs $9,000 threshold; previewLtUntilGraduation=3,134.32 LT needs ~$7,878.71 additional LT value; canGraduate=false for NOPONS/all curve tokens.",
+    "Maximum theoretical subsidy at a $9,000 graduation is 1bp*$9,000 = $0.90 (<$5), net ~$0.75-0.85 after 75bps sell/0.3% swap; harness rate-pumped $14,400 state gives $1.44, not dossier's $0.72 (dossier ignored setUp rate=2 USD/LT). Dossier mispriced by 2x.",
+    "Forcing graduation on NOPONS costs ~$7,939.88 USDC gross ($7,880.34 net with 75bps fee) and loses ~$2,308-2,350 after locked LP migration to win <=$0.90; not economically viable and not permissionless-profit.",
+    "Live revm/fork precompile limitation: BounceTech LT exchangeRate uses HyperEVM precompile (0x809/L1BlockNumber) not implemented by revm; full live fork finalizeGraduation UNVERIFIED; exact-source equivalence (Bonding 24,418 B/Zap 12,972 B/FeeVault 6,523 B/LPLock 3,904 B/Token 5,454 B/Router 5,573 B/Pair 1,921 B) + harness POC/controls used. Even granting exact behavior, NO-GO due <$5 and no trigger.",
+    "Acquisition minimums: Zap minUsdcAmount=$10, BounceTech minTransactionSize=$10; reserveToken value only ~$0.11-$0.90; min capital ~$20-21.5 (or ~$35 with 0.01ETH HYPE buffer) but no live target to buy for; 187/7,991 pairs not in API active list UNVERIFIED lifecycle (recent events 0)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: no Graduating token / canGraduate=false for all live curve tokens; trigger not present",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "run.sh preflight checks lifecycle/threshold/bps; dry-run aborts/NO-GO; monitor API/TokenGraduating logs"
+    },
+    {
+      "risk": "Smart contract: pair already has LP or rebalance path captures donation; owner Safe UUPS upgrade changes code",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "script requires pair.totalSupply()==0; codehash checks; exact-source fuzz negative control; band is 1bp"
+    },
+    {
+      "risk": "Market: token/LT price, LT appreciation/buyers needed to reach $9k; redemption liquidity/decay; 8x gap",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "on-chain previewLtUntilGraduation/reserve math; do not force graduation; wait/monitor"
+    },
+    {
+      "risk": "Execution: HyperEVM precompile unsupported by local revm; forge fork eth_call reverts; 3M block gas limit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "use node eth_call via official RPC; exact-source equivalence; dry-run catches revert; direct cast send alternative"
+    },
+    {
+      "risk": "MEV/keeper race/copycat: keeper finalizes within ~60s; another searcher pre-seeds pair",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "HyperEVM no public mempool; direct official RPC; preseed before finalize; burn LP if keeper finalizes first"
+    },
+    {
+      "risk": "Bridge: Relay small-amount fixed fee/min, Hyperliquid bridge 5 USDC min/3-4min, CEX KYC; HYPE gas acquisition",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "live Relay quotes saved; fallback Hyperliquid Bridge2/CCTP/CEX; min capital ~$21.5"
+    },
+    {
+      "risk": "Regulatory/legal: launchpad/perp token classification, permissionless LP seed, KYC if CEX route",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "read-only; on-chain permissionless; no broadcast; local keys only"
+    },
+    {
+      "risk": "Counterparty: BounceTech LT/GlobalStorage/HyperCore precompile/validator dependence, alt.fun keeper/Safe; LT mint pause",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "live role/hash/min checks; direct node; no reliance on alt.fun frontend; dry-run"
+    },
+    {
+      "risk": "Worst-case loss: ~$20.15-21.5 (10 USDC token buy + 10 USDC LT mint + gas ~$0.02 + bridge ~$0.14) or ~$35 with 0.01 ETH HYPE buffer (mostly recoverable); gas if forced-grad attempt ~$0.02; no key in dry-run",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "NO-GO double gate; default dry-run; no PRIVATE_KEY needed for dry-run; no broadcast"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX62AltFunPreseed.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/Bonding.sol",
+    "evidence/Factory.sol",
+    "evidence/Pair.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/altfun_api_stats.json",
+    "evidence/altfun_graduating_api.json",
+    "evidence/altfun_top_curve_tokens.json",
+    "evidence/block_headers.json",
+    "evidence/bonding_recent_logs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.md",
+    "evidence/code_hashes.json",
+    "evidence/equivalence_report.json",
+    "evidence/funding_exit_routes.md",
+    "evidence/live_fork_test.log",
+    "evidence/local_poc.log",
+    "evidence/nopons_calc.json",
+    "evidence/rpc_reads.json",
+    "evidence/source_equivalence.md",
+    "evidence/state_live_pin.json",
+    "evidence/test_AltFunAudit.t.sol",
+    "verdict.json"
+  ]
+}

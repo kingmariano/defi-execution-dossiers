@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-302",
+  "protocol": "AirNFTs",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142284175,
+  "state_checked_at": "2026-12-30T02:01:16Z",
+  "min_capital_usd": 0.09,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB (5 bps; WBNB aToken 0x9b00a09492a626678e5a3009982191586c444df9 liquidity 124,925.9597 WBNB at block 142289330) and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (0% fee; 0.000435 WBNB, 6.338 native BNB); lenders verified live, but no same-tx NFT buyer/exit exists to repay the loan, and capital is dust ($0.0456 cheapest / $14.16 id816 << $500) so flashloan is unnecessary and atomic buy-then-repay impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay (api.relay.link/quote): 0.001 ETH -> 0.003317494866986044 BNB, fee 0.000017099515 ETH relayer + 0.0000037989 ETH gas = ~$0.032, ~1s; 0.01 ETH -> 0.033573212471072209 BNB, fee ~$0.081, ~1s; native BNB is BSC gas token; fallback Stargate V2/CEX Binance BNB deposit",
+  "bridge_route_chain_to_eth": "Relay: 0.1 BNB -> 0.029395142203423419 ETH, relayer fee 0.000261138108 BNB (~$0.119) + gas 0.0000022965 BNB, ~4.5s; fallback CEX (Binance/OKX) or cross-chain swap; fixed fee makes dust repatriation uneconomic",
+  "private_mempool": "bloXroute Protect RPC https://bsc.rpc.blxrbdn.com (live eth_chainId 0x38) or bloXroute Cloud API bsc_private_tx at https://api.blxrbdn.com (Authorization from env, paid/dedicated); BSC has a public mempool so never submit publicly if a positive edge existed; copycat can only race the fixed-recipient stale buy (no positive edge here)",
+  "siblings": [
+    "AirNFTs V2 BSC 0x1EafA94080dc90DBf604F5f88284EAaa77A45216: 2,529 listings, 81 fillable cancelled, 0 observable bids/sales; $0 realizable",
+    "AirNFTs V2 Ethereum 0xfe0711df6c8d6a91eb7199eb7BB61213207A9E3D: same codehash 0xa52184...ab29, invCount 39; no bid/exit proof, expected $0",
+    "AirNFTs V2 Polygon 0xf57b25eA48e3050BF969dbBE35a78b1d2e33461b: same codehash, invCount 305; expected $0/no bid proof",
+    "AirNFTs V2 Polygon 0xd521bad4e21317bf6bf380e6ebff2baa59fc15e1: invCount 0; $0",
+    "AirNFTs legacy market v1 BSC 0xb0ea948281a9626bf3440e04d0d64c3481c8ffb1: invCount 0; $0",
+    "AirNFTs V2 Fantom 0xBCD287ca1C614Ecd8c5Ca95bFf3c13c392192df5: UNVERIFIED (public RPC unavailable)",
+    "No prior EX-01..EX-223 report or pocs/INDEX.csv other entry overlaps AirNFTs; other 9 collections on BSC market have 10 fillable cancelled entries with $0 observable exit"
+  ],
+  "blockers": [
+    "No observable exit/bid for the acquired NFT: AirNFTs active listings are asks, not bids; legacy collection 0xF5db... has 1,704 active asks with min ask 0.0001 BNB ($0.0456) and median 0.2 BNB; offers are seller-only and keyed to listing IDs so a new owner cannot accept them",
+    "External NFTScan page shows floor 0.001 BNB and 0 sales in 24h; raw eth_getLogs over last 5,000 blocks for the legacy NFT and marketplace returned 0 events; therefore realizable value is $0",
+    "Dossier economics wrong: id816 0.031 BNB ($14.14) stale price vs 0.0001 BNB min ask ($0.0456) is ~$14.10 loss; the '11.3 BNB active ask/$5,109 profit' is an unrealizable self-ask spread; even cheapest fillable id2264 at 0.0001 BNB has no buy/sell spread and optimistic 0.001 BNB floor sale nets only ~$0.38 (< $5) with no buyer",
+    "Flashloan does not create an exit: Aave V3 BSC 124,925.96 WBNB (5 bps) and Balancer 0.000435 WBNB (0%) verified, but no same-tx NFT buyer to repay; capital is dust ($0.046-$14.16 < $500) so flashloan unnecessary/impossible for atomic profit",
+    "Fresh fork at block 142284175 proves buy(63)/buy(816) still succeed (2/2 PASS), so the bug is real but economically worthless; no privileged fix needed to explain NO-GO"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (revert/upgrade/hidden guard)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehash/size unchanged; fresh fork PASS; preflight checks status, ownerOf, isApprovedForAll"
+    },
+    {
+      "risk": "Market (no bid/exit; active ask is not cash; floor collapse)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Realizable value set $0; on-chain floor ask 0.0001 BNB, 24h sales 0; do not execute for profit"
+    },
+    {
+      "risk": "Execution (gas/RPC/nonce/key handling)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default, preflight, atomic buy, env-only PRIVATE_KEY, low BSC gas ~$0.015"
+    },
+    {
+      "risk": "MEV/front-running (copycat races stale listing)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use bloXroute Protect https://bsc.rpc.blxrbdn.com or bsc_private_tx; no positive edge to steal"
+    },
+    {
+      "risk": "Bridge (fixed fee/delay/wrapped asset)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Relay live quote verified with CEX/Stargate fallback; no profit means nothing to bridge"
+    },
+    {
+      "risk": "Regulatory/legal (marketplace terms/sanctions)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Ordinary marketplace purchase; comply local law/ToS; no KYC contract gate"
+    },
+    {
+      "risk": "Counterparty/admin (owner pause/approval revocation)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Runtime immutable; preflight ownerOf/approval immediately before tx"
+    },
+    {
+      "risk": "Token behavior (seller transfers/revokes before tx)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic buy and preflight checks; if revoke, tx reverts with no state change"
+    },
+    {
+      "risk": "Accounting false positive (counting active ask as profit)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Corrected to $0 realizable; documented dossier error and live bid/ask distinction"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/AirNFTsCancelledListingDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/airnfts_live_listings.json",
+    "evidence/airnfts_siblings_onchain.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fork_airnfts_fresh.log",
+    "evidence/live_econ_and_lenders.json",
+    "evidence/live_state_header.json",
+    "evidence/market_exit_observations.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/recent_logs_check.json",
+    "verdict.json"
+  ]
+}

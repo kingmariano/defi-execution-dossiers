@@ -1,0 +1,169 @@
+{
+  "ex_id": "EX-425",
+  "protocol": "Manifesto",
+  "chain": "Canto",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": false,
+  "pinned_block": 21975909,
+  "state_checked_at": "2026-12-31T00:52:00Z",
+  "min_capital_usd": 0.67,
+  "flashloan_feasible": true,
+  "flashloan_provider": "UniswapV2-style NOTE/MNF pair 0xF65af1E61D7aC87d73E347D17E369Dc2118E9517 flash swap of 5 MNF (0.3% fee) for atomic JIT rebase subpath (fork-tested profit 2.495766 NOTE); WCANTO bond path impossible atomically due to 259,200s vesting",
+  "flashloan_fee_usd": 0.07193,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 18.36,
+  "maturity_days": 3,
+  "maturity_date": "N/A while Canto halted; would be T+3 days after any chain restart (vestingTerm 259,200s)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "UNAVAILABLE NOW: Canto halted at block 21975909 (2026-08-10T14:50:24Z), LayerZero Canto support ended 2026-07-31, no bridge settlement. Historical: Ethereum->app.canto.io LayerZero CANTO/cNOTE ~20min; Gravity Bridge WETH/USDC/USDT (bridge.blockscape.network); Celer cBridge Canto 0xD46F8E428A06789B5884df54E029e738277388D1 (WBTC/BNB/BUSD/IBEX). No live quote.",
+  "bridge_route_chain_to_eth": "UNAVAILABLE NOW: requires Canto block production. Historical: NOTE->USDC via NOTE/USDC pair 0x74f29Af6525839f18ff6f03280005664D869F547 ($1.00095/NOTE), then Gravity Bridge/cBridge USDC to Ethereum; fallback LayerZero CANTO/WCANTO ended 2026-07-31. No live quote; net repatriated value today $0.",
+  "private_mempool": "Cosmos-SDK EVM Canto uses a public CometBFT validator mempool; no Flashbots/MEV Blocker/private builder relay exists. Mitigation: single atomic calls, trusted/own RPC node, no leaked signed txs; moot while chain halted.",
+  "siblings": [
+    {
+      "target": "WCANTO bond active 0xb6FdEd38434BC74d281210F2D2E0BA8bDD833FDa",
+      "chain": "Canto",
+      "liquidity_or_cap": "NOTE/MNF pool 27.064185816156962593 NOTE",
+      "estimated_extractable": "18.34 NOTE optimized (~$18.36); 14.20 NOTE fork-tested one-pool",
+      "status": "vulnerable at frozen block, chain halted",
+      "evidence": "evidence/canto_snapshot.json; evidence/fork_tests.log"
+    },
+    {
+      "target": "JIT staking rebase 0xbE718E9431c4E25F4Af710F085a475074e24D7Cd",
+      "chain": "Canto",
+      "liquidity_or_cap": "NOTE/MNF pair 5.666863499 MNF flash liquidity",
+      "estimated_extractable": "2.495765703821262558 NOTE atomic, one-shot (epoch 14->17)",
+      "status": "vulnerable at frozen block, chain halted",
+      "evidence": "evidence/fork_tests.log"
+    },
+    {
+      "target": "WCANTO inactive bond 0x589deddBDb72a91b56d3472220d66BEB408A7E54",
+      "chain": "Canto",
+      "liquidity_or_cap": "available=false",
+      "estimated_extractable": "$0",
+      "status": "unavailable",
+      "evidence": "addresses/manifesto.json"
+    },
+    {
+      "target": "ETH active bond 0x5B3E8a07A9EFC34D27127E6923B0055Ebb8068fd",
+      "chain": "Canto",
+      "liquidity_or_cap": "$180/MNF vs $4.78 market",
+      "estimated_extractable": "$0 (loss-making)",
+      "status": "active but negative",
+      "evidence": "addresses/manifesto.json"
+    },
+    {
+      "target": "USDC active bond 0x46D6f96EA9C6c17eB31636838e191812AA451cA0",
+      "chain": "Canto",
+      "liquidity_or_cap": "dust payout",
+      "estimated_extractable": "$0",
+      "status": "effectively disabled",
+      "evidence": "addresses/manifesto.json"
+    },
+    {
+      "target": "NotePool 0x8Fc21c21B4b7F475Cc36D6A7b3320d376B04B83e",
+      "chain": "Canto",
+      "liquidity_or_cap": "5,722.17 MNF, 0 NOTE",
+      "estimated_extractable": "$0",
+      "status": "policy-only swapBack/moveFunds",
+      "evidence": "evidence/canto_snapshot.json"
+    },
+    {
+      "target": "MNF v1 0xD03833B8fc28f3FB9477f9Ed3b38bd4098358991",
+      "chain": "Canto",
+      "liquidity_or_cap": "NOTE/MNFv1 pair 259.48 NOTE",
+      "estimated_extractable": "$0",
+      "status": "no mint/conversion from MNF V2",
+      "evidence": "evidence/wcanto_pair_scan.json"
+    }
+  ],
+  "blockers": [
+    "Canto mainnet halted at block 21,975,909 hash 0x74c6a8fa31659533e1ca1e5e806583cc5ca67709cb15bf2dd8814787d71abf72 timestamp 1786373424 (2026-08-10T14:50:24Z); eth_getBlockByNumber(21975910) returns null and latest block unchanged 143 days later. No transaction can be included and the 3-day bond vesting cannot mature.",
+    "Cross-chain funding/repatriation unavailable: LayerZero offchain/DVN/Stargate support for Canto ended 2026-07-31; Gravity Bridge/cBridge require Canto consensus; no live quote or settlement; DefiLlama marks Canto deprecated with TVL $0.",
+    "Expected realizable net now is $0 because no path to broadcast/repatriate; if chain resumes, optimized max is 18.344427 NOTE (~$18.36) with 3-day vest and 0.67-2.91 USD capital, fork-proven 14.20 NOTE one-pool.",
+    "Dossier overstates the tested one-pool net (14.753 NOTE) by using a linear 0.517853 NOTE cost for 400 WCANTO; live AMM cost is 1.073251 NOTE (net 14.197634 NOTE)."
+  ],
+  "risks": [
+    {
+      "risk": "Chain liveness: Canto halted; no block production or bridge settlement",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not broadcast; run.sh aborts if latest block older than 1h; re-check explorer/DefiLlama before any action"
+    },
+    {
+      "risk": "Smart contract change/pause/fix of bond oracle or availability",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight asserts available=true, assetPrice=73599700, bondPrice=271740, pools unchanged; no proxy"
+    },
+    {
+      "risk": "Market: NOTE/MNF exit liquidity 27.06 NOTE and AMM price impact",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Size limited to pool depth; fork-tested quotes; max optimizer"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure and 3-day vest lock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork preflight, trusted RPC, small gas cost; two-stage script with abort guards"
+    },
+    {
+      "risk": "MEV/front-running/copycat on public CometBFT mempool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No private relay on Canto; direct trusted node and minimal tx count; permissionless deposit not exclusivity-dependent"
+    },
+    {
+      "risk": "Token behavior: WCANTO double transferFrom and 100% DAO fee mint",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-tested exact payout/supply deltas; balance checks before deposit"
+    },
+    {
+      "risk": "Bridge/repatriation failure and fixed fees",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No bridge used now; bridge_routes.md records deprecation; fallback CEX unverified"
+    },
+    {
+      "risk": "Regulatory/legal jurisdiction and sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody permissionless contract; legal review before any bridge/CEX"
+    },
+    {
+      "risk": "Counterparty/admin changes terms or policy",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Frozen block state verified; script checks terms-derived prices before calling"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ManifestoBond.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ManifestoPreflight.t.sol",
+    "broadcast/unsigned_tx_deposit.json",
+    "broadcast/unsigned_tx_redeem.json",
+    "evidence/bridge_routes.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/canto_block_raw.json",
+    "evidence/canto_snapshot.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/duplicate_overlap_check.md",
+    "evidence/economics_calc.json",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/fork_tests.log",
+    "evidence/negative_controls.txt",
+    "evidence/siblings.json",
+    "evidence/wcanto_pair_scan.json",
+    "verdict.json"
+  ]
+}

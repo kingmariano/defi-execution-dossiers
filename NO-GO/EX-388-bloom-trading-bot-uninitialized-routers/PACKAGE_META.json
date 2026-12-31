@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-388",
+  "protocol": "Bloom Trading Bot",
+  "chain": "Base/multi-chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.002,
+  "max_profit_usd": 0.002,
+  "min_capital_usd": 0.51,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Total live extractable gross across all 81 publicly-initializable owner-zero routers at fresh pins is 50,480,695,943,640 wei native (Base 26,583,888,325,246 wei=$0.04091393; BSC 23,896,807,618,394 wei=$0.01086135) + 488,149,739,395 wei WETH on Base ($0.00075129) = $0.05252657 at Chainlink ETH $1539.05/BNB $454.5105 — 95x below $5 even before costs; no loop/stream (once-only 81 routers, no accrual).",
+    "All-in net from ETH treasury is ~$0.00202: gas-optimal subset gross $0.05018448 minus gas $0.01174403 = $0.03844 pre-funded; Across ETH->Base fee $0.00441 + L1 send gas $0.01426 + Base->ETH fee $0.01455 + Base send gas $0.00119 = $0.03441 consumes 84% of Base gross; BSC cross-chain LiFi route ~$0.075 > BSC gross $0.01086; WETH router gas $0.00160 > value $0.00075; worst-case loss ~$0.03-$0.08 gas+bridge on failure.",
+    "Dossier errors: counted 71 initializable routers vs live 81 (missed 10 Arc new-style initialize routers, zero value); omitted bridge/funding costs and understated BSC gas ~4x; corrected all-in net ~$0.002 not $0.0495; fresh fork withdraw gas 42,058-42,494 vs dossier 36,502.",
+    "No time-accruing/loopable path: ownership yields only current dust + speculative future tip/fee capture if Bloom reuses historical routers (no current fees/deposits observed); waiting does not increase balances; cannot reach $5/$500.",
+    "Token dust beyond 11 major ERC20s scanned on funded chains is not exhaustively enumerated (MEDIUM confidence); no unknown token >$5 observed; any owner-zero router holding >$5 in any asset or live fee stream would flip verdict."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

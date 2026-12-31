@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-253",
+  "protocol": "Panoptic V1",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26739804,
+  "state_checked_at": "2026-12-30T01:20:59Z",
+  "min_capital_usd": 0.28,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 (acquisition-only WETH flashLoanSimple, 5 bps premium $0.00216, live aWETH WETH balance 405,861.73; fork-proven net +$0.0305); direct WAAC flash impossible: sole Uniswap V3 WAAC/WETH pool 0xebA6... flash12 WAAC reverts LOK in callback, WAAC balances Aave Pool/Balancer Vault/Morpho Blue/Uniswap WETH-USDC = 0",
+  "flashloan_fee_usd": 0.00216,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0305,
+  "max_profit_usd": 0.4155,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None \u2014 Ethereum mainnet (chain id 1) is the ETH treasury chain; gas token is native ETH; no bridge required. Optional 12 WAAC acquisition on Uniswap V3 WAAC/WETH 1% pool 0xebA623e4F5c7735427a9EF491ecEE082DD4bF6CE costs 0.0027270369 WETH (~$4.20) at pin; Aave flash route needs only gas ~$0.27.",
+  "bridge_route_chain_to_eth": "Same chain \u2014 no bridge. Sell 14 WAAC -> WETH via Uniswap V3 SwapRouter 0xE592427A0AEce92De3Edee1F18E0157C05861564 exactInputSingle fee 10000 (live quote 0.0029244506 WETH ~$4.50; fork swap 0.0029247352 WETH), then WETH unwraps 1:1 to ETH. Fee 1% pool + 0-decimal WAAC rounding; gas 3.48-3.92M at 50.7 gwei ~$0.272-0.306; no L1 data fee.",
+  "private_mempool": "Ethereum mainnet Flashbots Protect REDACTED (default in run.sh/submit.sh), fallback MEV Blocker https://rpc.mevblocker.io/fullprivacy or bloXroute Protect https://eth-protect.rpc.blxrbdn.com; submit via ./submit.sh or forge script src/PanopticWAACExploit.s.sol:PanopticWAACExploit --rpc-url \"$PRIVATE_RPC_URL\" --broadcast -vvvv. Do not use public mempool: searcher can copy spoofed withdrawal list for the 2 WAAC prize; Aave flash route is atomic and private-submittable.",
+  "siblings": [
+    "Ethereum Panoptic V1 WAAC pool 0x0000000000007ee9f95090e9Dc21E3D61B6997b2: tracked CT0 2 WAAC ($0.6989), CT1 2 wei WETH, actual pool 4 WAAC; live exploit +2 WAAC but net max ~$0.4155 < $5",
+    "Ethereum Panoptic V1 main USDC/WETH pool 0x000000000000305b8621e2475aee38ab5721d525: tracked s_poolAssets 0/0, untracked surplus ~$3.5k; negative control spoof withdraw reverts panic 0x11; unreachable",
+    "Ethereum other 165 V1 pools: sum tracked s_poolAssets outside WAAC ~$0.1207 (WETH $0.0626, USDC $0.0306, BITCOIN $0.0266, ALEPH $0.0010, dust); total across all 167 Ethereum pools $0.8196; no new Ethereum PoolDeployed logs since dossier pin",
+    "Base Panoptic V1 20 pools at block 77031102: total tracked ~$0.0031 (two pools 0.000001 WETH each, rest dust); Unichain 10 V1 pools at block 67848242 all s_poolAssets <=1 raw ($0)",
+    "Panoptic V1.1 Unichain EX-254 sibling family (separate deployment, Pyth stale condition) and Panoptic V2 Ethereum EX-21 (different code, guardian lock safeMode=3) overlap checked; EX-253 is the only Panoptic V1 Ethereum dossier; no duplicate GO"
+  ],
+  "blockers": [
+    "Economics far below $5 floor: total tracked s_poolAssets across all 167 Ethereum V1 pools is $0.81963; WAAC pool 2 WAAC = $0.6989 gross at live $0.3494455/WAAC; buy-exploit-sell cycle gross +$0.3044 minus measured gas 3,917,958 ($0.3061) = -$0.0017 net; Aave acquisition-only WETH flash net +$0.0305; max pre-existing-holder net +$0.4155. All < $5.",
+    "Direct WAAC flash impossible: sole Uniswap V3 WAAC/WETH pool 0xebA623e4F5c7735427a9EF491ecEE082DD4bF6CE flash(12 WAAC, fee 1 WAAC) reverts LOK in callback because mintOptions re-enters the same Uniswap pool; live WAAC balances in Aave Pool, Balancer Vault, Morpho Blue, Uniswap WETH/USDC pool are all 0; dossier's +$0.106 Uniswap flash route is wrong.",
+    "Untracked surplus unreachable: main pool 0x305b has ~$3.5k untracked protected by checked s_poolAssets subtraction (fresh negative control panic 0x11), and WAAC pool has 2 untracked WAAC protected likewise; remaining 166 pools are dust and cost >$0.27 gas each for <$0.12 aggregate gross.",
+    "Base/Unichain V1 tracked assets are ~$0.003/$0; new PoolDeployed events after dossier pin not enumerated on Base/Unichain due public RPC archive/range limits (UNVERIFIED, immaterial to $5 floor).",
+    "Gas/basefee variance: at pinned basefee 50,746,152 wei Aave flash net is +$0.0305; basefee above ~0.054 gwei makes even that route negative. Path is live but not economically viable."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: XOR bug fixed/upgraded, pool s_poolAssets drained or state changed, withdraw reverts",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live codehash/impl/asset/poolAssets/pool balance preflight; abort if state != expected; fork test every run"
+    },
+    {
+      "risk": "Market: WAAC price drop, 0-decimal 1% fee rounding, slippage, ETH gas/basefee spike",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live quotes/spot and Chainlink ETH/USD; small size; private bundle; gross only $0.70; max net $0.4155"
+    },
+    {
+      "risk": "Execution: RPC/nonce failure, sequential tx partial state, wrong funding, swap failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Guarded script preflight; private RPC; rollback by closing/burning position or holding CT0 shares/WAAC; worst-case 12 WAAC (~$4.20) + gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat copies spoof list, sandwich sell, builder censorship",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Flashbots Protect/MEV Blocker/bloXroute; Aave flash route atomic; small prize; no public mempool"
+    },
+    {
+      "risk": "Bridge: no bridge on Ethereum mainnet; WETH wrap/unwrap/contract risk",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Same chain treasury; canonical WETH; unwrap 1:1; no bridge"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction/sanctions, exploiting live protocol, tax",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only research; no broadcast; consult counsel; NO-GO verdict"
+    },
+    {
+      "risk": "Counterparty/admin: Panoptic/Uniswap pool owner/liquidity changes or upgrade pause",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified immutable impl/clone codehash; monitor Uniswap pool WAAC/WETH depth; small size; preflight abort on change"
+    },
+    {
+      "risk": "Token behavior: WAAC 0 decimals fee rounding and unusual token semantics",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live decimals/quotes; 14 WAAC quoted; standalone 1 WAAC sell returns 0 (not used); no rebasing observed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/PanopticWAACExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/PanopticFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/FreshEconomics.t.sol",
+    "evidence/abi_CollateralTracker_impl.json",
+    "evidence/abi_PanopticFactory.json",
+    "evidence/abi_PanopticPool_impl.json",
+    "evidence/abi_WAAC.json",
+    "evidence/all_pools_getPoolData_fresh.json",
+    "evidence/balancer_flash_fee.txt",
+    "evidence/broadcast_dry_run.log",
+    "evidence/code_hashes_fresh.json",
+    "evidence/ct_fresh_state.txt",
+    "evidence/defillama_prices_fresh.json",
+    "evidence/fork_fresh_aave_flashloan.log",
+    "evidence/fork_fresh_cycle.log",
+    "evidence/fork_fresh_flashloan.log",
+    "evidence/fork_fresh_minimal.log",
+    "evidence/fresh_block.json",
+    "evidence/live_lenders_quotes_fresh.txt",
+    "evidence/negative_control_main_pool.log",
+    "evidence/panoptic_live_state_raw.json",
+    "evidence/pools_tracked_assets_fresh.json",
+    "evidence/quote_buy_12_WAAC.txt",
+    "evidence/siblings_base_unichain_fresh.json",
+    "evidence/spoof_v1_waac.json",
+    "evidence/top_pools_assets_fresh.json",
+    "evidence/tracked_assets_valuation.json",
+    "verdict.json"
+  ]
+}

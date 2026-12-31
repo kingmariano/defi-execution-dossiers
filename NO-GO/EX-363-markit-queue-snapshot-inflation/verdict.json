@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-363",
+  "protocol": "MarkIt",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77063942,
+  "state_checked_at": "2026-12-30T03:59:24Z",
+  "min_capital_usd": 219.6,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Impossible for atomic/acquisition/LP/PT/collateralized variants despite abundant live USDC liquidity at pin 77063942: Aave V3 Pool Base 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (premium 5 bps; aBasUSDC 0x4e65... holds 21,076,212.838459 USDC; 2,500 USDC fee 1.25), Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (52,260.864887 USDC, 0 fee), Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb (181,049,199.640971 USDC, 0 fee), Uniswap V3 USDC/WETH 500 0xd0b53D9277642d899DF5C87A3966A349A798F224 (1,048,244.611441 USDC, 0.05% = 1.25). Every atomic path fails because requestWithdrawal enforces minHoldingPeriod=345,600s after depositTimestamp and shares cannot cancel/exit same tx; acquisition-only cannot repay flashloan; vault shares are internal non-transferable mapping (no ERC20/receipt/PT token to flashloan); no lending market accepts shares/queued claim as collateral; single-chain Base with owner-only trigger. Non-atomic own capital needed.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 367.75,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base: Relay live quote Ethereum USDC->Base USDC 2,500 USDC -> 2,499.729255 USDC (impact $0.27/0.01%, ~1s); 220 USDC -> 219.957255 USDC (impact $0.043). Fallback Circle CCTP V2 Ethereum domain 0 -> Base domain 6 (native USDC) or official Base bridge (7-day challenge for withdrawal). Base gas 0.006 gwei (base fee 5,000,000 wei).",
+  "bridge_route_chain_to_eth": "Base -> ETH treasury: Relay live quote 2,500 USDC Base -> 1.616380 ETH on Ethereum (impact $6.813/0.27%, ~4s at ETH $1,541.75); cheaper for 2,500 USDC Base->Ethereum USDC: 2,499.582003 USDC (impact $0.418/0.02%, ~4s) then swap USDC->ETH on Ethereum; 220 USDC Base->ETH quote 219.764403 USDC (impact $0.235/0.11%). Fallback official Base bridge (7-day challenge). Max conditional net after round-trip bridge+gas ~$367.75, but trigger is owner-only and not available now.",
+  "private_mempool": "Base mainnet is an Optimism-stack L2 with centralized sequencer and first-come-first-served ordering; no canonical Flashbots Protect/MEV Blocker endpoint (those are Ethereum mainnet). Private option would be bloXroute Base private RPC or direct sequencer/own node; never public mempool for value-moving tx. Copycat analysis: deposit/requestWithdrawal are msg.sender-bound and shares non-transferable, so copycats cannot steal the attacker's queued claim; primary payout is FIFO behind req8; secondary placeBet path could be front-run only after owner resolve is visible. No broadcast under NO-GO.",
+  "siblings": [
+    "LpVault 0x86F5f2753dAB9a97CCAE9b6F4480eE07cad257d6 (9,802 B, keccak 0xde912105239f344354840896f56e44779d685ffa5456de1935d9b29a83cbd933): primary live bug, residual LP NAV 374.881583 USDC; owner-only trigger missing.",
+    "MarketFactory 0xB86d5c873daaD15817b424f6d55d7641DAbb00E9: 980 markets, only 1 active (stale 0x7eE717a18900f7785a81BA7b65Ab0B8e3850292F); 979 resolved/inactive; no other active market or queue residual.",
+    "Stale MarketEngine 0x7eE7...292F: 4,407,333,959 USDC, state=2 Open, resolveTime 1,790,528,700 (2026-09-27), liabilities 0; only owner=vault can resolve; secondary placeBet in CloseOnly after state advance, still owner-resolve dependent.",
+    "Deployment lineage: owner EOA 0x3161B79244ca5E128EbfaAE7F4a0B56D35900884 created only factory+vault; no cross-chain deployment; Base Sepolia testnet only/no value.",
+    "Duplicate/overlap check: pocs/INDEX.csv 416 rows only EX-363 for MarkIt; EX-01..EX-223 reports contain no MarkIt/LpVault target; no duplicate GO."
+  ],
+  "blockers": [
+    "Privileged owner trigger required: LpVault.resolveAndCollect (onlyOwner) and MarketEngine.resolve (onlyOwner; owner=vault) must be called by vault owner EOA 0x3161B79244ca5E128EbfaAE7F4a0B56D35900884. At fresh pin 77063942 market 0x7eE7... is still state=2 Open, collect() reverts (not Withdrawable), processQueue is blocked at queueHead=8 by req8 pendingMarkets containing 0x7eE7...; attacker resolve/processQueue negative controls revert/block in fork test. No permissionless manufacturing path.",
+    "Owner inactive: nonce 2790 identical at dossier pin 76444485 and fresh pin 77063942; market unresolved since resolveTime 1,790,528,700 (2026-09-27); owner could also call emergencyRemoveMarket writing NAV down to ~2.56 USDC float, or never act; capital deposited would be locked 4 days then indefinitely with no cancelWithdrawal.",
+    "Conditional economics: X=2,500 USDC deposit +5 sequential requests owe 2,965.911600 USDC; if owner triggers, attacker receives all remaining float 2,874.881583 (profit 374.881583 gross, ~$367.75 net of Relay bridge+gas); full residual requires X>=1,963.71 USDC (k=49) / 2,220.84 (k=5) > $500 budget; min capital for >$5 net ~$220 USDC (k=49) within budget, but still owner-gated.",
+    "What would flip verdict: vault owner EOA calling resolveAndCollect(0x7eE7..., YES|NO) (or a verifiable scheduled/committed owner action), or a new verified permissionless path to advance the market/withdraw; then re-run fresh-pin fork and reassess capital_gated/executable."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/trigger: resolveAndCollect and MarketEngine.resolve are onlyOwner; owner inactive/nonced flat",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot force; no permissionless resolve/collect/skip; monitor owner/state; do not deposit under NO-GO"
+    },
+    {
+      "risk": "Smart contract: owner emergencyRemoveMarket writes NAV to ~2.56 USDC and leaves depositors locked/underpaid",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight owner state/active market; do not deposit; if re-audited after owner action verify outcome and queue state first"
+    },
+    {
+      "risk": "Market: USDC canonical stable; minor price/depeg risk during 4d+ lock",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Canonical Base USDC 0x8335...; short expected lock 4d; bridge via Relay/CCTP"
+    },
+    {
+      "risk": "Market: Base/Ethereum bridge quotes and liquidity change",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live Relay quotes (~$0.27/$6.81 at 2500); fallback official Base bridge/CEX; size small"
+    },
+    {
+      "risk": "Execution: Base gas/RPC/revert/nonce/key handling",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default, preflight code/owner/state, env-only key; gas ~$0.01-$0.05"
+    },
+    {
+      "risk": "MEV/copycat/secondary placeBet front-run when owner resolves",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Primary requests msg.sender-bound FIFO; secondary only observable at owner tx; use private RPC if ever armed"
+    },
+    {
+      "risk": "Bridge/bridge-risk: Relay/CCTP/Base bridge failure or delay",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Relay fallback + official bridge (7-day) + CEX; no bridge under NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: ordinary USDC/Base trading; owner EOA centralized",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, no KYC needed on Base; lawful jurisdiction"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA 0x3161... can resolve at arbitrary time/outcome or never; no multisig/timelock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Only owner trigger unlocks queue; cannot compel; monitor only"
+    },
+    {
+      "risk": "Token behavior: USDC standard 6-dec no fee-on-transfer; vault shares non-transferable internal mapping",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified source/codehash; exact approve; no share token market"
+    },
+    {
+      "risk": "Worst-case loss: depositing X (~$220 to $2,220) into 4-day lock with no cancellation; if owner never resolves or emergency removes market, lose most/all X plus gas/bridge; NO-GO avoids $0 exposure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not deposit; if re-audited only use capital justified by confirmed trigger; keep bridge to Base minimal"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/MarkItQueueDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/MarkItForkFresh.t.sol",
+    "broadcast/tx_unsigned.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/broadcast_script_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_fresh.log",
+    "evidence/fork_fresh_fuzz.log",
+    "evidence/gas_flashloan_bridge_quotes.json",
+    "evidence/live_state.json",
+    "evidence/raw_provider_rpc.json",
+    "evidence/raw_rpc.json",
+    "verdict.json"
+  ]
+}

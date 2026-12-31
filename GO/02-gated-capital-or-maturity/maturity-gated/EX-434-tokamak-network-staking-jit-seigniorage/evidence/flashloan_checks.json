@@ -1,0 +1,43 @@
+{
+  "pinned_block": 26746640,
+  "rpc": "https://ethereum-rpc.publicnode.com",
+  "checks": {
+    "aave_data_provider_getReserveTokensAddresses_TON": {
+      "cmd": "cast call 0x41393e5e337606dc3821075Af65AeE84D7688CBD getReserveTokensAddresses(address)(address,address,address) 0x2be5e8c109e2197D077D13A82dAead6a9b3433C5 --block",
+      "stdout": "0x0000000000000000000000000000000000000000\n0x0000000000000000000000000000000000000000\n0x0000000000000000000000000000000000000000",
+      "stderr": "",
+      "rc": 0
+    },
+    "aave_data_provider_getReserveTokensAddresses_WTON": {
+      "cmd": "cast call 0x41393e5e337606dc3821075Af65AeE84D7688CBD getReserveTokensAddresses(address)(address,address,address) 0xc4A11aaf6ea915Ed7Ac194161d2fC9384F15bff2 --block",
+      "stdout": "0x0000000000000000000000000000000000000000\n0x0000000000000000000000000000000000000000\n0x0000000000000000000000000000000000000000",
+      "stderr": "",
+      "rc": 0
+    },
+    "aave_pool_TON_balance": {
+      "cmd": "cast call 0x2be5e8c109e2197D077D13A82dAead6a9b3433C5 balanceOf(address)(uint256) 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 --block",
+      "stdout": "0",
+      "stderr": "",
+      "rc": 0
+    },
+    "aave_pool_WTON_balance": {
+      "cmd": "cast call 0xc4A11aaf6ea915Ed7Ac194161d2fC9384F15bff2 balanceOf(address)(uint256) 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2 --block",
+      "stdout": "0",
+      "stderr": "",
+      "rc": 0
+    },
+    "balancer_vault_WTON_balance": {
+      "cmd": "cast call 0xc4A11aaf6ea915Ed7Ac194161d2fC9384F15bff2 balanceOf(address)(uint256) 0xBA12222222228d8Ba445958a75a0704d566BF2C8 --block",
+      "stdout": "0",
+      "stderr": "",
+      "rc": 0
+    },
+    "balancer_vault_TON_balance": {
+      "cmd": "cast call 0x2be5e8c109e2197D077D13A82dAead6a9b3433C5 balanceOf(address)(uint256) 0xBA12222222228d8Ba445958a75a0704d566BF2C8 --block",
+      "stdout": "0",
+      "stderr": "",
+      "rc": 0
+    }
+  },
+  "conclusion": "Atomic flashloan impossible for structural reason: WTON deposit + requestWithdrawal burns coinage and locks funds for 93,046 blocks (~12.9 days); no flashloan can span blocks. Live lender checks confirm no TON/WTON liquidity on Aave V3 (not listed; data provider reverts) or Balancer V2 Vault (0 TON, 0 WTON); no Uniswap V2/V3 TON pairs exist (see prices_markets). Morpho/Euler: no TON/WTON market found/known; acquisition-only flashloan would still be unrepayable within a block because principal is locked 93,046 blocks. Own capital (~$102-$500) is within the $500 budget so flashloan unnecessary at this size."
+}

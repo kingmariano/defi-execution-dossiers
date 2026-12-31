@@ -1,0 +1,123 @@
+{
+  "ex_id": "EX-408",
+  "protocol": "Namoshi Name Service",
+  "chain": "Citrea (chainId 4114)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 17252598,
+  "state_checked_at": "2026-12-30T05:15:56Z",
+  "min_capital_usd": 13.08,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (no native cBTC flashloan provider verified on Citrea; capital $12.08 is dust under $500 and non-fungible name-control output cannot repay an atomic loan)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> swap to USDC/WBTC (Uniswap V3/CEX) -> Citrea Bridge Hub https://mainnet.citrea.xyz/bridge LayerZero USDC->USDC.e / WBTC->WBTC.e 1:1 with optional cBTC gas refuel; fallback Squid Router/Rango/Avail Fast Bridge or CEX ETH->BTC then Symbiosis/Atomiq BTC->cBTC (Clementine fixed 10 BTC not usable); exact quote UNVERIFIED, modeled $1.00 overhead, need ~0.0002476 cBTC ($12) + gas",
+  "bridge_route_chain_to_eth": "No name exit, so no proceeds; for any cBTC: swap cBTC->USDC.e/WBTC.e on Satsuma/JuiceSwap via Fibrous -> LayerZero Bridge Hub back to Ethereum USDC/WBTC -> swap to ETH; fallback Clementine cBTC->BTC (fixed 10 cBTC, optimistic ~12h paying 9.9999976 BTC/10 cBTC, operator 9.97 after 12h) then BTC->ETH via CEX; smaller via Symbiosis/Atomiq; net realizable $0",
+  "private_mempool": "Citrea: no Flashbots Protect/MEV Blocker/builder relay verified; ZK-rollup sequencer with Reth public mempool. Submit direct to official sequencer RPC https://rpc.mainnet.citrea.xyz or own node with priority fee; commit-reveal minCommitmentAge=10s hides label/secret and binds owner=attacker, so copycat cannot redirect register; low ordering risk",
+  "siblings": [
+    "Namoshi .citrea names: 144 live registrations at subgraph block 17253276, all 144 targetable because .btc has 0 registrations and available(label,true)=true; zero observable exit/bid so estimated extractable $0 each",
+    "Live target unique.citrea base fee $12.00 (6-char); short candidates xai.citrea 3-char $50.00, 000/asd/hib/ola/usa 3-char, 4-char jusd/nemo/nttk/porn/utku $25.00; no buyer/marketplace bid for any",
+    "Namoshi other chains: none found; docs list Citrea mainnet only, wave_60 recon 27 contracts all created by one EOA on Citrea; no factory/other-chain deployment",
+    "Internal mirror: .btc namespace empty, so only .citrea names are currently targetable; once a .btc name exists the symmetric path targets it",
+    "Overlap: EX-399 ENS Ethereum (Graveyard stale resolver) and EX-397 Dusk Domains are different chains/contracts/mechanisms; no duplicate"
+  ],
+  "blockers": [
+    "No realizable exit: no Namoshi/Citrea marketplace orderbook, DEX pair, bid or resale price for name control; Goldsky subgraph shows 144 .citrea registrations, 0 .btc, 151 wrapped domains with only mint/wrap activity; docs only claim generic ERC1155 tradeability; realizable value $0",
+    "Live all-in cost is $12.00 registration fee (unique 365d = 247,601,668,339,927 wei at BTC/USD 48,464.94) + ~$0.075 gas + ~$1.00 modeled bridge/swap = $13.08 min capital; 3-char xai costs $50.00 (total ~$51.08); net if executed = -$12.08 on-chain with $0 exit",
+    "Cash realization requires an off-chain buyer/ransom or future victim payments (victim action) and carries high legal/regulatory risk; not current on-chain extractable value and gate cannot be manufactured permissionlessly into cash",
+    "What would flip: an observable DEX/marketplace bid or buyer paying >$18.08 net for unique.citrea (>$56.08 for 3-char xai, >$31.08 for 4-char), or protocol-held/refundable funds tied to Registry ownership > cost+$5, or near-zero registration fee plus cash exit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Namoshi owner/deployer upgrades/changes controller, oracle or state, or adds a guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Code hashes and live state pinned at block 17252598; run preflight immediately before any action; all six contracts show identical code at old and fresh pins"
+    },
+    {
+      "risk": "Smart contract: unverified source / raw selectors (NameWrapper 0x0222b979, reclaim 0xaacbefce) behave differently than assumed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fresh fork at 17252598 reproduces full takeover plus random/non-owner negative controls; run.sh dry-run uses exact selectors"
+    },
+    {
+      "risk": "Market/liquidity: no observable exit/bid for Namoshi names",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Count only observable DEX/marketplace bid; none exists -> $0 realizable; NO-GO; do not count name control as cash"
+    },
+    {
+      "risk": "Market: USD-pegged registration fee varies with BTC/USD oracle; fee could rise",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live rentPrice read in preflight; fee $12/$50 at pinned BTC $48,464.94; still small vs $500 but increases loss"
+    },
+    {
+      "risk": "Execution: commit-reveal timing <10s, wrong secret/owner, RPC failure or tx revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh waits 15s between commit and execute; phases deterministic from same env; abort on revert; re-commit if expired (maxCommitmentAge 86400s)"
+    },
+    {
+      "risk": "MEV/front-run: public mempool copycat sees register/reclaim",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Commitment binds owner=attacker and hides preimage for 10s; direct official sequencer RPC/own node; copycat can only waste own fee"
+    },
+    {
+      "risk": "Bridge/funding: LayerZero Bridge Hub/Squid quote, refuel unavailability or relay failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Modeled $1 over cost; fallbacks Squid/Rango/Stargate/Atomiq/Symbiosis/CEX; exact quote UNVERIFIED; amount only ~$12-50"
+    },
+    {
+      "risk": "Regulatory/legal: hijacking third-party name/resolver, extortion/ransom/phishing",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; do not broadcast; if ever GO obtain legal advice and only lawful buyer/assignment"
+    },
+    {
+      "risk": "Counterparty: deployer EOA 0x4f0B... owns contracts/controller/oracle and can change them",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live preflight checks code/state; act atomically if ever GO; monitor owner/state"
+    },
+    {
+      "risk": "Token behavior: cBTC native gas token, ERC-721/ERC-1155 NameWrapper fuse/ownership edge cases",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test with victim fuses 0x30000 passes; uses native value only; source unverified but deployed behavior proven"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/build_unsigned_txs.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/NamoshiCrossTld.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/NamoshiCrossTld_fresh.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/citrea_bridge_docs_excerpt.md",
+    "evidence/dossier_reconciliation.json",
+    "evidence/economics.json",
+    "evidence/fork/citrea_fork_freshpin.log",
+    "evidence/live_state_raw.json",
+    "evidence/namewrapper_resolver_raw.json",
+    "evidence/overlap_check.json",
+    "evidence/run_dryrun.log",
+    "evidence/siblings.json",
+    "evidence/subgraph_snapshot.json",
+    "evidence/unique_registration_txs.json",
+    "verdict.json"
+  ]
+}

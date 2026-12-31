@@ -1,0 +1,181 @@
+{
+ "ex_id": "EX-171",
+ "protocol": "LunaFi (LFiFarms/FundDistributor)",
+ "chain": "Polygon PoS (chain id 137)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99629263,
+ "state_checked_at": "2026-12-24T21:57:07Z",
+ "min_capital_usd": 0.56,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (no principal; 1 wei attacker EvilToken minted; Aave V3 WETH 9,466.127 and Balancer V2 WETH 263.869 available for reference, oldLFI not listed on Aave, Balancer oldLFI 0; atomic exploit impossible due same-block harvest=0 time gate)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 4.26,
+ "max_profit_usd": 4.26,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across V3 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (Ethereum) native ETH -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 WETH; fresh quote 0.00035 ETH -> 0.000347228845174265 WETH, fee 2,771,154,825,735 wei (~$0.00428), fill ~2s, minDeposit 0.000322557753965847 ETH; swap part WETH->WPOL on QuickSwap pair 0xadbf1854e5883eb8aa7baf50705338739e558e5b then WPOL.withdraw for POL gas; fallback Relay or canonical Polygon PoS RootChainManager 0xA0c68C638235ee32657e8f720a23ceC1BfC77C77 (~30-90min) or CEX POL.",
+ "bridge_route_chain_to_eth": "Across V3 SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 (Polygon) WETH -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 native ETH; exact quote 0.003129235443607737 WETH -> 0.003115805899176128 ETH, fee 13,429,544,431,609 wei (~$0.02077), fill ~6s, minDeposit 0.000322557753965847 WETH; fallback Relay, swap WETH->POL/USDC + canonical PoS bridge, CEX withdrawal, or keep WETH on Polygon.",
+ "private_mempool": "Polygon PoS has a public mempool; no verified native Flashbots/MEV-Blocker private relay. Options: own/private Bor RPC or bloXroute Protect if subscribed (PRIVATE_RPC_URL env) with cast publish --rpc-url \"$PRIVATE_RPC_URL\" <signed_raw_tx>; mitigation: phase1 constructor bundles initialize+createFarm+setRewardPerSecond+deposit, immediate next-block phase2, low absolute value ~$4.26; initialize is publicly front-runnable so private/own-node submission is recommended (relay availability UNVERIFIED).",
+ "siblings": [
+  {
+   "target": "LFiFarms/FundDistributor (target)",
+   "chain": "Polygon",
+   "address": "0xb28f803A8772E6584A65Ab6dfC535aE6fEf8a0b2 / 0xE6B19e6F421c8a30315C664eE2669470faA43BA4 / pool 0x72CF5ee9ee918a529b25BBcB0372594008178535",
+   "tvl_or_liquidity": "788,835.094669 oldLFI drainable; QuickSwap exit pool only 0.0104298 WETH / 2,130,559.43 oldLFI reserve",
+   "estimated_extractable_usd": 4.26,
+   "status": "live; fork-verified exact WETH out 0.0028120066 ($4.35 gross / $4.26 net) below $5 floor",
+   "evidence": "evidence/live_state_pin.json; evidence/fork_evidence.log"
+  },
+  {
+   "target": "LFiFarmsV2",
+   "chain": "Polygon",
+   "address": "0xeCbD3C82a3DA282AA2599eA5E73ed7656e215C7F",
+   "tvl_or_liquidity": "uninitialized; not requester on FundDistributor or FundDistributor2; holds 0 value",
+   "estimated_extractable_usd": 0,
+   "status": "no drain path",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "FundDistributor2",
+   "chain": "Polygon",
+   "address": "0x72861551196ed7467a97e57b07f9b8c67679466e",
+   "tvl_or_liquidity": "42.009 new LFI (~$0.000016 at newLFI/WETH pool); LFiFarms/V2 not requesters",
+   "estimated_extractable_usd": 0,
+   "status": "not reachable by this bug",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "SwapContract",
+   "chain": "Polygon",
+   "address": "0x6416cb74d4e84433346bb1db4b5a8b0bb40a2132",
+   "tvl_or_liquidity": "674,574.896 oldLFI but only 0.1044 newLFI; Swap() limited by newLFI balance",
+   "estimated_extractable_usd": 0,
+   "status": "old LFI stuck; not an exit",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "QuickSwap/Sushi oldLFI/WPOL pairs and Firebird DAI/LFI",
+   "chain": "Polygon",
+   "address": "0xd0f3c5e4577f5cbda5b39e7eaba0df43cee33be6 / 0x1ab5502287ec7acce1350ede3e84b7ba9f13f1b6 / 0xdaf150546601884b6ff9866a0019857f6ef1993a",
+   "tvl_or_liquidity": "oldLFI balances 0 / 0 / dust; UniV3 getPool all 0x0",
+   "estimated_extractable_usd": 0,
+   "status": "no alternative exit liquidity",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "Ethereum root LFI tokens",
+   "chain": "Ethereum",
+   "address": "0xee1edd77f16b7867e026a4d32ef45dac852da61f / 0xb28f803A8772E6584A65Ab6dfC535aE6fEf8a0b2",
+   "tvl_or_liquidity": "no Uniswap V2/Sushi/UniV3 WETH/USDC/USDT/DAI pools found; Polygon oldLFI is UChildERC20Proxy impl 0x9c0f...",
+   "estimated_extractable_usd": 0,
+   "status": "bridging old LFI to Ethereum is not an economic exit",
+   "evidence": "evidence/siblings_live.json"
+  }
+ ],
+ "blockers": [
+  "all-in net $4.2588 (gross $4.3517) at pinned ETH/USD $1,547.54 is below the $5 GO floor; min capital $0.5631 fits the $500 budget",
+  "exit liquidity cap: only material exit is QuickSwap V2 oldLFI/WETH pair with 0.010429789757866754 WETH reserve; selling 788,835.094669 oldLFI yields exactly 0.002812006598433472 WETH; no UniV2/Sushi/UniV3/WPOL/Ethereum alternative exit",
+  "atomic full exploit impossible: LFiFarms.updateFarm requires block.timestamp > lastRewardTime; same-block harvest pending=0 (fork-verified), so 2-tx wait >=1s/next block required and flashloan cannot span txs; LFiFarms.initialize is publicly front-runnable"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: LFiFarms initialized/front-run before our setup or state mismatch (reward/fund/farmLength/roles)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight farmLength=0, reward=0, fund=0, requesters[LFiFarms]=true, exact oldLFI balance; constructor bundles setup atomically; private/own-node submission; abort on change"
+  },
+  {
+   "risk": "Smart contract: evil-token normalization or harvest pending mismatch; pair math/minWethOut failure",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fork test proves exact drain 788835094669492672832545 and WETH out 2812006598433472; contract checks expectedAmount and minWethOut; execute is owner-only and retryable if reverted"
+  },
+  {
+   "risk": "Market/exit: QuickSwap oldLFI/WETH pool depth only 0.01043 WETH; price impact; no alternative exit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live reserve read and constant-product exact output in contract/preflight; MIN_WETH_OUT 2.8e15 guard; single atomic swap; total value capped and documented; profitable only if ETH >~$1,817 net"
+  },
+  {
+   "risk": "Execution: gas spike, wrong chain, nonce/RPC failure, insufficient POL, key handling",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "chainid 137 require; env-only PRIVATE_KEY; dry-run default; explicit CONFIRM_BROADCAST/ALLOW_NOGO_BROADCAST; GAS_PRICE_WEI default 300 gwei; funding 0.00035 ETH converted to ~0.819 POL covers ~0.719 POL gas"
+  },
+  {
+   "risk": "MEV/front-run/copycat: public Polygon mempool; searcher may call initialize first or copy deployment",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Bundle initialize+create+setReward+deposit in constructor; private/own-node/bloXroute if available; immediate next-block phase2; owner-only harvest; low absolute value ~$4.26; worst-case loss gas/bridge fees"
+  },
+  {
+   "risk": "Bridge: Across quote expiry/fill failure, L1 gas spike, relayer risk",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh quotes captured; 0.00035 ETH > minDeposit 0.000323; fallback Relay/canonical PoS bridge/CEX; keep WETH on Polygon if return fails"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting uninitialized protocol; sanctions/KYC; disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized research context; no broadcast from this package; permitted jurisdiction; coordinate disclosure with LunaFi team"
+  },
+  {
+   "risk": "Counterparty/admin: FundDistributor owner removes requester or drains reward; team fixes LFiFarms",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight live requesters/balance/code hashes; phase1 immediately followed by phase2; abort on change"
+  },
+  {
+   "risk": "Token behavior: old LFI is UChildERC20Proxy non-standard proxy; EvilToken attacker code; transfer/swap could revert or change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh transfer/balanceOf and fork swap verified; contract checks pair token0/token1/reserves; no user token approvals"
+  },
+  {
+   "risk": "Flashloan/liquidity: Aave/Balancer WETH available but unused; oldLFI not a live Aave reserve and Balancer oldLFI=0",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No flashloan used; non-atomic funding dust capital $0.563; exact lender liquidity and reserve reads documented"
+  },
+  {
+   "risk": "Timing/atomicity: same-block harvest accrues 0; requires 2 txs; no 24h maturity lock",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Phase1/phase2 script flow with setupTimestamp check; next-block phase2; fork proof; retry phase2 if it reverts while FundDistributor undrained"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/DeployExploiter.s.sol",
+  "broadcast/script/HarvestAndSell.s.sol",
+  "broadcast/src/LunaFiExploiter.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_template.json",
+  "evidence/EX171Fork.t.sol",
+  "evidence/broadcast_dryrun_phase1.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/calculations.json",
+  "evidence/cross_chain_quotes_polygon.json",
+  "evidence/dossier_pin_compare.json",
+  "evidence/flashloan_evidence.json",
+  "evidence/fork_evidence.log",
+  "evidence/historical_deploy_txs.json",
+  "evidence/live_state_pin.json",
+  "evidence/siblings_live.json",
+  "evidence/submit_guard_abort.log",
+  "evidence/verified_source_metadata.json",
+  "evidence/verified_sources/FundDistributor.sol",
+  "evidence/verified_sources/LFiFarms.sol",
+  "verdict.json"
+ ]
+}

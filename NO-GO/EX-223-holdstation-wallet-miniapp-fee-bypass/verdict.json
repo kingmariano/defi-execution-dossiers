@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-223",
+  "protocol": "Holdstation Wallet Miniapp",
+  "chain": "World Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 39404207,
+  "state_checked_at": "2026-12-24T20:27:33Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 absent on World Chain (code 0x); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 0 USDC.e/0 WLD; Uniswap V3 WLD/USDC.e 0.3% pool 0xC19BC89ac024426F5A23c5bb8bc91D8017c90684 (fee 0.3%, 47,677.73 USDC.e + 388,213.71 WLD) and 1% pool 0x610E319b3A3Ab56A0eD5562927D37c233774ba39 (fee 1%, 82,755.59 USDC.e + 397,874.29 WLD); flashloan unnecessary (capital dust $0.01 << $500) and fee worsens negative absolute cycle",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across 0.01 ETH Ethereum->World Chain -> 0.009998719857 ETH, fee 0.000001280143 ETH (~$0.0020), ~2s, isAmountTooLow=false; gas token ETH native on World Chain; fallback canonical OP Stack World Chain bridge / Superbridge, Relay/LiFi, CEX",
+  "bridge_route_chain_to_eth": "Across World SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64: 10 USDC.e World->Ethereum -> 9.972251 USDC, fee 0.027749 USDC (0.2775% at $10; fixed gas dominates), ~7s; then Uniswap V3 0.05% USDC/WETH 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640; fallback canonical 7-day withdrawal / Superbridge / Relay / CEX",
+  "private_mempool": "No public pending-tx mempool or documented builder/private relay on World Chain (OP Stack centralized sequencer); submit via trusted/private RPC (RPC_URL own node or Alchemy/QuickNode) after dry-run; mitigate with atomic single tx, min-out in venue calldata, timing/split; no bundle API documented",
+  "siblings": [
+    "Holdstation router proxy World 0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0 -> impl 0x7f0D3344645e36B6bE213ABC658e5502C800c0A2 (806B/10,002B unchanged; zero-fee own-swap, $0; holds ~$44.53 residual owner-only)",
+    "Holdstation legacy proxy World 0x297eea7f0E6216AEed83651804D091B65C3A8e9C -> impl 0x903366B8f566638f027bbD29DF1ff5344dAA2dEb (dust 739 raw USDC.e + 0.000000162 ETH; $0)",
+    "Deployer family other impls 0xb3c373d7..., 0x0e0fcf9f..., 0x7749fe9a... (dossier lineage; not re-read, UNVERIFIED, expected $0)",
+    "Other fee-bypass classes EX-222 HelmSwap, EX-215 Dirol, EX-209 ApStation (different protocols/addresses; no overlap)"
+  ],
+  "blockers": [
+    "Own-swap fee discount only, not profit: all three fillQuote entrypoints accept caller fee=0 vs advertised 0.6% (confirmed fork + live tx a30/8550), but no third-party value is transferred; caller only avoids a fee on their own trade",
+    "Live deep-pool fork roundtrip at World block 39404207: zero Holdstation fee on both legs loses 0.599% (1,000 -> 994.009059550487252796, -$5.99 on $1,000); honest 0.6% loses 1.794% (982.063003946111274150, -$17.94); no positive absolute loop at any size",
+    "Router residual 77.871075336120266330 WLD (~$20.17) + 24.368866 USDC.e (~$24.36) = ~$44.53 is owner-only: 6/6 targeted fork tests at both pins show overpull calldata reverts, buyToken transfers delta only, non-owner withdrawToken reverts, held balances unchanged",
+    "Flashloan cannot help: no Aave V3 pool on World; Balancer V2 Vault 0 USDC.e/WLD; Uniswap V3 0.3%/1% pools could lend but fee $3-$10 per 1,000 worsens already-negative cycle; capital dust $0.01 << $500 so unnecessary",
+    "Dossier '+$5.99 net on 1,000 USDC.e swap' is relative saved fee vs honest baseline, not absolute profit; closing a swap still pays venue fee/slippage >0"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (proxy upgrade/path fixed or revert)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified proxy/impl codehash and EIP-1967 slot at dossier and fresh pins; preflight checks; owner EOA is trust boundary"
+    },
+    {
+      "risk": "Market (venue fee/slippage/USDC.e or WLD price move)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Fork roundtrip proves -0.599% absolute at zero fee; never execute for profit"
+    },
+    {
+      "risk": "Execution (gas/RPC 429/500/Permit2 nonce/revert)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Reliable RPC, dry-run default, preflight, atomic tx; Permit2 nonce consumed only on success"
+    },
+    {
+      "risk": "MEV/front-running (DEX-leg sandwich)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Trusted/private RPC, atomic tx, min-out in venue swapCalldata, timing/split; no private relay documented on World Chain"
+    },
+    {
+      "risk": "Bridge (Across/canonical delay or failure)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across live ~2-7s quote; canonical OP Stack/Superbridge fallback; canonical liquid assets"
+    },
+    {
+      "risk": "Regulatory/legal (DEX/wallet swap compliance)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Own-wallet ordinary swap; no mixer/allowlist; ordinary compliance"
+    },
+    {
+      "risk": "Counterparty/admin (owner EOA controls proxy/admin/feeReceiver)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No unprivileged admin path found; residual owner-only; treat owner as trust boundary; do not rely on retained balances"
+    },
+    {
+      "risk": "Residual sweep false positive (thinking $44.53 is extractable)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "6/6 targeted fork tests at both pins: overpull reverts, delta-only buy, owner-only withdraw; no unprivileged sweep"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/HoldstationZeroFeeDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_test.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fork_HoldRoundTrip.t.sol",
+    "evidence/fork_HoldSweep.t.sol",
+    "evidence/fork_HoldstationForkFresh.t.sol",
+    "evidence/fork_fee_bypass_dossierpin.log",
+    "evidence/fork_fee_bypass_fresh.log",
+    "evidence/fork_roundtrip.log",
+    "evidence/fork_sweep_dossierpin.log",
+    "evidence/fork_sweep_fresh.log",
+    "evidence/live_liquidity.json",
+    "evidence/raw_rpc_world.json",
+    "evidence/state_summary.json",
+    "verdict.json"
+  ]
+}

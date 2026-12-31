@@ -1,0 +1,60 @@
+{
+ "dossier_claims": {
+  "pinned_block": 74495000,
+  "bebop_WETH_wei": 54327369365,
+  "bebop_MUSE_wei": 208700000000000000000,
+  "bebop_SANTA_wei": 50000000000000000000,
+  "jam_MUSE_wei": 447960000000000000000,
+  "jam_NATO_wei": 31000000000000000000,
+  "MUSE_price_usd": 0.0001011,
+  "MUSE_liquidity_usd": 10058451.08,
+  "base_total_approx_usd": 0.215,
+  "claim": "BebopSettlement ~$0.138 incl WETH $0.0836; JamSettlement ~$0.077; net ~$0.20 Base"
+ },
+ "fresh_observations": {
+  "pinned_block": 74760000,
+  "block_hash": "0x5a170295d82d73da37dc850d3723e64b1c031d1682838fb7c60e714a372999a0",
+  "timestamp_iso": "2026-12-24T19:59:35Z",
+  "bebop_WETH_wei": 0,
+  "bebop_MUSE_wei": 208700000000000000000,
+  "bebop_NATO_wei": 11000000000000000000,
+  "bebop_SANTA_wei": 50000000000000000000,
+  "jam_MUSE_wei": 447960000000000000000,
+  "jam_NATO_wei": 31000000000000000000,
+  "MUSE_Aerodrome_pool": {
+   "pair": "0x572e0cAE69B70B0972ab588d00499B8C07D7Dc53",
+   "fresh_MUSE_wei_balance": 1993,
+   "fresh_USDC_raw_balance": 1194,
+   "slot0_liquidity_hex": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "dex_screener_quote": {
+    "price_usd": 1.318e-05,
+    "liquidity_usd": 1402810.85
+   },
+   "onchain_reserves_at_74495000_MUSE_wei": 97974987435523794475438577889,
+   "onchain_reserves_at_74600000_MUSE_wei": 95000617427507040336339814554,
+   "onchain_reserves_at_74700000_MUSE_wei": 1993
+  },
+  "fresh_upper_bound_priced_tokens_usd": {
+   "BebopSettlement": 0.030802619991167925,
+   "JamSettlement": 0.03542888730481394,
+   "total": 0.06623150729598186,
+   "note": "$0.0662315 excludes drained MUSE; including stale MUSE mark adds $0.008655 -> $0.074886. Both far below $5."
+  },
+  "codehash_unchanged": {
+   "BebopSettlement": {
+    "74495000": "0x40b1c5637464f23d54cebf5f7a89a31b479a21960237a1976d8c94b0b6a8e970",
+    "74760000": "0x40b1c5637464f23d54cebf5f7a89a31b479a21960237a1976d8c94b0b6a8e970"
+   },
+   "JamSettlement": {
+    "74495000": "0x8ce8c382b06d47e6a1a676d8e56cc2fdd8942b23b9e7479ce9557b90d439523b",
+    "74760000": "0x8ce8c382b06d47e6a1a676d8e56cc2fdd8942b23b9e7479ce9557b90d439523b"
+   }
+  }
+ },
+ "differences": [
+  "BebopSettlement WETH was 54,327,369,365 wei at block 74495000; at fresh pin 74760000 it is 0 (already swept/withdrawn). Dossier gross included $0.0836 WETH that is no longer present \u2014 difference -$0.0836.",
+  "MUSE price on Dexscreener is now $0.00001318 not $0.0001011 (~7.7x lower); more importantly the only Aerodrome pair held 95.0 billion MUSE tokens at block 74600000 but only 1,993 wei MUSE at block 74760000, with liquidity()=0. The MUSE holdings at Bebop (208.7) and Jam (447.96) therefore have no observable exit at fresh pin and realizable value $0, not $0.029/$0.062.",
+  "Fresh priced-token upper bound on Base is $0.03080 (Bebop) + $0.03543 (Jam) = $0.06623 ignoring all gas/swap/bridge, not dossier $0.215. Even counting every priced token at Dexscreener mid with zero exit simulation, gross is < $0.07 (< $5 floor by ~75x).",
+  "Bebop NATO 11 tokens (11e18 wei) is present at both pins (dossier summary counted only MUSE/SANTA/USDC dust); fresh upper bound includes $0.00355. Bebop USDC is 1 raw wei at fresh pin (vs 0 at dossier pin) \u2014 irrelevant."
+ ]
+}

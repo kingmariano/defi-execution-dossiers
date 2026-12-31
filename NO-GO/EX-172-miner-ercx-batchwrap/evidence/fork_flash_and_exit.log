@@ -1,0 +1,63 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 429.85ms
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/FlashProof.t.sol:29:14:
+   |
+29 |             (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0x84c8a0b5), a)); require(ok,"wrap");
+   |              ^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/FlashProof.t.sol:32:10:
+   |
+32 |         (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0xde0e9a3e), xb)); require(ok,"unwrap");
+   |          ^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/FlashProof.t.sol:43:14:
+   |
+43 |             (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0x84c8a0b5), a)); require(ok,"wrap");
+   |              ^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/FlashProof.t.sol:46:10:
+   |
+46 |         (bool ok,)=XMINER.call(abi.encodeWithSelector(bytes4(0xde0e9a3e), xb)); require(ok,"unwrap");
+   |          ^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/FlashProof.t.sol:36:51:
+   |
+36 |     function uniswapV3FlashCallback(uint256 fee0, uint256 fee1, bytes calldata) external {
+   |                                                   ^^^^^^^^^^^^
+
+
+Ran 4 tests for test/FlashProof.t.sol:FlashProof
+[PASS] test_attack_with_dust_succeeds() (gas: 32875052)
+Logs:
+  dust_run_profit_wei: 1052161680380729421314
+  attacker_miner_final: 1052161680380729421314
+  xminer_miner_after: 168116969721123465115
+  xminer_underlying_after: 146405126983122599521
+
+[PASS] test_flash_03pct_reverts_L() (gas: 848923)
+Logs:
+  flash_03pct_ok: 0
+  flash_03pct_ret_len: 100
+
+[PASS] test_flash_1pct_reverts_L() (gas: 856284)
+Logs:
+  pool_miner_before: 2401874256823108567706
+  flash_1pct_ok: 0
+  flash_1pct_ret_len: 100
+
+[PASS] test_sell_into_pools_reverts_or_zero() (gas: 253268)
+Logs:
+  attacker_miner: 1000000000000000000
+  sell_1_miner_into_1pct_reverted
+  revert_len: 100
+  SPL
+  quoter_success: 0
+  quoter_ret_len: 100
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 285.56ms (287.45ms CPU time)
+
+Ran 1 test suite in 289.18ms (285.56ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

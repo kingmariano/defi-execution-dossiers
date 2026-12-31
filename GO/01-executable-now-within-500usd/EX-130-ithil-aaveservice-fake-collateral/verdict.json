@@ -1,0 +1,163 @@
+{
+ "ex_id": "EX-130",
+ "protocol": "Ithil",
+ "chain": "Arbitrum One",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 536397272,
+ "state_checked_at": "2026-12-24T21:14:08Z",
+ "min_capital_usd": 52.99,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none required; Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD flashLoanSimple USDT 20 USDT fork-tested at 5 bps = 0.01 USDT fee (repay 20.01) but unnecessary because own capital $53 is dust under $500 and recovered in same atomic tx",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 5.27,
+ "max_profit_usd": 5.27,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum L1 -> Arbitrum One: Across SpokePool WETH/ETH, live quote 0.0343 ETH -> 0.0342921745 WETH, fee 0.0000078255 ETH ($0.012), capitalFeePct 0.00986%, ~2s fill, isAmountTooLow=false; plus L1 deposit gas ~150k gas @0.0818 gwei (~$0.019). Fallback: canonical Arbitrum One Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth() (~45-100k L1 gas, 10-15 min) or CEX withdrawal to Arbitrum. Gas token is ETH native.",
+ "bridge_route_chain_to_eth": "Arbitrum One -> Ethereum L1: Across (same SpokePool route) on final 0.037721419 ETH -> ~0.0376912 ETH, total relay fee pct 0.0801% = ~0.0000302 ETH ($0.047), ~6s fill. Fallback: canonical Arbitrum Outbox withdrawal (7-day challenge period, gas only, locks ~$58) or CEX Arbitrum deposit/withdraw (KYC, ~$0.5-1.5 fee, drops net below $5: not preferred).",
+ "private_mempool": "Arbitrum One: submit via Flashbots Protect Arbitrum RPC REDACTED/arbitrum (set PRIVATE_RPC_URL; ./run.sh --broadcast with CONFIRM_BROADCAST=YES) or bloXroute/MEV Blocker Arbitrum private endpoint; fallback direct to Arbitrum sequencer via own/private RPC. Entire exploit (deploy + attackAll) is atomic; copycat cannot repeat drain, swap legs bounded by amountInMaximum and amountOutMinimum; do not use public RPC mempool.",
+ "siblings": [
+  {
+   "target": "Ithil V1 USDT vault 0x8b002cf7380403329627149aa3d730e633bf1d33 (captured)",
+   "chain": "Arbitrum",
+   "address": "0x8b002cf7380403329627149aa3d730e633bf1d33",
+   "liquidity_or_cap": "6.462284 USDT freeLiquidity, 80% cap, minMargin 10 USDT",
+   "estimated_extractable": "5.169816 USDT net buffer10 (potential 5.169824 min buffer)",
+   "status": "LIVE, fork-proven at 536397272",
+   "evidence": "evidence/live_state_raw_536397272.json; evidence/forge_prod_attackAll_536397272.log"
+  },
+  {
+   "target": "Ithil V2 USDT vault 0xc8d237311E9D7178b9DcadCE2F154053536B25C1 (captured)",
+   "chain": "Arbitrum",
+   "address": "0xc8d237311E9D7178b9DcadCE2F154053536B25C1",
+   "liquidity_or_cap": "0.001199 USDT freeLiquidity, 80% cap",
+   "estimated_extractable": "0.000948 USDT",
+   "status": "LIVE, fork-proven",
+   "evidence": "evidence/forge_prod_attackAll_536397272.log"
+  },
+  {
+   "target": "Ithil V2 WBTC vault 0x597f2B7604e2B1CF001f2BCD882F75d53B1ea586 (captured)",
+   "chain": "Arbitrum",
+   "address": "0x597f2B7604e2B1CF001f2BCD882F75d53B1ea586",
+   "liquidity_or_cap": "1,000 sat freeLiquidity, 80% cap",
+   "estimated_extractable": "789 sat (797 at min buffer)",
+   "status": "LIVE, fork-proven",
+   "evidence": "evidence/forge_prod_attackAll_536397272.log"
+  },
+  {
+   "target": "Ithil V2 WETH vault 0x695f4c97D3fa483654340eFFE257bfe9855efE34 (captured)",
+   "chain": "Arbitrum",
+   "address": "0x695f4c97D3fa483654340eFFE257bfe9855efE34",
+   "liquidity_or_cap": "0.0002004966 WETH freeLiquidity, 80% cap",
+   "estimated_extractable": "0.0001603973 WETH (buffer10)",
+   "status": "LIVE, fork-proven",
+   "evidence": "evidence/forge_prod_attackAll_536397272.log"
+  },
+  {
+   "target": "Ithil frozen-reserve vaults (V1/V2 USDC, V1/V2 DAI, V2 FRAX)",
+   "chain": "Arbitrum",
+   "address": "0x6b416c9727fb248c3097b5c1d10c39a7ebdff239; 0x2ca95bf88068c7570d020b726cabd3952f647133; 0xdc4c8bfbf326d5f87fcb58d1a6e5b6e23992e61d; 0xfa475c8ff8909200b9cbc739ff92a8ca8dd34275; 0xe64a672e608bbc08f0f471c271f7753c705f0aaf",
+   "liquidity_or_cap": "~$118.84 USDC + ~$53.02 DAI + dust freeLiquidity, but Aave reserves frozen",
+   "estimated_extractable": "$0 today; up to ~$60-120 if governance unfreezes",
+   "status": "LIVE vaults, supply reverts ReserveFrozen",
+   "evidence": "evidence/live_state_raw_536397272.json reserveConfig_USDC/DAI/FRAX"
+  },
+  {
+   "target": "Other Ithil services (Gmx/Fraxlend/FixedYield/CallOption)",
+   "chain": "Arbitrum",
+   "address": "see research/campaigns/remaining-defi-categories/addresses/ithil.json",
+   "liquidity_or_cap": "no matching trust-fake-aToken _open bug verified",
+   "estimated_extractable": "0 (not in scope)",
+   "status": "inventoried; no overlap with other EX dossiers",
+   "evidence": "addresses/ithil.json"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: AaveService/Manager/Vault code upgraded or paused between preflight and broadcast",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight freeLiquidity/minMargin/reserve active checks; tx reverts atomically; re-verify code hashes at fresh block immediately before sending"
+  },
+  {
+   "risk": "Smart contract: Aave reserve freeze or aToken rounding causing withdraw revert",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Buffer 10 units tested at pin; reserve config checked live; atomic revert costs only gas"
+  },
+  {
+   "risk": "Market: Uniswap V3 WETH/USDT or WETH/WBTC price moves >~1.5-1.9% beyond exactOutput amountInMaximum or exit minOut",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "ExactOutput amountInMaximum 0.0132/0.0128 WETH; amountOutMinimum ~92% quote; preflight quote; reverts atomically"
+  },
+  {
+   "risk": "Execution: L2 gas or L1 base fee spike erodes thin $0.27 margin over $5 floor",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Gas total $0.478 at pin; abort if L2 gas >0.04 gwei or L1 base fee >1 gwei; re-run fork preflight and recalc net"
+  },
+  {
+   "risk": "MEV/front-running: public mempool sandwich or copycat on deployment/attack",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Flashbots Protect Arbitrum private RPC; single atomic attackAll tx; slippage guards; copycat cannot drain already-saturated vaults"
+  },
+  {
+   "risk": "Bridge: Across relayer failure/delay or contract risk on funding/exit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fill 2-6s; fallback canonical Inbox/Outbox (7-day exit) or CEX; verify chain id and quote before each tx"
+  },
+  {
+   "risk": "Regulatory/legal: none on-chain; sanctions/jurisdiction risk",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Interact only with canonical Arbitrum contracts; no KYC; local legal review"
+  },
+  {
+   "risk": "Counterparty/admin: Ithil owner changes caps/minMargin or pauses service before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight live reads; no admin role required; tx atomic; monitor state"
+  },
+  {
+   "risk": "Token behavior: USDT blacklist/fee or WBTC/WETH behavior changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Canonical assets only; atomic revert protects principal; gas-only loss on failure"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/BroadcastIthil.s.sol",
+  "broadcast/IthilDrainer.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/across_exit_37200000000000000.json",
+  "evidence/across_fund_34300000000000000.json",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/dex_quotes_536397272.json",
+  "evidence/forge_combined_minbuf_536388500.log",
+  "evidence/forge_controls_flashloan_negative_536397272.log",
+  "evidence/forge_minbuf_scans_536397272.log",
+  "evidence/forge_prod_attackAll_536397272.log",
+  "evidence/live_state_raw_536397272.json",
+  "evidence/mainnet_gas_and_arb_gasprice.json",
+  "evidence/market_raw_536397272.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-117",
+  "protocol": "MING (Staking/Treasury JIT staker-gold capture)",
+  "chain": "binance",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.68325,
+  "max_profit_usd": 0.78196,
+  "min_capital_usd": 1.44764,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 floor decisively: fresh fork/proof at 141275823 gives 283 XAUT units (0.000283 XAUT=$1.02388) + BNB delta -0.000472144216789542 BNB; gross $0.808441; in-chain net after 1,138,349 gas ($0.025972) and 0.05% XAUT fee ($0.000512) = $0.781958; all-in ETH treasury after live funding/repatriation = $0.683250; ~7.3x below $5.",
+    "One-shot current distribution: Treasury.stakerGoldHeld=344 consumed by permissionless pushStakerGold once; max 1 immediate capture; future repeat requires new Treasury gold/fee inflow not currently pending (GridMining stalled); loops=0.",
+    "Dossier economics slightly stale but directionally correct: dossier $0.797731 pre-gas/$0.77 after gas vs fresh $0.808441/$0.782 (BNB +2.15%, XAUT +1.51%); capital $1.369 vs dossier $1.340; gas 988,349 dry-run/855,301 measured vs dossier 1,210,535; Treasury native BNB +0.00891; all <$5.",
+    "Capital/bridge do not block: min capital $1.3949 in-chain / $1.4476 all-in fits $500; ETH->BSC quote 0.001 ETH -> 0.0033254 WBNB (~24s) and BSC->ETH gasZipBridge ~8s work but roundtrip costs ~$0.10 leaving $0.683.",
+    "Flashloan feasible but unnecessary: Aave V3 BSC WBNB liquidity 124,833.26 WBNB, premium 5 bps -> $0.000684 fee/0.0030015 WBNB repayment; Pancake pair 10.6506 WBNB at 25 bps; Balancer 0.000435 WBNB insufficient; own capital 0.003 BNB dust fits budget.",
+    "Bug real/live (not false positive): Treasury/Staking/MING/XAUT codehashes unchanged from old pin 141042287 to fresh 141275823; fresh PoC and atomic MingJitDrainer fork test PASS; no protocol blocker besides low value."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

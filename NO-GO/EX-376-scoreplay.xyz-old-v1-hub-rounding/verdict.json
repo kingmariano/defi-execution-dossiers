@@ -1,0 +1,117 @@
+{
+  "ex_id": "EX-376",
+  "protocol": "ScorePlay.xyz (old Base V1 LBC hub)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77073274,
+  "state_checked_at": "2026-12-30T04:30:30Z",
+  "min_capital_usd": 0.114,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none / unnecessary \u2014 0 principal (buyTokens msg.value=0); Base Aave V3 Pool 0xA238Dd80\u2026 (code 1,933 B, WETH 171,659,052,948,867 wei), Balancer V2 Vault 0xBA1222\u2026 (24,512 B, WETH 20.98), Uniswap V3 factory verified but any loan adds fee for zero benefit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0705,
+  "max_profit_usd": 0.1313,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base via Relay (live quote 0.01 ETH -> 0.009979961338559926 ETH, fee 0.000020038661440074 ETH ~$0.031, ~1s; deposit 0x4cd00e387622C35bdDB9B4c962c136462338BC31 on Ethereum); fallback official Base L1 StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e -> Base L2 StandardBridge 0x4200000000000000000000000000000000000010 (~10 min, 7d withdrawal). Gas token native ETH.",
+  "bridge_route_chain_to_eth": "Base -> Ethereum via Relay (live quote 0.0001 ETH -> 0.00008098471324591 ETH, fee 0.00001901528675409 ETH ~$0.030, ~4s, ~19% fixed impact at dust size); fallback canonical Base L2 Bridge/Portal withdrawal (~7d) or CEX. Net all-in repatriated value ~$0.07.",
+  "private_mempool": "Base (OP Stack) centralized sequencer, no public pending-tx mempool; use direct official RPC https://mainnet.base.org or own node. No Flashbots Protect/bloXroute/Merkle/Titan private relay verified for Base. 51 sequential txs are copycat-exposed between cycles; single atomic contract tx recommended. NO-GO dust $0.18 max.",
+  "siblings": [
+    "Old hub 0x8aCe76Ce99032d3F74a12b1258aa645D889fBD0D (target): 21,888 B codehash 0x4cc633878e0d\u2026; WETH 408.4e12 wei; 124e12 kasd2 bucket; gross $0.184, net $0.07\u2013$0.13; bug live (fork PASS)",
+    "Old hub 0xad8367b7c6a6dcebf1a39713e21e6b66325317b4: 19,486 B, WETH 1,100,000,000,000 wei; absolute ceiling $0.00171; TEST sell reverts insufficient WETH",
+    "Old hub 0xFcab8B765FB0BCB05407d16173941e2d1F09DE12: 23,143 B, WETH 0/ETH 0, 24 LBCs; $0",
+    "Current fixed EnhancedSportsPrediction 0x5985c69552df64917b1b43eeeb0270a0615122b9: 6,480 B, USDC 357,970,497 raw protocol balance; no unprivileged path ($0)",
+    "Legacy 0x98504d695a6616c2379e9e1642c11ec017061ef0: 6,244 B, USDC 0; $0",
+    "Duplicate check: only EX-376 in pocs/INDEX.csv (416 rows); no address hits; no prior EX-01..EX-223 report overlap"
+  ],
+  "blockers": [
+    "Economic ceiling below $5: max gross extraction 118,511,250,000,000 wei = $0.18437 at live $1,555.72/ETH; even at zero gas/bridge cannot reach $5. Measured fresh fork 17 cycles PASS.",
+    "Corrected all-in net: gross $0.18437 - measured Base L2 gas $0.05304 (5,681,721 gas * 6,000,000 wei) - L1 data fee $0.000044 - Relay round-trip fixed fees $0.06076 = $0.07053 (or $0.13129 with Base gas pre-funded).",
+    "Not loopable / not time-accruing: one-time lbcs(kasd2).ethBalance bucket 124e12 wei yields 17 cycles then 2,450,000,000,000 wei unsellable dust; 18th sell reverts; cumulative terminates.",
+    "Siblings immaterial: 0xad83 max 0.0000011 ETH ($0.00171), 0xfcab empty, fixed contracts no unprivileged bug.",
+    "Flashloan unnecessary: 0 principal, gas ~$0.053; no lender needed. What would flip: reachable bucket >3000x larger or ETH >~$42,000."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: hub/delegate fixed or drained before execution (immutable bytecode)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight exact codehashes, lbc ethBalance, WETH balance, paused flags; fork test at fresh pin"
+    },
+    {
+      "risk": "Market: ETH price moves",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gross $0.184 at $1,555; ETH would need >$42,000 to reach $5; still NO-GO"
+    },
+    {
+      "risk": "Execution: Base gas spike or 51-tx nonce failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Measure gas; wrap cycles atomically; abort if gas cap/preflight fails; no principal at risk"
+    },
+    {
+      "risk": "MEV/front-running: copycat or sequencer takes remaining bucket between sell txs",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic contract tx; no public Base mempool; direct official RPC; dust value only"
+    },
+    {
+      "risk": "Bridge: Relay/canonical fixed fees or delay exceed profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Pre-funded Base gas avoids bridge; canonical fallback; fee math shows net ~$0.07"
+    },
+    {
+      "risk": "Regulatory/legal: none material (tiny old-contract bug, no victim)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Do not execute for dust; audit-reproducibility only"
+    },
+    {
+      "risk": "Counterparty/admin: owner/taxWallet or admin action changes state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight live state and flags; immutable direct contracts; no attacker admin role"
+    },
+    {
+      "risk": "Token behavior: kasd2 mint/burn/hub WETH unwrap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork test executes exact deployed token/hub bytecode; verify balances"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/ScorePlayExploit.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/ScorePlayExploit.t.sol",
+    "evidence/bridge_code.json",
+    "evidence/bridge_notes.md",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicates_check.json",
+    "evidence/flashloan.json",
+    "evidence/fork_test.log",
+    "evidence/lenders.json",
+    "evidence/price.json",
+    "evidence/rpc_state.json",
+    "evidence/siblings.json",
+    "evidence/source_notes.md",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+ "required_asset": "WBNB (quote.tokenIn)",
+ "hypothesis_1_atomic_flashloan": {
+  "aave_v3_bsc": {
+   "pool": "0x6807dc923806fE8Fd134338EABCA509979a7e0cB",
+   "pool_code_bytes": 1933,
+   "pool_codehash": "0xa2aac688c1cbeae86c0b468a926632c775c7a40f1b5dec59948f9f1562c53e9e",
+   "aToken_wbnb": "0x9B00a09492a626678E5A3009982191586C444Df9",
+   "aToken_wbnb_balance_wei": "124923438006220968044661",
+   "aToken_wbnb_balance_wbnb": 124923.43800622097,
+   "flashloan_premium_total_bps": 5,
+   "fee_pct": 0.0005,
+   "interface": "IPool(0x6807...).flashLoanSimple(address receiverAddress,address asset,uint256 amount,bytes params,uint16 referralCode) callback executeOperation(address asset,uint256 amount,uint256 premium,address initiator,bytes params) -> approve(pool, amount+premium)",
+   "max_loan_practical": "<= aToken balance 124,923.438006 WBNB"
+  },
+  "balancer_v2_vault": {
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "code_bytes": 24512,
+   "wbnb_balance_wei": "435286748097377",
+   "wbnb_balance_usd": 0.19863584376089877,
+   "verdict": "insufficient liquidity (0.000435 WBNB dust)"
+  },
+  "pancake_v2_pair_flashswap": {
+   "pair": "0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae",
+   "wbnb_reserve_raw": "13556016865915217279996",
+   "usdt_reserve_raw": "6202022332598605483734634",
+   "wbnb_liquidity_usd": 6186062.084287628,
+   "interface": "IPancakePair.swap(uint amount0Out,uint amount1Out,address to,bytes data) with callback pancakeCall(address sender,uint amount0,uint amount1,bytes data)",
+   "fee_bps_implied": 25.0
+  },
+  "repayment_math_10_wbnb": {
+   "borrow_10_wbnb_usd": 4563.333127625157,
+   "aave_premium_0.05pct_wbnb": 0.005,
+   "repay_wbnb": 10.005,
+   "repay_usd": 4565.614794188971,
+   "post_roundtrip_wbnb_no_loan_fee": 9.935459047934811,
+   "post_roundtrip_usd": 4533.880941160403,
+   "shortfall_vs_zero_fee_wbnb": 0.0645409520651885,
+   "shortfall_vs_zero_fee_usd": 29.452186464754206,
+   "shortfall_vs_aave_wbnb": 0.06954095206518929,
+   "shortfall_vs_aave_usd": 31.733853028567143,
+   "verdict": "cannot repay; round-trip venue fee/impact alone exceeds principal"
+  }
+ },
+ "hypothesis_2_acquisition_only_flashloan": {
+  "tested": "borrow USDT, buy WBNB, bypass swap back to USDT and repay",
+  "math_500_usdt_roundtrip": {
+   "start_usdt": 500,
+   "wbnb_bought": 1.0900508554245174,
+   "usdt_back_approx": 497.0973384247707,
+   "venue_loss_usd": 2.576777878917653,
+   "aave_fee_0.05pct_usd": 0.25,
+   "usdt_back": 497.42322212108235
+  },
+  "verdict": "cannot profit; round-trip venue spread > saved fee; loan repayment shortfall"
+ },
+ "hypothesis_3_lp_receipt_pt_flashloan": {
+  "applicable": false,
+  "reason": "required asset is underlying WBNB; no LP/receipt/PT token avoids the WBNB principal or repayment; Aave flashLoanSimple directly lends WBNB"
+ },
+ "hypothesis_4_flashloan_plus_collateralized_loop": {
+  "applicable": false,
+  "reason": "no yield/rebate loop; protocol pays nothing to attacker; borrowing against collateral adds interest and still requires closed cycle with negative spread"
+ },
+ "hypothesis_5_cross_chain_or_non_atomic": {
+  "possible": true,
+  "description": "Acquire WBNB/USDT non-atomically from ETH treasury via Across, swap via Rats, exit via Across; no atomic requirement for fee bypass but all-in negative and >$500 needed for $5 fee save",
+  "min_for_5usd_fee_save_notional_usd": 625.0,
+  "verdict": "uneconomic"
+ },
+ "final_determination": "feasible lender exists (Aave V3 BSC, 124,923 WBNB liquidity, 5 bps fee; Pancake pair 13,587 WBNB) BUT flashloan cannot be repaid/profitable; fee bypass creates no absolute positive return. Flashloan unnecessary for attack mechanics: a caller only needs own tokenIn to execute, not borrowed capital, and max fee saved at $500 budget is $4.00 (<$5)."
+}

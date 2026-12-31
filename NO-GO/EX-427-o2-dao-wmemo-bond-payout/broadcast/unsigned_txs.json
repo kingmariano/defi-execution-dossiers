@@ -1,0 +1,69 @@
+{
+  "note": "EX-427 unsigned transaction templates (NO-GO). NOT signed; never sign or broadcast from agent. Amounts/calldata reflect fresh pin block 104491246 fork. Operator must replace 0x000...bEEF and deadline and regenerate via run.sh/forge script with PRIVATE_KEY from env.",
+  "verdict": "NO-GO",
+  "chain_id": 43114,
+  "explorer": "https://snowtrace.io",
+  "transactions": [
+    {
+      "step": "1_optional_approve_wmemo",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b",
+      "value_wei": 0,
+      "data": "0x095ea7b3000000000000000000000000350c5aee79679e239f670ca1a5e695c78329979bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "note": "Approve bond 0x350c5a for wMEMO; generated for placeholder spender/bond, operator address not embedded."
+    },
+    {
+      "step": "2_buy_wmemo_and_deposit",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0x350c5aEe79679E239f670ca1A5E695C78329979b",
+      "value_wei": 0,
+      "data": "0x8dbdbe6d0000000000000000000000000000000000000000000000000000c1a7ee32b60000000000000000000000000000000000000000000000000000000000000009c4000000000000000000000000000000000000000000000000000000000000beef",
+      "deposit_notes": "First call Router 0x60ae616a swapExactAVAXForTokens{value: getAmountsIn(212927000000000,[WAVAX,wMEMO])[0]} (fresh quote 492323571558795 wei AVAX) then approve wMEMO to bond; deposit(amount=212927000000000, maxPrice=2500, depositor=operator). Replace 0x...bEEF with operator EOA. Template only; regenerate with cast calldata for your address."
+    },
+    {
+      "step": "3_wait_432001s_then_redeem",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0x350c5aEe79679E239f670ca1A5E695C78329979b",
+      "value_wei": 0,
+      "data": "0x1feed31f000000000000000000000000000000000000000000000000000000000000beef0000000000000000000000000000000000000000000000000000000000000000",
+      "note": "Only after lastTime+432000 <= block.timestamp. Returns 851708 raw OTWO (9 dec)."
+    },
+    {
+      "step": "4_approve_otwo_router",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0xAA2439DBAd718c9329a5893A51a708C015F76346",
+      "value_wei": 0,
+      "data": "0x095ea7b300000000000000000000000060ae616a2155ee3d9a68541ba4544862310933d4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "step": "5_swap_otwo_to_gohm",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0x60aE616a2155Ee3d9A68541Ba4544862310933d4",
+      "value_wei": 0,
+      "data": "0x38ed173900000000000000000000000000000000000000000000000000000000000cfefc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000beef000000000000000000000000000000000000000000000000000000006b49d1ff0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000aa2439dbad718c9329a5893a51a708c015f76346000000000000000000000000321e7092a180bb43555132ec53aaa65a5bf84251",
+      "note": "Swap 851708 raw OTWO -> gOHM via Router (fresh fork out 144547635731972 raw gOHM)."
+    },
+    {
+      "step": "6_swap_gohm_to_wavax",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0x60aE616a2155Ee3d9A68541Ba4544862310933d4",
+      "value_wei": 0,
+      "data": "0x38ed1739000000000000000000000000000000000000000000000000000083771e7b1e04000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000beef000000000000000000000000000000000000000000000000000000006b49d1ff0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000321e7092a180bb43555132ec53aaa65a5bf84251000000000000000000000000b31f66aa3c1e785363f0875a1b74e27b85fd66c7",
+      "note": "Replace amount with actual gOHM balance. Fresh fork out 91960007171885377 wei WAVAX."
+    },
+    {
+      "step": "7_unwrap_wavax",
+      "chainId": 43114,
+      "from": "<OPERATOR_EOA_REPLACE>",
+      "to": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+      "value_wei": 0,
+      "data": "0x2e1a7d4d0000000000000000000000000000000000000000000000000146b523a905c941"
+    }
+  ]
+}

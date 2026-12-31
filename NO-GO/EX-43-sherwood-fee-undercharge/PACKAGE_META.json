@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-43",
+  "protocol": "Sherwood",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1000.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Fee undercharge is an own-note fee discount, not profit: own 1000 USDG deposit -> 997.5 USDG withdrawal, absolute net -2.5 USDG before gas (-$2.59 incl 2.9M gas at 0.0201 gwei), max positive extraction $0",
+    "Dossier net_usd=2.5 counted whale-gifted principal as profit; PoC funded attacker via vm.prank and measured ending balance from zero; own-capital live fork at block 143723357 proves negative net",
+    "Value conservation caps outflow at input note: sumIns+publicAmount=sumOuts and publicAmount=extAmount-fee, so payout = V - pFee < V at every size",
+    "Ethereum sibling state changed vs dossier (0.00023 ETH claimed -> live 1.267727834513 ETH at block 26682440) but same own-note fee formula gives no positive extraction"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,16 @@
+{
+ "ethereum": {
+  "provider": "Aave V3 Pool",
+  "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+  "weth": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  "aweth": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+  "aweth_total_supply_weth": "2329835.9180046706",
+  "aweth_code_size": 2400,
+  "pool_code_size": 2400,
+  "note": "Huge WETH liquidity exists, but the attack target is FuroStream's internal BentoBox WETH share balance (currently 0 on Ethereum), which is not an ERC20 and cannot be flash-loaned. Borrowing WETH cannot increase FuroStream's shares; exact 5 bps Aave fee would only add repayment cost. Flashloan unnecessary (zero principal; gas only)."
+ },
+ "other_chains": {
+  "note": "No flashloan of required asset is needed on any chain: exploit requires only native gas for two transactions plus self-deployed malicious ERC20. Atomic flashloan is impossible because prepare sets stream.startTime=block.timestamp and withdraw requires block.timestamp > startTime in a later block. No LP/receipt/PT token is involved; BentoBox internal shares are not ERC20. Collateralized loop inapplicable (no yield/reward)."
+ },
+ "final": "unnecessary (capital is dust / gas only; non-atomic two-block exploit)"
+}

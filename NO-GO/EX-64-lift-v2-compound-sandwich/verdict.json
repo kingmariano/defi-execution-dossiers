@@ -1,0 +1,166 @@
+{
+  "ex_id": "EX-64",
+  "protocol": "LIFT V2 (LaunchpadFactoryV4 + LaunchHook, Uniswap V4 launchpad)",
+  "chain": "Arc mainnet (chain id 5042)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 37616682,
+  "state_checked_at": "2026-12-22T01:04:56Z",
+  "min_capital_usd": 100.07,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed/identified on Arc (100 USDC working capital returned in same tx; 100 USDC fits $500; no verified Arc flash-loan market)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 1.05,
+  "max_profit_usd": 1.26,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across v3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arc SpokePool 0x9b4A302A548c7e313c2b74C461db7b84d3074A84; 100 USDC quote output 99.9858 USDC, fee 0.0142 USDC (0.0142%), fill ~2s, min 0.500133 USDC, max instant 27,292.314873 USDC. Fallback Circle CCTP USDC Arc domain 26 (burn-and-mint native USDC, standard no protocol fee ~15 min, fast lower fee/seconds). Arc native gas token is USDC (18dp native / 6dp ERC20 0x3600...0000); no separate gas-token purchase, keep ~0.05 USDC.",
+  "bridge_route_chain_to_eth": "Across Arc SpokePool 0x9b4A302A548c7e313c2b74C461db7b84d3074A84 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: 1.2635 USDC quote output 1.24906 USDC, fee 0.01444 USDC, fill ~8s, min 0.500133; 100 USDC quote fee 0.024315, output 99.975685. Then Uniswap V3 mainnet 0.05% USDC->ETH pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (~$0.015 L1 gas at 0.06475 gwei). Fallback CCTP Arc domain 26 -> Ethereum domain 0 (standard no fee ~15 min; fast lower fee/seconds) or CEX.",
+  "private_mempool": "Arc is a permissioned Malachite-BFT L1 (~0.5 s blocks) with USDC gas and price-fee ordering; public nodes do not gossip transactions to outsiders (no Ethereum-style public mempool). No Flashbots Protect/MEV Blocker equivalent; submit via private/own node RPC (https://rpc.mainnet.arc.io or provider) with priority fee, single atomic tx. Copycat: first successful tx drains BIRDIE pending to ~0.32 USDC; competitor replay reverts on cooldown 0x11d1c18c/pending; residual race to be first via sequencer/relay visibility.",
+  "siblings": [
+    {
+      "target": "BIRDIE (primary)",
+      "chain": "Arc 5042",
+      "address": "token 0x5EEAc08de1E49a049281DA67Eae4b90AeB9D0087; poolId 0xe27e6335685d6751b6b1819b66b35032e9ae58599136c4bbaa5a226ab16e662b",
+      "tvl_or_balance": "pending low/high 56,958,626 / 56,958,626 (113.92 USDC); pool liquidity 1.3025e18; tick 409199; lpFee 0",
+      "estimated_extractable_usd": 1.273341,
+      "status": "live; optimized gross 1.273341 USDC; net ETH treasury ~$1.05 (<$5); one-shot; immediate repeat reverts 0x11d1c18c",
+      "evidence": "arc_live_reads_pinned.json; live_fork_test.log"
+    },
+    {
+      "target": "CATTAX",
+      "chain": "Arc 5042",
+      "address": "token 0x9015F66c67F2D308106FD922EAbe9A0d33460087",
+      "tvl_or_balance": "pending low 80,147,788 / high 101,968,431 (182.12 USDC); tick 403521; 5%+5% tax",
+      "estimated_extractable_usd": 0,
+      "status": "optimized grid best -0.1944 USDC (loss); higher params revert pending error 0xeb5d280b",
+      "evidence": "optimizer_grids.log; siblings_live_pending_275.json"
+    },
+    {
+      "target": "ARC (EURC quote)",
+      "chain": "Arc 5042",
+      "address": "token 0xe5a98da99958dc1ae5acd7ab33a77adb4f910087",
+      "tvl_or_balance": "pending high 35,630,600 EURC (~38.13 USD), low 0",
+      "estimated_extractable_usd": 0,
+      "status": "not individually fork-tested; smaller pending and tax; likely <$0.5",
+      "evidence": "siblings_live_pending_275.json"
+    },
+    {
+      "target": "Other 272 Arc LIFT pools",
+      "chain": "Arc 5042",
+      "address": "see siblings_live_pending_275.json",
+      "tvl_or_balance": "14 pools pending>0 (total pending low 140,501,100 + high 205,112,691 raw ~345.6 quote units); 124 gross-only pools (~82.4 quote units gross); 275 launches total",
+      "estimated_extractable_usd": 0,
+      "status": "not individually fork-tested; aggregate capture bound ~$4.8<5 even at BIRDIE 1.12%; top rest UP 4.9/4.5 USDC, UNCOOL 2.97 EURC",
+      "evidence": "siblings_live_pending_275.json"
+    },
+    {
+      "target": "Robinhood Chain V4 deployment",
+      "chain": "Robinhood 4663",
+      "address": "factory 0xC739229Dc490EE67f3472604f4ADdd57178489C6; hook 0x2c668601193e4A081DD82604785e436AFf6a2aCC",
+      "tvl_or_balance": "different bytecode (factory 23,282 bytes, hook 23,315 bytes); live; pending not enumerated",
+      "estimated_extractable_usd": 0,
+      "status": "UNVERIFIED exploit; not fork-tested",
+      "evidence": "addresses/lift-v2.json"
+    },
+    {
+      "target": "Other EX dossiers duplicate check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; unique EX-64",
+      "evidence": "extractables/README.md; pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Economic threshold: optimized live BIRDIE gross is only 1,273,341 raw USDC = 1.273341 USDC; first-use Arc gas 2,304,845 gas x 25 gwei = 0.057621 USDC -> 1.215720 on Arc; ETH treasury bridge/swap round-trip ~0.1694 -> net ~$1.05 (<$5 threshold). Best-case predeployed on Arc ~$1.264.",
+    "One-shot: pending drained 56,958,626 -> 54 low and 56,958,626 -> 320,268 high (113.59693 USDC spent); immediate repeat reverts selector 0x11d1c18c (240-block cooldown per decompile); no loop exceeds $5.",
+    "Sibling CATTAX (larger 182.12 USDC pending) is tax-negative: best optimized gross -0.1944 USDC; other 14 pending pools are small and aggregate theoretical capture bound <~$4.8 (<$5) even at BIRDIE's 1.12% capture rate.",
+    "Bug is NOT fixed/false positive: hook bytecode 22,832 bytes/keccak 0x4ab6ea22... unchanged, pending unchanged, permissionless compound eth_call succeeds, fork reproduces 1,273,341 raw; verdict flips if a low-tax pool accrues enough pending for >$5 net (roughly >$450 pending at 1.12% capture) or multi-pool batch >$5.",
+    "Arc USDC 0x3600 native precompile cannot execute in local revm; fork uses MockUSDC with exact pinned hook/PM balances; real-node compound eth_call succeeded; no broadcast performed (hard rule)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified Arc hook source, logic/bytecode/pause/config change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Codehash/size/factory/pending checks; compound eth_call preflight; non-proxy immutable bytecode exercised at pin; abort on change"
+    },
+    {
+      "risk": "Smart contract: Arc native USDC precompile semantics / local-fork model change",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verified node eth_call compound at pin; seeded exact hook/PM balances; dry-run fork test; --skip-simulation fallback; no broadcast performed"
+    },
+    {
+      "risk": "Market: BIRDIE price/liquidity move or pool drained; creator tax/lp fee",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic tx; live fork simulation; exact pending preflight; no leftover token assert; tiny notional"
+    },
+    {
+      "risk": "Execution: gas spike/deployment cost, RPC/nonce/failure, cooldown",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas ~0.0576 USDC; preflight exact pending and compound eth_call; atomic rollback; sweep recovery; abort on mismatch"
+    },
+    {
+      "risk": "MEV/copycat/front-run: competitor sees pending and replays first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Arc no public mempool gossip; private/own RPC; priority fee; first call drains pending; single atomic tx"
+    },
+    {
+      "risk": "Bridge/repatriation: Across/CCTP failure, min deposit, fee erodes tiny profit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across ~2-8s with CCTP standard fallback; leave USDC on Arc if useful; fees priced into net (~$1.05)"
+    },
+    {
+      "risk": "Regulatory/legal: MEV/launchpad tax interaction, sanctions/KYC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless public DeFi, no KYC/sanctions gate in path; $1.27 notional; policy review if needed"
+    },
+    {
+      "risk": "Counterparty: factory owner EOA/admin/creator tax/fee distributor accounting",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No admin call in path; hook.setFactory one-shot; pending/fees on-chain verified; distributor clone matches"
+    },
+    {
+      "risk": "Economic: sub-$5 one-shot profit below campaign threshold",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Documented NO-GO; run.sh requires ACKNOWLEDGE_NO_GO and CONFIRM_BROADCAST; do not broadcast"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX64Attack.s.sol",
+    "broadcast/src/LiftSandwich.sol",
+    "broadcast/src/MockUSDC.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX64Fork.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/arc_live_reads_pinned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/live_fork_test.log",
+    "evidence/optimizer_grids.log",
+    "evidence/pinned_block_37616682.json",
+    "evidence/siblings_live_pending_275.json",
+    "verdict.json"
+  ]
+}

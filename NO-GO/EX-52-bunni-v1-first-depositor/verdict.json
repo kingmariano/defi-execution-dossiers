@@ -1,0 +1,117 @@
+{
+  "ex_id": "EX-52",
+  "protocol": "Bunni v1 (BunniHub v1.0.1)",
+  "chain": "Ethereum mainnet (chain id 1); same CREATE3 BunniHub bytecode also on Arbitrum, Optimism, Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682715,
+  "state_checked_at": "2026-12-22T01:41:47Z",
+  "min_capital_usd": 12.15,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic flashloan impossible because donation must persist across a separate victim deposit transaction; acquisition-only unnecessary (capital ~$12.15 dust under $500); no lender can manufacture victim orderflow",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 Ethereum mainnet (chain id 1) is the ETH treasury chain; gas token is native ETH; acquire USDC/WETH via Uniswap V3 USDC/WETH 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 or transfer/CEX; no bridge needed.",
+  "bridge_route_chain_to_eth": "none \u2014 same chain Ethereum mainnet; profit is raw USDC+WETH (e.g. 2,499,998 raw USDC + 1,690,935,254,377,575 wei WETH on simulated $20 victim, gross $4.99964); swap USDC->WETH->ETH via Uniswap V3 pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (0.05% fee + gas) or hold/CEX; no bridge; expected current profit $0 because no victim.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (default PRIVATE_RPC_URL) or MEV Blocker https://rpc.mevblocker.io / bloXroute / Merkle / Titan; submit.sh runs forge script script/BunniFirstDepositor.s.sol:BunniFirstDepositorScript --rpc-url \"$PRIVATE_RPC_URL\" --broadcast --skip-simulation -vvvv. Never submit arm tx to public mempool: arming reveals seeded token and searchers can copycat/sandwich the first victim deposit; official UI multicall+Zap sharesMin mitigates ordinary users.",
+  "siblings": [
+    "BunniHub v1.0.1 0xb5087F95643A9a4069471A28d32C569D9bd57fE4 on Ethereum/Arbitrum/Optimism/Polygon: same runtime 22,781 B keccak 0xdbdf3c2c...749c7e across 4 chains; no victim events since 26679894; expected $0",
+    "Fresh USDC/WETH 500 key pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 ticks -887200..887200: fork-proven with simulated $20 victim -> attacker +2,499,998 raw USDC +1,690,935,254,377,575 wei WETH = $4.99964 gross (<$5 before gas/swap); no live victim",
+    "85 active Ethereum BunniToken supplies all match dossier at pin; 140 active tokens all chains / 263 zero-supply tokens per dossier; only zero-supply owed token 0x9DcD...9F62 has 1 wei liquidity/owed -> $0",
+    "Legacy Bunni hubs v1.0.0 0xa048ff56741E8B43430F5CEa085405316EA4Ea52 and v1.0.2 0x29380c6b8B2b67a1A27e4C5B3815A842A1F4c60D: 0 NewBunni events/value per dossier; dormant, not active vulnerable family",
+    "Other EX first-depositor dossiers EX-12 ICHI, EX-29 Infinite Trading Protocol, EX-07 Chamber Vaults, EX-74 Firebird: distinct protocols/addresses, same bug class only; no duplicate/overlap",
+    "Caps: victim existence/orderflow decisive; official Bunni UI multicall + Bunni Zap sharesMin mitigates normal path; no permissionless trigger"
+  ],
+  "blockers": [
+    "No victim depositor and trigger cannot be manufactured permissionlessly: Deposit/Withdraw/Compound/NewBunni/SetProtocolFee/PayProtocolFee logs from 26679894 through 26682715 are all zero; all 85 active Ethereum BunniToken supplies match dossier; no armed totalSupply=1 token with material liquidity.",
+    "Expected profit now $0 / max extractable now $0: deploy+seed+donate alone pays nothing; attacker must wait for an external third-party BunniHub.deposit on its seeded token.",
+    "Even a simulated $20 victim yields only 2,499,998 raw USDC + 1,690,935,254,377,575 wei WETH = $4.99964 gross (live ETH $1478.49/USDC $0.99984), below $5 before gas/swap; needs victim >~$20-25 to clear $5 net; min conditional capital ~$12.15.",
+    "Official Bunni website combines deployBunniToken+deposit in one multicall and Bunni Zap enforces sharesMin, mitigating natural UI flow; only direct hub/integrator non-atomic deposits are exposed and none observed.",
+    "Dossier evidence state_pinned.json recorded protocolFee 0.05e18, but on-chain at both 26679894 and 26682715 is 0.1e18 (100000000000000000); no SetProtocolFee event in range; does not affect deposit/withdraw first-depositor math.",
+    "Not loopable: each cycle requires a fresh token and a new victim deposit; no protocol yield loop; loops=0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code/state change, owner Safe fee update, token already seeded/supply nonzero, callback/deposit revert",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash/owner/Safe/protocolFee/fresh key/supply==0; executor checks addedLiquidity>1e9, shares>1, totalSupply==1; fork-tested at pin"
+    },
+    {
+      "risk": "Market: ETH/USDC price drift changes seed/donation ratio and USD profit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Quote at pin; recompute donation V/2 from live slot0; tiny size; deterministic $20 gross <$5"
+    },
+    {
+      "risk": "Execution: gas/RPC failure, nonce/ordering, key handling, failed mint callback",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Guarded run.sh/submit.sh, chain-id/codehash checks, helper handles mint callback, dry-run fork tests, no keys in files"
+    },
+    {
+      "risk": "MEV/front-running: copycat seeds same key, sandwich/front-run victim, public mempool reveals arm",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker private submission; official UI multicall+sharesMin mitigates UI victims; arm only around known victim; no private mempool can manufacture victim"
+    },
+    {
+      "risk": "Bridge/repatriation: none on Ethereum base case; same-chain swap only",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge; USDC/WETH->WETH/ETH via Uniswap V3 0.05% pool or hold/CEX"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting a victim deposit, securities/stablecoin/sanctions jurisdiction",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "NO-GO read-only; no broadcast; legal review required if a victim ever appears; not legal advice"
+    },
+    {
+      "risk": "Counterparty: victim never acts, official UI/integrator awareness, Safe owners/off-chain monitoring",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not arm speculatively; abort/unwind donation via harvest if no victim; monitor Deposit logs"
+    },
+    {
+      "risk": "Token behavior: USDC blacklist/fee, WETH unwrap, Uniswap V3 fee accounting",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-tested actual USDC/WETH; tiny amounts; withdraw amountMin guards; revoke approvals"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/BunniFirstDepositor.s.sol",
+    "broadcast/src/BunniFirstDepositorExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/BunniFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/block_headers.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run.log",
+    "evidence/events_since_pin.json",
+    "evidence/exit_liquidity.json",
+    "evidence/fork_verify.log",
+    "evidence/live_state.json",
+    "evidence/negative_controls.log",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "evidence/source/BunniHub.sol",
+    "evidence/source/BunniToken.sol",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

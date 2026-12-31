@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-359",
+  "protocol": "Clanker",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77059838,
+  "state_checked_at": "2026-12-30T03:45:43Z",
+  "min_capital_usd": 0.04,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed; top attack preloads unbacked TAKE within unlock (zero principal), top gross $0.038 < gas/fees; Aave V3 Base 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 exist but borrowing adds fees and cannot make <$5 stream profitable",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.030922,
+  "max_profit_usd": 0.42,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Base ETH via Relay (live 0.01 ETH quote: out 0.009980110549801193 ETH, fee 0.000019889450198807 ETH = 0.199%, ~1s, 1 step); fallback Base canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~2-5 min, L1 gas); Base gas token is ETH so no gas swap needed.",
+  "bridge_route_chain_to_eth": "Base WETH -> Ethereum ETH via Relay (live 0.01 WETH quote: out 0.009949559666006549 ETH, fee 0.000050440333993451 ETH = 0.504%, ~5s, 2 steps unwrap/swap+bridge); fallback unwrap WETH then canonical L2StandardBridge 0x4200000000000000000000000000000000000010 withdraw (7-day challenge) or CEX; proceeds for token-denominated fees require v4 swap to WETH first; at $0.038 gross dust bridge minimum/policy UNVERIFIED.",
+  "private_mempool": "Base OP Stack L2 has no public pending-tx mempool; no official Flashbots Protect/MEV Blocker Base endpoint. Submit via own node/direct sequencer RPC or private builder route (e.g. configure PRIVATE_RPC_URL; optional keyless merkle base endpoint verify before use); single atomic unlock->preload->collect tx; copycat can race same pending fee or next swap's hook auto-collects honestly",
+  "siblings": [
+    "Old locker v1.0 0x63D2DfEA64b3433F4071A98665bcD7Ca14d93496 unpatched; fresh pin BUNKER position 1146603 pending=0 (4,045,841.541967855326390380 BUNKER at dossier pin 76,336,074, collected by next swap); FeeLocker recipient credits 28,752,236.736 BUNKER + 0.0019525 WETH r1",
+    "Top pending token 0x51FF8D8c50C097f00eD4B7f2dB041B499E45DB07: fee0 WETH 24,799,305,727,285 wei = 0.0000247993 WETH = $0.038262 spot; fork attack gain 24,551,312,670,012 wei = $0.037878 gross, gas 751,390",
+    "325 old-locker active tokens in blocks 76.5M-77.059M: 203 nonzero, aggregate pending spot $0.41949; per-tx gas ~$0.007 makes individual collection negative; 60 older tokens (Jul/Oct/Dec 2025) all pending=0",
+    "Patched v1.1 locker 0xffA37784D619F228D8B379d287a4D7282e500762 code 0xf442a5... rejects direct calls (hook-only + delta guard); v5 FeeEscrow/claim helper no comparable sweep",
+    "Duplicate/overlap check: pocs/INDEX.csv has only EX-359 Clanker; no prior EX-01..EX-340 Clanker locker report; EX-400/401 vs EX-51 and EX-371 vs EX-150 unrelated"
+  ],
+  "blockers": [
+    "Profit < $5: at fresh pin 77059838 BUNKER pending fee=0; 325 active-token scan: 203 nonzero aggregate spot $0.41949; top single token 0x51FF has 0.0000247993 WETH ($0.038262), fork-realized gross $0.037878; 60 older tokens all zero; no token/aggregate reaches $5 even before costs.",
+    "After all-in costs top single token net ~$0.015-0.031 (gas 751,390 * 0.006000585 gwei = $0.006956 L2 + L1 data fee + ETH funding ~0.015-0.031); 203 separate txs gas ~$1.41 > $0.419 gross; realizable net <$0.05.",
+    "No time-accruing/repeatable stream: old-locker hook auto-collects pending fees at the start of the next swap; no attacker stake/lock/epoch/referral/vesting; waiting accrues to recipients, not attacker; dossier example was already <$5 ($3.73) at its own stale pin and is now 0.",
+    "Bunker dossier pin state stale: 4,045,841.541967855326390380 BUNKER pending at block 76,336,074 is 0 at fresh pin after next swap hook collection; recipients' credited claims increased correspondingly."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: old locker owner/upgrade or factory/admin change; old locker code could be replaced? (v1.0 is immutable non-proxy but owner can withdraw stray ERC20/ETH only)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify old locker code hash 0x49a98b52... and FeeLocker/PositionManager/PoolManager hashes at pin; old locker source verified; tx preflight checks code and tokenRewards; execute only if gate appears"
+    },
+    {
+      "risk": "Market: pending fees auto-collected by next swap; low liquidity/dust value; no repeatable fee stream",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Exact StateView pending-fee formula preflight; only collect if pending value > gas+bridge+$5; at pin max $0.038 so no action"
+    },
+    {
+      "risk": "Execution: revert due dust swap in _handleFees (20% leg), out-of-gas, L1 data fee, nonce/ordering, RPC errors",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Leave ~1% dust so _handleFees succeeds; fork-simulate; fixed gas with buffer; private RPC; atomic revert bounds loss to gas"
+    },
+    {
+      "risk": "MEV/front-running: copycat races pending fee/preload; hook next swap collects; sandwich exit swap if token-denominated",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Single atomic tx via own node/private endpoint; top fee is dust and uncompetitive; no large inventory exposed; do not public-mempool"
+    },
+    {
+      "risk": "Bridge: Relay/CCTP funding/repatriation fees and latency; dust minimum; wrapped WETH/USDC",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Bridge only if net >$5; live Relay quote 0.199% ETH->Base and 0.504% Base WETH->ETH; canonical Base bridge fallback; keep ETH on Base"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless interference with fee recipients/ToS; sanctions/jurisdiction; securities",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No victim targeting; own execution; check jurisdiction/ToS; no securities; current verdict no tx"
+    },
+    {
+      "risk": "Counterparty: old locker owner 0xEea96d.../factory admin 0xEea96... can rotate fee recipients/collectors; FeeLocker/hook/pool owner; deprecated factory",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify live owner/code hashes; no privileged role needed; old locker immutable logic; monitor owner actions; abort if state changes"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC20/fee-on-transfer/revert; broken swap in _handleFees; hook MEV module blocks collection for new pools",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork exact token runtime; require valid tokenRewards and liquidity; simulate collect/sweep; abort on revert/dust swap failure"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/Exploit.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/base_code_hashes.json",
+    "evidence/base_cross_chain_quotes.json",
+    "evidence/base_eth_usd_chainlink.json",
+    "evidence/base_gas_price.json",
+    "evidence/base_pinned_block.json",
+    "evidence/broadcast_dry_run.log",
+    "evidence/bunker_live_state.json",
+    "evidence/clanker_calculations.json",
+    "evidence/clanker_pending_scan_325_active_tokens.json",
+    "evidence/fork_fresh_BUNKER_pending_probe.log",
+    "evidence/fork_fresh_top_token_WETH_attack.log",
+    "evidence/old_token_sample_60.json",
+    "verdict.json"
+  ]
+}

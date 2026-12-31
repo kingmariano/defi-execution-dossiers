@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-240",
+  "protocol": "Swing",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.05,
+  "max_profit_usd": 0.05,
+  "min_capital_usd": 0.003946,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic ceiling: fresh gross is 53,946 micro USDC.e ($0.053946); conservative gas 264,850 gas at 275 gwei = 0.07283375 MATIC ($0.003946); net on-chain $0.0500 << $5 GO threshold (absolute gross ceiling <$0.06).",
+    "One-time non-loopable: only 1 MATIC exists in the legacy contract; after swap contract balance is 0 and second call reverts UniswapV2: INSUFFICIENT_OUTPUT_AMOUNT; no other legacy contract holds >$0.000001, and v2+ residuals (32.32 USDC.e Polygon, 2.01 USDC BSC, etc.) revert swap(0) and are onlyOwner-trapped.",
+    "Repatriation destroys value: live LI.FI/Squid quote for 0.053946 USDC.e -> USDC Ethereum charges $0.1539 gas-receiver fee (2.87x input, net ~-$0.10); any bridge/CEX fixed cost >$0.054; net to ETH treasury <= $0.",
+    "Dossier errors: claimed net ~$0.056313 but own arithmetic gives 0.053416; fresh output dropped to 53,946 (-4.2%) and optimal distribution changed from [0,0,1,0,0,0] to [1,0,0,0,0,0]; live gas price includes 25 gwei priority fee (275 gwei total); 'zero capital' ignores ~0.073 MATIC gas.",
+    "What flips verdict: contract holds >= ~$5 equivalent of real tokens (e.g. >=90 MATIC/POL at live price), or POL price rises >~$5 per MATIC (~92x), or a new unprivileged bug exposes the trapped v2+ 32.32+ USDC.e; none exists now."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

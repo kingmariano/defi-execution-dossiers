@@ -1,0 +1,105 @@
+{
+  "ex_id": "EX-22",
+  "protocol": "Goose Finance",
+  "chain": "BSC",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 140736220,
+  "state_checked_at": "2026-12-22T00:23:33Z",
+  "min_capital_usd": 0.765,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Pancake V1 WBNB/EGG pair 0xd1B59D11316E87C3a0A069E80F590BA35cD8D8D3 (flash swap, 0.2% fee; alternate BUSD/EGG pair 0x19e7cbECDD23A16DfA5573dF54d98F7CaAE03019)",
+  "flashloan_fee_usd": 11.96,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 7.99,
+  "max_profit_usd": 7.99,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> BSC BNB via LI.FI LayerSwap live quote 2026-12-22: 0.0005 ETH -> 0.00166077 BNB, ~22s, minimum 0.0005 ETH, LI.FI fixed $0.0019 + LayerSwap fee $0.0074 + Ethereum source gas $0.0212; gas token BNB acquired in same bridge. Fallbacks: Relay/Stargate/deBridge via LI.FI or Binance CEX BNB withdrawal (KYC, ~0.0005-0.001 BNB fee, minutes-hours).",
+  "bridge_route_chain_to_eth": "Profit auto-swapped EGG->WBNB->native BNB in attack tx via Pancake V1 router 0x05fF2B0DB69458A0750badebc4f9e13aDd608C7F (expected 0.018514684725 BNB at pinned block). BSC->ETH via LI.FI Relay: ~0.02007 BNB -> ~0.0058878 ETH, ~5s, fixed $0.0221 + relayer gas $0.0069 + 0.46% service $0.0385 + BSC gas $0.0029; fallbacks LayerSwap BNB->ETH (~24s), Stargate/deBridge, CEX BNB deposit. Net after all gas/exit/bridge costs $7.99.",
+  "private_mempool": "BSC: use bloXroute BSC Protect RPC https://bsc.rpc.blxrbdn.com (chain id 56 live) or PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance / 48Club https://rpc.48.club; submit with forge script src/GooseAttack.s.sol:GooseAttackScript --rpc-url \"$PRIVATE_RPC_URL\" --broadcast (PRIVATE_RPC_URL env); alternative 48Club Puissant eth_sendPrivateTransaction at https://puissant-builder.48.club/. No trustless canonical Flashbots on BSC; do not use public mempool (copycat or dust-harvest griefing).",
+  "siblings": [
+    "BSC VaultChef 0x3F648151f5D591718327aA27d2EE25edF1b435D8 pid 60 / StrategyGooseEgg 0x09806632AAbc99ae43a8644f336F38f9F559B26B: 9,243,765.86 EGG staked (~$8,727) + 61,775.22 EGG pending (~$58.3); optimized net $7.99; LIVE, unique code hash 0x3c5bc90f...",
+    "BSC legacy VaultChef 0x3c78... pid 13/14/15 EGG-want strategies 0xabd0/0x1881/0x8919: wantLockedTotal=0, sharesTotal=0, idle 0/0/0.000177 EGG, MasterChef pid25 amount 0; dust <$0.001; not viable",
+    "BSC current VaultChef pid59 StrategyCakeStaking 0x46a2F30a0c212D0B8aC64b4F8eDB63EFe03a8ee8: want CAKE (2,530.27 CAKE), idle EGG 0; not affected",
+    "BSC GooseDollarChefV2 0x4006243f6f067d06db15799848229209e96126bb: 9 active GUSD/Cake-LP pools, different family, no EGG-want pools; not affected",
+    "BSC Pancake V1 BUSD/EGG pair 0x19e7cbECDD23A16DfA5573dF54d98F7CaAE03019: 10,758,488 EGG / 10,156.97 BUSD, 0.2% fee; alternate flash/exit route; duplicate scan found no other EX dossier covering Goose Finance"
+  ],
+  "blockers": [
+    "No fatal blocker. Operational abort conditions enforced by broadcast/run.sh + script: chain id != 56; pool60 want/strat changed; strategy paused or owner changed; pendingEgg < 60,000 EGG; pair1 EGG reserve <= 6,319,664.56 EGG; bnbOut < 0.0166 BNB; missing CONFIRM_BROADCAST/PRIVATE_KEY gates.",
+    "Not immediately loopable: after one extraction pendingEgg=0 and a second identical attack loses 7,776.586 EGG (negative control); re-arm requires ~2 days accrual for positive net (~3 days for >$5) at 18,064.5 EGG/day.",
+    "Thin EGG liquidity (~$10.1k-$10.5k per V1 pair) and admin pause power (EOA 0x9e40...) remain operational limits; use private BSC route and re-run dry-run immediately before broadcast."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: strategy/VaultChef unexpected pause, owner/admin change, hidden guard, token behavior",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight verifies live code hashes, pool60 want/strat, paused=false, owner=VaultChef; live fork simulation before broadcast; EGG is standard verified ERC20; no proxy/upgrade"
+    },
+    {
+      "risk": "Market: EGG price collapse, thin liquidity, exit slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic EGG->BNB swap same tx via deep V1 pair (8.65k EGG vs 10.1M reserve, <0.02% impact); minBnbOut=0.0166 BNB floor reverts degraded exit; BUSD pair alternate"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/order mistake, wrong chain, key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh chain-id=56 check, dry-run default, explicit CONFIRM_BROADCAST and PRIVATE_KEY gates; fresh low-balance key from secret store; preflight simulation; atomic revert safe"
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat or dust-harvest griefing",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Use bloXroute BSC Protect / PancakeSwap MEV Guard / 48Club private RPC via PRIVATE_RPC_URL; single atomic tx; never public mempool; fresh key"
+    },
+    {
+      "risk": "Bridge: Relay/LayerSwap contract risk, quote drift, delay, wrapped-asset issue",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small 0.0005 ETH funding; live quote with min amounts; profit remains native BNB on BSC; fallback LayerSwap/Stargate/deBridge/CEX; no wrapped asset locked"
+    },
+    {
+      "risk": "Regulatory/legal: exploit classification, jurisdiction, AML/KYC, token status",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small user-owned action; no KYC path; consult counsel before execution; no sanctions-listed counterparties known"
+    },
+    {
+      "risk": "Counterparty: VaultChef admin pause power, MasterChef Timelock, off-chain admin dependence",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight checks paused/owner/state; execute immediately; private tx; admin cannot alter strategy code without ownership change detected"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/GooseAttack.s.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_exit_quotes.json",
+    "evidence/broadcast_dry_run_goose.log",
+    "evidence/calculations_goose.py",
+    "evidence/calculations_goose_output.json",
+    "evidence/code_verification.json",
+    "evidence/flash_lenders_bsc.json",
+    "evidence/fork_live_goose.log",
+    "evidence/fork_tests_goose.sol",
+    "evidence/incident_anchor.json",
+    "evidence/live_reads_bsc.json",
+    "evidence/pinned_block_bsc.json",
+    "evidence/private_mempool_checks.json",
+    "evidence/siblings_goose_live.json",
+    "verdict.json"
+  ]
+}

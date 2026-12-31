@@ -1,0 +1,170 @@
+{
+  "ex_id": "EX-161",
+  "protocol": "Fixes Launchpad",
+  "chain": "Flow",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 175445626,
+  "state_checked_at": "2026-12-24T19:52:00Z",
+  "min_capital_usd": 7.53,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Increment SwapPair 0x2a4891e141a64884 (FLOW/USDC pair, reserves 2,511,538.67121211 FLOW / 32,786.55159715 USDC); SwapInterfaces.FlashLoanExecutor interface; live flashloanRateBps=0 (0 bps fee); fork-tested 900 FLOW borrow + 900 FLOW repayment PASS at height 175445626. Not needed: own capital $7.53 << $500.",
+  "flashloan_fee_usd": 0.0,
+  "loopable": true,
+  "loops": 15,
+  "expected_profit_now_usd": 6.34,
+  "max_profit_usd": 6.34,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> USDC on Ethereum (Uniswap V3 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640) -> StargatePoolUSDC Ethereum 0xc026395860Db2d07ee33e05fE50ed7bD583189C7 (EID 30101) -> StargateOFTUSDC Flow EVM 0xAF54BE5B6eEc24d6BFACF1cce4eaF680A8239398 (EID 30336; quoteSend nativeFee 0.000819020517990788 ETH ~$1.263; quoteOFT 10-15 USDC receipt 1:1; min 1 unit; seconds-minutes) -> Flow VM bridge FlowEVMBridge 0x1e4aa0b87d10b141 USDC EVM->Cadence -> Increment SwapRouter 0xa6850776a94e6551 pair 0x2a4891e141a64884 (30 bps volatile): 6.20 USDC -> 471.31600251 FLOW. Fallback CEX Crypto.com/Coinbase or bridge.flow.com/Superbridge; Flow account storage buffer included.",
+  "bridge_route_chain_to_eth": "Reserve 122 FLOW for Stargate nativeFee 121.899018825482914275 FLOW paid on Flow EVM (deposit native FLOW via EVMAddress.deposit native bridge 0x0000000000000000010000000000000000; gasPrice 80.19 gwei); swap 1,065.32609817 FLOW -> 13.92152004 USDC on Increment pair 0x2a4891e141a64884 (30 bps fee, quoted at height 175445626); Flow VM bridge Cadence USDC -> Flow EVM USDC 0xF1815bd50389c46847f0Bda824eC8da914045D14 (burn/release, no fee); StargateOFTUSDC Flow EVM 0xAF54BE5B6eEc24d6BFACF1cce4eaF680A8239398 (EID 30336) -> Ethereum StargatePoolUSDC 0xc026395860Db2d07ee33e05fE50ed7bD583189C7 (EID 30101): 13.921520 USDC -> 13.899746 USDC receipt (0.1564%); Uniswap V3 QuoterV2 0x61fFE014bA17989E743c5F6cB21bF9697530B21e USDC->WETH 0.05% at Ethereum block 26702735 -> 0.009007287057182777 WETH (~$13.89); unwrap to ETH; L1 gas ~163k at 0.124 gwei (~$0.031); exit net $13.8633; funding cost $7.5277; net profit $6.3356. Fallback CEX FLOW deposit or bridge.flow.com USDC.",
+  "private_mempool": "Flow has no EVM-style public pending-tx mempool or Flashbots/MEV-Blocker relay; transactions gossip to collection/consensus nodes. Mitigation: submit via trusted/own Flow Access node, execute atomic combined buy+4-sale reentrant tx (tx/attack_combined.cdc, compute limit 9999) so failed/copycatted pools revert cleanly losing only flow compute fee <$0.001; do not split buy and attack into separate txs; no public announcement.",
+  "siblings": [
+    {
+      "target": "$RDB pool (primary)",
+      "chain": "Flow",
+      "address": "0x84509c2a28c0de41",
+      "tvl_or_balance": "301.32536912 FLOW + 18,973,989.40 RDB",
+      "estimated_extractable_usd": 2.68,
+      "status": "fork-verified atomic combined PASS; +290.86775879 FLOW gross (~$3.77 at 0.012955, 2.68 net after exit allocation)",
+      "evidence": "flow_fork_combined_rdb.log; flow_calculations.json"
+    },
+    {
+      "target": "$SFF pool",
+      "chain": "Flow",
+      "address": "0x763991b1118c20e7",
+      "tvl_or_balance": "199.60805859 FLOW",
+      "estimated_extractable_usd": 2.49,
+      "status": "fork-verified PASS; +192.62637795 FLOW",
+      "evidence": "flow_fork_combined_sff.log"
+    },
+    {
+      "target": "$WAVE pool",
+      "chain": "Flow",
+      "address": "0x50a5877cb54ce2fb",
+      "tvl_or_balance": "137.66796395 FLOW",
+      "estimated_extractable_usd": 1.72,
+      "status": "fork-verified PASS; +132.80109449 FLOW",
+      "evidence": "flow_fork_combined_wave.log"
+    },
+    {
+      "target": "$FFR pool",
+      "chain": "Flow",
+      "address": "0x0ad212f89f63aded",
+      "tvl_or_balance": "51.70933340 FLOW",
+      "estimated_extractable_usd": 0.64,
+      "status": "fork-verified PASS; +49.51382474 FLOW (subject fee 0.5% residual 0.256 FLOW)",
+      "evidence": "flow_fork_combined_ffr.log"
+    },
+    {
+      "target": "Other 11 active pools (ROGER/BUCKSY/VENUS/USDC/TRUMP/RUG/OLDO/BIFF/CAM/RND)",
+      "chain": "Flow",
+      "address": "0xf5e1e769f8cc612a,0x790b8e6b2fa3760b,0x282cd67844f046cf,0x054cdc03e2b159f3,0xa9102e56a8b7a680,0x2fc0d080618ee419,0x3a15920084d609b9,0x30c7989ef730601d,0xce0ebd3df46ea037,0x0169af3078d4efff",
+      "tvl_or_balance": "50.19450262 FLOW total across 10 pools",
+      "estimated_extractable_usd": 0.83,
+      "status": "modelled from live on-chain view state; same code path; not individually forked",
+      "evidence": "flow_pools_raw.json; flow_calculations.json"
+    },
+    {
+      "target": "$TIT / $FLOW / $TORU / $FIX",
+      "chain": "Flow",
+      "address": "0x1437d34056f6a49d,0x65929e41f67275de,0x9f8b11f87bdbde26,0xb9cd93d3bb31b497",
+      "tvl_or_balance": "0.0567 / 0.0650 / 0 / 0 FLOW",
+      "estimated_extractable_usd": 0,
+      "status": "TIT and FLOW net-negative after fees; TORU zero; FIX inactive/handovered",
+      "evidence": "flow_pools_raw.json"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: Fixes code upgrade/handover or sellTokens guard added; pool flow/supply changes",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Pinned FixesTradablePool sha256 64881c3e...b588; preflight_state.cdc per pool; abort on active=false or >0.5% flow change; atomic tx"
+    },
+    {
+      "risk": "Smart contract: compute limit 9999 reverts 4-sale variant on a smaller pool",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "4-sale tested on RDB/SFF/WAVE/FFR; atomic revert rolls back buy; skip failed pool or recompute; top 3 alone still net >$5"
+    },
+    {
+      "risk": "Market: FLOW/USDC price, DEX slippage or thin exit liquidity",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live pair reserves 2.51M FLOW/32.8k USDC; 1,065 FLOW is 0.04% pool; quote verified; 0.3% fee; CEX fallback"
+    },
+    {
+      "risk": "Execution: Flow key/sequence/signature algorithm error or wrong account",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Guarded run.sh dry-run default; temp flow.json from env only; no keys in repo; compute limit 9999; preflight; plan order"
+    },
+    {
+      "risk": "MEV/copycat: Flow collection ordering race drains pool before our tx",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Atomic combined tx; own/trusted Access node; no announcement; failed tx reverts buy and loses only compute fee"
+    },
+    {
+      "risk": "Bridge/exit: Stargate/LayerZero/VM bridge failure, relay delay, USDC depeg",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified Stargate/Flow bridge contracts and live quoteOFT/quoteSend at pins; bridge.flow.com/Celer/CEX fallback; USDC $0.9998"
+    },
+    {
+      "risk": "Regulatory/legal: cross-chain exploit/bridge classification, sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only audit of permissionless public contracts; legal review before real execution; no KYC-gated target"
+    },
+    {
+      "risk": "Counterparty: token subject/admin or protocol fee changes / pauses",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live active flags, protocol fee 0.5%, subject fees 0 or 0.5% verified; abort on change"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/EX161DryRunFork.cdc",
+    "broadcast/README.md",
+    "broadcast/contracts/ReentrantSeller.cdc",
+    "broadcast/flow.json",
+    "broadcast/plan.json",
+    "broadcast/run.sh",
+    "broadcast/scripts/get_flow_balance.cdc",
+    "broadcast/scripts/pool_flow.cdc",
+    "broadcast/scripts/preflight_state.cdc",
+    "broadcast/scripts/token_balance.cdc",
+    "broadcast/submit.sh",
+    "broadcast/tx/attack_combined.cdc",
+    "broadcast/tx/deploy_attack.cdc",
+    "broadcast/tx/fund.cdc",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/flow_calculations.json",
+    "evidence/flow_contract_hashes.json",
+    "evidence/flow_exit_quotes_and_economics.json",
+    "evidence/flow_flashloan_pair900.log",
+    "evidence/flow_fork_combined6_compute_limit_exceeded.log",
+    "evidence/flow_fork_combined_ffr.log",
+    "evidence/flow_fork_combined_rdb.log",
+    "evidence/flow_fork_combined_sff.log",
+    "evidence/flow_fork_combined_wave.log",
+    "evidence/flow_fork_poc_original_rdb.log",
+    "evidence/flow_pool_params.json",
+    "evidence/flow_pools_raw.json",
+    "evidence/flow_siblings_duplicates.json",
+    "evidence/flow_symbols_inscription_cost.json",
+    "evidence/flow_tradablepool_fees.json",
+    "evidence/flow_tvl_live.json",
+    "evidence/pins.json",
+    "evidence/prices.json",
+    "verdict.json"
+  ]
+}

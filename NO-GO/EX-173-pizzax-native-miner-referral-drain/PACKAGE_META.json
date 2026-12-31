@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-173",
+  "protocol": "PizzaX",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 3.99,
+  "min_capital_usd": 1.72,
+  "loops": 120,
+  "maturity_days": 120,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 threshold: best tested live net is $3.9913 at 120d, 30% deposit (gross 9,504,419,990,296,272 wei = 0.009504419990296272 BNB = $4.3506; gas 11,277,627 units = $0.2581; Relay funding+repatriation impact ~$0.1012); absolute gross pool ceiling 0.010496756579646115 BNB = $4.8049 is below $5 before any costs",
+    "Time gate: accrual requires >=86,400s per sell and one sell per day; 0-day round-trip loses 414,251,613,068,567 wei (81.5% of deposit); optimal maturity 120 days = 2027-04-23T19:56:29Z",
+    "Atomic flashloan impossible: Aave V3 BSC aWBNB 124,833.2565 WBNB (5 bps), Venus vBNB 482,023.4797 BNB, Pancake WBNB/USDT deep, but multi-day accrual cannot repay in same tx; same-block recovery loses 81.5%",
+    "Sibling pools cannot close gap: USDT miner gross cap $0.2899 vs extra daily gas >=$0.30; PizzaX-token miner gross cap $0.0013; aggregate net remains <$5",
+    "What would flip: live pool balance >=~0.012 BNB at current BNB price (or BNB >=~$570 at current pool) so max net >$5; monitor live pool/owner state before any execution"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

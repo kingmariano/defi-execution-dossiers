@@ -1,0 +1,39 @@
+{
+ "controls": [
+  {
+   "name": "early withdraw / withdrawAll / emergencyWithdraw before bonusEnd",
+   "result": "all revert Error('not yet'); fork EX54Live test_EarlyWithdrawRevert and EX54Fork test_EarlyWithdrawLocked",
+   "evidence": "fork_tests.log"
+  },
+  {
+   "name": "withdraw succeeds at block == bonusEndBlock (inclusive)",
+   "result": "EX54Live test_MaturityAndBlockTime withdraw_at_end_ok=1; earliest gate block 118192000 (dossier used end+1)",
+   "evidence": "fork_tests.log"
+  },
+  {
+   "name": "deposit 1 block before end yields negligible reward",
+   "result": "10M SINGLE deposit at end-1 -> pending 0.06685 SINGLE (~$0.0000014); cannot shorten 24.5d lock economically",
+   "evidence": "EX54Route test_OneBlockReward"
+  },
+  {
+   "name": "price-normalising arbitrage after attacker buy",
+   "result": "500 native USDC spend: attacker final 348.684070 native USDC = -151.315930 USD loss; arb extracts 499.068765 USDC.e by selling 18,952,221.58 SINGLE",
+   "evidence": "EX54Arb test_ArbRestoresPrice; EX54Fork test_NegArbRestoresPrice"
+  },
+  {
+   "name": "VVS V3 native<->bridged USDC round trip",
+   "result": "500 native -> 500.290536 bridged -> 499.900003 native; roundtrip_delta -99,997 atomic (-$0.10)",
+   "evidence": "EX54Route test_V3SwapRoundtrip"
+  },
+  {
+   "name": "other 67 Cronos SmartChef pools",
+   "result": "only p40 active (bonusEnd>pin, totalStaked>0); ended pool 0x4d8a insolvent by 2,053,150.50 SINGLE but no active emission and no new claim acquisition",
+   "evidence": "allpools_scan.json"
+  },
+  {
+   "name": "dossier core leveraged-farming audit",
+   "result": "not re-run; dossier/fork logs show 1000-run + 128-run fuzz no unprivileged path in Bank/Worker/WMasterChef; finding is isolated legacy SmartChef bug",
+   "evidence": "research wave_12 logs (read-only reference)"
+  }
+ ]
+}

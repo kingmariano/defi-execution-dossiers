@@ -1,0 +1,6 @@
+# UNVERIFIED items — EX-433
+- Contract source is verified=False (PulseScan/Sourcify null; metadata IPFS gateways 429/403 at dossier recon). Logic re-derived by executing deployed bytecode on a fresh fork at block 28,443,022 and from dossier heimdall/panoramix decompilation (codehash unchanged 0xb378d31d...6707). Exact Solidity source text remains UNVERIFIED but all relevant behavior was executed.
+- Live bridge quote/minimum for 0.017-0.15 USD of PLS is not obtainable from the bridge API without a wallet transfer; fee schedule cited from cryptospecting.com verified 2026-10-19 (0% ETH->PulseChain, 0.30% PulseChain->Ethereum, 65 confirmations, 5/8 validators). Live contract code presence checked; no transaction was made. Irrelevant to verdict because profit ceiling $0.17 is far below $5 and bridge/claim gas alone exceeds it.
+- PulseX V2 exact swap fee not read from factory (assumed 0.29% typical); impact on $0.15 notional < $0.0005.
+- No private mempool/relay found for PulseChain (no Flashbots Protect/MEV Blocker support); treat as no private mempool.
+- Owner EOA intent to not call getAll()/CHANGE_OWNERSHIP cannot be verified; owner nonce still 8 and balance 66,510.51 PLS at fresh pin, no logs since dossier pin.

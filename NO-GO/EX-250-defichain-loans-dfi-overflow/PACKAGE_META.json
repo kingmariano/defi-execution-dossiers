@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-250",
+  "protocol": "DefiChain Loans",
+  "chain": "DeFiChain (native mainnet, v4.2.5)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 1e-05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Decisive: no permissionless exit/repatriation; realizable net = $0. All valuable DFI pools (BTC/ETH/USDT/USDC/BCH/LTC/SOL/DOT/DOGE-DFI, spot $630,554.56) have status=false and CPoolPair::Swap rejects 'Pool trading is turned off!' (source poolpairs.cpp:464; only gov/foundation can change, consensus/poolpairs.cpp:104-156); only active DFI pool is DUSD-DFI whose DUSD (implied $0.00347, CoinGecko $0.00382) has zero external tickers",
+    "Loan module frozen: getloaninfo at pin 6726230 has loanValue 0.0, 0 open auctions; all 100 listprices entries return 'no live oracles for specified request'; dToken-DUSD pools active but dTokens have no oracle redemption/external market",
+    "No permissionless funding/exit bridge: MetaChain EVM RPCs DNS-dead/403/429/timeout; Quantum bridge Ethereum contracts hold 0 ETH and 0 DFI/WETH/USDT/USDC/WBTC/EUROC; Polygon cDFI pool reserve $0.4603 / vol $0; CoinGecko DFI only 3 DEX tickers for separate ERC-20/BEP-20 tokens, no CEX ticker; Bitrue suspended DFI deposits/trading; fresh attacker cannot acquire 1-sat native DFI seed",
+    "Nominal upper bound from active DUSD-DFI DFI reserve is only $1,178.65 (2,743,780.811 DFI x $0.00042957) even if a permissionless DFI exit existed; active DUSD nominal $5,025 has no exit; disabled-pool $630,554.56 spot is unreachable permissionlessly",
+    "Flashloan impossible/no lender: native DeFiChain has no EVM/DeFi flashloan market, loan module frozen, no LP/flashloan market; required seed dust makes flashloan unnecessary for execution but exit blocker remains; cross-chain non-atomic substitute has no verified permissionless route",
+    "Dossier error: claimed 191 DEX pools are spending counterparty for free DFI/dTokens and attack net-positive for any nonzero liquidity; live confirms valuable DFI pools status=false, only DUSD-DFI active, DUSD depegged with no external ticker, loanValue 0 vs dossier 887.38, all oracles invalid, DFI price $0.00043 vs $0.00115 (TVL $931k not spendable)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

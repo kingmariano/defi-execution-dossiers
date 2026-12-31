@@ -1,0 +1,6 @@
+# EX-175 UNVERIFIED / caveats
+- Transaction body was built in dry-run (unsigned) against live UTxOs with pycardano 0.13.0; it was not submitted to a Cardano node/mempool per the no-broadcast rule. No node-side tx evaluation was performed; script_data_hash uses PlutusV3 cost model key 2 with Koios current ordered PlutusV3 array, and fee includes the 6,172-byte PlutusV3 script witness.
+- Exact Kraken account fee tier not verified; calculations use conservative 0.8% taker each side. Kraken withdrawal fees/minimums (ADA 1 ADA / 5 ADA min; ETH 0.00014 ETH / 0.000168 ETH min) are from the live Kraken support page retrieved 2026-12-24.
+- Cross-chain fallback bridges (Wanchain/Rosen) and instant-swap services were not live-quoted; treated as UNVERIFIED fallback only, not used for the GO economics.
+- Cardano native script execution units in transaction use conservative ex_units (mem 1,600,000, steps 520,000,000) above Aiken PoC evaluation (774,099 / 255,041,172). Exact on-chain execution may be lower (lower fee slightly) or could exceed if context differs; if phase-2 fails, collateral total 3.82 ADA (~$0.49) is forfeited.
+- Dry-run collateral UTxO was taken from the public admin wallet address only to exercise tx construction; the real broadcaster must use their own funded address with >=5 ADA pure-ADA UTxO.

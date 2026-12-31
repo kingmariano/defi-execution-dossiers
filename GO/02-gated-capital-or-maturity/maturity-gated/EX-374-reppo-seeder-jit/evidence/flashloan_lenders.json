@@ -1,0 +1,58 @@
+{
+ "pinned_block": 77089636,
+ "lenders": {
+  "AaveV3": {
+   "REPPO.balance": "0",
+   "WETH.balance": "171659052948867",
+   "USDC.balance": "123471942"
+  },
+  "BalancerV2": {
+   "REPPO.balance": "0",
+   "WETH.balance": "20424205618097782354",
+   "USDC.balance": "53117238809"
+  },
+  "MorphoBlue": {
+   "REPPO.balance": "0",
+   "WETH.balance": "93824096710417704640001",
+   "USDC.balance": "178371630580331"
+  },
+  "UniswapV3_REPPO_USDC": {
+   "REPPO.balance": "10784218557086039589284659",
+   "WETH.balance": "0",
+   "USDC.balance": "95556450436"
+  }
+ },
+ "hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "required_asset": "REPPO",
+   "required_amount_wei": 5,
+   "aave_v3_base_pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+   "aave_reppo_reserve": "NOT_LISTED (getReserveTokensAddresses(REPPO) reverts; pool REPPO balance 0)",
+   "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "balancer_reppo_balance_wei": "0",
+   "morpho_blue": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+   "morpho_reppo_balance_wei": "0",
+   "uniswap_v3_pool": "0xdf7470b0Fc66F216aD687416958C115e72AaD1fb (fee 3000 = 0.30%)",
+   "uniswap_v3_reppo_balance_wei": "10784218557086039589284659",
+   "fee_math": "flash 5 wei REPPO -> fee ceil(5*3000/1e6)=1 wei -> repay 6 wei; seed spends all 5 wei, so caller still needs own REPPO; and exploit is two-phase across epoch rollover (seed before 2026-12-30T13:26:01Z, claim after), so no atomic tx can complete the exploit.",
+   "verdict": "impossible atomically (multi-block epoch gate); seed-tx-only flashloan adds contract complexity for <=$0.0000000000000001 of asset and cannot cover its own fee without own REPPO"
+  },
+  "2_acquisition_only_flashloan": {
+   "tested": "borrow WETH/USDC via Uniswap V3/Aave, swap to REPPO, seed 5 wei, sell remainder, repay in one tx",
+   "math": "buy 0.094283661 REPPO costs 1e12 wei ETH=$0.001574 (fork); leftover token sale recovers ~$0.001572 minus 0.3-1% pool fee; flash overhead/gas plus callback contract > dust capital; not needed",
+   "verdict": "feasible only with custom callback contract, economically pointless; capital is dust"
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+   "verdict": "not applicable: no LP/receipt/PT token involved; veREPPO is vote escrow and not required"
+  },
+  "4_flashloan_plus_collateralized_loop": {
+   "verdict": "not applicable: no collateral/debt loop; any loop adds fee without increasing seeder share"
+  },
+  "5_cross_chain_non_atomic": {
+   "why_atomic_impossible": "VeReppo.currentEpoch() advances only with block.timestamp; epochLength=172800s; epoch 201 ends 2026-12-30T13:26:01Z (28,859s after pin); claim requires epoch < currentEpoch",
+   "best_funding": "own ETH treasury -> Base via Relay (0.0002 ETH deposit, ~$0.02 relayer fee + ~$0.089 source L1 gas quote) or Base canonical bridge; swap 0.000001 ETH to 0.094 REPPO on Uniswap V3 WETH/REPPO fee 10000 pool 0x2EF682...",
+   "capital_required_usd": 0.404
+  },
+  "6_final": "unnecessary (capital is dust: 5 wei REPPO = $8.1e-20 + ~$0.0285 gas + ~$0.11 funding; flashloan fee would exceed asset cost; atomic path blocked by epoch rollover)"
+ }
+}

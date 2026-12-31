@@ -1,0 +1,36 @@
+EX-185 preflight: chain=4663 stage=1 currentRound=1254 pot0=4244046945969413 arena_eth=4244046945969413 codehash=0x17d4fe7feccc8418460316267d8dccb6646460e4f4d7af2cbd847854a41d586a
+NOTE: settle(0,100)+play(0.001 ETH) must land in the same round; run near the end of the current round (roundEnd 1254 = 1798149600).
+DRY RUN (no --broadcast). Simulating preflight/plan...
+No files changed, compilation skipped
+Traces:
+  [103457] Ex185Capture::run()
+    ├─ [0] VM::envOr("STAGE", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("DRY_RUN", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [6323] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::currentRound() [staticcall]
+    │   └─ ← [Return] 1254
+    ├─ [32440] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::result(0) [staticcall]
+    │   └─ ← [Return] false, [0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000], [0, 0, 0], [0, 0, 0], [false, false, false], 0x0000000000000000000000000000000000000000, 0, 0, false
+    ├─ [2572] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::playerCount(0) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2946] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::pendingFlips(0) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3584] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::pot(0) [staticcall]
+    │   └─ ← [Return] 4244046945969413 [4.244e15]
+    ├─ [337] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::SETTLE_DELAY() [staticcall]
+    │   └─ ← [Return] 900
+    ├─ [6687] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::roundEnd(0) [staticcall]
+    │   └─ ← [Return] 1793635200 [1.793e9]
+    ├─ [3584] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::pot(0) [staticcall]
+    │   └─ ← [Return] 4244046945969413 [4.244e15]
+    ├─ [3584] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::pot(1254) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2572] 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1::playerCount(1254) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ emit Plan(stage: 1, round: 1254, pot0: 4244046945969413 [4.244e15], livePot: 0, players: 0, dryRun: true, note: "settle(0,100) then play 0.001 ETH in current round")
+    └─ ← [Stop]
+
+
+Script ran successfully.
+Dry run complete. Broadcast only with CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX185 bash submit.sh (NO-GO economics).

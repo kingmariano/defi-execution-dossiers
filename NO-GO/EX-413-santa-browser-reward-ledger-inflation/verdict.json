@@ -1,0 +1,108 @@
+{
+  "ex_id": "EX-413",
+  "protocol": "Santa Browser",
+  "chain": "Aptos (chain ID 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 1288987122,
+  "state_checked_at": "2026-12-30T05:02:27Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none/unnecessary: no token principal required, only ~0.03 APT gas (~$0.01); no Aave/Balancer/Uniswap flashloan venue on Aptos; inflated points/cash are non-transferable ledger numbers and cannot be flash-borrowed or collateralized",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.098,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "LayerZero/Aptos Bridge Ethereum 0x50002CdFe7CCb0C41F519c6Eb0653158d11cd907 (LayerZero V1 endpoint 0x66A71Dcef29A0fFBDBE3c6a460a3B5BC225Cd675, Aptos chain id 108) or LayerZero V2 Aptos EndpointV2 0xe60045e20fc2c99e869c1c34a65b9291c020cd12a0d37a00a53ac1348af4f43c (EID 30108); Wormhole Aptos core 0x5bc11445584a763c1fa7ed39081f1b920954da14e04b32440cba863d03e19625; Celer cBridge; Circle CCTP USDC via Wormhole; CEX fallback. Swap bridged USDC/ETH to APT for gas. Fees/min ~$0.10-1 (UNVERIFIED live quote; LI.FI has no Aptos), exceed $0.105 on-chain protocol balance",
+  "bridge_route_chain_to_eth": "Aptos->Ethereum via same LayerZero/Aptos Bridge, Wormhole, CCTP (USDC), or CEX withdrawal; fixed fees/minimums exceed entire $0.105 protocol treasury; net <= $0; live quote UNVERIFIED (no LI.FI Aptos support)",
+  "private_mempool": "Aptos has no public pending-transaction mempool or MEV relay (leader-based BFT mempool); submit via own fullnode/direct validator REST; no Flashbots-style private endpoint; copycat can also write forged ledger but there are no on-chain coins to steal",
+  "siblings": [
+    "Aptos rewards_system package 0xa9bb3bd182a7b4d632c24299cbd0435450aca66a2180c1617ee823a66ec37266: 32 modules, 0.3160718 APT total ($0.1046), 0 USDT/USDC, admin-gated payout - $0 realizable (max $0.098 with admin signature)",
+    "Other packages at same account: only rewards_system in PackageRegistry, 32 modules - $0",
+    "Other Santa Browser packages: none found (dossier discovery; DefiLlama adapter same 0xa9bb address) - $0",
+    "SANTA ERC-20 on Polygon/Base (EX-220 Guave router dust ~$0.041): unrelated token/contract, not Santa Browser rewards - $0",
+    "No other Aptos dossier or EX-01..EX-223 report targets 0xa9bb... or Santa Browser - no duplicate"
+  ],
+  "blockers": [
+    "No permissionless value realization: claim_rewards/convert/direct_admin_transfer_coins/transfer_coins all require admin signer; control Move test proves attacker claim_rewards aborts permission_denied(1)=0x50001; ledger inflation moves 0 coins",
+    "On-chain treasury < $5 and zero stablecoins: fresh balances 31,607,180 octas = 0.3160718 APT = $0.10455 at live $0.330766 (primary admin 0.2970718 APT = $0.09826; 10 delegates 0.019 APT); 0 USDT/USDC; supported_coins=[]; total_coins_distributed=0; transfer_processed_events=0",
+    "Off-chain BFF settlement UNVERIFIED and dormant: no on-chain conversion events (0), last cash event 2026-03-20T13:24:12Z; no proof API/BFF honors forged on-chain RewardAccount balances; no permissionless trigger",
+    "Not loopable/time-accruing: repeated santa_points/award_verification_bonus/setters inflate points only and yield $0 forever; no maturity date or payout stream",
+    "ETH<->Aptos bridge fixed fees/minimums exceed entire $0.105 protocol balance; no economic funding/repatriation; live bridge quote UNVERIFIED (LI.FI lacks Aptos)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: package upgraded or public setters/points path restricted",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fresh 32 module SHA-256 all match audited digest; upgrade_number 6; local Move tests 6/6; preflight asserts digest/version before any action"
+    },
+    {
+      "risk": "Market: points/cash have no market or redeemability",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Confirmed supported_coins=[], conversion_events=0, 0 USDT/USDC, total_coins_distributed=0; realizable value $0"
+    },
+    {
+      "risk": "Execution: tx fails/out of gas or attacker account unregistered",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "santa_register then santa_points; preflight REST reads; gas ~0.02-0.03 APT ($0.01); simulate locally; loss gas only"
+    },
+    {
+      "risk": "MEV/front-run: copycat calls same permissionless ledger setter",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No on-chain value to steal; no private mempool on Aptos; copycat only wastes gas; off-chain BFF race unverified"
+    },
+    {
+      "risk": "Bridge: ETH->Aptos funding and return fees/minimums exceed value",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for a $0 payout; bridge fees/minimums > $0.105 protocol balance; use existing Aptos account only if any"
+    },
+    {
+      "risk": "Regulatory/legal: submitting forged reward balances could be fraud if off-chain payout honored",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not interact with off-chain BFF/claim flow; treat as code-level finding only; NO-GO"
+    },
+    {
+      "risk": "Counterparty/admin: single admin controls package upgrade, pause, RewardManagement and all coin transfers",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Admin gate live and verified; no permissionless bypass; program dormant since 2026-03-20; cannot force admin signature"
+    },
+    {
+      "risk": "Token behavior: no transferable reward token; APT/USDT/USDC balances admin-only",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified 0 USDT/USDC and 0.316 APT total; admin-gated transfers; no token acquisition/exit path"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/preflight.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_plan.json",
+    "evidence/aptos_fresh_account.json",
+    "evidence/aptos_fresh_admins.json",
+    "evidence/aptos_fresh_ledger.json",
+    "evidence/aptos_fresh_modules_raw.json",
+    "evidence/aptos_fresh_modules_summary.json",
+    "evidence/aptos_fresh_resources.json",
+    "evidence/aptos_fresh_state.json",
+    "evidence/aptos_move_test.log",
+    "evidence/bridges.json",
+    "evidence/economics.json"
+  ]
+}

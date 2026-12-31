@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-167",
+  "protocol": "Life DAO",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -14.878,
+  "max_profit_usd": 0.153389,
+  "min_capital_usd": 3.0733,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 threshold: single-chain maximum net now $0.15339 (gross USDC.e $0.195106 - MIM $0.000045 - gas $0.04167 at 20 gwei); after USDC.e->native USDC swap $0.14692; ~33x below $5.",
+    "Cross-chain ETH-treasury economics negative: Avalanche Bridge inbound WETH minimum fee $3 + Ethereum L1 gas $0.0316 + outbound USDC.e minimum fee $12 => treasury roundtrip net -$14.878; 0.195145 USDC.e is 61x below $12 outbound minimum and realizable to ETH treasury $0.",
+    "One-shot / not loopable: full drain empties USDC.e balance to 0; second redemption with 1 wei LF pays 0 (negative control PASS); fixed residual 0.195145 USDC.e.",
+    "Owner sweep/front-run risk: owner EOA 0xf64355CCb38874DBDAAe3d604D306A8bA2c8388a can call transfer(owner,USDC.balanceOf,USDC) or setRfv(0) at any time; any copycat can execute the public 4-tx sequence first.",
+    "V2 sibling 694,063.706358 USDC.e is not unprivileged-extractable: requires nLF with no DEX pair liquidity and owner-only mint (live owner EOA; no nLF/MIM, nLF/USDC, nLF/WAVAX TraderJoe pairs)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

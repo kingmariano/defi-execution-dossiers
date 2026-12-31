@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-239",
+  "protocol": "SwapWizard (legacy v3 SwapWizardCore)",
+  "chain": "BSC/Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 5000,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Not value extraction: bypass only avoids 10 bps treasury fee on caller own exactOut swap input; no victim/protocol balance moves; net economic profit $0 at every size because caller still pays AMM price/fees and holds swapped asset; round-trip loses AMM fee/spread.",
+    "$500 budget caps fee saving at ~$0.50 (10 bps * $500) < $5 floor; reaching $5 fee saving needs >=$5,000 notional (> $500 budget) and still $0 net profit (min_capital_usd=5000).",
+    "Live fork proof is real but does not create cash: BSC 1000 USDT bypass saves 0.002192072635595707 WBNB (~$0.9990 at $455.7487/BNB); Polygon 1000 USDC saves 18.766221139587693688 WPOL (~$1.0145 at $0.05406); new cores revert R2.",
+    "Flashloan cannot turn discount into profit: Aave V3 BSC WBNB aToken holds 124,924.075 WBNB and Polygon WPOL aToken 28,369,289.7 WPOL at 5 bps, but borrowing ~$1000 + fee and reversing swap yields less than borrowed principal after AMM fee/spread; cannot repay.",
+    "Cross-chain fixed fees ($1-$4 round-trip) exceed $0.50 budget saving; net to ETH treasury $0/negative; fresh bridge quotes UNVERIFIED (Relay 429). Dossier new-core affiliate note (0,0,true) differs from live new cores (0,1,true) though still R2 guarded. What would flip: a concrete cash flow from a victim/protocol funded by the bypass (none exists in verified code)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

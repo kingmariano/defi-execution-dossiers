@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-163",
+  "protocol": "MOKEE (MokeeProtocol V3 legacy vaults)",
+  "chain": "Base (primary); BSC; Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 74760730,
+  "state_checked_at": "2026-12-24T20:02:01Z",
+  "min_capital_usd": 5.61,
+  "flashloan_feasible": false,
+  "flashloan_provider": "atomic impossible: 120s challengePeriod x2 (~5min); tested Aave V3 Base/BSC/Ethereum (5 bps; aWETH 18,702 WETH Base, aWBNB 124,832 WBNB BSC, aWETH 372,880 WETH ETH), Balancer V2 Vault (0%; 21.25 WETH Base, 6.34 BNB BSC, 1,230.73 WETH ETH), Uniswap/Pancake V3 pools; capital dust ($5.61) so non-atomic own funds",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 4.9,
+  "max_profit_usd": 5.02,
+  "maturity_days": 0,
+  "maturity_date": "N/A - ~5 minute intraday sequence (T0+303s); no >24h lock",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Base: Across L1 SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64, quote 0.00063 ETH -> 0.000628069048252842 ETH (fee 0.00000193095 ETH, ~2s; output WETH unwrap); fallback Relay 0.0007 ETH -> 0.000686355 ETH. BSC: Relay native route deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31, quote 0.0021 ETH -> 0.006981034037031092 BNB (~1-4s, min 0.006798 BNB); fallback Across ETH->BSC gives WETH (0x2170Ed0880ac9A755fd29B2688956BD959F933F8) not BNB, requires WETH->WBNB swap or official bridge. Ethereum: same-chain native ETH. Gas tokens native ETH/BNB delivered by these routes.",
+  "bridge_route_chain_to_eth": "Base: Across Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> L1 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5, quote 0.00123 ETH -> 0.001215928371043640 ETH (fee 0.0000140716 ETH, ~6s; actual 0.001217411106252842 -> 0.001203483498631263 ETH); fallback Relay 0.0012 ETH -> 0.001180407 ETH. BSC: Relay BSC->ETH quote 0.0135 BNB -> 0.003973354409068697 ETH (~4-5s, min 0.003893887 ETH; actual 0.013545320137031092 BNB -> 0.003986693147312555 ETH); fallback Binance withdrawal (fee/min/KYC > size) or Stargate (UNVERIFIED). Ethereum: already native ETH. All-in ETH treasury net $4.897 vs local $5.019.",
+  "private_mempool": "Base: no public mempool, direct sequencer RPC (https://mainnet.base.org) or private RPC via RPC_URL; copycats can race shared vault B0 between blocks. BSC: public mempool exists; use bloXroute BSC private RPC or validator/48Club endpoint via RPC_URL; never public mempool. Ethereum: Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io via RPC_URL. Non-atomic 120s challenge windows require private/protected submission of each claim/reset leg; EOA owner+heir keys separated. Copycat can drain shared B0 first; worst-case loss D+gas (~$5.61 all three chains).",
+  "siblings": [
+    {
+      "target": "MokeeProtocol V3 primary",
+      "chain": "Base",
+      "address": "0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089",
+      "liquidity_or_cap": "B0 594300000000000 wei; 7 plan entries",
+      "estimated_extractable": "gross 0.0005943 ETH ($0.9170); local net $0.9094; all-in $0.8849",
+      "status": "LIVE, fork-proven at 74760730 (drain to 0)",
+      "evidence": "evidence/mokee_live_state.json; evidence/fork_base_optimized.log"
+    },
+    {
+      "target": "MokeeProtocol V3",
+      "chain": "BSC",
+      "address": "0xcFFFE014D093d6131A1F1D321C8A1fDcdd92de73",
+      "liquidity_or_cap": "B0 6606200000000000 wei; 18 plans",
+      "estimated_extractable": "gross 0.0066062 BNB ($3.0285); local net $3.0093; all-in $2.9112",
+      "status": "LIVE, fork-proven at 141277100 (drain to 0)",
+      "evidence": "evidence/mokee_live_state.json; evidence/fork_bsc_optimized.log"
+    },
+    {
+      "target": "MokeeProtocol V3",
+      "chain": "Ethereum",
+      "address": "0x2B343FE5d93B92939Ebf26EDBe7f248f5E029695",
+      "liquidity_or_cap": "B0 800000000000000 wei; 1 plan",
+      "estimated_extractable": "gross 0.0008 ETH ($1.2344); local net/all-in $1.1005",
+      "status": "LIVE, fork-proven at 26702475 (drain to 0)",
+      "evidence": "evidence/mokee_live_state.json; evidence/fork_eth_optimized.log"
+    },
+    {
+      "target": "MokeeProtocol V4 latent",
+      "chain": "BSC",
+      "address": "0x7312478D09e4a8a824408eCa24710615aA2f865B",
+      "liquidity_or_cap": "0 wei, 0 plans; same missing decrement in code",
+      "estimated_extractable": "0 currently (latent if funded)",
+      "status": "live zero balance",
+      "evidence": "evidence/mokee_live_state.json"
+    },
+    {
+      "target": "MokeeProtocol V11 fixed",
+      "chain": "six chains",
+      "address": "0x0f3d945d... deployments: Base 0x8a55a880c8c54952996b28129ddf94919a143a44, BSC 0x95c2ae48bd760d330b8d76dbe554f44b0d642021, ETH 0xcfffe014d093d6131a1f1d321c8a1fdcdd92de73, Polygon 0xc041f30510a7524541abf364e104f211ebad5e8b, Arbitrum 0xc041f30510a7524541abf364e104f211ebad5e8b, Optimism 0x2b343fe5d93b92939ebf26edbe7f248f5e029695",
+      "liquidity_or_cap": "Base 0.0116264 ETH, BSC 0.008492 BNB, ETH 0.0021209 ETH, Polygon 12.62 POL, Arbitrum 0.000061 ETH, Optimism 0.00001 ETH",
+      "estimated_extractable": "0 by this bug (nativeBalance decremented, snapshot guarded)",
+      "status": "fixed; excluded",
+      "evidence": "evidence/mokee_live_state.json"
+    }
+  ],
+  "blockers": [
+    "Economics: gross max $5.180 across Base+BSC+Ethereum; gas $0.1608; local net $5.019; bridge spans $0.1228; all-in ETH-treasury net $4.897 < $5 GO floor (shortfall ~$0.103), with profit split across 3 chains and no loop.",
+    "Non-atomic timing: 61s inactivity + 120s challenge + second 120s challenge (~303s, 7 tx x 3 chains); atomic flashloan impossible despite ample Aave/Balancer/Uniswap liquidity; capital $5.61 under $500 not binding.",
+    "Copycat/shared-B0 race and bridge/gas variance: rival plan can drain same contract balance first (worst-case loss D+gas up to ~$5.61 across all three); 1% deposit fee and dust left; tiny absolute return cannot justify execution.",
+    "Dossier understated optimal extraction (used D leaving 6.3e12/4.0e13/1.6e13 wei dust) but omitted 7-tx intrinsic gas and bridge funding/repatriation ($0.123); corrected all-in net remains <$5.",
+    "Not a false positive: deployed bytecode unchanged; fork tests at Base 74760730 (B0 594300000000000), BSC 141277100 (6606200000000000), ETH 26702475 (800000000000000) drain to 0; V11 fixed, V4/early variants zero, no new deployments (deployer nonces match)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: contract paused or fee/timing config changed before claims",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight reads paused/protocolFeeBps/minThreshold/challengePeriod each stage; abort on mismatch; D recoverable via withdraw if untriggered"
+    },
+    {
+      "risk": "Smart contract: V3 code replaced/upgraded or V11 migration",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Verify code keccak at preflight; V3 vaults are immutable legacy contracts with no proxy"
+    },
+    {
+      "risk": "Smart contract: claim transfer failure/rounding/dust leaves unrecoverable balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests at exact pins assert vault balance 0 and exact arithmetic; use optimized D"
+    },
+    {
+      "risk": "Market: ETH/BNB price moves, bridge spreads or gas spike erases <$5 margin",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use live quotes, execute all legs promptly, run chain legs in parallel where possible, skip if net<5"
+    },
+    {
+      "risk": "Execution: nonce/ordering/RPC failure or partial 7-step sequence across 3 chains",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "--slow broadcast, dry-run, separate owner/heir keys, per-stage preflight, retry idempotently with exact waits"
+    },
+    {
+      "risk": "MEV/front-running/copycat: rival drains shared B0 before claim",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private/protected RPC (bloXroute BSC, Flashbots/MEV Blocker ETH, Base sequencer), minimize latency, one chain at a time"
+    },
+    {
+      "risk": "Bridge: Relay/Across outage/refund delay; destination WETH vs native mismatch",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use native Relay BSC/Base routes or unwrap WETH; verify min output; fallback official bridge/CEX or hold/retry"
+    },
+    {
+      "risk": "Regulatory/legal: inheritance-claim legal characterization, jurisdiction, tax",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, tiny size, no KYC route; legal review before scaling"
+    },
+    {
+      "risk": "Counterparty/admin: owner pause, feeRecipient/deployer; V3 owner is deployer EOA",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify paused/owner live; no admin needed for exploit; execute promptly; withdraw fallback"
+    },
+    {
+      "risk": "Oracle/token: no oracle dependency; native transfers via _safeTransferNative",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests confirm native payouts and source review; no ERC20 custody"
+    },
+    {
+      "risk": "Worst-case loss: D + gas + bridge fees on Base/BSC/ETH if copycat drains B0 first or execution fails",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast; if attempted, one chain at a time with private RPC and bound capital ~$5.61; abort on preflight mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/Claim.s.sol",
+    "broadcast/script/ResetAndTrigger.s.sol",
+    "broadcast/script/Stage1RegisterDeposit.s.sol",
+    "broadcast/script/Trigger.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/fork_base_optimized.log",
+    "evidence/fork_base_original.log",
+    "evidence/fork_bsc_optimized.log",
+    "evidence/fork_eth_optimized.log",
+    "evidence/lender_liquidity_summary.json",
+    "evidence/mokee_lender_liquidity.json",
+    "evidence/mokee_live_state.json",
+    "evidence/mokee_optimized_test.sol",
+    "evidence/prices.json",
+    "evidence/script_stage1_dryrun.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

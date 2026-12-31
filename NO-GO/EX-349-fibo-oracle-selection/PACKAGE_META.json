@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-349",
+  "protocol": "Fibo",
+  "chain": "Base (chain ID 8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.11,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: at fresh pin block 77061601 there is no live victim pool; currentEpoch=6144 and latestCreatedEpoch=6145 are both Cancelled(NoBets) with totalUp=0 and totalDown=0; settlementEpoch=6146 points to non-existent round status=0, so executeRoundTransition reverts NoProgress (live fork verified).",
+    "Market round state frozen 184.65 days since last round-cancellation event block 47929754 (2026-06-28T12:14:15Z); factory marketCount=1, only market 0x2ddF...; no other markets.",
+    "Permissionless executeRoundLockAndAdvance only creates empty rounds 6146/6147 (live fork verified: after 2 calls currentEpoch=6146, totalUp=0, totalDown=0); attacker cannot manufacture a counterparty; self-betting both sides loses 5% fee.",
+    "Market USDC balance 13.983172 is not attacker-extractable: 4.573828 USDC treasuryAccrued onlyOwner (withdrawTreasury revert verified); 9.409344 USDC belongs to original bettors' claims/refunds (claim keyed to msg.sender; claimable(attacker,1)=0); no transferable position token.",
+    "To reach >=$5 net in a hypothetical round with 1 USDC attacker stake requires losing-side victim pool >=$5.35 (5% fee + gas); no such pool exists; dossier example with 3 USDC pool yielded only +0.485 USDC historical / +0.425 USDC at 5% fee.",
+    "What would flip verdict: a live open round with two-sided victim liquidity >=$5.35 and a same-second Pyth straddle/selectable update; none at pin."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

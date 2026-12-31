@@ -1,0 +1,7 @@
+# EX-77 UNVERIFIED / blockers
+
+- **Live bridge quotes**: ETH->MegaETH and MegaETH->ETH quotes (LI.FI/Aori/Rabbithole, Relay, deBridge, Across) returned HTTP 429 from the public LI.FI API at check time. Canonical bridge contracts/addresses are verified from MegaETH docs; exact current third-party fees/ETA/minima are **UNVERIFIED**. Fan-out fallbacks: canonical OP Stack bridge, Rabbithole LI.FI/Aori, Across, Stargate, deBridge, Relay.
+- **USDm exit liquidity**: USDm is a $1 MegaUSD stablecoin with 2,447,608.75 USDm in Aave aToken; a direct USDm->USDC/ETH DEX quote and reverse Rabbithole USDm->USDC 1:1 conversion were not enumerated (**UNVERIFIED**). Flashloan path needs no USDm capital, and NO-GO is driven by negative live net, not exit.
+- **Future yield accrual projection**: break-even dates use the measured linear fork-warp slope 0.15683908 pUSD/day and the current Aave reserve state. Future supply-rate changes, Aave pauses, adapter migrations, or any player/competitor calling `play()` (which harvests and resets pending yield) are **UNVERIFIED** scenario risks.
+- **No private mempool**: MegaETH is an OP Stack single-sequencer EVM chain with no public mempool/Flashbots endpoint documented; sequencer/RPC ordering privacy is **not a guaranteed private bundle**. See report section 3.
+- **Competition**: pending yield has accrued since 2025-11-29 without a `play()` harvest; future gameplay/keeper activity could harvest it before the attacker. No live mempool/private orderflow protection can prevent a same-sequencer race.

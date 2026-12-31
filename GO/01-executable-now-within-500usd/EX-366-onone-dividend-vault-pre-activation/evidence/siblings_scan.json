@@ -1,0 +1,63 @@
+{
+  "onone_lane_scan": {
+    "method": "Queried dividendVaultOf(token) and coinBurnSinkOf(token) for all 32 Base coins from onone.fun/api/v1/coins across 7 legacy routers L1-L7 plus current router at pin 77072284; only 5 non-zero lane contracts found.",
+    "api_total_coins": 35,
+    "api_base_coins": 32,
+    "found_lanes": 5,
+    "vaults": [
+      {
+        "name": "SPIKE vault (primary)",
+        "chain": "Base",
+        "address": "0x7301AA3ED915BEBd446048bB775DeBE09aEE2f3B",
+        "escrow_credit_wei": 5049687570557984,
+        "asset": "ETH",
+        "value_usd_at_pin": 7.7863,
+        "status": "executable now, fork-proven",
+        "evidence": "raw_rpc_reads.json + fork_tests.log"
+      },
+      {
+        "name": "SPIKE CoinBurnSink",
+        "chain": "Base",
+        "address": "0x6AddacB7BFb9c3d6bA8212ba48a145BA448cC373",
+        "escrow_credit_wei": 5049687570558000,
+        "asset": "ETH",
+        "value_usd_at_pin": 7.7863,
+        "status": "permissionless harvest(0) burns into DEAD; standalone sandwich negative; integrated into primary Stage2 to generate fresh vault fees",
+        "evidence": "fork_tests.log; stage_analysis_fork.log; sink standalone scan all negative"
+      },
+      {
+        "name": "VAMP vault (L3)",
+        "chain": "Base",
+        "address": "0x09E9d7a60f537D9b6C378e10f2BC0B79190b3e24",
+        "escrow_credit": "1585.869822310526140718 BASECAT",
+        "value_usd_at_pin": 5.5959,
+        "status": "same zero-balance pre-activation bug; fork scan max net ~1156.86 BASECAT (~$4.08) at ~14,000 BASECAT quote (~$49.4 capital) before BASECAT->ETH exit slippage; below $5 standalone and excluded from primary max",
+        "evidence": "vamp_sibling_fork.log"
+      },
+      {
+        "name": "B1 vault (L5)",
+        "chain": "Base",
+        "address": "0x620D08c10dEFc45D0141CDd7b0C68effe9C584a8",
+        "escrow_credit": "5.127521767189440021 BASECAT",
+        "value_usd_at_pin": 0.0181,
+        "status": "same bug; net below buy/sell fees and gas (~$0.018 gross pot)",
+        "evidence": "raw_rpc_reads sibling query"
+      },
+      {
+        "name": "CLAWBOT vault (L2)",
+        "chain": "Base",
+        "address": "0x94985267F5688C1b35CE81c31747Eb0d2062759A",
+        "escrow_credit": "62568 raw USDC (0.062568 USDC)",
+        "value_usd_at_pin": 0.062568,
+        "status": "same bug; harvest swaps USDC->NVDA via v4/stock route, caller minOut=0; gross $0.06 < gas/fees",
+        "evidence": "raw_rpc_reads sibling query"
+      }
+    ],
+    "other_chains": "OnOne deployments on Robinhood(4663), Arc(5042), BSC(56), Elysium(99901) and Solana have 0 live pad launches/credits per lineage scan; no sibling credits found. Current Base router (L? current) has no legacy DividendVault credits."
+  },
+  "duplicates": {
+    "pocs_index": "Only EX-366 (line 367) and EX-367 (line 368) mention OnOne/KaiaFun; no duplicate in pocs/INDEX.csv.",
+    "existing_reports": "No execution-campaign/reports/EX-* report for OnOne before this package (grep empty).",
+    "overlaps": "None with EX-01..EX-223 or other Wave 3 groups."
+  }
+}

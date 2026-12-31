@@ -1,0 +1,47 @@
+{
+  "note": "UNSIGNED TEMPLATE ONLY. No signature, no key. EX-333 is NO-GO (destructive burn only, attacker gain 0). Fill calldata by signing the EIP-712 order with your own key via build_unsigned_tx.py (reads PRIVATE_KEY from env, never stores it); then submit from an EOA (onlyEOA requires msg.sender == tx.origin).",
+  "chainId": 8453,
+  "from": "0x<YOUR_EOA_ADDRESS>",
+  "to": "0x944477131278F358285e1750c278342BE42DEc35",
+  "value": "0",
+  "data": "0x<buy(Order,bytes,bool=true) calldata built locally; placeholder>",
+  "gas": "200000",
+  "maxFeePerGasWei": "6000000",
+  "maxPriorityFeePerGasWei": "1000000",
+  "nonce": "<your EOA nonce>",
+  "typedData": {
+    "primaryType": "Order",
+    "domain": {
+      "name": "Exchange",
+      "version": "1",
+      "chainId": 8453,
+      "verifyingContract": "0x944477131278F358285e1750c278342BE42DEc35",
+      "domainSeparatorAtPin": "0x60ac891c58c71372e3638bece2ccb202857971e6e463d2b4613ea8750ba435e1"
+    },
+    "types": {
+      "Order": [
+        {"name": "trader", "type": "address"},
+        {"name": "side", "type": "uint8"},
+        {"name": "collection", "type": "address"},
+        {"name": "tokenId", "type": "uint256"},
+        {"name": "paymentToken", "type": "address"},
+        {"name": "price", "type": "uint256"},
+        {"name": "expirationTime", "type": "uint256"},
+        {"name": "merkleRoot", "type": "bytes32"},
+        {"name": "salt", "type": "uint256"}
+      ]
+    },
+    "messageShape": {
+      "trader": "<YOUR_EOA_ADDRESS>",
+      "side": 1,
+      "collection": "0x806aB8Efb6b0Db382A76972AD97Fa830EEd1274E",
+      "tokenId": 759342,
+      "paymentToken": "0x0000000000000000000000000000000000000000",
+      "price": 0,
+      "expirationTime": "<unix timestamp > now>",
+      "merkleRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "salt": 310001
+    }
+  },
+  "explorer": "https://basescan.org/address/0x944477131278F358285e1750c278342BE42DEc35"
+}

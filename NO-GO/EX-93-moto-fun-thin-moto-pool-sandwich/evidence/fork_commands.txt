@@ -1,0 +1,14 @@
+# EX-93 fork reproduction commands (run from /tmp/opencode/ex93fork; RPC credential only from env)
+# Pinned block 26702554 (hash 0x1b1dc01c98b4408d9c286bbe9ca49f0c9ccfabe2fef39dae3489f9a5539e9561, ts 1798143359)
+
+forge test --use 0.8.26 --fork-url "$FORK_RPC_URL" --fork-block-number 26702554 \
+  --match-test "test_poc_current_sandwich_sweep" -vv
+forge test --use 0.8.26 --fork-url "$FORK_RPC_URL" --fork-block-number 26702554 \
+  --match-test "test_poc_current_sandwich_boundary" -vv
+forge test --use 0.8.26 --fork-url "$FORK_RPC_URL" --fork-block-number 26702554 \
+  --match-test "test_poc_boundary_fine" -vv
+forge test --use 0.8.26 --fork-url "$FORK_RPC_URL" --fork-block-number 26702554 \
+  --match-test "test_poc_postfreeze_atomic|test_poc_forced_attack_sweep" -vv
+forge test --use 0.8.26 --fork-url "$FORK_RPC_URL" --fork-block-number 26702554 \
+  --match-test "test_gas_postfreeze_atomic_0522" -vv
+# $FORK_RPC_URL is constructed from env (BLOCKPI_RPC_URL / DRPC_API_KEY); never stored here.

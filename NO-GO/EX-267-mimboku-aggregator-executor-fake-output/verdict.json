@@ -1,0 +1,115 @@
+{
+  "ex_id": "EX-267",
+  "protocol": "Mimboku Aggregator",
+  "chain": "Story",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26307995,
+  "state_checked_at": "2026-12-30T02:07:44Z",
+  "min_capital_usd": 9.45e-06,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: gas-only ~$0.00000945; mock token self-minted, no principal)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN ETH->IP (Story chain 1514), Stargate LayerZero V2 EID 30364 (USDC.e/USDT OFTs), or Orbiter/thirdweb bridge; live LI.FI quote hit HTTP 429 (UNVERIFIED) and fixed fee exceeds $0.01 dust",
+  "bridge_route_chain_to_eth": "Stargate USDC.e/USDT OFT or deBridge Story->Ethereum/Arbitrum; fixed bridge fee > $0.01 nominal residue so no economical repatriation at this size",
+  "private_mempool": "No documented Story private relay/public-mempool protection; submit atomic attack tx via own/direct Story RPC; no third-party mempool",
+  "siblings": [
+    "Target MimbokuExecutor 0x0fe03B89E33A1d8bebEBe1587Be7D6Da154AAb7f: 0.009998 USDT + 1 wei WIP (~$0.00999 nominal, no DEX exit) - LIVE, fork PASS",
+    "SwapRouter02Executor A266 0xa266...a7aA: holds WIP/USDC.e/DRIP/APL but owner/reactor/whitelistedCaller gated; fork admin/withdraw/execute revert - $0 extractable",
+    "SwapRouter02Executor C4F1 0xC4F1...2F44: holds USDC.e/PINKFONG/LARRY/LYRA/ARIAIP/APL/MUSIC but gated; fork revert - $0 extractable",
+    "Old executor 0xAAb7464f...cead02: permissionless executePath but zero balance - $0 extractable",
+    "Old router, reactor, V2 routers, helper: zero balances; Story-only deployment (Aeneid testnet excluded) - no mainnet siblings"
+  ],
+  "blockers": [
+    "Nominal residue only 0.009998 USDT + 1 wei WIP (~$0.009991), ~500x below $5 minimum; realizable value far below threshold even if liquid",
+    "No observable liquid exit on Story: Mimboku V2 factory getPair(USDT,WIP)=0 and getPair(USDT,USDC.e)=0; GeckoTerminal top_pools=[]/price null/volume 0; token not direct LayerZero OFT; fixed bridge fee exceeds $0.01 => realizable value $0",
+    "Static one-shot residue unchanged from dossier pin 26224404 through 26207995; no repeatable accrual/stream",
+    "Sibling executors' larger balances are access-controlled (fork tests prove unprivileged admin/withdraw/execute/reactorCallback revert); verdict flips only if executor accumulates >$5 stranded balance with a real exit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract / hidden guard / pause / upgrade",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Code hashes match dossier for 14 contracts; fresh fork 4/4 PASS; paused=false; router owner/executor unchanged"
+    },
+    {
+      "risk": "Market / exit liquidity / stablecoin peg",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Treat realizable value as $0; no Story DEX pool observed; do not bridge $0.01 alone; peg risk immaterial at dust size"
+    },
+    {
+      "risk": "Execution / gas / RPC / nonce",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain-id preflight (1514), residue check, direct RPC, simulate with run.sh; failed tx loses ~$0.00001 gas"
+    },
+    {
+      "risk": "MEV / front-running / copycat",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic attack tx (mock+fake router+router call+payout); no third-party mempool; direct RPC; copycat can only take $0.01 dust"
+    },
+    {
+      "risk": "Bridge / funding / repatriation failure or fixed fees",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Do not bridge dust alone; aggregate with larger Story funds via Stargate/deBridge; live quote UNVERIFIED due 429; fixed fee > value"
+    },
+    {
+      "risk": "Regulatory / legal / sanctions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless protocol-residue sweep; no KYC/allowlist; assess jurisdiction"
+    },
+    {
+      "risk": "Counterparty / admin rescue or protocol patch",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Execute promptly; monitor owner 0xb0b0.../executor roles; no approvals or locks required"
+    },
+    {
+      "risk": "Token behavior (bridged USDT, non-OFT)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "USDT standard 6-dp bridged token; no direct quoteSend/send; exit unavailable at size; hold/aggregate rather than bridge"
+    },
+    {
+      "risk": "Oracle failure (unused)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No oracle in exploit; prices only for reporting"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/src/MimbokuDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_routes_story.json",
+    "evidence/broadcast_pkg_fork_test.log",
+    "evidence/calculations.json",
+    "evidence/codehashes.json",
+    "evidence/defillama_story_pools.json",
+    "evidence/defillama_story_protocols.json",
+    "evidence/fork_poc_fresh.log",
+    "evidence/live_state_story.json",
+    "evidence/prices_llama.json",
+    "evidence/roles_selectors_check.json",
+    "verdict.json"
+  ]
+}

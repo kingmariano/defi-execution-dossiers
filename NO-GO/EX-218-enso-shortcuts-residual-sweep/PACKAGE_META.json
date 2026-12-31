@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-218",
+  "protocol": "Enso (EnsoRouter V2/V1 + shared EnsoShortcuts/EnsoShortcutRouter Weiroll executor)",
+  "chain": "Sei 1329 / Monad 143 / Gnosis 100 / Optimism 10 (primary Sei); BSC 56/Ethereum 1 dust excluded",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.52711,
+  "max_profit_usd": 0.52711,
+  "min_capital_usd": 0.000637,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit gate: optimized live gross across all productive chains is $0.529334, net in-chain after fresh gas ($0.000637) and 0.30% exit fee ($0.001588) is $0.527110, far below the $5 GO minimum. Even dossier gross $0.531522 was <$5.",
+    "Repatriation gate: ETH treasury realization adds fixed bridge/DEX costs; live Optimism wstETH quote loses 69.59% ($0.043758 -> $0.01333 ETH); exact quotes for other dust legs are below minimum/rate-limited; Ethereum L1 claim gas ~$0.10 exceeds most legs; funding 0.01 ETH ~$15.38 per chain. Net to ETH <= $0.5271.",
+    "One-shot mutable residual: balances are public stranded dust; any caller can sweep first; after sweep balance=0; loopable=false, loops=0, max=expected=$0.527110. No principal/lock/role.",
+    "Excluded dust: BSC BTCB net -$0.000093 after gas; Ethereum DAI $0.000001 after ~$0.104 L1 gas; Ethereum router USDC 19.93 has no sweep/rescue path (allowance 0 and no approve/rescue selector).",
+    "Sei bridge fee/time exact quote UNVERIFIED due quote-API limits/unsupported chain 1329; documented Stargate/CCTP v2 route; fallback CEX."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

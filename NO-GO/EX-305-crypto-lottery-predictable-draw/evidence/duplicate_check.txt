@@ -1,0 +1,12 @@
+EX-305 duplicate / sibling check against all 416 pocs/INDEX.csv rows and execution-campaign/reports:
+- pocs/INDEX.csv lottery-family rows:
+  EX-92 ZoomSwap IoTeX (0x... distinct; ticket multliclaim duplicate)
+  EX-305 Crypto Lottery (this dossier; 0x80b313Be000c42f1f123C7FBd74654544818Ba7c on Polygon/Celo/Avalanche)
+  EX-320 PancakeSwap Lottery BSC (distinct legacy V1 proxy/NFT; not this address)
+  EX-362 LoTerra Terra Classic (distinct wasm contract)
+  EX-410 Revoluzion BSC (distinct contract; predictable RNG)
+- execution-campaign/reports existing: EX-92, EX-320 only (distinct targets); no report mentions 0x80b313Be000c42f1f123C7FBd74654544818Ba7c.
+- Siblings with same code: BSC 56 0xbB183c396392d08B5f4b19909C7Ce58f9c86F637 and KCC 321 0xED6aDb0d3340005C24B90B810b47bd8648E20199, both runtime 23,577 bytes, native balance 0 at fresh scans (BSC block 142282296, KCC block 58683186) -> no extractable value.
+- Chain scan of 17 other EVM chains at 0x80b313... found code only on Polygon/Celo/Avalanche (and scaled address only on BSC/KCC); Ethereum mainnet code 0x and balance 0.
+- CL token DEX pairs: Dexscreener /tokens/<lottery> returns 0 pairs for 0x80b313..., BSC sibling, KCC sibling (no liquidity; token_mint not counted as value).
+- Conclusion: no duplicate; no live siblings with value. Dossier's chain/contract list is accurate.

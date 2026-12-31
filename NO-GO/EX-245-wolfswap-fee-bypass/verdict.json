@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-245",
+  "protocol": "Wolfswap (MoonSwapAggregator)",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 114734659,
+  "state_checked_at": "2026-12-30T02:00:00Z",
+  "min_capital_usd": 3.13,
+  "flashloan_feasible": true,
+  "flashloan_provider": "VVS V2 pair 0xe61Db569E231B3f5530168Aa2C9D50246525b6d6 (WCRO/USDC; reserves 69,373,928.056 CRO + 2,183,271.358 USDC at pin; Uniswap-V2-style flash swap selector 0x38d7b3cb=vvsCall; fee ~0.30%); fork-tested 100 WCRO borrowed/repaid 100.31 WCRO. Feasible but unprofitable: two VVS legs (~0.6%+price impact) exceed 0.5% fee avoided; input 100 CRO=$3.13 dust; no positive net.",
+  "flashloan_fee_usd": 0.0097,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Cronos: Relay supports chain 25 (depositEnabled=true, tokenSupport=All, withdrawalFee=25); live quotes: 0.01 ETH ($15.40 at ETH $1540.19) -> 486.421577 CRO (totalImpact -2.02%, ~1s) and 0.05 ETH ($77.01) -> 2,434.125527 CRO (-2.01%); CRO is native gas token, gas price 378.75 gwei (~$0.0036 per 300k gas). Fallback CEX Crypto.com withdrawal to Cronos (UNVERIFIED) or other bridge (UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Cronos->ETH: Relay live quote 1,000 CRO -> 0.019815852833100812 ETH (totalImpact -1.56%, ~$0.49 loss, ~1s); swap output USDC 0xc21223249CA28397B4B6541dfFaEcC539BfF0c59 -> CRO via VVS 0.3% before Relay, or Relay direct USDC UNVERIFIED (Cronos featured USDC is 0x3d7f2c478aafdb65542bcb44bceec05849999d2d, not confirmed for VVS USDC). Fallback CEX USDC/CRO deposit UNVERIFIED. Roundtrip ~4%+ exceeds any 0.5% fee avoided; realizable profit $0.",
+  "private_mempool": "Cronos EVM has no canonical Flashbots Protect / MEV Blocker / public builder private relay verified. Mitigation: own/private Cronos RPC (PRIVATE_RPC_URL/BROADCAST_RPC_URL via ./submit.sh), single atomic tx, tight min-out/slippage, split if needed. Copycat: swap spends only msg.sender native CRO and sends output to caller-chosen to; no victim approvals/custody; only own-route sandwich risk (~0.3% fee/impact).",
+  "siblings": [
+    "Cronos primary: router 0xeC68090566397DCC37e54B30Cc264B2d68CF0489, impl 0x5f473EC1a13099aEdA99185da3559f083DB5E99F v0.1.24, fee 50 bps, codehash 0xbd4c0c5f\u2026; live bug fork-tested; $0 realizable.",
+    "Polygon 0x9fB5f7Bc34cEd4dE039405D7bE26CbF1D0a420d9 -> 0x25e42f5e\u2026 v0.0.15 fee 50, owner 0xFbfF\u202666c5; live similar family, not fork-tested; $0 avoid-fee class.",
+    "Base 0xE6174feAD698da575312ae85020A3224E556f8F9 -> 0x43fcd810\u2026 v0.0.9-base fee 50; live; $0.",
+    "Avalanche 0x643dEB007DfA43c0D7BeA2155E97E61279d9a56F -> 0xc44b825c\u2026 v0.0.9-avax4 fee 50; live; $0.",
+    "Linea 0x560a20525a91Afa8f2015BCb4fD56687cE7131d4 -> 0x1085409e\u2026 v0.0.9 fee 50; live; $0.",
+    "Chiliz 0x1AD805e80b59C802f9D8059f904DCA6AC153de30 -> 0x643deb00\u2026 v0.0.5 fee 50; live; $0.",
+    "zkCronos 0x7c39eAcCd16cDAD8BFE05e1874da1BD315DB766F -> 0x12582c5e\u2026 v0.1.3 fee 60; live; $0.",
+    "MegaETH 0x33d43C9E825E863798051e4690A4856439C61a75 -> 0xb86a6e57\u2026 v0.1.17 fee 100; live; $0.",
+    "Robinhood 0x9c27F81323BEA26aa0D3FEf1107Fc45EefC26348 -> 0xb308be6d\u2026 v0.1.22 fee 100; Stable same proxy -> 0xc860f12c\u2026 v0.1.22 fee 50; Ink 0x849196B3\u2026 -> 0x9c27f813\u2026 v0.1.23 fee 100; live; $0.",
+    "Blast 0xb86a6e5702C327c5C051Bf5323Cb2bAb5E628d0c: UNVERIFIED (RPC/explorer DNS/403/unsupported).",
+    "Duplicate check: pocs/INDEX.csv 416 rows only EX-245 for Wolfswap/MoonSwapAggregator; no existing EX-01..EX-223 report covers it; EX-209/215/222/223 are different protocols/addresses class only."
+  ],
+  "blockers": [
+    "No attacker cash profit: fee bypass is avoided 0.5% protocol fee on the caller's own swap, not cash received; direct VVS router swap gives same gross output without Wolfswap fee.",
+    "Actual swap P&L negative vs holding: VVS 0.3% fee + price impact; 100 CRO -> 3.137660 USDC vs VVS mid $3.1371 (-$0.0094) + gas $0.0036; 31,850 CRO -> 998.889120 USDC vs $1002.35 mid (-$3.4643). Fee avoided $5.00 requires ~31,885 CRO (~$1,004) notional where swap net is -$3.47 before bridge costs.",
+    "Cross-chain fixed/percentage costs dominate: Relay ETH->Cronos ~2.02% and Cronos->ETH ~1.56%; at $1,004 notional roundtrip ~-$36; at 0.01 ETH min quote ($15.40) funding loss $0.31; realizable value to ETH $0.",
+    "No protocol/victim custody: router native balance 0; FeeCollector EOA 0x5808\u2026 holds 82.80 CRO but owner-only withdraw/approve/updateCode and initialized; swapOrder gated by ServiceWalletRegistry active wallets + signature; swap only spends caller's own funds.",
+    "Flashloan does not help: VVS pair flash swap feasible (fork-tested, 0.3% fee) but roundtrip two VVS swaps (~0.6%+impact) > 0.5% fee saved; no positive atomic loop; input 100 CRO=$3.13 dust."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy upgrade, owner changes Fee/FeeCollector, swap reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight verifies impl slot/codehash, owner, Fee=50, FeeCollector, WETH, version 0.1.24; dry-run and fork tests; abort on mismatch"
+    },
+    {
+      "risk": "Market: CRO/USDC price move, VVS 0.3% fee/price impact, slippage at size",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Direct VVS route avoids Wolfswap fee; tight min-out; do not trade for profit; actual one-way swap loses ~0.3% vs holding"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong chain/nonce, expired deadline",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Chain id 25, deadline +1000s, private/own RPC, preflight sender CRO balance, dry-run; gas ~$0.0036"
+    },
+    {
+      "risk": "MEV/front-run/copycat: no private mempool on Cronos; sandwich own VVS route",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Own/private RPC, single atomic tx, tight min-out, small size; swap only spends sender funds; no victim approval"
+    },
+    {
+      "risk": "Bridge/funding: Relay 2% in / 1.56% out; no verified alternative bridge; CEX fallback unverified",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live quotes captured; pre-fund small CRO if reproducing; do not bridge for profit; fallback CEX UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction/sanctions/CEX terms",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody/Relay/DEX only; lawful jurisdiction; no CEX required in primary route"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA, FeeCollector EOA, registry service wallets, upgradeable proxy",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight reads live config; no reliance on FeeCollector payout; swap path uses no admin function; no victim/protocol custody"
+    },
+    {
+      "risk": "Token behavior: native CRO wrap, USDC 6-dec standard; no fee-on-transfer/rebasing",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only WCRO/USDC standard route; exact 1:1 wrap; verify decimals/path in preflight"
+    },
+    {
+      "risk": "Worst-case loss: if broadcast from ETH treasury at $1,004 notional, VVS loss $3.47 + gas $0.004 + Relay roundtrip ~$36 = ~$39; pre-funded 100 CRO loss ~$0.013 + gas",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Never broadcast for profit; dry-run first; cap size; no leverage; keep amount dust"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/FeeBypass.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/WolfFresh.t.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_live_test.log",
+    "evidence/live_state_cronos.json",
+    "evidence/market_bridge_quotes.json",
+    "evidence/siblings_live.json",
+    "verdict.json"
+  ]
+}

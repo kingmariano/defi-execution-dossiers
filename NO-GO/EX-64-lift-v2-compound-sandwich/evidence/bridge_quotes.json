@@ -1,0 +1,51 @@
+{
+ "checked_at": "2026-12-22T01:34:26.131713+00:00",
+ "prices": {
+  "ETH_USD": 1480.36,
+  "USDC_USD": 1.0,
+  "source": "Coinbase spot API (2026-12-22 ~01:13Z); CoinGecko cross-check ETH 1480.02/USDC 0.999728"
+ },
+ "eth_to_arc": {
+  "primary": "Across v3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arc SpokePool 0x9b4A302A548c7e313c2b74C461db7b84d3074A84 (chain 5042, domain 26 in CCTP)",
+  "asset_in": "USDC (Ethereum 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48)",
+  "quote_100_usdc": {
+   "output_raw": 99985800,
+   "fee_raw": 14200,
+   "fee_pct": "0.0142%",
+   "fill_sec": 2,
+   "min_deposit_raw": 500133,
+   "max_instant_raw": 27292314873,
+   "max_short_delay_raw": 466654937738
+  },
+  "fallback": "Circle CCTP standard burn-and-mint USDC (Arc domain 26, no protocol transfer fee, standard ~15 min; fast transfer lower fee, seconds) via Circle Bridge Kit; no wrapped USDC on Arc"
+ },
+ "arc_to_eth": {
+  "primary": "Across v3 SpokePool Arc 0x9b4A302A548c7e313c2b74C461db7b84d3074A84 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+  "quotes": {
+   "1_usdc": {
+    "input_raw": 1000000,
+    "output_raw": 985798,
+    "fee_raw": 14202,
+    "fill_sec": 8,
+    "min_deposit_raw": 500133
+   },
+   "1.2635_usdc": {
+    "input_raw": 1263500,
+    "output_raw": 1249060,
+    "fee_raw": 14440,
+    "fill_sec": 8
+   },
+   "100_usdc": {
+    "input_raw": 100000000,
+    "output_raw": 99975685,
+    "fee_raw": 24315,
+    "fill_sec": 8,
+    "min_deposit_raw": 500133,
+    "max_deposit_raw": 439362622864
+   }
+  },
+  "then": "Uniswap V3 mainnet USDC->ETH 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640; L1 base fee 64,754,599 wei (0.06475 gwei) at 2026-12-22 ~01:27Z, ~156k gas incl approve ~$0.015",
+  "fallback": "Circle CCTP USDC Arc domain 26 -> Ethereum domain 0 (standard no fee, ~15 min; fast lower fee, seconds); canonical bridge not needed for native USDC"
+ },
+ "gas_token": "Arc native gas token is USDC (18 decimals native; ERC20 interface 0x3600...0000 6 decimals, 1 USDC = 1e18 native wei). No separate gas-token acquisition; bridge USDC and keep ~0.05 USDC gas buffer; Arc gas price read 25 gwei (25e9 wei = 25e-9 USDC/gas)."
+}

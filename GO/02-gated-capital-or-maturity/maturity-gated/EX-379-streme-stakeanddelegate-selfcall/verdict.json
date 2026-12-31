@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-379",
+  "protocol": "Streme",
+  "chain": "Base",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77071914,
+  "state_checked_at": "2026-12-30T04:25:58Z",
+  "min_capital_usd": 20.8,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none usable/needed: required upfront capital $7.49 donation WETH + ~$2.09 gas = $9.6 << $500; atomic repayment impossible because GDA rewards accrue over 4.8-20 days and staked tokens lock 30d (fork test unstake/transfer revert; Uni V3 1% flash callback cannot repay). Live lenders read: Aave V3 Base WETH aToken 20,981.62 WETH at 5 bps, Balancer V2 Vault 20.977 WETH at 0%, Uni V3 1% pools (A/B/C) but TF5 not listed on Aave",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 900,
+  "expected_profit_now_usd": 43.55,
+  "max_profit_usd": 44.73,
+  "maturity_days": 20,
+  "maturity_date": "2027-01-19T04:26:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH L1 -> Base ETH via Across SpokePool (Ethereum 0x5c7B... -> Base 0x09aea4...): live quote for 0.012 ETH relay fee 0.00000308 ETH (~$0.005) + L1 gas (~0.000066 ETH=$0.10 at 0.553 gwei), fill ~2 s; fallback native Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904D80F2C35 (~2-3 min, L1 gas only). Base gas token is ETH, no separate gas-token purchase.",
+  "bridge_route_chain_to_eth": "Base -> ETH L1 via Across live quotes: 0.01 ETH fee 0.0001401 ETH (~$0.216), 0.02 ETH ~0.000148 ETH, 0.035 ETH 0.0001539 ETH (~$0.238), fill ~6 s; unwrap WETH->ETH on Base, bridge, fallback Relay/LI.FI or CEX; native Base withdrawal 7-day challenge not used. Round-trip bridge/exit budget $0.34 included.",
+  "private_mempool": "Base is OP-Stack L2 with centralized sequencer and no public pending-tx mempool; tested REDACTED/base returns chain id 1 (mainnet) so no verified Flashbots Base relay; submit forge script via direct/own Base RPC in RPC_URL, execute donation+9 stakeBatch txs back-to-back without public disclosure; copycats can only dilute future units after inclusion, cannot steal helper units.",
+  "siblings": [
+    "Pool A token 0x3eb289b7ad8F1a22649a07f5D903904481A649e3 / clone 0x41f47C7dC6D77Fc9B397930d7a6009C7Bf115A06: Uni V3 pool 0x5b8D1deC... WETH 0.029566, max sell 0.009271 WETH ($14.31), live included",
+    "Pool B TF5 0x235A8147a0272d6F0B87e58c817431fbE01AEB57 / clone 0x24e9FCf0...: Uni V3 pool 0x1cF43ae1... WETH 0.011808, max sell 0.011805 WETH ($18.23), live included",
+    "Pool C token 0x02aA3827... / clone 0x169e13C1...: Uni V3 pool 0x8334b977... WETH 0.008775, max sell 0.008767 WETH ($13.53), live included",
+    "Other 446 tokens/449 unbricked vulnerable clones: live factory scan across Uni V3/V2/Aerodrome/Pancake V3 found single pool each; all remaining have WETH <=0.0031 and token price ~2.9e-39 or no exit; direct spot aggregate $1.15-$1.91; direct-only drain below gas/lock",
+    "Fixed-staking families: impl 0x87aDE29B/0x9140a67d (3 clones) and 0x213e0C29 special; V1 impl 0xC92CBcd3 no stakeAndDelegate",
+    "Duplicate check: pocs/INDEX.csv has only EX-379 Streme; grep all EX-01..EX-223 reports finds no Streme/StakedTokenV2/stakeAndDelegate; overlap candidates EX-400/401 and EX-371 are different protocols/targets"
+  ],
+  "blockers": [
+    "Maturity gate: GDA stream accrues over time; full 300-call plan harvest plateau at 20 days (2027-01-19T04:26Z from pin); earliest all-in net >= $5 at ~114.7h = 4.78 days (2027-01-03T23:10Z); no permissionless acceleration",
+    "Donation tokens are locked 30 days (lockDuration 2,592,000s) until 2027-01-29T04:26Z; profit does not require waiting for unlock (rewards claimable while locked) but worst-case locked capital $7.49 for 30d",
+    "Dossier valuation error: corrected file used reserve ratio 7.435e-13 WETH/TF5 instead of live sqrtPrice 1.0019e-10; real top-clone exit 0.00019547 WETH ($0.3017), reward extractable ~$46.05 WETH gross vs dossier ~$13.7 stock/marginal",
+    "Reward exit is capped by shallow Uniswap V3 1% pools: 0.0092706 + 0.0118051 + 0.0087673 = 0.029843 WETH original WETH sell-side liquidity; max after donation $45.99 pre-gas, $43.55 all-in (optimized N=100 $44.73)",
+    "Competition risk: permissionless unit mint; copycats can add GDA units during 20d stream and dilute share; no verified Base private relay"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: live impl/clone upgrade/pause or hidden guard",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified impl 0x39eFc and clone EIP-1167 code hashes unchanged at pin; no pause; 7/7 fork tests pass; re-run preflight"
+    },
+    {
+      "risk": "Market: shallow Uniswap V3 1% pools cap WETH exit and slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-measured sell curves; sell claims incrementally with minOut; cap harvest at plateau; max WETH capped at 0.029843 WETH"
+    },
+    {
+      "risk": "Competition/dilution: copycats add GDA units during 20-day accrual",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Execute setup in one burst, monitor totalUnits, consider lower N/higher share; copycats cannot steal credited units"
+    },
+    {
+      "risk": "Execution/gas/RPC: gas spike, failed batch, nonce/order",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chunk 100 calls/tx (~25M gas <40M base block); gas 0.006 gwei; dry-run setup; owner-only helper; retry carefully"
+    },
+    {
+      "risk": "MEV/front-running: no Base public mempool but block observers can replicate",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Direct Base RPC, rapid sequential txs, no public disclosure; atomic stakeAndDelegate per call"
+    },
+    {
+      "risk": "Bridge/funding: Across failure, L1 gas spike, withdrawal delay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Across quotes 2-6s; fallback native Base bridge or CEX; bridge budget $0.34 only; small capital"
+    },
+    {
+      "risk": "Regulatory/legal: token reward farming and fiat off-ramp",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless self-custody Base protocol interaction; no KYC/allowlist; small size; consult counsel for fiat"
+    },
+    {
+      "risk": "Counterparty/admin: Streme vault admin/LETS takeover currently zero value; protocol cannot pause clones",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Confirmed vault admin has no control over StakedToken clones/GDA flows; LETS allocation fully claimed/flow 0; not used in profit path"
+    },
+    {
+      "risk": "Token behavior: SuperToken exact transfers, 18 decimals, no fee-on-transfer; reward tokens standard",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified token code hash 0x530c3c7c..., decimals 18; fork swap succeeds; no rebase/hook"
+    },
+    {
+      "risk": "Lock/maturity: 30d donation lock and 20d stream accrual; no early unlock",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Donation only $7.49; profit claimable while locked; earliest $5 at 4.8d; min capital $20.8 gross"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/StremeExecute.s.sol",
+    "broadcast/src/StremeFarmer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_quotes_across.json",
+    "evidence/broadcast_setup_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/factory_live.json",
+    "evidence/flashloan_providers_live.json",
+    "evidence/fork_tests_fresh.log",
+    "evidence/live_pools_all.json",
+    "evidence/live_reads.json",
+    "evidence/pin.json",
+    "evidence/reward_streams_live.json",
+    "evidence/sim_farm_n300_times.log",
+    "evidence/vault_admin_live.json",
+    "evidence/vuln_clones_live_scan.json",
+    "verdict.json"
+  ]
+}

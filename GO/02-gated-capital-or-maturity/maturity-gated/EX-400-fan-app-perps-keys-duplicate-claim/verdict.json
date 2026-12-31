@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-400",
+  "protocol": "Fan App Perps (shared fan.fun Keys contract)",
+  "chain": "HyperEVM / Hyperliquid L1 (chain id 999)",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 55255118,
+  "state_checked_at": "2026-12-30T04:56:19Z",
+  "min_capital_usd": 10.11,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 working capital $10.11 all-in ($5.93 on-chain keys+gas) << $500 budget; no verified HyperEVM HYPE lender; 62-day decay accrual cannot be compressed by flashloan; per-creator 5bps flashloan fee math ~$0.0003 if a lender existed",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 25,
+  "expected_profit_now_usd": 5.11,
+  "max_profit_usd": 109.61,
+  "maturity_days": 62,
+  "maturity_date": "2027-03-02T04:56:19Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Relay api.relay.link chain 1->999 native ETH->WHYPE 0x5555555555555555555555555555555555555555 (live quote 0.0065 ETH -> 0.153853773195795351 WHYPE ~$10.07; fees ~$0.10; ~2s; min tested 0.005 ETH); unwrap WHYPE->native HYPE 1:1 for gas and key buys; fallback Arbitrum USDC Bridge2 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7 (min 5 USDC) / CoreDepositWallet 0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24 + HyperSwap V3 USDC/HYPE 0xe712D505572b3F84C1B4deB99E1BeAb9dd0E23c9 (0.30%) or CEX.",
+  "bridge_route_chain_to_eth": "HyperEVM HYPE -> Relay chain 999->1 native HYPE->ETH (live quotes 0.1 HYPE->0.004128403 ETH, 0.15->0.006210458 ETH, 0.237->0.009835390 ETH, 0.25->0.010378020 ETH;~5s; ~1.1%); 0.236 HYPE at day62 -> ~$15.16 ETH minus $10.06 funding = $5.11 net; fallback unwrap WHYPE-> swap HYPE/USDC on HyperSwap V3 0xe712...23c9 (0.30%, pool ~$831k) -> CoreDepositWallet.deposit to HyperCore -> CCTP/legacy Arbitrum Bridge2 (min 5 USDC) -> Arbitrum; or CEX; exact future quote UNVERIFIED.",
+  "private_mempool": "HyperEVM has no public P2P mempool and no Flashbots Protect/MEV Blocker/bloXroute private relay; txs forwarded to Hyperliquid validators/sequencer in plaintext. Use own/trusted RPC (PRIVATE_RPC_URL via submit.sh) and atomic FanAppMaturityExecutor.executeCreator (buyKeys+claim same tx, no intra-tx interleave; list length <=120 to stay under 3,000,000 block gas limit). Copycat can replace whole tx before inclusion; last Claimed 2026-12-23T19:46Z (6.38d quiet) but historical bot active Dec20-23; submit promptly and do not use public orderflow.",
+  "siblings": [
+    "CONFIRMED DUPLICATE/OVERLAP: EX-400, EX-401 and EX-51 all target/extract the same shared fan.fun Keys contract 0x1Ce2521E11D1FF489BE872a4091fE423F4E4eA44 via the same claim() duplicate-subscriber bug; EX-400 designated canonical GO maturity_gated, EX-401 NO-GO duplicate, EX-51 prior NO-GO (old one-day view) \u2014 parent retain at most one GO.",
+    "Fan App Perps/Spot interfaces: no owned contract; builder EOA 0xbbbBBbe4126C0Bbc6A209fAa60b67F17b10DeA86 code0/nonce0 on Ethereum/Arbitrum/Base/Optimism/BSC/Polygon/HyperEVM; HyperCore userRole=user, referral FANAPP 33 referrals, builderRewards 4933.65799896/unclaimedRewards 5449.51902722 (off-chain owner-only; excluded); DefiLlama address null/deadUrl true/TVL empty.",
+    "Other unlocked fan.fun creators: 42 pending creators at pin, 38 unlocked; top locked pools 0x314854cd6d (supply 844/decayed 432, locked) and 0x3352cd965c (812/432, locked) inaccessible; top accessible 0xdc6b533bc1 supply 87/decayed 79 ($0.515 now, $0.628 day62), 0xf9725f5b5e supply 1238/decayed 30 now ($0.594 day62), 0x4a96c9bee5, 0xd41ca5101f, 0x3905f9b402 (formerly EX-51 top, now supply83/decayed7). All included in day62 cumulative curve; no distinct sibling path.",
+    "Other chains: deployer 0x25b652... nonce1, sole CREATE Keys at block 1,975,595; no proxy/factory/cross-chain Keys deployment found; no other value-holding Fan App/fan.fun contract."
+  ],
+  "blockers": [
+    "Maturity gate: earliest >=$5 after gas + Relay funding + ETH exit at day 62 = 2027-03-02T04:56:19Z (on-chain $5.3935, after-bridge $5.1110; recommended buffer day 65 = 2027-03-05T04:56:19Z $5.5725). Waiting assumes no competing claim on the 25 planned creators for 62 days; last Claimed event 2026-12-23T19:46:00Z (6.38d quiet) but historical bot active Dec 20-23 and could resume.",
+    "Block gas limit 3,000,000 caps atomic buy+claim list length at ~120 (fork-calibrated executor callGas 2,892,852 at len120; tx ~2.95M); split claim-only could reach len~157/day50 but is plaintext-mempool race-prone, so conservative atomic plan used.",
+    "Bridge quote/model externality: Relay quotes captured 2026-12-30 (0.0065 ETH -> 0.153853773195795351 WHYPE; exit fit 0.0416606 ETH/HYPE - 0.0000385 ETH); future quote variance \u00b11-3%, fallback CCTP/Bridge2 not live-quoted; confidence MEDIUM.",
+    "Overlap: EX-400/EX-401/EX-51 same Keys contract/bug; EX-400 chosen single canonical GO for Wave3, EX-401 is NO-GO duplicate; EX-51 prior NO-GO missed 62-day time-accrual; parent should keep at most one GO."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Keys codehash/owner/fee change, claim revert, mid-period sell guard leaves bought keys unsellable",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks chain id, 22,858B codehash 0xfc5c...a54, owner, fee params 200/1000/1000, period 86400 and per-creator state; script/executor abort on mismatch; fork tests at pin 55255118"
+    },
+    {
+      "risk": "Market: HYPE/ETH price falls during 62-day accrual or HyperSwap/Relay exit slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Model uses HYPE $65.464 and ETH $1548.13; HyperSwap pool ~7,592 WHYPE/$831k TVS so <2 HYPE exit is negligible impact; exit cost ~1.1% + fixed; day65 buffer $5.57 vs $5.11 day62; abort if MIN_NET_USD not met"
+    },
+    {
+      "risk": "Execution: gas spike / 3M block gas limit / RPC failure / nonce ordering",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Atomic executor capped at list length 120 (callGas ~2.89M + intrinsic/calldata ~2.95M <3M); 100M wei gas modeled; own/trusted RPC; per-creator tx one per block; gas-only loss ~0.0003 HYPE/tx"
+    },
+    {
+      "risk": "MEV/front-running: HyperEVM has no private mempool; plaintext validators/sequencer; copycat claims first or replaces whole tx",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Atomic executeCreator prevents intra-tx interleave; submit promptly via own/trusted RPC; last claim 2026-12-23T19:46Z (6.38d quiet) but historical bot active Dec20-23; split-tx plan would widen race so not used"
+    },
+    {
+      "risk": "Loop/decay/competition: any third party claim resets accumulated decay and removes the 62-day accrual",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight recomputes live decayed keys/remaining per planned creator and aborts if reset; no principal locked while waiting; can adapt/re-plan or stop at any time"
+    },
+    {
+      "risk": "Bridge/repatriation: Relay quote variance/rate limit, future min/fee; fallback CCTP/HyperCore/Bridge2 quote unverified",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Captured 5 Relay ETH->WHYPE and HYPE->ETH quotes 2026-12-30; 0.0065 ETH funding ->0.15385 WHYPE; exit fit slope 0.04166 ETH/HYPE -0.0000385; fallback HyperSwap USDC + CoreDepositWallet/CCTP or Bridge2 min 5 USDC"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can set decaySubscriberFeePercent=0 or change feeDestination; no timelock",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Owner nonce still 1 and inactive at pin; preflight checks owner/fees; if changed before/at maturity abort; no funds locked before execution"
+    },
+    {
+      "risk": "Token behavior: Keys are non-transferable and bought key decays after 1 day; no secondary market for keys",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Each executeCreator buys exactly 1 fresh key atomically with claim; residual key not valued in P&L; no reliance on key resale"
+    },
+    {
+      "risk": "Regulatory/legal: exploit of live protocol fees/jurisdiction/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only package; no broadcast/sign; user legal review and own keys from env only before any execution"
+    },
+    {
+      "risk": "Counterparty/off-chain target claims: Fan App Perps/Spot interface and HyperCore referral/builder rewards are off-chain/EOA-only",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Only shared Keys contract counted; builder EOA code0/nonce0 across 7 chains, HyperCore rewards excluded from P&L"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/preflight.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/FanAppMaturityExploit.s.sol",
+    "broadcast/src/FanAppMaturityExecutor.sol",
+    "broadcast/test/FanAppMaturityFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/block_header_pin.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/creator_scan_pin.json",
+    "evidence/duplicate_overlap_resolution.json",
+    "evidence/dry_run.log",
+    "evidence/exit_liquidity.json",
+    "evidence/fork_tests.log",
+    "evidence/live_state_pin.json",
+    "evidence/overlap_checks.json",
+    "evidence/plan_day62.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/source/IKeys.sol",
+    "evidence/source/Keys.sol",
+    "evidence/source/KeysLibrary.sol",
+    "evidence/target_specific_probe.json",
+    "evidence/unverified.json"
+  ]
+}

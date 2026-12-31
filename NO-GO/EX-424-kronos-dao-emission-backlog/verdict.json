@@ -1,0 +1,175 @@
+{
+ "ex_id": "EX-424",
+ "protocol": "Kronos DAO",
+ "chain": "Kaia (Klaytn), chain id 8217",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 236467371,
+ "state_checked_at": "2026-12-31T00:35:33Z",
+ "min_capital_usd": 1.78,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary - capital is dust: on-chain minimum 0.358 KLAY ($0.00881), optimal 400.158 KLAY ($9.83), under $500; no Aave V3/Morpho/Euler on Kaia (canonical code size 0), Balancer canonical address has 1456B unrelated code with 0 WKLAY/KRNO, KlaySwap pair holds only 33.155 KLAY (reserve-capped, callback UNVERIFIED), no KRNO/sKRNO lending or LP flashloan market, gas KLAY not flash-borrowable",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0.4110649384,
+ "max_profit_usd": 0.4110649384,
+ "maturity_days": 0,
+ "maturity_date": "N/A - immediate one-shot; 310-mint backlog cap exhausted atomically; 311th distribute reverts (nextReward 30,914.8 > excessReserves 5,266.46 KRNO)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Kaia via LI.FI Layerswap to Kaia USDT 0xd077a400968890eacc75cdc901f0356c943e4fdb: 0.005 ETH -> 8.065785 USDT (fromAmountUSD $8.1383, toAmountUSD $8.0593, 16s, L1 send gas $0.1559); 0.001 ETH -> 1.559540 USDT (fromAmountUSD $1.6277, toAmountUSD $1.5583, 16s, L1 send gas $0.1559); then swap USDT->KLAY on Kaia DEX/aggregator (Swapscanner/KlaySwap) or CEX. Direct ETH->native KAIA gasZip route unavailable/INSUFFICIENT_LIQUIDITY. Fallbacks Wormhole/Rhino.fi/RocketX/Chainlink CCIP via Kaia Bridge Aggregator or CEX (Upbit/Binance/OKX).",
+ "bridge_route_chain_to_eth": "Kaia->ETH via LI.FI gasZipBridge native KLAY/KAIA: 16.731723153328004204 KLAY -> 0.000237973585315031 ETH (min 0.000235593849461881, toAmountUSD $0.3873, fromAmountUSD $0.4110, 17s); 5 KLAY -> 0.000067070680027051 ETH (min 0.000066399973226780, $0.1092). Fallbacks LayerSwap/Rhino.fi/RocketX/Wormhole/CCIP or CEX deposit->sell.",
+ "private_mempool": "Kaia EVM L1 (chain 8217): no known Flashbots Protect/MEV Blocker/bloXroute private relay; public mempool exists. Mitigation: single atomic exploit tx via own/direct RPC (PRIVATE_RPC_URL), low latency/fresh nonce; copycat front-run causes atomic revert losing only gas ~0.158 KLAY ($0.0039), no principal at risk; preflight aborts on state change.",
+ "siblings": [
+  {
+   "target": "Kronos DAO stale emission backlog (this finding)",
+   "chain": "Kaia",
+   "address": "Staking 0x39281362641Da798De3801B23BFBA19155B57f13; Distributor 0x9DeA4aCBD3DAa3807BfAF27d75E1D91f0CABad70; Treasury 0x03c812eE50e244909efE72e8c729976ACc5C16bb",
+   "tvl_or_liquidity": "emission backlog 6,732,215.881 KRNO; exit pool 33.155 KLAY + 4,787.466 KRNO ($1.63 total)",
+   "estimated_extractable_usd": 0.411,
+   "status": "LIVE; fresh fork PASS; one-shot cap 310 mints; hard pool cap $0.8145",
+   "evidence": "raw_state_fresh.json; fork_optimal400.log; fork_test_fresh.log"
+  },
+  {
+   "target": "KlaySwap KRNO/native KLAY pool",
+   "chain": "Kaia",
+   "address": "0x193ce4066aebe1911feb03425d4312a7b6514081",
+   "tvl_or_liquidity": "33.155148785507234814 KLAY / 4,787.465933444 KRNO",
+   "estimated_extractable_usd": 0.8145,
+   "status": "only exit; hard cap",
+   "evidence": "raw_state_fresh.json"
+  },
+  {
+   "target": "Other KlaySwap KRNO pairs (WKLAY/KUSDT/KUSDC/KDAI/KETH)",
+   "chain": "Kaia",
+   "address": "factory 0xc6a2ad8cc6e4a7e08fc37cc5954be07d499e7654",
+   "tvl_or_liquidity": "tokenToPool returns 0x0 for all tested tokens; only native KLAY pool exists",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling pool",
+   "evidence": "raw_state_fresh.json + factory call log (evidence/siblings_overlap.json)"
+  },
+  {
+   "target": "Other chains / deployments",
+   "chain": "all",
+   "address": "addresses/kronos-dao.json lineage",
+   "tvl_or_liquidity": "only Kaia chain; no Ethereum/BSC/etc deployments",
+   "estimated_extractable_usd": 0,
+   "status": "none",
+   "evidence": "addresses/kronos-dao.json"
+  },
+  {
+   "target": "BondFourToFour / internal bond / KASH / EKL / KRNO bond contracts",
+   "chain": "Kaia",
+   "address": "0x1e82..,0x3f32..,0x16dc..,0xFA3A.. etc (legacy bonds)",
+   "tvl_or_liquidity": "dust balances (largest 0x16dc holds ~239 KDAI, 4,788 sKRNO; internal bonds ~7,280 sKRNO; total small)",
+   "estimated_extractable_usd": 0,
+   "status": "dormant legacy bonds; deposit/redeem paths closed/owner-only per lineage; UNVERIFIED individually (not counted; no permissionless path identified in this path)",
+   "evidence": "addresses/kronos-dao.json; earlier wave_67 kronos_balances.json"
+  },
+  {
+   "target": "wsKRNO wrapper",
+   "chain": "Kaia",
+   "address": "0xE944134903694EBdbB56aaDcfBdF400fB52ea487",
+   "tvl_or_liquidity": "0.000965 wsKRNO; holds ~5,031,541 sKRNO (likely reserve backing, owner-only)",
+   "estimated_extractable_usd": 0,
+   "status": "no permissionless extract identified; UNVERIFIED wrapper withdrawal mechanics",
+   "evidence": "addresses/kronos-dao.json; wave_67 kronos_balances.json (not in current workspace)"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv + 416 execution-campaign reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-424 covers Kronos DAO / KRNO; EX-423 is separate BSC Jade Protocol; no prior EX report mentions Kronos/KRNO",
+   "evidence": "grep pocs/INDEX.csv; execution-campaign/reports"
+  }
+ ],
+ "blockers": [
+  "Hard <$5 liquidity cap: single KRNO exit pool 0x193CE4066AEBe1911FEb03425d4312A7B6514081 holds 33.155148785507234814 native KLAY; net profit = proceeds - spend <= initial pool KLAY (final pool KLAY >=0) = $0.81456 ceiling, 6.14x below $5. Fork-optimized 400 KLAY spend nets 16.731715893328004204 KLAY after 27.5 gwei gas = $0.411065 chain-level; after live gasZip bridge 0.000237973585315031 ETH = $0.3873.",
+  "One-shot non-loopable emission backlog: testBacklogCap proves max successful distribute() = 310; 311th reverts (nextReward 30,914.799770794 KRNO > excessReserves 5,266.461224298 KRNO). No time-accruing stream/loop; cumulative stays $0.4111; reaching $5 would require 203.52 KLAY profit / 6.14x pool depth, impossible; no other KRNO market (KlaySwap factory tokenToPool KRNO vs WKLAY/KUSDT/KUSDC/KDAI/KETH all 0; only native pair), no other chains.",
+  "No usable flashloan provider on Kaia (Aave/Morpho/Euler canonical code size 0; Balancer canonical address unrelated 1456B code, 0 WKLAY/KRNO; no lending market); capital is dust anyway (min $0.00881 on-chain, $9.83 optimal under $500); gas KLAY cannot be flash-borrowed.",
+  "Cross-chain economics/funding: ETH->Kaia native gasZip route fails INSUFFICIENT_LIQUIDITY; Layerswap ETH->Kaia USDT works (0.005 ETH->8.065785 USDT, 0.001 ETH->1.559540 USDT); Kaia->ETH gasZip 16.73 KLAY->0.000237974 ETH (~$0.3873); live state/code identical at dossier pin 236453139 and fresh pin 236467371; legacy bond sibling internals UNVERIFIED/not counted."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: Staking/Distributor/Treasury changed/upgraded or manager/policy EOA withdraws backlog",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks 5 code hashes, warmup=0, rate 2430->Staking, exact supply/staking/excessReserves and pool balances; abort on mismatch"
+  },
+  {
+   "risk": "Market/exit: KLAY/KRNO pool reserves/price change or liquidity removed; hard cap $0.8146",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fork-optimized 400 KLAY size; check pool reserve exact in preflight; net profit mathematically <= initial pool KLAY 33.155 KLAY; still <$5 even at ceiling"
+  },
+  {
+   "risk": "Execution: gas price spike, RPC failure, nonce/ordering, revert, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run fork preflight; live gas 27.5 gwei; atomic attack; env-only PRIVATE_KEY; sender balance check; any mismatch aborts"
+  },
+  {
+   "risk": "MEV/front-run/copycat: public-mempool copycat consumes 310-mint backlog first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Single atomic tx via own/direct Kaia RPC (PRIVATE_RPC_URL), low latency, fresh nonce; no known Kaia private relay; copycat causes revert losing only gas ~$0.004"
+  },
+  {
+   "risk": "Bridge: ETH->Kaia native route unavailable (gasZip INSUFFICIENT_LIQUIDITY); USDT->KLAY swap; Kaia->ETH gasZip fees/limits",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live Layerswap ETH->Kaia USDT 0.001-0.005 ETH quotes; swap USDT->KLAY on Kaia DEX/aggregator; live gasZip 16.73 KLAY->0.000232 ETH; fallbacks CEX Upbit/Binance/OKX, Wormhole/Rhino/RocketX/CCIP"
+  },
+  {
+   "risk": "Regulatory/legal: dormant protocol, sanctions/AML/tax, token classification",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Read-only default; user legal review before broadcast; permissionless on-chain action; no KYC on-chain"
+  },
+  {
+   "risk": "Counterparty/admin: manager/policy EOA 0xa88e... and deployer centralization; no keeper dependency",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight detects code/state change; atomic execution; no off-chain signer/keeper relied upon; act promptly if ever"
+  },
+  {
+   "risk": "Token behavior: legacy 9-dec KRNO/sKRNO rebasing/gons math, transfer/approve standard",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh fork executes stake/claim/unstake/sell exactly; sKRNO source verified; balances/decimals/preflight checks"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/KronosEmission.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/collect_state.py",
+  "evidence/compute_economics.py",
+  "evidence/fetch_bridge_quotes.py",
+  "evidence/fetch_market.py",
+  "evidence/fork_optimal400.log",
+  "evidence/fork_optimize_peak.log",
+  "evidence/fork_optimize_wide.log",
+  "evidence/fork_test.sol",
+  "evidence/fork_test_fresh.log",
+  "evidence/negative_controls.json",
+  "evidence/no_flashloan_providers.json",
+  "evidence/prices.json",
+  "evidence/raw_state_fresh.json",
+  "evidence/raw_state_pin.json",
+  "evidence/rpclib.py",
+  "evidence/siblings_overlap.json",
+  "verdict.json"
+ ]
+}

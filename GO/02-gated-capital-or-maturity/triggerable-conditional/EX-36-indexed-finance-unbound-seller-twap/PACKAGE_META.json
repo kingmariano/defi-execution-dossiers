@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-36",
+  "protocol": "Indexed Finance UnboundTokenSeller (DEGEN pool)",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/triggerable-conditional",
+  "subcategory": "triggerable_conditional",
+  "expected_profit_now_usd": 30.24,
+  "max_profit_usd": 124.13,
+  "min_capital_usd": 169.29,
+  "loops": 0,
+  "maturity_days": 0.0139,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "20-minute non-atomic TWAP hold required (SHORT_TWAP_MIN_TIME_ELAPSED=1200s); atomic flashloan impossible; capital 0.311 WETH is exposed across blocks",
+    "Gas break-even ~1.44 gwei at recommended size and ~0.39 gwei at min size; at pin 0.0572 gwei net $30.24",
+    "External RGT holders (12.48M supply vs 271k in pools) can sell into pumped price during 20-min window; live TWAP persistence UNVERIFIED",
+    "Dossier single-venue UniV2-only strategy invalid: deeper SushiSwap RGT pair enables immediate arbitrage (fork arb 0.4416 WETH) collapsing TWAP to 1.32x; dual-venue pump corrected"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/triggerable-conditional/REPORT.md"
+}

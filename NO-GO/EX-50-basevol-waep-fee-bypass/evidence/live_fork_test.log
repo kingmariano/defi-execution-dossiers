@@ -1,0 +1,47 @@
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 7.81s
+Compiler run successful!
+
+Ran 3 tests for test/BaseVolLive.t.sol:BaseVolLiveTest
+[PASS] test_live_pinned_state() (gas: 2993968)
+Logs:
+  block: 73544000
+  epoch: 538
+  totalSupply: 16754000892
+  totalAssets: 18819760401
+  convertToAssets_1e6: 1123299
+  last_settled_epoch: 359
+  last_settled_timestamp: 1782460873
+  roundData538_sharePrice: 0
+  roundData538_isSettled: 0
+  holder_shares: 1000000000
+  holder_waep: 1000000
+  largest_shares: 12645178694
+  largest_waep: 830356
+  ch_usdc_balance: 243948749
+  strategy_withdrawable_basevol: 1287713378
+  ch_userBalance_bvm: 1287713378
+  strategy_morpho_assets: 17527112608
+  vault_usdc_idle: 4934415
+
+[PASS] test_negative_controls_settlement_frozen() (gas: 1275777)
+Logs:
+  non_keeper_settle_revert: SettlementFacet: Only keeper
+  keeper_settle_revert: StrategyLiquidityRequestFailed: Withdraw from ClearingHouse failed
+  strategy_withdraw_revert: Withdraw from ClearingHouse failed
+  ch_usdc_balance: 243948749
+  ch_bvm_claim: 1287713378
+  shortfall_usdc_units: 1043764629
+
+[PASS] test_requestRedeem_fresh_controller_stuck() (gas: 354478)
+Logs:
+  request_id_epoch: 538
+  pending_fresh_shares: 1000000000
+  claimable_fresh_assets: 0
+  fresh_waep: 0
+  fresh_usdc_balance: 0
+  fee_recipient_usdc: 132
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 181.89ms (224.28ms CPU time)
+
+Ran 1 test suite in 186.34ms (181.89ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

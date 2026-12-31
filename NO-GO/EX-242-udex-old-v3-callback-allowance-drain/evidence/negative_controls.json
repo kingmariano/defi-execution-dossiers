@@ -1,0 +1,51 @@
+{
+ "negative_controls": [
+  {
+   "test": "current SpotSwapRouter 0x464599... direct callback",
+   "result": "reverted; test_CurrentRouterRejects PASS (fork block 99925701)",
+   "meaning": "fixed implementation rejects unauthenticated callback"
+  },
+  {
+   "test": "old limit 0xedebfa... approvals/transfers scan",
+   "result": "0 Approval logs, 0 inbound Transfer logs, 0 active pairs",
+   "meaning": "not all legacy routers hold approvals"
+  },
+  {
+   "test": "attacker starting token balances",
+   "result": "all zero in fork test; callback pulls from victim, no principal needed",
+   "meaning": "flashloan unnecessary (principal $0)"
+  },
+  {
+   "test": "contract-held tokens on old routers",
+   "result": "nonzero balances are spam tokens with no DEX pair (e.g. 0x1b87... 32e18 fake \"Visit\"/\"claim\" token, 0x28a775... 9543 fake ACCESS token, 0x0b66..., 0x2d43..., 0x4421..., 0x537a..., 0xd3bd...) -> realizable $0",
+   "meaning": "no extra realizable value"
+  },
+  {
+   "test": "Code hash/size scan all chains",
+   "result": "Polygon old swap and BSC old swap share keccak 0x911e...; Polygon 0x34ff and BSC 0x0bc7 share 15581B codehash 0x351c...; Polygon 0xedeb, BSC 0x65be, Base 0x5647 share 15624B codehash 0xef65...; current proxies 0x4645/0xfcd5/0x334f/0x9556 share 2434B fixed proxy code",
+   "meaning": "same bug family across chains; fixed current routers differ"
+  }
+ ],
+ "dossier_reconciliation": [
+  {
+   "claim": "18 active approvals on Polygon old swap at block 99809290",
+   "fresh": "18 active on old swap at 99925701 (unchanged victim balances), plus 8 active on old limit-family 0x34ff",
+   "verdict": "dossier incomplete; missed 0x34ff contract"
+  },
+  {
+   "claim": "gross ~$0.317352 + WPOL ~$0.01",
+   "fresh": "gross $0.504846 (deduped) using live DefiLlama prices; adds 0x34ff USDC.e/WPOL/WETH/USDT0",
+   "verdict": "dossier understated"
+  },
+  {
+   "claim": "Polygon gas ~$0.0003-$0.001",
+   "fresh": "gasPrice 275 gwei; 2.5M gas estimate = 0.6875 POL = $0.0371",
+   "verdict": "dossier understated gas ~40x; still net positive $0.444"
+  },
+  {
+   "claim": "BSC/Base active allowances not enumerated",
+   "fresh": "still UNVERIFIED; BSC/Base free Etherscan V2 logs disabled; sampled RPC max range and rate limits",
+   "verdict": "same blocker"
+  }
+ ]
+}

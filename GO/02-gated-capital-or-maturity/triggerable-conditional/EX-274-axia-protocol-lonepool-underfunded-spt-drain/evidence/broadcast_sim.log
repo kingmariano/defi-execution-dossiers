@@ -1,0 +1,211 @@
+Dry-run EX-274 PHASE=simulate on Polygon fork (no transactions sent).
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 676.67ms
+Compiler run successful!
+Traces:
+  [2427292] AxiaResidualDrain::run()
+    ├─ [0] VM::envString("PHASE") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "NO") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envString("RPC_URL") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("FORK_BLOCK", 99926000 [9.992e7]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::createSelectFork("<rpc url>", 99926000 [9.992e7])
+    │   └─ ← [Return] 1
+    ├─ [0] VM::deal(0x000000000000000000000000000000000000bEEF, 10000000000000000000 [1e19])
+    │   └─ ← [Return]
+    ├─ [0] VM::startPrank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(0xadbF1854e5883eB8aa7BAf50705338739e558E5b)
+    │   └─ ← [Return]
+    ├─ [51742] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::transfer(0x000000000000000000000000000000000000bEEF, 20000000000000000 [2e16])
+    │   ├─ emit Transfer(from: 0xadbF1854e5883eB8aa7BAf50705338739e558E5b, to: 0x000000000000000000000000000000000000bEEF, amount: 20000000000000000 [2e16])
+    │   └─ ← [Return] true
+    ├─ [0] VM::startPrank(0x000000000000000000000000000000000000bEEF)
+    │   └─ ← [Return]
+    ├─ [2350] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::stakingEnabled() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 20000000000000000 [2e16]
+    ├─ [9252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03) [staticcall]
+    │   └─ ← [Return] 46736472586606926392513 [4.673e22]
+    ├─ [2343] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::totalFrozen() [staticcall]
+    │   └─ ← [Return] 202843231468370725046776 [2.028e23]
+    ├─ [2366] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::MINIMUM_STAKE() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [2381] 0xFa447eeC17206c4948cba28a229346AF925C2B07::token0() [staticcall]
+    │   └─ ← [Return] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7
+    ├─ [2357] 0xFa447eeC17206c4948cba28a229346AF925C2B07::token1() [staticcall]
+    │   └─ ← [Return] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+    ├─ [2504] 0xFa447eeC17206c4948cba28a229346AF925C2B07::getReserves() [staticcall]
+    │   └─ ← [Return] 1169637253889717759715178 [1.169e24], 202873172508294021 [2.028e17], 1798499461 [1.798e9]
+    ├─ emit Preflight(key: "stake_axia", value: 66578831294624415880363 [6.657e22])
+    ├─ emit Preflight(key: "weth_in", value: 12281944051756159 [1.228e16])
+    ├─ [2608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 20000000000000000 [2e16]
+    ├─ [1334298] → new AxiaResidualExecutor@0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d
+    │   └─ ← [Return] 5928 bytes of code
+    ├─ [51982] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 12331944051756159 [1.233e16])
+    │   ├─ emit Transfer(from: 0x000000000000000000000000000000000000bEEF, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 12331944051756159 [1.233e16])
+    │   └─ ← [Return] true
+    ├─ [318789] AxiaResidualExecutor::stage()
+    │   ├─ [2350] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::stakingEnabled() [staticcall]
+    │   │   └─ ← [Return] true
+    │   ├─ [9252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03) [staticcall]
+    │   │   └─ ← [Return] 46736472586606926392513 [4.673e22]
+    │   ├─ [2343] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::totalFrozen() [staticcall]
+    │   │   └─ ← [Return] 202843231468370725046776 [2.028e23]
+    │   ├─ [2366] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::MINIMUM_STAKE() [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000 [1e18]
+    │   ├─ [2381] 0xFa447eeC17206c4948cba28a229346AF925C2B07::token0() [staticcall]
+    │   │   └─ ← [Return] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7
+    │   ├─ [2357] 0xFa447eeC17206c4948cba28a229346AF925C2B07::token1() [staticcall]
+    │   │   └─ ← [Return] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+    │   ├─ [2504] 0xFa447eeC17206c4948cba28a229346AF925C2B07::getReserves() [staticcall]
+    │   │   └─ ← [Return] 1169637253889717759715178 [1.169e24], 202873172508294021 [2.028e17], 1798499461 [1.798e9]
+    │   ├─ [2608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 12331944051756159 [1.233e16]
+    │   ├─ [11238] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::transfer(0xFa447eeC17206c4948cba28a229346AF925C2B07, 12281944051756159 [1.228e16])
+    │   │   ├─ emit Transfer(from: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], to: 0xFa447eeC17206c4948cba28a229346AF925C2B07, amount: 12281944051756159 [1.228e16])
+    │   │   └─ ← [Return] true
+    │   ├─ [75545] 0xFa447eeC17206c4948cba28a229346AF925C2B07::swap(66578831294624415880363 [6.657e22], 0, AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 0x)
+    │   │   ├─ [46362] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 66578831294624415880363 [6.657e22])
+    │   │   │   ├─ emit Transfer(from: 0xFa447eeC17206c4948cba28a229346AF925C2B07, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 66578831294624415880363 [6.657e22])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(0xFa447eeC17206c4948cba28a229346AF925C2B07) [staticcall]
+    │   │   │   └─ ← [Return] 1103058422595093343834815 [1.103e24]
+    │   │   ├─ [608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0xFa447eeC17206c4948cba28a229346AF925C2B07) [staticcall]
+    │   │   │   └─ ← [Return] 215155116560050180 [2.151e17]
+    │   │   ├─ emit Sync(: 1103058422595093343834815 [1.103e24], : 215155116560050180 [2.151e17])
+    │   │   ├─ emit Swap(param0: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param1: 0, param2: 12281944051756159 [1.228e16], param3: 66578831294624415880363 [6.657e22], param4: 0, param5: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d])
+    │   │   └─ ← [Stop]
+    │   ├─ [7252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 66578831294624415880363 [6.657e22]
+    │   ├─ [25265] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::approve(0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   │   ├─ emit Approval(owner: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], spender: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, amount: 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77])
+    │   │   └─ ← [Return] true
+    │   ├─ [90019] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::StakeTokens(66578831294624415880363 [6.657e22])
+    │   │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   │   └─ ← [Return] 66578831294624415880363 [6.657e22]
+    │   │   ├─ [583] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::allowance(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03) [staticcall]
+    │   │   │   └─ ← [Return] 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77]
+    │   │   ├─ [10305] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transferFrom(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, 66578831294624415880363 [6.657e22])
+    │   │   │   ├─ emit Transfer(from: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], to: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, amount: 66578831294624415880363 [6.657e22])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit StakeEvent(param0: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param1: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, param2: 66578831294624415880363 [6.657e22])
+    │   │   └─ ← [Stop]
+    │   ├─ emit Staged(axiaStaked: 66578831294624415880363 [6.657e22], wethSpent: 12281944051756159 [1.228e16])
+    │   └─ ← [Stop]
+    ├─ [2327] AxiaResidualExecutor::stakedAmount() [staticcall]
+    │   └─ ← [Return] 66578831294624415880363 [6.657e22]
+    ├─ emit Result(key: "executor", value: 238681502209323098662817407972324336627600009629 [2.386e47])
+    ├─ emit Result(key: "staked_axia", value: 66578831294624415880363 [6.657e22])
+    ├─ [2306] AxiaResidualExecutor::wethSpent() [staticcall]
+    │   └─ ← [Return] 12281944051756159 [1.228e16]
+    ├─ emit Result(key: "weth_spent", value: 12281944051756159 [1.228e16])
+    ├─ [2474] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::nextDayTime() [staticcall]
+    │   └─ ← [Return] 1798673098 [1.798e9]
+    ├─ [2342] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::MIN_DIVIDENDS_DUR() [staticcall]
+    │   └─ ← [Return] 64800 [6.48e4]
+    ├─ [0] VM::warp(1798673099 [1.798e9])
+    │   └─ ← [Return]
+    ├─ [517692] AxiaResidualExecutor::claimAndSell()
+    │   ├─ [2582] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::frozenOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 66578831294624415880363 [6.657e22]
+    │   ├─ [2474] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::nextDayTime() [staticcall]
+    │   │   └─ ← [Return] 1798673098 [1.798e9]
+    │   ├─ [9252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [334794] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 0)
+    │   │   ├─ [2343] 0xF7Fb7C11a617b95A3d30613b3528C2379dB0c304::totalFrozen() [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [343] 0xF7Fb7C11a617b95A3d30613b3528C2379dB0c304::totalFrozen() [staticcall]
+    │   │   │   └─ ← [Return] 0
+    │   │   ├─ [2321] 0x3f787B52E797Ec1bA91e82fF4e1f1321670ddeCE::totalFrozen() [staticcall]
+    │   │   │   └─ ← [Return] 10
+    │   │   ├─ [2344] 0x30128d4955993E8CEf80577F4210D5ccf3556A94::totalFrozen() [staticcall]
+    │   │   │   └─ ← [Return] 10
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, amount: 181175671318359375000000 [1.811e23])
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, amount: 0)
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, amount: 0)
+    │   │   ├─ [4598] 0x3f787B52E797Ec1bA91e82fF4e1f1321670ddeCE::scaledToken(1373492764264482421875000 [1.373e24])
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: 0x3f787B52E797Ec1bA91e82fF4e1f1321670ddeCE, amount: 1373492764264482421875000 [1.373e24])
+    │   │   ├─ [113800] 0x30128d4955993E8CEf80577F4210D5ccf3556A94::scaledToken(1889843427521806640625000 [1.889e24])
+    │   │   │   ├─ [11259] 0x380e9C346D62504D6A83c9ECe88d3920EBa054d8::scaledToken(0)
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   ├─ emit DistributionEvent(param0: 0x30128d4955993E8CEf80577F4210D5ccf3556A94, param1: 0x380e9C346D62504D6A83c9ECe88d3920EBa054d8, param2: 0)
+    │   │   │   ├─ [11259] 0x64402Bc7e0cCCa3CC4b765EB512Bd837f57A4e98::scaledToken(0)
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   ├─ emit DistributionEvent(param0: 0x30128d4955993E8CEf80577F4210D5ccf3556A94, param1: 0x64402Bc7e0cCCa3CC4b765EB512Bd837f57A4e98, param2: 0)
+    │   │   │   ├─ [19659] 0xaBF1daFECc1d8b3949092BAb9DFf8da7d63C69B1::scaledToken(1700859084769625976562500 [1.7e24])
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   ├─ emit DistributionEvent(param0: 0x30128d4955993E8CEf80577F4210D5ccf3556A94, param1: 0xaBF1daFECc1d8b3949092BAb9DFf8da7d63C69B1, param2: 1700859084769625976562500 [1.7e24])
+    │   │   │   ├─ [19637] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::scaledToken(188984342752180664062500 [1.889e23])
+    │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   │   ├─ emit DistributionEvent(param0: 0x30128d4955993E8CEf80577F4210D5ccf3556A94, param1: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, param2: 188984342752180664062500 [1.889e23])
+    │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000001
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: 0x30128d4955993E8CEf80577F4210D5ccf3556A94, amount: 1889843427521806640625000 [1.889e24])
+    │   │   ├─ emit NewDay(: 13, : 2274, : 1798759498 [1.798e9])
+    │   │   ├─ emit Transfer(from: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 6884675510097656250000 [6.884e21])
+    │   │   ├─ emit TrigRewardEvent(param0: 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7, param1: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param2: 6884675510097656250000 [6.884e21])
+    │   │   ├─ emit Transfer(from: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 6884675510097656250000 [6.884e21]
+    │   ├─ [7073] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::dividendsOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 46701285501222461116522 [4.67e22]
+    │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 6884675510097656250000 [6.884e21]
+    │   ├─ [40303] 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03::UnstakeTokens(66578831294624415880363 [6.657e22])
+    │   │   ├─ [17662] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 46701285501222461116522 [4.67e22])
+    │   │   │   ├─ emit Transfer(from: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 46701285501222461116522 [4.67e22])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit RewardEvent(param0: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param1: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, param2: 46701285501222461116522 [4.67e22])
+    │   │   ├─ [4862] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 66578831294624415880363 [6.657e22])
+    │   │   │   ├─ emit Transfer(from: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 66578831294624415880363 [6.657e22])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ emit UnstakeEvent(param0: 0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03, param1: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param2: 66578831294624415880363 [6.657e22])
+    │   │   └─ ← [Stop]
+    │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 120164792305944533246885 [1.201e23]
+    │   ├─ [1252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 120164792305944533246885 [1.201e23]
+    │   ├─ [2504] 0xFa447eeC17206c4948cba28a229346AF925C2B07::getReserves() [staticcall]
+    │   │   └─ ← [Return] 1103058422595093343834815 [1.103e24], 215155116560050180 [2.151e17], 1798594536 [1.798e9]
+    │   ├─ [12462] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::transfer(0xFa447eeC17206c4948cba28a229346AF925C2B07, 120164792305944533246885 [1.201e23])
+    │   │   ├─ emit Transfer(from: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], to: 0xFa447eeC17206c4948cba28a229346AF925C2B07, amount: 120164792305944533246885 [1.201e23])
+    │   │   └─ ← [Return] true
+    │   ├─ [54921] 0xFa447eeC17206c4948cba28a229346AF925C2B07::swap(0, 21078823691891501 [2.107e16], AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 0x)
+    │   │   ├─ [13238] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::transfer(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], 21078823691891501 [2.107e16])
+    │   │   │   ├─ emit Transfer(from: 0xFa447eeC17206c4948cba28a229346AF925C2B07, to: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], amount: 21078823691891501 [2.107e16])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [7252] 0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7::balanceOf(0xFa447eeC17206c4948cba28a229346AF925C2B07) [staticcall]
+    │   │   │   └─ ← [Return] 1223223214901037877081700 [1.223e24]
+    │   │   ├─ [608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0xFa447eeC17206c4948cba28a229346AF925C2B07) [staticcall]
+    │   │   │   └─ ← [Return] 194076292868158679 [1.94e17]
+    │   │   ├─ emit Sync(: 1223223214901037877081700 [1.223e24], : 194076292868158679 [1.94e17])
+    │   │   ├─ emit Swap(param0: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], param1: 120164792305944533246885 [1.201e23], param2: 0, param3: 0, param4: 21078823691891501 [2.107e16], param5: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d])
+    │   │   └─ ← [Stop]
+    │   ├─ [608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d]) [staticcall]
+    │   │   └─ ← [Return] 21128823691891501 [2.112e16]
+    │   ├─ [8438] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::transfer(0x000000000000000000000000000000000000bEEF, 21128823691891501 [2.112e16])
+    │   │   ├─ emit Transfer(from: AxiaResidualExecutor: [0x29ced945BB6A5acc52d2A29C7c7e8E5f84Cf299d], to: 0x000000000000000000000000000000000000bEEF, amount: 21128823691891501 [2.112e16])
+    │   │   └─ ← [Return] true
+    │   ├─ emit Claimed(dividend: 46701285501222461116522 [4.67e22], triggerReward: 6884675510097656250000 [6.884e21], axiaSold: 120164792305944533246885 [1.201e23], wethReturned: 21128823691891501 [2.112e16])
+    │   └─ ← [Stop]
+    ├─ [2608] 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619::balanceOf(0x000000000000000000000000000000000000bEEF) [staticcall]
+    │   └─ ← [Return] 28796879640135342 [2.879e16]
+    ├─ emit Result(key: "sim_initial_weth", value: 20000000000000000 [2e16])
+    ├─ emit Result(key: "sim_final_weth", value: 28796879640135342 [2.879e16])
+    ├─ emit Result(key: "sim_profit_weth", value: 8796879640135342 [8.796e15])
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+
+Script ran successfully.

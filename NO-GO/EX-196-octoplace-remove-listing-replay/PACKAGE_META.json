@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-196",
+  "protocol": "OCTOplace",
+  "chain": "Theta / Kava EVM",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0431,
+  "min_capital_usd": 0.1663,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: fresh Kava fork at block 24,098,702 nets +1 KAVA ($0.02726 after gas); Theta live state has 50 TFUEL ($0.29143 gross, net 45.2 TFUEL after 4.8 TFUEL gas = $0.26345); combined target-chain net $0.29072, below $5 by $4.71.",
+    "No standalone economical exit to ETH treasury: Meter Passport is disabled; fallback Binance ETH ERC20 withdrawal fee $0.2306 with minimum $1.5373 (USDT min 5 USDT) exceeds $0.2907 profit, so standalone realizable = $0.00; max marginal with existing Binance balance is $0.0431 before ~$0.05 ETH deposit gas.",
+    "Not loopable: finite SwapFlat balances (50 TFUEL / 1.007003 KAVA) drain once; Kava residual 0.007003 < 0.5 txCharge, Theta residual 0; no repeat/emission.",
+    "No flashloan needed/available: capital $0.10 dust (Theta 14.8 TFUEL $0.0863 + Kava 0.50095 KAVA $0.0137); canonical Aave/Balancer code size 0 on both chains; min capital fits $500."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

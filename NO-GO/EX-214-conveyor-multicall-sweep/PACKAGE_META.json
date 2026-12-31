@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-214",
+  "protocol": "Conveyor",
+  "chain": "Polygon/Optimism",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.55,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 and dust-only: live Polygon main2 gross $0.009614 + Optimism liquid $0.001770; combined sweep-only net after gas +$0.008686; after Polygon exit swaps +$0.003944; fixed, one-shot, not loopable",
+    "Repatriation uneconomic: Across Polygon->Ethereum USDC min 1 USDC fee $0.02722 / WETH min 0.001 ETH fee $0.02979; Optimism->Ethereum USDC $0.02425 / WETH $0.03031; Relay POL->ETH requires >0.6475 POL (~$0.0365); all exceed proceeds; realizable to ETH $0",
+    "Minimum funding from ETH treasury via Relay 0.001 ETH ($1.5428) loses $0.0347 before sweep; all-in net negative despite fitting $500 budget",
+    "Flashloan cannot help: sweep requires no principal; gas cannot be flashloaned upfront; Balancer 0-fee WPOL flashloan exists but unnecessary/adds gas and cannot change fixed balances"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

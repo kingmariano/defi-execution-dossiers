@@ -1,0 +1,37 @@
+{
+  "target": "EX-426 MidasDAO Avalanche C-Chain (pin 104491238)",
+  "hypotheses": {
+    "1_atomic_flashloan_required_asset": {
+      "asset": "CROWN V2 (0x39912d83acb4a373321387300f4fbe88aa5d6f14, 9 dp) to stake into E3 0xe752ed6e6e7aab8df272804c6edc242056dfb5e1",
+      "provider_checks": {
+        "Aave_V3_Avalanche": "Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD code exists (2400 bytes); getReserveData(WAVAX) returns aToken 0x6d80113E533a2C0Fe82EaBD35f1875DcEA89Ea97; getReserveData(CROWN) has aToken=0/zero config -> CROWN is NOT a listed/supplied Aave reserve. See evidence/aave_check.json.",
+        "UniswapV2_pairs": "Trader Joe CROWN/MIM pair 0x089a9bf16453b519fab02e40d143c0dcf9083778 holds 39,593.953772795 CROWN; CROWN/WAVAX pair 0x9e551ac80b25b30395093e66a4581f77ebf309f9 holds 4,502.931458405 CROWN; flash-swap fee 0.3%."
+      },
+      "amount_needed": "Stake principal can be dust: fork test bought 251.147436164 CROWN with 0.0001 WAVAX ($0.00056) and used it to stake; minimum economic stake to have nonzero sCROWN > 1 wei is ~0.000001 CROWN (~$2.2e-9).",
+      "fee_math": "0.3% pair flash fee on 1 CROWN = 0.003 CROWN (~$6.6e-9); on 0.000001 CROWN = 3e-9 CROWN (~$6.6e-15). Aave fee would be 0.05% but CROWN is unlisted.",
+      "repayment_path": "If borrowed CROWN is staked and unstaked in same tx, CROWN position is recoverable only if the attacker captures rebase share; however E3.stake calls rebase() first, distributing the 14,769.08 CROWN residual to the existing 1 wei dust holder, not the attacker (fork: index jumps 402,670,019,637 -> 5,947,066,598,880,810,416,081,371; attacker share only ~1.67% until more stake). Pair fee is negligible, but gas 1.98M-7.13M exceeds $0.099 exit value.",
+      "determination": "unnecessary for principal (capital is dust exact $5.6e-4 seed) and no profitable exit; atomic flash of CROWN is feasible via CROWN/MIM pair only in principle but cannot overcome gas > exit"
+    },
+    "2_acquisition_only_flashloan": {
+      "hypothesis": "borrow WAVAX/MIM to acquire CROWN and repay from CROWN exit",
+      "math": "Seed 0.0001 WAVAX = $0.00056; DEX pair flash fee 0.3% = $1.7e-6. Total observable CROWN exit liquidity = $0.099, while minimum fork-tested attack gas 1,981,760 * 20 gwei = 0.0396352 AVAX = $0.2228 (historical exploit 1,636,221 gas = $0.184). Even zero principal cost leaves net negative ($0.099 - $0.223 < 0).",
+      "determination": "unnecessary (principal dust) and uneconomic; flashloan cannot overcome exit < gas"
+    },
+    "3_lp_receipt_pt_token_flashloan": {
+      "sCROWN_E2": "MEMOries E2 0xeef736fefc77b9a49c6e6200fcf74bfc074a5080 is a rebasing receipt; no verified flash lender/market. E3 holds 2.013350098187258870e18 raw of totalSupply 2.013350098187258871e18; cannot borrow from E3.",
+      "LP": "CROWN/MIM LP totalSupply 3,447,738,993,714,330 raw; no LP flash-lending facility. Holding LP does not help capture staking rewards.",
+      "determination": "not applicable / unavailable"
+    },
+    "4_flashloan_collateralized_loop": {
+      "finding": "No verified lending market on Avalanche accepting CROWN or sCROWN; Aave V3 does not list CROWN. No collateralized loop exists for this asset.",
+      "determination": "impossible (no lender/market)"
+    },
+    "5_cross_chain_non_atomic": {
+      "finding": "Single-chain Avalanche exploit; no atomic cross-chain need. Split/multi-tx funding only adds gas/front-run risk. Bridge fixed fees ($0.10-$2) exceed the $0.099 total exit liquidity anyway.",
+      "determination": "not helpful; non-atomic only"
+    },
+    "6_final": {
+      "determination": "UNNECESSARY for principal (capital is dust: 0.0001 WAVAX = $0.00056; minimum stake dust), and economics impossible because observable exit liquidity $0.099 < minimum gas $0.184-$0.223; expected net now $0. flashloan_feasible=false, provider='unnecessary — capital dust; no CROWN Aave reserve; pair flash swap exists at 0.3% but gas/exit makes any flashloan unprofitable', fee=0."
+    }
+  }
+}

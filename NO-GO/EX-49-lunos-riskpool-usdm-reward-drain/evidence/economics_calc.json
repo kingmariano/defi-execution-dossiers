@@ -1,0 +1,46 @@
+{
+  "pinned_block": 26682350,
+  "inputs": {
+    "rp0_usdm_balance_wei": 102316375136041299,
+    "rp1_usdm_balance_wei": 16793843278779573,
+    "min_lp_capital_wei": 10000000,
+    "usdm_gain_wei": 119110218394820870,
+    "rp0_gain_wei": 102316375126041298,
+    "rp1_gain_wei": 16793843268779572,
+    "usdm_usd_price": 0.9995257533388682,
+    "eth_usd_price_chainlink_pin": 1486.8244,
+    "base_fee_per_gas_wei": 66569555
+  },
+  "in_kind": {
+    "usdm_gained": 0.11911021839482086,
+    "gross_usd": 0.11905373077144044,
+    "drain_gas_estimate": 147456,
+    "drain_gas_eth": 9.81608030208e-06,
+    "drain_gas_usd": 0.014594787705491915,
+    "net_in_kind_usd": 0.10445894306594852,
+    "note": "Both pools drained directly; no DEX swap. Gas estimate = eth_estimateGas RP0 73734 + RP1 73722 at pinned block."
+  },
+  "full_exit_to_eth": {
+    "route": "RP0/RP1 transferUSDMReward -> Curve USDM/sDAI 0x425BfB... (1->0) -> sDAI.redeem() to DAI -> Uniswap V3 DAI/WETH 0.05% SwapRouter02 -> WETH.withdraw to ETH",
+    "final_weth_out_wei": 80147738488365,
+    "final_eth_out": 8.0147738488365e-05,
+    "final_eth_usd_at_pin": 0.1191656131893202,
+    "fork_internal_gas_breakdown": {
+      "drain_rp0": 75855,
+      "drain_rp1": 58743,
+      "approve_usdm": 52064,
+      "curve_usdm_to_sdai": 196621,
+      "sdai_redeem_to_dai": 188380,
+      "approve_dai": 49419,
+      "dai_to_weth_fee500": 125866
+    },
+    "intrinsic_gas_7_txs": 147000,
+    "total_gas_7_txs_conservative": 893948,
+    "gas_cost_eth": 5.950972055314e-05,
+    "gas_cost_usd": 0.08848050455559005,
+    "net_full_exit_usd": 0.030685108633730154,
+    "cast_estimate_based_gas_optimistic": 864806,
+    "cast_estimate_based_gas_optimistic_net_usd": 0.033569503323084574,
+    "note": "Conservative uses measured fork internal gas + 21000 intrinsic per tx for 7 separate transactions. Gas priced at pinned base fee 66569555 wei; no priority fee included."
+  }
+}

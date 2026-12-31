@@ -1,0 +1,120 @@
+{
+ "ex_id": "EX-211",
+ "protocol": "BlazePhoenix",
+ "chain": "Base",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 74760000,
+ "state_checked_at": "2026-12-24T19:59:35Z",
+ "min_capital_usd": 0.024674,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (WETH reserve aToken 0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7)",
+ "flashloan_fee_usd": 7.67e-07,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.063753,
+ "max_profit_usd": 0.113387,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay intents ETH L1->Base 0.0001 ETH ($0.1533)->0.0000866819 ETH ($0.1326 via quote; $0.1329 Chainlink), loss $0.02038, ~1 min; fallback official Base L1StandardBridge 0x3154Cf16ccdb4C6D922629664174b904d80F2C35 depositETH (~$0.01-0.03 L1 gas, 1-3 min); gas token native ETH acquired in same transfer.",
+ "bridge_route_chain_to_eth": "Relay intents Base->ETH 0.00015 ETH ($0.2295)->0.0001309058 ETH ($0.2003), loss $0.02922, ~1-4 min; final Base ETH 0.000160631393062343 after exploit; fallback official L2StandardBridge 0x4200000000000000000000000000000000000010 + OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e after 7-day challenge (uneconomic); CEX fixed fee > profit.",
+ "private_mempool": "Base has no public P2P mempool and no canonical Flashbots/MEV-Blocker relay; submit via Base sequencer direct https://mainnet-sequencer.base.org or trusted/private Base RPC (https://base.merkle.io); calldata is copyable once forwarded, use private/sequencer path and single atomic call.",
+ "siblings": [
+  "Base Legacy Router 0xc08Dd989c974e25185907A81394c8a4EE66b195C: WETH 76,749,516,707,846 wei ($0.11615), live bug fork-proven, NO-GO dust",
+  "Base comparator 0x365e2Efc202d4319B4E9c05706A29e3674A0FD87: WETH 48,639,947,465,180 wei, delta-safe fork negative control PASS, $0",
+  "Base comparator 0xa0b5728E330Cc8bfcDCc8E2E1Da84679C758F5D3: WETH 48,639,785,940,861 wei, delta-safe fork negative control PASS, $0",
+  "Current V1 Router family Base/Ethereum/Optimism/Arbitrum 0x2a77.../0xe1ae.../0x7262...: live WETH 0, USDC 0 on all four, $0",
+  "Robinhood current Router 0x7262e7483ab6f0db7b8f90ec3a9de3b02ab36f6a: dossier 2e18 fake USDG clone no pair/price (UNVERIFIED live), $0",
+  "Legacy staking/vesting old BZPX 293M tokens has no DEX market, $0"
+ ],
+ "blockers": [
+  "NO-GO economics: fresh gross WETH profit 75,749,516,707,846 wei = $0.11615; Base max net after 300k gas ($0.00276)+L1 fee = $0.113387; all-in from ETH treasury after live Relay round-trip fees $0.049594 = $0.063753, both 44-79x below the $5 GO floor.",
+  "Single-shot fixed Router WETH balance 76,749,516,707,846 wei (codehash 0x5d52... unchanged at 74512823/74760000); no loop, no recurring reward, no way to increase extraction beyond fixed balance.",
+  "Bridge economics: funding 0.0001 ETH + repatriating Base ETH costs $0.020378+$0.029216=$0.049594 fixed; on-Base profit is only dust; official bridge fallback has 7-day challenge and CEX fees exceed gross.",
+  "Dossier says EXTRACTABLE HIGH ~$0.113; bug is confirmed live/fork-proven, but economics are dust well under $5 threshold; dossier gas 418,394 overstates measured swapExactIn 180,269 and ETH price $1548.73 vs live $1533.35.",
+  "What would flip: Router receives >~$5 of additional WETH/valuable tokens or token prices/liquidity materially rise; re-run live state and fork test before reconsidering."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: router code/guard/upgrade changes",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "codehash 0x5d521724...5f06 unchanged at 74512823 and 74760000; VERSION 1.0.0 preflight; fork test executes deployed bytes"
+  },
+  {
+   "risk": "Residual WETH swept by copycat/front-run before inclusion",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Base sequencer-private/trusted RPC submission, competitive priority; single atomic swap; worst-case loss gas ~$0.003 if raced"
+  },
+  {
+   "risk": "Market: ETH/USD price moves",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "profit ETH-denominated and returned same tx; gas exposure ~$0.003; USD value only mark-to-market"
+  },
+  {
+   "risk": "Execution: gas spike/RPC failure/nonce/key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "6 gwei observed; max fee 6 gwei in template; dry-run default; key only from env; preflight exact router balance and version"
+  },
+  {
+   "risk": "MEV/sandwich on V2 WETH/USDC leg",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "leg input only 1e12 wei ($0.0015); price impact negligible; full router WETH balance collected regardless"
+  },
+  {
+   "risk": "Bridge: Relay delay/failure, official 7-day challenge",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "live Relay quotes; official Base bridge fallback (7d); dust profit makes bridging uneconomic so do not execute"
+  },
+  {
+   "risk": "Regulatory/legal: public permissionless DeFi interaction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "standard permissionless interaction, no securities/KYC/mixer/privacy tooling"
+  },
+  {
+   "risk": "Counterparty/admin: admin/treasury or pause/upgrade",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "no pause/upgrade observed; exploit requires no role; admin/treasury unaffected; abort on state change"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "atomic revert/race loses gas <=$0.003; optional bridge round-trip costs ~$0.05 and 0.0001 ETH leftover recoverable via official bridge/CEX; no principal at risk beyond dust, NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/base_chain_reference_state.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/flashloan.json",
+  "evidence/fork_test.log",
+  "evidence/fork_test.t.sol",
+  "evidence/live_state.json",
+  "evidence/pin_comparison.json",
+  "evidence/sibling_live_checks.json",
+  "evidence/sibling_table.json",
+  "evidence/unverified_blockers.md",
+  "evidence/verified_source_excerpts.md",
+  "verdict.json"
+ ]
+}

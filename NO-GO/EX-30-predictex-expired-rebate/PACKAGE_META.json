@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-30",
+  "protocol": "PredictEX (PerpetualLimitTradeManager / LimitOrderBook)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.02,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Zero active orders: all 60 PredictEX order books (perp IDs 100000-100059) have orderCount()==0 at pinned block 73543256 (and 100000 rechecked 0 at latest block 73554669); no victim order exists to expire.",
+    "All 60 markets are closed and oracles stale at pin: oracle update times 1796310612..1797892454 (ages 1,588,414..6,572 s) vs MAX_ORACLE_AGE_SEC=3; perp 100000 oracle 1797272364 unchanged, age 626,662 s. executeOrders requires timeLimit<=oracleUpdateTime and tradeViaOrderBook modifier updateFundingAndPricesBefore(perpId,true); live fork direct call reverts 'market is closed' before rebate branch.",
+    "Victim order cannot be manufactured by attacker: posting for another trader requires ECDSA signature from traderAddr; live brokerCount=1 and isBrokerAllowed(address(0))=false, so a valid order also needs the sole whitelisted broker address+broker signature. No permissionless trigger; not triggerable_conditional.",
+    "Fixed 0.1 USDC rebate per expired order (fReferralRebateCC=1844674407370955272 ABDK, all 60 perps identical); measured executeOrders gas 375,216 -> net ~$0.09666/order, below $5 single-order threshold; needs ~53-54 victim orders for >$5.",
+    "Single 0.1 USDC is below Across Base->ETH minimum (1 USDC, 'Sent amount is too low relative to fees'); need >=11 orders to accumulate bridgeable 1 USDC; canonical bridge requires 7-day challenge; not loopable (MAX_ORDERS_PER_TRADER=1, order wiped on expiry, requires new victim each time).",
+    "Historical bug is real and unfixed on deployed verified code (module 0x0e8c... codehash 0xb007...; fork-positive at block 70410122: unapproved attacker +100000 dec6 USDC), but live conditions make expected profit now $0 and max now $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

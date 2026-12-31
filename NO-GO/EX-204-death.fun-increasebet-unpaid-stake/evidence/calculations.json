@@ -1,0 +1,84 @@
+{
+ "pin_block": 90371247,
+ "pin_timestamp_utc": "2026-12-24T20:01:31Z",
+ "prices": {
+  "ETH_usd": 1529.16649015,
+  "source": "coins.llama.fi 2026-12-24T20:01Z"
+ },
+ "live_state": {
+  "proxy": "0x27EDd16eE56958fddCBA08947f12C43DDeC2B20C",
+  "implementation": "0x2c133230CFca00b9bf78c46DAe03A97019D96551",
+  "proxy_balance_wei": "62423266286571",
+  "proxy_balance_eth": 6.2423266286571e-05,
+  "proxy_balance_usd": 0.0954555670111346,
+  "historical_balance_block_88000000_wei": "17309762423266286571",
+  "historical_balance_block_88000000_usd": 26469.508650116466,
+  "balance_block_89000000_and_after_wei": "62423266286571",
+  "last_activity_block": 88026900,
+  "legacy_deathrace_balance_wei": "45173373900000000",
+  "legacy_deathrace_balance_eth": 0.045173739,
+  "legacy_note": "owner/server-only DeathRaceGame, no unprivileged exit",
+  "eth_gas_price_wei": 45250000,
+  "gas_price_gwei": 0.04525
+ },
+ "game_state_fresh": {
+  "4191810": {
+   "betAmount": 2000000000000000,
+   "status": 2,
+   "payout": 0,
+   "note": "historical dossier PoC game now status=2 settled/lost; signature deadline 1773209320 = 2026-03-11T06:08:40Z expired"
+  },
+  "4192091": {
+   "betAmount": 4000000000000000,
+   "status": 1,
+   "payout": 8000000000000000,
+   "note": "Won historical game; base 0.002 ETH + 0.002 increase -> 0.008 payout"
+  },
+  "4193286": {
+   "betAmount": 2000000000000000,
+   "status": 1,
+   "payout": 4000000000000000
+  },
+  "4193159": {
+   "betAmount": 1500000000000000,
+   "status": 1,
+   "payout": 1500000000000000
+  }
+ },
+ "gates": {
+  "server_signature": "increaseBet(uint256,uint256,uint256,bytes) requires backend signature; cashOut requires separate backend-signed payout; not permissionless",
+  "historical_replay_at_fresh_pin": "eth_call reverts SignatureExpired (0x0819bdcd)",
+  "server_liveness": "death.fun serves shutdown notice; site replaced with Abstract shutdown message; no live backend signer/API",
+  "abstract_status": "Limited Operational Mode since 2026-12-15; final cutoff unannounced; block production still live at pin"
+ },
+ "economics": {
+  "max_gross_extractable_from_contract_usd": 0.0954555670111346,
+  "gas_per_sequence": {
+   "min_gas": 600000,
+   "max_gas": 800000,
+   "cost_eth_min": 2.715e-05,
+   "cost_eth_max": 3.62e-05,
+   "cost_usd_min": 0.0415168702075725,
+   "cost_usd_max": 0.05535582694343
+  },
+  "max_net_if_signer_existed_usd": 0.0400997400677046,
+  "min_capital_usd": 1.5845,
+  "min_capital_detail": "min observed base bet 0.001 ETH ($1.5292) + gas $0.0554 = $1.5846; contract cannot pay 2x stake from $0.0955 bankroll",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0401,
+  "below_5_usd_floor": true
+ },
+ "flashloan_hypotheses": {
+  "1_atomic_flashloan_required_asset": "Required asset ETH/native gas; no atomic path because both increaseBet and cashOut require off-chain server ECDSA signatures; flashloan cannot forge signatures or hold across server signing. DefiLlama: Aave V3/Balancer/Euler not on Abstract; canonical Morpho Blue address 0xBBB... has no code (code size 0); no flash lender verified.",
+  "2_acquisition_only_flashloan": "not applicable; no token acquisition; ETH is native gas and stake; capital $1.58 dust",
+  "3_lp_receipt_pt_flashloan": "not applicable; DeathFun games are structs in mapping, not tokenized",
+  "4_flashloan_plus_collateralized_loop": "not applicable; no lending market accepts game positions",
+  "5_cross_chain_non_atomic": "cannot manufacture off-chain signature non-atomically; best funding if signer existed would be ETH native bridge, irrelevant because residual dust",
+  "final_determination": "impossible (off-chain signer gate) and unnecessary/unextractable (residual $0.0955 dust < $5)"
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 0,
+  "detail": "single off-chain signed game; no loop; residual dust"
+ }
+}

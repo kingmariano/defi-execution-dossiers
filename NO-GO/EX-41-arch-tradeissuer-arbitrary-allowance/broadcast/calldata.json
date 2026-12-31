@@ -1,0 +1,135 @@
+{
+ "ex_id": "EX-41",
+ "chain": "Polygon",
+ "chainId": 137,
+ "contract": "ArchDrainExecutor",
+ "constructor": "ArchDrainExecutor(address payable payout)",
+ "selectorNote": "Constructor attack: deployment transaction executes fake-token/chamber setup, TradeIssuerV3 max-allowance grant, token pull, swaps and payout transfer atomically. No separate exploit calldata call is needed.",
+ "deploymentDataTemplate": "<creation_bytecode><32-byte ABI-encoded payout address>",
+ "creationBytecodePrefix": "0x60806040",
+ "abi": [
+  {
+   "type": "constructor",
+   "inputs": [
+    {
+     "name": "payout",
+     "type": "address",
+     "internalType": "address payable"
+    }
+   ],
+   "stateMutability": "nonpayable"
+  },
+  {
+   "type": "event",
+   "name": "Drained",
+   "inputs": [
+    {
+     "name": "token",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "amount",
+     "type": "uint256",
+     "indexed": false,
+     "internalType": "uint256"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Sent",
+   "inputs": [
+    {
+     "name": "token",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "to",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "amount",
+     "type": "uint256",
+     "indexed": false,
+     "internalType": "uint256"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "SwapFailed",
+   "inputs": [
+    {
+     "name": "tokenIn",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "tokenOut",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "fee",
+     "type": "uint24",
+     "indexed": false,
+     "internalType": "uint24"
+    },
+    {
+     "name": "amountIn",
+     "type": "uint256",
+     "indexed": false,
+     "internalType": "uint256"
+    }
+   ],
+   "anonymous": false
+  },
+  {
+   "type": "event",
+   "name": "Swapped",
+   "inputs": [
+    {
+     "name": "tokenIn",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "tokenOut",
+     "type": "address",
+     "indexed": true,
+     "internalType": "address"
+    },
+    {
+     "name": "fee",
+     "type": "uint24",
+     "indexed": false,
+     "internalType": "uint24"
+    },
+    {
+     "name": "amountIn",
+     "type": "uint256",
+     "indexed": false,
+     "internalType": "uint256"
+    },
+    {
+     "name": "amountOut",
+     "type": "uint256",
+     "indexed": false,
+     "internalType": "uint256"
+    }
+   ],
+   "anonymous": false
+  }
+ ]
+}

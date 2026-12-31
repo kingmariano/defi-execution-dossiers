@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-387",
+  "protocol": "Blitz Labs (BlitzMiner)",
+  "chain": "BSC (chain id 56)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 6.33,
+  "max_profit_usd": 41.89,
+  "min_capital_usd": 6.43,
+  "loops": 52,
+  "maturity_days": 27,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity/time gate: getQubicSinceLastCompound caps at 86,400s and dailyCompoundBonus threshold live=2 with COMPOUND_STEP 43,200s; earliest cumulative net >=$5 is day 25 (2027-01-24T04:45:33Z, net $5.13 at 0.05 gwei BSC gas + maxFee source gas; tight margin), recommended maturity day 27 (2027-01-26T04:45:33Z, net $6.33). No permissionless acceleration.",
+    "Live parameter difference/dossier error: COMPOUND_FOR_NO_TAX_WITHDRAWAL is 2 at storage slot 19/getter, not source default 11; dossier's 60-day 30+30 path reproduces +20.130936 gross/+19.9049 net but is suboptimal; live optimal max net $41.89 at day145 (gross +43.356256 BUSD; gross asymptote ~43.45 BUSD); day25/day27 cumulative curve in evidence/calculations.json.",
+    "Owner/admin and pool competition risk during 25-day wait: owner EOA 0x3E3f... can change threshold/params/ownership; other users/copycats can call Buy/Sell and drain finite 46.175160 BUSD pool; preflight checks owner/codehash/threshold and each op; abort if changed/drained; worst-case loss ~$6.43 all-in (0.004 ETH + source gas; 5 BUSD deposit + gas).",
+    "Cross-chain/quote liveness: Relay ETH->BNB and BNB->ETH quotes/gas vary (source gas quote 0.0000174-0.0000874 ETH across live samples; budgeted maxFee 0.000087447 ETH); fallbacks CEX (fee/KYC UNVERIFIED), Stargate, Pancake BUSD/USDT; BUSD/USDT pair ≈0.9982 live; all handled in economics with live quotes."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

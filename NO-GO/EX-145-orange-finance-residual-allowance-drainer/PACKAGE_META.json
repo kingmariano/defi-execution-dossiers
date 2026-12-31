@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-145",
+  "protocol": "Orange Finance",
+  "chain": "arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.5316,
+  "max_profit_usd": 0.5472,
+  "min_capital_usd": 1.6488,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: gross all drainable 199,337,680,428,085 wei WETH + 261,797 USDC = $0.566673 at ETH $1529.444; net on Arbitrum after 635,419 gas ($0.01944 L2 + L1 data $0.000003 measured / $0.0156 conservative) = $0.5316-$0.5472, far below $5; BOOP dust value $2.6e-12 excluded.",
+    "Repatriation uneconomic: Across returns AMOUNT_TOO_LOW for 0.000199 WETH and 0.2618 USDC; minimum 0.001 WETH fee 3.165% (~$0.048) and 1 USDC fee 4.41%; canonical Outbox ~7-day challenge; ETH->Arb gas funding adds 0.0000045901 ETH relay fee (~$0.007) + L1 gas (~$0.02-0.08).",
+    "One-shot non-loopable: one call drains min(victim balance, allowance) across 26 owners (4 vaults, 3 value tokens); no repeat; max pool cap = $0.5667 gross.",
+    "Permissionless copycat: selector 0x2998f2d5 callable by anyone; Arbitrum has no public mempool but leaked tx can be copied; worst-case loss gas ~$0.02 only; no principal at risk.",
+    "Dossier overstates net: its $0.5535-$0.555 omitted full 26-owner calldata L1 data cost and bridge costs; fresh net $0.5316-$0.5472."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,160 @@
+{
+  "ex_id": "EX-317",
+  "protocol": "Monster Gameverse",
+  "chain": "Fantom",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 124561067,
+  "state_checked_at": "2026-12-30T02:39:17Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none - zero-capital attack (free Rarity summon + roll gas only ~$0.0003/attempt; Copper is non-transferable AssetBox ledger balance, not ERC20/borrowable; no lender needed)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "UNVERIFIED live quote (LI.FI HTTP 429 at 2026-12-30T~02:55Z). Candidates: LI.FI/Stargate-LayerZero or native Fantom Bridge Ethereum ETH -> Fantom FTM/WFTM, or CEX FTM withdrawal fallback; fee ~0.05-0.2% + gas, min ~$1-5, seconds-minutes; gas token FTM (pin FTM $0.570325 from WFTM/USDC pair); attack gas dust ~$0.00025/attempt",
+  "bridge_route_chain_to_eth": "UNVERIFIED live quote (LI.FI HTTP 429). Reverse via LI.FI/Stargate/deBridge to Ethereum ETH/WETH or CEX FTM deposit -> ETH/USDT; fee/time variable; realizable attack value $0 so no profit to repatriate; worst-case loss gas/funding ~$0.01-5",
+  "private_mempool": "Fantom Opera is EVM L1 with public mempool/validator nodes; no private mempool or Flashbots-style bundle endpoint available; submit direct to low-latency/own Fantom RPC; pre-summon Rarity token; single roll tx per block; failed predictions revert at zero Copper (gas only); copycat/validator can roll first/reorder (gas-only loss; $0 realizable)",
+  "siblings": [
+    {
+      "target": "ACDice proxy (primary)",
+      "chain": "Fantom",
+      "address": "0xf2B9729d9a8D833bEF161D3550EFEFD496f256E2",
+      "tvl_or_liquidity": "NPC Copper 1,211,692 Copper; no DEX pair; ask-only market; no observable USD exit",
+      "estimated_extractable_usd": 0,
+      "status": "bug live/fork-proven (933,886 max roll); realizable $0 due no exit; theoretical illiquid mark ~$19.8 (single roll) / ~$25.6 (full bankroll)",
+      "evidence": "evidence/raw_state_pin_124561067.json; evidence/fork_test_max_roll_124558580.log"
+    },
+    {
+      "target": "CopperNPC AssetNPCERC20 one-way seller",
+      "chain": "Fantom",
+      "address": "0x6b5C0412CF82Cc26F9eF7349E6f3c950314a80ad",
+      "tvl_or_liquidity": "holds 68,347.18 MST; claim only pulls MST from caller for Copper; withdrawal owner-only",
+      "estimated_extractable_usd": 0,
+      "status": "no sell/redeem/buyback function; not an exit",
+      "evidence": "evidence/AssetNPCERC20.sol; raw_state"
+    },
+    {
+      "target": "Copper/MST AssetMarket current 0x1cAe... and old 0xa574...",
+      "chain": "Fantom",
+      "address": "0x1cAe50f669ce74998d4330235A53B8E916172459; 0xa574592D7ed9f8527986F57e42ac3c52B59Ae2df",
+      "tvl_or_liquidity": "2,640.88 MST fees; ask-only order book (no bid storage); 0 Asked/Bidded logs last 1,000,000 blocks",
+      "estimated_extractable_usd": 0,
+      "status": "no observable bids/volume; P2P buyer required",
+      "evidence": "evidence/AssetMarket.sol; raw_state logs"
+    },
+    {
+      "target": "MeatNPC / Meat AssetBox",
+      "chain": "Fantom",
+      "address": "0x9C5FC9e2016bFFA00DcE7F40eB0aa475238A39Ce; 0x9F0D3E73f3b5265ea8c1DB7F2D59883062d463ad",
+      "tvl_or_liquidity": "16,598,224 Meat totalSupply; no DEX/market/redemption; 12 Copper -> 1 Meat one-way",
+      "estimated_extractable_usd": 0,
+      "status": "no exit",
+      "evidence": "evidence/AssetNPC.sol; raw_state"
+    },
+    {
+      "target": "Other Monster Gameverse deployments (83) / duplicates",
+      "chain": "Fantom",
+      "address": "see addresses/monster-gameverse.json",
+      "tvl_or_liquidity": "LPIncentive ended; mining closed; admin Safes 2/3 & 3/5; only EX-317 in 416 pocs/reports",
+      "estimated_extractable_usd": 0,
+      "status": "no other direct unprivileged USD path; no duplicate",
+      "evidence": "evidence/siblings_dupes.json"
+    }
+  ],
+  "blockers": [
+    "No observable exit: Copper is a non-transferable internal AssetBox ledger balance keyed by (roleIndex,tokenId), not ERC20; no DEX pair exists; per campaign rule realizable value is $0.",
+    "Protocol has no redemption/sell: CopperNPC (AssetNPCERC20) claim() only pulls MST from caller via transferFrom and mints Copper at 500 Copper/MST; withdrawal() is owner-only. No sell/redeem/buyback function exists.",
+    "AssetMarket 0x1cAe... and old 0xa574... are ask-only P2P books: ask() burns seller Copper into an order; external buyer must call bid() paying MST; no resting bids exist by design and Asked/Bidded/Rolled logs are zero over the last 1,000,000 blocks (dormant protocol; _flag=638, next_summoner=4,229,958 unchanged).",
+    "MeatNPC converts 12 Copper -> 1 Meat one-way; Meat has no DEX pair, no market, and no redemption; Rarity NFTs are free to mint so NFT wrapper adds no buyer.",
+    "Theoretical illiquid mark at protocol quote is 933,886 Copper = 1,867.77 MST ~= $19.76-$19.94 and full 1,211,692 Copper = 2,423.38 MST ~= $25.63-$25.83 at live MST $0.0106; not realizable without a buyer/redemption. What would flip: active buyer/bid/volume market or permissionless redeem/sell path or verified OTC buyer paying >=$5 equivalent."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: ACDice proxy upgrade/admin change (ProxyAdmin owner 0xd41D...8148), implementation swap, or hidden role/pause gate",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pinned codehash checks for ACDice proxy/impl/Copper/Rarity; proxy initialized=1; no pause function observed; monitor state before each tx"
+    },
+    {
+      "risk": "Smart contract: unexpected roll revert due to ownership/roles/rounding or NPC balance lower than gain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Preflight getRole(1)=Rarity, ownerOf, isApproved, NPCRole=3, NPC=0, base=98, NPC balance >= gain; amount multiple of 1024 <=32768; zero-Copper loss reverts atomically"
+    },
+    {
+      "risk": "Market/liquidity: no DEX pair, no protocol redemption, no resting bids, zero trade logs; stolen Copper/Meat cannot be converted to USD",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No on-chain mitigation; requires external buyer/OTC/new redeem function; do not count illiquid theoretical MST mark as cash (decisive NO-GO)"
+    },
+    {
+      "risk": "Execution: RPC latency misses next block, _flag incremented by another roll first, tx reverts",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Zero-Copper token makes loss revert gas-only (~$0.0002); loop retries; pre-summon token; own/low-latency RPC; fresh token after win"
+    },
+    {
+      "risk": "MEV/front-running: public Fantom mempool/validator sees pending roll, reorders or rolls first, changing _flag or stealing NPC Copper",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No private mempool on Fantom; gas-only loss accepted; low USD value and no observable exit; no worthwhile MEV defense"
+    },
+    {
+      "risk": "Token/asset behavior: Copper/Meat non-transferable AssetBox ledger balances; Rarity free-mint NFT; Meat one-way 12:1 conversion; totalSupply conserved",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verified source/fork tests; do not treat Copper/Meat as ERC20 or sellable; realizable value set to $0"
+    },
+    {
+      "risk": "Bridge/funding: ETH->Fantom quote UNVERIFIED (LI.FI 429), bridge/CEX minimum $1-5, wrapped FTM/CEX delay",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use CEX/aggregator fallback; gas is dust; since expected profit $0, do not bridge funds"
+    },
+    {
+      "risk": "Regulatory/legal: in-game dice gambling mechanics, sanctions/KYC, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless contracts; user confirms jurisdiction; no action recommended due $0"
+    },
+    {
+      "risk": "Counterparty/admin: CopperNPC/AssetMarket owner can withdraw MST balances; Safe admins 2/3 Foundation, 3/5 Game, 2/3 Vault",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No admin funds relied on; owner-only withdrawal paths are not attacker-accessible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/attack_eoa.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex317Attack.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/ACDice.sol",
+    "evidence/AssetBox.sol",
+    "evidence/AssetMarket.sol",
+    "evidence/AssetNPC.sol",
+    "evidence/AssetNPCERC20.sol",
+    "evidence/Ex317Fork.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_foundry.log",
+    "evidence/broadcast_dryrun_python.log",
+    "evidence/calculations.json",
+    "evidence/fork_test_max_roll_124558580.log",
+    "evidence/fork_test_pin_124561067.log",
+    "evidence/raw_state_pin_124561067.json",
+    "evidence/siblings_dupes.json",
+    "verdict.json"
+  ]
+}

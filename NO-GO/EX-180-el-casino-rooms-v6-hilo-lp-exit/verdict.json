@@ -1,0 +1,158 @@
+{
+ "ex_id": "EX-180",
+ "protocol": "EL-Casino Rooms",
+ "chain": "Robinhood Chain",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 145888100,
+ "state_checked_at": "2026-12-24T20:03:54Z",
+ "min_capital_usd": 5.9,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none feasible atomically: multi-block gates (244 + 36,000 L2 waits) prevent same-tx repayment; no Aave/Balancer/Morpho/Euler market for WTF on Robinhood Chain; WTF/WETH V3 pool 0x8c0C holds 899,841,327 WTF (1% flash fee 36,037 WTF on 3.6M) but cannot span blocks; capital is $5.90 dust so non-atomic own-capital is used",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.0262,
+ "max_profit_usd": 0.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH mainnet -> Robinhood Chain: canonical Arbitrum Nitro Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() selector 0x439370b1 ~10 min L1 gas only (~$0.02); fast Across native ETH 0.0065 ETH -> 0.006494972 ETH fee 0.000005028 ETH ($0.0077) fill ~2s minDeposit 0.000324364 ETH; gas token is ETH",
+ "bridge_route_chain_to_eth": "No economical route: WTF unsupported by Across (400 Unsupported token); only WTF->WETH exit is official 1% pool 0x8c0C... holding 0.000180423 WETH ($0.2761) which fork swap fully extracts; Across ETH 0.0065 -> 0.006478693 fee 0.000021307 ETH ($0.0326) fill ~6s minDeposit 0.000324181 ETH, but single-room profit 0.0001434 WETH is below minDeposit (400 Sent amount is too low); canonical 7-day Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 L1 claim gas exceeds profit; combined WTF+TEST WETH cap $0.6465 < $5",
+ "private_mempool": "Robinhood Chain (Arbitrum Nitro L2) has centralized sequencer, no public pending-tx mempool and no known Flashbots/MEV-Blocker/bloXroute private relay; submit via official sequencer RPC https://rpc.mainnet.chain.robinhood.com/ or trusted private RPC (PRIVATE_RPC_URL), FIFO ordering; copycats see tx only when sequenced and copying has negative EV (gas $0.205 > $0.276 WETH exit cap per room); no pre-publish signed txs",
+ "siblings": [
+  {
+   "target": "V6 HiLo WTF room (target)",
+   "chain": "Robinhood Chain",
+   "address": "0x7Fa82e87c6b72c323aA60E215376450A30536d61",
+   "tvl_liquidity_usd": 0.2761,
+   "estimated_extractable_usd": 0.0,
+   "status": "NO-GO; fork PASS (gross 689,783 WTF), roundtrip WETH +$0.2195 pre-gas, -$0.0262 all-in",
+   "evidence": "evidence/raw_rpc_pinned_145888100.json; evidence/fork_fresh_pin.log; evidence/exit_liquidity_fork.log; evidence/roundtrip_fork.log"
+  },
+  {
+   "target": "V6 HiLo TEST room (sibling)",
+   "chain": "Robinhood Chain",
+   "address": "0x666C9c3C327047B6E57e0c2e12bff43374DB95F3",
+   "tvl_liquidity_usd": 0.3705,
+   "estimated_extractable_usd": 0.0,
+   "status": "Same bug fork PASS (689,621 TEST); WETH exit cap 0.000242111 WETH=$0.3705; combined cap $0.6465 < $5",
+   "evidence": "evidence/fork_fresh_pin.log; evidence/exit_liquidity_fork.log"
+  },
+  {
+   "target": "Other 42 V6 CasinoGameBaseV6 rooms (19 WTF, 19 TEST, 2 GJ, 1 ELCAS, 1 AAPL)",
+   "chain": "Robinhood Chain",
+   "address": "sample 0x8C431371139556eDd3153fDF0457EB0c7B97EFa3 / 0x7D850153b5b05BF2b807eaa224488821E44923F7; full list dossier games.json",
+   "tvl_liquidity_usd": 0.6465,
+   "estimated_extractable_usd": 0.0,
+   "status": "UNVERIFIED game-specific path; all WTF/TEST feed same two tiny WETH pools capped $0.6465; not exploitable economically",
+   "evidence": "evidence/siblings_and_overlap.json; dossier games.json/inventory.json"
+  },
+  {
+   "target": "V7 HiLo room (fixed)",
+   "chain": "Robinhood Chain",
+   "address": "0xDb9f8a8A3b84F6cA1D0289a260CdAc69566b0F1f",
+   "tvl_liquidity_usd": 0.0,
+   "estimated_extractable_usd": 0.0,
+   "status": "Fixed V7 _exitValue uses availableLiquidity(); different RABBIT token",
+   "evidence": "dossier V7 source diff"
+  },
+  {
+   "target": "Other chains / legacy empty factories",
+   "chain": "none",
+   "address": "10 empty factories getTotalGames=0",
+   "tvl_liquidity_usd": 0.0,
+   "estimated_extractable_usd": 0.0,
+   "status": "No funds; no cross-chain deployment",
+   "evidence": "evidence/siblings_and_overlap.json"
+  }
+ ],
+ "blockers": [
+  "Dossier profit is unrealizable: live WTF/WETH 1% pool 0x8c0C holds only 0.000180423 WETH ($0.2761), not $2,108.58; live slot0 WTF price $1.537e-6 not $2.332e-6",
+  "Fork round trip at pin 145888100: buy WTF->exploit->sell yields +0.000143423 WETH=$0.2195 pre-gas; gas 6,690,021 @20,046,000 wei=$0.2052; Across round-trip fees $0.0403; all-in net -$0.0262; max_profit_usd=0",
+  "Hard exit ceiling across both verified HiLo pools (WTF+TEST) is 0.000422534 WETH=$0.6465 < $5 GO floor; WTF is unsupported by Across and single-room profit is below minDeposit; canonical Outbox gas > profit",
+  "Other 42 V6 rooms share CasinoGameBaseV6 but game-specific SAFE payout paths UNVERIFIED; even if all exploitable, all WTF/TEST exit liquidity remains $0.6465 total and gas ~$0.205/room",
+  "Flip: WTF/WETH pool needs >= ~$5.4 WETH-side depth (or real WTF exit market of that depth) to exceed $5 net after gas/buy fees; V6 bug being live is not enough"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: V6 exit bug fixed/paused/upgraded or fork mock clock diverges from live ArbSys",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verified bytecode keccak and version/paused/config/owner on-chain at pin and dossier pin; fork test uses deployed bytecode and mocks only ArbSys 0x64 block number/hash; abort preflight on any mismatch"
+  },
+  {
+   "risk": "Market: WTF/WETH exit liquidity only 0.0001804 WETH; WTF price/spot value overstated by dossier",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Direct pool balance/slot0 reads + fork exit swap and full roundtrip; decisive NO-GO; do not broadcast"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/ordering, partial reveal window or staged timing miss",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Dry-run default; exact stage preflight; wait guards; private/trusted RPC; abort if lockedLiability!=0 or state changes"
+  },
+  {
+   "risk": "MEV/front-running copycat during 1h SAFE window; sequencer ordering",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Robinhood centralized sequencer FIFO with no public pending mempool; copy has negative EV (must buy WTF + gas > $0.28 exit); private RPC"
+  },
+  {
+   "risk": "Bridge: WTF unsupported by Across; single-room profit below minDeposit; canonical Outbox gas > profit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live Across quotes/400 errors captured; WETH cap $0.276; no economical repatriation; NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: gambling/launchpad token, jurisdiction, sanctions, unknown token provenance",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Audit-only, no broadcast/transfer; no positive economics; legal review before any use"
+  },
+  {
+   "risk": "Counterparty/admin: room owner can pause/updateConfig/emergency functions; hub/treasury fee controls",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight owner/paused/config/hub/treasury reads; tiny size; admin actions only reduce or block, never improve NO-GO"
+  },
+  {
+   "risk": "Token behavior: WTF standard ERC20 but concentrated range near edge; only official 1% pool; no third-party exit known",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Token codehash/source checked; Uniswap V3 all fee tiers queried; fork swaps prove WETH cap; NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/StagedAttack.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/ExitLiquidity.t.sol",
+  "broadcast/test/FreshPinProof.t.sol",
+  "broadcast/test/RoundTrip.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/exit_liquidity_fork.log",
+  "evidence/fork_fresh_pin.log",
+  "evidence/raw_rpc_pinned_145888100.json",
+  "evidence/roundtrip_fork.log",
+  "evidence/siblings_and_overlap.json",
+  "evidence/source/CasinoGameBaseV6.sol",
+  "evidence/source/ElcasLaunchToken.sol",
+  "evidence/source/HiLoGameV6.sol",
+  "evidence/sourcify_0x334eCF7C48AF13c035d17856f980699Aa76f47fd.json",
+  "evidence/sourcify_0x666C9c3C327047B6E57e0c2e12bff43374DB95F3.json",
+  "evidence/sourcify_0x69EeAB0020EbD064AFAA8e35D0E64f6b8a2842b4.json",
+  "evidence/sourcify_0x7Fa82e87c6b72c323aA60E215376450A30536d61.json",
+  "evidence/sourcify_0xF60E383667DDCdf98327601dAb236e41bF673537.json",
+  "evidence/unverified.json",
+  "verdict.json"
+ ]
+}

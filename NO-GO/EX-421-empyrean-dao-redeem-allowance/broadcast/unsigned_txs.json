@@ -1,0 +1,60 @@
+{
+ "_warning": "UNSIGNED TEMPLATE ONLY. Sample from=0x000000000000000000000000000000000000BEEF; replace swap recipient with your own sender address before signing. Canonical guarded path is run.sh (dry-run default). Never broadcast from a public mempool unless you accept race risk (see README). No key material in this file.",
+ "chainId": 1313161554,
+ "network": "Aurora mainnet",
+ "addresses": {
+  "USDC": "0xB12BFcA5A55806AaF64E99521918A4bf0fC40802",
+  "EMPYR": "0xE9F226a228Eb58d408FdB94c3ED5A18AF6968fE1",
+  "TLP_pair": "0x6e46c69FE35eF5BB78D7f35d92645C74245a6567",
+  "RD4": "0x134DADF075cB331f22934D318D5D463C9c0Fb932",
+  "deployer_payer": "0xD6b8CB253FD756c9f8570b07867968E336D39619"
+ },
+ "expected": {
+  "empyr_exact_out_raw": "49979921",
+  "swap_in_raw_usdc": "4",
+  "payout_raw_usdc_exact": "69978",
+  "net_gross_raw_usdc": "69974",
+  "net_on_aurora_usd_at_pin": 0.027744,
+  "max_profit_gross_usd_at_pin": 0.06996,
+  "all_in_from_eth_treasury_usd": -0.2764,
+  "verdict": "NO-GO"
+ },
+ "txs": [
+  {
+   "step": "1_USDC_transfer_to_TLP_pair",
+   "chainId": 1313161554,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0xB12BFcA5A55806AaF64E99521918A4bf0fC40802",
+   "value": "0x0",
+   "data": "0xa9059cbb0000000000000000000000006e46c69fe35ef5bb78d7f35d92645c74245a65670000000000000000000000000000000000000000000000000000000000000004",
+   "note": "USDC.e.transfer(TLP, 4 raw) \u2014 4 raw USDC.e capital ($0.000004)"
+  },
+  {
+   "step": "2_TLP_swap_exact_out_49979921_EMPYR",
+   "chainId": 1313161554,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x6e46c69FE35eF5BB78D7f35d92645C74245a6567",
+   "value": "0x0",
+   "data": "0x022c0d9f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002faa211000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000",
+   "note": "TLP.swap(0, 49979921, SENDER, '') \u2014 replace 0x...BEEF recipient word with your address; 49979921 = 0x2faa211. Canonical flow re-encodes via run.sh."
+  },
+  {
+   "step": "3_EMPYR_approve_RD4_max",
+   "chainId": 1313161554,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0xE9F226a228Eb58d408FdB94c3ED5A18AF6968fE1",
+   "value": "0x0",
+   "data": "0x095ea7b3000000000000000000000000134dadf075cb331f22934d318d5d463c9c0fb932ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "EMPYR.approve(RD4, type(uint256).max)"
+  },
+  {
+   "step": "4_RD4_redeem",
+   "chainId": 1313161554,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x134DADF075cB331f22934D318D5D463C9c0Fb932",
+   "value": "0x0",
+   "data": "0xbe040fb0",
+   "note": "RD4.redeem() pays floor(EMPYR_balance*1,400,142,262,470,753,400/1e21) raw USDC from deployer allowance"
+  }
+ ]
+}

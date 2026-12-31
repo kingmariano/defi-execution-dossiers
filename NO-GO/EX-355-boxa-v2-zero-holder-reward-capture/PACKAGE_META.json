@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-355",
+  "protocol": "Boxa V2",
+  "chain": "Elysium",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.24,
+  "min_capital_usd": 1.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Prize < $5 decisively: total zero-holder pending across all 46 pools is 4,610,475,000,000,000 wei = 0.004610475 HYPE = $0.299 gross at $64.9535/HYPE; minus 3e11 wei dust and 1.93M gas (0.000965 HYPE) on-chain net is 0.003644756 HYPE = $0.2367, 21x below $5 net and 16.7x below $5 gross.",
+    "No exit: Synthra ElysiumExitGateway 0x84169F...C638 is live paused=true, instantCapacity=0, minExit=0.01 HYPE (> 0.003645 holding), HyperEVM reserve 0.01608 HYPE; canonical Orbit exit requires 86,400 parent blocks + HyperEVM gas; HyperEVM->ETH fixed 0.0025 HYPE fee alone exceeds net. All-in realizable from ETH treasury = $0.",
+    "No loop/stream: all 3 zero-holder pending values unchanged to the wei over 1.491 days (32783000->33384421), 0 PoolManager Swap logs on the 3 pools, 0 new launch logs; self-trading loses 0.55% fee share (or 0.18% buyback + price impact with own LP) and to earn $5 needs ~17.11 HYPE (~$1,111) third-party volume.",
+    "Dossier omitted USD materiality and undercounted gas: 0.00461 HYPE is ~$0.30, not a $5+ opportunity; Dossier gas ~0.00053 HYPE omitted deploy 848,835 gas and used lower per-pool gas; corrected 1.93M total gas => net $0.237 vs dossier implied $0.265.",
+    "Dossier precision: claimRewards alone already calls token.distribute(pending); releaseHolderRewards is redundant but harmless, and release with no holder routes pending to buyback (not stolen). Same-call-frame buy+claim reverts NothingToClaim (separate txs required).",
+    "What would flip: zero-holder pending >= ~0.08 HYPE (~$5 net after gas/exit; ~$1,111 cumulative third-party volume) with gateway unpaused/min exit compatible, or a pool with large pending in liquid native quote."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

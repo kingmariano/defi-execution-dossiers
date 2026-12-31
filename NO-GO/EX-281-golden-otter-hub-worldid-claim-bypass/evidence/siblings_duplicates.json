@@ -1,0 +1,57 @@
+{
+ "pocs_index_416_scan": {
+  "matches": [
+   "EX-281"
+  ],
+  "note": "Only EX-281 references Golden Otter Hub / BOTR / 0xE970563e; no other dossier target."
+ },
+ "reports_scan": {
+  "matches": [
+   "execution-campaign/reports/EX-300-clawloan.../evidence/fresh_live_state.json contains address 0x00471c.../BOTR? false-positive substring search"
+  ],
+  "note": "No prior EX-01..EX-223 report targets Golden Otter Hub, BOTR, 0xE970563e, or WorldID daily claim. No duplicate GO."
+ },
+ "protocol_siblings": [
+  {
+   "target": "Daily claim 0xE970563e587fD975E38260df145EedA0fFa3341B",
+   "chain": "World Chain",
+   "code_size": 5590,
+   "keccak": "0x28aea5ba422a783819e3f59c1a7dfd5137f33c46b549117bd861c2c21ed4fd35",
+   "balances": "mints 1 BOTR/address/86400s; global cap 20,000 BOTR/day; no value held",
+   "extractable": "negative after gas (NO-GO); max gross 20k BOTR/day=$0.0368/day, gas $6.048/day",
+   "status": "live/fork-verified"
+  },
+  {
+   "target": "BOTR token 0x00471C596755C5EB197a3e43683534b4858C2c0f",
+   "chain": "World Chain",
+   "code_size": 6144,
+   "keccak": "0x9e028350f4be476d872f5ec286b24d5fd01d049740c2855fe59559b54a78ff06",
+   "balances": "totalSupply 144,380,102.936 BOTR; DAILY + OTTER_ST have MINTER_ROLE; GOTR_ST revoked; paused=false",
+   "extractable": "only via claim; no unprivileged mint",
+   "status": "live"
+  },
+  {
+   "target": "OTTER staking 0x566c5441de4e952bc40aEE33004e42Da2Bc1e982 (impl 0xFC3493a0129712115f60817D8FdB13DE6E86f106)",
+   "chain": "World Chain",
+   "balances": "principal/reward formula exact per dossier 1000-run fuzz; no excess found",
+   "extractable": 0,
+   "status": "checked (no bug path)"
+  },
+  {
+   "target": "GOTR staking 0xc631A1A2E53984b461556b030A532BB83Bf49aEb",
+   "chain": "World Chain",
+   "balances": "3,155,140 GOTR stuck; BOTR MINTER_ROLE revoked (hasRole=false at pin) so claimRewards/unstake revert; owner-only rescue",
+   "extractable": 0,
+   "status": "not attacker-extractable"
+  },
+  {
+   "target": "Other BOTR pairs",
+   "chain": "World Chain",
+   "address": "0x5f76... (USDC dust 7,896 raw), 0x63c9... (4,571,714,031 wei WETH ~$7e-6), 0x921f/0xb6E8 no reserves",
+   "balances": "only BOTR/WLD 0x22181... has $53.7 liquidity (14.5178M BOTR / 112.018 WLD)",
+   "extractable": "pool max ~$26.7 if infinite BOTR sold; gas cost to mint dominates",
+   "status": "exit checked"
+  }
+ ],
+ "cross_chain_siblings": "No other chain daily BOTR claim; Otterverse contracts unique to World Chain per dossier lineage; no sibling GO."
+}

@@ -1,0 +1,136 @@
+{
+ "target": "titan-exchange",
+ "component": "sponsor program (sponsorKDrY6B1TXJQ5GKUdvGNSbSKRsW8UxGp82Q5Q)",
+ "pinned_slot": 487608878,
+ "sponsor_elf_sha256": "c64da9a3edf8ce073e33cb707a6fcab3e436a92dc3b550c55998c2a21f6871a5",
+ "vault_live_lamports": "8462107847",
+ "precondition": "attacker controls an onboarded wallet with initialized SponsorshipTracker PDA (12,052 live trackers; creation/recharge is gated to sponsor authority 46Nb3c42...)",
+ "scenarios": {
+  "one_pair": {
+   "quota_initial": 25,
+   "first": {
+    "pairs": 1,
+    "tx_bytes": 391,
+    "err": null,
+    "attacker_delta_lamports": "0",
+    "vault_delta_lamports": "-1005000",
+    "tip_delta_lamports": "1000000",
+    "tracker_quota_after": 24,
+    "reimburse_cpis_logged": 1
+   },
+   "followup": null
+  },
+  "two_pairs": {
+   "quota_initial": 25,
+   "first": {
+    "pairs": 2,
+    "tx_bytes": 416,
+    "err": null,
+    "attacker_delta_lamports": "5000",
+    "vault_delta_lamports": "-2010000",
+    "tip_delta_lamports": "2000000",
+    "tracker_quota_after": 23,
+    "reimburse_cpis_logged": 2
+   },
+   "followup": null
+  },
+  "twenty_pairs": {
+   "quota_initial": 25,
+   "first": {
+    "pairs": 20,
+    "tx_bytes": 866,
+    "err": null,
+    "attacker_delta_lamports": "95000",
+    "vault_delta_lamports": "-20100000",
+    "tip_delta_lamports": "20000000",
+    "tracker_quota_after": 5,
+    "reimburse_cpis_logged": 20
+   },
+   "followup": null
+  },
+  "max_quota25_single_tx": {
+   "quota_initial": 25,
+   "first": {
+    "pairs": 25,
+    "tx_bytes": 991,
+    "err": null,
+    "attacker_delta_lamports": "120000",
+    "vault_delta_lamports": "-25125000",
+    "tip_delta_lamports": "25000000",
+    "tracker_quota_after": 0,
+    "reimburse_cpis_logged": 25
+   },
+   "followup": {
+    "pairs": 1,
+    "tx_bytes": 391,
+    "err": "TransactionErrorInstructionError { index: 1, error: InvalidAccountData }",
+    "attacker_delta_lamports": "-5000",
+    "vault_delta_lamports": "0",
+    "tip_delta_lamports": "0",
+    "tracker_quota_after": 0,
+    "reimburse_cpis_logged": 1
+   }
+  },
+  "max_live_quota128_across_txs": {
+   "quota_initial": 128,
+   "batches": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    3
+   ],
+   "txs": 6,
+   "all_ok": true,
+   "attacker_delta_lamports": "610000",
+   "vault_delta_lamports": "-128640000",
+   "per_tx": [
+    {
+     "pairs": 25,
+     "attacker_delta_lamports": "120000",
+     "vault_delta_lamports": "-25125000",
+     "quota_after": 103
+    },
+    {
+     "pairs": 25,
+     "attacker_delta_lamports": "120000",
+     "vault_delta_lamports": "-25125000",
+     "quota_after": 78
+    },
+    {
+     "pairs": 25,
+     "attacker_delta_lamports": "120000",
+     "vault_delta_lamports": "-25125000",
+     "quota_after": 53
+    },
+    {
+     "pairs": 25,
+     "attacker_delta_lamports": "120000",
+     "vault_delta_lamports": "-25125000",
+     "quota_after": 28
+    },
+    {
+     "pairs": 25,
+     "attacker_delta_lamports": "120000",
+     "vault_delta_lamports": "-25125000",
+     "quota_after": 3
+    },
+    {
+     "pairs": 3,
+     "attacker_delta_lamports": "10000",
+     "vault_delta_lamports": "-3015000",
+     "quota_after": 0
+    }
+   ]
+  }
+ },
+ "summary": {
+  "bug": "SponsorTipPayment over-reimburses 5,000 lamports per instruction because the transaction network fee is paid once per transaction while each call refunds 1,005,000 lamports against a 1,000,000 lamport tip.",
+  "attacker_delta_formula": "5000*(pairs-1) lamports per transaction; q-call single-tx max = 5000*(q-1) lamports for tracker quota q",
+  "max_per_quota25_tracker_lamports": "120000",
+  "max_live_quota128_tracker_lamports_multi_tx": "610000 (6 txs)",
+  "max_if_quota_unbounded_from_vault_lamports": "42100000",
+  "confirmed": true
+ }
+}

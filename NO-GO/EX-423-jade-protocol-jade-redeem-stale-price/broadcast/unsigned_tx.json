@@ -1,0 +1,70 @@
+{
+ "chain": "bsc-mainnet",
+ "chain_id": 56,
+ "note": "Representative unsigned call sequence (recipient placeholder 0x1111..., max deadline). Prefer broadcast/run.sh which builds calls from the live residual and signs only with PRIVATE_KEY env. No key stored.",
+ "expected_state": {
+  "JadeRedeem": "0x169169A50d9a8fbF99EDacF9aA10297e2b3C92DD",
+  "jade_need_raw": 3833772,
+  "expected_busd_out_wei": 32011996200000000,
+  "expected_usdt_out_wei_fresh_pin": 31975570038470072,
+  "residual_after_wei": 1184412537,
+  "hard_gross_cap_usd": 0.0319799842
+ },
+ "txs": [
+  {
+   "stage": "buy_jade",
+   "to": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+   "value_wei": 76416789899,
+   "function_sig": "swapETHForExactTokens(uint256,address[],address,uint256)",
+   "args": {
+    "amountOut": 3833772,
+    "path": [
+     "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+     "0x7ad7242A99F21aa543F9650A56D141C57e4F6081"
+    ],
+    "to": "<SIGNER>",
+    "deadline": "<now+600>"
+   },
+   "data_example": "0xfb3bdb4100000000000000000000000000000000000000000000000000000000003a7fac000000000000000000000000000000000000000000000000000000000000008000000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000070dbd8800000000000000000000000000000000000000000000000000000000000000002000000000000000000000000bb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c0000000000000000000000007ad7242a99f21aa543f9650a56d141c57e4f6081"
+  },
+  {
+   "stage": "approve_jade",
+   "to": "0x7ad7242A99F21aa543F9650A56D141C57e4F6081",
+   "value_wei": 0,
+   "function_sig": "approve(address,uint256)",
+   "args": {
+    "spender": "0x169169A50d9a8fbF99EDacF9aA10297e2b3C92DD",
+    "amount": "2^256-1"
+   },
+   "data_example": "0x095ea7b3000000000000000000000000169169a50d9a8fbf99edacf9aa10297e2b3c92ddffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  {
+   "stage": "redeem_jade",
+   "to": "0x169169A50d9a8fbF99EDacF9aA10297e2b3C92DD",
+   "value_wei": 0,
+   "function_sig": "redeemJade(uint256,uint256)",
+   "args": {
+    "amountToRedeem": 3833772,
+    "slippage": 0
+   },
+   "data_example": "0x5140f0a500000000000000000000000000000000000000000000000000000000003a7fac0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "stage": "sell_busd_usdt",
+   "to": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+   "value_wei": 0,
+   "function_sig": "swapExactTokensForTokens(uint256,uint256,address[],address,uint256)",
+   "args": {
+    "amountIn": 32011996200000000,
+    "amountOutMin": 0,
+    "path": [
+     "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+     "0x55d398326f99059fF775485246999027B3197955"
+    ],
+    "to": "<SIGNER>",
+    "deadline": "<now+600>"
+   },
+   "data_example": "0x38ed17390000000000000000000000000000000000000000000000000071babdae0d5a00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000070dbd8800000000000000000000000000000000000000000000000000000000000000002000000000000000000000000e9e7cea3dedca5984780bafc599bd69add087d5600000000000000000000000055d398326f99059ff775485246999027b3197955"
+  }
+ ]
+}

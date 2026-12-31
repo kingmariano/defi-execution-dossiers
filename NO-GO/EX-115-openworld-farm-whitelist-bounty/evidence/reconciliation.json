@@ -1,0 +1,54 @@
+{
+ "dossier_pin": {
+  "block": 536000000,
+  "hash": "0x577ef857d9dbe8b9f822369e0c48079dc8da289e5d3cb0072d59a185e31c47b5",
+  "timestamp": 1798035989,
+  "base_fee_wei": 20036000
+ },
+ "fresh_pin": {
+  "block": 536380000,
+  "hash": "0xb4299559611dfbd315d1f281f33f642a413fe984c03db2dab043b93c84583c35",
+  "timestamp": 1798141453,
+  "base_fee_wei": 20016000,
+  "delta_blocks": 380000,
+  "delta_seconds": 105464
+ },
+ "differences": [
+  {
+   "claim": "gross total $3.852927; W2 reinvest 827,614 raw USDC; gas 30,111,403; baseFee 20,036,000; ETH $1,511.21; net $2.94",
+   "live": "fresh fork block 536380000: gross $3.897634; W2 reinvest 833,419 raw USDC; PoC call gas 30,131,573; baseFee 20,016,000; ETH $1,534.07; all-worker net before L1/exit $3.045; optimized reinvest-only net after exit/bridge $3.589",
+   "difference": "benign ~1.16% gross drift from fee accrual/different block and +1.5% ETH; all-worker gas slightly changed; net still far below $5; optimized selection improves net by skipping negative rebalances"
+  },
+  {
+   "claim": "full 16-worker sweep with 15 reinvest/11 rebalance successes; total gross $3.852927",
+   "live": "fresh PoC at 536380000: 15 reinvest/11 rebalance successes, same worker set; rebalances all pay less than their gas cost (e.g., W2 rebalance $0.0066 vs ~$0.037 gas), so optimal plan is reinvest-only on 8 workers: gross $3.834653, gas $0.205945, net before exit $3.628708, net after ~$0.04 swap+bridge $3.588708",
+   "difference": "dossier summed all gross including uneconomic rebalance bounties; optimized net is $3.59, still <$5 GO floor"
+  },
+  {
+   "claim": "L1 data fee a few cents",
+   "live": "Arbitrum NodeInterface gasEstimateL1Component for setReinvestorOk calldata at head: gasEstimateForL1=630 (or 684 in earlier call), l1BaseFeeEstimate=2,727,572 wei -> ~0.0000000017 ETH (~$0.000003); negligible",
+   "difference": "dossier overestimated L1 data fee; corrected down; verdict unchanged"
+  },
+  {
+   "claim": "second reinvest after fees (Probe5) mentioned; dossier did not state payout; secondary amountOutMinimum=0 sandwich possible",
+   "live": "ExploreTest fork: second reinvest and second rebalance both succeed but pay 0 tokens (same-state no loop); extreme rebalance ticks around current pool tick/away from worker range revert, only normal t-100,t+100 works; no large forced swap drain",
+   "difference": "no same-state repeat profit; secondary sandwich not material to reach $5; not included in max"
+  },
+  {
+   "claim": "16 current workers + 5 vaults; legacy suite separate; 0xec458 GMX-fork perp vault holds ~$275",
+   "live": "all 16 worker impl slots match dossier; code size 1159B; all unpaused; vault impls match dossier; fresh balance scan of legacy addresses found only 4 nonzero: 0xec458 (GMX vault ~$275), 0x66e041 (6.336564 USDCe in legacy vault impl 0x2e4bb0), 0x3dfaf (0.009764 USDCe), 0x73979 (0.0001 WETH); legacy impls lack missing setReinvestorOk path and are different products",
+   "difference": "confirmed no same-bug sibling with material balance; unrelated legacy/GMX funds excluded"
+  },
+  {
+   "claim": "bug live, unprivileged, missing onlyOwner on setReinvestorOk/setRebalanceeOk",
+   "live": "confirmed at fresh pin: all 16 workers owner/operator != attacker, okReinvestors/okRebalancees false, pre-whitelist reinvest/rebalance revert, self-whitelist succeeds and pays caller bounties; other owner functions (setStrategyOk, setTreasuryConfig, pause, etc.) revert Ownable",
+   "difference": "none"
+  },
+  {
+   "claim": "openworld only on Arbitrum; no chain siblings",
+   "live": "addresses/openworld-farm.json only Arbitrum; pocs/INDEX.csv only EX-115; no prior EX-01..EX-83 report overlap",
+   "difference": "none"
+  }
+ ],
+ "sibling_check": "16 workers share implementation cluster 14,983B; all 16 tested at fresh pin. 5 vaults no caller-bounty function identified. Legacy v1 proxies (impl 0x2e4bb0/0xf7a1d604) and GMX-fork perp 0xec458 are different code/products, no missing-setter path; no cross-chain deployment found."
+}

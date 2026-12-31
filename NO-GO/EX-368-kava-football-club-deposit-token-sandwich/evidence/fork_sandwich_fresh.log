@@ -1,0 +1,73 @@
+Compiling 1 files with Solc 0.8.20
+Solc 0.8.20 finished in 2.01s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/KavaFreshFork.t.sol:47:5:
+   |
+47 |     function setUp() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 7 tests for test/KavaFreshFork.t.sol:KavaFreshForkTest
+[PASS] test_baseline_depositToken_1000usdt() (gas: 703281)
+Logs:
+  baseline_victim_lion_credited: 108323949448210736015828
+
+[PASS] test_fresh_state_and_lion_tax() (gas: 348267)
+Logs:
+  pin_reserve_usdt_raw6: 9638921871
+  pin_reserve_lion_raw18: 1156643312389432468144316
+  lion_sent_10000e18: 10000000000000000000000
+  lion_pair_received: 9500000000000000000000
+
+[PASS] test_no_victim_roundtrip_loses() (gas: 1890346)
+Logs:
+  no_victim_front_lion_out: 56822808432389995396450
+  no_victim_back_usdt_out: 472456326
+  no_victim_usdt_loss: 27543674
+  no_victim_final_usdt: 472456326
+
+[PASS] test_sandwich_500usdt_victim_1000usdt() (gas: 2395464)
+Logs:
+  pair_usdt_balance_at_test_start: 9638921871
+  pair_usdt_balance_after_deals: 9638921871
+  helper_usdt_after_front: 0
+  test_usdt_after_front: 0
+  front_usdt_in: 500000000
+  front_lion_out: 56822808432389995396450
+  reserve_usdt_after_front: 10136921871
+  reserve_lion_after_front: 1099820503957042472747866
+  balance_usdt_after_front: 10136921871
+  balance_lion_after_front: 1099820503957042472747866
+  victim_lion_credited: 98394764162915978381330
+  reserve_usdt_after_victim: 11132921871
+  reserve_lion_after_victim: 1001425739794126494366536
+  back_lion_sent_raw: 56822808432389995396450
+  back_lion_net_expected_raw: 53981668010770495626627
+  back_usdt_out: 567261779
+  attacker_final_usdt: 567261779
+  attacker_profit_usdt_raw6: 67261779
+
+[PASS] test_self_deposit_cannot_manufacture_profit() (gas: 2149508)
+Logs:
+  self_deposit_lion_credited: 98394764162915978381330
+  self_deposit_withdrawn_lion: 98394764162915978381330
+  self_deposit_final_usdt: 1384383521
+  self_deposit_leftover_lion: 0
+  self_deposit_loss_usdt_raw6: 115616479
+
+[PASS] test_usdt_to_pair_and_contract_fee() (gas: 542846)
+Logs:
+  pair_delta_from_1000e6: 1000000000
+  contract_delta_from_500e6: 500000000
+
+[PASS] test_usdt_transfer_behavior() (gas: 405285)
+Logs:
+  usdt_sender_left: 0
+  usdt_receiver_delta: 1000000000
+  pair_usdt_balance_vs_reserve: 9638921871
+  pair_lion_balance_vs_reserve: 1156643312389432468144316
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 15.87ms (48.76ms CPU time)
+
+Ran 1 test suite in 24.16ms (15.87ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)

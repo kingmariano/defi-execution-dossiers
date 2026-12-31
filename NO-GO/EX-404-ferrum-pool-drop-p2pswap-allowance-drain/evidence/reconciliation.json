@@ -1,0 +1,141 @@
+{
+ "dossier_block": 26736138,
+ "fresh_block": 26740804,
+ "dossier_header": {
+  "number": "0x197f60a",
+  "hash": "0xd6336353ed6354fe7930464f2cc9f5382518fa08076dfcf18e69cd35b309dda0",
+  "timestamp": "0x6b33af2f",
+  "baseFeePerGas": "0x7189aa4"
+ },
+ "fresh_header": {
+  "number": "0x1980844",
+  "hash": "0x3392861e3f0511b84b0fb78d42458e076bcd9326cd950c700e933db0a01964b9",
+  "timestamp": "0x6b348ba3",
+  "baseFeePerGas": "0x40e8aac"
+ },
+ "code_dossier": {
+  "0x953816f333952F2132f132df8EDd9B703582B30F": {
+   "bytes": 584,
+   "sha256": "0x38ff3c8eade1fde271ee655885fd0016b4390039822a5f086c548aa1042e717e"
+  },
+  "0x9AaB2992923F5a744Dd770ee63D3D08c23bD7941": {
+   "bytes": 1088,
+   "sha256": "0x97e35701030602aaa7f585721d677594cb88275ebefa8db7ee6594a79f308162"
+  },
+  "0xe65D22fA1b79f98e2336CF37B60C045E0d9bFDbB": {
+   "bytes": 1941,
+   "sha256": "0xa6ca73b7978dbbd61688c094c7413435551d06ca3eb6c8624ca9ced15c07624a"
+  }
+ },
+ "code_fresh": {
+  "0x953816f333952F2132f132df8EDd9B703582B30F": {
+   "bytes": 584,
+   "sha256": "0x38ff3c8eade1fde271ee655885fd0016b4390039822a5f086c548aa1042e717e"
+  },
+  "0x9AaB2992923F5a744Dd770ee63D3D08c23bD7941": {
+   "bytes": 1088,
+   "sha256": "0x97e35701030602aaa7f585721d677594cb88275ebefa8db7ee6594a79f308162"
+  },
+  "0xe65D22fA1b79f98e2336CF37B60C045E0d9bFDbB": {
+   "bytes": 1941,
+   "sha256": "0xa6ca73b7978dbbd61688c094c7413435551d06ca3eb6c8624ca9ced15c07624a"
+  }
+ },
+ "code_unchanged": true,
+ "block_delta": 4666,
+ "dossier_pin_iso": "2026-12-29T13:01:35Z",
+ "fresh_pin_iso": "2026-12-30T04:42:11Z",
+ "allowances_checked": 23,
+ "allowances_nonzero_live": 23,
+ "allowances_with_balance_live": 10,
+ "same_as_dossier": true,
+ "dossier_vs_live": [
+  {
+   "item": "PoolDrop/P2pSwap code",
+   "dossier": "584/1088/1941 B",
+   "live": "identical sizes and sha256 at both pins (code_unchanged=true)",
+   "difference": "none"
+  },
+  {
+   "item": "23 allowance/balance pairs",
+   "dossier": "all match",
+   "live": "all 23 live_allowance equal dossier; 10 with nonzero balance identical",
+   "difference": "none"
+  },
+  {
+   "item": "drainable balances",
+   "dossier": "USDT 6000; USDC 6375; FRM 100,000,000 raw (100 FRM); 2KEY 188,666,600,000,000,000,000 raw; 2KEY 666,666,666,666 raw; PHNX 600,046,064,540 raw",
+   "live": "identical; plus 0x3ac588 10,000 raw USDT allowance (non-executable USDT empty-return)",
+   "difference": "none"
+  },
+  {
+   "item": "USDT/USDC/FRM/2KEY/PHNX token address/decimals",
+   "dossier": "as listed",
+   "live": "verified USDT 6, USDC 6, FRM 6, 2KEY 18, PHNX 18",
+   "difference": "none"
+  },
+  {
+   "item": "pool reserves/quotes",
+   "dossier": "FRM/WETH 0.0174101541 WETH / 296,380.449805 FRM; 2KEY/WETH 0.1307035924/880,776.805; PHNX/WETH 0.3238586589/7,100,083.231; quotes FRM 5,854,666,383,984 wei; 2KEY 27,907,382,140,379 wei; PHNX 27,288 wei",
+   "live": "identical reserves and getAmountsOut outputs at fresh pin",
+   "difference": "none"
+  },
+  {
+   "item": "ETH price",
+   "dossier": "$1,549.7434 (Uniswap V2 WETH/USDT)",
+   "live": "$1,541.6622",
+   "difference": "-0.52%",
+   "verdict": "recomputed"
+  },
+  {
+   "item": "gas price",
+   "dossier": "106,535,019 wei (0.1065 gwei)",
+   "live": "pinned base fee 68,061,868 wei (0.06806 gwei); eth_gasPrice 69,714,591 wei earlier / 155,392,563 later",
+   "difference": "-36% at pin",
+   "verdict": "recomputed at 0.07 gwei; result still negative"
+  },
+  {
+   "item": "gas used",
+   "dossier": "879,822 test gas + 21,000 = 900,822; no sale tx gas included",
+   "live": "fresh measured: deploy+drain 1,002,730; sellAll 465,956; +2x21,000 intrinsic = 1,510,686 total",
+   "difference": "+609,864 gas (FakeToken deploy + sell tx included)",
+   "verdict": "dossier understated gas; net still negative"
+  },
+  {
+   "item": "gross USD",
+   "dossier": "$0.0646975",
+   "live": "$0.0520497 ETH + $0.012375 stables = $0.0644247",
+   "difference": "-$0.00027 (ETH price)",
+   "verdict": "recomputed"
+  },
+  {
+   "item": "gas cost / net",
+   "dossier": "$0.1487 gas at pin \u2192 net -$0.084; break-even 0.0463 gwei",
+   "live": "$0.1630 gas at 0.07 gwei \u2192 net -$0.0986; break-even 0.02766 gwei with 1,510,686 gas; at base fee 0.06806 gwei gas $0.1585 \u2192 net -$0.0941",
+   "difference": "more negative than dossier by ~$0.015",
+   "verdict": "dossier slightly overstates; still dust/NO-GO"
+  },
+  {
+   "item": "max possible",
+   "dossier": "gross ~$0.065",
+   "live": "absolute zero-gas upper bound $0.06442; still 77.6x below $5",
+   "difference": "none material",
+   "verdict": "NO-GO unchanged"
+  },
+  {
+   "item": "non-Ethereum family",
+   "dossier": "137 contracts Ethereum/Polygon/Arbitrum; Polygon test token and Arbitrum uninitialized tokens non-value; all 7 allowance_spender_aggregator contracts are Ethereum",
+   "live": "addresses/ferrum.json role classification: all 8 allowance_spender_aggregator (7 spenders + factory?) entries are Ethereum; 55 Polygon + 11 Arbitrum contracts are staking/contract/token/factory family; not re-scanned for new approvals (UNVERIFIED non-blocking)",
+   "difference": "no new vulnerable spender on other chains",
+   "verdict": "UNVERIFIED approvals on Polygon/Arbitrum"
+  }
+ ],
+ "wrong_dossier_claims": [
+  "gas figure omitted FakeToken deployment and the token-sale transaction; actual full-cycle gas 1,510,686 vs dossier 900,822 (break-even 0.0277 gwei vs 0.0463)",
+  "gross dollar value at fresh ETH price is $0.06442 vs $0.0646975",
+  "ETH price moved -0.52%",
+  "no other material error; exploit drain amounts, contracts and pool reserves reproduce exactly"
+ ],
+ "elapsed_seconds": 56436,
+ "elapsed_days": 0.6531944444444444
+}

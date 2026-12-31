@@ -1,0 +1,11 @@
+{
+  "state_checked_at": "2026-12-22T00:50:00Z",
+  "treasury_chain": "Ethereum mainnet (target chain == treasury chain)",
+  "bridge_route_eth_to_chain": "none \u2014 target is Ethereum mainnet; gas token ETH already on treasury chain",
+  "bridge_route_chain_to_eth": "none \u2014 profit cUSDC is on Ethereum mainnet; redeem cUSDC -> USDC via Compound cUSDC.redeem (tested: 1 cUSDC -> 0.025323 USDC) then USDC -> ETH via Uniswap V3 USDC/WETH fee=500 pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (deep) or keep USDC; CEX fallback",
+  "cUSDC_redeem_works": "PASS test at block 26682328: redeem(1e8 raw cUSDC) returned 25,323 raw USDC",
+  "cUSDC_compound_cash": "39,253.38122217 USDC (enough for $40 max supply-capped profit or $13k B cap)",
+  "gas_token_acquisition": "ETH already on Ethereum; if only USDC, swap USDC->ETH via Uniswap V3 0x88e6... fee=500 or use ETH from treasury; no bridge",
+  "usdc_to_eth_route": "Uniswap V3 USDC/WETH 0x500 pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640; fee 0.05%, price impact ~0 for <$5; or CEX",
+  "conclusion": "No bridge risk/cost, but token acquisition (cUSDC) is the blocker: Compound mint paused and DEX holds only ~$582 of cUSDC."
+}

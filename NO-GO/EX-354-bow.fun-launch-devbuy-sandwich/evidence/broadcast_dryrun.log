@@ -1,0 +1,48 @@
+== EX-354 bow.fun slot-3 launch dev-buy sandwich (NO-GO; dry-run default) ==
+DRY-RUN mode (default): preflight reads only; no transaction sent.
+Do NOT broadcast: Robinhood Chain mempool is private; kill condition requires external victim launch.
+No files changed, compilation skipped
+Traces:
+  [92213] SandwichScript::run()
+    ├─ [0] VM::load(0x229Faa919ABf14279E2461Dba53F039c5B4C7E29, 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc) [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000da788f3cfcd27d145f4b16372f6b655f835feccb
+    ├─ [20700] 0x229Faa919ABf14279E2461Dba53F039c5B4C7E29::getSlotInfo(3) [staticcall]
+    │   ├─ [15848] 0xda788f3CFcD27d145F4b16372f6B655F835FeCCb::getSlotInfo(3) [delegatecall]
+    │   │   └─ ← [Return] 5, true, true, 0x73991a25C818Bf1f1128dEAaB1492D45638DE0D3, 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73, 0xCaf681a66D020601342297493863E78C959E5cb2, 0x90B667f32a9f61CeaD06F194fd0165cf620efA24, 0x772291C174255748A63a663800456c197a722f0e, 0
+    │   └─ ← [Return] 5, true, true, 0x73991a25C818Bf1f1128dEAaB1492D45638DE0D3, 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73, 0xCaf681a66D020601342297493863E78C959E5cb2, 0x90B667f32a9f61CeaD06F194fd0165cf620efA24, 0x772291C174255748A63a663800456c197a722f0e, 0
+    ├─ [16237] 0x229Faa919ABf14279E2461Dba53F039c5B4C7E29::getSlotConfig(3) [staticcall]
+    │   ├─ [11391] 0xda788f3CFcD27d145F4b16372f6B655F835FeCCb::getSlotConfig(3) [delegatecall]
+    │   │   └─ ← [Return] 0x8366a39CC670B4001A1121B8F6A443A643e40951, 0x58daec3116aae6D93017bAAea7749052E8a04fA7, 0x000000000022D473030F116dDEE9F6B43aC78BA3, 3500, 10000 [1e4], 200, 0x4FEb91a4dDAc6a4648364a0e5dD78a6c36BE04f6, false
+    │   └─ ← [Return] 0x8366a39CC670B4001A1121B8F6A443A643e40951, 0x58daec3116aae6D93017bAAea7749052E8a04fA7, 0x000000000022D473030F116dDEE9F6B43aC78BA3, 3500, 10000 [1e4], 200, 0x4FEb91a4dDAc6a4648364a0e5dD78a6c36BE04f6, false
+    ├─ [7167] 0x229Faa919ABf14279E2461Dba53F039c5B4C7E29::launchCount() [staticcall]
+    │   ├─ [2360] 0xda788f3CFcD27d145F4b16372f6B655F835FeCCb::launchCount() [delegatecall]
+    │   │   └─ ← [Return] 204
+    │   └─ ← [Return] 204
+    ├─ emit log_named_uint(key: "hub_launchCount", val: 204)
+    ├─ emit log_named_uint(key: "slot3_version", val: 5)
+    ├─ emit log_named_uint(key: "slot3_poolFee", val: 10000 [1e4])
+    ├─ emit log_named_uint(key: "slot3_tickSpacing", val: 200)
+    ├─ emit log_named_address(key: "slot3_whitelister", val: 0x4FEb91a4dDAc6a4648364a0e5dD78a6c36BE04f6)
+    ├─ emit log_named_uint(key: "slot3_receiverBps", val: 3500)
+    ├─ emit log_named_uint(key: "helper_eth_wei", val: 0)
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ emit log_named_uint(key: "dry_run", val: 1)
+    ├─ emit log_named_uint(key: "warn_no_live_victim_and_private_mempool", val: 1)
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  hub_launchCount: 204
+  slot3_version: 5
+  slot3_poolFee: 10000
+  slot3_tickSpacing: 200
+  slot3_whitelister: 0x4FEb91a4dDAc6a4648364a0e5dD78a6c36BE04f6
+  slot3_receiverBps: 3500
+  helper_eth_wei: 0
+  dry_run: 1
+  warn_no_live_victim_and_private_mempool: 1

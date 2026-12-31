@@ -1,0 +1,42 @@
+{
+ "ex_id": "EX-294",
+ "deployed_runtime": {
+  "V2_MasterChef": {
+   "address": "0x8E678b655A6b6e7f31747557a6a90A529B67A990",
+   "runtime_size": 8322,
+   "keccak256": "0xff8843fbef5e020c1a07fac82f4fb25e27d39e07576b09fab4d017d8ce6edeb7"
+  },
+  "V1_MasterChef": {
+   "address": "0x85FfB40D73759E7268C1ddE27E02AdC53BeE6873",
+   "runtime_size": 8432,
+   "keccak256": "0x9cada23f0e40c522542bd904da9f7a691ae6dad189e84156af05138aadd6de0a"
+  },
+  "SFR_V2": {
+   "address": "0x8ab98C28295Ea3BD2DB6aC8b3CA57A625C054BD1",
+   "runtime_size": 6887,
+   "keccak256": "0xbc2599556ed9bb21c184608bea69f744879e5df728745b4fd306d157cea61dac"
+  },
+  "PCC": {
+   "address": "0xed6b0Dc3AA8dE5908aB857a70Cb2Ff657d9b6C5d",
+   "runtime_size": 7476,
+   "keccak256": "0x091ee04112103bfc09de2c9e913749e8868e3b437b838a287ab78db847ec922c"
+  },
+  "SFR_V1": {
+   "address": "0xe05eA68a9F757c72aCDCBAf061a2206ba9A63F0b",
+   "runtime_size": 6887,
+   "keccak256": "0xc842eab78f7bef6365142f57c15986093ed64e045385ad62b6c11d69594c0d0b"
+  }
+ },
+ "vulnerable_code_path": {
+  "V2.getAmountV1": "returns sunflowerMainV1.userInfo(3,_account) dynamically while pool3(pre-upgrade PCC) has allocPoint=2000 and totalSupply>=halfPeriod; V1 stake not snapshotted into V2 user.rewardDebt on first V2 interaction",
+  "V2.deposit(pid=3,_amount=0)": "updatePool(3) -> userAmount=user.amount+getAmountV1(msg.sender) -> pending=userAmount*accSunflowerPerShare/1e12 - user.rewardDebt -> safeSunflowerTransfer caps at entire V2 SFR balance -> rewardDebt set to userAmount*acc/1e12",
+  "V2.emergencyWithdraw(3)": "sets user.amount=0 and user.rewardDebt=0, re-arming full-historical pending for next deposit(3,0); pool.totalAmount not decremented (secondary accounting bug)",
+  "V2.massUpdatePools/updatePool": "permissionlessly mints 10% dev + 90% MasterChef rewards for all active pools; pool3 accrual uses totalAmount + V1 PCC balance",
+  "V2.getBlockRewards": "per-block reward tier at totalSupply 36,374.36 (nth=3): 0.001953 SFR/block; maxSupply 60,000 SFR"
+ },
+ "source_files": [
+  "SunflowerMainV2_deployed.sol",
+  "SunflowerMainV1_deployed.sol"
+ ],
+ "codehash_match_vs_dossier": "All live runtime code sizes/keccak256 match dossier-pinned recon (V2 8322B/ff8843..., V1 8432B/9cada2...) at fresh block 26739863"
+}

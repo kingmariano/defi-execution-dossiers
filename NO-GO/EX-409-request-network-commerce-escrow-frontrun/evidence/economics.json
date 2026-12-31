@@ -1,0 +1,83 @@
+{
+  "ex_id": "EX-409",
+  "pinned_block": 77079925,
+  "state_checked_at": "2026-12-30T04:55:07Z",
+  "eth_usd_chainlink_base": {
+    "address": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+    "answer": 154181736428,
+    "decimals": 8,
+    "price": 1541.81736428,
+    "updated_at": 1798606027,
+    "cross_check_coinbase": "1574.83",
+    "cross_check_univ3_pool_price": 1541.689210989
+  },
+  "btc_usd_citrea_oracle_for_reference": 48464.94,
+  "current_state_extractable_value_usd": 0,
+  "why_zero": "Wrapper USDC balance 0, native 0, predicted TokenStore has no code and 0 USDC, zero wrapper logs/events from deployment through fresh pin; no victim Permit2 signature exists on-chain or in any observed relay payload; the only condition that creates value is a victim-signed authorization, which cannot be manufactured permissionlessly.",
+  "conditional_hypothetical": {
+    "example_victim_authorization_usdc": 100,
+    "gross_to_attacker_usdc": 100,
+    "note": "Synthetic example only (dossier test used a vm.deal payer). Not live value. One-shot; requires front-run ordering."
+  },
+  "gas_costs": {
+    "base_fee_wei": 5000000,
+    "priority_fee_wei": 1000000,
+    "effective_gas_price_wei": 6000000,
+    "latest_gas_price_wei_observed": 6750019,
+    "gas_used_inner_chargePayment": 409446,
+    "gas_used_forge_test_total": 482938,
+    "l2_fee_inner_wei": 2456676000000,
+    "l2_fee_inner_usd": 0.003788,
+    "l1_fee_700byte_tx_wei": 606776797,
+    "l1_fee_usd": 1e-06,
+    "total_inner_gas_cost_wei": 2457282776797,
+    "total_inner_gas_cost_usd": 0.003789,
+    "total_test_gas_cost_usd": 0.004469,
+    "gas_at_latest_gasprice_usd": 0.004261,
+    "formula": "gasUsed*(baseFee+priorityFee) + GasPriceOracle.getL1Fee(bytes)"
+  },
+  "bridge_routes": {
+    "eth_to_base": {
+      "protocol": "Across SpokePool",
+      "route": "Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64",
+      "asset": "native ETH/WETH",
+      "quote_0.01_eth_fee_wei": 2879131720139,
+      "quote_0.01_eth_fee_usd": 0.004439,
+      "quote_0.001_eth_fee_wei": 1981841125058,
+      "fill_sec": 2,
+      "min_deposit_wei": 318319274232054,
+      "min_deposit_usd": 0.49079,
+      "fallback": "Base canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH (Ethereum L1 gas; slower ~2-5 min); or CEX ETH withdrawal to Base (fixed withdrawal fee/min)"
+    },
+    "base_to_ethereum_profit_usdc": {
+      "protocol": "Across SpokePool",
+      "route": "Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+      "asset": "USDC (Base 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 -> Ethereum 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48)",
+      "quote_100_usdc_fee_raw": 173291,
+      "quote_100_usdc_fee_usd": 0.173291,
+      "quote_100_usdc_output_raw": 99826709,
+      "fill_sec": 7,
+      "min_deposit_raw": 531136,
+      "fallback": "swap USDC->ETH on Uniswap V3 Base (pool 0xd0b53d9277642d899df5c87a3966a349a798f224 fee 500: 1,068,922.34 USDC / 2,473.485 WETH live; price $1541.69 at pin) then Across ETH Base->Ethereum, or L2StandardBridge 0x4200000000000000000000000000000000000010 (7-day challenge)"
+    }
+  },
+  "min_capital": {
+    "already_on_base_usd": 0.003789,
+    "from_ethereum_treasury_usd": 0.6253,
+    "detail": "Across min deposit 0.000318319 ETH ($0.4908) remains as Base gas balance; Ethereum L1 deposit gas modeled 100k*0.87255755 gwei = $0.1345; actual exploit gas spend $0.004"
+  },
+  "flashloan": {
+    "required_asset": "none (0 principal; asset pulled from victim via Permit2 into wrapper then paid to attacker)",
+    "atomic_flashloan": "not needed; exact required principal is $0.00, only gas $0.0038-$0.0043. No flashloan improves a zero-principal single-call path",
+    "acquisition_only": "not applicable (attacker acquires no token/position; receives victim USDC directly in same tx)",
+    "lp_receipt_pt": "not applicable (no LP/receipt/PT token involved)",
+    "collateralized_loop": "not applicable (no collateral or debt)",
+    "cross_chain_non_atomic": "not applicable/does not help; exploit is single Base tx and requires victim signature ordering; bridging only for attacker gas funding",
+    "determination": "unnecessary \u2014 attacker principal $0.00; all-in gas 0.003789 USD at pinned block; no flashloan fee"
+  },
+  "max_profit_realizable_now_usd": 0,
+  "expected_profit_now_usd": 0,
+  "worst_case_loss_usd": 0.1438,
+  "verdict": "NO-GO",
+  "category": "no_go"
+}

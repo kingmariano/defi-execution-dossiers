@@ -1,0 +1,133 @@
+{
+  "ex_id": "EX-212",
+  "protocol": "Blazpay DEX Aggregator (legacy BlazpayRelayer V0 + DCAInvestmentV2)",
+  "chain": "Base / Linea / Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 74764681,
+  "state_checked_at": "2026-12-24T20:15:11Z",
+  "min_capital_usd": 0.068,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (capital is dust: 0 token principal; only ~0.00000713 ETH Base gas ~$0.011 + ~0.00000899 ETH Linea gas ~$0.014). Live lenders checked at pin: Base Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (5 bps; USDC aToken 0x4e65fE4DbA92790696d040ac24Aa414708F5c0AB holds 24,161,468.91 USDC; USDbC aToken 54,090.13; WETH aToken 18,701.35) and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (52,026.23 USDC, 0 fee); Arbitrum Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD (5 bps; USDC aToken 19,888,858.40 USDC) and Balancer Vault (6,899.97 USDC, 0 fee). A flashloan only adds fee/repayment and cannot increase the relayer's fixed token balance.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 4.91,
+  "max_profit_usd": 4.91,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base gas token: Across V3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64, asset ETH/WETH; live quote 0.001 ETH: fee 1,976,151,764,489 wei (~$0.0030), output 0.000998023848235511 ETH, fill ~2 s, minDeposit 0.000325194791680216 ETH (~$0.50, excess arrives as Base ETH and is recoverable); native ETH is the Base gas token. Fallbacks: Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH (L1 gas, minutes), Coinbase ETH withdrawal on Base, Relay/LI.FI. Linea sibling needs a separate gas bridge whose min/fee exceeds its $0.0545 gross.",
+  "bridge_route_chain_to_eth": "Base swept tokens -> Uniswap V3 SwapRouter02 0x2626664c2603336E57B271c5C0b26F421741e481 to native Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (fork exact 4,976,721 raw USDC) -> Across V3 SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live quote input 4,976,721 raw, fee 31,966 raw ($0.0320), output 4,944,755 raw, fill ~7 s, minDeposit 500,116 raw. All-in after Base gas $0.0110, funding fee $0.0030 and estimated funding gas $0.0221 = $4.91 to Ethereum treasury. Fallbacks: CCTP v2 native USDC burn/mint, Coinbase Base USDC deposit, Stargate/LI.FI. Linea 54,507 raw USDC: Across returns LOW_BRIDGE_LIQUIDITY; bridge/CEX minimum > gross; treasury value $0.",
+  "private_mempool": "Base: OP-stack centralized Coinbase sequencer with no public p2p mempool; submit raw txs directly to sequencer RPC https://mainnet.base.org or own/private RPC (no permissionless Flashbots Protect/MEV Blocker/Titan relay on Base at pin; bloXroute base_private_tx if subscribed). Linea/Arbitrum: centralized sequencers, no public mempool. Command: RPC_URL=<Base read RPC> PRIVATE_RPC_URL=<private/own RPC> CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX212 PRIVATE_KEY=\"$PRIVATE_KEY\" ./submit.sh --broadcast. Copycat: observer can copy executeMetaTransactionSwap with own recipient and drain first; mitigate by batching all 4 Base sweeps in one tx or private/own-node submission; after landing tokens in EOA are safe; worst-case loss gas ~$0.011.",
+  "siblings": [
+    "Base legacy BlazpayRelayer V0 0x10c112A6032dC97ec8854457FA3961D29dB2045A / impl 0x61AFA4D0fF8aaAA1139351795DeD57C67BC036AD: live unpaused, holds USDbC 2823172, DAI 1704985051328794766, WETH 289000000000000, BSHIB 5511389513056188086058 (~$4.98 gross, fork exit 4,976,721 raw USDC, all-in $4.91).",
+    "Linea legacy V0 0x10c112A6032dC97ec8854457FA3961D29dB2045A / impl 0x6cE8eD27F5C4BEF1a4b88B76bCe1626fDc3eE1e8: live unpaused, holds 54,507 raw USDC (~$0.0545); fork drain PASS callGas 135,552; net local $0.0407 but Across LOW_BRIDGE_LIQUIDITY/minima exceed gross -> treasury $0.",
+    "Arbitrum DCAInvestmentV2 0x998D4f9A36d196c762C6A646733E63d9eD1B980D / impl 0x930A2b7F1B123B11d402bEfb6E1100f465082aD9: code bug still present, but basis 0 at pin 536385433 (and 536391672); public attacker 0xa954a54c7920fe9bf8a66e67fba5a24518257453 created positions 1-5 blocks 536301533..645 and called removePosition(1..5) blocks 536301541..650 on 2026-12-24 ~13:53Z draining 1,307,789 USDC, 3,138,403 USDT0, 33,524,328,923,411,905,782 W, 100e18 BOOP, 1,008,371,850,000,000 ARB; DCA native 0.001022049 ETH not reachable by ERC20 branch.",
+    "BSC V0 0x10c112... and Arbitrum V0 0x10c112... paused=true (WBNB 0.002617 on BSC, 0 tokens Arb); Polygon POLYV0 0xdddd393a0cc91368b5e61b4714e72259f4e061ea paused=true (native 15.9211511 POL + WPOL 3.644086) -> $0 while paused.",
+    "Active V0 proxies on Optimism block 161272587, Polygon zkEVM 33391890, Metis 23591924, Mantle 105006820, Scroll 37158823, Avalanche 104005857, Fantom 124503983: owner 0x5935..., paused=false, native 0 and tested canonical token balances 0.",
+    "Current v2/v2.1 relayer family (24 chains), V1 fixed-signer family (4 chains), Autopilot vaults, BLAZ token: EIP-712 signature/owner-executor gates, no unprivileged path found; Autopilot balances owner-managed; excluded.",
+    "Stale Base approvals to old V0: TOSHI user 0xA5132E21898d16afEabE6DA9FE98373bA5eCD585 balance 24.4268 TOSHI, allowance 6.106704 TOSHI -> max ~$0.00042; USDbC/DAI user balance 0; negligible.",
+    "Duplicate/overlap check: pocs/INDEX.csv line 213 only EX-212 mentions Blazpay/0x10c112/0x998D/0xDCA; no overlap with EX-01..EX-223 or prior reports; DCA public drain independent of other dossiers."
+  ],
+  "blockers": [
+    "All-in ETH-treasury net is $4.91 at live pin (Base DEX exit 4,976,721 raw USDC = $4.9757; Base gas $0.0110; Across fee 31,966 raw = $0.0320; funding fee $0.0030 + estimated funding gas $0.0221); below the $5 GO threshold. Base-only local net after gas is $4.9647, also below $5.",
+    "Arbitrum DCAInvestmentV2 sibling is already drained: all 5 token balances 0 at fresh pin 536385433/latest 536391672; public attacker 0xa954... created positions 1-5 and called removePosition(1..5) in blocks 536301533..650 (2026-12-24 ~13:53Z); dossier combined $9.54 is stale by ~$4.63.",
+    "Linea sibling holds only 54,507 raw USDC ($0.0545); drain works but gas $0.0138, Across returns LOW_BRIDGE_LIQUIDITY and bridge/CEX minima exceed gross; ETH-treasury value $0. Cold funding of Linea gas costs >$0.05, net negative.",
+    "One-shot fixed balances: after sweep relayer balances 0 and executedTransactions prevents replay; no loop; no scheduled inflow to DCA. Even theoretical combined local pre-funded-gas value (Base $4.9647 + Linea $0.0407 = $5.0054) is only $0.005 over $5, assumes free gas on both chains and ignores mandatory bridge/funding costs, and is not ETH-treasury realizable."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: relayer upgraded, paused, owner changes fee state before inclusion",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight verifies chain id, code, EIP-1967 impl slot, owner, paused=false, enableFees=false; simulate at latest; abort on mismatch"
+    },
+    {
+      "risk": "State: relayer already partially/fully swept or executedTransactions hash used",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Script reads live balances, skips zero tokens, uses fresh attacker address, asserts exact delta and emptied relayer; abort if all zero"
+    },
+    {
+      "risk": "Market/exit: DEX slippage, fee, BSHIB thin liquidity or price move",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-proven Uniswap V3 routes with deep pools exact out 4,976,721 raw USDC; set amountOutMinimum; BSHIB size ~$0.01"
+    },
+    {
+      "risk": "Execution: gas price spike, RPC failure, nonce/ordering issue",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Base gas ~$0.011; preflight/sim; retry safe; 4 tx bundle or atomic contract; verify chain id and sender"
+    },
+    {
+      "risk": "MEV/front-run: copycat observes calldata and drains relayer first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Batch all 4 sweeps atomically or use own/private sequencer RPC; worst case loss gas ~$0.011, no principal"
+    },
+    {
+      "risk": "Bridge: Across quote changes, fill delay, contract risk, funding minimum",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live quote used; min 0.000325 ETH; fallbacks CCTP/Coinbase/Stargate; bridge only after sweep; small exposure"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV legal classification, sanctions/KYC on fallback",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Self-custody, lawful venue/jurisdiction, no CEX on primary path; not legal advice"
+    },
+    {
+      "risk": "Counterparty/admin: owner upgrader can pause/upgrade/withdraw; Relay/bridge dependency",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks; transact promptly; no privileged role needed; residual owner can sweep/pause before tx (gas loss only)"
+    },
+    {
+      "risk": "Token behavior: fee-on-transfer/rebasing/blacklist token quirks or spam tokens",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only verified standard tokens; exact delta assertions; spam/unpriced tokens ignored"
+    },
+    {
+      "risk": "Worst-case loss: gas and bridge/funding fees if front-run or tx fails",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Bounded no-principal path, never use flashloan/leverage; max realized loss ~$0.068 gas/fees; abort on mismatch"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/DrainBase.s.sol",
+    "broadcast/script/DrainLinea.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex212Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dca_public_exploit.json",
+    "evidence/deployed_BlazpayDcaV2.sol",
+    "evidence/deployed_BlazpayRelayer.sol",
+    "evidence/dryrun_base.log",
+    "evidence/dryrun_linea.log",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_tests.log",
+    "evidence/negative_controls.txt",
+    "evidence/pins.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/siblings_scan.json",
+    "evidence/source_excerpts.txt",
+    "evidence/token_prices.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

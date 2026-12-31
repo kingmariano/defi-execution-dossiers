@@ -1,0 +1,42 @@
+{
+ "oku_pool": "0xA89C1C7d0975f1A98442E96e18a292982B12b3CD",
+ "oku_wtlos_balance_wei": "1370909787836492477428249",
+ "flash_fee_bps": 30,
+ "full_60k_loan_repay_wei": "60180000000000000000000",
+ "liquid_wtlos_without_stlos_dump_wei": "28877134987643491495874",
+ "shortfall_before_dump_wei": "31302865012356508504126",
+ "max_stlos_dump_wtlos_gain_approx": 22469164540310777395350,
+ "max_liquid_with_dump_approx": "51346299527954268891224",
+ "still_short_after_dump_approx": "8833700472045721904634",
+ "partial_flashloan_tested": {
+  "loan_wtlos": 20000,
+  "fee_wtlos": 60,
+  "own_capital_wtlos": 30000,
+  "total_capital_wtlos": 50000,
+  "depth": "tick -30000",
+  "liquid_after_redeem_wtlos": "22929.427565808397158997",
+  "repay_wtlos": 20060,
+  "feasible": true,
+  "profit_vs_30k_own_wtlos": "10095.389482421807310878",
+  "note": "Partial acquisition-only flashloan feasible and fork-proven; full required-asset loan impossible atomically due 10-day escrow lock; capital without flashloan is already under $500, so unnecessary."
+ },
+ "hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "tested": "Oku UniswapV3 WTLOS/USDC.e pool 0xA89C1C7d0975f1A98442E96e18a292982B12b3CD flash(), token0 WTLOS, fee 3000 = 0.3%; pool WTLOS balance 1,370,909.787836 WTLOS at pin; Aave V3 canonical Pool code=0 on Telos, Balancer Vault code=0, Morpho Blue code=0, Euler EVC code=0, Algebra pool flashFee() reverts (no ERC3156).",
+   "result": "Impossible for full 50k-60k WTLOS loan: attack leaves only 28,877.13 WTLOS liquid before 10-day escrow; repay 60,180 WTLOS -> short 31,302.87 WTLOS. Fork-proven partial loan 20,000 WTLOS with 30,000 own WTLOS works (fee 60 WTLOS). Full loan cannot be repaid even dumping leftover STLOS into Algebra pool (max +22,469.16 WTLOS; still short ~8,833.70 WTLOS)."
+  },
+  "2_acquisition_only_flashloan": {
+   "result": "Partial only: up to ~28,790 WTLOS can be borrowed and repaid from liquid WTLOS (L + 0.3%L <= 28,877.13) reducing own capital to ~31,210 WTLOS; still requires 10-day escrow lock and flash callback contract. Fork-tested 20,000 WTLOS loan (fee 60 WTLOS) with 30,000 own WTLOS: PASS, final own profit 10,095.389 WTLOS after repaying loan+fee."
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+   "result": "Not possible: STLOS is the only receipt token; oku WTLOS/USDCe pool does not hold STLOS; Algebra STLOS/WTLOS pool holds only 4,532.578869 STLOS (need ~34,785 STLOS minted from 45,000 WTLOS to manipulate; shortfall ~30,252 STLOS). No lending market/PT market for STLOS on Telos; ERC3156 flashFee/maxFlashLoan on Algebra pool reverts."
+  },
+  "4_flashloan_collateralized_loop": {
+   "result": "Not viable: no verifiable WTLOS lending liquidity on Telos (DefiLlama Telos lending TVL: Meridian Lend $4,484, ReactorFusion $280, EraLend $35; no Aave/Balancer/Morpho/Euler code on chain). Even if borrowed via a lending market, it is non-atomic, requires overcollateral and remains locked 10 days."
+  },
+  "5_cross_chain_non_atomic": {
+   "result": "Feasible: bridge ETH->USDCe via Stargate V2/LiFi (0.3 ETH->458.49 USDCe quote), buy WTLOS on oku USDCe/WTLOS pool, execute attack, wait 10 days escrow, withdraw/wrap, sell WTLOS->USDCe on oku pool, bridge USDCe->ETH. All-in initial capital ~$426.7 <= $500. This is the recommended non-atomic route."
+  },
+  "final_determination": "unnecessary (all-in capital $426.7 under $500 budget; full atomic flashloan impossible due 10-day escrow lock; partial acquisition-only flashloan feasible but adds complexity/fee)"
+ }
+}

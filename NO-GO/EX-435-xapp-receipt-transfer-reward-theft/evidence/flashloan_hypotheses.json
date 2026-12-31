@@ -1,0 +1,88 @@
+{
+ "height": 10748935,
+ "required_principal": {
+  "T_lp_units": "2357113441022",
+  "T_lp_value_share_pct": 2.0154128745982174,
+  "lp_components": {
+   "usdc_raw_ceil": 3454697,
+   "xusd_raw_ceil": 1790396107867039034,
+   "usdc": 3.454697,
+   "xusd": 1.790396107867039
+  },
+  "total_usdc_needed_raw": 6851132,
+  "total_usdc_needed_usd": 6.849687475813912
+ },
+ "hypotheses": [
+  {
+   "hypothesis": "1. Atomic flashloan of required asset (LP receipt slpUSD or pair LP)",
+   "result": "not available",
+   "detail": "The stakeable asset is the xSwap lpUSD pair token 0xae5b... (T=2,357,113,441,022 raw). No lending market on CrossFi lists this LP token; xSwap pairs do not hold their own LP; holders are 3 xApp staking contracts / LPs with no flash-lender interface. slpUSD receipt exists only after staking and has no market. No Balancer/Aave/Morpho/Euler deployment on CrossFi (canonical addresses have no LCD account; DefiLlama CrossFi protocols only xSwap/PhoLend($0)/xAssets/xApp/XFI staking)."
+  },
+  {
+   "hypothesis": "2. Atomic flash-swap of underlying USDC+XUSD (or USDC acquisition-only) on xSwap V2 pairs",
+   "result": "feasible in principle, unnecessary",
+   "provider_pairs": [
+    {
+     "pair": "0x8d1afcee42c72fb3344e87a5abc5a1b7bbd20cb1",
+     "asset": "USDC",
+     "live_reserve_at_pin": 19251749077,
+     "decimals": 6,
+     "reserve_usd": 19247.689949666557
+    },
+    {
+     "pair": "0x90b71b077bd5b7ae47a19153cd8e7bb5b8077e80",
+     "asset": "XUSD",
+     "live_reserve_at_pin": 123399742029586357356,
+     "decimals": 18,
+     "reserve_xusd": 123.39974202958635
+    }
+   ],
+   "interface": "UniswapV2Pair.swap(uint256 amount0Out, uint256 amount1Out, address to, bytes data); callback uniswapV2Call(address,uint256,uint256,bytes); pair runtime code hash 0x94422c... contains selector 0x022c0d9f (swap) and xSwap factory allPairs 14 pair state at height 10748935",
+   "amounts": {
+    "borrow_usdc_raw": 3454697,
+    "borrow_xusd_raw": 1790396107867039034
+   },
+   "fee_bps": 30,
+   "fee_math": {
+    "usdc_fee_raw": 10365,
+    "usdc_repay_raw": 3465062,
+    "xusd_fee_raw": 5371188323601118,
+    "xusd_repay_raw": 1795767296190640152,
+    "total_fee_usd_approx": "0.0157319616249262425803771432906882898"
+   },
+   "repayment_path": "borrow 3.386245 USDC from pair 0x8d1a + 1.82648 XUSD from pair 0x90b7 (both reserves > borrow by >50x) -> addLiquidity to lpUSD mint T LP -> approve+stake(T) -> transfer slpUSD to fresh -> getReward (145.5 XFI) -> withdraw(T) -> burn T LP -> swap returned XUSD to USDC; repayment 3.396401 USDC + 1.831959 XUSD comes from burn proceeds 3.386 USDC + 1.8265 XUSD plus sale of XFI (~$4), leaving positive net before gas/fee. Fee ~$0.021. No fork test possible because CrossFi EVM RPC returns 525/404 and chain is halted; exact interface/reserves verified via ABCI at pin."
+  },
+  {
+   "hypothesis": "3. Acquisition-only flashloan of USDC (6.851132 USDC) to buy XUSD and mint T LP",
+   "result": "feasible in principle, unnecessary",
+   "math": {
+    "borrow_usdc_raw": 6851132,
+    "fee_0_3pct_usdc_raw": 20554,
+    "repay_usdc_raw": 6871686,
+    "post_exploit_lp_unwind_usdc_raw": 6831183,
+    "xfi_sale_usdc_raw_verified": "4031142",
+    "coverage_of_repay_by_unwind_plus_exit": true,
+    "net_before_gas_usd": "3.9897975953163002009361"
+   },
+   "note": "Feasible but not needed: capital requirement $6.86 is far inside $500 budget. Flash-swap fee ~$0.02 reduces tiny net."
+  },
+  {
+   "hypothesis": "4. LP/receipt/PT token flashloan",
+   "result": "not applicable/impossible",
+   "detail": "No PT token; slpUSD ERC20 receipt is minted only by stake() and burned by withdraw(); no secondary market or lender. Existing stakers hold 85,076,665,833,395 raw receipt but no approval/lending contract to borrow it."
+  },
+  {
+   "hypothesis": "5. Flashloan + collateralized loop",
+   "result": "not applicable",
+   "detail": "No verified lending market on CrossFi at pin (canonical Aave/Balancer/Morpho/Euler/Compound/UniswapV3 addresses have no LCD account; DefiLlama shows only PhoLend with TVL $0). No collateral/borrow loop exists; also LP principal is fully recovered so leverage adds only fee/risk."
+  },
+  {
+   "hypothesis": "6. Cross-chain / non-atomic substitute",
+   "result": "not feasible now; unnecessary even if live",
+   "detail": "Exploit is a single-chain atomic 4-call sequence; no cross-chain message. CrossFi chain halted at height 10748935 since 2026-09-15T22:00:11Z, no tx can be included; official CrossFi bridge hosts return 521, DLN supported-chains API omits CrossFi, IBC client_states/connections empty. Best non-atomic funding if chain resumed: pre-fund ~$6.86 USDC + ~1 XFI gas from ETH treasury/CEX, no atomic cross-chain flashloan exists or is needed."
+  }
+ ],
+ "final_determination": "unnecessary (capital $6.86 << $500 budget; exact numbers above). Feasible alternative exists via xSwap V2 flash-swap fee ~$0.02 but adds cost/risk; no flashloan used.",
+ "flashloan_feasible": false,
+ "flashloan_fee_usd": 0.0
+}

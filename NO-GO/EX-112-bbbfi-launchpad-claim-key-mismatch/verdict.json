@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-112",
+  "protocol": "BBBFi Launchpad (BBBPumpFun + old-family pumps)",
+  "chain": "XDC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 110708549,
+  "state_checked_at": "2026-12-24T20:00:12Z",
+  "min_capital_usd": 0.62,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary - zero token principal (claim mints tokens); only ~10.73 XDC gas (~$0.266) required; canonical Aave V3 Pool/Balancer V2 Vault/Morpho Blue/Uniswap V3 Factory have 0 bytes code on XDC; same-pair V2 flash swap cannot nest swaps (pair locked)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.08862,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> WanBridge USDT pair 133 (ETH USDT -> XDC xUSDT; live minQuota 0.4 USDT, networkFee 0.0000048 ETH, opFee 0.2% min 0.2 USDT) or USDC pair 136 (same fees) -> XSwap V2 xUSDT/WXDC pool 0x2f9423c785734f27b5cad494948e98c4e4e8a4e0 (live ~230,512 WXDC / 5,808.79 xUSDT) swap to native XDC for gas. Send ~0.6 USDT nets ~16 XDC (>10.73 XDC full-run gas); all-in funding floor ~$0.62. Fallback: CEX XDC withdrawal (Kraken/Bybit/Bitget/Gate/KuCoin list XDC/USDT; exact fee UNVERIFIED). xETH pair 135 exists but no xETH/WXDC V2 pool found.",
+  "bridge_route_chain_to_eth": "XDC -> WanBridge pair 114 (XDC->WAN) or 116 (XDC->BNB): live minQuota 12.8 XDC, networkFee 1.6 XDC, opFee 0.2% min 6.4 XDC (8 XDC=$0.198 fee floor) then WAN/BNB to ETH; XDC->ETH USDC pair 1156 minQuota 0.4 USDC, opFee min 0.2 USDC, networkFee 140 XDC. Optimized max profit 3.5774 XDC ($0.0886) is below 12.8 XDC min and 8 XDC fee; standalone realizable value to ETH treasury = $0. Only piggybacking on a >3,200 XDC bridge makes 0.2% marginal opFee (~0.007 XDC) preserve ~$0.088.",
+  "private_mempool": "No verified public Flashbots-style/private relay or builder endpoint for XDC chain 50 found. Use PRIVATE_RPC_URL pointing to own full/validator node or trusted validator RPC; run.sh --broadcast requires CONFIRM_BROADCAST=YES and PRIVATE_RPC_URL. Helper is beneficiary-only; copycat cannot set our helper's claimed flag (guard checks claimed[msg.sender] while writing claimed[account]) and can only race pair price causing MIN_OUT revert; SHIFU optimum split 9,000+9,000+8,921 across 3 txs due 420M block gas limit; do not use public mempool.",
+  "siblings": [
+    "SHIFU drop index 20 (pump 0x2E24BFdE1EEDa0F1EA3E57Ba7Ff10ac6516ab5Ec, token 0x8a731E5cED8B35E9106630989D98Cc08C5BB9768, pair 0x70C0d7A6493C4510039932EC28A5a3934B65BeCA): WETH reserve 115.632485297109724002; claimAmt 153,712.057549386603473318; n_opt 26,921; live and fork-verified",
+    "BTST drop index 663 (token 0x63549246B9893850d3cED4050B8242796d725018, pair 0x36882f8fB918e4Fc98153bec7e323A4a8032c322): 5.580005923511840243 WETH; top holder 0x4A559132... claimAmt 10,146.367573196091697452 (dossier used 2nd holder 5,676.84); n_opt 0 at 13.5 gwei",
+    "Test2 old pump 0x19Ba186Ae80897b9565109DdAE8D58EF26A88Ff5 token 0x7a1f34acc9e045f06157dc1f8164c3c0972ebee9 pair 0xe31caa1a584f17e02dff455ffcee1d4743801a99: 0.490546755237608585 WETH; claimAmt 98.133079569978187650; n_opt 255",
+    "FB old pump 0x3ff5ed2b7352d57790cbfe312c80cc5f97daf103 token 0x4998aae2d70f4e9288089ead8062d1b67cbb9cd8 pair 0x34569ed49f8e1995ad119321aaaba01154ca74f2: 1 WETH; single-return getClaimAmt 110.646087939006395645; claim works; n_opt 290",
+    "gp old pump 0x5F3FdF68f68d10b5B83670A061cd34d9EdfE75CD token 0x177467a2269844a20b62d252aa8995aef42a37d6 pair 0xbe57e3817b54f7967151cab2bf44dc8d3d9bda3c: 1 WETH; claimAmt 99.460852223078094058; n_opt 299",
+    "GC old pump 0xB15179b1D4B1dd2Ce5C93ea2CA7E54b1c716E0Bc token 0x19087969e88d144edf63f70fe6eaf20c651b3959 pair 0x5724a29f336e97bb8ccf766f812c06d89e031b1d: 1 WETH; claimAmt 2,436.790879465413304450; n_opt 400",
+    "0x759c1d3432832834237d5693f979ff842dd222e4 and 0xb4f33ea79264496e6f338b6fb65db57950f2dcb4 have 0 drops; 0x4743c9ce6172e8e978d345e0872b3bce00a37188 has 1 ungraduated drop snapshotId 0 claimAmt 0",
+    "Factory scan: main pump factory 0x9E6d..., XSwap V2 0x347D..., Globiance 0xA833..., unknown 0x1443..., XSwap V3 0x30f3... returned no other WETH pairs for any of the 6 tokens; DexScreener/GeckoTerminal no other pools; grep of extractables/pocs/reports finds only EX-112 (no duplicate)"
+  ],
+  "blockers": [
+    "Economic ceiling: all WETH in all six vulnerable pairs = 123.70303797585917283 WETH = $3.0645 at XDC $0.02477277, which is < $5 even with zero gas and 100% pool drain",
+    "Live optimized net now = 3.577386 XDC = $0.08862 after 794,996,516 gas at 13.5 gwei (gross 14.309839 WETH out; gas 10.732453 XDC); at 0.25 gwei net only 94.968 XDC = $2.3525 (<$5)",
+    "No standalone ETH repatriation: WanBridge XDC->WAN/BNB minQuota 12.8 XDC > max profit 3.577 XDC and fee floor 8 XDC > profit; USDC route minQuota 0.4 USDC > $0.0886; standalone realizable value to ETH treasury $0",
+    "Not loopable: BTST marginal is negative at n=0; after per-pool optimum marginal WETH out falls below 13.5 gwei gas cost; SHIFU optimum 26,921 claims needs 759.9M gas > 420M block gas limit and must be split across 3 txs",
+    "Dossier missed old-pool optimization and used BTST 2nd holder; corrected live max is still 57x below $5 threshold"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: BBBPumpFun or pair bytecode changed/fixed/upgraded",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight verifies pump hash 0x5f8a24...816f and pair hash 0x656e6e...1f93; abort on mismatch Residual: Non-upgradeable pump; low."
+    },
+    {
+      "risk": "Pair state already drained or WETH reserve changed by another actor",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Script requires SHIFU WETH >=115.632e18 and Test2 >=0.4905e18; MIN_OUT 95% expected; abort on revert Residual: Loss limited to gas already spent."
+    },
+    {
+      "risk": "Market price/gas/slippage differs from pinned model",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact constant-product optimizer with live reserves; gas pinned 13.5 gwei; gas-free ceiling still only $3.06 Residual: Profit remains <$0.09; NO-GO stands."
+    },
+    {
+      "risk": "Execution: block gas limit split, RPC failure, gas spike, nonce/ordering",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "9000-claim slices ~254M gas <420M limit; private/trusted RPC; require sender >=11 XDC; rebroadcast only after fresh preflight Residual: Gas loss ~0.13-0.38 XDC per aborted slice."
+    },
+    {
+      "risk": "MEV/front-running/copycat racing pair swaps",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Beneficiary-only helper; private RPC; atomic claimAndSwap with MIN_OUT; third party cannot set our claimed flag Residual: Copycat can move pair price and revert our tx (gas loss only)."
+    },
+    {
+      "risk": "Bridge: WanBridge funding delayed/fails or fixed fee exceeds profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live quotaAndFee captured (min 0.4 USDT, opFee min 0.2 USDT); fallback CEX; keep profit on XDC if bridge uneconomic Residual: Standalone profit unrealizable to ETH; max funding at risk ~$0.62."
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/allowlist/KYC for CEX route or token sale",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Contracts have no KYC/allowlist; permissionless claim; use own compliant CEX account only if needed Residual: Low for on-chain claim; CEX route KYC-bound."
+    },
+    {
+      "risk": "Counterparty/admin: owner/foundation can change swapFee/foundation or pause",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "owner()==foundation()==0x2475... read; claim/guard logic unaffected by swapFee; pair liquidity locked Residual: No admin function observed that blocks claim path."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/src/BBBClaimExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/XdcFresh.t.sol",
+    "evidence/broadcast_dryrun_summary.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/live_reads/block_headers.json",
+    "evidence/live_reads/bridge_routes_prices.json",
+    "evidence/live_reads/factory_pool_scan.json",
+    "evidence/live_reads/historical_exploit_txs.json",
+    "evidence/live_reads/lender_probes.json",
+    "evidence/live_reads/xdc_live_state.json",
+    "evidence/unverified.md",
+    "evidence/xdc_fork_test.log",
+    "verdict.json"
+  ]
+}

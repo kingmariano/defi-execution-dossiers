@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-396",
+  "protocol": "DSX \u2014 DSXFeeTaker Solana program (setFee/setFeeAddress missing signer check)",
+  "chain": "Solana (mainnet-beta)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": "487674818",
+  "state_checked_at": "2026-12-30T05:18:21Z",
+  "min_capital_usd": 0.0006,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 no borrowed asset needed (setup is 10,000 lamports \u2248 $0.0006); Solana has no relevant general SOL flashloan for this path; charge() requires a victim user signature and program holds only rent",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Solana via Relay/deBridge/Wormhole aggregator or CEX: acquire native SOL for gas (fund ~0.001 SOL \u2248 $0.06); aggregator fixed fee ~$0.2-1 + slippage, seconds-minutes; fallback CEX SOL withdrawal. Not needed for $0 live profit.",
+  "bridge_route_chain_to_eth": "Solana -> ETH via Relay/deBridge/Wormhole native SOL->ETH (or SOL->USDC then bridge) or CEX deposit SOL -> withdraw ETH; fee ~$0.2-1 fixed + slippage, seconds-minutes; fallback CEX. No profit to repatriate at live state ($0).",
+  "private_mempool": "Solana has no EVM-style public mempool/Flashbots; tx propagates to current/next leader TPU/QUIC. Private/low-leak route: Jito bundle (sendBundle) or direct low-latency RPC/TPU with priority fee. Copycats can replay permissionless setters but live value is $0; single-key admin can reset state.",
+  "siblings": [
+    "DSX program c7RDNLE2ptRygabJHdP8nsyKFBoYEGksrcqrtccCdsx (Solana mainnet-beta): fresh slot 487674818 program-owned accounts scan returns only data PDA 2cdywn9izhfv5osqdWmggQadMSFN1AeExoeb1UBmURFD (1,559,040 lamports rent), 0 SPL token accounts, old fee wallet 3TJTfpUCHSfTX1yqk7pcCg2UrkLT9KkeuyVEm2u6p5JA closed/null; DefiLlama fees 24h/7d/30d=0, all-time $7,467, last nonzero 2025-12-24 -> $0 extractable now.",
+    "No other DSX program/sibling deployment: DefiLlama protocol DSX id 6585 chains=[Solana] only; getProgramAccounts(program) one account; no duplicate in pocs/INDEX.csv (417 rows) or prior reports (340 at check).",
+    "Hypothetical future DSX fee flow: if an active client later reads on-chain feeAddress and a user signs charge with positive SOL delta, fee=100 takes 100% of 1% fee and fee=50000 takes 5x delta (fresh local positive control: 5 SOL fee on 1 SOL delta). Off-chain client behavior UNVERIFIED/dormant; no value now.",
+    "ProgramData ELF sha256 f8e38dafb834f623726087fec62ffd9f5fe325cc99ea061a753c50fbf9fd802b unchanged, upgrade authority/admin EA6dbkbb9VdNYWkEUPga7Vg2hGtoS7VPHQyNisn15yyL; no cross-chain sibling found."
+  ],
+  "blockers": [
+    "No on-chain value at fresh slot 487674818: program owns only data PDA 2cdywn9izhfv5osqdWmggQadMSFN1AeExoeb1UBmURFD with 1,559,040 lamports rent (0.00155904 SOL \u2248 $0.0935 at SOL $59.96) and no instruction withdraws PDA lamports; 0 token accounts; old fee wallet 3TJTfpUCHSfTX1yqk7pcCg2UrkLT9KkeuyVEm2u6p5JA is closed/null.",
+    "Fee flow dormant: DefiLlama DSX total24h=0, total7d=0, total30d=0 (all-time $7,467; last nonzero day 2025-12-24); latest successful data-PDA tx slot 388,790,927 at 2025-12-24T06:22:42Z; no active charge calls.",
+    "Victim signature gate proven: fresh local validator with exact live ELF and live-cloned data PDA shows unsigned setFeeAddress/setFee succeed, wrong admin key gives Custom(0), but charge() with victim non-signer fails InstructionError::PrivilegeEscalation; only victim-signed charge moves lamports (positive control 5 SOL fee on 1 SOL delta). Attacker cannot pull user funds.",
+    "Only future path is speculative non-atomic: requires external DSX Telegram bot/Terminal clients to resume and read on-chain feeAddress plus victims to sign charge after positive SOL delta; off-chain behavior UNVERIFIED/dormant; setup cost 10,000 lamports ($0.0006) yields -$0.0006 now.",
+    "Program ELF sha256 f8e38dafb834f623726087fec62ffd9f5fe325cc99ea061a753c50fbf9fd802b and data state fee=100/feeAddress=3TJT unchanged from dossier; no permissionless trigger exists; single-key upgrade authority EA6dbkbb9VdNYWkEUPga7Vg2hGtoS7VPHQyNisn15yyL can fix/revert."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: no value/withdraw instruction; data PDA holds only 1,559,040 lamports rent and fee flow is dormant",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; preflight confirms 1 program-owned account (data PDA), 0 token accounts, fee wallet null"
+    },
+    {
+      "risk": "Smart contract: charge() requires victim user signature; non-signer attempt fails PrivilegeEscalation",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Proven in fresh local_validator_poc.json; do not attempt non-signer charge"
+    },
+    {
+      "risk": "Smart contract: single-key upgrade authority EA6d... can upgrade/fix/reset state at will",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No reliance on exclusivity; no capital at risk if not executing"
+    },
+    {
+      "risk": "Off-chain client behavior: DSX Telegram bot/Terminal may hardcode old feeAddress or ignore on-chain state; dormant/unverified",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Cannot verify off-chain source; expect $0; only reconsider if on-chain charge flow resumes"
+    },
+    {
+      "risk": "Market/competition: any actor can replicate unsigned setters; copycats/admin can overwrite fee state",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "No value to protect at pin; Jito bundle only partial privacy if ever active"
+    },
+    {
+      "risk": "Execution: Solana blockhash/RPC/priority failure for two dust setter txs",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run only; if ever attempted use fresh blockhash and preflight simulation"
+    },
+    {
+      "risk": "MEV/ordering: no private mempool on Solana; leader/TPU visibility",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Jito bundle/direct TPU; moot at $0"
+    },
+    {
+      "risk": "Bridge/funding: ETH->Solana fixed fee ~$0.2-1 exceeds dust setup/zero profit; SOL price variance",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Do not fund; if ever needed Relay/deBridge/Wormhole or CEX fallback"
+    },
+    {
+      "risk": "Regulatory/legal: intercepting future fees or setting fee=50000 could be unauthorized interference depending on jurisdiction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read-only analysis; no broadcast, signing or funds moved; do not deploy against users"
+    },
+    {
+      "risk": "Counterparty: old feeAddress wallet closed; DSX team may migrate program",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-verify ProgramData ELF/hash and state each time; no capital at risk in NO-GO"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/dsx_takeover.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/tx_template.json",
+    "evidence/calculations.json",
+    "evidence/defillama_dsx_chart_tail.json",
+    "evidence/defillama_dsx_fees_summary.json",
+    "evidence/defillama_protocol_dsx.json",
+    "evidence/dry_run_output.txt",
+    "evidence/fetch_live_solana.py",
+    "evidence/fresh_rpc_reads.json",
+    "evidence/local_validator_poc.json",
+    "evidence/local_validator_poc.py",
+    "evidence/market_prices_and_dex_liquidity.json",
+    "evidence/overlap_check.json",
+    "verdict.json"
+  ]
+}

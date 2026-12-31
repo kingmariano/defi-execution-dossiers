@@ -1,0 +1,155 @@
+{
+ "ex_id": "EX-321",
+ "protocol": "PandaLand",
+ "chain": "smartBCH",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 24664615,
+ "state_checked_at": "2026-12-30T01:47:10Z",
+ "min_capital_usd": 1.5,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none: exploit requires zero token principal (forged withdraw mints PDA via public slot5 seed); SmartBCH has no verified flash lender and no flashloan is needed; gas 661038*0.1 gwei=6.61038e13 wei (~$0.012) plus ~$1.50 cross-chain gas float",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 46.62,
+ "max_profit_usd": 46.62,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum -> BSC via Relay (live quote 0.002 ETH -> 3.057662 USDT on BSC, 0.91% loss, ~1s; evidence/relay_quotes.json) or CEX; BSC -> SmartBCH gas funding via BenSwap bridge BSC 0xab24515E162593d6aa825abf4d5816E5025818B9 bridging ~1 USDT to bbUSDT on SmartBCH (approve+bridgeOut with chainId 10000; free per docs, manual/watcher claim), then swap ~0.01 bbUSDT->0.00038 WBCH on pair 0x8909... and WBCH.withdraw() to native SBCH; need only 0.0000661 SBCH for exploit gas. Fallback gas: buy BCH BEP20 0x8ff795a6f4d97e7887c79bea79aba5cc76444adf on BSC, bridge to bbBCH, swap bbBCH->WBCH, unwrap, or use existing SmartBCH wallet funds.",
+ "bridge_route_chain_to_eth": "SmartBCH -> BSC: swap PDA->WBCH on MIST pair -> WBCH->bbUSDT on BenSwap pair/router (46.910597312302375508 bbUSDT fork-tested), approve bridge_sb 0xe35A42B384E7A2b26a6B2CE96BD1657572b601Ea, call 0x5c5b9f8f(bbUSDT,amount,56) which burns bbUSDT and emits BridgeOut; claim 46.910597 USDT on BSC via BenSwap Manual Claim UI/watcher (docs free; BSC bridge 0xab245... holds 10607.75 USDT; recent BridgeOuts and historical BSC credits exist). BSC -> Ethereum: Relay quote 46.910597312302375508 USDT -> 0.030286192236865049 ETH ($46.680496; total impact $0.182628 0.39%, ~4s; evidence/relay_quotes.json). Fallback: CEX BSC USDT withdrawal (~$1-5 fee) or Across/Stargate. Par WBCH->BCH route not verified (peg broken/hop.cash out of service) and not counted.",
+ "private_mempool": "SmartBCH has no known private mempool/MEV relay. Mitigation: submit immediately from fresh address via own/private SmartBCH node if available (PRIVATE_RPC_URL), otherwise acknowledge SMARTBCH_NO_PRIVATE_RELAY_ACK=YES in submit.sh; chain is dormant (latest 10 blocks zero txs). Copycat front-run risk: a searcher seeing withdraw in public mempool could mint the remaining maxSupply with a different fresh tokenId first, causing our withdraw to revert (lose ~$0.012 gas). BSC leg (approvals/claim/Relay deposit) use bloXroute Protect BSC or 48Club private RPC.",
+ "siblings": [
+  {
+   "target": "PandaLand forged withdraw + authMint (this)",
+   "chain": "smartBCH",
+   "address": "game 0x549031e9bf4D7815da3b308Bb0B6C47D57772ba4; PDA 0x288B6Ca2eFCF39C9B68052B0088A0cB3f3D3B5f2",
+   "liquidity_or_cap": "PDA cap 34,003,152.494120794460874040; MIST PDA/WBCH reserves 12,369,724.1197 PDA / 2.768912576797 WBCH; BenSwap WBCH/bbUSDT reserves 25.37386961214988 WBCH / 652.2841338861779 bbUSDT",
+   "estimated_extractable": "$46.62 net now (46.910597 bbUSDT -> Relay ETH $46.680496 minus $0.242 fees/gas); max $46.62",
+   "status": "LIVE, fork-proven at block 24664615 end-to-end through bridgeOut",
+   "evidence": "evidence/smartbch_pinned_state.json; evidence/forge_live_verify.log"
+  },
+  {
+   "target": "HUNT game weak randomness (secondary in dossier)",
+   "chain": "smartBCH",
+   "address": "0x61d7ef19a814df495b264fd2a27892f1d2c2119f",
+   "liquidity_or_cap": "requires 3 PandaNFT token IDs; same PDA maxSupply cap",
+   "estimated_extractable": "$0 incremental after this exploit consumes cap; not needed",
+   "status": "code present, not fork-tested here; same token cap",
+   "evidence": "dossier section 7; evidence/smartbch_pinned_state.json code hashes"
+  },
+  {
+   "target": "PDA/HOLY pair",
+   "chain": "smartBCH",
+   "address": "0x37902cc7c269a1892c30c0eb0a74beb457109da6",
+   "liquidity_or_cap": "27,764.816 PDA / 2,284.358 HOLY; HOLY/WBCH pair has only 0.000609 WBCH",
+   "estimated_extractable": "$0 verified exit",
+   "status": "live, illiquid token with no WBCH exit",
+   "evidence": "evidence/calculations.md; pair scans"
+  },
+  {
+   "target": "Other PDA auth minters (HUNT, MasterChef)",
+   "chain": "smartBCH",
+   "address": "0x61d7ef19a814df495b264fd2a27892f1d2c2119f; 0x1682051ad5bb1933d5446fa6d4d9ad878df95f21",
+   "liquidity_or_cap": "same maxSupply cap consumed by this exploit",
+   "estimated_extractable": "$0 after max mint; no direct forged mint path verified",
+   "status": "alive",
+   "evidence": "evidence/smartbch_pinned_state.json"
+  },
+  {
+   "target": "Other chain PandaLand deployments",
+   "chain": "multi",
+   "address": "none found; DefiLlama PandaLand smartBCH TVL 0",
+   "liquidity_or_cap": "n/a",
+   "estimated_extractable": "0",
+   "status": "no cross-chain sibling",
+   "evidence": "DefiLlama protocol list"
+  }
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: game paused/seed rotated/PDA auth changed before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight seed slot5==180303, PDA paused==false, cap>0, authAddress(game)==true, code hashes; abort on change"
+  },
+  {
+   "risk": "Smart contract: withdraw reverts or wrong tokenId/claimed collision",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fresh attacker address, tokenId=seed+1, eventHash recomputed from live seed; eth_call/dry-run preflight; atomic revert loses gas only"
+  },
+  {
+   "risk": "Market: WBCH/bbUSDT pool price moves or shallow liquidity reduces exit below $5",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork-tested exact 46.910597 bbUSDT; MIN_BB_USDT=45e18 guard in script; execute promptly; PDA/WBCH reserves pinned"
+  },
+  {
+   "risk": "Execution: SmartBCH legacy gas/no EIP-1559, RPC failure, partial tx sequence failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "submit.sh passes --legacy; gas price 0.1 gwei; retry steps 2-7 from unsigned_txs.json; PDA stays in attacker wallet if swap fails"
+  },
+  {
+   "risk": "MEV/front-run: copycat consumes maxSupply from public mempool before our withdraw",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Dormant chain zero-tx blocks; private/own node if possible; pre-sign and submit immediately; worst case loses ~$0.012 gas"
+  },
+  {
+   "risk": "Bridge: BenSwap BSC-side manual claim/watcher delay, failure, or hidden fee",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Bridge live with recent BridgeOut/BridgeIn logs, BSC USDT balance 10607.75, docs free; use Manual Claim UI with same sender; verify claim before exit; main residual externality"
+  },
+  {
+   "risk": "Bridge: inbound gas-funding watcher delay or minimum amount",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Only ~$1 float at risk; fallback existing SmartBCH balance or BCH BEP20->bbBCH->WBCH; fund early in calendar"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/jurisdiction or CEX KYC on exit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "On-chain DEX exit; Relay no KYC; legal review; avoid CEX if not needed"
+  },
+  {
+   "risk": "Counterparty/admin: PDA/game owner rotates seed or pauses, or BenSwap upgrades bridge",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "No privileged role needed; code/slot preflight; execute now; monitor chain"
+  },
+  {
+   "risk": "Token behavior: PDA transfer/swap fee, burn semantics, bridge burn mismatch",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Full path fork-tested including transfer, router swap, approve, bridge burn; script asserts exact balances/quote"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/BroadcastForgedWithdraw.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/Ex321Live.t.sol",
+  "evidence/bridge_liveness.json",
+  "evidence/broadcast_script_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/forge_live_verify.log",
+  "evidence/relay_quotes.json",
+  "evidence/smartbch_pinned_state.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

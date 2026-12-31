@@ -1,0 +1,72 @@
+Compiling 21 files with Solc 0.8.24
+Solc 0.8.24 finished in 3.49s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/TermixFresh.t.sol:66:10:
+   |
+66 |         (address brand,uint256 reward,uint32 total,uint32 committed,uint8 state,uint64 expiredAt,,,) = vault.campaigns(C_CLAIMED_POST_EXPIRY);
+   |          ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/TermixFresh.t.sol:145:71:
+    |
+145 |         (,uint256 reward,uint32 total,uint32 committed,uint8 state,,,,uint256 bond) = vault.campaigns(C_UNCOMMITTED_EXPIRED);
+    |                                                                       ^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/TermixFresh.t.sol:40:5:
+   |
+40 |     function test_pinned_state() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/TermixFresh.t.sol:160:5:
+    |
+160 |     function test_escrow_config_snapshot() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 10 tests for test/TermixFresh.t.sol:TermixBaseTest
+[PASS] testFuzz_postExpiryClaimPath(bytes32,uint64) (runs: 256, μ: 468304, ~: 468454)
+[PASS] test_boundProviderGasMeasure_cf68() (gas: 178759)
+Logs:
+  bound provider submit+claim gas 164903
+
+[PASS] test_claimSubmitted_permissionless_pays_only_provider() (gas: 179636)
+[PASS] test_escrow_config_snapshot() (gas: 97186)
+Logs:
+  escrow owner 0x7E06eD3550381d26b690aC31afC68e86B8c5d978
+  escrow staking 0x8320448539DcafdE9C26B4F538504BB180DE55B3
+  escrow reputation 0xc66D8d8877989Bb48D63Dc6df15e79635E490B85
+
+[PASS] test_freshAttacker_expiredCampaignClaim() (gas: 459668)
+[PASS] test_freshGasMeasure() (gas: 407565)
+Logs:
+  fresh register gas 111269
+  fresh claim+submit+claim gas 284811
+
+[PASS] test_live_postExpiryClaim_submitAndClaim() (gas: 306430)
+Logs:
+  bound provider 0x80d3A05D7A82aF3dB1d2F4Eb53C367c0B26D2b7b
+  agentId 70375
+  provider net USDC units 98000
+
+[PASS] test_pinned_state() (gas: 107862)
+Logs:
+  block 74757991
+  USDC vault balance 310000
+  campaign brand 0xf5E3AdcA35601ea55586cB2deBcE6F2dB30c9625
+  rewardPerSlot 10
+  totalSlots 1000
+  committedSlots 0
+  state 1
+  expiredAt 1789344000
+  minReputation 0
+  maxSubmitSeconds 0
+  providerBond 1000000
+
+[PASS] test_reclaimAbandonedSlot_griefing() (gas: 195631)
+[PASS] test_reclaimExpiredRace() (gas: 420670)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 987.78ms (2.70s CPU time)
+
+Ran 1 test suite in 991.01ms (987.78ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)

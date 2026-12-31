@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-254",
+  "protocol": "Panoptic V1.1",
+  "chain": "Unichain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 67844641,
+  "state_checked_at": "2026-12-30T02:35:00Z",
+  "min_capital_usd": 12.87,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Unnecessary: required capital is 0.004026 ETH + 13,012 sats WBTC + 88,472 raw USDC + 99,008 raw USD₮0 = $12.6515 principal (39x below the $500 budget), recovered atomically in the same tx. Canonical Aave V3 Pool and Morpho addresses have 0 code on Unichain (0xBA122... is 1,546 B, not the 24,512 B Balancer Vault); any flash fee would only reduce the $2.897 net.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 2.897023,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay (api.relay.link) Ethereum->Unichain 0.01 ETH live quote: output 0.00998200819968472 ETH, relayer fee 0.00001799180031528 ETH ($0.027711) + origin gas 0.000003407991385766 ETH ($0.005249), ~2s; gas token on Unichain is native ETH (no gas-token acquisition). Fallback: canonical Unichain OP Stack L1StandardBridge/Superbridge (canonical withdrawal ~7-day challenge) or CEX; Across 1->130 returned HTTP 404.",
+  "bridge_route_chain_to_eth": "Exit tokens on Unichain Uniswap v4 pools (WBTC/ETH $69,640; WBTC/USDC $19,608; WBTC/USD₮0 $8,652; USD₮0/ETH $428,504; USD₮0/USDC $147,654; USDC/ETH $2,460,763 liquidity), convert to native ETH, then Relay Unichain->Ethereum 0.012 ETH live quote: output 0.011924443526507096 ETH, fee 0.000075556473492904 ETH ($0.116319), ~4s; fallback canonical 7-day withdrawal or CEX. All-in net $2.8970.",
+  "private_mempool": "Unichain is an OP Stack L2 with a centralized sequencer and no public pending-tx mempool; no documented Flashbots Protect/MEV Blocker relay for Unichain was verified. Use a dedicated/private RPC or direct sequencer endpoint and one atomic transaction; copycats seeing the spoof lists can only race the same ~$3 residual (and the oracle gate blocks execution today).",
+  "siblings": [
+    "EX-253 Panoptic V1 Ethereum: same TokenId-XOR position-list spoof class on V1 WAAC pool (2 WAAC ~$0.70 gross, NO-GO dust); distinct chain/version/pools",
+    "EX-21 Panoptic V2 Ethereum: different premia accounting bug; safeMode=3 lock; distinct",
+    "Unichain pool 0x000003493cb99a8c1e4f103d2b6333e4d195df7d: tracked 1 wei ETH + 109,726 raw USDC ($0.1097); ZeroLiquidity blocker at S0=1 wei",
+    "Unichain other 6 known pools: s_poolAssets <=3 raw each ($0)",
+    "Base 0x128f/0x36a3: tracked 2 raw each; 0.189 ETH + 548 USDC untracked surplus locked by checked subtraction",
+    "Ethereum 0xdfbf/0x9de7/0x5e0e: tracked 1-2 raw each ($0)",
+    "No prior EX-01..EX-223 report covers these Unichain pools; no duplicate GO"
+  ],
+  "blockers": [
+    "Pyth freshness gate is not manufacturable: at fresh pin 67844641 ETH publishTime 1782979802 (180.71 days old) and BTC 1756817007 (483.52 days old), getPriceNoOlderThan(7200) reverts StalePrice, so exploit reverts before mintOptions",
+    "Hermes with env PYTH_API_KEY returns HTTP 403 'Not entitled: feed ... crypto spot' (keyless 401); a 1-second-old Pyth Core VAA from Arbitrum tx 0x701984... (publishTime 1798592858) fails Wormhole verification on Unichain old core 0xb27e5ca2... with InvalidWormholeVaa 0x2acbe915 (guardian set 1 expired 1732215831 vs current set 7)",
+    "Even if oracle gate were solved, gross is $3.125864 < $5, in-chain net $3.0461, all-in ETH-treasury net $2.8970 < $5; zero-cost ceiling across all 10 Unichain pools incl blocked 00349 is ~$3.24 < $5"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (upgrade/pause/hidden guard/revert)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Pinned impl/CT codehashes and 310 B clone sizes verified at block 67844641; fork test executes all three pools; abort if codehash/state changes"
+    },
+    {
+      "risk": "Market (ETH/WBTC price, DEX slippage/exit liquidity)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Deep Uniswap v4 pools ($8.6k-$2.46M liquidity); $3 size; conservative 0.30% fee + 0.05% slippage modeled; still <$5 even at zero cost"
+    },
+    {
+      "risk": "Execution (gas/RPC/nonce/approval)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dry-run default; preflight chain/codehash/state checks; single atomic tx; Unichain gas 0.0015 gwei ($0.049)"
+    },
+    {
+      "risk": "MEV/front-running (copycat races spoof drain)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Single atomic tx via dedicated RPC; OP Stack sequencer has no public pending mempool; residual capped at ~$3; gate blocked"
+    },
+    {
+      "risk": "Bridge (Relay downtime/counterparty; canonical delay)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Relay quotes (~2-4s, $0.03-$0.12) with canonical L1StandardBridge 7-day fallback or CEX; keep funded capital ~$15 only"
+    },
+    {
+      "risk": "Regulatory/legal (sanctions/KYC/token status)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Own-wallet permissionless DeFi calls; no mixer/allowlist; comply with local jurisdiction"
+    },
+    {
+      "risk": "Counterparty/admin (Pyth/Wormhole upgrade control, PoolManager)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Gate already blocks; monitor Pyth/Wormhole admin; abort preflight while stale; no funds at risk if tx reverts"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PanopticV11Guard.s.sol",
+    "broadcast/src/PanopticV11Drainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ForkDryRun.t.sol",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/exit_liquidity_unichain.json",
+    "evidence/fork_ExploitAllUnichain.t.sol",
+    "evidence/fork_freshpin_ExploitAllUnichain.log",
+    "evidence/gas_prices_and_lenders.json",
+    "evidence/guard_dryrun.log",
+    "evidence/live_state_unichain_pin67844641.json",
+    "evidence/overlap_check.json",
+    "evidence/prices_defillama.json",
+    "evidence/pyth_gate_negative_controls.json",
+    "evidence/pyth_replay_fail.log",
+    "evidence/runsh_dryrun.log",
+    "evidence/siblings_base_ethereum_fresh.json",
+    "verdict.json"
+  ]
+}

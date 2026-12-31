@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-52",
+  "protocol": "Bunni v1 (BunniHub v1.0.1)",
+  "chain": "Ethereum mainnet (chain id 1); same CREATE3 BunniHub bytecode also on Arbitrum, Optimism, Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 12.15,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No victim depositor and trigger cannot be manufactured permissionlessly: Deposit/Withdraw/Compound/NewBunni/SetProtocolFee/PayProtocolFee logs from 26679894 through 26682715 are all zero; all 85 active Ethereum BunniToken supplies match dossier; no armed totalSupply=1 token with material liquidity.",
+    "Expected profit now $0 / max extractable now $0: deploy+seed+donate alone pays nothing; attacker must wait for an external third-party BunniHub.deposit on its seeded token.",
+    "Even a simulated $20 victim yields only 2,499,998 raw USDC + 1,690,935,254,377,575 wei WETH = $4.99964 gross (live ETH $1478.49/USDC $0.99984), below $5 before gas/swap; needs victim >~$20-25 to clear $5 net; min conditional capital ~$12.15.",
+    "Official Bunni website combines deployBunniToken+deposit in one multicall and Bunni Zap enforces sharesMin, mitigating natural UI flow; only direct hub/integrator non-atomic deposits are exposed and none observed.",
+    "Dossier evidence state_pinned.json recorded protocolFee 0.05e18, but on-chain at both 26679894 and 26682715 is 0.1e18 (100000000000000000); no SetProtocolFee event in range; does not affect deposit/withdraw first-depositor math.",
+    "Not loopable: each cycle requires a fresh token and a new victim deposit; no protocol yield loop; loops=0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

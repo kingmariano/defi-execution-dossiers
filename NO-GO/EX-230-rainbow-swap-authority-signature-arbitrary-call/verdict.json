@@ -1,0 +1,129 @@
+{
+  "ex_id": "EX-230",
+  "protocol": "Rainbow Swap (Rainbow routing wallet)",
+  "chain": "TON",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 115083759,
+  "state_checked_at": "2026-12-30T02:02:36Z",
+  "min_capital_usd": 1.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "No atomic flashloan provider on TON (asynchronous actor model; no same-tx flashloan primitive verified); TON lending is non-atomic collateralized and requires over-collateralization. Setup capital is dust ~1.5 TON ($1.01) so flashloan is unnecessary; exploit drains victim jettons via forged notification, not borrowed capital.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official TON Bridge https://bridge-v3.ton.org is closing/closed (app notice: 'The bridge is scheduled to close. Please withdraw all funds'; shutdown 2026-09-01 per notice/search). Live aggregator probes: Symbiosis TON id 85918 providers=[] (no route); LiFi 429; Rango 401 (all UNVERIFIED). Recommended route/fallback: ETH treasury -> CEX (Binance/OKX) sell ETH to USDT -> withdraw TON on TON network to attacker TON wallet (~1.5 TON gas/setup needed); CEX live fee/min UNVERIFIED (auth required). Fallback: CEX buy TON with fiat/card.",
+  "bridge_route_chain_to_eth": "Drained jettons -> swap to TON or USDT on TON DEX (Ston.fi/DeDust/Tonco) -> deposit TON/USDT to CEX -> withdraw ETH/USDT to Ethereum treasury. Official TON Bridge closed; live TON DEX/CEX quote and minimum UNVERIFIED. At current at-rest value $0 there is no exit/repatriation value; realizable value $0.",
+  "private_mempool": "TON has no public pending-transaction mempool and no Flashbots-style private relay; messages are ordered asynchronously by validators. Mitigations: own TON node/direct API, batch external message, tight timing, verify victim jetton balance immediately before trigger. Authority signature is public via unauthenticated API, so copycats can race the same victim notification; no private ordering protection. Worst-case loss is setup gas ~1.5 TON ($1.01) plus any trigger value (~0.15 TON), no victim principal.",
+  "siblings": [
+    "Rainbow routing wallet R1 TON 0:bfa775550d81077c2513bbdc0a89664203720ec78c587661b18d212c05221ea0 (EQC_p3VV...; code hash da0a9b...79cd; active; 0.004563585 TON; 16 jetton wallets all balance 0; $0 at rest; last activity 2026-12-26T04:55:32Z)",
+    "Rainbow routing wallet R2 TON 0:0df2215ce7a2cc0a898e08def81f9fd794785e4b990b77d3b9d315ddc864890b (code hash da0a9b...79cd; active; 0.004061089 TON; 4 jetton wallets all balance 0; $0 at rest; last activity 2026-12-12T11:28:38Z)",
+    "5 additional dossier-sampled active Rainbow instances (code hash da0a9b...79cd per dossier; addresses not preserved; live state UNVERIFIED; dossier says at-rest value 0; $0)",
+    "All other per-owner Rainbow routing wallets on TON (no factory/proxy/admin; permissionless state_init; same code hash; global enumeration not completed; $0 confirmed on sampled)",
+    "Rainbow Token Launchpad Base (EX-373) is unrelated name-only overlap, different protocol/chain; pocs/INDEX.csv has only EX-230 for Rainbow Swap routing wallet; no duplicate in EX-01..EX-223 reports"
+  ],
+  "blockers": [
+    "No at-rest extractable value at fresh pin masterchain seqno 115083759 (2026-12-30T02:02:36Z): R1 and R2 hold 0 jettons across all 20 jetton wallets (16+4); native TON 0.004563585 and 0.004061089 cannot be spent by the mode-64 arbitrary call (message value 0; contract balance untouched); expected net now $0.",
+    "Exploit requires a victim multi-hop swap holding jettons in its Rainbow wallet/jetton wallet in flight and winning TON asynchronous ordering or overwriting a pending effect key; victim action cannot be forced permissionlessly (self-swap only moves attacker's own funds); no pending victim event at pin and R1 last activity 2026-12-26T04:55:32Z; max observed recent swap output 12.1 USD\u20ae (~$12.09), R2 last active 2026-12-12.",
+    "No atomic flashloan primitive on TON (asynchronous actor model; no verified same-tx flashloan lender); setup ~1.5 TON ($1.01) is dust but unrecoverable from zero at-rest balances; no loop/time-accruing/maturity stream; exit of drained random jettons via TON DEX/CEX unverified and uneconomic vs ~$12 single event; official TON Bridge closed."
+  ],
+  "risks": [
+    {
+      "risk": "Conditional victim dependency / zero at-rest value: expected profit $0 now; requires victim multi-hop swap in flight",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; treat as conditional ecosystem bug; only consider if live victim in-flight jetton balance > costs is observed"
+    },
+    {
+      "risk": "MEV/ordering: TON has no private mempool; public signature lets copycats race or front-run the victim notification",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Own node/direct API, single batched message, tight timing, verify balance; accept residual race"
+    },
+    {
+      "risk": "Signer/API: Rainbow authority can patch/refuse new token routes, rate-limit, or go offline; attacker-token route not live-deployed",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify live API signatures at T0; DACIK non-whitelist live proxy; no on-chain admin to change wallet code"
+    },
+    {
+      "risk": "Smart contract: asynchronous message sequence/bounces; victim jetton wallet balance or code may change before trigger",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact-BOC fresh sandbox PASS; preflight code hash/owner check; verify jetton wallet balance and code before trigger"
+    },
+    {
+      "risk": "Token/deployment: attacker token master, spoof contract and minimal DEX pool deployment cost/complexity; API route may not select Rainbow wallet",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use dust ~1.5 TON; verify master get_wallet_address returns spoof; dry-run API route check; exact pool cost UNVERIFIED"
+    },
+    {
+      "risk": "Market/exit: drained random jettons thin TON DEX liquidity; swap/CEX withdrawal fees/minimums could exceed value",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Target only liquid jettons (USDT/jUSDT); quote TON DEX; small size; at-rest value is $0 anyway"
+    },
+    {
+      "risk": "Bridge/funding: official TON bridge closed; CEX/aggregator live ETH<->TON route and minimum UNVERIFIED; KYC/custody risk",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use reputable CEX, minimal funding; verify network memo; fallback CEX only"
+    },
+    {
+      "risk": "Execution/key/RPC: wrong seqno, TON API rate limit, mnemonic handling error",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dry-run default; env-only mnemonic; own RPC; code hash/owner preflight"
+    },
+    {
+      "risk": "Regulatory/legal: TON/CEX jurisdiction, sanctions, KYC/AML; targeting victim wallets",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Comply with KYC/sanctions; no victim funds at current state; avoid sanctioned entities"
+    },
+    {
+      "risk": "Counterparty/centralization: off-chain authority signer is centralized; no on-chain admin/pause in routing wallet code",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor live signer behavior; code hash unchanged; cannot patch deployed wallet except off-chain signer refusal"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/exploit.js",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/spoof_wallet.fc",
+    "broadcast/unsigned_notification.json",
+    "evidence/R1_eventslimit.json",
+    "evidence/R1_jettons.json",
+    "evidence/R2_eventslimit.json",
+    "evidence/R2_jettons.json",
+    "evidence/account_R1_115083759.json",
+    "evidence/account_R2_115083759.json",
+    "evidence/api_R1_dacik.json",
+    "evidence/api_R1_usdt.json",
+    "evidence/api_R2_usdt.json",
+    "evidence/api_verification.json",
+    "evidence/bridge_routes_probe.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/derivation_rpc.json",
+    "evidence/economics.json",
+    "evidence/exposure_summary.json",
+    "evidence/fresh_harness.log",
+    "evidence/fresh_harness_result.json",
+    "evidence/fresh_verify.js",
+    "evidence/masterchainInfo.json",
+    "evidence/prices.json",
+    "verdict.json"
+  ]
+}

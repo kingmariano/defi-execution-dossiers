@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-133",
+  "protocol": "Doppi Finance",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.0315,
+  "min_capital_usd": 588.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics: live LP total BTCB basis ceiling = 0.009937168857874832 BTCB * (48,339.3248 - 48,331.13) = $0.08143 gross; fork observed max gross $0.062071 / net after gas $0.031451 at D=1,000,000 USDT; at $500 budget (D=500) net = -$0.001536. Below $5 GO threshold by 60-160x.",
+    "Flashloan: Aave V3 5 bps fee = $0.50 per 1,000 USDT > $0.03877 gross (fork test net -$0.46123); Balancer V2 zero fee but Vault USDT balance 500,461 wei ~5e-13 USDT insufficient; Pancake V3 5 bps fee > basis; even hypothetical zero-fee unlimited lender cannot exceed $0.08143 gross.",
+    "Cross-chain: deBridge on-chain fixed fees 0.001 ETH ($1.537) + 0.005 BNB ($2.286) + 4 bps + ~4 bps solver margin = >=$3.82 round trip plus 16 bps, exceeding entire gross ceiling; all-in ETH treasury net negative every size.",
+    "Timing/oracle: basis is only 1.695 bps at fresh pin and flipped negative in a later live dry-run (block ~141,286,154, oracle $48,404.32, profit 0 on 1,000 USDT), so even the dust on-chain positive is unstable and unmanufacturable.",
+    "Flashloan unnecessary/impossible to reach bar; min capital for on-chain positive ~586 USDT deposit + gas + funding ~$588 exceeds $500 by $88 and still all-in negative.",
+    "Token exit exists (Pancake V3 USDT/BTCB pool 2.268M USDT/0.2266 BTCB) but realizable value after funding/repatriation is negative; maximally extractable net = $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

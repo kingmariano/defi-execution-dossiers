@@ -1,0 +1,127 @@
+{
+ "ex_id": "EX-386",
+ "protocol": "Betmoar.fun (PolyLend)",
+ "chain": "Polygon (chain id 137)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99934018,
+ "state_checked_at": "2026-12-30T04:56:03Z",
+ "min_capital_usd": 0.0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "Liquidity exists but no atomic profit at current state: Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD premium 5 bps, USDC.e aToken 0x625E7708f30cA75bfd92586e17077590C60eb4cD holds 1,731,266.679061 USDC.e (WCOL 0; WCOL wraps 1:1 via wrap/unwrap); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 400,526.986453 USDC.e and 0 WCOL, flashLoanFeePercentage=0; Uniswap V3 USDC.e/USDC 0.01% pool 0xd36ec33c8bed5a9f7b6630855f1533455b98a418 holds 115,270.815083 USDC.e. Fork tests prove self-loan reentrancy on v4/v3/v2 zero-value collateral returns only own capital (1M raw in -> 1M raw out; v4/v3/v2 nested successes 1/5/5); positive-value v1 10M 72db is frozen (repay reverts on missing InterestLib 0xd914... code 0x, nonce 0). Flashloan unnecessary/impossible to profit now; fee $0.",
+ "flashloan_fee_usd": 0.0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay Ethereum->Polygon live quote 0.001 ETH -> 27.963400012306811999 POL (impact -2.21%, source gas 0.0000493386 ETH, deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31, ETA ~1s); fallback Polygon PoS RootChainManager/ERC20Predicate (~30-60 min checkpoint+claim), Stargate/LayerZero, or CEX POL withdrawal (KYC/fee UNVERIFIED). POL is native gas token; USDC.e/WCOL needed only if a future positive collateral deposit appears.",
+ "bridge_route_chain_to_eth": "WCOL.unwrap pays USDC.e 1:1 (WCOL contract holds 127,130,949.793303 USDC.e at pin); live Relay 10 USDC.e -> 0.006272469943817998 ETH (impact -1.10%, gas 0.0463 POL) or 10 USDC.e -> 9.820694 USDC on Ethereum (impact -1.79%); fallback Circle CCTP V2 (Polygon supported), Polygon PoS bridge withdrawal (~3h-7d), or CEX. Current extractable $0 so no repatriation now.",
+ "private_mempool": "Polygon PoS has a public Bor mempool and no permissionless Flashbots/MEV-Blocker relay. Use bloXroute Polygon BDN/Protect (https://polygon.rpc.blxrbdn.com, authenticated; set PRIVATE_RPC_URL), 48 Club/validator private RPC, or own Bor node; deploy/attack/redeem are separate txs but attack is atomic. Copycat could only steal future new collateral; current value $0, worst-case gas ~$0.02.",
+ "siblings": [
+  "PolyLend v5 0x5a7624fBd9Ee6baF806c0C01E90e52025fE9e4Df Polygon: 0 USDC, loan2 400M f169 obligation CTF balance 0 (historically drained); bug live, $0 extractable now",
+  "PolyLend v4 0x7C4F0540706b794da456Dc49fc4E76517E2F1281 Polygon: 0 USDC; holds 1M 9912 (payout [0,1]) and 0 72db/3011; live reentrancy zero-value ($0)",
+  "PolyLend v3 0x4da214E6F0e53d44e6A08D29A67AF0CE0B1f9B7d Polygon: 5M b872 (payout [0,1]) -> $0; nested drain proven",
+  "PolyLend v2 0xe69C6088516cA18094985FC7f15A0162A9ee9e34 Polygon: 5M b872 (payout [0,1]) -> $0; nested drain proven",
+  "PolyLend v1 0xa08c06A875e25fe58DFF61383be728324ce5554D Polygon: 10M 72db (payout [1,0] = $10) frozen; repay reverts on missing linked InterestLib 0xd9145CCE52D386f254917e481eB44e9943F39138 (code 0x, nonce 0); borrower-only",
+  "Deployer 0x5bc2c49a1c81e360b0117c46da56e0933ae30d68: 275 txs, exactly 5 creations (the five PolyLend contracts), no factory/proxy/other chain sibling; DefiLlama Betmoar.fun has no chains/TVL",
+  "Duplicate check: pocs/INDEX.csv has only EX-386 for Betmoar.fun/PolyLend; no EX-01..EX-385 report or other dossier shares these addresses; historical $412 drain already realized by prior attackers"
+ ],
+ "blockers": [
+  "Zero current extractable value: every repay-enabled v2-v5 contract holds only CTF collateral resolving payout 0 (v4 1M 9912, v3/v2 5M b872 each; v5/v4 winning balances 0). Live fork reentrancy drains those losing positions but returns only own split capital (1M raw in -> 1M raw out; gain==c; net $0 before gas).",
+  "Only positive-value PolyLend-held collateral is 10M 72db = 10 WCOL (~$10) in v1 0xa08c, frozen: deployed v1 links InterestLib 0xd9145CCE52D386f254917e481eB44e9943F39138 which has code 0x and nonce 0, so repay(0,now) reverts; repay is borrower-only (borrower 0x9a90...) and no permissionless function transfers v1 collateral.",
+  "Historical $412 realized drain (v5 400M f169 + v4 12M 72db/3011) is already gone: obligations remain active but contract CTF balances are 0; no new value.",
+  "Flashloan not a blocker but no atomic profit: Aave V3 Polygon 5 bps/USDC.e aToken 1,731,266.679061, Balancer Vault 400,526.986453 USDC.e fee 0, Uniswap V3 115,270.815083 USDC.e exist, but there is no positive-value target in repay-enabled v2-v5 and v1 repay is frozen; self-loan drain of zero-value collateral returns own capital only.",
+  "What would change the verdict: any new accepted loan on v2-v5 holding winning CTF collateral with positive payoutNumerators/denominator and positive CTF balance in the pool (then permissionless self-loan + reentrant repay drains it in one tx; own split capital ~10% of victim, <= $500 budget for victims up to ~$5,000), or executable code deployed at 0xd914... (not permissionless) unfreezing v1 $10. Monitor LoanAccepted/CTF TransferSingle to PolyLend."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: code/upgrade/pause/guard change or codehash mismatch",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "No proxy/owner/pause; run.sh verifies all 5 PolyLend + CTF + WCOL codehashes at pin before any tx and aborts on mismatch"
+  },
+  {
+   "risk": "State/value: no positive collateral now; new deposit may not arrive or copycat drains it first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "NO-GO now; monitor LoanAccepted/CTF balances; preflight requires victim_value_raw>0; private RPC and atomic attack"
+  },
+  {
+   "risk": "Frozen v1 collateral/library: 0xd914... stays codeless; 10 WCOL remains unreachable",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Treat $10 as unrecoverable; abort/re-evaluate if library gains code; do not spend gas chasing"
+  },
+  {
+   "risk": "Market: WCOL/USDC.e depeg or liquidity/backing stress (WCOL holds 127.13M USDC.e)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "WCOL unwrap 1:1 verified; USDC.e canonical; max value at stake $10 frozen/$0 now"
+  },
+  {
+   "risk": "Execution: recursive repay out-of-gas if c too small, nonce/order/RPC failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fork-test c ~10% of victim balance (PoC 40M drains 400M); private RPC; dry-run preflight; failed tx costs gas only"
+  },
+  {
+   "risk": "MEV/front-run: public Polygon mempool, copycat sees new deposit",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "bloXroute Polygon Protect/own Bor node; atomic attack+redeem; current $0 so no MEV; future monitor and execute first"
+  },
+  {
+   "risk": "Bridge/funding: Relay outage/fee, Polygon PoS bridge delay, CEX KYC/fee",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live Relay quote saved with fallbacks CCTP/PoS/CEX; current $0 needs no bridge; future use small amount"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting P2P lending bug; jurisdiction/sanctions/KYC",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Legal review before any future broadcast; only permissionless read-only analysis now; abort if prohibited"
+  },
+  {
+   "risk": "Counterparty/token: Polymarket CTF oracle resolution, WCOL wrap/unwrap, USDC.e blacklist",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Condition payouts frozen/resolved and verified on-chain; WCOL standard wrap/unwrap verified; tiny transfers; abort on revert"
+  },
+  {
+   "risk": "Worst-case loss: current $0 at risk unless gas spent (~$0.01-0.02 zero-value test); conditional new deposit own split capital c (~$40 per $400 victim) + ~$0.2 bridge/gas at risk if reverted/copycat",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "NO-GO now; cap budget; preflight positive value; use private RPC; conditional cap <= $500"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX386PolyLend.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX386Fork.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/PolyLendRecheck.t.sol",
+  "evidence/bridge_quotes_polygon.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/deployer_creations.json",
+  "evidence/fork_recheck.log",
+  "evidence/lenders_polygon.json",
+  "evidence/raw_reads_polygon.json",
+  "evidence/source_polylend_v1.json",
+  "evidence/source_polylend_v2.json",
+  "evidence/source_polylend_v3.json",
+  "evidence/source_polylend_v4.json",
+  "evidence/source_polylend_v5.json",
+  "verdict.json"
+ ]
+}

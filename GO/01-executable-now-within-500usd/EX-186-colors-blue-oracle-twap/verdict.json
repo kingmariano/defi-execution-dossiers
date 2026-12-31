@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-186",
+  "protocol": "Colors",
+  "chain": "Sonic (chain id 146)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 84578816,
+  "state_checked_at": "2026-12-24T20:58:56Z",
+  "min_capital_usd": 156.9,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (atomic impossible across multi-block oracle-boundary reset + 172 distinct treasury epochs; Aave V3 Sonic wS aToken has 37,442,726.59 wS liquidity at 5 bps but cannot be repaid atomically; capital $156.90 < $500 so unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 15.62,
+  "max_profit_usd": 15.89,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> swap ETH to USDC (Uniswap 0.05%) or use existing USDC -> approve Circle TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d on Ethereum (domain 0) -> depositForBurn destinationDomain 13, minFinalityThreshold 2000 Standard (0 bps fee; Fast 1 bps from Ethereum) -> Sonic MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64.receiveMessage mints native USDC 0x29219dd4... (~13-19 min standard; fallback Sonic Gateway UI/Stargate/CEX) -> buy 6,246.928902807905 wS with 156.441058 USDC on Shadow V3 wS/USDC 0x324963...; buy ~7.7 S gas via small USDC->wS swap + unwrap.",
+  "bridge_route_chain_to_eth": "Sell final 6,902.36 wS -> 171.925389 USDC on Shadow V3 0x324963...; approve native USDC 0x29219dd4... to TokenMessengerV2 0x28b5a0e9... on Sonic (domain 13) -> depositForBurn destinationDomain 0 Standard (0 bps fee, Circle attestation ~8s for Sonic instant finality) -> Ethereum MessageTransmitterV2 0x81D40F21...receiveMessage mints native USDC 0xA0b86991... (Ethereum claim gas ~0.132 gwei); optional USDC->ETH Uniswap 0.05%. Fallbacks Sonic Gateway UI/CCTP, Stargate/Axelar, CEX.",
+  "private_mempool": "Sonic has no Flashbots relay; use protocol-level Bundled Transactions (Sonic v2.2 Brio): sonic_prepareBundle -> sign returned tx leaves -> sonic_submitBundle -> sonic_getBundleInfo (live RPC module sonic:1.0 supports sonic_getBundleInfo). Bundle old+new pair swaps atomically; submit anchor and trigger directly via own/trusted Sonic node (BROADCAST_RPC_URL), verify each receipt; no public mempool for boundary transactions. Full sequence spans different blocks so use direct validator/node submission and abort on ordering anomaly.",
+  "siblings": [
+    "EX-186 Colors BLUE BlueInThbOracle/Treasury on Sonic 0x06666C289c6166Dc2EedAA8dB42C4451aCe78238 / 0xd8C33f436f3f14E424b3c61043c73c3365De20c2 \u2014 live exploited; +655.431 wS net",
+    "Colors GreenOracle 0xe1234e259e8793810f722dc28f52f66A7B855036 + GREEN/USDC 0x9F3e35fC18C93314A8D74bBC6c648d8EBDFFa8Cf \u2014 same Epoch-reset bug live, TVL ~$62 ($31.75 USDC side), requires ~$500-$750 upfront to push GREEN $0.00356->>$1 => capital_gated >$500",
+    "Colors old wS/BLUE pair 0x1c474DA2D8642FD606043e38C11Ed4D172333a52 \u2014 222.083 wS / 8,852.99 BLUE liquidity included in main exit",
+    "Other GREEN pairs 0x52ef..., 0x1c5e85..., 0x82ce81..., 0x88a29a..., 0xddf8bad... \u2014 dust <=$0.30",
+    "No Colors deployment on other chains; no duplicate EX dossier/report overlap (pocs 223 + prior reports checked)"
+  ],
+  "blockers": [
+    "No blocking issue for GO; boundary wait <=8h and capital $156.90<$500.",
+    "Residual execution caveat: Sonic block timestamps irregular (0-5s gaps); anchor must land <B and swaps >=B; driver computes dynamic spend and aborts/unwinds if observed window exceeds tolerance.",
+    "Residual ordering caveat: no public Flashbots relay on Sonic; use protocol Bundled Transactions/direct node; copycat could grief boundary or dilute RED share if public mempool used.",
+    "CCTP attestation latency and live execution DEX reserves UNVERIFIED (docs + on-chain fork quote only); ETH gas 0.132 gwei, ETH $1542.20 snapshot."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Treasury/oracle/Boardroom upgrade or pause or state change before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh preflight checks chain id and codehashes of Treasury/impl/Boardroom/oracle/pair and Treasury stale state before broadcast; abort on mismatch"
+    },
+    {
+      "risk": "Market/exit: BLUE pools move or third-party sells during window; slippage/fee loss",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "two-pool exit proportional to wS reserves; minOut guards; private/direct submission; monitor reserves; worst-case unwind"
+    },
+    {
+      "risk": "Execution: anchor->swap timestamp gap > modelled window or anchor lands at/after B",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "anchor ~7s before B; compute dynamic spend from observed timestamps; abort and unwind if post-swap spot insufficient; retry next 8h boundary"
+    },
+    {
+      "risk": "MEV/front-run: copycat sees anchor/swap, calls oracle.update at wrong time, or buys RED to dilute",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Sonic Bundled Transactions/own node/private submission; bundle swaps; verify receipts; abort/unwind on anomaly; RED dilution only possible with capital"
+    },
+    {
+      "risk": "Oracle/epoch timing: trigger in same timestamp as swap gives elapsed 0 and consumes oracle epoch",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "wait for block.timestamp > swap timestamp before trigger; verify post-trigger oracle price >1.0001e18 and epoch advanced; unwind if failed"
+    },
+    {
+      "risk": "Boardroom: missed claim >8 epochs burns pending reward; onlyOneBlock collision on backlog calls",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "claim every 7 epochs; one allocation tx per distinct block from sender; monitor receipts"
+    },
+    {
+      "risk": "Bridge/funding: CCTP pause/delay, Ethereum gas spike, USDC blacklist, bridge contract risk",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "only $156-172 bridged; CCTP Standard 0 bps with documented fallback Sonic Gateway/Stargate/CEX; verify contracts live"
+    },
+    {
+      "risk": "Counterparty/admin: Timelock/owner fixes or changes parameters",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "live preflight codehash/state; protocol unchanged 55 days; abort if changed"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV classification, sanctions/AML, token sale",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "user evaluates jurisdiction and compliance; no front-end fraud; small local profit; no victim key or external victim required"
+    },
+    {
+      "risk": "Token behavior: BLUE/GREEN burn/mint/transfer restrictions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "verified source and fork execution across 172 mints/claims/swaps; GREEN salary dust; abort on revert"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/driver.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX186Phases.s.sol",
+    "broadcast/src/EX186ShadowSwapper.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX186Fork.t.sol",
+    "broadcast/test/EX186Swaps.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_and_routes.json",
+    "evidence/calculations.json",
+    "evidence/dossier_pin_reads_84535478.json",
+    "evidence/ethereum_l1_live_state.json",
+    "evidence/extra_reads_pinned_84578816.json",
+    "evidence/live_reads_pinned_84578816.json",
+    "evidence/live_state_fork_test.log",
+    "evidence/negative_controls.json",
+    "evidence/pairs_scan.json",
+    "evidence/prices_snapshot.json",
+    "evidence/shadow_v3_swap_quotes.log",
+    "evidence/siblings.json",
+    "verdict.json"
+  ]
+}

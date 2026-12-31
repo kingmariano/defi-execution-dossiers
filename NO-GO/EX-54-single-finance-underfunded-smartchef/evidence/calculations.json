@@ -1,0 +1,125 @@
+{
+ "pinned_block": 113361692,
+ "timestamp": 1797902375,
+ "prices": {
+  "ETH_USD": 1479.62889,
+  "SINGLE_USD_spot_pair": 2.1488611419851202e-05,
+  "SINGLE_DefiLlama": 2.154934700984708e-05,
+  "CRO_USD": 0.03262,
+  "source": "pair reserves at pin + DefiLlama coins API ts 1797898086/1797902083"
+ },
+ "emission": {
+  "blocks_from_pin_to_bonusEnd": 4830308,
+  "rewardPerBlock_SINGLE": 0.239463,
+  "remaining_emissions_SINGLE": 1156680.044604,
+  "usd_at_spot": 24.855448015591513
+ },
+ "fork_direct_bridged_USDC_grid": {
+  "note": "runAttack in EX54Live: buy SINGLE with USDC.e via VVS router -> deposit -> roll to bonusEnd -> withdraw -> sell; assumes pair reserves frozen",
+  "rows": {
+   "100": 3058063,
+   "200": 5030954,
+   "300": 6372187,
+   "400": 7317427,
+   "500": 8000701,
+   "600": 8503490,
+   "700": 8877935,
+   "746": 9017107,
+   "800": 9158788,
+   "900": 9369980,
+   "1000": 9528449,
+   "1200": 9733056,
+   "1500": 9864648,
+   "1800": 9881018,
+   "2000": 9856683,
+   "2100": 9837768
+  }
+ },
+ "fork_full_route_native_USDC": {
+  "note": "EX54Route fullPath: native CCTP-equivalent USDC -> VVS V3 fee100 to USDC.e -> exploit -> VVS V3 back to native",
+  "rows": {
+   "490e6": {
+    "final_native": 497835211,
+    "profit": 7835211
+   },
+   "500e6": {
+    "final_native": 507892255,
+    "profit": 7892255
+   }
+  },
+  "v3_roundtrip_test": {
+   "native_500_out_bridged": 500290536,
+   "bridged_500_out_native": 499900003,
+   "roundtrip_delta": -99997
+  },
+  "bought_490_SINGLE": "18586586069312249480453061",
+  "pending_490_SINGLE": "484164576489404501488895"
+ },
+ "dossier_reconciliation": {
+  "dossier_746_spend_profit": "9,172,889 (746 USDC spent of 1000; at pin 113298613, 585,896.966392 SINGLE pending)",
+  "live_746_spend_profit": 9017107,
+  "difference_usd": -0.155782,
+  "cause": "pin advanced 63,079 blocks; remaining emission window shrank from 4,893,387 to 4,830,308 blocks; pending at 746 spend fell from 585,896.966392 to 578,559.046545 SINGLE (7,337.92 SINGLE * ~$0.0000215 = $0.158); pair reserves/totalStaked unchanged."
+ },
+ "arbitrage_negative_control": {
+  "spend_native": 500000000,
+  "bridged_after_v3": 500290536,
+  "single_bought": "18895364912189149659352630",
+  "attacker_pending": "488808877638335110901618",
+  "arb_single_sold_in": "18952221587389266442936951",
+  "arb_usdc_extracted": 499068765,
+  "reserves_after_arb": {
+   "SINGLE": "101667147183916461792434821",
+   "USDCe": "2184685820"
+  },
+  "attacker_sells_SINGLE": "19384173789827484770254248",
+  "attacker_bridged_out": 348955938,
+  "final_native_after_arb": 348684070,
+  "profit_after_arb": -151315930,
+  "profit_after_arb_usd": -151.31593,
+  "mark_to_market_at_pretrade_spot_usd": -83.75,
+  "break_even_external_price_usd": 3.188437517962944e-05,
+  "break_even_required_SINGLE_gain_pct": 48.378
+ },
+ "net_accounting_490_budget": {
+  "eth_in_for_490_USDC": 0.3315983356064661,
+  "eth_in_usd": 490.6424772392429,
+  "eth_out_from_497835211_USDC": 0.3365449680264966,
+  "eth_out_usd": 497.9616574761306,
+  "gross_exploit_profit_usd": 7.835211,
+  "swap_roundtrip_and_bridge_embedded_usd": 0.516,
+  "extra_cro_acquisition_roundtrip_usd": 0.0543,
+  "cctp_and_l1_gas_usd": 0.04,
+  "net_before_carry_usd": 7.2249,
+  "opportunity_cost_5pct_24.46d_usd": 1.6419,
+  "net_after_5pct_carry_usd": 5.583,
+  "opportunity_cost_8pct_24.46d_usd": 2.627,
+  "net_after_8pct_carry_usd": 4.5979,
+  "all_in_capital_usd": 492.17,
+  "max_profit_model": {
+   "optimal_spend_usdc": 1000,
+   "gross_direct_usd": 9.528449,
+   "net_modeled_usd": 8.16,
+   "note": "capital-gated; not under $500; before carry; NO-GO due arb/market risk"
+  }
+ },
+ "first_claim_race_math": {
+  "attacker_stake_X_SINGLE": 18586586.069312,
+  "existing_totalStaked_T_SINGLE": 25817185.38968,
+  "attacker_share_pct": 41.858,
+  "remaining_emissions_SINGLE": 1156680.044604,
+  "attacker_pending_SINGLE": 484164.576505,
+  "existing_pending_SINGLE": 672515.468099,
+  "pool_after_attacker_deposit_SINGLE": 44403771.458992,
+  "if_existing_withdraw_first": {
+   "existing_take_SINGLE": 26489700.857778,
+   "pool_left_SINGLE": 17914070.601214,
+   "attacker_full_claim_SINGLE": 19070750.645818,
+   "shortfall_SINGLE": 1156680.044604,
+   "shortfall_usd_at_spot": 24.86,
+   "attacker_withdraw_full": "reverts (pool_left < attacker_full_claim; ERC20 transfer exceeds balance); partial withdrawal recovers at most pool_left"
+  },
+  "note": "At bonusEndBlock existing stakers can withdraw; first-claimer advantage matters. Fork EX54Live test_RaceTwoStakers showed two fresh stakers both withdrew full while existing stakers absorbed shortfall; if existing stakers withdraw before attacker, attacker cannot get full claim."
+ },
+ "sign_convention": "positive = profit; arb and mark-to-market negatives show risk-adjusted loss if pool price normalises."
+}

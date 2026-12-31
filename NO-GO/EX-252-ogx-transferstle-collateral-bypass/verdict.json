@@ -1,0 +1,124 @@
+{
+  "ex_id": "EX-252",
+  "protocol": "OGX (Organix)",
+  "chain": "EOS mainnet",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 538558395,
+  "state_checked_at": "2026-12-30T02:00:09Z",
+  "min_capital_usd": 10.91,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 EOS Antelope has no atomic flashloan venue (no Aave/Balancer/Morpho/Euler or verified EOS flash lender for OGX/OUSD/EOS); best non-atomic funding is DEX purchase of 100,000 OGX for 206.5672 EOS (~$10.91) across Defiswap 636 + Defibox 878, but admin stale-rate gate blocks issuance and conditional economics are negative",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "No verified trustless ETH->EOS native bridge for this campaign; primary route ETH->USDT on Ethereum (Uniswap/Curve, ~$1-3 fee) then CEX (Binance/OKX/Bybit) USDT->EOS withdrawal (fee usually <$1, time 10-60 min, minimum ~$10-20), fallback cross-chain aggregator or CEX fiat purchase; live CEX/bridge quote UNVERIFIED. Fixed cost dominates; expected live value $0.",
+  "bridge_route_chain_to_eth": "Sell OUSD on Defiswap market 663 (OGX/OUSD) or 637 (USDT/OUSD), sell OGX->EOS on Defiswap 636 / Defibox 878, sell EOS on CEX for USDT, withdraw USDT to Ethereum, swap USDT->ETH (or direct EOS/USDT CEX pair). Fee ~$1-5 fixed + 0.3% AMM + CEX spread; time 10-60 min; live quote UNVERIFIED; fixed cost exceeds any realistic gross.",
+  "private_mempool": "EOS Antelope has no private mempool/Flashbots-style bundle/MEV relay. Mitigation: own node or trusted API, atomic/back-to-back actions, minimal exposure, no public signed-tx relay; transferstle auth(from) prevents copycats stealing your OGX. No transaction is broadcastable on live state because core.ogx oracle rates are stale (issuance reverts).",
+  "siblings": [
+    "core.ogx EOS code hash 8056c9df... unchanged at pin 538558395; bug live but issuance blocked by stale admin-only oracle rates",
+    "EOS sibling contracts log.ogx/pools.ogx/organixtoken/switch.ogx code hashes unchanged; pools.ogx 5,823,070.81 OGX and switch.ogx 456,377.81 OGX are auth-gated, no transferstle equivalent found",
+    "BSC OGX ERC20 0xe74D730C3DDeadA91Eadd74E0EF49dC6F9b56603 (owner 0x0d86508cb516f48396039757f9f4a6265684e35b, totalSupply 168,255,702.114086) and PancakeSwap pair 0x28E11051fCfA33722B7f6514cAbBf1494f6E08B7 (12.0553 WBNB / 12,207,598.6175 OGX at BSC block 142,285,509) verified live; separate token family, no issuance/lock logic, no bridge to core.ogx",
+    "EOS DEX exits verified live: Defiswap markets 636/637/663, Defibox pairs 878/885/887; OUSD depegged (~$0.000328 USDT) and per-hop EOS account RAM cost 1.018 EOS exceeds hop exit value 0.4404 EOS",
+    "Overlap check: only EX-252 targets OGX across all 416 pocs/INDEX.csv rows and existing EX-01..EX-223 reports; no duplicate path"
+  ],
+  "blockers": [
+    "Admin-only stale oracle gate: live core.ogx.currrundrate at head 538558395 has latest timestamp 1722129992 (2024-07-28), OGX 1705494099 (2024-01-17), OUSD 1606288382 (2020-11-25), age 76,467,647 s vs rate_stale_period 604800 s; local exact-WASM with those timestamps reverts issurmsynths 'A synth or OGX rate is stale'; setrate/uptratelist require core.ogx@active threshold-1 key EOS5Fv... + eosio.code accounts and no permissionless trigger exists.",
+    "Dossier net_usd 42.03 is wrong: it equals the entire USDT reserve of Defiswap 637 (42.0324 USDT / 128,155 OUSD); 1,000 OUSD yields only 0.3245 USDT or ~24.9 EOS (~$1.32) via OGX/EOS; OUSD spot ~$0.000328 USDT.",
+    "Conditional loop is net negative: each collateral-reuse hop needs a fresh EOS account costing 1.018 EOS (~$0.0537) RAM (live RAM 0.00033979 EOS/byte x 2,996 B) while 16.7814 OUSD exits for 0.4404 EOS (~$0.0232; 0.3% AMM fee assumption) -> -$0.0305/hop before CPU/NET; 100k OGX buy/sell round-trip loses 1.205 EOS ($0.0636) vs a single issuance exit ~$0.0258.",
+    "Protocol OGX (~62.8M in synth/reward/pools/admin/switch accounts) cannot be moved: transferstle requires auth(from) and no unprivileged path exists.",
+    "No atomic flashloan lender on EOS for OGX/OUSD/EOS and no permissionless oracle refresh; live expected net now $0.00."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: transferstle lock bypass fixed/changed, core.ogx upgraded or paused, code hash mismatch",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live code hashes verified at pin; local exact-WASM reproduces; script/preflight abort on hash change"
+    },
+    {
+      "risk": "Oracle/admin gate: stale rates persist or only admin can refresh; no scheduled refresh",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified live stale timestamps and authority map; local stale control; do not attempt; monitor currrundrate"
+    },
+    {
+      "risk": "Market: OUSD depeg and DEX exit liquidity far below face value; AMM price impact",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live reserves/curve arithmetic; do not count face value; conditional exit is ~$0.001385/OUSD"
+    },
+    {
+      "risk": "Execution/resources: EOS RAM ~1.018 EOS per fresh account, CPU/NET staking, account creation, transaction failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live RAM market read; per-hop value < RAM cost; no tx signed/broadcast; local nodeos only"
+    },
+    {
+      "risk": "MEV/front-running: no EOS private mempool, copycat could race if rates fresh",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Own node/trusted API; auth(from) prevents collateral theft; no live tx exists due stale rates"
+    },
+    {
+      "risk": "Bridge/repatriation: no verified trustless ETH<->EOS bridge; CEX KYC/fee/time/counterparty",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "CEX route documented with fallback aggregator; fixed cost > potential profit; no bridge/CEX transaction executed; quote UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction, sanctions, KYC/allowlist, token classification of OGX/OUSD",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only research only; no broadcast; consult counsel if state ever changes"
+    },
+    {
+      "risk": "Counterparty/admin: core.ogx key and eosio.code authorities control rates/code; protocol accounts inaccessible",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Authority map verified; transferstle auth(from); treat protocol-held OGX as unreachable"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/local_poc.sh",
+    "broadcast/local_stale_control.sh",
+    "broadcast/ogx_attack.sh",
+    "broadcast/run.sh",
+    "broadcast/unsigned_actions.json",
+    "broadcast/wasm/core.ogx.abi",
+    "broadcast/wasm/core.ogx.wasm",
+    "broadcast/wasm/log.ogx.abi",
+    "broadcast/wasm/log.ogx.wasm",
+    "broadcast/wasm/organixtoken.abi",
+    "broadcast/wasm/organixtoken.wasm",
+    "broadcast/wasm/pools.ogx.abi",
+    "broadcast/wasm/pools.ogx.wasm",
+    "broadcast/wasm/switch.ogx.abi",
+    "broadcast/wasm/switch.ogx.wasm",
+    "evidence/broadcast_dry_run.log",
+    "evidence/bsc_family_fresh.json",
+    "evidence/core_ogx_abi_fresh.json",
+    "evidence/core_ogx_live_state_fresh.json",
+    "evidence/defiswap_sample_swap_tx.json",
+    "evidence/eos_authorities_fresh.json",
+    "evidence/eos_code_hashes_fresh.json",
+    "evidence/eos_dex_liquidity_fresh.json",
+    "evidence/eos_exit_economics.json",
+    "evidence/eos_ogx_roundtrip.json",
+    "evidence/eos_prices_fresh.json",
+    "evidence/eos_ram_fresh.json",
+    "evidence/fresh_chain_info.json",
+    "evidence/local_exact_wasm_poc_fresh.log",
+    "evidence/local_exact_wasm_stale_rate_control.log",
+    "verdict.json"
+  ]
+}

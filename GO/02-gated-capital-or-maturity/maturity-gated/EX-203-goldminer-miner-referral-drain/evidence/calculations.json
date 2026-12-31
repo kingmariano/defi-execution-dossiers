@@ -1,0 +1,153 @@
+{
+ "pin_block": 84578222,
+ "pin_timestamp_utc": "2026-12-24T20:01:33Z",
+ "prices": {
+  "ETH_usd": 1529.16649015,
+  "S_usd": 0.0249981045735324,
+  "USDC_usd": 1.0,
+  "source": "CoinGecko simple/price coins.llama.fi at 2026-12-24T20:01Z; Sonic Shadow wS/USDC pool price ~0.02500"
+ },
+ "pool_state_pin": {
+  "usdc_miner_A_raw": 8398868,
+  "usdc_miner_A_usd": 8.398868,
+  "usdc_miner_B_raw": 550768,
+  "usdc_miner_B_usd": 0.550768,
+  "native_miner_S_wei": "3825486287321771063",
+  "native_miner_S": 3.825486287321771,
+  "native_miner_usd": 0.09562990625508384,
+  "total_pool_usd": 9.045265906255084,
+  "theoretical_93pct_cap_usd": 8.41209729281723,
+  "unchanged_since_block": 83000000,
+  "deployer_nonce": 218
+ },
+ "recommended_strategy": {
+  "description": "T0 approve+buy on 3 pools with 2 addresses A (depositor) + B (referral); 14 daily cycles: A calls hatchGold(B) on all 3 pools, B sells referral gold; then A sells accrued gold daily for 8 days (116 tx).",
+  "deposits": {
+   "usdc_miner_A_raw": 134381,
+   "usdc_miner_B_raw": 8536,
+   "native_miner_wei": "61207780597148337",
+   "total_usd": 0.14444707850008132
+  },
+  "fork_measured_profit": {
+   "usdc_raw": 8233213,
+   "usdc_usd": 8.233213,
+   "native_wei": "3519248954670446478",
+   "native_S": 3.5192489546704464,
+   "native_usd": 0.0879745533891464,
+   "gross_trading_usd": 8.321187553389146,
+   "remaining_in_pools": {
+    "usdcA_raw": 71262,
+    "usdcB_raw": 4726,
+    "native_wei": "32456044494759013"
+   }
+  },
+  "costs": {
+   "sonic_gas": {
+    "measured_internal_gas": 10302621,
+    "tx_count": 116,
+    "intrinsic_gas": 2436000,
+    "extra_dal_swap_cctp_gas_budget": 400000,
+    "total_gas": 13138621,
+    "gas_price_wei": 50000000000,
+    "cost_S": 0.65693105,
+    "cost_usd": 0.01642203108550044
+   },
+   "relay_eth_to_s": {
+    "input_eth": 0.0005,
+    "input_usd": 0.7645832450750001,
+    "quote_out_S": 29.71013492921489,
+    "out_value_usd": 0.7426970598542715,
+    "cost_usd": 0.021886185220728605
+   },
+   "dex_s_to_usdc": {
+    "sold_S": 6.0,
+    "out_usdc_est": 0.14967075000000002,
+    "pool_fee_bps": 21.95,
+    "cost_usd": 0.00031787744119438077
+   },
+   "cctp_usdc_out": "standard transfer protocol fee 0; Ethereum receiveMessage gas budget included in eth_claim_gas_usd; Sonic burn gas included in sonic_gas",
+   "ethereum_claim_gas": {
+    "gas_budget": 350000,
+    "eth_gas_price_wei": 104666775,
+    "cost_eth": 3.663337125e-05,
+    "cost_usd": 0.05601852373672442
+   },
+   "relay_s_to_eth": {
+    "final_S_after_swap_gas_and_profit": 26.572452833885336,
+    "model": "live 22 S quote ratio 0.000330019581526512 ETH / 22 S applied linearly (conservative; protocol fixed fee makes small amounts slightly worse)",
+    "est_out_eth": 0.00039861044383508254,
+    "input_value_usd": 0.664260954716723,
+    "est_out_usd": 0.6095417333364269,
+    "cost_usd": 0.05471922138029606
+   }
+  },
+  "total_costs_usd": 0.1493638388644439,
+  "net_trading_profit_usd": 8.321187553389146,
+  "expected_profit_now_usd": 8.171823714524702,
+  "min_capital_usd": 0.3670877931539336,
+  "min_capital_detail": {
+   "relay_input_eth": 0.0002,
+   "relay_input_usd": 0.30583329803000003,
+   "ethereum_relay_src_gas_usd": 0.005235971387209151,
+   "ethereum_cctp_claim_gas_reserve_usd": 0.05601852373672442
+  }
+ },
+ "max_optimized": {
+  "strategy": "20 compounding hatch days + 10 post-sell days (simulator gm_sim model; marginal gain diminishing)",
+  "pre_gas_trading_profit_usd": 8.3862,
+  "extra_gas_usd": 0.006352018372134583,
+  "costs_usd": 0.1557158572365785,
+  "max_profit_usd": 8.230484142763421,
+  "asymptotic_93pct_pool_cap_net_before_costs_usd": 8.41209729281723
+ },
+ "flashloan_hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "required_assets": "USDC (142,917 raw max recommended deposit) + native S (0.061208 S deposit)",
+   "verdict": "not usable atomically (multi-day accrual); capital dust under $500; lender liquidity verified",
+   "providers": {
+    "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8": {
+     "asset": "USDC",
+     "live_USDC_balance_raw": 47327426525,
+     "live_USDC": 47327.426525,
+     "flash_fee_bps": 3,
+     "fork_test_borrow_raw": 143000,
+     "fork_test_fee_raw": 43,
+     "fee_usd": 4.3e-05,
+     "repayment": "143,043 raw USDC same tx callback; PASS"
+    },
+    "Shadow wS/USDC UniswapV3-fork pool 0x324963c267C354c7660Ce8CA3F5f167E05649970": {
+     "asset": "USDC",
+     "live_USDC_balance_raw": 27362830235,
+     "live_USDC": 27362.830235,
+     "fee_ppm": 2195,
+     "fee_pct": 0.2195,
+     "fork_test_borrow_raw": 143000,
+     "fork_test_fee_raw": 314,
+     "fee_usd": 0.000314,
+     "repayment": "143,314 raw USDC same tx callback; PASS"
+    },
+    "Aave V3 Sonic Pool 0x5362dBb1e601abF3a4c14c22ffEdA64042E5eAA3 / aUSDC 0x578Ee1ca3a8E1b54554Da1Bf7C583506C4CD11c6": {
+     "live_aToken_USDC_balance_raw": 0,
+     "live_pool_USDC_balance_raw": 350000,
+     "premium_bps": 5,
+     "fork_test": "flashLoanSimple(0.1 USDC) REVERTS due zero aToken liquidity; insufficient"
+    },
+    "Morpho Blue canonical 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": {
+     "live_code_size_bytes": 0,
+     "note": "not deployed at canonical address on Sonic"
+    }
+   },
+   "atomic_immediate_roundtrip_fork_test": "buyGold 10% then B sell referral and A sell at t=0 loses 734,729 raw USDC (-$0.734729); flash fee adds loss"
+  },
+  "2_acquisition_only_flashloan": "not needed; deposits $0.142917 USDC + $0.00153 S; flash fee >0 only reduces profit; multi-day wait cannot be atomic",
+  "3_lp_receipt_pt_flashloan": "not applicable; GoldMiner positions are internal mappings (hatcheryMiners/claimedGold/lastHatch), no ERC20 LP/receipt/PT token exists",
+  "4_flashloan_plus_collateralized_loop": "not applicable; no lending market lists GoldMiner miner positions as collateral; no loop",
+  "5_cross_chain_non_atomic": "only viable funding is own capital; best route Relay ETH->S ($0.0005 ETH quote 29.7101 S) then Shadow S->USDC; native S deposit dust",
+  "final_determination": "unnecessary (capital dust $0.37 all-in) and atomic impossible (15-day accrual); lenders do exist (Balancer/Shadow) but cannot span days"
+ },
+ "loopability": {
+  "loopable": false,
+  "loops": 0,
+  "detail": "3 pools processed in parallel once; compounding daily 14 cycles, then 8 sell days; pool caps total; no repeat after drainage"
+ }
+}

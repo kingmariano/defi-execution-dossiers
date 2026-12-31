@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-84",
+  "protocol": "Riddle (launchpad)",
+  "chain": "XRPL EVM (chainId 1440000)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 9207743,
+  "state_checked_at": "2026-12-24T19:51:18Z",
+  "min_capital_usd": 0.56,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 zero ERC-20 principal required; only 0.007223 XRP (USD 0.0058) gas for atomic helper; no XRP/token flashloan lender on XRPL EVM and flashloan cannot cover upfront native gas or create an exit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.56,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> wrap WETH -> Axelar ITS/Squid Router to XRPL EVM WETH 0x50498dC52bCd3dAeB54B7225A7d2FA8D536F313E -> swap small part to native XRP on XRPL EVM DEX (Moai/Surge/XRiSE33) for gas; time minutes (XRPL EVM block ~5.7s); fee/live quote UNVERIFIED (Squid API 401 requires integrator id), modeled ~USD 0.50 relayer + USD 0.052 Ethereum gas + USD 0.0058 XRPL EVM gas = min USD 0.56; fallback Binance ETH->XRP (XRPUSDT verified) on XRP Ledger then Squid/Axelar XRPL->XRPL EVM (<1 XRP, ~3 min) or Wormhole Portal to XRPL EVM then DEX swap to XRP; no documented Axelar ITS minimum",
+  "bridge_route_chain_to_eth": "ZERO realizable exit: all 69 Riddle curve pairs hold 0 token and 0 XRP (68 stale getReserves), Dexscreener returns 0 pairs for all 68 tokens, full holder scan finds no AMM/pair contract holding any of the 68 tokens and no orderbook/buyer; 13.6B stolen tokens sell for USD 0. Residual ~0.007 XRP is dust. Fallback hold XRP on XRPL EVM or bridge back via Squid/Axelar XRPL EVM->XRPL/ETH; net repatriation USD 0.",
+  "private_mempool": "No private mempool/relay verified on XRPL EVM (no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan endpoint for chain 1440000). Public RPC gossip exposes tx; mitigate with atomic RiddleDrainer single tx (deploy + drainAll), direct/own low-latency node, preflight and FORK_BLOCK=9207743 simulation; copycat can replay approval+transferFrom with higher fee and steal inventory first; worst-case loss ~USD 0.56 gas/funding.",
+  "siblings": [
+    "Riddle launchpad proxy v3 0x3A217FDE60234894b2A1Bfb689CCc0Db775C78BF holds 68 tokens x 200,000,000e18 = 13.6B tokens; codehash/impl verified live; exploit fork-confirmed; realizable USD 0 due zero exit",
+    "69 Riddle curve pairs created by factory 0x4e127808535795C58045e546c4b1554ae4aeF3cD: all token balance 0 and native XRP 0; 68 have stale nonzero getReserves(); pair code 2370B contains selector 0x5c52a5f2; extractable USD 0",
+    "Older Riddle proxies v1 0x0104f009bd70850cb1c7c6187f24cbd7bf70a111 and v2 0xd0b1dfff15a72c85ea205160bd78624e2c6a8028 point to 19,408B implementations containing selector 0x5c52a5f2, but both hold 0 of all 68 tokens; factory and router hold 0",
+    "Dexscreener scan of all 68 launched tokens returns 0 pairs; on-chain holder scan (165 unique holders) finds only 5 contract holders and no AMM/pair/router holds any token; historical exploiter EOA 0x6C7C... holds ~79% of tokens but no allowance or buyer",
+    "Duplicate check: pocs/INDEX.csv (223 dossiers) and prior EX-01..EX-83 reports contain only EX-84 for Riddle; no other XRPL EVM launchpad sibling with value found; upstream Immutal0/EVM-Pumpfun template match but no live value-bearing deployment"
+  ],
+  "blockers": [
+    "ZERO observable exit liquidity: all 69 Riddle curve pairs have token balance 0 and native XRP 0 at pin 9207743; Dexscreener returns 0 pairs for all 68 tokens; holder scan finds no AMM/pair contract holding any token; no buyer/bid/orderbook => realizable value USD 0",
+    "Dossier's DefiLlama TVL (~USD 6,231-6,348) is computed from stale getReserves() (68/69 pairs stale) while real token/XRP balances are 0; not cash",
+    "All-in modeled minimum capital USD 0.56 (Ethereum gas USD 0.052 + modeled Axelar/Squid fee USD 0.50 + XRPL EVM gas USD 0.0058; live Squid quote UNVERIFIED 401) yields expected net -USD 0.56 vs USD 0 realizable value; max profit USD 0.00",
+    "No flashloan benefit: zero ERC-20 principal needed; only 0.004966-0.007223 XRP gas; no lender on XRPL EVM; flashloan cannot fund upfront native gas validation or fix $0 exit",
+    "What would flip: verified liquid DEX pool or buyer/bid for any of the 68 tokens with >USD 5 net after gas/bridge/repatriation and depth sufficient for size"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy owner upgrades/pauses/fixes implementation before execution",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight verifies EIP-1967 impl slot 0xEE83..., codehash 0xff624533..., and launchpad probe balance; execute atomically and promptly; abort on mismatch; proxy owner is EOA 0x6f05..."
+    },
+    {
+      "risk": "Market/liquidity: zero exit for all 68 tokens; stale getReserves/DefiLlama TVL misleads valuation",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified all 69 pairs zero, Dexscreener 0 pairs, no AMM holder contracts; count realizable value USD 0 and do not count stale USD 6,231 TVL; decisive NO-GO"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure, chain halt, EIP-1559 max fee spike",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork dry-run at 9207743, RPC preflight, atomic helper, gas cost dust 0.007223 XRP max; minimal funded balance; worst-case loss ~USD 0.56"
+    },
+    {
+      "risk": "MEV/front-running: public XRPL EVM mempool copycat steals launchpad balances first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Single atomic helper tx minimizes window; direct/own low-latency RPC; no private relay exists on XRPL EVM; accept copycat risk with worst-case loss only gas/funding ~USD 0.56"
+    },
+    {
+      "risk": "Bridge/funding: Axelar/Squid delay, relayer/gateway failure, thin XRP DEX liquidity",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fallback Binance ETH->XRP on XRP Ledger + Squid/Axelar XRPL->XRPL EVM, or Wormhole Portal then DEX swap to XRP; keep funding small; quote UNVERIFIED (401 integrator id)"
+    },
+    {
+      "risk": "Regulatory/legal: exploit of launchpad, token/securities classification, sanctions/venue terms",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody, lawful jurisdiction, no CEX reliance required, not legal advice; no profit exists anyway"
+    },
+    {
+      "risk": "Counterparty/admin: proxy owner upgradeability and launch token issuer admin functions (pause/freeze/mint)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight codehash/slot; atomic execution; token fork test proves transfer works for all 68 at pin; do not rely on owner or issuer cooperation"
+    },
+    {
+      "risk": "Token behavior: arbitrary ERC-20 semantics (fee-on-transfer, blacklist, non-standard return)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test executed approval+transferFrom across all 68 tokens at pin; helper checks return values and balance transfers; only gas at risk if a token changes"
+    },
+    {
+      "risk": "Valuation/oracle: stale reserve/DefiLlama mark overstates inventory by ~USD 6,231 vs USD 0",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use live pair balances, Dexscreener scan and holder contract scan rather than adapter TVL; report realizable USD 0"
+    },
+    {
+      "risk": "Worst-case loss: executing loses modeled USD 0.56 funding/gas and receives USD 0; no principal beyond funding",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not broadcast (NO-GO); if testing use minimal funds, no leverage/flashloan, atomic helper; residual loss capped at ~USD 0.56"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/src/RiddleDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/HelperTest.t.sol",
+    "evidence/RiddleFresh.t.sol",
+    "evidence/all_69_pairs_scan.json",
+    "evidence/all_tokens_holders_fresh.json",
+    "evidence/bridge_route_notes.json",
+    "evidence/broadcast_abort_no_key.log",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/dexscreener_all68.json",
+    "evidence/fork_fresh_pin.log",
+    "evidence/fork_helper_drainall.log",
+    "evidence/holder_contract_scan.json",
+    "evidence/live_code_hashes.txt",
+    "evidence/live_state_pin.json",
+    "evidence/pair_and_proxy_scan.json",
+    "evidence/token_metadata_fresh.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "_warning": "UNSIGNED TEMPLATE ONLY. Sample from=0x000000000000000000000000000000000000BEEF; replace recipient words with your own sender before signing. Canonical guarded flow is run.sh (dry-run default; STAGE=burn then wait 2,592,000s then STAGE=claim). No key material in this file. NO-GO: do not broadcast.",
+ "chainId": 43114,
+ "network": "Avalanche C-Chain",
+ "addresses": {
+  "ROUTER": "0x60aE616a2155Ee3d9A68541Ba4544862310933d4",
+  "WAVAX": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7",
+  "MIM": "0x130966628846BFd36ff31a822705796e8cb8C18D",
+  "FUSD": "0xc6636e205460bE6073b65094422910161d767ef2",
+  "sFUSD": "0x85a0A3A7A475A76c7116B30e85Af01E58a20f41D",
+  "USDCe": "0xA7D7079b0FEaD91F3e65f86E8915Cb59c1a4C664",
+  "owner": "0x57E04786E231Af3343562C062E0d058F25daCE9E"
+ },
+ "expected": {
+  "avax_in_wei": "1040093555581",
+  "min_burn_fusd_raw": "101295295295295296",
+  "claim_raw_usdce": "101194",
+  "gross_usd": 0.10117,
+  "net_on_avalanche_usd": 0.03074,
+  "gas_total": 615831,
+  "claim_delay_seconds": 2592000,
+  "earliest_claim_if_burn_at_pin": "2027-01-30T00:20:30Z",
+  "all_in_eth_treasury_usd": "negative (~-$0.20 fixed funding > $0.10117 gross)",
+  "verdict": "NO-GO"
+ },
+ "txs": [
+  {
+   "step": "1_swap_exact_AVAX_for_FUSD",
+   "chainId": 43114,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x60aE616a2155Ee3d9A68541Ba4544862310933d4",
+   "value": "0xf22a682b7d",
+   "data": "0xa2a1623d0000000000000000000000000000000000000000000000000167df88cd7e8f400000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000f48657000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000b31f66aa3c1e785363f0875a1b74e27b85fd66c7000000000000000000000000130966628846bfd36ff31a822705796e8cb8c18d000000000000000000000000c6636e205460be6073b65094422910161d767ef2",
+   "note": "Router.swapExactAVAXForTokens{value: 1040093555581 wei}(101295295295295296 min FUSD out, [WAVAX,MIM,FUSD], SENDER, deadline 2100). Replace 0x...BEEF recipient word and re-encode deadline; canonical run.sh does this dynamically."
+  },
+  {
+   "step": "2_FUSD_approve_sFUSD_max",
+   "chainId": 43114,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0xc6636e205460bE6073b65094422910161d767ef2",
+   "value": "0x0",
+   "data": "0x095ea7b300000000000000000000000085a0a3a7a475a76c7116b30e85af01e58a20f41dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "FUSD.approve(sFUSD, max)"
+  },
+  {
+   "step": "3_sFUSD_mint",
+   "chainId": 43114,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x85a0A3A7A475A76c7116B30e85Af01E58a20f41D",
+   "value": "0x0",
+   "data": "0x40c10f19000000000000000000000000000000000000000000000000000000000000beef0000000000000000000000000000000000000000000000000167df88cd7e8f40",
+   "note": "sFUSD.mint(SENDER, 101295295295295296): burns FUSD via burnFrom and mints sFUSD 1:1; replace 0x...BEEF recipient word"
+  },
+  {
+   "step": "4_sFUSD_burnToRedeem",
+   "chainId": 43114,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x85a0A3A7A475A76c7116B30e85Af01E58a20f41D",
+   "value": "0x0",
+   "data": "0x4d24aa190000000000000000000000000000000000000000000000000167df88cd7e8f40000000000000000000000000a7d7079b0fead91f3e65f86e8915cb59c1a4c664",
+   "note": "sFUSD.burnToRedeem(101295295295295296, USDCe): records claims[msg.sender][USDCe]=101194 and claimTimestamps=block.timestamp+2592000; starts 30-day lock"
+  },
+  {
+   "step": "5_sFUSD_claim_after_2592000s",
+   "chainId": 43114,
+   "from": "0x000000000000000000000000000000000000BEEF",
+   "to": "0x85a0A3A7A475A76c7116B30e85Af01E58a20f41D",
+   "value": "0x0",
+   "data": "0x1e83409a000000000000000000000000a7d7079b0fead91f3e65f86e8915cb59c1a4c664",
+   "note": "sFUSD.claim(USDCe) only at block.timestamp >= burnTimestamp + 2,592,000 (earliest 2027-01-30T00:20:30Z if burn at pin); transfers 101,194 raw USDC.e to msg.sender"
+  }
+ ]
+}

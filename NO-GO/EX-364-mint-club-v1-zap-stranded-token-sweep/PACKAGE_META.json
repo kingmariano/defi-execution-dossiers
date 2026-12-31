@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-364",
+  "protocol": "Mint Club V1",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.031387,
+  "max_profit_usd": 0.031387,
+  "min_capital_usd": 0.03681,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live capped net < $5: swept 550 BUIDLER + 250 ECW yields exactly 817,278.688043784494467034 MINT; realized USDT after MINT->WBNB->USDT swap is $0.063680 ($0.063981 spot); after 0.00001 BNB acquisition ($0.004547) and 1,419,000 gas at 0.05 gwei ($0.032260), on-chain net is $0.031387.",
+    "One-shot fixed balances: after sweep ZapV2 and ZapV5 hold 0 and have no time-accruing/epoch/loop mechanism (loops=0); full 4,801-token scan confirms only those two balances.",
+    "ETH treasury funding/repatriation uneconomic: live bridge quotes show fixed round-trip cost ~$0.09+ > $0.0637 gross; net to ETH treasury $0 (funding minimum 0.01 ETH ~$15.72).",
+    "Flashloan cannot improve: required principal is 2,000 wei MINT ($1.57e-22); no lender adds sweep capacity; gas/working capital $0.0349 is already dust and under $500.",
+    "Dossier vulnerability is correct but net $0.04517 overstates live $0.031387 by omitting two-hop DEX fees and approvals/swap gas (dossier 855,703 gas vs live 1,419,000 incl base; live prices changed MINT from $7.928e-8 to $7.8285e-8). What would flip: stranded Zap token value >= ~$5.10 gross with funded BSC gas; re-derive fresh."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

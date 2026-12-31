@@ -1,0 +1,77 @@
+{
+ "pin": "55993125 hash 0x670dd180e7eb8e0d4176cc0a1f368349b8a76f892e5f1a9cfc9ad4e92c088bf8 ts 1798604030 (2026-12-30T04:13:50Z)",
+ "differences": [
+  {
+   "item": "rewardPerBlock",
+   "dossier": "0.028935185185185185",
+   "live": "0.014467592592592593",
+   "difference": "halved on-chain by CEO setRewardPerBlock after dossier pin; changes emission timing and per-block reward"
+  },
+  {
+   "item": "v1 GFT balance",
+   "dossier": "490,083.614347462589602094",
+   "live": "489,083.137598426215107622",
+   "difference": "-1,000.476749 GFT (claims/withdrawals since dossier pin)"
+  },
+  {
+   "item": "v1 rewardToDistribute",
+   "dossier": "483,232.051847462589581944",
+   "live": "483,560.611556759548394333",
+   "difference": "+328.56 GFT accrued"
+  },
+  {
+   "item": "v1 unallocated reward budget",
+   "dossier": "6,851.5625",
+   "live": "5,522.52604",
+   "difference": "-1,329.04 GFT remaining emission budget"
+  },
+  {
+   "item": "v1 labor",
+   "dossier": "151,590,284",
+   "live": "151,579,709",
+   "difference": "-10,575 (users deposited/withdrew)"
+  },
+  {
+   "item": "v1 GFA NFTs",
+   "dossier": "23,393",
+   "live": "23,386",
+   "difference": "-7 NFTs"
+  },
+  {
+   "item": "v2 state",
+   "dossier": "GFT 14,585.267286602082438135, labor 1,597,783, lastRewardBlock 34,508,107",
+   "live": "identical",
+   "difference": "none; stale 21.5M blocks remain but first update distributes 6,005.56 GFT to existing stakers at current labor before attacker deposit; cannot manipulate labor before first update, so v2 not extractable by this path"
+  },
+  {
+   "item": "block time",
+   "dossier": "5s assumed (227,841 blocks = 13.19d)",
+   "live": "2.5-2.6s (1000 blocks=2503s; 2.5s)",
+   "difference": "accrual blocks shorter in wall time; live rewardPerBlock halved balances this"
+  },
+  {
+   "item": "GFT price/exit",
+   "dossier": "$0.002228 CoinGecko mark; assumed $74.88 nested value",
+   "live": "Mimo v2 pair 0x53bdD... holds 1,085,928 GFT / 1,008,425 WIOTX; realized fork sale of 482,852 GFT = 318,600 WIOTX ($786.76)",
+   "difference": "real exit exists and is deeper than dossier checked; dossier omitted Mimo v2 pair (only looked at CoinGecko price without pool depth)"
+  },
+  {
+   "item": "selected exploitable path",
+   "dossier": "18 low-LP (49) GFA tokens + 227,841-block wait + nested recursive claim ~33.6k GFT",
+   "live": "23 tokens available on active AlianaSale (27 listings); 18 A + 5 manip; 8,476 two-token cycles reduce labor to 1; withdrawPending captures A*reward/labor per block draining rtd/balance in 238 blocks; fork test proves 482,852 GFT claimed",
+   "difference": "dossier missed stronger labor->1 single-claim drain path and did not check active sale listings; LP49 tokens not required"
+  },
+  {
+   "item": "nested double-claim",
+   "dossier": "claimed 33,607 GFT analytical, not executed end-to-end",
+   "live": "Source review: iterative PoC callback loop would refresh rewardDebt between nested calls; genuine multi-claim requires recursive callback and accrual/competition; not needed for the far stronger labor=1 path",
+   "difference": "dossier analytical formula incomplete; we found and fork-validated the direct drain mechanism"
+  },
+  {
+   "item": "version/source",
+   "dossier": "AlianaMinting.sol commit e9e11d2 exact metadata-stripped match",
+   "live": "GitHub GameFantasyDev/starcrazy-contracts commit e9e11d2 accessible; v1 code 12,116 bytes keccak 0x8324234f..., v2 12,777 bytes 0xe5d43b59... matches sizes; source shows safeGFTTransfer requires pending<=gaeBalance and pending<=rtd",
+   "difference": "confirmed; source now public via GameFantasyDev/starcrazy-contracts (not starcrazy/star-contracts URL)"
+  }
+ ]
+}

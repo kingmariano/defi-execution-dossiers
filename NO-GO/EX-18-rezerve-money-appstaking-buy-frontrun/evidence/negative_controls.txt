@@ -1,0 +1,16 @@
+EX-18 INDEPENDENT NEGATIVE CONTROLS (fork at Ethereum block 26682321; live_fork_test.log)
+1. Self-buy negative control: seller owning the restored-inflated token tries buyPosition on
+   own token -> REVERTS ("Cannot buy your own position"); no value can be extracted
+   without a distinct buyer address.
+2. Two-attacker-addresses negative control: seller A arms/inflates, attacker B buys at
+   1,300 RZR. Combined liquid change -1,013 RZR (includes 1,000 moved into stake) and
+   combined economic change = -13 RZR == the 1% resell fee to burner; no victimless profit.
+3. No-restore negative control: split 99% but do NOT call increaseAmount with additionalAmount=0;
+   buyer pays 13 RZR for 10 RZR amount (same 1.3x declared/amount ratio as entry); no
+   zero-stake declared-value theft. Confirms the exploit requires the restore step.
+4. No-victim live-state control: Etherscan V2 PositionSold logs = 26 all-time, latest
+   2025-11-26; zero logs in last 5,000 blocks; zero direct AppStaking txs in 26,670,000..26,682,321;
+   no pending buyPosition transactions are observable from read-only RPC (see UNVERIFIED).
+5. Positive control: fork test with a genuine buyer reproduces buyer paid 1,300 RZR,
+   bought amount 10 RZR, seller cash +287 RZR liquid and +1,277 RZR economic; confirms the
+   conditional front-run is real if and only if a third-party buyer tx exists.

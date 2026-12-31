@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-148",
+  "protocol": "Procyon (PCYAutoCompound)",
+  "chain": "Cronos (chain id 25)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.53662,
+  "max_profit_usd": 0.56394,
+  "min_capital_usd": 0.273761,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic NO-GO: live max net is $0.56394 (verified 500 WCRO fork gross $0.577147 minus 1.1M gas $0.013551; absolute ~$500-budget-cap gross $0.577487), and $0.53662 at dossier's 8 WCRO size — both far below the $5 GO floor.",
+    "Exit-liquidity cap: only 6.092482539785680010 WCRO + 0.725615 USDC (plus negligible 0.163 PCY/TUSD) across pairs; max gross bounded ~$0.58; 5% early-withdraw fee and slippage included in fork math.",
+    "Bridge/repatriation: live LiFi quotes show ~$0.28 fixed loss to fund 0.01 ETH->CRO and ~$0.047 (4.7%) on 1 USDC.e->ETH; net to Ethereum treasury ~$0.2-0.5 (<$5) and dust 8 WCRO funding is uneconomic.",
+    "Flashloan blocked/not needed: ProcyonPair WCRO/USDC has 39.087 WCRO (0.30% fee, repay 8.024 WCRO) but vault deposit/withdraw notContract requires EOA (fork flash-swap borrower reverts 'contract not allowed'); capital is $0.26 dust.",
+    "MEV/race risk: public Cronos mempool/no verified private relay; permissionless vault.harvest() (1% callFee ~$0.02) or competing depositor can destroy JIT before attacker deposit; sequential EOA txs required.",
+    "UNVERIFIED: no Aave V3/Balancer/Morpho lender on Cronos confirmed; no documented Cronos private relay; bridge quotes not executed; 1000-run dossier fuzz not re-run (fresh fork positive/controls pass)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

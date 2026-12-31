@@ -1,0 +1,12 @@
+{
+  "unsigned": true,
+  "cluster": "solana-mainnet-beta",
+  "program": "E9LYviVWVu5wk7FedgVU4bEphgXYnDf1Q5FXWx1ER7HX",
+  "dlmm_program": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+  "description": "Template only: guarded NO-GO package. Live accrued launch quote fees are 0 raw on all launches at fresh slot, so no transaction can be constructed or broadcast now. A future creator-owned launch with accrued fees would need pro_cpi inner claim_fee then pro_cpi inner swap (selectors allowed by Fill's 13/43 allowlist) signed by the launch creator.",
+  "instructions": [
+    {"program":"E9LYviVWVu5wk7FedgVU4bEphgXYnDf1Q5FXWx1ER7HX","name":"pro_cpi","inner_dlmm_selector":"claim_fee","accounts":[{"name":"caller","signer":true},{"name":"launch"},{"name":"dlmm_pro"}],"data_prefix_note":"ancillary claim_fee account list fixed by deployed IDL"},
+    {"program":"E9LYviVWVu5wk7FedgVU4bEphgXYnDf1Q5FXWx1ER7HX","name":"pro_cpi","inner_dlmm_selector":"swap","accounts":[{"name":"caller","signer":true},{"name":"launch"},{"name":"dlmm_pro"}],"data_prefix_note":"inner swap f8c69e91e17587c8; user_token_out owner must equal caller; input owned by launch PDA"}
+  ],
+  "live_preflight_requirement": "program ELF sha256 e677050909481b1d40982eddfa0ed993372988ba3d981f4cc8d216527fe7b0c5; attacker == launch.creator; launch quote raw amount > 0"
+}

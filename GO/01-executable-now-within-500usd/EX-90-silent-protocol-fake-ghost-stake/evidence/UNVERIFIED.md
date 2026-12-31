@@ -1,0 +1,6 @@
+# UNVERIFIED / limitations (EX-90)
+- No transaction was signed or broadcast; fork tests and script dry-run executed locally against pinned/forked Ethereum mainnet state only.
+- Future emission accrual assumes `RewardDistributor` stays unpaused and `ghostRewardState.rewardRate` remains 11,227,792,859,814,951 wei/s (owner/keeper can call distributeRewards or pause; inflation can be paused by Shhhhhhh owner). Rate is read live at pin and not guaranteed for 7 days or 10 years.
+- Exact future SHHH/WETH execution price cannot be observed; quotes use fork-verified constant-product Router.getAmountsOut and actual fork swaps at the pin. Max 10-year model assumes weekly/8-week accrual with no external SHHH selling, no emissions pause, no keeper change, and no competitive stakes beyond the existing live stake; this is a theoretical liquidity cap, not a forecast.
+- Gas estimate includes measured fork execution gas + 21k per-tx intrinsic + conservative approve/swap allowances at pin base fee (0.1146 gwei); live base fee/priority may differ.
+- Dossier pin was 26691646; no archive access to that block was required for the live verdict; fresh state at 26702718 is verified and older pending difference is explained by known time elapsed.

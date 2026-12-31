@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-113",
+  "protocol": "Beracana (vCANA-V1 adapter vault 0x9a6125b077f1bAf6F7F4936DEDC5C2765393b867)",
+  "chain": "Berachain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 30564265,
+  "state_checked_at": "2026-12-24T20:14:06Z",
+  "min_capital_usd": 0.05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary - working capital 0.13-0.135 WBERA (~$0.0091) dust; deep Uniswap V3 pool flash() locks pool (callback swap reverts LOK, fork-proven); shallow pool flash similarly locks shallow; Aave V3/Morpho Blue canonical code absent on Berachain; Balancer V2 Vault has 0 WBERA and 0 iBGT",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 34,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.079048,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Relay Ethereum to Berachain (depositEnabled true, depository 0x4cd00e387622c35bddb9b4c962c136462338bc31; native BERA supportsBridging false, WETH 0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590 and USDC 0x549943e04f40284185054145c6e4e9568c1d3241 bridgeable) then DEX swap WETH/USDC to BERA. Live Relay quote UNVERIFIED (rate limited/no API key); LayerHop fee index 2026-11-21 median $0.30/$100 (30.5 bps; lowest Relay 18 bps/$0.18), ~1s. Fallback CEX BERA withdrawal: OKX 0.00011-0.00013 BERA min 0.0012, Bybit 0.000001 min 0.00001, Binance 0.001 min 0.1, HTX 0.00084 min 0.25 (Dec-24 snapshot).",
+  "bridge_route_chain_to_eth": "WBERA/BERA -> swap to WETH or USDC on Berachain DEX -> Relay Berachain to Ethereum: fee index 2026-11-21 median $0.81/$100 (81.4 bps; lowest Relay 69 bps/$0.69) plus source gas; OR CEX deposit BERA, sell BERA/USDT, withdraw ETH on Ethereum fee 0.00015 ETH = $0.232 (Binance snapshot) or USDT ERC20 0.4 USDT. Max on-chain gross extraction 1.236188 WBERA = $0.0834; every fixed repatriation cost exceeds it; standalone net to ETH treasury = $0.",
+  "private_mempool": "No verified public private-mempool/builder relay for Berachain (no Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan endpoint verified). Use PRIVATE_RPC_URL pointing to own/trusted Berachain RPC/validator; run.sh --broadcast requires CONFIRM_BROADCAST=YES and PRIVATE_RPC_URL. Each runRounds(20) is one atomic tx under 36M block gas; copycat calling reinvest first causes ROUND_LOSS revert (gas loss only); beneficiary-only helper holds no balance between calls. Do not broadcast from public mempool.",
+  "siblings": [
+    "Target 0x9a6125b077f1bAf6F7F4936DEDC5C2765393b867 reinvest swaps iBGT->WBERA in shallow pool 0x03Ea726B2fcF01C9819A9ECAACc81f3Aa1cBd89B fee 20000 with amountOutMinimum=1 wei (verified at fresh pin); shallow WBERA 36.220129315021859373/iBGT 44.266087918244930759; reward 33.036536440455735260 iBGT; max cumulative net $0.07905",
+    "vCANA-V1 gen2 0x8045e2694b936D2342A2Ed926b76f47b31F541dA (totalFunds 0.805 iBGT) reinvest uses same fee-20000 shallow pool but nonzero amountOutMinimum 13546891312973031 WBERA (~7% slippage tolerance), TVL <=$0.056, not same hardcoded 1 wei bug",
+    "vCANA-V1 0x68de03e6A8114DC053C9484e0f70377502E45417 and 0x0dD3443C86bD674A00DC90d900319FC89016f5CC reinvest swap into deep fee-3000 pool with exact nonzero minOut; 0.893/0.081 iBGT totalFunds",
+    "vCANA-V5 0x2bb415F6431Ae3b10D250e304F01d5f3f808Fc0f and 0x9AD65438168D6469B848Bc9B7958C2aD8c44522B reinvest use router with nonzero amountOutMinimum; totalFunds 0.0077/0.0075",
+    "vCANA-V3 big 0x1B0FbC8a12B51b0fEc6b965a32BE449EA3243051 totalFunds 10,244 iBGT: reinvest only claims 2,459.36 wiBGT (0x4f3C10D2...70C1B) to vault then checks BUSD balance 0; no swap/shallow path in trace",
+    "vCANA-S5 0x43356c9d76FBAe290d5E80A13a32fc0128ddf4c9, S1 0x740FEDa9Fd4f712c4BB24Fc602c9158Da8105706, V2 gen2 0xe57fd6aB3eC266b15fF8eB1692678341d97bF887: reinvest only getReward/balanceOf no transfer/swap; other 30 nonzero-totalFunds candidates revert (BAL#402, Insufficient liquidity, whitelist, custom 0xaf8d8a95); banks 0x7686.../0x439c... revert Bera transfers not allowed and have no reinvest selector",
+    "Other chains/reports: addresses/beracana.json Berachain only; grep extractables/pocs/execution-campaign reports finds only EX-113 row 113 (no duplicate)"
+  ],
+  "blockers": [
+    "Economic ceiling: even 100% capture of all 33.036536440455735260 iBGT in this reinvest path at fair 1.02410885 WBERA/iBGT and BERA $0.0675 is $2.2837 < $5 (ignoring 8% owner fee, gas, pool losses)",
+    "Measured live max: single cycle net $0.00232 (0.0343965 WBERA after 1,103,028 gas); 34-round cumulative gross 1.236188492886946817 WBERA minus 0.065112198 BERA gas = net 1.1710762949 WBERA = $0.07905 at 2 gwei",
+    "No standalone ETH repatriation: Relay BERA->ETH fee index $0.69-$0.81 per $100 + gas and CEX ETH withdrawal 0.00015 ETH=$0.232 both exceed max gross $0.0834; realizable to ETH treasury $0",
+    "Value leak: each reinvest transfers 8% of vault retained iBGT to owner 0x041eC512... (28.58 of 30.26 retained iBGT over 34 rounds), so despite shallow pool TVL ~$5.4 only ~$0.08 is extractable by attacker",
+    "Flashloans: same-pool Uniswap V3 deep flash locks pool (LOK fork-proven) and no external WBERA/iBGT lender exists; capital is only ~$0.009 dust so flashloan unnecessary"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified vault/strategy behavior or bytecode changes",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks vault/strategy/shallow/deep code hashes, fees, token order, baseline balances/rewards; ROUND_LOSS/profit-floor reverts Residual: Source unverified; non-upgradeable bytecode observed across pins."
+    },
+    {
+      "risk": "Owner 8% fee drains retained iBGT / copycat calls reinvest first",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Claim reward inside same atomic tx; script aborts if strategy iBGT <890e18; helper stops at vault iBGT 0 Residual: If reward already harvested/profit floor fails, only gas lost."
+    },
+    {
+      "risk": "Market: deep/shallow price drift or shallow pool drained",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh fork optimization; require shallow WBERA>=35/iBGT>=40; min total profit 1 WBERA; ROUND_LOSS revert Residual: Abort/gas loss ~0.0005 BERA per failed call."
+    },
+    {
+      "risk": "Execution: RPC failure, gas spike, nonce/ordering",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Trusted RPC; 2 gwei snapshot; 20 rounds/call ~13.6M/10.0M gas <36M block limit; atomic revert on loss Residual: Gas loss <0.005 BERA per failed call."
+    },
+    {
+      "risk": "MEV/front-running/copycat racing permissionless reinvest",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "PRIVATE_RPC_URL own/trusted node; atomic single-tx cycle; beneficiary-only helper; tiny value Residual: Searcher can call reinvest first causing revert (gas loss)."
+    },
+    {
+      "risk": "Bridge/CEX: Relay or CEX route failure, delay, fixed fee exceeds profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Relay metadata + dated fee index + CEX fee snapshot saved; fallback CEX; keep BERA on-chain if bridge uneconomic Residual: Realizable ETH value $0; max funding fee at risk ~$0.10."
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/allowlist/KYC for CEX route",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "On-chain calls permissionless, no KYC/allowlist; use own compliant CEX account only if chosen Residual: Low for on-chain claim; CEX route KYC-bound."
+    },
+    {
+      "risk": "Counterparty/admin: owner can pause/upgrade/withdraw or router behavior changes",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Code hashes verified across pins; no pause/blacklist observed; deadline anomaly tested live eth_call/fork success Residual: Proxy/admin risk unverified source; abort on codehash change."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Execute.s.sol",
+    "broadcast/src/BeracanaBackrunExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/BeracanaBackrun.t.sol",
+    "evidence/BeracanaFlash.t.sol",
+    "evidence/BeracanaFresh.t.sol",
+    "evidence/BeracanaFresh2.t.sol",
+    "evidence/SiblingTrace.t.sol",
+    "evidence/beracana_flash_test.log",
+    "evidence/beracana_fork_backrun_grid_loop.log",
+    "evidence/beracana_fork_fine_grid_loop.log",
+    "evidence/beracana_fork_greedy_loop.log",
+    "evidence/beracana_fork_grid_and_loops.log",
+    "evidence/beracana_fork_reinvest_sequence.log",
+    "evidence/broadcast_dryrun_summary.log",
+    "evidence/broadcast_gate_abort.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/live_reads/bera_live_state.json",
+    "evidence/live_reads/bridge_routes_prices.json",
+    "evidence/live_reads/lender_probes.json",
+    "evidence/live_reads/sibling_scan.json",
+    "evidence/sibling_trace_1b0f_v3.log",
+    "evidence/sibling_trace_68de_v1.log",
+    "evidence/sibling_trace_8045_v1g2.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

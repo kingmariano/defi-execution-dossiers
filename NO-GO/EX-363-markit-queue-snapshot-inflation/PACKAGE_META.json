@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-363",
+  "protocol": "MarkIt",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 367.75,
+  "min_capital_usd": 219.6,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Privileged owner trigger required: LpVault.resolveAndCollect (onlyOwner) and MarketEngine.resolve (onlyOwner; owner=vault) must be called by vault owner EOA 0x3161B79244ca5E128EbfaAE7F4a0B56D35900884. At fresh pin 77063942 market 0x7eE7... is still state=2 Open, collect() reverts (not Withdrawable), processQueue is blocked at queueHead=8 by req8 pendingMarkets containing 0x7eE7...; attacker resolve/processQueue negative controls revert/block in fork test. No permissionless manufacturing path.",
+    "Owner inactive: nonce 2790 identical at dossier pin 76444485 and fresh pin 77063942; market unresolved since resolveTime 1,790,528,700 (2026-09-27); owner could also call emergencyRemoveMarket writing NAV down to ~2.56 USDC float, or never act; capital deposited would be locked 4 days then indefinitely with no cancelWithdrawal.",
+    "Conditional economics: X=2,500 USDC deposit +5 sequential requests owe 2,965.911600 USDC; if owner triggers, attacker receives all remaining float 2,874.881583 (profit 374.881583 gross, ~$367.75 net of Relay bridge+gas); full residual requires X>=1,963.71 USDC (k=49) / 2,220.84 (k=5) > $500 budget; min capital for >$5 net ~$220 USDC (k=49) within budget, but still owner-gated.",
+    "What would flip verdict: vault owner EOA calling resolveAndCollect(0x7eE7..., YES|NO) (or a verifiable scheduled/committed owner action), or a new verified permissionless path to advance the market/withdraw; then re-run fresh-pin fork and reassess capital_gated/executable."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

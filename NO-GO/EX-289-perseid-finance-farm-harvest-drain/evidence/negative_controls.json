@@ -1,0 +1,13 @@
+{
+  "ex_id": "EX-289",
+  "pin_block": 37384070,
+  "controls": [
+    {"test": "fresh account deposit(1,1e18)", "result": "revert 'Farm: not start yet'", "source": "live_state_fresh.json negative_deposit_fresh_reverts and forge_fresh_poc.log"},
+    {"test": "fresh account withdraw(1,1)", "result": "revert 'Farm: not start yet'", "source": "live_state_fresh.json negative_withdraw_fresh_reverts"},
+    {"test": "fresh account pendingRewardToken(1, 0x...bEEF)", "result": "0", "source": "live_state_fresh.json fresh_pending_pool1"},
+    {"test": "KEEPER calls harvest(1, STAKER) fresh fork", "result": "KEEPER PED before 0 / after 0; STAKER +92,300.103446639784131891 PED", "source": "forge_fresh_poc.log test_fresh_keeper_gets_zero_and_gas"},
+    {"test": "fresh caller harvest(1, fresh) fork dry-run", "result": "fresh caller PED after = 0", "source": "broadcast_dryrun.log"},
+    {"test": "farm drain loop with staker identity", "result": "5 calls drain all 18,480,744.311445967855686808 PED to staker; farm 0", "source": "forge_fresh_poc.log; broadcast_dryrun.log"},
+    {"test": "BSC farm deployment check", "result": "0xC692... code size 0 on BSC chain 56; chain on Scroll only", "source": "live_state_fresh.json bsc_crosscheck"}
+  ]
+}

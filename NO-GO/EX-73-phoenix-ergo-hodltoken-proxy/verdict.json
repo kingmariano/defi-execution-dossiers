@@ -1,0 +1,187 @@
+{
+ "ex_id": "EX-73",
+ "protocol": "Phoenix Ergo (Phoenix Finance hodlToken proxy)",
+ "chain": "Ergo",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 1943443,
+ "state_checked_at": "2026-12-22T01:38:46Z",
+ "min_capital_usd": 0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 zero attacker-owned capital required (victim proxy box funds buyer/miner/operator outputs); no Ergo flashloan market needed, and victim pending box gate is non-atomic/unmanufacturable",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Ergo: no canonical Ethereum<->Ergo bridge quote verified (UNVERIFIED); practical fallback is CEX ETH->ERG withdrawal on Ergo network (KYC/minimum UNVERIFIED) or a Rosen/cardano/bitcoin route (UNVERIFIED). Exploit itself needs 0 attacker capital: victim proxy box funds buyer/miner/operator outputs; no gas purchase needed to submit if own peer/node connected. Optional token acquisition via Ergo DEX (COMET live DefiLlama price $1.8754e-7, confidence 0.9; DEX depth UNVERIFIED).",
+ "bridge_route_chain_to_eth": "Ergo -> ETH: COMET has no verified Ethereum bridge or CEX listing (UNVERIFIED); would require COMET->ERG on Ergo DEX (depth/slippage UNVERIFIED; Spectrum/ErgoDEX APIs returned 404) then ERG->ETH bridge/CEX (UNVERIFIED). At live COMET $1.875407315e-7, a 10M COMET pending box is only ~$1.875 gross (10.9M hodlCOMET burn ~$1.778 gross); exit/bridge fixed costs dominate; not economically repatriable, net now $0 (no pending box).",
+ "private_mempool": "none \u2014 Ergo has no Flashbots/MEV-Blocker/builder RPC or private mempool; transactions gossip over public P2P node mempools. Mitigation: own Ergo node/peer, poll mempool/UTXO and submit immediately; competing operator bot/buyer refund/copycat can consume pending proxy box first; no private inclusion guarantee. No live pending box exists (0 unspent at Eusy...).",
+ "siblings": [
+  {
+   "target": "hodlCOMET10 bank/proxy (primary)",
+   "chain": "Ergo",
+   "address": "bank box 9214b56aec284b3356e7901c8d8608b89d3122639bc8eef08f9d4c63f3558820 / proxy Eusy...",
+   "tvl_liquidity_usd": 62.53,
+   "estimated_extractable_usd": 0,
+   "status": "live gate absent: proxy unspent=0 at height 1,943,443; bank 333,439,390 COMET = $62.53 reserve but not directly drainable; hypothetical per-victim 10M COMET mint box $1.8754, 10.9M hodlCOMET burn box $1.7784; NO-GO",
+   "evidence": "evidence/pinned_state.json; evidence/calculations.json"
+  },
+  {
+   "target": "hodlUSD3 bank/proxy",
+   "chain": "Ergo",
+   "address": "bank box 205075ab2764179ba60549e24db0d5adcb6227988cfd3d489c3702090f4bc3db / shared proxy Eusy...",
+   "tvl_liquidity_usd": 607.24,
+   "estimated_extractable_usd": 0,
+   "status": "proxy unspent=0; USD token 6dc05438... description 'Biggest shitcoin of all' has no DefiLlama quote (nominal/unverified); R4/emission 2e15 raw, reserve 60,724 raw 2dp; NO-GO",
+   "evidence": "evidence/pinned_state.json; evidence/siblings_live.json"
+  },
+  {
+   "target": "hodlERG3 bank/proxy",
+   "chain": "Ergo",
+   "address": "TZPn3o... / aU1Fom...",
+   "tvl_liquidity_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "5 bank boxes 49,876.93 ERG; proxy 1 dust 2,000,000 nanoERG no tokens; no proxy bug for native ERG (bank pays caller directly); last proxy tx dormant",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "hodlERG / hodlCOMET fee contracts",
+   "chain": "Ergo",
+   "address": "mCbJ... (176.353781479 ERG) / 92w49... (2,543,285 COMET + 0.095 ERG)",
+   "tvl_liquidity_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "dev-gated fixed distributions requiring atLeast(1) of 5 dev PK signatures; not unprivileged",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "old v1 hodlERG bank",
+   "chain": "Ergo",
+   "address": "7YEr... box 1 ERG",
+   "tvl_liquidity_usd": 1.0,
+   "estimated_extractable_usd": 0,
+   "status": "legacy drained/residual 1 ERG; no active proxy exploit path",
+   "evidence": "evidence/siblings_live.json"
+  },
+  {
+   "target": "duplicate hodlUSD3 tokens ad0d3d01.../96b3155a... and old hodlCOMET10 566e486b...",
+   "chain": "Ergo",
+   "address": "ordinary wallet box 81c4710c... / no bank",
+   "tvl_liquidity_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "no live bank with duplicate token; all supply in ordinary wallet box; no vulnerability",
+   "evidence": "evidence/siblings_live.json; token search"
+  },
+  {
+   "target": "Phoenix Bank hodlALPH / PhoenixFactory",
+   "chain": "Alephium",
+   "address": "2B22GruwbwKGNjSF363yMVApuoRjkU5WpwhNiUdkzFHH1 / 25wU9bDva1NPBu4SWvZix51F7xyABNZjfr5XKykcyfAS3",
+   "tvl_liquidity_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "bank balance 7,904.901616235535 ALPH snapshot (no block pin); factory active=false immutable codeHash 8fa6b2a3...; no hodlALPH proxy bug; NO-GO",
+   "evidence": "evidence/siblings_live.json"
+  }
+ ],
+ "blockers": [
+  "Live gate absent: shared hodlToken proxy address Eusy... has 0 unspent boxes at pinned height 1,943,443 (and preflight recheck height 1,943,452); balance 0; 392 historical txs, latest at height 1,721,890 (2026-02-14, ~308 days dormant).",
+  "Exploit is conditional on a victim pending mint/burn proxy box and a mempool/UTXO front-run race against the operator bot/buyer refund; attacker cannot manufacture the pending box permissionlessly; expected net now $0 and max now $0.",
+  "Even hypothetical dossier-size victim boxes are below $5 at live COMET $1.875407315e-7 (DefiLlama conf 0.9, 2026-12-22T01:38:40Z): 10,000,000 COMET mint box yields 9,999,999 COMET = $1.875407 gross (+0.001 ERG ~$0.000159); 10,900,000 hodlCOMET10 burn box yields 9,483,000 COMET = $1.778449 gross; $5 gross needs ~26.66M COMET deposited or ~30.64M hodlCOMET10 burned (unknown future victim size).",
+  "No direct bank reserve drain: bank mint/burn pricing and fee checks bind; independent negative controls (tampered reserve minus1, devfee +1, user amount -1, unsigned direct proxy spend) all rejected with Script reduced to false.",
+  "COMET exit/bridge liquidity UNVERIFIED: no verified COMET->ETH bridge or CEX listing; Ergo DEX pool depth/API unavailable (404); ETH<->Ergo route UNVERIFIED. USD3 base token has no market quote (nominal $607.24 reserve at $1).",
+  "HodlERG3/hodlALPH families and fee contracts are not unprivileged targets; fee balances are dev-gated (requires fixed distributions + atLeast(1) of 5 dev PK signatures); old v1 bank only 1 ERG residual.",
+  "Dossier USD3 supply figure 50,000,000,000,000,000 disagrees with live R4/emission 2,000,000,000,000,000 (circulating 35,269 matches); no material impact."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: proxy/bank deployed-tree mismatch or script reduction failure",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Exact byte equality live/historical vs fixture (bank 1225B, proxy 585B, fee 653B, miner 105B); signed mint/burn PoCs, 100-run fuzz, 4 independent negative controls rejected"
+  },
+  {
+   "risk": "Gate/victim: no pending proxy box exists; victim never acts or attacker cannot manufacture box",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "None; preflight aborts exit 2 on unspent=0; live status rechecked; package refuses broadcast with CONFIRM_BROADCAST gate"
+  },
+  {
+   "risk": "Market/token: COMET price collapsed to $1.875e-7; exit liquidity/bridge unverified; USD3 token has no value",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live DefiLlama price used; per-victim gross $1.78-$1.88 < $5; USD3 treated nominal; no capital at risk"
+  },
+  {
+   "risk": "MEV/front-run: operator bot, buyer refund, or copycat spends pending proxy box first (Ergo no private mempool)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Own Ergo node/peer, mempool/UTXO polling, immediate submit; no private inclusion guarantee; no attacker capital at risk"
+  },
+  {
+   "risk": "Execution: Ergo node/RPC/key handling, wrong network/box, broadcast mistakes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Mainnet height/bank box/register checks; env-only ATTACKER_MNEMONIC; dry-run/simulate/negative modes; no keys in files; CONFIRM_BROADCAST=YES_EX73 gate"
+  },
+  {
+   "risk": "Bridge/exit: ETH<->Ergo route UNVERIFIED; COMET cannot be economically repatriated to ETH treasury",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "No bridge/broadcast attempted; expected net now $0; report documents UNVERIFIED route blockers; do not fund/bridge for NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: CEX KYC/sanctions if converting COMET/ERG",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No CEX action in package; on-chain PoC only; user decides jurisdiction; dust nominal value"
+  },
+  {
+   "risk": "Counterparty/admin: fee-contract dev keys, bank flow state changes, operator bot behavior",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fee contracts dev-gated; bank unspent unchanged; preflight detects bank changes; no admin/priv role used"
+  },
+  {
+   "risk": "Worst-case loss including node/bridge fees",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Attacker principal $0 in signed PoC; own node/connectivity cost only (~$0); any optional bridge/token funding could lose fees/illiquid COMET value, so do not bridge for NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/ergo_poc/build.sbt",
+  "broadcast/ergo_poc/project/build.properties",
+  "broadcast/ergo_poc/src/main/java/mockUtils/FileMockedErgoClient.java",
+  "broadcast/ergo_poc/src/main/java/mockUtils/MockedErgoClient.java",
+  "broadcast/ergo_poc/src/main/resources/poc_data.json",
+  "broadcast/ergo_poc/src/main/resources/response_LastHeaders.json",
+  "broadcast/ergo_poc/src/main/resources/response_NodeInfo.json",
+  "broadcast/ergo_poc/src/main/scala/Ex73Exploit.scala",
+  "broadcast/preflight_live.py",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "evidence/broadcast_gate_without_confirm.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/fuzz_run.log",
+  "evidence/market_and_routes.json",
+  "evidence/negative_controls.log",
+  "evidence/pinned_state.json",
+  "evidence/poc_run.log",
+  "evidence/preflight_live_abort.log",
+  "evidence/raw_ergo_live.json",
+  "evidence/siblings_live.json",
+  "evidence/simulate_run.log",
+  "evidence/tree_equivalence.json",
+  "evidence/unsigned_burn_exploit.json",
+  "evidence/unsigned_mint_exploit.json",
+  "evidence/unverified_blockers.md",
+  "verdict.json"
+ ]
+}

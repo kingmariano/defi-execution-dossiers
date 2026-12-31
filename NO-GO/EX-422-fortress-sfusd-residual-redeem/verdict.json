@@ -1,0 +1,130 @@
+{
+  "ex_id": "EX-422",
+  "protocol": "Fortress",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104491104,
+  "state_checked_at": "2026-12-31T00:20:30Z",
+  "min_capital_usd": 0.07043,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unused/unnecessary: live Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD (2,400 B, FLASHLOAN_PREMIUM_TOTAL=5 bps, aWAVAX 0x6d80113e... holds 10,154,324.1778 WAVAX ~$58M; FUSD/USDC.e not listed) and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (24,512 B, fee 0 bps, WAVAX 1,548.5224, USDC.e 99,113 raw, FUSD 0, sFUSD 0); Morpho/Euler/UniswapV3 0 bytes code; atomic repayment impossible because claim (101,194 raw USDC.e) is locked 2,592,000s by claimDelay; acquisition-only FUSD cost is 1,040,093,555,581 wei AVAX = $0.00000595 dust",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.03074,
+  "max_profit_usd": 0.10117,
+  "maturity_days": 30,
+  "maturity_date": "2027-01-30T00:20:30Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Avalanche C-Chain via LI.FI Relay/LayerSwap to native AVAX: live quote 0.001 ETH -> 0.262259950930718011 AVAX (min 0.25604439) in 1s, fees $0.117 + L1 gas $0.0841 (~$0.201 fixed); LayerSwap 0.0001 ETH ($0.162) -> 0.01196655 AVAX ($0.0684) in 14s, fees $0.0937 + L1 gas $0.1142 = ~$0.37 total and below required 0.01231766 AVAX; 0.01 ETH -> 2.82687445 WAVAX unwrap. Fixed funding >=~$0.20 > entire $0.10117 gross. Fallback: Avalanche Bridge/Core or CEX AVAX withdrawal (KYC/min). AVAX is native gas token. LI.FI later returned 429 rate limit.",
+  "bridge_route_chain_to_eth": "Claimed 101,194 raw USDC.e (~$0.101) on Avalanche: swap USDC.e->AVAX/ETH on TraderJoe then Relay/LayerSwap/Avalanche Bridge to Ethereum, or CEX deposit; bridge fixed fees ~$0.09-0.20 + L1 gas ~$0.08-0.11 and CEX withdrawal minimums (>$1) exceed the entire $0.101; exact exit quote UNVERIFIED due LI.FI 429 at check, not material because inbound funding alone exceeds gross. Net repatriated to ETH treasury = $0 (leave on Avalanche nets $0.03074).",
+  "private_mempool": "Avalanche C-Chain has a public validator mempool; no verified permissionless Flashbots-style private relay identified. Submit via own node/trusted RPC (provider private endpoint via env only). Burn tx is visible and copyable (cheap FUSD) and 30-day claim is non-atomic; owner 0x57E0... can withdraw/change delay/fee during lock. Worst-case loss ~$0.0704 (gas 615,831 at 20 gwei + FUSD dust).",
+  "siblings": [
+    "sFUSD primary 0x85a0A3A7A475A76c7116B30e85Af01E58a20f41D on Avalanche: USDC.e balance 101,194 raw ($0.10117), claimDelay 2,592,000s, redemptionFee 10; max gross $0.10117, net Avalanche $0.03074, ETH treasury $0; LIVE fork-proven at pin 104491104 (burn 101,295,295,295,295,296 FUSD -> claim 101,194 raw, sFUSD USDC.e -> 0)",
+    "wsFUSD wrapper 0x1cBf6A83ef858a0B4b619f72ff7D8585dB6Be701: totalSupply 469,530,000 raw (~4.7e-10), USDC.e balance 0; $0",
+    "Treasury 0xb8e8D2E97C5F4594F65CCe0f5888C641C7A3a056: 1.8801 LP1 + 14,464,047.373400230278398883 sFUSD + 0.01 WAVAX, 0 USDC.e; 3-of-N multisig manager, withdraw only manager; $0 unprivileged",
+    "Staking 0x4D8ba74820e2d6EaD2Ea154586CB7dfbA8A691aa / sFORT 0x6B8FB769d1957F2c29aBc9d1bEB95851cce775D8 / wsFORT 0xF3823A2504b5C5907fDd0f708efa0198bE4D837C: FORT backing 658,550.371349431 = sFORT circulating exact; wsFORT holds 38,800.918924224 sFORT; admin-gated; $0",
+    "SwapUSDC (dossier-listed, exact fresh address/balance UNVERIFIED after cleanup): dossier 31.55135 wsFORT + 4.675742 USDC.e; even if all free <= $4.6757 < $5 hard cap; owner-only withdraw per dossier",
+    "FUSD markets: MIM/FUSD 0xc24cda5Fcde3e76f7195B7519a8E36f061c123a3 reserves 2.610088891613253947 MIM / 600.224791746412261893 FUSD; FORT/FUSD 0x4829f7595597eb88fd06e53a882bb6de7c546033 reserves 103,815.494815 FORT / 198.078357395380926007 FUSD; no FUSD/WAVAX or FUSD/USDC.e pairs",
+    "DefiLlama fortress id 928 chains=['Avalanche'] only; 50 direct CREATEs from 2 EOAs (0x57E0... 44, 0x5319... 6), 39 runtime hashes, no factory/cross-chain sibling",
+    "Duplicate/overlap: only EX-422 in all 435 pocs/INDEX.csv rows and no EX-01..EX-416 report mentions Fortress/sFUSD/addresses; same dead-Olympus residual-redeem family as EX-421 Empyrean/Aurora (distinct) and fixed-rate redeem family EX-423/EX-431; not double-counted"
+  ],
+  "blockers": [
+    "Hard value cap below $5: max gross = 101,194 raw USDC.e = $0.101173 at live USDC $0.999789 (sFUSD balance 101,194 raw; min burn 101,295,295,295,295,296 FUSD; fresh fork drains sFUSD USDC.e 101,194 -> 0). 49x below $5 even at zero gas/bridge.",
+    "On-Avalanche net after fresh gas/swap only $0.030740: 615,831 gas at live 20,000,000,150 wei = 0.01231662009 AVAX x $5.718 = $0.070426 + swap 1,040,093,555,581 wei AVAX ($0.00000595); break-even 28.73 gwei or AVAX $8.21; thin margin closes with gas/price move.",
+    "30-day non-transferable claim lock: claimDelay 2,592,000s; if burn at pin timestamp 2026-12-31T00:20:30Z earliest claim is 2027-01-30T00:20:30Z; cannot shorten, no secondary market/early exit; owner 0x57E0... can withdraw USDC.e or change fee/delay during lock; first-come competition; one-shot drains balance to 0, no loop/stream reaches $5.",
+    "All-in from ETH treasury negative: live Relay quote 0.001 ETH -> 0.26226 AVAX fees $0.117 + L1 gas $0.0841 (~$0.20 fixed) > $0.10117 gross; LayerSwap 0.0001 ETH -> 0.01196655 AVAX (less than required 0.01231766 AVAX) costs ~$0.37; exit/repatriation of 0.101 USDC.e below bridge/CEX minimums (exact exit quote UNVERIFIED due LI.FI 429) => net ETH treasury $0.",
+    "Flashloan cannot rescue: Aave V3 (5 bps, 10.15M WAVAX) and Balancer V2 (0 bps, 1,548.52 WAVAX) exist but 30-day delayed claim cannot repay same-tx; acquisition-only cost $0.00000595 dust; Morpho/Euler/UniswapV3 not deployed.",
+    "Dossier corrections: full drain is 101,194 (not 101,188 leaving 6); live 1.3e12 wei quote 0.12660 FUSD vs dossier 0.10672 (WAVAX/MIM moved); AVAX $5.718 raises gas cost -> net $0.03074 vs $0.03264; dossier omitted negative bridge/repatriation all-in."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code/function change or hidden guard blocks burn/claim",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh sFUSD codehash 0xf8d25c... verified; preflight checks claimDelay/fee/owner/balance/claims; abort on change"
+    },
+    {
+      "risk": "Market: AVAX price/gas above break-even (28.73 gwei or AVAX $8.21) or FUSD route liquidity dries",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fresh quotes/gas checks in run.sh and script; profit already $0.03074 <$5; do not execute"
+    },
+    {
+      "risk": "Execution: 5 txs across 30 days, partial/revert/RPC failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Separate burn/claim stages with timestamp/claim state guards; --slow; abort on mismatch; dust principal only"
+    },
+    {
+      "risk": "MEV/front-running: copycat or owner drains residual during 30-day public lock; no verified Avalanche private relay",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Own node/direct trusted RPC; claim immediately at maturity; accept race; worst-case loss ~$0.0704; NO-GO"
+    },
+    {
+      "risk": "Bridge/funding: fixed ~$0.20+ fees/L1 gas exceed $0.101 gross; LI.FI 429/outage",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live Relay/LayerSwap quotes saved; fallback Avalanche Bridge/CEX; leave on Avalanche nets $0.0307; NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/AML/sanctions or token classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Compliant venue if any; dead-protocol dust; no token sale/securities"
+    },
+    {
+      "risk": "Counterparty/admin: owner 0x57E0 withdraws USDC.e or changes delay/fee during lock",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight at burn and claim requires owner/claimDelay/fee/balance unchanged; abort if changed; owner action cannot be prevented"
+    },
+    {
+      "risk": "Token behavior: USDC.e blacklist or sFUSD rebasing/accounting edge",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh fork mint/burnToRedeem/claim exact 101,194 PASS; sFUSD codehash verified; USDC.e standard 12,716 B"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex422ResidualRedeem.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex422Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/FreshPinPoC.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/all_rpc_raw.json",
+    "evidence/bridge_quotes.py",
+    "evidence/bridge_quotes_fresh.json",
+    "evidence/bridge_routes.md",
+    "evidence/code_hashes_fresh.json",
+    "evidence/collect_live.py",
+    "evidence/decoded_summary.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/economics_calc.json",
+    "evidence/economics_calc.py",
+    "evidence/extra_live_checks.json",
+    "evidence/flashloan_hypotheses.json",
+    "evidence/flashloan_providers_fresh.json",
+    "evidence/fork_test.log",
+    "evidence/gas_fresh.json",
+    "evidence/lifi_quote_0.0001eth_to_avax.json",
+    "evidence/lifi_quote_0.001eth_to_avax.json",
+    "evidence/lifi_quote_0.01eth_to_wavax.json",
+    "evidence/negative_controls.json",
+    "evidence/pin_block_raw.json",
+    "evidence/prices_fresh.json",
+    "evidence/router_quotes_fresh.json",
+    "evidence/sibling_overlap_check.md",
+    "evidence/state_reads_raw.json",
+    "verdict.json"
+  ]
+}

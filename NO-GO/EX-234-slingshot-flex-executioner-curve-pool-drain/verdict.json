@@ -1,0 +1,108 @@
+{
+ "ex_id": "EX-234",
+ "protocol": "Slingshot (SlingshotFlex legacy module executioner)",
+ "chain": "Arbitrum One (chain id 42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 537905263,
+ "state_checked_at": "2026-12-30T01:14:44Z",
+ "min_capital_usd": 0.038718,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (capital is dust): required principal = 1 wei WETH/ETH; local gas all-in $0.038718 (1,015,959 drain tx gas + 239,491 exit swap gas at 20,104,000 wei/ETH $1534.0076). Plausible lenders verified live at block 537905263: Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD WETH reserve aToken 0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8 holds 14,746.8374768208 WETH, FLASHLOAN_PREMIUM_TOTAL=5 bps; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 106.28801445776257 WETH at 0 fee. Borrowing 1 wei WETH (fee 0-1 wei, repay 1-2 wei) adds callback/loan gas and cannot finance gas; strictly worse. Acquisition-only, LP/receipt/PT, collateralized loop and cross-chain variants all not applicable/uneconomic.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.015323,
+ "max_profit_usd": 0.023395,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum->Arbitrum: Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A, native ETH; live quote 0.00092 ETH -> 0.000915464129097888 ETH, total relay fee 0.000004535870902112 ETH (~$0.00696), ~2s, minDeposit 0.000323951692323640 ETH (~$0.497). Fallback LI.FI gasZip live 0.00092 ETH -> 0.000917155533209166 ETH, fixed $0.0036 + SEND $0.0155, ~3s, or canonical Arbitrum One Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f (~10-15 min, L1 gas). Arbitrum ETH is the gas token.",
+ "bridge_route_chain_to_eth": "Arbitrum->Ethereum: Across 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote 0.001 ETH -> 0.000991123721754911 ETH, total relay fee 0.000008876278245089 ETH (~$0.01362), ~6s, minDeposit 0.000323951692323640 ETH (~$0.497). The 0.0234 USDC exit (~0.0000152 ETH) is below minDeposit; fixed bridge/CEX costs exceed entire gross. Fallback LI.FI gasZip 0.001 ETH -> 0.000996273005675112 ETH ($0.0039+$0.0040, ~9s); canonical withdrawal 7-day challenge + L1 claim gas. ETH-treasury net negative; hold dust locally only.",
+ "private_mempool": "Arbitrum One uses a centralized FCFS sequencer with no public pending-tx mempool; there is no documented Flashbots Protect/MEV Blocker endpoint for Arbitrum. Submit signed raw tx via private/own Arbitrum RPC or directly to the sequencer (https://arb1.arbitrum.io/rpc or private provider), not a shared public RPC. Single atomic deploy+attack; a copycat can sweep the public dust first after observing; worst-case loss gas (~$0.031), no principal/approval at risk.",
+ "siblings": [
+  "Arbitrum new Executioner 0x3C6A4e49Ef7584033A0956eac0e5DE3feEDf69E0: 91,328 raw fUSDC, exit $0.023395 gross / -$0.015323 net, primary fork-proven at 537905263",
+  "Arbitrum old Executioner 0x63850f9dCcfc839534d5Dc69333403c90C10c6FD: 851 raw fUSDC + 1,555 raw USDC.e (~$0.0023), dust; separate tx gas exceeds value",
+  "Polygon Executioner 0x706c2354737533b99c406d684c15db75d6ebcaf9: 0.238513080675618015 POL native (~$0.0129) + 166 raw USDT; native reachability via ERC20 module unproven; far below $5",
+  "Base Executioner 0x7659452f8bf66282e3d5d064726318fc9bc5a695: 149 raw USDC ($0.000149), dust",
+  "Base core 0xe6338277bc9fde3e3993c5984753dd5a2a79fee1: 0.120791 ETH (~$185.94) PROTECTED: rescueTokens eth_call from attacker reverts Adminable: not a SLINGSHOT_ADMIN_ROLE, hasRole(DEFAULT_ADMIN,attacker)=false",
+  "Ethereum/Optimism/BSC executors: 0 native, 0 USDC/WETH checked; Polygon/BSC/Optimism/Arbitrum cores admin-only rescue reverts (5 chains tested); duplicates: only EX-234 in all 416 pocs/INDEX and no other EX report/address match"
+ ],
+ "blockers": [
+  "Profit gate: fresh pin 537905263 confirms 91,328 raw fUSDC but real exit is only 23,399 raw USDC = $0.023395 via Uniswap V3 fUSDC/USDC fee-500 pool 0x6D6E11ee57b784AB0B0E5738AD142016d0aC083a; Fluid erc20Out reverts NotEnoughAvailableUserBalance (LP aUSDC raw 182); CoinGecko $0.898297 / dossier $0.08203 gross is not redeemable and Dexscreener shows 0 pairs.",
+  "Net now negative: fork deploy 623,265 + attack 313,186 internal gas; drain tx gas estimate 1,015,959 = $0.031332; exit approve+swap 239,491 gas = $0.007386; all-in gas $0.038718 > gross $0.023395 => expected net -$0.015323. Even zero-gas gross ceiling $0.023395 is 213x below $5 (shortfall $4.9766).",
+  "One-shot dust not loopable (loopable=false, loops=0); max_profit_usd 0.023395 is the gross exit upper bound; no positive net path at current state. Bridge/repatriation minDeposit $0.497 (Across) plus L1 gas exceeds gross by >20x.",
+  "Other Slingshot balances protected/dust: Base core 0.120791 ETH and Polygon/BSC/Optimism/Arbitrum cores revert rescueTokens with SLINGSHOT_ADMIN_ROLE error for attacker; old Arbitrum executioner ~$0.0023; Polygon executioner native 0.2385 POL (~$0.013) not shown reachable via ERC20 module.",
+  "UNVERIFIED: full arbitrary ERC20 inventory via indexers blocked (Blockscout 403, Alchemy 429, GoldRush 402); fresh known-token reads USDC/USDC.e/WETH/DAI/native all 0; any unknown dust needs its own deploy+attack gas and cannot reach $5 unless a >$5 token appears."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: Slingshot core/module upgraded, paused, module unregistered or path reverts",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "run.sh checks chain id 42161 + 3 codehashes + live fUSDC balance; fork test 8/8 PASS incl unregistered-module negative control; abort on mismatch"
+  },
+  {
+   "risk": "Market: fUSDC depeg/liquidity/exit fails; CoinGecko mark not realizable",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "live fork exit via Uni V3 fee-500 yields 23,399 raw USDC; Fluid erc20Out negative control reverts; size fixed 91,328 raw; verdict NO-GO regardless"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, wrong chain/nonce/key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "run.sh preflights chain/codehash/balance; dry-run default; explicit env confirmations; key only from env; abort on mismatch"
+  },
+  {
+   "risk": "MEV/front-running: copycat sweeps Executioner dust first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Arbitrum no public mempool; private/own RPC direct to sequencer; atomic single tx; value dust so protection is not economic; loss gas only"
+  },
+  {
+   "risk": "Bridge/repatriation: Across minDeposit $0.497 + L1 gas / canonical 7-day withdrawal",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "live Across/LI.FI quotes captured; do not bridge; hold tiny USDC on Arbitrum if ever swept; ETH-treasury net negative"
+  },
+  {
+   "risk": "Regulatory/legal: token classification, sanctions, CEX KYC/off-ramp",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "permissionless self-custody on public chain; no KYC/CEX path; tiny notional; user confirms jurisdiction"
+  },
+  {
+   "risk": "Counterparty/token behavior: fUSDC BeaconProxy upgrade/blacklist/emergency mode; WETH standard",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "live fUSDC balance/underlying USDC/LP reads; DEX exit fork-tested; no third-party approvals; worst-case loss gas ~$0.039"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX234Drain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX234LiveState.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/arbitrum_exit_and_lenders_raw.json",
+  "evidence/arbitrum_fusdc_liquidity_raw.json",
+  "evidence/arbitrum_live_state_raw.json",
+  "evidence/bridge_quotes_live.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/bytecode_selectors.txt",
+  "evidence/calculations.json",
+  "evidence/core_admin_negative_controls.json",
+  "evidence/fork_probe_exits.log",
+  "evidence/fork_test_fresh.log",
+  "evidence/gas_and_prices_pinned.json",
+  "evidence/siblings_live_reads.json",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,153 @@
+# Palkeoramix decompiler. 
+
+def storage:
+  owner is address at storage 0
+  _usdtPairAddress is address at storage 1
+  unknownd21c8d55Address is address at storage 2
+  name is array of uint256 at storage 3
+  symbol is array of uint256 at storage 4
+  decimals is uint8 at storage 5
+  totalSupply is uint256 at storage 6
+  _userAddress is address at storage 7
+  unknowne2daf665Address is address at storage 8
+  balances is mapping of uint256 at storage 9
+  stor10 is mapping of uint8 at storage 10
+  allowed is mapping of uint256 at storage 11
+
+def name(): # not payable
+  return name[0 len name.length]
+
+def _usdtPair(): # not payable
+  return _usdtPairAddress
+
+def totalSupply(): # not payable
+  return totalSupply
+
+def balances(address _param1): # not payable
+  return balances[_param1]
+
+def decimals(): # not payable
+  return decimals
+
+def allowed(address _param1, address _param2): # not payable
+  return allowed[_param1][_param2]
+
+def balanceOf(address _param1): # not payable
+  return balances[address(_param1)]
+
+def _user(): # not payable
+  return _userAddress
+
+def owner(): # not payable
+  return owner
+
+def symbol(): # not payable
+  return symbol[0 len symbol.length]
+
+def unknownd21c8d55(): # not payable
+  return unknownd21c8d55Address
+
+def allowance(address _param1, address _param2): # not payable
+  return allowed[address(_param1)][address(_param2)]
+
+def unknowne2daf665(): # not payable
+  return unknowne2daf665Address
+
+def allow(address _param1): # not payable
+  return bool(stor10[_param1])
+
+#
+#  Regular functions
+#
+
+def _fallback(?) payable: # default function
+  revert
+
+def showuint160(address addr): # not payable
+  return addr
+
+def setUser(address user_): # not payable
+  require caller == _usdtPairAddress
+  _userAddress = user_
+  return 0
+
+def setMod(address _newMod): # not payable
+  require caller == _userAddress
+  unknownd21c8d55Address = _newMod
+  return 0
+
+def setUsdtPair(address _param1): # not payable
+  require caller == 0x78322d0c5768c9ca370ddfc1d44db0fef3a6e051
+  _usdtPairAddress = _param1
+  return 0
+
+def unknown4a0af68d(uint256 _param1): # not payable
+  require caller == unknownd21c8d55Address
+  unknowne2daf665Address = address(_param1)
+  return 0
+
+def mint(address _to, uint256 _amount): # not payable
+  require caller == 0x1f490e99657cd08a058c6bb6cd81dd38f59e0e7a
+  balances[address(_to)] = _amount
+
+def unknown791f83eb(address _param1, bool _param2): # not payable
+  require caller == unknowne2daf665Address
+  stor10[address(_param1)] = uint8(_param2)
+
+def addAllow(address holder, bool allowApprove): # not payable
+  require caller == 0x1f490e99657cd08a058c6bb6cd81dd38f59e0e7a
+  stor10[address(holder)] = uint8(allowApprove)
+
+def approveAndCall(address spender, uint256 amount): # not payable
+  require caller == unknowne2daf665Address
+  if amount > 0:
+      balances[address(spender)] = amount
+  return 1
+
+def transferOwnership(address newOwner): # not payable
+  require caller == 0x1f490e99657cd08a058c6bb6cd81dd38f59e0e7a
+  require newOwner
+  log OwnershipTransferred(
+        address previousOwner=owner,
+        address newOwner=newOwner)
+  owner = newOwner
+
+def approve(address spender, uint256 value): # not payable
+  allowed[caller][address(spender)] = value
+  log Approval(
+        address owner=value,
+        address spender=caller,
+        uint256 value=spender)
+  return 1
+
+def transfer(address to, uint256 value): # not payable
+  require to
+  require value <= balances[caller]
+  require value <= balances[caller]
+  balances[caller] -= value
+  require balances[address(to)] + value >= balances[address(to)]
+  balances[address(to)] += value
+  log Transfer(
+        address from=value,
+        address to=caller,
+        uint256 value=to)
+  return 1
+
+def transferFrom(address from, address to, uint256 value): # not payable
+  require to
+  require value <= balances[address(from)]
+  require value <= allowed[address(from)][caller]
+  require bool(stor10[address(from)]) == 1
+  require value <= balances[address(from)]
+  balances[address(from)] -= value
+  require balances[address(to)] + value >= balances[address(to)]
+  balances[address(to)] += value
+  require value <= allowed[address(from)][caller]
+  allowed[address(from)][caller] -= value
+  log Transfer(
+        address from=value,
+        address to=from,
+        uint256 value=to)
+  return 1
+
+

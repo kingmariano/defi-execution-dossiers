@@ -1,0 +1,128 @@
+{
+ "ex_id": "EX-173",
+ "protocol": "PizzaX",
+ "chain": "BSC",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 141276375,
+ "state_checked_at": "2026-12-24T19:56:29Z",
+ "min_capital_usd": 1.72,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 non-atomic multi-day accrual gate (86400s cap per sell call; 0-day round-trip at 4.84% loses 414,251,613,068,567 wei / 81.5% of deposit). Lenders exist but cannot be repaid atomically: Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB aWBNB balance 124,833.256508233414399571 WBNB at 5 bps (fee 0.0000015745 WBNB on 0.003149 WBNB); Venus vBNB 0xA07c5b74C9B40447a954e1466938b865b6BBea36 holds 482,023.479685975636910730 BNB with no ERC-3156 flash selector; Pancake V2 WBNB/USDT pair 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE deep at 0.25% fee",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 120,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 3.99,
+ "maturity_days": 120,
+ "maturity_date": "2027-04-23T19:56:29Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Relay intent deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31 on Ethereum: live quote 0.0022 ETH ($3.390253) -> 0.007320320448027126 BNB ($3.349970), total impact -$0.040283 (-1.19%), source gas 0.000007961491226361 ETH ($0.012269), ETA per quote ~5s. Gas token BNB is native. Fallbacks: Binance CEX ETH->BNB BEP20 withdrawal (exact fee/min UNVERIFIED, KYC), or bridge USDC/WETH and swap via Pancake V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E (WBNB/USDT pair 0x16b9a8...0daE deep). Failure modes: relay delay/outage, ETH gas spike, slippage >1%, CEX freeze.",
+ "bridge_route_chain_to_eth": "BSC -> Relay (same deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31): live quote 0.0091 BNB ($4.160041) -> 0.002668801467130648 ETH ($4.106913), total impact -$0.053128 (-1.28%), source gas 0.00000194598 BNB ($0.000890). Max-net 120d path returns deposit+profit 0.012653446964190106 BNB -> ~0.003711 ETH; roundtrip factor ~0.9759. Fallbacks: Binance BNB BEP20 deposit -> sell BNB/USDT -> ETH ERC20 withdraw (exact fee/min UNVERIFIED; typical 0.00015 ETH fee), hold BNB on BSC, or swap to USDT and bridge. Net after gas $0.2581 and funding/repatriation impact ~$0.1012 = $3.9913 max (<$5).",
+ "private_mempool": "BSC: bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (alternatives 48 Club Privacy https://rpc.48.club, PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance, BlockRazor); submit guarded run.sh --broadcast-start then daily --broadcast-sell with RPC_URL set to private endpoint. Public mempool exposes deposits/sells; pool competitors can drain BNB first. Copycat cannot steal our ovenryMiners accounting or ReferralSink bonus but can withdraw pooled BNB first; worst-case loss ~$1.72 deposit+gas.",
+ "siblings": [
+  "Native BNB miner target 0x0c869D0de4F0f3119b96221C0Ef4849cb1f1E583: balance 0.010496756579646115 BNB ($4.8049 gross cap); max net tested $3.9913 (120d, 30% deposit) <$5",
+  "USDT miner 0xaE13bba370E2A8D2Fa651C60a4B628CA71615ef0: same accrual/referral/token bug; balance 0.289904879247846549 USDT ($0.29 gross cap), extra daily gas >=$0.30 => negative net",
+  "PizzaX-token miner 0x1A504B8b13AC0e80f235D850FC1484EaA7633B51: same runtime + token ovenPie balance-input bug; balance 2,846.343302047935042227 PizzaX; live LP price $4.56e-7 => $0.00130 gross cap, dust",
+  "PinkSale presale 0xad3a94f438c85c4b92c7b4850c39eeb831463f60: 515,823.11 PizzaX ($0.235); non-contributor claim yields 0; no public drain found",
+  "Pancake V2 PizzaX/WBNB pair 0x7cb4161cA48617d438Af3c8E130E4D0D8Ec80823: reserves 47,648.7919 PizzaX / 0.0000474937 WBNB (~$0.043 total); no protocol bug, dust liquidity",
+  "No verified same-protocol deployments on other chains; overlap check pocs/INDEX.csv only EX-173 for PizzaX, no duplicate dossier/prior report"
+ ],
+ "blockers": [
+  "Profit below $5 threshold: best tested live net is $3.9913 at 120d, 30% deposit (gross 9,504,419,990,296,272 wei = 0.009504419990296272 BNB = $4.3506; gas 11,277,627 units = $0.2581; Relay funding+repatriation impact ~$0.1012); absolute gross pool ceiling 0.010496756579646115 BNB = $4.8049 is below $5 before any costs",
+  "Time gate: accrual requires >=86,400s per sell and one sell per day; 0-day round-trip loses 414,251,613,068,567 wei (81.5% of deposit); optimal maturity 120 days = 2027-04-23T19:56:29Z",
+  "Atomic flashloan impossible: Aave V3 BSC aWBNB 124,833.2565 WBNB (5 bps), Venus vBNB 482,023.4797 BNB, Pancake WBNB/USDT deep, but multi-day accrual cannot repay in same tx; same-block recovery loses 81.5%",
+  "Sibling pools cannot close gap: USDT miner gross cap $0.2899 vs extra daily gas >=$0.30; PizzaX-token miner gross cap $0.0013; aggregate net remains <$5",
+  "What would flip: live pool balance >=~0.012 BNB at current BNB price (or BNB >=~$570 at current pool) so max net >$5; monitor live pool/owner state before any execution"
+ ],
+ "risks": [
+  {
+   "risk": "Economics/profit: gross pool cap $4.8049 and best tested net $3.9913 both below $5; gas/bridge erode further",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not broadcast; use calc max net $3.99; require pool increase or BNB repricing before reconsidering"
+  },
+  {
+   "risk": "Timing/lock: accrued pies capped at 86400s per call; optimal 120d lock; early exit forfeits future accrual",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Daily sell script only after 24h; stop at 120d; accept locked capital $1.44 + gas"
+  },
+  {
+   "risk": "Pool/competition: other existing miners/sellers can drain pooled BNB first; owner/recAdd 3% fees and ownership changes",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight pool balance/owner/codehash; small deposit; private RPC; daily monitor; abort on change"
+  },
+  {
+   "risk": "Smart contract: code/owner change; token miner admin setAcceptingToken; native miner no observed sweep/pause",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight native miner codehash a3c9018f... and owner 0x699230...; use native miner only; abort mismatch"
+  },
+  {
+   "risk": "Execution/gas: 120 daily txs gas 11.28M units ($0.258); RPC/nonce/price spike",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Gas budget, private RPC, dry-run/fork preflight, retry; failed tx costs gas only"
+  },
+  {
+   "risk": "MEV/front-run/copycat: public mempool exposes buy/sell; copycat can deposit/sell own accounting, pool front-run",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "bloXroute BSC Protect/48 Club/Pancake MEV Guard; daily sells; small amount; no key in files"
+  },
+  {
+   "risk": "Bridge/funding: Relay outage/impact, ETH gas, CEX KYC/withdrawal fee unverified; funds may stick on BSC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live Relay quote with min output; fallback CEX/Pancake; amount only $1.72; hold BNB if bridge fails"
+  },
+  {
+   "risk": "Market/price: BNB/USD moves; PizzaX LP dust/stale Gecko marks",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Use live DefiLlama/CoinGecko BNB $457.75; native BNB canonical; ignore stale token marks"
+  },
+  {
+   "risk": "Regulatory/legal: interacting with insolvent Ponzi-like miner; jurisdiction/AML on off-ramp",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Lawful venue/self-custody; small audit amount; not investment advice"
+  },
+  {
+   "risk": "Worst-case loss: deposit 0.003149 BNB ($1.4415) + gas $0.2581 + funding ~$0.017 = ~$1.72 all-in; if pool drained before exit loses ~$1.70 plus 120d opportunity cost",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "NO-GO do not broadcast; if testing cap at $1.72, monitor daily, no leverage/flashloan"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX173.s.sol",
+  "broadcast/src/PizzaXRunner.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_gate_abort.log",
+  "evidence/calculations.json",
+  "evidence/defillama_prices.json",
+  "evidence/dexscreener_pizzax.json",
+  "evidence/flashloan_liquidity_pin_141276375.json",
+  "evidence/fork_fine_grid_60_90_120d.log",
+  "evidence/fork_horizon_and_gas.log",
+  "evidence/fork_optimize_1_60d.log",
+  "evidence/fork_optimize_large_grid.log",
+  "evidence/geckoterminal_pizzax.json",
+  "evidence/live_state_pin_141276375.json",
+  "evidence/relay_eth_to_bsc_0.0022ETH.json",
+  "evidence/siblings.json",
+  "verdict.json"
+ ]
+}

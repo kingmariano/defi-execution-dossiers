@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-362",
+  "protocol": "LoTerra",
+  "chain": "Terra Classic",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 5.74,
+  "max_profit_usd": 5.74,
+  "min_capital_usd": 10.18,
+  "loops": 1,
+  "maturity_days": 6.21,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity-gated: poll end_height = proposal block + 90,000 blocks; measured 5.96295 s/block -> 536,670 s = 6.2115 days. At fresh pin 31942428 expected poll expiry ~2027-01-05T09:25Z and final exit ~2027-01-05T09:45Z if setup runs immediately (exact = setup block+90,000 then ~20 min play/claim/collect). No shortcut exists.",
+    "Governance race: any of 71 nonzero stakers (121 holder entries; top admin holds 39.14% of bonded LOTA) can vote no and reject (yes=1/no>=1 -> yes=50 no=50>33), or admin can toggle safe_lock; public 6.21-day window. Copycat can register same 32 combos and split rank-6 prize (~50% -> net ~$2.6 <$5).",
+    "Economics thin and price-sensitive: dossier headline ~$2,013.78 was based on $1 USTC; live USTC ~$0.002986 gives gross ALTE value only $6.008-$6.03; all-in net $5.74. Net falls below $5 if USTC <~$0.00280 (-6.3%) or fees/liquidity change over 6.21 days.",
+    "CEX route dependency: primary funding/exit requires lawful KYC Bitget account (USTC/LUNC Terra deposit/withdraw enabled live; fees/min verified). On-chain fallback via Osmosis/Noble CCTP has UNVERIFIED ETH->Osmosis fee (Squid API key) and CCTP V1 Noble winding down 2027-01-12 with unverified burn limits; Wormhole/Allbridge Classic/Hyperlane not usable.",
+    "Dossier error corrected: must use default drand chained beacon (https://api.drand.sh/public/{round}; Terrand step2 pubkey 868f005e... matches default chain genesis 1595431050 period 30), NOT quicknet; stored round 1757969 matches default. ALTE rebase window ~305s needs timing; full deployed-wasm flow verified locally (no broadcast)."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

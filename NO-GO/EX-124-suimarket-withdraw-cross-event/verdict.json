@@ -1,0 +1,105 @@
+{
+  "ex_id": "EX-124",
+  "protocol": "SuiMarket",
+  "chain": "sui",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 359550000,
+  "state_checked_at": "2026-12-24T19:57:00Z",
+  "min_capital_usd": 0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum ETH treasury -> Sui gas via CEX SUI withdrawal or Wormhole Portal ETH->Sui (fixed ~$1-3, minutes); exact bridge contract/quote UNVERIFIED (non-blocking NO-GO)",
+  "bridge_route_chain_to_eth": "Sui SUI -> swap on Cetus/DeepBook to USDC -> Wormhole Portal to Ethereum or CEX withdrawal (~$2-10, minutes); UNVERIFIED contract/quote (non-blocking)",
+  "private_mempool": "Sui has no EVM-style public mempool; submit single atomic PTB via own full node/gRPC; payout keyed to tx_context::sender so copycat cannot claim it",
+  "siblings": [
+    "SuiMarket v2 16 resolved EventMarkets / 37 Events share the missing Event<->EventMarket binding; all require a pre-existing winning ShareBalance at the caller's own address",
+    "Zero-pool Event 0x2ae32ea9... has 140 winning shares across 4 resolved markets; existing winners only",
+    "No other-chain deployment of package 0xb61e324f... found; v1 package blocked by SuiMarket.version==2"
+  ],
+  "blockers": [
+    "Caller must already own a winning ShareBalance dynamic field keyed to its own address on a resolved EventMarket; fresh non-holder simulation 0x5928... on market 0x61aa... reverts dynamic_field::borrow_child_object_mut abort 1",
+    "Winning ShareBalance is non-transferable and not purchasable: all 37 Events ended by 2025-08-28; v2 place_* requires Clock.timestamp_ms <= Event.end_date; create_event/create_event_market require admin 0xa4b9... and end_event_market requires resolver 0xa4b9...; no transfer function/market",
+    "No flashloan/Sui lender mechanism exists for a per-address dynamic-field claim; atomic/acquisition/LP/collateralized/cross-chain variants all impossible (flashloan_feasible=false)",
+    "Only existing winners (e.g. 0x84c4... with 60 shares) can extract; expected permissionless net now = $0; theoretical winner extraction $79.36 for zero-pool event, inaccessible without third-party key/cooperation and legally unacceptable"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: withdraw_win_event lacks Event<->EventMarket binding and event_market_win check (bug live in v2 bytecode)",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Do not execute without owning shares; verify module digest; non-holder simulation aborts before payout"
+    },
+    {
+      "risk": "Market/liquidity: winning ShareBalance is non-transferable per-address dynamic field with no market or acquisition path",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No mitigation; requires existing winner key/cooperation (not permissionless)"
+    },
+    {
+      "risk": "Execution: non-holder transaction aborts; gas-only loss; upgradeable package policy 0",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Preflight GraphQL simulateTransaction; re-check package version/digest; abort on non-SUCCESS"
+    },
+    {
+      "risk": "MEV/front-running: winner races for same victim Event pool; copycat cannot steal sender-keyed claim",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic PTB via own full node; no public mempool on Sui; monitor pool balances"
+    },
+    {
+      "risk": "Bridge: ETH->SUI gas funding and SUI->ETH repatriation fixed fees/time",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "CEX fallback; not needed for NO-GO; verify bridge quote/contract before any funding"
+    },
+    {
+      "risk": "Regulatory/legal: using a third-party winner's private key/account without authorization is unauthorized access",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not use third-party keys; only permissionless path is blocked, so abstain"
+    },
+    {
+      "risk": "Counterparty/admin: admin/resolver 0xa4b9... controls creation, resolution, upgrade cap and can change state",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor admin transactions; re-check package v2 digest and Event objects at execution"
+    },
+    {
+      "risk": "Token behavior: SUI native standard; no fee-on-transfer observed in simulation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use exact balanceChanges from fresh simulateTransaction"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/submit.py",
+    "broadcast/tx.json",
+    "evidence/README.md",
+    "evidence/calculations.json",
+    "evidence/events_at_pin.json",
+    "evidence/markets_at_pin.json",
+    "evidence/package_check.json",
+    "evidence/pool.json",
+    "evidence/prices.json",
+    "evidence/sim_control_84c4_own_zero.json",
+    "evidence/sim_negative_5928_no_share_mk275.json",
+    "evidence/sim_positive_5928_league.json",
+    "evidence/sim_positive_84c4_presidential.json",
+    "verdict.json"
+  ]
+}

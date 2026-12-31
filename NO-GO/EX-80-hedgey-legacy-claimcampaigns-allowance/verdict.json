@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-80",
+  "protocol": "Hedgey (legacy ClaimCampaigns)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99465324,
+  "state_checked_at": "2026-12-22T02:00:14Z",
+  "min_capital_usd": 0.0848,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none — unnecessary: all-in capital $0.0848 dust ($0.0555 residual tokens + $0.0293 gas); deposit returned by cancelCampaign; no flashloan used",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0262,
+  "max_profit_usd": 0.0262,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096; live 0.01 ETH quote fee 0.000003794144876148 ETH (~$0.0056), output 0.009996205855123852 WETH, fill ~2s, minDeposit 337714617639509 wei (~$0.50); gas token POL via QuickSwap WETH->WPOL router 0xa5E0829CaCEd8fFDD4De3c43696c57F7D7A678ff + WPOL.withdraw or CEX POL; fallbacks Polygon PoS bridge (~30min-3h), Stargate/LayerZero, CEX",
+  "bridge_route_chain_to_eth": "Across V3 Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live 0.055 USDC quote HTTP 400 Sent amount is too low relative to fees; minDeposit 500115 raw = 0.500115 USDC (~$0.50); 1 USDC quote fee 0.014645 USDC, output 0.985355 USDC, ~7s; residual $0.0555 cannot be repatriated economically (treasury net <=~$0.012 or negative); fallbacks Polygon PoS bridge (~30min-3h, Ethereum claim gas >$0.5), CEX KYC/minimum, hold dust on Polygon",
+  "private_mempool": "Polygon PoS has no keyless Flashbots Protect; use bloXroute Polygon protected RPC https://polygon.blxrbdn.com with Authorization header env BLXR_AUTH (or private_tx https://api.blxrbdn.com/), or official Polygon Private Mempool endpoint (PRIVATE_RPC_URL, free tier); set RPC_URL to private endpoint and run ./run.sh --broadcast (forge --rpc-headers Authorization: $BLXR_AUTH); fallback own Bor node; public mempool risk is copycat draining same dust first, no sandwich on non-swap path",
+  "siblings": [
+    "Polygon legacy 0xBc452fdC8F851d7c5B72e1Fe74DFB63bb793D511: live 30,000 USDC (0.03) + 0.1 WPOL + 20,000 USDT (0.02); 33 other incoming tokens are zero-decimal spam with zero QuickSwap V2 pairs; fork-proven all-3 drain net $0.0262",
+    "Ethereum same address: native 0; live incoming tokens only BIGCAT 10,354 + HDSF 34 (spam); no material DEX route; $0",
+    "Arbitrum same address: native 0; TACO 100,061 + Unishop.ai 0.000001; spam/dust; $0",
+    "Optimism/Avalanche/Base same address: native 0 and identical runtime code live-verified; token residuals not re-enumerated (Etherscan free API blocked); dossier marks SEAL/STAAV/NEGED+USA as spam dust; UNVERIFIED",
+    "BSC same address: native 0 BNB, identical runtime code live-verified; ERC20 residuals UNVERIFIED (free explorer/Cloudflare/archive blocked)",
+    "Linea same address: native 0, identical code; Etherscan tokentx no transactions found -> $0",
+    "Fixed ClaimCampaigns v2 0x8A2725a6f04816A5274dDD9FEaDd3bd0C253C1A6 + DelegatedClaimCampaigns v1 0x5Ae97e4770B7034c7cA99AB7eDC26a18A23cb412 on Polygon: tokenLockers(attacker)==false, invalid-locker guard; not vulnerable",
+    "No duplicate/overlap with other EX dossiers (grep Hedgey/ClaimCampaigns found only EX-80, EX-38 unrelated Hedgey note)"
+  ],
+  "blockers": [
+    "Decisive: single-chain expected net now $0.02623 (gross $0.055524 = 0.03 USDC + 0.1 WPOL + 0.02 USDT minus gas 1,920,739 × 275 gwei = 0.528203 POL = $0.029291) is far below the $5 minimum-profit threshold",
+    "Repatriation to Ethereum treasury uneconomic: Across Polygon->Ethereum minDeposit 0.500115 USDC (> residual 0.055524 by ~9x); 0.055 USDC quote HTTP 400 Sent amount is too low relative to fees; 1 USDC fee 0.014645/output 0.985355 (~7s); canonical PoS bridge exit gas >$0.5; treasury net <=~$0.012 or negative after swaps/gas",
+    "Dossier passing PoC/economics omitted USDT; live 3-token test includes it (net $0.0262 vs dossier $0.0179 for 2 tokens), still ~190x below $5; 2-token path net $0.01609 on live gas",
+    "One-shot fixed dust residual: after drain legacy balance 0, no loop; not capital-gated ($0.0848 all-in on Polygon; $0.51 min Across deposit if funding from Ethereum), no lock/maturity",
+    "BSC/Base/Optimism/Avalanche token residual balances UNVERIFIED due free Etherscan V2 chain restriction/Cloudflare; native 0 and identical code verified live on all 8 chains; no evidence of material unenumerated value"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy code upgraded/changed, paused, or residual already drained before submit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "run.sh/script check chainid=137, codehash 0x725bc4ce..., residual >0 and dust caps, usedIds unused; latest crosscheck unchanged"
+    },
+    {
+      "risk": "Smart contract: create/cancel/transferFrom revert (used id, allowance/approve behavior, fee-on-transfer token)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh bytes16 ids; approve reset if nonzero; fork-proven 3 tokens at live pin; revert costs gas only; deposit returned by cancelCampaign"
+    },
+    {
+      "risk": "Market: POL/USDC/USDT price move or gas price spike above break-even 521 gwei",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Gas price guard <=400 gwei; net tiny; prices recorded CoinGecko; abort if residual/caps changed or gas too high"
+    },
+    {
+      "risk": "Execution: 12 sequential EOA txs, nonce/order/RPC/key failure, partial sequence",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Guarded run.sh/submit.sh dry-run default; per-token independence; allowance only to sender; no keys in files; worst loss gas $0.029 + recoverable deposit"
+    },
+    {
+      "risk": "MEV/front-running: public mempool copycat drains same residual first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private bloXroute Polygon/Polygon Private Mempool/own Bor node; allowance cannot be stolen by third party; tiny value"
+    },
+    {
+      "risk": "Bridge: ETH->Polygon min $0.50 deposit/fee $0.0056; Polygon->ETH min 0.500115 USDC/fee $0.0146/7s; canonical PoS bridge slow/costly",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge dust; if on Ethereum use Across for >=min deposit (0.01 ETH quote), repatriation top-up destroys edge; fallbacks CEX/PoS bridge not economical"
+    },
+    {
+      "risk": "Regulatory/legal: exploit/MEV classification, sanctions, CEX KYC, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody EOA, no on-chain KYC; dust amount; user legal/jurisdiction review; not legal advice"
+    },
+    {
+      "risk": "Counterparty: legacy deprecated/abandoned, USDC/USDT/WPOL issuer blacklist or pause",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Balances already in contract; no issuer cooperation needed; only $0.0848 at risk; fork-proven transfers"
+    },
+    {
+      "risk": "Sibling/unverified: BSC/Base/Optimism/Avalanche token residuals not enumerated live; unverified value >$5 possible",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Native 0 + identical code live on all 8 chains; readable ETH/ARB/Polygon only spam/dust; dossier prior scan; UNVERIFIED documented; paid explorer needed to close"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/EX80Hedgey.s.sol",
+    "broadcast/test/EX80Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/ClaimCampaigns_legacy_verified.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_99465324.json",
+    "evidence/bridge_quotes_across.json",
+    "evidence/calculations.json",
+    "evidence/fork_polygon_live_all3_controls_99465324.log",
+    "evidence/fork_polygon_poc_99465324.log",
+    "evidence/latest_crosscheck.json",
+    "evidence/live_state_99465324.json",
+    "evidence/multichain_live_scan.json",
+    "evidence/polygon_bsc_live_scan.json",
+    "evidence/polygon_spam_token_v2_pairs.json",
+    "evidence/source_verification.json"
+  ]
+}

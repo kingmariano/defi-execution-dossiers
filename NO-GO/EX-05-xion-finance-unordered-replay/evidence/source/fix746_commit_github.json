@@ -1,0 +1,173 @@
+{
+  "sha": "5fdbea28ca711963ffb11c10cdc575295ac014b4",
+  "node_id": "C_kwDOJN9zidoAKDVmZGJlYTI4Y2E3MTE5NjNmZmIxMWMxMGNkYzU3NTI5NWFjMDE0YjQ",
+  "commit": {
+    "author": {
+      "name": "burntbotbot[bot]",
+      "email": "367852865+burntbotbot[bot]@users.noreply.github.com",
+      "date": "2026-12-11T18:09:01Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-11T18:09:01Z"
+    },
+    "message": "fix: reject an unordered tx whose timeout equals the block time (#746)\n\nAn unordered tx whose `timeout_timestamp` equals the block time is now\nrejected, on both ante paths.\n\nx/auth's `PreBlock` removes every unordered nonce whose timeout is at or\nbefore the block time. Both ante paths accepted a timeout equal to the\nblock time (`timeoutTimestamp.Before(blockTime)` is false), so in the\nblock whose time equals a tx's timeout, the nonce of that already\nexecuted tx was gone and the same tx could run a second time. Making the\nante bound strict (`!timeoutTimestamp.After(blockTime)`) closes it\nwithout changing which nonces are removed.\n\n- **SDK path (non-abstract-account signers):** the `cosmos-sdk` replace,\nin `go.mod` and `e2e_tests/go.mod`, moves to `v0.55.2-xion.2`, the\nsigned fork tag carrying upstream\n[cosmos/cosmos-sdk#26672](https://github.com/cosmos/cosmos-sdk/pull/26672)\n(landed via\n[burnt-labs/cosmos-sdk#53](https://github.com/burnt-labs/cosmos-sdk/pull/53)).\n`go.sum` changes only the fork's lines.\n- **Abstract-account path:** `BeforeTxDecorator.handleUnorderedTx` has\nits own copy of the SDK checks, so it gets the same one-line change.\nEvery other check matches the SDK: enabled flag, timeout set, 10-minute\nmax TTL, 2,240 gas, sequence must be 0, no nonce written in simulation,\none nonce per signer. After this change the AA path accepts no unordered\ntx that the SDK rejects.\n\n### Interaction with the bounded nonce cleanup\n([#737](https://github.com/burnt-labs/xion/pull/737))\n#737 keeps the SDK's range (`NewPrefixUntilPairRange(blockTime)`, so a\ntimeout at or before the block time is removed) and only caps how many\nkeys one block removes. With a strict ante bound, an unordered tx is\naccepted only while its timeout is after the block time, which is\nexactly the set of nonces no `PreBlock` removes. So a nonce that is due\nbut still in #737's backlog can only reject a repeat, and a removed\nnonce is never needed. The two PRs touch different files; with #737\nmerged on top of this branch, `TestUnorderedTxRejectedAtExactTimeout`,\n`TestPreBlockRemovesBoundedExpiredNonces` and\n`TestRemoveExpiredUnorderedNoncesRemovesOldestFirst` all pass.\n\n### Tests\n- `TestUnorderedTxRejectedAtExactTimeout` (new, `app/`): signed\nunordered transfers go through `FinalizeBlock`. One runs a second before\nits timeout. In the block whose time equals that timeout, a repeat of it\nand a new tx with the same timeout are both rejected (`timeout_timestamp\nthat has already passed`), the recipient is credited once, and the nonce\nhas been removed. With the replace set back to `v0.55.2-xion.1` the test\nfails (`tx 0 was accepted at its timeout`).\n- `TestBeforeTx_UnorderedTx` gains two cases: timeout equal to the block\ntime is rejected, one nanosecond later is accepted. With the AA fix\nreverted, the equal case fails.\n- `make test-unit` (`GOFLAGS=-p=4`): exit 0, 46 packages `ok`, no\nfailures.\n- `golangci-lint run --new-from-rev=origin/release/v35 ./app/...\n./x/abstractaccount/...`: 0 issues.\n\n## Merging\nSquash into `release/v35`.\n\n---------\n\nCo-authored-by: 2xburnt <169301814+2xburnt@users.noreply.github.com>",
+    "tree": {
+      "sha": "f4842e88cd8b771192f71fa45a93620fce19fca8",
+      "url": "https://api.github.com/repos/burnt-labs/xion/git/trees/f4842e88cd8b771192f71fa45a93620fce19fca8"
+    },
+    "url": "https://api.github.com/repos/burnt-labs/xion/git/commits/5fdbea28ca711963ffb11c10cdc575295ac014b4",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHDw9CRC1aQ7uu5UhlAAAjcMQAAmZn0ekQhzl4DG+PqGsRzgi\ntWTebiSAYw2XFHG7N0czveR3zd7jOqTUOyIpE43tMCko7QRj8dXLe5IRePrBBg7j\nUyIOUQun456MoM2MV5SXwpTPecs7ZcGi3lI2Rgbr1MVtdjF+mFbgxYpOCKByBlDC\n1B1wQnD4I+sUmAQDaDagVY5Fnq6iWTuf3j7efCIjZYPJUlUE4IRI8PP8i4O47RkR\nqzRHOVt9MpyihJzh73EBk8Af0tQsYcLEjUp5/1EmQYcu7Z7d7RIvVQpx2b9iKrY3\nFTHcaaQLpFQmQWXI5WV6r7Itblm+1ukD96NP+KclQeRAsLmfi+ifXxTmI15k4/sO\no1ybLmcGq63EVLZq66iDO0+qlKJqxPs7quZ92EBxGvaDGZirawlil9gNehlTKcWo\npGW9KodEdRzzfNfPld77AhXzQZxSk3iTT+5khCz/Tv7wjmoVh7RpyCSLA7oyhWLA\nIO4brhR1ddDjFqmaTMobsxVMv83NqkccFhi68vNrm+QDkZCmB+k2en+JGZhn0VGG\nkiiMrPrnF3sfENW4Y6aIw962tHEcZOuybSn/fgfOaBAg9dV3k5NgYjBcXXymWuzn\ns1lLtRUDoKVSiHF6nd8s8LHKruff7PNfbkhNqNBRyOOX0mvunFsv3hMCvfl0B0VG\nviigu2SlnQKeWU0LM+EF\n=YLul\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree f4842e88cd8b771192f71fa45a93620fce19fca8\nparent 1ed4c6f7d51e8940c7bd6445e1e1cfdf993a8f8c\nauthor burntbotbot[bot] <367852865+burntbotbot[bot]@users.noreply.github.com> 1797012541 -0600\ncommitter GitHub <noreply@github.com> 1797012541 -0600\n\nfix: reject an unordered tx whose timeout equals the block time (#746)\n\nAn unordered tx whose `timeout_timestamp` equals the block time is now\nrejected, on both ante paths.\n\nx/auth's `PreBlock` removes every unordered nonce whose timeout is at or\nbefore the block time. Both ante paths accepted a timeout equal to the\nblock time (`timeoutTimestamp.Before(blockTime)` is false), so in the\nblock whose time equals a tx's timeout, the nonce of that already\nexecuted tx was gone and the same tx could run a second time. Making the\nante bound strict (`!timeoutTimestamp.After(blockTime)`) closes it\nwithout changing which nonces are removed.\n\n- **SDK path (non-abstract-account signers):** the `cosmos-sdk` replace,\nin `go.mod` and `e2e_tests/go.mod`, moves to `v0.55.2-xion.2`, the\nsigned fork tag carrying upstream\n[cosmos/cosmos-sdk#26672](https://github.com/cosmos/cosmos-sdk/pull/26672)\n(landed via\n[burnt-labs/cosmos-sdk#53](https://github.com/burnt-labs/cosmos-sdk/pull/53)).\n`go.sum` changes only the fork's lines.\n- **Abstract-account path:** `BeforeTxDecorator.handleUnorderedTx` has\nits own copy of the SDK checks, so it gets the same one-line change.\nEvery other check matches the SDK: enabled flag, timeout set, 10-minute\nmax TTL, 2,240 gas, sequence must be 0, no nonce written in simulation,\none nonce per signer. After this change the AA path accepts no unordered\ntx that the SDK rejects.\n\n### Interaction with the bounded nonce cleanup\n([#737](https://github.com/burnt-labs/xion/pull/737))\n#737 keeps the SDK's range (`NewPrefixUntilPairRange(blockTime)`, so a\ntimeout at or before the block time is removed) and only caps how many\nkeys one block removes. With a strict ante bound, an unordered tx is\naccepted only while its timeout is after the block time, which is\nexactly the set of nonces no `PreBlock` removes. So a nonce that is due\nbut still in #737's backlog can only reject a repeat, and a removed\nnonce is never needed. The two PRs touch different files; with #737\nmerged on top of this branch, `TestUnorderedTxRejectedAtExactTimeout`,\n`TestPreBlockRemovesBoundedExpiredNonces` and\n`TestRemoveExpiredUnorderedNoncesRemovesOldestFirst` all pass.\n\n### Tests\n- `TestUnorderedTxRejectedAtExactTimeout` (new, `app/`): signed\nunordered transfers go through `FinalizeBlock`. One runs a second before\nits timeout. In the block whose time equals that timeout, a repeat of it\nand a new tx with the same timeout are both rejected (`timeout_timestamp\nthat has already passed`), the recipient is credited once, and the nonce\nhas been removed. With the replace set back to `v0.55.2-xion.1` the test\nfails (`tx 0 was accepted at its timeout`).\n- `TestBeforeTx_UnorderedTx` gains two cases: timeout equal to the block\ntime is rejected, one nanosecond later is accepted. With the AA fix\nreverted, the equal case fails.\n- `make test-unit` (`GOFLAGS=-p=4`): exit 0, 46 packages `ok`, no\nfailures.\n- `golangci-lint run --new-from-rev=origin/release/v35 ./app/...\n./x/abstractaccount/...`: 0 issues.\n\n## Merging\nSquash into `release/v35`.\n\n---------\n\nCo-authored-by: 2xburnt <169301814+2xburnt@users.noreply.github.com>",
+      "verified_at": "2026-12-11T18:09:02Z"
+    }
+  },
+  "url": "https://api.github.com/repos/burnt-labs/xion/commits/5fdbea28ca711963ffb11c10cdc575295ac014b4",
+  "html_url": "https://github.com/burnt-labs/xion/commit/5fdbea28ca711963ffb11c10cdc575295ac014b4",
+  "comments_url": "https://api.github.com/repos/burnt-labs/xion/commits/5fdbea28ca711963ffb11c10cdc575295ac014b4/comments",
+  "author": {
+    "login": "burntbotbot[bot]",
+    "id": 367852865,
+    "node_id": "BOT_kgDOFez9QQ",
+    "avatar_url": "https://avatars.githubusercontent.com/in/6167988?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/burntbotbot%5Bbot%5D",
+    "html_url": "https://github.com/apps/burntbotbot",
+    "followers_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/followers",
+    "following_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/following{/other_user}",
+    "gists_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/subscriptions",
+    "organizations_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/orgs",
+    "repos_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/repos",
+    "events_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/burntbotbot%5Bbot%5D/received_events",
+    "type": "Bot",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "1ed4c6f7d51e8940c7bd6445e1e1cfdf993a8f8c",
+      "url": "https://api.github.com/repos/burnt-labs/xion/commits/1ed4c6f7d51e8940c7bd6445e1e1cfdf993a8f8c",
+      "html_url": "https://github.com/burnt-labs/xion/commit/1ed4c6f7d51e8940c7bd6445e1e1cfdf993a8f8c"
+    }
+  ],
+  "stats": {
+    "total": 159,
+    "additions": 150,
+    "deletions": 9
+  },
+  "files": [
+    {
+      "sha": "fa288579b2054a347eb8353019516b20be7c6f55",
+      "filename": "app/unordered_tx_test.go",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0,
+      "changes": 122,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/app%2Funordered_tx_test.go",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/app%2Funordered_tx_test.go",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/app%2Funordered_tx_test.go?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -0,0 +1,122 @@\n+package app\n+\n+import (\n+\t\"testing\"\n+\t\"time\"\n+\n+\t\"github.com/stretchr/testify/require\"\n+\n+\tabci \"github.com/cometbft/cometbft/abci/types\"\n+\n+\t\"cosmossdk.io/math\"\n+\n+\tcryptotypes \"github.com/cosmos/cosmos-sdk/crypto/types\"\n+\tsdk \"github.com/cosmos/cosmos-sdk/types\"\n+\t\"github.com/cosmos/cosmos-sdk/types/tx/signing\"\n+\tauthsigning \"github.com/cosmos/cosmos-sdk/x/auth/signing\"\n+\tbanktypes \"github.com/cosmos/cosmos-sdk/x/bank/types\"\n+)\n+\n+// signUnorderedTransfer returns an encoded, signed unordered transfer of amount\n+// stake from payer to recipient that times out at timeout.\n+func signUnorderedTransfer(t *testing.T, gapp *WasmApp, ctx sdk.Context, payer, recipient sdk.AccAddress, payerPriv cryptotypes.PrivKey, amount int64, timeout time.Time) []byte {\n+\tt.Helper()\n+\ttxCfg := gapp.TxConfig()\n+\taccount := gapp.AccountKeeper.GetAccount(ctx, payer)\n+\trequire.NotNil(t, account)\n+\n+\tbuilder := txCfg.NewTxBuilder()\n+\trequire.NoError(t, builder.SetMsgs(&banktypes.MsgSend{\n+\t\tFromAddress: payer.String(),\n+\t\tToAddress:   recipient.String(),\n+\t\tAmount:      sdk.NewCoins(sdk.NewInt64Coin(\"stake\", amount)),\n+\t}))\n+\tbuilder.SetGasLimit(300_000)\n+\tbuilder.SetFeeAmount(sdk.NewCoins(sdk.NewInt64Coin(\"stake\", 7_500)))\n+\tbuilder.SetUnordered(true)\n+\tbuilder.SetTimeoutTimestamp(timeout)\n+\n+\t// Unordered txs are signed with sequence 0.\n+\tsignMode := signing.SignMode_SIGN_MODE_DIRECT\n+\tsig := signing.SignatureV2{\n+\t\tPubKey:   payerPriv.PubKey(),\n+\t\tData:     &signing.SingleSignatureData{SignMode: signMode},\n+\t\tSequence: 0,\n+\t}\n+\trequire.NoError(t, builder.SetSignatures(sig))\n+\tsignBytes, err := authsigning.GetSignBytesAdapter(ctx, txCfg.SignModeHandler(), signMode, authsigning.SignerData{\n+\t\tAddress:       payer.String(),\n+\t\tChainID:       \"testing\",\n+\t\tAccountNumber: account.GetAccountNumber(),\n+\t\tSequence:      0,\n+\t\tPubKey:        payerPriv.PubKey(),\n+\t}, builder.GetTx())\n+\trequire.NoError(t, err)\n+\tsigBytes, err := payerPriv.Sign(signBytes)\n+\trequire.NoError(t, err)\n+\tsig.Data = &signing.SingleSignatureData{SignMode: signMode, Signature: sigBytes}\n+\trequire.NoError(t, builder.SetSignatures(sig))\n+\n+\ttxBytes, err := txCfg.TxEncoder()(builder.GetTx())\n+\trequire.NoError(t, err)\n+\treturn txBytes\n+}\n+\n+// TestUnorderedTxRejectedAtExactTimeout runs unordered transfers through\n+// FinalizeBlock. The auth PreBlock removes every nonce whose timeout is at or\n+// before the block time, so a block whose time equals a tx's timeout must not\n+// accept that tx: neither a new one nor a second copy of one already executed,\n+// whose nonce that block's PreBlock has just removed.\n+func TestUnorderedTxRejectedAtExactTimeout(t *testing.T) {\n+\tgapp, payer, recipient, payerPriv := setupBlockGasMeterApp(t, -1)\n+\tctx := gapp.NewContext(true)\n+\trequire.True(t, gapp.AccountKeeper.UnorderedTransactionsEnabled())\n+\n+\t// The genesis block time used by setupBlockGasMeterApp.\n+\tgenTime := time.Unix(1_800_000_000, 0).UTC()\n+\ttimeout := genTime.Add(2 * time.Second)\n+\tproposer := ctx.BlockHeader().ProposerAddress\n+\n+\tfinalize := func(blockTime time.Time, txs ...[]byte) *abci.ResponseFinalizeBlock {\n+\t\tt.Helper()\n+\t\tres, err := gapp.FinalizeBlock(&abci.RequestFinalizeBlock{\n+\t\t\tHeight:          gapp.LastBlockHeight() + 1,\n+\t\t\tTime:            blockTime,\n+\t\t\tTxs:             txs,\n+\t\t\tProposerAddress: proposer,\n+\t\t})\n+\t\trequire.NoError(t, err)\n+\t\trequire.Len(t, res.TxResults, len(txs))\n+\t\t_, err = gapp.Commit()\n+\t\trequire.NoError(t, err)\n+\t\treturn res\n+\t}\n+\tbalance := func() math.Int {\n+\t\treturn gapp.BankKeeper.GetBalance(gapp.NewContext(true), recipient, \"stake\").Amount\n+\t}\n+\thasNonce := func() bool {\n+\t\thas, err := gapp.AccountKeeper.ContainsUnorderedNonce(gapp.NewContext(true), payer.Bytes(), timeout)\n+\t\trequire.NoError(t, err)\n+\t\treturn has\n+\t}\n+\n+\tfirst := signUnorderedTransfer(t, gapp, ctx, payer, recipient, payerPriv, 1, timeout)\n+\tfresh := signUnorderedTransfer(t, gapp, ctx, payer, recipient, payerPriv, 2, timeout)\n+\n+\t// A block one second before the timeout executes the tx and records its nonce.\n+\tres := finalize(timeout.Add(-time.Second), first)\n+\trequire.Zero(t, res.TxResults[0].Code, res.TxResults[0].Log)\n+\trequire.Equal(t, math.NewInt(1), balance())\n+\trequire.True(t, hasNonce())\n+\n+\t// In the block whose time equals the timeout, PreBlock removes the nonce\n+\t// and the ante handler rejects both a repeat of the executed tx and a\n+\t// new tx with the same timeout.\n+\tres = finalize(timeout, first, fresh)\n+\tfor i, txResult := range res.TxResults {\n+\t\trequire.NotZero(t, txResult.Code, \"tx %d was accepted at its timeout\", i)\n+\t\trequire.Contains(t, txResult.Log, \"timeout_timestamp that has already passed\", \"tx %d\", i)\n+\t}\n+\trequire.Equal(t, math.NewInt(1), balance(), \"a tx executed at its timeout\")\n+\trequire.False(t, hasNonce(), \"the nonce was not removed at its timeout\")\n+}"
+    },
+    {
+      "sha": "ad05e8c2cc773e2d71f38821c1e7f83f46bdce56",
+      "filename": "e2e_tests/go.mod",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/e2e_tests%2Fgo.mod",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/e2e_tests%2Fgo.mod",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/e2e_tests%2Fgo.mod?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -12,7 +12,7 @@ replace (\n \tgithub.com/burnt-labs/xion => ../\n \n \t// Cosmos SDK v0.55.2 with the go directive at 1.26.10 (barretenberg-go does not link under go1.26.11 yet)\n-\tgithub.com/cosmos/cosmos-sdk => github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1\n+\tgithub.com/cosmos/cosmos-sdk => github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2\n \n \t// interchaintest requires v11.0.0, which sorts after the SDK 0.55 migration pin.\n \tgithub.com/cosmos/ibc-go/v11 => github.com/cosmos/ibc-go/v11 v11.0.0-20261019144822-2757a8778d05"
+    },
+    {
+      "sha": "bb1b964618857ee06856e6c9e0651eede356d4fc",
+      "filename": "e2e_tests/go.sum",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/e2e_tests%2Fgo.sum",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/e2e_tests%2Fgo.sum",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/e2e_tests%2Fgo.sum?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -186,8 +186,8 @@ github.com/btcsuite/btcd/btcutil v1.2.0 h1:p3+S2g3Q+7G5NOh4Ji+2UrBOrg5Z0Q4ykzShW\n github.com/btcsuite/btcd/btcutil v1.2.0/go.mod h1:/Taflm113pYjUpbWKKQEfa6XOtI/+WS8awxeMZpY75k=\n github.com/burnt-labs/barretenberg-go v0.6.1 h1:iwoubycqlvq/H3nnJmeXATDakWF+eOWEup63gHdG6pI=\n github.com/burnt-labs/barretenberg-go v0.6.1/go.mod h1:2SJlaxo5WVRzoaT+Di/VlSmIzrvPriLklpXqZXvSusI=\n-github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1 h1:p70FD0gbGcu0nxA3OboPRNy9Z3cnBRj2BUC8db03L4I=\n-github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1/go.mod h1:K5/U/86PPEzvvLIriUkxVeDuvIKpX9sUdAMMFwG9K5s=\n+github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2 h1:q4hNhKjMZ8FAzwwIIkFS9WV9HgfXQ6NUhlJGpG+qFWs=\n+github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2/go.mod h1:K5/U/86PPEzvvLIriUkxVeDuvIKpX9sUdAMMFwG9K5s=\n github.com/burnt-labs/tokenfactory v0.55.0-xion.1 h1:4UisIRfHZSMf8BcT5KYHdjKr9ComUZjOOUJPRcL0CA4=\n github.com/burnt-labs/tokenfactory v0.55.0-xion.1/go.mod h1:PwujgS+49yYvynXTsK5WJuYLtRrGlTR/gQAHF3fRyTw=\n github.com/burnt-labs/wasmd v0.70.6-xion.1 h1:V4+34i+22WOEglhEJjC/uKnJM1doa4Wt5S8QQ1OkbDY="
+    },
+    {
+      "sha": "a11f629e4effe8cbca264837bf424800a788d116",
+      "filename": "go.mod",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/go.mod",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/go.mod",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/go.mod?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -9,7 +9,7 @@ replace (\n \tgithub.com/CosmWasm/wasmd => github.com/burnt-labs/wasmd v0.70.6-xion.1\n \n \t// Cosmos SDK v0.55.2 with the go directive at 1.26.10 (barretenberg-go does not link under go1.26.11 yet)\n-\tgithub.com/cosmos/cosmos-sdk => github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1\n+\tgithub.com/cosmos/cosmos-sdk => github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2\n \n \t// dgrijalva/jwt-go is deprecated and doesn't receive security updates.\n \t// See: https://github.com/cosmos/cosmos-sdk/issues/13134"
+    },
+    {
+      "sha": "3e24d4ab069ef9d8fd6d4e3b61e256590448d393",
+      "filename": "go.sum",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/go.sum",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/go.sum",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/go.sum?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -178,8 +178,8 @@ github.com/btcsuite/btcd/btcutil v1.2.0 h1:p3+S2g3Q+7G5NOh4Ji+2UrBOrg5Z0Q4ykzShW\n github.com/btcsuite/btcd/btcutil v1.2.0/go.mod h1:/Taflm113pYjUpbWKKQEfa6XOtI/+WS8awxeMZpY75k=\n github.com/burnt-labs/barretenberg-go v0.6.1 h1:iwoubycqlvq/H3nnJmeXATDakWF+eOWEup63gHdG6pI=\n github.com/burnt-labs/barretenberg-go v0.6.1/go.mod h1:2SJlaxo5WVRzoaT+Di/VlSmIzrvPriLklpXqZXvSusI=\n-github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1 h1:p70FD0gbGcu0nxA3OboPRNy9Z3cnBRj2BUC8db03L4I=\n-github.com/burnt-labs/cosmos-sdk v0.55.2-xion.1/go.mod h1:K5/U/86PPEzvvLIriUkxVeDuvIKpX9sUdAMMFwG9K5s=\n+github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2 h1:q4hNhKjMZ8FAzwwIIkFS9WV9HgfXQ6NUhlJGpG+qFWs=\n+github.com/burnt-labs/cosmos-sdk v0.55.2-xion.2/go.mod h1:K5/U/86PPEzvvLIriUkxVeDuvIKpX9sUdAMMFwG9K5s=\n github.com/burnt-labs/tokenfactory v0.55.0-xion.1 h1:4UisIRfHZSMf8BcT5KYHdjKr9ComUZjOOUJPRcL0CA4=\n github.com/burnt-labs/tokenfactory v0.55.0-xion.1/go.mod h1:PwujgS+49yYvynXTsK5WJuYLtRrGlTR/gQAHF3fRyTw=\n github.com/burnt-labs/wasmd v0.70.6-xion.1 h1:V4+34i+22WOEglhEJjC/uKnJM1doa4Wt5S8QQ1OkbDY="
+    },
+    {
+      "sha": "896080700cd9d86423a76c4a9c00e5edfd1e9275",
+      "filename": "x/abstractaccount/ante.go",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 3,
+      "changes": 10,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/x%2Fabstractaccount%2Fante.go",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/x%2Fabstractaccount%2Fante.go",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/x%2Fabstractaccount%2Fante.go?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -186,7 +186,8 @@ const DefaultUnorderedTxGasCost = uint64(2240)\n //\n //  1. Unordered transactions must be enabled on the chain.\n //  2. The sig.Sequence field must be zero (not applicable for unordered mode).\n-//  3. timeout_timestamp must be present, non-expired, and within the max TTL.\n+//  3. timeout_timestamp must be present, strictly after the block time, and\n+//     within the max TTL.\n //  4. The nonce (sender + timeout_timestamp) is marked as used so the same tx\n //     cannot be replayed within the timeout window.\n func (d BeforeTxDecorator) handleUnorderedTx(ctx sdk.Context, tx sdk.Tx, signerAcc sdk.AccountI, sig *txsigning.SignatureV2, simulate bool) error {\n@@ -211,8 +212,11 @@ func (d BeforeTxDecorator) handleUnorderedTx(ctx sdk.Context, tx sdk.Tx, signerA\n \t\t)\n \t}\n \n-\t// Validate timeout has not already passed\n-\tif timeoutTimestamp.Before(blockTime) {\n+\t// The timeout must be strictly after the block time, as in the SDK's\n+\t// SigVerificationDecorator. The auth PreBlock removes every nonce whose\n+\t// timeout is at or before the block time, so a tx accepted with a timeout\n+\t// equal to the block time could run again in that same block.\n+\tif !timeoutTimestamp.After(blockTime) {\n \t\treturn errors.Wrap(\n \t\t\tsdkerrors.ErrInvalidRequest,\n \t\t\t\"unordered transaction has a timeout_timestamp that has already passed\","
+    },
+    {
+      "sha": "be268fc8601a3085dc7493ea0f4fae882c6a9053",
+      "filename": "x/abstractaccount/ante_test.go",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "blob_url": "https://github.com/burnt-labs/xion/blob/5fdbea28ca711963ffb11c10cdc575295ac014b4/x%2Fabstractaccount%2Fante_test.go",
+      "raw_url": "https://github.com/burnt-labs/xion/raw/5fdbea28ca711963ffb11c10cdc575295ac014b4/x%2Fabstractaccount%2Fante_test.go",
+      "contents_url": "https://api.github.com/repos/burnt-labs/xion/contents/x%2Fabstractaccount%2Fante_test.go?ref=5fdbea28ca711963ffb11c10cdc575295ac014b4",
+      "patch": "@@ -674,6 +674,21 @@ func TestBeforeTx_UnorderedTx(t *testing.T) {\n \t\t\texpOk:            false,\n \t\t\texpErrContains:   \"timeout_timestamp that has already passed\",\n \t\t},\n+\t\t{\n+\t\t\t// The auth PreBlock removes nonces whose timeout is at or before\n+\t\t\t// the block time, so a timeout equal to it must be rejected.\n+\t\t\tdesc:             \"timeout_timestamp equal to block time\",\n+\t\t\ttimeoutTimestamp: blockTime,\n+\t\t\tsimulate:         false,\n+\t\t\texpOk:            false,\n+\t\t\texpErrContains:   \"timeout_timestamp that has already passed\",\n+\t\t},\n+\t\t{\n+\t\t\tdesc:             \"timeout_timestamp one nanosecond after block time\",\n+\t\t\ttimeoutTimestamp: blockTime.Add(time.Nanosecond),\n+\t\t\tsimulate:         false,\n+\t\t\texpOk:            true,\n+\t\t},\n \t\t{\n \t\t\tdesc:             \"timeout_timestamp exceeds max TTL\",\n \t\t\ttimeoutTimestamp: blockTime.Add(abstractaccount.DefaultMaxUnorderedTTL + time.Minute),"
+    }
+  ]
+}

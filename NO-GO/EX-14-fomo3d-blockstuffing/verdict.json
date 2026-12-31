@@ -1,0 +1,113 @@
+{
+ "ex_id": "EX-14",
+ "protocol": "Fomo3D (FoMo3D Long Official)",
+ "chain": "Ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26682522,
+ "state_checked_at": "2026-12-22T01:03:00Z",
+ "min_capital_usd": 0.22,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 1.34,
+ "max_profit_usd": 1.34,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "N/A - target is Ethereum mainnet (treasury chain); no bridge required; gas/stake are native ETH.",
+ "bridge_route_chain_to_eth": "N/A - proceeds are native ETH paid to attacker EOA on Ethereum mainnet; no swap/bridge required.",
+ "private_mempool": "Ethereum: Flashbots Protect RPC (REDACTED) or MEV Blocker (https://rpc.mevblocker.io) for private tx; private bundle via Flashbots Relay eth_sendBundle (relay.flashbots.net), Titan, or bloXroute. Public mempool buy is trivially front-run; later slots cannot be blocked without block stuffing costing >$14 for a $1.34 pot.",
+ "siblings": [
+  "FoMo3D Long 0xA62142888ABa8370742bE823c1782D17A0389Da1: round 174 expired plyr=0, pot 0.001359138010498782 ETH; balance 1,091.187177 ETH (mostly user liabilities + non-sweepable 1.5536 ETH surplus); best net $1.34",
+  "FoMo3D Long round 173 stale storage: pot 0.013591380104987805 ETH but ended=true and won by pID 26045; $0 remaining",
+  "FoMo3D Soon 0x4e8ecF79AdE5e2C49B9e30D795517A81e0Bf00B8: 83.653012 ETH balance, rID 2288 ended=true, pot 8.11e10 wei; buy probe reverts; $0",
+  "FoMo3D Fast 0xF9bA0955b0509AC6138908cCc50d5Bd296E48D7D: 0.495295 ETH balance, rID 50 ended=true, pot 0.0036418 ETH stale; probe buy advances rID to 51 (next-round path), $0 immediate",
+  "Divies 0xc7029Ed9EBa97A096e72607f4340c34049C7AF48 / 0xC0c001140319C5f114F8467295b1F22F86929Ad0: 0.1365 + 0.9389 ETH; referral requires 100 P3D (~$0.37) vs <=$0.0313 bonus; $0",
+  "JekyllIsland 0x4C7B8591C50F4AD308d07D6294F2945e074420F5: 0.4798 ETH member-gated; $0",
+  "PlayerBook 0xD60d353610D9a5Ca478769D371b53CEfAA7B6E4c: 0 ETH registry; PoWH3D P3D 0xb3775fB83F7D12A36E0475aBdD1FCA35c091efBe separate protocol"
+ ],
+ "blockers": [
+  "Live round 174 pot is 0.001359138010498782 ETH (round 173's 0.013565 ETH expired-empty opportunity was already taken and won by pID 26045), 10x smaller than dossier; fork at block 26,682,522 gives best-case gain 971,682,747,664,109 wei = 0.000971682747664109 ETH = $1.44 gross at ETH $1,479.43.",
+  "After gas (848,426 gas x 80,086,986 wei basefee = 0.000067927 ETH = $0.10) net is $1.337 (~$1.34), below the $5 NO-GO threshold by $3.66; even zero-cost exclusion cannot exceed gross $1.44.",
+  "Guaranteeing the 30s last-buyer window requires excluding ~2 mainnet slots: 2 x 60,000,000 gas x 0.080086986 gwei = 0.0096104 ETH = $14.22, making net -$12.88; block stuffing is uneconomic.",
+  "Not loopable: next round pot rolls only 10% (~0.000136 ETH); marginal buy above minimum loses 25.61% per extra ETH (43% gen + 0.73x43% pot return vs 100% paid); one-shot only.",
+  "Sibling Soon/Fast rounds are ended and unavailable (Soon buy reverts; Fast buy only starts next round); airdrop tiers are negative (airDropPot 0.0636 ETH, 25/50/75% prizes < minimum 0.1/1/10 ETH buy); 1.5536 ETH surplus and user vault liabilities are not unprivileged-extractable."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract revert/upgrade/pause/reentrancy/hidden guard",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verified immutable v0.4.24 code hash matches dossier; fork PASS; dry-run withdraw; abort on revert"
+  },
+  {
+   "risk": "Market: ETH price/slippage/liquidity",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Native ETH no slippage; at $1,479/ETH outcome is small and fixed"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/ordering/competitor tx",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Private RPC, preflight, basefee cap, exact nonce; worst-case loss stake 0.00008 ETH + gas ~$0.22"
+  },
+  {
+   "risk": "MEV/front-running/copycats/sandwiching",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Flashbots Protect/MEV Blocker/bundle; cannot prevent later slots without block stuffing >$14; NO-GO"
+  },
+  {
+   "risk": "Bridge contract/delay/wrapped-asset/counterparty",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge required (native ETH on mainnet)"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdiction/gambling/lottery rules",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Review local gambling/promotion law; no KYC/off-chain counterparty; small size"
+  },
+  {
+   "risk": "Counterparty: admin keys/upgradeability/off-chain keeper dependence",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No admin path, no proxy; team functions consumed; contract immutable"
+  },
+  {
+   "risk": "Competition/state change during 30s window",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Re-read plyr/end each block; abort and do not chase if leader changes; stakes already tiny"
+  },
+  {
+   "risk": "Token/receiver behavior (ETH transfer to contract wallet)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use plain EOA sender or simple receive(); script uses EOA"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/Exploit.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/Fomo3DLive.t.sol",
+  "evidence/bridge_exit_checks.json",
+  "evidence/calculations.json",
+  "evidence/fork_live_test.log",
+  "evidence/live_reads_raw.json",
+  "evidence/unverified.json",
+  "verdict.json"
+ ]
+}

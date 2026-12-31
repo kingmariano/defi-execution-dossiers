@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-223",
+  "protocol": "Holdstation Wallet Miniapp",
+  "chain": "World Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Own-swap fee discount only, not profit: all three fillQuote entrypoints accept caller fee=0 vs advertised 0.6% (confirmed fork + live tx a30/8550), but no third-party value is transferred; caller only avoids a fee on their own trade",
+    "Live deep-pool fork roundtrip at World block 39404207: zero Holdstation fee on both legs loses 0.599% (1,000 -> 994.009059550487252796, -$5.99 on $1,000); honest 0.6% loses 1.794% (982.063003946111274150, -$17.94); no positive absolute loop at any size",
+    "Router residual 77.871075336120266330 WLD (~$20.17) + 24.368866 USDC.e (~$24.36) = ~$44.53 is owner-only: 6/6 targeted fork tests at both pins show overpull calldata reverts, buyToken transfers delta only, non-owner withdrawToken reverts, held balances unchanged",
+    "Flashloan cannot help: no Aave V3 pool on World; Balancer V2 Vault 0 USDC.e/WLD; Uniswap V3 0.3%/1% pools could lend but fee $3-$10 per 1,000 worsens already-negative cycle; capital dust $0.01 << $500 so unnecessary",
+    "Dossier '+$5.99 net on 1,000 USDC.e swap' is relative saved fee vs honest baseline, not absolute profit; closing a swap still pays venue fee/slippage >0"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

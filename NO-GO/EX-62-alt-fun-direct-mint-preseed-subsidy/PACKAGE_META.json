@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-62",
+  "protocol": "Alt Fun (Bonding finalizeGraduation direct-mint pre-seed LP subsidy)",
+  "chain": "HyperEVM mainnet (chain ID 999)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.9,
+  "min_capital_usd": 21.5,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No live Graduating token: live API status=graduating returns [] (dataSource live); 0 TokenLaunched/TokenGraduating/TokenGraduated events over blocks 54,514,660..54,540,176; pendingGraduation count 0; latest graduation 2026-12-15T19:57Z (6.2 days ago).",
+    "Max curve value $1,119.66 (NOPONS on-chain at pin; API $1,116.60) at 12.4066% filled vs $9,000 threshold; previewLtUntilGraduation=3,134.32 LT needs ~$7,878.71 additional LT value; canGraduate=false for NOPONS/all curve tokens.",
+    "Maximum theoretical subsidy at a $9,000 graduation is 1bp*$9,000 = $0.90 (<$5), net ~$0.75-0.85 after 75bps sell/0.3% swap; harness rate-pumped $14,400 state gives $1.44, not dossier's $0.72 (dossier ignored setUp rate=2 USD/LT). Dossier mispriced by 2x.",
+    "Forcing graduation on NOPONS costs ~$7,939.88 USDC gross ($7,880.34 net with 75bps fee) and loses ~$2,308-2,350 after locked LP migration to win <=$0.90; not economically viable and not permissionless-profit.",
+    "Live revm/fork precompile limitation: BounceTech LT exchangeRate uses HyperEVM precompile (0x809/L1BlockNumber) not implemented by revm; full live fork finalizeGraduation UNVERIFIED; exact-source equivalence (Bonding 24,418 B/Zap 12,972 B/FeeVault 6,523 B/LPLock 3,904 B/Token 5,454 B/Router 5,573 B/Pair 1,921 B) + harness POC/controls used. Even granting exact behavior, NO-GO due <$5 and no trigger.",
+    "Acquisition minimums: Zap minUsdcAmount=$10, BounceTech minTransactionSize=$10; reserveToken value only ~$0.11-$0.90; min capital ~$20-21.5 (or ~$35 with 0.01ETH HYPE buffer) but no live target to buy for; 187/7,991 pairs not in API active list UNVERIFIED lifecycle (recent events 0)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

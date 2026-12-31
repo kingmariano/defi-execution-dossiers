@@ -1,0 +1,84 @@
+{
+ "ex_id": "EX-66",
+ "protocol": "Aperture LM",
+ "chain": "Polygon PoS (chain id 137)",
+ "pinned_block": 99464028,
+ "latest_recheck_block": 99464814,
+ "live_state_at_pin": {
+  "contract": "0xD83d960deBEC397fB149b51F8F37DD3B5CFA8913",
+  "runtime_keccak": "0x44ab4b1d326b10ecc84b992cc0bea7b645febb042de9d59ce24d48bb9bfc7856",
+  "runtime_size_bytes": 19443,
+  "victim": "0x8470138B6B0C8125853564ece64be21b738819FB",
+  "victim_shib_raw": "807849862699880000000000",
+  "victim_shib": "807849.86269988",
+  "victim_allowance_to_D83d_raw": "115792089237316195423570985008687907853269984665640516770816953870802688955211",
+  "vote_no": "_",
+  "shib_weth_pair": "0x5d7ef765943857649F80907B857358d29aBa3bEB",
+  "pair_reserves": {
+   "SHIB_raw": "7353888817006162163954574",
+   "WETH_raw": "15395257592551631"
+  },
+  "quickswap_quote_weth_out_wei": "1519704211007200",
+  "quickswap_quote_weth_out": "0.0015197042110072",
+  "chainlink_eth_usd_mainnet": "1479.43141913",
+  "chainlink_eth_usd_polygon": "1478.55491849",
+  "chainlink_btc_usd_mainnet": "44824.491",
+  "pol_price_usd_from_WMATIC_USDC_pair": 0.05555961192409125,
+  "base_fee_gwei": 250,
+  "gas_price_gwei": 275
+ },
+ "dossier_restated": {
+  "dossier_pin": 99457318,
+  "dossier_net_usd": 2.7212,
+  "dossier_gross_usd": 2.7322,
+  "dossier_eth_usd": 1797.88,
+  "live_difference": "Live ETH/USD is $1,479.43 vs dossier $1,797.88 (-17.7%), so same WETH output is worth $2.2483 gross, not $2.7322; victim balance/allowance and pair reserves unchanged; bug still live."
+ },
+ "executed_fork_proof": {
+  "test": "test_live_positive_shib at pin 99464028",
+  "victim_before_raw": "807849862699880000000000",
+  "victim_after_raw": "0",
+  "attacker_shib_received_raw": "807849862699880000000000",
+  "weth_out_wei": "1519704211007200",
+  "router_quote_wei": "1519704211007200",
+  "test_gas_used": 871193,
+  "aux_drain_test": "test_live_aux_sushi_and_wbtc_drains PASS: drained 454367535670007115 SUSHI wei and 76 WBTC sat"
+ },
+ "economics_now": {
+  "gross_usd": 2.248298157548219,
+  "gas_used_conservative": 871193,
+  "gas_price_wei": 275000000000,
+  "gas_pol": 0.239578075,
+  "gas_usd": 0.013310864872520829,
+  "net_usd": 2.234987292675698,
+  "min_capital_usd": 0.013310864872520834,
+  "capital_note": "No token purchase; 100 wei msg.value + POL gas only. Fits $500.",
+  "max_primary_net_usd": 2.234987292675698,
+  "aggregate_live_D83d_approvals": {
+   "additional_gross_usd": 0.08085181392043846,
+   "SUSHI": "0.454367535670007115 SUSHI -> 0.838472392933302724 WMATIC = $0.046585",
+   "WBTC": "76 sat = 0.00000076 WBTC * $44,824.491 = $0.034067",
+   "USDC_dust": "$0.0002",
+   "FANS_dust": "2.86157851e-9 FANS (no DEX pair; ~$0)",
+   "extra_gas_usd_est": 0.007181079841188794,
+   "aggregate_max_gross_usd": 2.329149971468657,
+   "aggregate_max_net_usd": 2.308658026754948,
+   "max_profit_usd": 2.3087
+  },
+  "repatriation_across_polygon_to_eth": {
+   "fee_weth": "10090137513547",
+   "fee_usd": 0.014927,
+   "output_weth": "1509614073493653",
+   "output_usd": 2.2334,
+   "fill_sec": 6,
+   "net_after_gas_and_bridge_usd": 2.218
+  }
+ },
+ "thresholds": {
+  "campaign_no_go_profit_threshold_usd": 5,
+  "shortfall_vs_5_usd": 2.765013,
+  "loopable": false,
+  "reason_not_loopable": "One-shot victim balance (807,849.86269988 SHIB) drained to zero; allowance remains but no balance. Only re-armed if victim receives more SHIB. No repeated extraction now.",
+  "gas_sensitivity": "Profitable up to extreme gas spikes; base fee 250 gwei costs ~$0.012-0.013; still positive at >1,000x base fee."
+ }
+}

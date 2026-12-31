@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-339",
+  "protocol": "Daejin \u2014 CLOB settlement program (orphan LP fee fold)",
+  "chain": "Solana (mainnet-beta)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": false,
+  "pinned_block": "487644757",
+  "state_checked_at": "2026-12-30T03:30:00Z",
+  "min_capital_usd": 50.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (Solana; required 50 USDC LP deposit self-funded, original capture would be atomic add_liquidity->claim_lp_fees->withdraw; current live state yields 0 claim)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Solana: Relay/deBridge aggregator or CEX to acquire SOL (gas) + 50 USDC (SPL mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v); fee ~$0.2-1 + gas, seconds-minutes; fallback CEX SOL/USDC withdrawal then SPL transfer. Profit path currently closed so no funding recommended.",
+  "bridge_route_chain_to_eth": "USDC on Solana is native canonical SPL USDC; exit via Relay/deBridge Solana USDC -> Ethereum USDC/ETH, or CEX deposit USDC/SOL -> withdraw ETH; fee ~$0.2-1, seconds-minutes; fallback Wormhole/Mayan/Cex. Not applicable at 0 live profit.",
+  "private_mempool": "Solana has no public EVM-style mempool/Flashbots; tx forwarded to leaders/TPU. Mitigation if live: direct low-latency RPC/QUIC TPU or Jito bundle (sendBundle), single atomic tx add_liquidity(50 USDC)->claim_lp_fees->withdraw; copycat can replicate permissionless ix so first LP wins. At live pin no opportunity exists.",
+  "siblings": [
+    "Daejin CLOB market 883 BVQYgySANQ6TVhx1vhkfdtvAYKbXCigkafRAvUTkt4Uk: at dossier slot 487058414 lp_shares=0, lp_fees=880,571,499 raw; LIVE at slot 487644757 lp_shares=50,000,000, lp_fees=0, existing LP position CN4brGDZZh3ZzwGqJQApntZ3PGJRGABJXjuSunvGz6BP already holds shares and claimed fees -> CAPTURED.",
+    "All 55 ClobMarket accounts scanned fresh: 0 active markets with lp_shares==0 && lp_fees>0. Resolved markets with lp_fees>0: market 394 Erbz3eB9jEtpofZKaVLdxywSaemcuekNqhecUt7DzQks 16.916674 USDC (resolved=1; LiteSVM add_liquidity reverts MarketInactive 6020); market 384 0.031612 USDC resolved; market 399 0.010503 USDC resolved.",
+    "No other Daejin protocol/sibling deployment found; deployed ELF hash unchanged 61a2bda80eeab7d281f37799051be30984b56630ff0e23fcfd82e86bfb3ff0ba; no duplicate dossier in pocs/INDEX.csv or prior reports."
+  ],
+  "blockers": [
+    "Opportunity already captured: fresh pin slot 487644757 (2026-12-30) market 883 has lp_shares=50,000,000 raw (50 USDC) and lp_fees=0 raw, versus dossier slot 487058414 lp_shares=0 and lp_fees=880,571,499 raw; vault fell 2,120.000059 -> 1,283.050926 USDC.",
+    "Existing LP position CN4brGDZZh3ZzwGqJQApntZ3PGJRGABJXjuSunvGz6BP (owner 78m79PCcHhQ5MyuNKWPQYB4Z3Epwo6mDZJ8S4MyMYLqF) holds 50,000,000 shares, reward_debt 886,949,133 raw vs total entitlement 888,060,219 raw (pending 1,111,086 raw = $1.11); original ~880.57 USDC fees already folded/claimed by it.",
+    "Fresh LiteSVM test with deployed ELF + live pinned accounts: new attacker add_liquidity(50 USDC) succeeds but claim_lp_fees credits 0 raw (reward_debt initialized to current accrued fees); no withdraw possible -> net loss of gas/opportunity, expected profit $0.",
+    "Only remaining orphan fee markets are resolved: market 394 16.916674 USDC reverts MarketInactive (6020) on add_liquidity; markets 384/399 <$0.04; 0 active markets with orphan fees. All 55 markets scanned.",
+    "Deployed program unchanged (ELF sha256 matches dossier) so no new bug; path is closed purely by state change."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/state: opportunity already captured by first LP; new LP earns 0 claim",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; preflight.js aborts on lp_fees==0/lp_shares>0; monitor for a new market with active lp_fees if protocol fixed bug"
+    },
+    {
+      "risk": "Smart contract: resolved markets with orphan fees (market 394) blocked by MarketInactive 6020",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "LiteSVM fresh simulation proves revert; do not send transactions"
+    },
+    {
+      "risk": "Smart contract: deployed program upgrade or account layout change",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "ProgramData ELF sha256 verified unchanged (61a2bda8...); upgraded authority BshXA5...; re-verify programdata before any future attempt"
+    },
+    {
+      "risk": "Market/competition: copycat/keeper captures orphan fees first if a new orphan market appears",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "First LP deposit closes window; would require atomic bundle/direct TPU and pre-signed tx if re-opened"
+    },
+    {
+      "risk": "Execution: Solana transaction fees/priority fees, blockhash expiry, RPC failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "At current state expected profit $0; do not broadcast; if re-opened, use fresh blockhash and priority fee"
+    },
+    {
+      "risk": "MEV/ordering on Solana: no private mempool; leader/TPU visibility and copycat replication",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use direct low-latency RPC/Jito bundle and atomic transaction; moot at current closed state"
+    },
+    {
+      "risk": "Bridge/funding: ETH<->Solana bridge delay/fee or SPL USDC account rent",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No funding needed for NO-GO; use Relay/deBridge/CEX fallback if ever re-opened"
+    },
+    {
+      "risk": "Regulatory/legal/counterparty: Daejin frontend/program governance, sanctions/KYC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No on-chain action; permissionless program analyzed read-only"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/attempt_fee_capture.js",
+    "broadcast/preflight.js",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/all_markets_decoded.json",
+    "evidence/all_markets_scan_fresh.json",
+    "evidence/amm883_fresh.json",
+    "evidence/config_fresh.json",
+    "evidence/dossier_pinned_snapshot_slot487058414.json",
+    "evidence/dossier_poc_run_slot487058414.log",
+    "evidence/fresh_snapshot_market394.json",
+    "evidence/fresh_snapshot_market883_slot487641548.json",
+    "evidence/fresh_state_decoded.json",
+    "evidence/litesvm_fresh_market394_output.log",
+    "evidence/litesvm_fresh_market394_test.js",
+    "evidence/litesvm_fresh_market883_output.log",
+    "evidence/litesvm_fresh_market883_test.js",
+    "evidence/lp_position_existing_fresh.json",
+    "evidence/market883_fresh.json",
+    "evidence/mint_usdc_fresh.json",
+    "evidence/overlap_check.txt",
+    "evidence/preflight_run.log",
+    "evidence/program_and_dossier_diff.json",
+    "evidence/program_fresh.json",
+    "evidence/programdata_fresh.json",
+    "evidence/solana_getSlot_fresh.json",
+    "evidence/vault883_fresh.json",
+    "verdict.json"
+  ]
+}

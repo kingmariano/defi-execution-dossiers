@@ -1,0 +1,114 @@
+{
+ "ex_id": "EX-39",
+ "protocol": "Fractional Art",
+ "chain": "Ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26682390,
+ "state_checked_at": "2026-12-22T01:01:16Z",
+ "min_capital_usd": 0.1341,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "None \u2014 Ethereum mainnet is the treasury chain; gas paid in native ETH already on Ethereum",
+ "bridge_route_chain_to_eth": "None \u2014 Basket ERC721 + five ERC1155 items remain on Ethereum; sell on OpenSea/Rarible for ETH/WETH and unwrap WETH on Ethereum; fallback hold transferable NFTs",
+ "private_mempool": "Flashbots Protect (REDACTED) or MEV Blocker (https://rpc.mevblocker.io) \u2014 atomic helper + private tx; exact command in broadcast/README.md",
+ "siblings": [
+  "VaultFactory 0x04BB... other 1,255 vaults scanned live: no other inactive zero-supply vault",
+  "V2 factory 0x5728 (15 vaults) and 0x718c (1 vault) live: no zero-supply inactive; 0x8bd7 0 vaults",
+  "V1.0/V1.1 factories 2,509 + 4,616 vaults: no inactive zero-supply vaults in prior full scan; live vaultCount unchanged",
+  "Old V2 vault 4 0x0551... (5000 ETH reserve) exists but requires 5000 ETH capital + 2-day auction, not relied on"
+ ],
+ "blockers": [
+  "Zero live order-book exit: OpenSea the-healing-project all five items + Basket have bestListing=null, bestOffer=null, lastSale=null; collection listedItemCount=0, ownerCount=0, volume=0, floorPrice=null, topOffer=null",
+  "No credible exit on other reachable venues: Rarible pages show no buy/offer/bid/price markers (API 403 key required); Blur collection HTTP 404; LooksRare/X2Y2 HTTP 403 Cloudflare; Reservoir API unreachable",
+  "Realizable expected profit now $0 and max realizable $0 are below $5 minimum; extraction costs $0.134 gas for assets with $0 current cash exit",
+  "Historical 0.0365 ETH/fraction launch quote (nominal $271.35 mark / $542,690.91 launch-implied theoretical) is not a live bid and not realizable"
+ ],
+ "risks": [
+  {
+   "risk": "Market exit: zero bids/listings/sales; no realizable exit >= $5",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "NO-GO; do not spend gas; only reconsider with live reproducible bid/order >= $5 net pinned on a reachable venue"
+  },
+  {
+   "risk": "Smart contract: state changes before broadcast or call reverts",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Atomic constructor preflight checks state=inactive, fractionsID=28, supply=0, Basket owner=Vault, five item balances=1; reverts atomically"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Forge dry-run, chain-id check, private RPC, key only env never file, single atomic tx"
+  },
+  {
+   "risk": "MEV/front-run/copycat of public approval+redeem",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Single-tx helper plus Flashbots Protect/MEV Blocker private submission; moot at $0 realizable exit"
+  },
+  {
+   "risk": "Bridge/cross-chain repatriation",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "None required; assets and any ETH exit stay on Ethereum treasury chain"
+  },
+  {
+   "risk": "Regulatory/legal",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless NFT transfer/withdraw; no KYC/securities action; user jurisdiction compliance"
+  },
+  {
+   "risk": "Counterparty/admin: factory owner/curator upgrade or pull",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Vault standalone immutable, no proxy/pause; no admin function affecting inactive redeem"
+  },
+  {
+   "risk": "Non-realizable valuation marks mistaken for cash",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Explicitly label 0.0365 ETH historical mark and 365 ETH launch-implied theoretical as non-bid/non-realizable; verdict uses $0"
+  },
+  {
+   "risk": "Worst-case loss including gas",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Attempting extraction loses $0.134 gas for assets with $0 current exit; no principal/bridge/lock"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Redeem.s.sol",
+  "broadcast/src/FractionalRedeemer.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/code_hash_pin_comparison.json",
+  "evidence/fork_test.log",
+  "evidence/fork_test.t.sol",
+  "evidence/live_state_eth.json",
+  "evidence/market_liquidity_check.json",
+  "evidence/sibling_scan_eth.json",
+  "evidence/unverified_blockers.md",
+  "evidence/verified_source_excerpts.md",
+  "verdict.json"
+ ]
+}

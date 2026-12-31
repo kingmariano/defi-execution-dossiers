@@ -1,0 +1,160 @@
+{
+ "ex_id": "EX-77",
+ "protocol": "Chisino (pUSD StableYieldWrapper / ScratchGame / FeeDistributor JIT yield reward capture)",
+ "chain": "MegaETH mainnet",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 35105418,
+ "state_checked_at": "2026-12-22T01:20:29Z",
+ "min_capital_usd": 2.0,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Aave V3 MegaETH Pool 0x7e324AbC5De01d112AfC03a584966ff199741C28, USDm 0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7, ~2,447,608.75 USDm aToken liquidity, FLASHLOAN_PREMIUM_TOTAL=5 (0.05%)",
+ "flashloan_fee_usd": 0.38,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -2.58,
+ "max_profit_usd": 0.0,
+ "maturity_days": 65.43,
+ "maturity_date": "2027-02-25T11:42:31Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->MegaETH canonical OP Stack L1StandardBridge 0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75 (native ETH deposit / depositETH), L1 gas only, ~1-2 min, no protocol minimum; fallbacks Rabbithole LI.FI/Aori, Across, Stargate, deBridge, Portal/Wormhole, Relay (quotes UNVERIFIED; LI.FI 429); gas token native ETH on MegaETH; USDm via Rabbithole USDm Bridge USDC->USDm 1:1 or DEX/LI.FI",
+ "bridge_route_chain_to_eth": "MegaETH->ETH canonical OP Stack L2StandardBridge 0x4200000000000000000000000000000000000010, 7-day nominal challenge + L1 prove/finalize gas; fast fallbacks LI.FI/Aori Rabbithole, Relay, deBridge, Across (seconds-minutes, quote UNVERIFIED); swap USDm->USDC/ETH via Rabbithole USDm Bridge (USDC->USDm 1:1 documented; reverse 1:1 UNVERIFIED)/DEX/LI.FI, or hold USDm; no profit to repatriate now",
+ "private_mempool": "MegaETH OP Stack single centralized sequencer, no public mempool and no documented Flashbots Protect/MEV Blocker/builder endpoint; submit single atomic flashloan tx directly via official/sequencer RPC https://mainnet.megaeth.com/rpc (env RPC_URL); sequencer/RPC sees pending txs and orders by priority fee; mitigation single atomic tx, direct low-latency RPC, preflight; copycats can race play() once yield threshold crossed",
+ "siblings": [
+  {
+   "target": "Chisino historical harvest window (same deployed contracts)",
+   "chain": "MegaETH mainnet",
+   "address": "pUSD 0x4fd02a1A80923cE1D7E70A8719421431Ea286941 / Game 0xe237cbd7a4A758250b0906EBf2BaBa8CDd88B7C6",
+   "tvl_or_liquidity": "7,819.98 USDm managed; pending 308.323 pUSD at block 33181738",
+   "estimated_extractable_usd": 129.89,
+   "status": "historical proof only (window already harvested); not live",
+   "evidence": "evidence/fork_test.log historical real Aave flashloan +129.891530 USDm"
+  },
+  {
+   "target": "Chisino current pending yield (target)",
+   "chain": "MegaETH mainnet",
+   "address": "pUSD 0x4fd02a1A80923cE1D7E70A8719421431Ea286941",
+   "tvl_or_liquidity": "pending 3.470049 pUSD; eligibleSupply 1,575.331611 pUSD; Aave USDm liquidity 2,447,608.75",
+   "estimated_extractable_usd": 0,
+   "status": "live but negative at every size; 65.43d to flashloan break-even; 154.02d to $5 net",
+   "evidence": "evidence/calculations.json; evidence/fork_test.log"
+  },
+  {
+   "target": "Chisino StakingManager v2 / HOUSE",
+   "chain": "MegaETH mainnet",
+   "address": "0xAE8047974f837cD7D1675ABC387013e6D683f559 / HOUSE 0xC1D160c29d7278F02C67Da8bC8e046D759Fe7352",
+   "tvl_or_liquidity": "totalStaked 0; 100M HOUSE all held by Safe (excluded); 44.037 pUSD epoch dividends stranded",
+   "estimated_extractable_usd": 0,
+   "status": "no permissionless reward path",
+   "evidence": "dossier state + live reads"
+  },
+  {
+   "target": "Chisino TicketClaimVault / PrizePool / ChisinoProtocol v2-v1",
+   "chain": "MegaETH mainnet",
+   "address": "0x0C2336821E0769AD3e12Bb306992637197791589 / 0xbc8582eb31fFd0202d241620c967f5914388888a / 0xed0A1FD73C035AcaEe682a39c32132169f30e2e1",
+   "tvl_or_liquidity": "6,042.53 / 1.315 / 285.58 pUSD; ticket value 1.543 < 3.0 maturity",
+   "estimated_extractable_usd": 0,
+   "status": "tickets not mature; prize/protocol role-gated; no unprivileged extraction",
+   "evidence": "live balance reads + dossier traces"
+  },
+  {
+   "target": "Cross-chain / duplicate check",
+   "chain": "all",
+   "address": "n/a",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "no other Chisino chains/factory; other EX JIT dossiers EX-25/42/47 are different protocols/chains",
+   "evidence": "pocs/INDEX.csv; grep over extractables/"
+  }
+ ],
+ "blockers": [
+  "Live pendingYieldAssets is 3.470049 pUSD at block 35105418, 4.0x below the 13.732339 pUSD Aave flashloan break-even and 7.2x below the $500-budget direct-capital break-even 25.026417 pUSD",
+  "All current-state sizes lose money: optimal Aave flashloan X=765.41 USDm nets -2.817 pUSD before gas (guard sim at block 35106516: X=766.08, net -2.8167); $500 direct capital nets -2.584 pUSD (fork measured -2.584122); unlimited own-capital asymptote -1.265 pUSD",
+  "Yield accrual at measured 0.15683908 pUSD/day requires 65.43 days to flashloan break-even (2027-02-25T11:42:31Z) and 154.02 days for $5 net (2027-05-25T01:56:13Z); no permissionless way to manufacture yield",
+  "No fund lock (flashloan route gas/bridge only, min ~$2); no positive verdict category fits while expected net is negative -> no_go",
+  "One-shot race: any play() harvests pending yield and resets the bucket; MegaETH single sequencer sees pending tx, no private bundle",
+  "USDm exit/bridge quotes UNVERIFIED (LI.FI 429); negative live net is decisive independent of exit"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: pUSD/controller/game/rewarder upgrade, pause, adapter migration or exclusion/rewarder change",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Six codehash checks + paused/migration/exclusion/owner/rewarder guards in script preflight; revert on mismatch; dry-run first"
+  },
+  {
+   "risk": "Smart contract: unverified controller/game source or hidden guard; reentrancy/rounding",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Bytecode hashes pinned; fork executions at live and historical pins plus negative controls match; pUSD verified source saved"
+  },
+  {
+   "risk": "Market: yield accrual slows/stops, Aave reserve changes, USDm depeg",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Re-read pendingYieldAssets/cooldown immediately pre-execution; hard MIN_PENDING_YIELD/MIN_NET guards; abort if below threshold"
+  },
+  {
+   "risk": "Market/competition: another player/competitor calls play() first, harvesting and resetting pending yield",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Single atomic flashloan tx; monitor lastHarvest/pendingYield; low-latency RPC; abort if lastHarvest changed"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/key handling, wrong chain, failed bridge",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Chain-id 4326 + codehash preflight; env-only private key; dry-run default; canonical bridge + fallbacks; negligible L2 gas"
+  },
+  {
+   "risk": "MEV/front-running: centralized sequencer sees pending tx; copycat/sequencer reorder or censorship",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Atomic single-tx attack; direct official/sequencer RPC; no public mempool; no private bundle available -> residual sequencer risk"
+  },
+  {
+   "risk": "Bridge: canonical OP Stack bridge contract/sequencer risk, 7-day exit challenge, third-party solver risk",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Canonical bridge for gas; fast LI.FI/Aori/Rabbithole/Relay/deBridge/Across fallbacks; quotes UNVERIFIED; keep profit as USDm if needed"
+  },
+  {
+   "risk": "Regulatory/legal: stablecoin/gaming reward activity, sanctions/KYC, jurisdiction",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless on-chain contracts; user confirms jurisdiction; small size; no legal advice"
+  },
+  {
+   "risk": "Counterparty: Safe admin, Aave pool/oracle, USDm issuer, controller/keeper dependencies",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Read-only preflight each run; abort on code/role changes; atomic flashloan; no keeper/victim reliance"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Ex77Attack.s.sol",
+  "broadcast/script/Ex77Borrower.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/Ex77Fork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/block_33181738.json",
+  "evidence/block_35105418.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_guard_revert.log",
+  "evidence/calculations.json",
+  "evidence/code_hashes.json",
+  "evidence/exit_bridge_checks.json",
+  "evidence/fork_test.log",
+  "evidence/liveness.json",
+  "evidence/pUSD_verified_source.sol",
+  "evidence/rpc_reads_live.json",
+  "verdict.json"
+ ]
+}

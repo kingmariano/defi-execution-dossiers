@@ -1,0 +1,663 @@
+NOTE: The EX53Live.log section below includes an early FAIL of test_Live_Pair5k due to an interface return-type declaration typo in our first harness (declared 3 return values for withdrawPair which returns 2); the corrected call is EX53Live2 test_Pair5kFixed which PASSES with finalUSDC=5002231871, finalUSDT=5012536012, delta=14,767,883. No exploit failure.
+
+EX-53 fork test logs (all at Linea block 32957423 except siblings Base=73559000 BSC=140743100; public RPC rpc.linea.build/mainnet.base.org/bsc.publicnode.com).
+
+================================================================================
+SOURCE EX53Live.t.sol
+COMMAND forge test --match-contract EX53Live -vv
+Compiling 21 files with Solc 0.8.24
+Solc 0.8.24 finished in 4.04s
+Compiler run successful with warnings:
+Warning (9302): Return value of low-level calls not used.
+   --> test/EX53Live.t.sol:127:22:
+    |
+127 |             if(sh>1) PCL.call(abi.encodeWithSignature("withdrawPair(uint256,bool,uint256,uint256)",sh-1,true,0,0));
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+   --> test/EX53Live.t.sol:128:13:
+    |
+128 |             PCL.call(abi.encodeWithSignature("withdrawAll()"));
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+   --> test/EX53Live.t.sol:170:17:
+    |
+170 |         if(oks) SIB.call(abi.encodeWithSignature("withdrawAll()"));
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX53Live.t.sol:58:9:
+   |
+58 |         uint256 ret=IPCL(PCL).withdrawAll();
+   |         ^^^^^^^^^^^
+
+
+Ran 9 tests for test/EX53Live.t.sol:EX53Live
+[PASS] test_Live_Minimal() (gas: 3805843)
+Logs:
+  deposit: 100000
+  shares: 94838
+  finalUSDC: 2056471
+  profit: 1956471
+  gasDeposit: 2940824
+  gasWithdrawAll: 1087902
+  pclUSDT_after: 0
+
+[FAIL: EvmError: Revert] test_Live_Pair5k() (block: 32957423) (gas: 3996826)
+[PASS] test_NegFrontRun() (gas: 3159206)
+Logs:
+  pclUSDT_after_victim_deposit: 1955213
+  zeroShare_thief_ok: 0
+  thief_usdc: 0
+  thief_usdt: 0
+
+[PASS] test_NegRepeat() (gas: 4064681)
+Logs:
+  repeat_ok: 0
+  after1: 2056471
+  after2: 2056471
+
+[PASS] test_NegSibling() (gas: 2097062)
+Logs:
+  sibling_deposit_ok: 1
+  sibling_delta: -20008
+
+[PASS] test_NegZeroShares() (gas: 2183502)
+Logs:
+  zeroShares_withdrawAll_ok: 0
+  zeroShares_ret: 0x2c5211c6
+  zeroShares_usdcOut: 0
+  zeroShares_usdtOut: 0
+  pclUSDT_after_zeroCall: 363
+
+[PASS] test_OptimizePair() (gas: 57253861)
+Logs:
+  X: 100000000
+    delta: 5492219
+  X: 1000000000
+    delta: 12509788
+  X: 5000000000
+    delta: 14767883
+  X: 10000000000
+    delta: 15119926
+  X: 50000000000
+    delta: 15415798
+  X: 100000000000
+    delta: 15453721
+  X: 500000000000
+    delta: 15484212
+  X: 1000000000000
+    delta: 15488032
+  asym_100_5000: 14688401
+  asym_5000_100: 5492219
+  asym_0_5000: 0
+  asym_5000_0: 0
+  asym_1000_10000: 15119926
+  asym_10000_1000: 12509788
+
+[PASS] test_OptimizeSingle() (gas: 50626388)
+Logs:
+  D: 100
+    sh: 0
+    delta: -999999999
+  D: 1000
+    sh: 0
+    delta: -999999999
+  D: 10000
+    sh: 0
+    delta: -999999999
+  D: 100000
+    sh: 94838
+    delta: 1956471
+  D: 500000
+    sh: 474201
+    delta: 1974777
+  D: 1000000
+    sh: 948404
+    delta: 1997588
+  D: 5000000
+    sh: 4741603
+    delta: 2177186
+  D: 10000000
+    sh: 9482467
+    delta: 2394737
+  D: 50000000
+    sh: 47383492
+    delta: 3897755
+  D: 100000000
+    sh: 94694978
+    delta: 5328632
+  D: 200000000
+    sh: 189100872
+    delta: 7279344
+  D: 300000000
+    sh: 283218208
+    delta: 8532673
+  D: 310000000
+    sh: 292614120
+    delta: 8633127
+  D: 320000000
+    sh: 0
+    delta: -888888888
+
+[PASS] test_StateSnapshot() (gas: 361129)
+Logs:
+  ST: pinned
+    hT0: 236070
+    hT1: 289596368
+    hShares: 288689050
+    pBal0: 0
+    pBal1: 363
+    pTS0: 54442512
+    pTS1: 222083473
+    rate: 1054767541165228349
+    pending: 1834202522751340136
+    totalRewards: 84974471866377369
+  USDC_PCL: 0
+  USDT_PCL: 363
+  USDC_HYP: 236070
+  USDT_HYP: 9563
+
+Suite result: FAILED. 8 passed; 1 failed; 0 skipped; finished in 38.75s (143.49s CPU time)
+
+Ran 1 test suite in 38.76s (38.75s CPU time): 8 tests passed, 1 failed, 0 skipped (9 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/EX53Live.t.sol:EX53Live
+[FAIL: EvmError: Revert] test_Live_Pair5k() (block: 32957423) (gas: 3996826)
+
+Encountered a total of 1 failing tests, 8 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+================================================================================
+SOURCE EX53Live2.t.sol
+COMMAND forge test --match-contract EX53Live2 -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 5.01s
+Compiler run successful with warnings:
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Live2.t.sol:65:22:
+   |
+65 |             if(sh>1) PCL.call(abi.encodeWithSignature("withdrawPair(uint256,bool,uint256,uint256)",sh-1,true,0,0));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Live2.t.sol:66:13:
+   |
+66 |             PCL.call(abi.encodeWithSignature("withdrawAll()"));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX53Live2.t.sol:22:9:
+   |
+22 |         uint256 b0 = IERC20x(USDC).balanceOf(address(this));
+   |         ^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/EX53Live2.t.sol:23:9:
+   |
+23 |         uint256 b1 = IERC20x(USDT).balanceOf(address(this));
+   |         ^^^^^^^^^^
+
+
+Ran 6 tests for test/EX53Live2.t.sol:EX53Live2
+[FAIL: ERC1155: transfer to non-ERC1155Receiver implementer] test_AtomicHelper() (block: 32957423) (gas: 4108140)
+[PASS] test_MaxAsymptote() (gas: 29899493)
+Logs:
+  X: 10000000000
+    delta: 15119926
+  X: 100000000000
+    delta: 15453721
+  X: 500000000000
+    delta: 15484212
+  X: 1000000000000
+    delta: 15488032
+  X: 10000000000000
+    delta: 15491473
+  X: 100000000000000
+    delta: 15491818
+  X: 1000000000000000
+    delta: 15491853
+
+[PASS] test_NegFrontRunTinyDeposit() (gas: 5347151)
+Logs:
+  pclUSDT_after_victim_deposit: 1955213
+  thief_usdc: 2056473
+  thief_usdt: 0
+  victim_usdc: 0
+  victim_shares: 94838
+
+[PASS] test_Pair5kFixed() (gas: 4274949)
+Logs:
+  finalUSDC: 5002231871
+  finalUSDT: 5012536012
+  delta: 14767883
+
+[PASS] test_PostDepositState() (gas: 3073876)
+Logs:
+  afterDep_pclUSDC: 0
+  afterDep_pclUSDT: 1955213
+  afterDep_hT0: 229946244
+  afterDep_hT1: 10295693061
+  afterDep_hShares: 10512384285
+  afterDep_pTS1: 9911712262
+  afterDep_rate: 1055109490295119799
+  afterDep_pending: 0
+
+[PASS] test_Under500Optimize() (gas: 59819201)
+Logs:
+  pair_total: 50000000
+    delta_50_50: 3052880
+  pair_total: 100000000
+    delta_50_50: 3988285
+  pair_total: 200000000
+    delta_50_50: 5492219
+  pair_total: 300000000
+    delta_50_50: 6648384
+  pair_total: 400000000
+    delta_50_50: 7564903
+  pair_total: 500000000
+    delta_50_50: 8309290
+  500_e_50_450: 10270536
+  500_e_100_400: 9887994
+  500_e_150_350: 9444965
+  500_e_200_300: 8925873
+  500_e_250_250: 8309290
+  500_e_300_200: 7564903
+  500_e_400_100: 5492219
+  500_e_450_50: 3988285
+
+Suite result: FAILED. 5 passed; 1 failed; 0 skipped; finished in 2.09s (3.20s CPU time)
+
+Ran 1 test suite in 2.10s (2.09s CPU time): 5 tests passed, 1 failed, 0 skipped (6 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/EX53Live2.t.sol:EX53Live2
+[FAIL: ERC1155: transfer to non-ERC1155Receiver implementer] test_AtomicHelper() (block: 32957423) (gas: 4108140)
+
+Encountered a total of 1 failing tests, 5 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
+
+================================================================================
+SOURCE EX53Opt2.t.sol
+COMMAND forge test --match-contract EX53Opt2 -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 3.48s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/EX53Opt2.t.sol:62:13:
+   |
+62 |             int256 d; uint256 o0; uint256 o1;
+   |             ^^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/EX53Opt2.t.sol:66:10:
+   |
+66 |         (int256 d,,)=runPair(18e6, 480e6); emit log_named_int("total498_delta",d);
+   |          ^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Opt2.t.sol:51:22:
+   |
+51 |             if(sh>1) PCL.call(abi.encodeWithSignature("withdrawPair(uint256,bool,uint256,uint256)",sh-1,true,0,0));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Opt2.t.sol:52:13:
+   |
+52 |             PCL.call(abi.encodeWithSignature("withdrawAll()"));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/EX53Opt2.t.sol:EX53Opt2
+[PASS] test_HelperGas() (gas: 4302098)
+Logs:
+  deploy_gas: 684969
+  approve_gas: 119852
+  attack_gas: 3662480
+  delta: 10475980
+  helper: 0x8770969CC5e7fFb9b76dA997b97073Cc83dbF142
+
+[PASS] test_Opt500() (gas: 51305523)
+Logs:
+  a0: 12000000
+    delta: 10528062
+    out0: 14139247
+    out1: 496388815
+  a0: 14000000
+    delta: 10515144
+    out0: 16138965
+    out1: 494376179
+  a0: 16000000
+    delta: 10502157
+    out0: 18138681
+    out1: 492363476
+  a0: 18000000
+    delta: 10489103
+    out0: 20138396
+    out1: 490350707
+  a0: 20000000
+    delta: 10475980
+    out0: 22138109
+    out1: 488337871
+  a0: 22000000
+    delta: 10462787
+    out0: 24137821
+    out1: 486324966
+  a0: 24000000
+    delta: 10449525
+    out0: 26137531
+    out1: 484311994
+  a0: 26000000
+    delta: 10436195
+    out0: 28137240
+    out1: 482298955
+  a0: 28000000
+    delta: 10422792
+    out0: 30136947
+    out1: 480285845
+  a0: 30000000
+    delta: 10409319
+    out0: 32136653
+    out1: 478272666
+  total498_delta: 10475980
+  total495_delta: 10475980
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.56s (944.68ms CPU time)
+
+Ran 1 test suite in 1.57s (1.56s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+
+================================================================================
+SOURCE EX53Opt3.t.sol
+COMMAND forge test --match-contract EX53Opt3 -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.61s
+Compiler run successful with warnings:
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Opt3.t.sol:26:22:
+   |
+26 |             if(sh>1) PCL.call(abi.encodeWithSignature("withdrawPair(uint256,bool,uint256,uint256)",sh-1,true,0,0));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Opt3.t.sol:27:13:
+   |
+27 |             PCL.call(abi.encodeWithSignature("withdrawAll()"));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 1 test for test/EX53Opt3.t.sol:EX53Opt3
+[PASS] test_Fine() (gas: 81338578)
+Logs:
+  total500_a0: 8000000
+    delta: 9522313
+  total500_a0: 9000000
+    delta: 9912269
+  total500_a0: 10000000
+    delta: 10254401
+  total500_a0: 11000000
+    delta: 10534496
+  total500_a0: 12000000
+    delta: 10528062
+  total500_a0: 13000000
+    delta: 10521611
+  total500_a0: 14000000
+    delta: 10515144
+  total500_a0: 15000000
+    delta: 10508658
+  total500_a0: 16000000
+    delta: 10502157
+  total497_a0: 8000000
+    delta: 9522313
+  total497_a0: 10000000
+    delta: 10254401
+  total497_a0: 12000000
+    delta: 10508658
+  total497_a0: 14000000
+    delta: 10495639
+  total497_a0: 16000000
+    delta: 10482550
+  total495_a0: 8000000
+    delta: 9522313
+  total495_a0: 10000000
+    delta: 10254401
+  total495_a0: 12000000
+    delta: 10495639
+  total495_a0: 14000000
+    delta: 10482550
+  total495_a0: 16000000
+    delta: 10469392
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.39s (696.41ms CPU time)
+
+Ran 1 test suite in 1.39s (1.39s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+================================================================================
+SOURCE EX53Large.t.sol
+COMMAND forge test --match-contract EX53Large -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.49s
+Compiler run successful with warnings:
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Large.t.sol:25:22:
+   |
+25 |             if(sh>1) PCL.call(abi.encodeWithSignature("withdrawPair(uint256,bool,uint256,uint256)",sh-1,true,0,0));
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> test/EX53Large.t.sol:26:13:
+   |
+26 |             PCL.call(abi.encodeWithSignature("withdrawAll()"));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 1 test for test/EX53Large.t.sol:EX53Large
+[PASS] test_LargerGrid() (gas: 34169257)
+Logs:
+  P: 500000000
+    delta: 10533783
+  P: 700000000
+    delta: 11536560
+  P: 1000000000
+    delta: 12457204
+  P: 1500000000
+    delta: 13305408
+  P: 2000000000
+    delta: 13783035
+  P: 3000000000
+    delta: 14302612
+  P: 5000000000
+    delta: 14752327
+  P: 10000000000
+    delta: 15111710
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.20s (484.77ms CPU time)
+
+Ran 1 test suite in 1.20s (1.20s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+================================================================================
+SOURCE EX53Final.t.sol
+COMMAND forge test --match-contract EX53Final -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 3.51s
+Compiler run successful!
+
+Ran 1 test for test/EX53Final.t.sol:EX53Final
+[PASS] test_Final495() (gas: 4271923)
+Logs:
+  shares: 466071144
+  out_usdc: 14138253
+  out_usdt: 489344297
+  delta: 10482550
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 839.77ms (57.94ms CPU time)
+
+Ran 1 test suite in 841.05ms (839.77ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+================================================================================
+SOURCE EX53Siblings.t.sol
+COMMAND forge test --match-contract EX53Siblings -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 3.10s
+Compiler run successful!
+
+Ran 3 tests for test/EX53Siblings.t.sol:EX53Siblings
+[PASS] test_BSC() (gas: 1240776)
+Logs:
+  bsc_idle: 0
+  bsc_ts1: 1631283535190247976059
+  bsc_pending: 51535476801343035
+    D: 10000000000000000000
+     ok: 0
+     shares: 0
+     delta: 0
+
+[PASS] test_Base() (gas: 2664771)
+Logs:
+  base_idle: 0
+  base_ts1: 166639739
+  base_pending: 6560764781992666360
+    D: 1000000
+     depFail: 1
+     sel: 0x66db931a00000000000000000000000000000000000000000000000000000000
+
+[PASS] test_LineaAll() (gas: 30327029)
+Logs:
+  FARM: 0x7811D7B33747F854cf918b9b64Ee4531944467C0
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 0
+   ts1: 222083473
+   pending: 1834202522751340136
+   totalRewards: 84974471866377369
+   rate: 1054767541165228349
+    D: 100000000
+     ok: 1
+     shares: 94694978
+     delta: 5328632
+  FARM: 0xb9741079a300Cb3B8f324CdDB847c0d1d273a05E
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 0
+   ts1: 10220819153
+   pending: 0
+   totalRewards: 106483386062222461
+   rate: 1027812072458446843
+    D: 100000000
+     ok: 1
+     shares: 95189964
+     delta: -20008
+  FARM: 0x94858183646c0622D424F06f506D0faef6c915CD
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 0
+   ts1: 4212543430924389
+   pending: 0
+   totalRewards: 14862532106
+   rate: 1049049254957491019
+    D: 100000000
+     depFail: 1
+     sel: 0x6a1ef57c00000000000000000000000000000000000000000000000000000000
+  FARM: 0x0e9871726415c845b7Bf0D46124654e4Fbc25D6A
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 0
+   ts1: 155552642
+   pending: 0
+   totalRewards: 231314793722
+   rate: 1090016746782979022
+    D: 100000000
+     ok: 1
+     shares: 79361100
+     delta: -11159
+  FARM: 0xE7cF8C560A01c476Cdd1d6dEA985cb9fa61B2A5B
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 1
+   ts1: 413251379526444276
+   pending: 2550085526666263
+   totalRewards: 11
+   rate: 1026926438658301854
+    D: 100000000
+     ok: 1
+     shares: 93100789976730752304
+     delta: -19242
+  FARM: 0xb1d30C1901211704c85BE6A5f83edCCEbB15e91a
+   token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff
+   idle: 1
+   ts1: 60120020550316244
+   pending: 336515527870123964
+   totalRewards: 4
+   rate: 1119856224472260394
+    D: 100000000
+     ok: 1
+     shares: 49459498064008728
+     delta: 41741
+  FARM: 0x3c9814b133019CB1730a0E9696d8D5B14590206F
+   token: 0xB5beDd42000b71FddE22D3eE8a79Bd49A568fC8F
+   idle: 0
+   ts1: 985331737207368
+   pending: 0
+   totalRewards: 9
+   rate: 1010525477480483150
+    D: 100000000
+     ok: 0
+     shares: 0
+     delta: -100000000
+  FARM: 0x9571695FCEF88f3a3A69a0b1de31A77f4d6CCd70
+   token: 0x2416092f143378750bb29b79eD961ab195CcEea5
+   idle: 1
+   ts1: 3021079249461077
+   pending: 9785830055885224
+   totalRewards: 0
+   rate: 1000000000000000000
+    D: 100000000
+     ok: 0
+     shares: 0
+     delta: -100000000
+  FARM: 0x93ADA4B5e50A72AEbc7D653694066a928E84Bfc7
+   token: 0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4
+   idle: 2
+   ts1: 23048253605440
+   pending: 0
+   totalRewards: 1
+   rate: 1100599073657005030
+    D: 100000000
+     depFail: 1
+     sel: 0x6a1ef57c00000000000000000000000000000000000000000000000000000000
+  FARM: 0x6AC3D29d4162Bb2FADA6aE647aA6B0C5bBb73300
+   token: 0x3aAB2285ddcDdaD8edf438C1bAB47e1a9D05a9b4
+   idle: 1
+   ts1: 21558466398687
+   pending: 0
+   totalRewards: 31318776976852697
+   rate: 1120600239762989388
+    D: 100000000
+     depFail: 1
+     sel: 0x6a1ef57c00000000000000000000000000000000000000000000000000000000
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 281.19s (306.79s CPU time)
+
+Ran 1 test suite in 281.20s (281.19s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+
+================================================================================
+SOURCE EX53Flash.t.sol
+COMMAND forge test --match-contract EX53Flash -vv
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 5.07s
+Compiler run successful!
+
+Ran 2 tests for test/EX53Flash.t.sol:EX53Flash
+[PASS] test_FlashLoan() (gas: 4914442)
+Logs:
+  out0: 14194229
+  out1: 491854369
+  profit: 13048598
+  gas: 3948091
+
+[PASS] test_Premium() (gas: 12522)
+Logs:
+  premium: 5
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 834.03ms (98.39ms CPU time)
+
+Ran 1 test suite in 837.21ms (834.03ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

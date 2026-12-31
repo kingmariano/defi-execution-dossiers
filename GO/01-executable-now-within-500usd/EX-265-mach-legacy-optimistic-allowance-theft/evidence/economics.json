@@ -1,0 +1,93 @@
+{
+ "prices_USD": {
+  "ETH": 1557.55,
+  "USDC": 0.999754,
+  "USDT": 0.999301,
+  "crvUSD": 0.997512,
+  "USDM": 0.998025,
+  "POL": 0.053899,
+  "FRAX_pegged": 0.999,
+  "DAI_pegged": 0.9999,
+  "source": "CoinGecko simple/price 2026-12-30; Curve crvUSD exit quotes"
+ },
+ "victim_path": {
+  "exit_gross_usd": {
+   "base": 6.830560999999999,
+   "optimism": 1.1980619689,
+   "arbitrum": 2.6323374825,
+   "polygon": 1.509519751515,
+   "total": 12.170480202915
+  },
+  "across_bridge_fees_usd": 0.070315,
+  "target_gas_units": {
+   "base": 3500000,
+   "optimism": 1800000,
+   "arbitrum": 10140000,
+   "polygon": 3000000
+  },
+  "target_gas_usd": {
+   "base": 0.032708549999999996,
+   "optimism": 0.00289847750355,
+   "arbitrum": 0.31606066268399996,
+   "polygon": 0.044466675
+  },
+  "target_gas_total_usd": 0.39613436518754996,
+  "l1_data_fee_usd": 3e-08,
+  "ethereum_l1_funding_and_final_swap_gas_usd": 0.11,
+  "funding_swap_slippage_fee_usd": 0.03,
+  "net_usd": 11.56403080772745,
+  "orders_drained": {
+   "base": 5,
+   "optimism": 2,
+   "arbitrum": 13,
+   "polygon": 4,
+   "total": 24
+  }
+ },
+ "contract_self_match_path": {
+  "note": "Same legacy contract: placeTrade self-order + proposeMatch/executeMatch/finalizeMatch drains the contract own ERC20 balances; value uses conservative 2% haircut for round-trip DEX fees/slippage; tokens with face value <$0.01 excluded (gas>value).",
+  "net_by_chain_usd": {
+   "arbitrum": 3.1919293020817987,
+   "polygon": 3.411466656454222,
+   "base": 0.5494859853852536,
+   "optimism": 0.02376384818400786
+  },
+  "gross_haircut_total_usd": 7.176645792105282,
+  "extra_selfmatch_gas_tokens": {
+   "base": 2,
+   "optimism": 1,
+   "arbitrum": 3,
+   "polygon": 2
+  },
+  "extra_selfmatch_gas_usd": {
+   "base": 0.01401795,
+   "optimism": 0.0012076989598125,
+   "arbitrum": 0.07013180385,
+   "polygon": 0.0222333375
+  },
+  "extra_selfmatch_gas_total_usd": 0.10759079030981249,
+  "extra_l1_and_swap_usd": 0.12,
+  "net_usd": 6.94905500179547
+ },
+ "total_expected_net_now_usd": 18.51308580952292,
+ "working_capital_usd": {
+  "victim_path_initial": {
+   "base_usdm": 2.4430666865466404,
+   "base_usdbc": 1.189551,
+   "optimism_usdt": 0.9998,
+   "arbitrum_usdc": 0.2,
+   "arbitrum_usdt": 0.2025,
+   "polygon_usdc": 1.2,
+   "polygon_usdt": 0.142013
+  },
+  "victim_working_capital_sum_usd": 6.376930686546641,
+  "self_match_extra_crvusd_usd": 6.344849756636434,
+  "note": "min capital all-in includes gas float and bridge fees; see report section 5"
+ },
+ "excluded_marginal": {
+  "avalanche_order_0.008775": "below Across min deposit $0.500142 and gas; not counted",
+  "celo_order_0.067984": "below economical bridge minimum; not counted",
+  "scroll": "no OrderPlaced logs",
+  "bsc": "UNVERIFIED logs due no archive getLogs RPC"
+ }
+}

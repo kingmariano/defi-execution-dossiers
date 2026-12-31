@@ -1,0 +1,126 @@
+EX-409 preflight (NO-GO unless a real signed victim payload exists)
+  chain_id=8453 latest_block=77110678 fork_block=77079925 pinned_reference=77079925 gas_price_wei=6000000
+  wrapper=0x9A73b3774183d07d4a2b585B04982F2Ec672B03b codehash=OK commerceEscrow=0xBdEA0D1bcC5966192B070Fdf62aB4EF5b4420cff erc20FeeProxy=0x1892196E80C4c17ea5100Da765Ab48c1fE2Fb814
+  wrapper_usdc=0 wrapper_eth_wei=0 nonce=1
+  predicted TokenStore 0x91996e1D6ca09F51039F9Fbe259AC2A418424162 code_len=0 usdc=0
+  checking wrapper logs from 76908532 to 77079925 ...
+  wrapper_logs_since_dossier_pin=0
+  ECONOMICS: expected_live_victim_value=$0 (no wrapper balance, no TokenStore, no events).
+  Attacker capital=0; gas ~$0.004; condition requires a victim-signed Permit2 Authorization.
+  NO-GO: do not broadcast without a real independent victim signature and explicit consent.
+  mode=DRY_RUN (no key, no broadcast). Running fresh-pin fork test...
+Compiling 21 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.78s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:135:46:
+    |
+135 |     function _paymentInfo(uint120 maxAmount, uint48 preApprovalExpiry, uint48 authorizationExpiry, uint48 refundExpiry, bytes8 ref)
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:107:5:
+    |
+107 |     uint256 preApprovalExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:135:72:
+    |
+135 |     function _paymentInfo(uint120 maxAmount, uint48 preApprovalExpiry, uint48 authorizationExpiry, uint48 refundExpiry, bytes8 ref)
+    |                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:108:5:
+    |
+108 |     uint256 authorizationExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:135:100:
+    |
+135 |     function _paymentInfo(uint120 maxAmount, uint48 preApprovalExpiry, uint48 authorizationExpiry, uint48 refundExpiry, bytes8 ref)
+    |                                                                                                    ^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:109:5:
+    |
+109 |     uint256 refundExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:178:9:
+    |
+178 |         uint256 preApprovalExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:107:5:
+    |
+107 |     uint256 preApprovalExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:179:9:
+    |
+179 |         uint256 authorizationExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:108:5:
+    |
+108 |     uint256 authorizationExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:180:9:
+    |
+180 |         uint256 refundExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:109:5:
+    |
+109 |     uint256 refundExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:205:9:
+    |
+205 |         uint256 preApprovalExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:107:5:
+    |
+107 |     uint256 preApprovalExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:206:9:
+    |
+206 |         uint256 authorizationExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:108:5:
+    |
+108 |     uint256 authorizationExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:207:9:
+    |
+207 |         uint256 refundExpiry,
+    |         ^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/CommerceEscrowFrontrun_fresh.t.sol:109:5:
+    |
+109 |     uint256 refundExpiry;
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 7 tests for test/CommerceEscrowFrontrun_fresh.t.sol:CommerceEscrowFrontrunTest
+[PASS] testFuzz_exploitAnyAmountAndFee(uint256,uint16) (runs: 100, μ: 501376, ~: 502645)
+[PASS] test_control_legitimateMerchantPathWorks() (gas: 576852)
+[PASS] test_control_noValidSignatureReverts() (gas: 296536)
+[PASS] test_control_wrongSignatureReverts() (gas: 300404)
+[PASS] test_exploit_chargeFrontrunSingleTx() (gas: 475708)
+[PASS] test_exploit_frontrunAuthorizationAndSweepToAttacker() (gas: 630439)
+[PASS] test_exploit_tinyAmount6Wei() (gas: 478029)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 955.74ms (855.37ms CPU time)
+
+Ran 1 test suite in 957.10ms (955.74ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+DRY-RUN complete. No transaction broadcast.

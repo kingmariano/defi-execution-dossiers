@@ -1,0 +1,120 @@
+{
+  "ex_id": "EX-146",
+  "protocol": "Arena of Faith (FASP v2 share-profit inflation)",
+  "chain": "Metis",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 23593683,
+  "state_checked_at": "2026-12-24T21:27:10Z",
+  "min_capital_usd": 8.35,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 required principal 4.8440525 METIS value + 0.012973 gas = 4.85703 METIS (~$8.32), dust vs $500 budget; hypothetical live Hercules V2 WMETIS/mUSDC pair 0xEf874FeDe49CF49940E8C472f3e58E75ea65b34c (238.399 WMETIS reserve) flash-swap of 4.8440525 WMETIS with 0.3% fee 0.014532 WMETIS is feasible in principle but unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 7.97,
+  "max_profit_usd": 8.25,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Primary on-chain: Ethereum ETH -> Relay depository 0x4cd00e387622c35bddb9b4c962c136462338bc31 -> 0.0054 ETH gives 0.005382356072042631 WETH on Metis (fee 0.0000179 ETH + L1 gas 0.0000051 ETH, ~1-2 min; live quote) -> Hercules V3 Algebra pool 0xbD718c67cD1e2f7FBe22d47bE21036cD647C7714 buys 4.85703 WMETIS for 0.005375462122212204 WETH -> unwrap WMETIS 0x75cb093E4D61d2A2e65D8e0BBb01DE8d89b53481 1:1 to native METIS. Fallback Binance: ETH deposit (21k gas) -> sell ETH/USDT -> buy 4.86339 METIS at ask 1.72 (0.1%) -> withdraw METIS on Metis network fee 0.0015 min 0.2 minConfirm 90 (~5 min) -> on-chain METIS. Fallback 2 official Metis L1StandardBridge 0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b deposit (minutes; 7-day withdrawal). All-in min capital $8.35, net $7.97.",
+  "bridge_route_chain_to_eth": "Primary: exploit leaves 9.6751675 METIS -> wrap WMETIS -> Hercules V3 Algebra pool 0xbD718c67cD1e2f7FBe22d47bE21036cD647C7714 sells 9.6751675 WMETIS for 0.010642583001262334 WETH (fork quote at pin) + 0.000006894 leftover WETH = 0.010649476951092761 WETH -> wrap/approve -> Relay depository on Metis 0x59916da825d2d2ec1bf878d71c88826f6633ecca -> 0.01055919938267666 ETH on Ethereum (relayer ~0.000096 WETH + 0.000639 METIS gas, ~1-2 min) -> net $7.97. Fallback Binance: deposit METIS on Metis network (fee 0, minConfirm 90) -> sell at bid 1.71 (0.1%) -> buy ETH/USDT -> withdraw ETH to Ethereum fee 0.00015 ETH (~5-30 min), net $7.90. Fallback 2 official Metis bridge (7-day challenge) or hold METIS.",
+  "private_mempool": "Metis Andromeda (chainId 1088, centralized sequencer 0xae4d46...) has NO canonical Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan private relay. Package sends one atomic constructor tx with no intermediate state; submit via your own/trusted Metis RPC or directly to the sequencer RPC with competitive gas; do not split into buy/inject/claim txs. Copycat can only race the full tx (gas/opportunity risk); atomicity removes the intermediate claimProfits griefing window; worst-case loss gas ~0.013 METIS.",
+  "siblings": [
+    "FASP v2 target 0x55Bfdeafb30B54eeEa5783189df5F74268753007 Metis: B0=4.83124 METIS, codehash 0x3ac41ce..., live bug, optimized gross 4.831115 METIS (~$8.25 spot), GO",
+    "FASP v1 0xb25A8681a08D42Bf1c33E55bC17943A79ea9fd40 Metis: native 0, code 8375 B hash 0xa8b8e0..., no value",
+    "FASP clone 0xe1853C5DC7E26afFeDADE24C7d7D0F0f489d0a43 Ethereum: native 0, code 13970 B hash 0x057804..., no value",
+    "FASP clone 0x975ECB6a0E1cb54Deb2263cd2d386AB7a71ca8aa BSC: native 0, code 7665 B hash 0xc01594..., no value",
+    "FarmForAOF 0x946D86422775E7B32F3F8f0580504EADccF9b800 Metis: 33.858261649921173661 METIS separate settlement contract, stake periods ended, not same bug, not counted",
+    "Duplicate/overlap check: pocs/INDEX.csv lists only EX-146 for Arena of Faith/FASP; no prior EX report overlap"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: FASP owner adds 0xDead to autoRealizeProfitsTokenList or changes fees/denominator before inclusion",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh preflight verifies codehash, B0=4,831,240,000,000,000,000, auto list excludes 0xDead, denominator 160, fees 2%/3%; AofAtom reverts ProfitTokenListed/UnexpectedPrice/ResidualNotZero; atomic revert means gas only lost"
+    },
+    {
+      "risk": "Smart contract: realization/accounting or sweep failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "constructor checks unrealized profits == 2A and FASP residual == 0 before sweep; Foundry fork negative control passes; live node eth_estimateGas/eth_call on exact bytecode succeeded; failure reverts atomically"
+    },
+    {
+      "risk": "Token/MVM_Coinbase ledger semantics differ between Foundry fork EVM and live Metis native-balance mapping",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "live Metis node eth_estimateGas (446,623) and eth_call on exact constructor succeeded at pin 23593683; constructor enforces post-conditions; live node simulation is authoritative"
+    },
+    {
+      "risk": "Market: METIS/USD price or Metis gas price moves before execution",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "profit is 4.831115 METIS; gas 0.012973 METIS; preflight uses live gas and 0.02 METIS sender buffer; net remains above $5 even if METIS falls ~40%"
+    },
+    {
+      "risk": "Execution: wrong chain, RPC failure, nonce/key handling or insufficient balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "chain-id 1088 check, preflight B0/fees/list/balance, dry-run live eth_estimateGas, PRIVATE_KEY only from env, CONFIRM_BROADCAST gate; only gas/retry lost"
+    },
+    {
+      "risk": "MEV/front-run/copycat on Metis",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "single atomic constructor with no intermediate state; submit via trusted/private RPC or sequencer; no canonical private relay on Metis; worst-case race loses gas/opportunity only, no partial principal loss"
+    },
+    {
+      "risk": "Bridge/Relay: solver delay/failure, quote drift, WMETIS pool slippage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "live Relay quote 0.0054 ETH; Hercules V3 pool holds 4,694.9 WMETIS vs 4.83 trade; Binance CEX and official Metis bridge fallbacks; worst-case ~$8.35 temporarily stranded but recoverable"
+    },
+    {
+      "risk": "Counterparty/admin and legal: owner fee destination change; regulatory treatment of permissionless exploit",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "non-proxy verified contract; codehash/owner preflight; public permissionless DeFi interaction; user jurisdiction compliance"
+    },
+    {
+      "risk": "Worst-case loss including gas/bridge",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "atomic revert costs gas ~$0.022; bridge/Relay failure locks ~$8.35 temporarily with fallback recovery; exploit path cannot lose principal if state checks hold"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/AofAtom.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/algebra_swap.log",
+    "evidence/algebra_swap.t.sol",
+    "evidence/bridge_quotes_relay.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fasp_runtime_code.hex",
+    "evidence/final_live_recheck.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test.t.sol",
+    "evidence/live_constructor_simulation.json",
+    "evidence/network_costs.json",
+    "evidence/oracle_prices.json",
+    "evidence/pinned_state.json",
+    "evidence/relay_eth_to_metis_0054.json",
+    "evidence/relay_exact_exit_0054.json",
+    "evidence/relay_exact_exit_quote.json",
+    "evidence/sibling_chains.json",
+    "evidence/unverified_blockers.md",
+    "verdict.json"
+  ]
+}

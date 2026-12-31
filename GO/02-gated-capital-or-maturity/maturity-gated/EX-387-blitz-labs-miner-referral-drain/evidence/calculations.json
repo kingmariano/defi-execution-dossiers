@@ -1,0 +1,524 @@
+{
+ "ex_id": "EX-387",
+ "protocol": "Blitz Labs / BlitzMiner",
+ "chain": "BSC",
+ "chain_id": 56,
+ "pinned_block": 142306078,
+ "block_hash": "0x8b27029b0b90cd6ae2f9136c2a248a43e6dd17ff94c55f9689e9577f65cfc07d",
+ "block_timestamp": 1798605933,
+ "state_checked_at": "2026-12-30T04:45:33Z",
+ "prices_at_quote": {
+  "ETHUSDT": {
+   "symbol": "ETHUSDT",
+   "price": "1573.00000000"
+  },
+  "BNBUSDT": {
+   "symbol": "BNBUSDT",
+   "price": "460.20000000"
+  },
+  "coingecko": {
+   "ethereum": {
+    "usd": 1571.17
+   },
+   "binancecoin": {
+    "usd": 459.52
+   }
+  },
+  "fetched_at": "2026-12-30T05:53:46Z",
+  "bsc_gas_price_wei": 50000000
+ },
+ "live_state": {
+  "BLITZ_totalSupply": 270000000000000000000000000,
+  "owner": "0x3e3f226455119d58574d7c4b9f0fdaa25209dd46",
+  "miner_BUSD_balance": 28840898637807191730,
+  "miner_getBalance": 28840898637807191730,
+  "timer_BUSD_balance": 17334261345030489875,
+  "marketQubic": 10045342650238861462,
+  "totalStaked": 669343120586000000000000,
+  "totalDeposits": 1414,
+  "totalWithdrawn": 543499464475232415630383,
+  "REFERRAL": 80,
+  "TAX": 50,
+  "DEVTAX": 20,
+  "MKTTAX": 20,
+  "TIMETAX": 10,
+  "QUBIC_TO_HIRE_1MINERS": 1080000,
+  "WITHDRAWAL_TAX": 600,
+  "COMPOUND_FOR_NO_TAX_WITHDRAWAL_live": 2,
+  "COMPOUND_FOR_NO_TAX_WITHDRAWAL_source_default_in_dossier": "11",
+  "timer_moment": 1678413960,
+  "timer_lastUser": "0x0000000000000000000000000000000000000000",
+  "BUSD_USDT_reserves": [
+   1360051793633295166635555,
+   1357605024908072594342196
+  ],
+  "WBNB_BUSD_reserves": [
+   7729120150893974051357,
+   3552829729407369311183415
+  ],
+  "contract_balances": {
+   "PAIR": 949210867126606003172,
+   "MINER": 28840898637807191730,
+   "TIMER": 17334261345030489875,
+   "REDEEM": 0,
+   "LOCKER": 13928156755883052753
+  }
+ },
+ "strategy_model": {
+  "buy": "Buy(self,5e18) self-referral 8% = 0.4 BUSD; Timer.update transfers dormant 17.334261345030489875 BUSD + 1% fee to Miner",
+  "live_threshold_effect": "COMPOUND_FOR_NO_TAX_WITHDRAWAL live storage slot 19 = 2 (not source default 11); after Buy bonus=1, one >=12h Compound raises bonus to 2, allowing untaxed Sell after >=24h accrual. Dossier assumed 11 => 30 compounds + 30 taxed sells; live optimal is 2 half-day compounds per untaxed sell cycle with 24h accrual before sell.",
+  "recommended_plan": "ni=12 half-day compounds (12,24,...,144h) then first Sell at 168h (day7); then each cycle: Compound at +12h, Compound at +24h, Sell at +48h; sells day7,9,11,13,15,17,19,21,23,25,27...",
+  "gas_per_op_measured": {
+   "approve": 46974,
+   "buy_exec": 418137,
+   "compound_exec_avg": 115651,
+   "sell_exec_avg": 151043,
+   "intrinsic_per_tx": 21000
+  },
+  "formula_exact": "calculateTrade(rt,rs,bs)=PSN*bs/(PSNH+(PSN*rs+PSNH*rt)/rt); getQubicSinceLastCompound=min(min(dt,86400),1080000)*miners; Compound miners+=qubicUsed/1080000, marketQubic+=qubicUsed/5; Sell marketQubic+=hasQubic/2, payout=0.95*qubicValue (if bonus>=2 no 60% tax else 38% of value)",
+  "fork_proof": "evidence/fork_recheck.log reproduces dossier 60d final 25.130936404310119954 BUSD exactly; live threshold read 2; ni=12 day25 final 10.691618656159430407 BUSD; ni=12 day27 final 11.9115927839 BUSD"
+ },
+ "scenarios": {
+  "day24_5_ni11": {
+   "days": 24.5,
+   "final_busd": 10.382688365838249,
+   "gross_profit_busd": 5.382688365838248,
+   "net_usd": 4.829907118937799,
+   "net_eth": 0.0030705067507551167,
+   "total_bnb_out": 0.024825467228488506,
+   "gas_bnb": 0.0003279197,
+   "buy_bnb": 0.010904691294235082,
+   "exit_bnb": 0.022530826413066033,
+   "leftover_bnb": 0.0022946408154224745,
+   "gas_units": 6558394,
+   "sells": 10,
+   "comps": 29
+  },
+  "day25_ni12_earliest_net_ge_5": {
+   "days": 25.0,
+   "final_busd": 10.69161865615943,
+   "gross_profit_busd": 5.691618656159431,
+   "net_usd": 5.131636537564716,
+   "net_eth": 0.0032623245629782045,
+   "total_bnb_out": 0.02548902307943729,
+   "gas_bnb": 0.00033475225,
+   "buy_bnb": 0.010904691294235082,
+   "exit_bnb": 0.023201214814014815,
+   "leftover_bnb": 0.0022878082654224745,
+   "gas_units": 6695045,
+   "sells": 10,
+   "comps": 30
+  },
+  "day27_ni12_recommended_maturity": {
+   "days": 27.0,
+   "final_busd": 11.911592783949226,
+   "gross_profit_busd": 6.911592783949226,
+   "net_usd": 6.334017819601762,
+   "net_eth": 0.004026711900573275,
+   "total_bnb_out": 0.028114136741185913,
+   "gas_bnb": 0.0003570195,
+   "buy_bnb": 0.010904691294235082,
+   "exit_bnb": 0.025848595725763437,
+   "leftover_bnb": 0.0022655410154224748,
+   "gas_units": 7140390,
+   "sells": 11,
+   "comps": 32
+  },
+  "max_net_day145_ni84_cycles52": {
+   "days": 145.0,
+   "final_busd": 48.356255967752695,
+   "gross_profit_busd": 43.356255967752695,
+   "net_usd": 41.89415771812816,
+   "net_eth": 0.026633285262637103,
+   "total_bnb_out": 0.10579442563107123,
+   "gas_bnb": 0.00176192035,
+   "buy_bnb": 0.010904691294235082,
+   "exit_bnb": 0.10493378546564876,
+   "leftover_bnb": 0.0008606401654224746,
+   "gas_units": 35238407,
+   "sells": 52,
+   "comps": 186
+  }
+ },
+ "earliest_net_ge_5": {
+  "day": 24.5,
+  "net_usd": 4.8299,
+  "note": "below $5 all-in"
+ },
+ "earliest_net_ge_5_actual": {
+  "day": 25.0,
+  "net_usd": 5.1316,
+  "date_utc": "2027-01-24T04:45:33Z",
+  "gross_profit_busd": 5.691619,
+  "note": "at pinned 0.05 gwei BSC gas and live Relay quote maxFee source gas; tight $0.13 margin; at 0.1 gwei BSC gas net ~$4.98, so recommended maturity day27 ($6.33) gives headroom"
+ },
+ "max_profit": {
+  "day": 145.0,
+  "net_usd": 41.8942,
+  "gross_profit_busd": 43.356256,
+  "date_utc": "2027-05-24T04:45:33Z",
+  "note": "optimized grid ni in {12,24,36,48,66,84} and cycles up to 200d; asymptotic gross ceiling ~43.446 BUSD; late cycles below gas cost"
+ },
+ "recommended_maturity": {
+  "day": 27,
+  "date_utc": "2027-01-26T04:45:33Z",
+  "net_usd": 6.334,
+  "min_capital_usd": 6.43
+ },
+ "cumulative_curve_ni12": [
+  {
+   "sell_index": 1,
+   "day": 7.0,
+   "date_utc": "2027-01-06T04:45:33Z",
+   "gross_profit_busd": -3.74723,
+   "net_usd_all_in": -4.091,
+   "final_busd": 1.25277
+  },
+  {
+   "sell_index": 2,
+   "day": 9.0,
+   "date_utc": "2027-01-08T04:45:33Z",
+   "gross_profit_busd": -2.853704,
+   "net_usd_all_in": -3.2195,
+   "final_busd": 2.146296
+  },
+  {
+   "sell_index": 3,
+   "day": 11.0,
+   "date_utc": "2027-01-10T04:45:33Z",
+   "gross_profit_busd": -1.91946,
+   "net_usd_all_in": -2.3077,
+   "final_busd": 3.08054
+  },
+  {
+   "sell_index": 4,
+   "day": 13.0,
+   "date_utc": "2027-01-12T04:45:33Z",
+   "gross_profit_busd": -0.944821,
+   "net_usd_all_in": -1.3561,
+   "final_busd": 4.055179
+  },
+  {
+   "sell_index": 5,
+   "day": 15.0,
+   "date_utc": "2027-01-14T04:45:33Z",
+   "gross_profit_busd": 0.069581,
+   "net_usd_all_in": -0.3653,
+   "final_busd": 5.069581
+  },
+  {
+   "sell_index": 6,
+   "day": 17.0,
+   "date_utc": "2027-01-16T04:45:33Z",
+   "gross_profit_busd": 1.122777,
+   "net_usd_all_in": 0.6638,
+   "final_busd": 6.122777
+  },
+  {
+   "sell_index": 7,
+   "day": 19.0,
+   "date_utc": "2027-01-18T04:45:33Z",
+   "gross_profit_busd": 2.213451,
+   "net_usd_all_in": 1.7299,
+   "final_busd": 7.213451
+  },
+  {
+   "sell_index": 8,
+   "day": 21.0,
+   "date_utc": "2027-01-20T04:45:33Z",
+   "gross_profit_busd": 3.339921,
+   "net_usd_all_in": 2.8314,
+   "final_busd": 8.339921
+  },
+  {
+   "sell_index": 9,
+   "day": 23.0,
+   "date_utc": "2027-01-22T04:45:33Z",
+   "gross_profit_busd": 4.500124,
+   "net_usd_all_in": 3.9661,
+   "final_busd": 9.500124
+  },
+  {
+   "sell_index": 10,
+   "day": 25.0,
+   "date_utc": "2027-01-24T04:45:33Z",
+   "gross_profit_busd": 5.691619,
+   "net_usd_all_in": 5.1316,
+   "final_busd": 10.691619
+  },
+  {
+   "sell_index": 11,
+   "day": 27.0,
+   "date_utc": "2027-01-26T04:45:33Z",
+   "gross_profit_busd": 6.911593,
+   "net_usd_all_in": 6.334,
+   "final_busd": 11.911593
+  },
+  {
+   "sell_index": 12,
+   "day": 29.0,
+   "date_utc": "2027-01-28T04:45:33Z",
+   "gross_profit_busd": 8.15687,
+   "net_usd_all_in": 7.5747,
+   "final_busd": 13.15687
+  },
+  {
+   "sell_index": 13,
+   "day": 31.0,
+   "date_utc": "2027-01-30T04:45:33Z",
+   "gross_profit_busd": 9.423926,
+   "net_usd_all_in": 8.8603,
+   "final_busd": 14.423926
+  },
+  {
+   "sell_index": 14,
+   "day": 33.0,
+   "date_utc": "2027-02-01T04:45:33Z",
+   "gross_profit_busd": 10.708923,
+   "net_usd_all_in": 10.1643,
+   "final_busd": 15.708923
+  },
+  {
+   "sell_index": 15,
+   "day": 35.0,
+   "date_utc": "2027-02-03T04:45:33Z",
+   "gross_profit_busd": 12.007745,
+   "net_usd_all_in": 11.4825,
+   "final_busd": 17.007745
+  },
+  {
+   "sell_index": 16,
+   "day": 37.0,
+   "date_utc": "2027-02-05T04:45:33Z",
+   "gross_profit_busd": 13.316038,
+   "net_usd_all_in": 12.8103,
+   "final_busd": 18.316038
+  },
+  {
+   "sell_index": 17,
+   "day": 39.0,
+   "date_utc": "2027-02-07T04:45:33Z",
+   "gross_profit_busd": 14.629268,
+   "net_usd_all_in": 14.1432,
+   "final_busd": 19.629268
+  },
+  {
+   "sell_index": 18,
+   "day": 41.0,
+   "date_utc": "2027-02-09T04:45:33Z",
+   "gross_profit_busd": 15.94278,
+   "net_usd_all_in": 15.4763,
+   "final_busd": 20.94278
+  },
+  {
+   "sell_index": 19,
+   "day": 43.0,
+   "date_utc": "2027-02-11T04:45:33Z",
+   "gross_profit_busd": 17.25184,
+   "net_usd_all_in": 16.8014,
+   "final_busd": 22.25184
+  },
+  {
+   "sell_index": 20,
+   "day": 45.0,
+   "date_utc": "2027-02-13T04:45:33Z",
+   "gross_profit_busd": 18.551728,
+   "net_usd_all_in": 18.0938,
+   "final_busd": 23.551728
+  },
+  {
+   "sell_index": 21,
+   "day": 47.0,
+   "date_utc": "2027-02-15T04:45:33Z",
+   "gross_profit_busd": 19.837776,
+   "net_usd_all_in": 19.3724,
+   "final_busd": 24.837776
+  },
+  {
+   "sell_index": 22,
+   "day": 49.0,
+   "date_utc": "2027-02-17T04:45:33Z",
+   "gross_profit_busd": 21.105462,
+   "net_usd_all_in": 20.6326,
+   "final_busd": 26.105462
+  },
+  {
+   "sell_index": 23,
+   "day": 51.0,
+   "date_utc": "2027-02-19T04:45:33Z",
+   "gross_profit_busd": 22.350451,
+   "net_usd_all_in": 21.87,
+   "final_busd": 27.350451
+  },
+  {
+   "sell_index": 24,
+   "day": 53.0,
+   "date_utc": "2027-02-21T04:45:33Z",
+   "gross_profit_busd": 23.568658,
+   "net_usd_all_in": 23.0806,
+   "final_busd": 28.568658
+  },
+  {
+   "sell_index": 25,
+   "day": 55.0,
+   "date_utc": "2027-02-23T04:45:33Z",
+   "gross_profit_busd": 24.756304,
+   "net_usd_all_in": 24.2605,
+   "final_busd": 29.756304
+  },
+  {
+   "sell_index": 26,
+   "day": 57.0,
+   "date_utc": "2027-02-25T04:45:33Z",
+   "gross_profit_busd": 25.909964,
+   "net_usd_all_in": 25.4064,
+   "final_busd": 30.909964
+  },
+  {
+   "sell_index": 27,
+   "day": 59.0,
+   "date_utc": "2027-02-27T04:45:33Z",
+   "gross_profit_busd": 27.026593,
+   "net_usd_all_in": 26.5152,
+   "final_busd": 32.026593
+  },
+  {
+   "sell_index": 28,
+   "day": 61.0,
+   "date_utc": "2027-03-01T04:45:33Z",
+   "gross_profit_busd": 28.103563,
+   "net_usd_all_in": 27.5842,
+   "final_busd": 33.103563
+  },
+  {
+   "sell_index": 29,
+   "day": 63.0,
+   "date_utc": "2027-03-03T04:45:33Z",
+   "gross_profit_busd": 29.138675,
+   "net_usd_all_in": 28.6113,
+   "final_busd": 34.138675
+  },
+  {
+   "sell_index": 30,
+   "day": 65.0,
+   "date_utc": "2027-03-05T04:45:33Z",
+   "gross_profit_busd": 30.130174,
+   "net_usd_all_in": 29.5947,
+   "final_busd": 35.130174
+  }
+ ],
+ "max_plan_milestones": [
+  {
+   "sells": 10,
+   "day": 61.0,
+   "gross_profit_busd": 32.105116,
+   "net_usd_all_in": 31.5524,
+   "final_busd": 37.105116
+  },
+  {
+   "sells": 20,
+   "day": 81.0,
+   "gross_profit_busd": 40.132548,
+   "net_usd_all_in": 39.4945,
+   "final_busd": 45.132548
+  },
+  {
+   "sells": 30,
+   "day": 101.0,
+   "gross_profit_busd": 42.400975,
+   "net_usd_all_in": 41.3002,
+   "final_busd": 47.400975
+  },
+  {
+   "sells": 40,
+   "day": 121.0,
+   "gross_profit_busd": 43.105966,
+   "net_usd_all_in": 41.7906,
+   "final_busd": 48.105966
+  },
+  {
+   "sells": 52,
+   "day": 145.0,
+   "gross_profit_busd": 43.356256,
+   "net_usd_all_in": 41.8942,
+   "final_busd": 48.356256
+  }
+ ],
+ "flashloan": {
+  "providers_tested": {
+   "aave_v3_bsc": {
+    "pool": "0x6807dc923806fE8Fd134338EABCA509979a7e0cB",
+    "flashloan_premium_bps": 5,
+    "aWBNB": "0x9b00a09492a626678E5A3009982191586C444DF9",
+    "aWBNB_balance_WBNB": 124921890196552334826332,
+    "aWBNB_underlying": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
+   },
+   "venus_vBNB_BNB": 481556480476682314910882,
+   "pancake_WBNB_USDT": {
+    "address": "0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE",
+    "token0": "0x55d398326f99059ff775485246999027b3197955",
+    "token1": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+    "reserve0": 6182667359005720552078831,
+    "reserve1": 13574067188386163436676,
+    "fee_bps": 25
+   },
+   "pancake_WBNB_BUSD": {
+    "address": "0x58F876857a02D6762E0101bb5C46A8c1ED44Dc16",
+    "token0": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+    "token1": "0xe9e7cea3dedca5984780bafc599bd69add087d56",
+    "reserve0": 7772034884662130402544,
+    "reserve1": 3533163445162780459203585,
+    "fee_bps": 25
+   },
+   "pancake_BUSD_USDT": {
+    "address": "0x7EFaEf62fDdCCa950418312c6C91Aef321375A00",
+    "token0": "0x55d398326f99059ff775485246999027b3197955",
+    "token1": "0xe9e7cea3dedca5984780bafc599bd69add087d56",
+    "reserve0": 1360032855507763591324265,
+    "reserve1": 1357623725957022043179620,
+    "fee_bps": 25
+   }
+  },
+  "hypothesis_results": {
+   "atomic_flashloan": "Impossible: accrual requires 24h windows and multi-day compounding (86400s cap per call); same-block Sell has 0 qubic; one-day Buy+Sell fork final 0.618141873135420620 BUSD vs 5 BUSD deposit = -4.381858126864579 BUSD (87.6% loss). Lenders exist for WBNB/USDC/BNB but cannot repay atomically.",
+   "acquisition_only": "Not useful: capital 5 BUSD is dust under $500; flashloan fee on 5 BUSD (Aave 5 bps = 0.0025 BUSD) adds cost but cannot bridge 25-day gate; own funding via ETH->BNB Relay is ~$0.06.",
+   "lp_receipt_pt": "No BlitzMiner LP/receipt/PT token exists; user position is internal mapping users[address]; no token to flashloan.",
+   "collateralized_loop": "No lending market accepts BlitzMiner user/miner accounting as collateral; no loop.",
+   "non_atomic": "Own capital 5 BUSD + BNB gas via ETH treasury Relay; capital $6.43 all-in <= $500; best route."
+  },
+  "flashloan_feasible": false,
+  "flashloan_fee_usd": 0.0,
+  "provider_notes": "Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB premium 5 bps, aWBNB 0x9b00a09492a626678E5A3009982191586C444DF9 holds 124,921.890197 WBNB at pin; Venus vBNB 0xA07c5b74C9B40447a954e1466938b865b6BBea36 holds 481,556.480477 BNB; Pancake V2 WBNB/USDT pair 13,574.067 WBNB / 6,182,667.359 USDT (0.25%); Pancake V2 BUSD/WBNB pair 7,772.035 WBNB / 3,533,163.445 BUSD (0.25%). All cannot bridge multi-day accrual."
+ },
+ "bridge_routes": {
+  "eth_to_bsc": "Relay ETH->BNB 0.004 ETH -> 0.013529570769157557 BNB (impact -1.04%, source gas quote 0.000087447 ETH maxFee; deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31, ETA 1s); swap exact BNB->5 BUSD via Pancake router 0x10ED43C718714eb63d5aA57B78B54704E256024E path WBNB/BUSD needs 0.010904691294235082 BNB (deep pair). Fallback CEX/Stargate.",
+  "bsc_to_eth": "Final BUSD -> WBNB/BNB via Pancake router (0.25% fee; deep pair) exact day27 quote 11.9115927839 BUSD -> 0.0258485957 BNB; plus leftover BNB; Relay BNB->ETH 0.0281202104 BNB -> 0.008115927647073872 ETH (impact -1.13%, gas 0.000001623 BNB); max plan 0.105825 BNB -> 0.030728025363678212 ETH. Fallback CEX/Stargate."
+ },
+ "siblings": {
+  "blitz_staking1": "0x8a6297D1DF7d0c84F0d5f600fe601b6D9Ce32f53: 10,467,260.6449 BLITZ; bonusEndBlock 22046896 << current 142M; rewards ended; withdraw own stake only",
+  "blitz_staking2": "0xAfCEe27282dFC68Eb4b7aEcbFdFfa1Fa8A04dbf7: 227,037.8716 BLITZ + 47,259.8487 LP; rewards ended",
+  "redeem": "0x91960F075F55C02E6522B1bbBa9e4A16182459D2: 149,571,484.52 BLITZ but only 0.000476383860475510 USDT backing (~$0.000476); owner-only manage; endAll converts caller own BLITZ at 0.01 USDT/BLITZ -> no unprivileged value",
+  "locker": "0x0C89C0407775dd89B12918B9c0Aa42Bf96518820 Team Finance shared proxy: 22.797 BNB, 0 BLITZ, 0 LP; third-party no unprivileged recovery",
+  "token": "BLITZ 270M fixed supply, no mint; owner-only tax/pair/fee; not a path",
+  "other_chains": "none; deployer 0x3E3f 23 creations inspected in dossier; no sibling miner on other chains; DefiLlama Blitz Labs BSC only"
+ },
+ "duplicate_check": "pocs/INDEX.csv only EX-387 for Blitz Labs; no EX-01..EX-386 report shares BlitzMiner 0xa03a..., Timer 0x27b6..., BLITZ 0xF376...; unrelated Blitz Perps/Blitz AMM/Blitz options protocols distinct",
+ "dossier_reconciliation": [
+  {
+   "claim": "COMPOUND_FOR_NO_TAX_WITHDRAWAL = 11 (source default) and 60-day path 30 Compound + 30 Sell -> +19.90 BUSD net",
+   "live": "storage slot 19 and getter return 2 at pin; 60-day dossier path reproduces final attacker 25.130936404310119954 BUSD exactly, but live threshold 2 enables 2-day untaxed cycles; 25-day path reaches +5.69 BUSD gross / +$5.13 net; max net $41.89"
+  },
+  {
+   "claim": "pool 28.840898637807191730 BUSD, timer 17.334261345030489875 BUSD; totalStaked 669,343.120586; totalDeposits 1414; totalWithdrawn 543,499.464475",
+   "live": "identical at block 142306078"
+  },
+  {
+   "claim": "gas $0.226 over 62 tx at 0.05 gwei, BNB $461.90",
+   "live": "gas price 50,000,000 wei; BNB $460.20; measured gas for optimized path 6.7M units ~$0.15-0.16; BNB ~$460"
+  },
+  {
+   "claim": "attacker capital 5 BUSD; no flashloan needed",
+   "live": "confirmed 5 BUSD min deposit; all-in ETH-treasury capital ~$6.43 (0.004 ETH + source gas) <=$500"
+  }
+ ]
+}

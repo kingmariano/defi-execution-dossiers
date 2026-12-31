@@ -1,0 +1,80 @@
+Compiling 20 files with Solc 0.8.28
+Solc 0.8.28 finished in 1.45s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/MimbokuFinal.t.sol:337:14:
+    |
+337 |             (bool ok,) = ROUTER.call(routerCalls[i]);
+    |              ^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/MimbokuFinal.t.sol:385:10:
+    |
+385 |         (bool ok,) = EXECUTOR.call(abi.encodeWithSelector(bytes4(0x3e9a2161), abi.encode(uint256(0))));
+    |          ^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/MimbokuFinal.t.sol:355:18:
+    |
+355 |                 (bool ok,) = execs[e].call(execAdmin[i]);
+    |                  ^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/MimbokuFinal.t.sol:373:14:
+    |
+373 |             (bool ok,) = execs[e].call(abi.encodeWithSelector(bytes4(0xd0f2d8ac), signedOrder, bytes("")));
+    |              ^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/MimbokuFinal.t.sol:362:18:
+    |
+362 |                 (bool ok,) = execs[e].call(
+    |                  ^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/MimbokuFinal.t.sol:373:14:
+    |
+373 |             (bool ok,) = execs[e].call(abi.encodeWithSelector(bytes4(0xd0f2d8ac), signedOrder, bytes("")));
+    |              ^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/MimbokuFinal.t.sol:373:14:
+    |
+373 |             (bool ok,) = execs[e].call(abi.encodeWithSelector(bytes4(0xd0f2d8ac), signedOrder, bytes("")));
+    |              ^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/MimbokuFinal.t.sol:385:10:
+    |
+385 |         (bool ok,) = EXECUTOR.call(abi.encodeWithSelector(bytes4(0x3e9a2161), abi.encode(uint256(0))));
+    |          ^^^^^^^
+
+
+Ran 4 tests for test/MimbokuFinal.t.sol:MimbokuFinalTest
+[PASS] test_pinned_state_and_roles() (gas: 216872)
+Logs:
+  pin_block: 26308063
+  chain_id: 1514
+  executor_0xf1967a3a: 0x852143a47Ac710a851B5117Cbb927bdcd3744e64
+  executor_0xf1967a3a: 0x852143a47Ac710a851B5117Cbb927bdcd3744e64
+  executor_USDT: 9998
+  executor_WIP: 1
+
+[PASS] test_poc_drainExecutorResidue() (gas: 1706832)
+Logs:
+  pin_block: 26308063
+  executor USDT before: 9998
+  executor WIP before: 1
+  exploit_ok: 1
+  exploit_gas_used_call: 307988
+  attacker_deploy_gas: 1084733
+  attacker_USDT_gain: 9998
+  attacker_WIP_gain: 1
+  executor USDT after: 0
+  executor WIP after: 0
+  attacker_mock_spent: 2
+
+[PASS] test_router_cannot_spend_victim_approval() (gas: 1854176)
+[PASS] test_unprivileged_admin_and_withdraw_paths_revert() (gas: 3805615)
+Logs:
+  old_executor_permissionless_ok: 1
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 10.01s (14.27s CPU time)
+
+Ran 1 test suite in 10.01s (10.01s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

@@ -1,0 +1,35 @@
+Compiling 6 files with Solc 0.8.28
+Solc 0.8.28 finished in 1.01s
+Compiler run successful with warnings:
+Warning (3628): This contract has a payable fallback function, but no receive ether function. Consider adding a receive ether function.
+  --> src/PizzaDrainer.sol:12:1:
+   |
+12 | contract Sink {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+Note: The payable fallback function is defined here.
+  --> src/PizzaDrainer.sol:19:5:
+   |
+19 |     fallback() external payable {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (3628): This contract has a payable fallback function, but no receive ether function. Consider adding a receive ether function.
+  --> test/PizzaDrainFork.t.sol:18:1:
+   |
+18 | contract SinkTest {
+   | ^ (Relevant source part starts here and spans across multiple lines).
+Note: The payable fallback function is defined here.
+  --> test/PizzaDrainFork.t.sol:21:5:
+   |
+21 |     fallback() external payable {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 5 tests for test/PizzaDrainFork.t.sol:PizzaDrainForkTest
+[PASS] test_negative_eoa_target_reverts() (gas: 88021)
+[PASS] test_negative_erc20_target_rejected() (gas: 85004)
+[PASS] test_pin_state() (gas: 72221)
+[PASS] test_poc_single_tx_drainer_constructor() (gas: 334858)
+[PASS] test_siblings_below_threshold_revert() (gas: 292894)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 356.15ms (11.77ms CPU time)
+
+Ran 1 test suite in 358.85ms (356.15ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

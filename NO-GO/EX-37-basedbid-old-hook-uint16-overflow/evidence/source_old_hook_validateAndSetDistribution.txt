@@ -1,0 +1,31 @@
+    function validateAndSetDistribution(
+        IBasedBidHook.HookFeeDistributionConfig storage dist,
+        IBasedBidHook.HookFeeDistributionConfig calldata _hookFeeDistributionConfig
+    ) public {
+        uint256 len = _hookFeeDistributionConfig.customWalletBps.length;
+        if (_hookFeeDistributionConfig.customWallets.length != len) revert IBasedBidHook.InvalidFeeSplit();
+        uint16 total = _hookFeeDistributionConfig.liquidityFeeBps + _hookFeeDistributionConfig.buybackFeeBps + _hookFeeDistributionConfig.rewardFeeBps;
+        for (uint256 i; i < len; ) {
+            unchecked { total += _hookFeeDistributionConfig.customWalletBps[i]; ++i; }
+        }
+        if (total != BPS) revert IBasedBidHook.InvalidFeeSplit();
+        dist.liquidityFeeBps = _hookFeeDistributionConfig.liquidityFeeBps;
+        dist.buybackFeeBps = _hookFeeDistributionConfig.buybackFeeBps;
+        dist.rewardFeeBps = _hookFeeDistributionConfig.rewardFeeBps;
+
+        delete dist.customWallets;
+        delete dist.customWalletBps;
+
+        for(uint256 i; i < len; ) {
+            if(_hookFeeDistributionConfig.customWallets[i] == address(0)) revert IBasedBidHook.InvalidFeeSplit();
+            if(_hookFeeDistributionConfig.customWalletBps[i] == 0) revert IBasedBidHook.InvalidFeeSplit();
+            dist.customWallets.push(_hookFeeDistributionConfig.customWallets[i]);
+            dist.customWalletBps.push(_hookFeeDistributionConfig.customWalletBps[i]);
+            unchecked { ++i; }
+        }
+    }
+
+    /// @dev Reads + zeroes `pendingHookFeeBps`, computes `netOutput × feeBps / 1e6`.
+    ///      Returns 0 when no fee is pending or the net output after sandwich fees is zero.
+    function computePercentageFee(
+        IBasedBidHook.PoolConfig storage cfg, uint256 unspecifiedAbs, uint256 sandwichFeeAmount,

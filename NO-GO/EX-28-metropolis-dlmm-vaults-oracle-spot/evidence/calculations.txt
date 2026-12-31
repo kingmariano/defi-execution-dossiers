@@ -1,0 +1,55 @@
+== Live target vault ==
+X WBTC sats: 2958449 X value USSD: 1326.2534300880096224191082
+Y USSD: 212.097744793432018053 Total value USSD: 1538.3511748814416404721082
+Max guard-passing drop (9570 bps): 57.02889749378441376402165260 USSD
+1-day-max AUM fee rate: 0.00013698630136986301369863013698630136986301369863014
+
+== Fork-proven sizes (attack-only net, 1-day max fee) ==
+d=300: model=9.562066 USSD, fork=9.516271673963804498 USSD, outY=86.24 USSD, outX=498245 sats
+d=500: model=14.321161 USSD, fork=14.272819738056206193 USSD, outY=179.70 USSD, outX=746584 sats
+d=7000: model=46.103050 USSD, fork=46.035435760509009523 USSD, outY=5952.45 USSD, outX=2441735 sats
+d=20000: model=50.349264 USSD, fork=50.278458428492761780 USSD, outY=18818.30 USSD, outX=2754438 sats
+
+Negative control (no manipulation, d=20000): -2.740608918860675944 USSD (fork-proven; AUM fee only)
+
+== Model optimum (no exit-liquidity cap) ==
+d*: 23350.23443789315277329191345260 attack-only net: 50.420839952597051117758056084286584844891953752940
+At d=20,000 outY=18,816 USSD -> exceeds USSD/USDC pair exit (20,000 USDC buy and 18,816 USSD sell revert out-of-liquidity)
+At d=7,000 outY=5,952 USSD -> primary pair sold 5,953 USSD for ~5,951 USDC in fork (0.036% loss)
+
+== Bridge/exit cost model (live Relay quotes 2026-12-22) ==
+usdc_eth_to_sonic_200 impact $ -0.200616 ( -0.10 %) timeEstimate 1
+usdc_eth_to_sonic_300 impact $ -0.290889 ( -0.10 %) timeEstimate 1
+usdc_eth_to_sonic_20000 impact $ -18.014896 ( -0.09 %) timeEstimate 24
+usdc_sonic_to_eth_200 impact $ -0.234684 ( -0.12 %) timeEstimate 4
+usdc_sonic_to_eth_300 impact $ -0.331988 ( -0.11 %) timeEstimate 4
+usdc_sonic_to_eth_50 impact $ -0.085645 ( -0.17 %) timeEstimate 4
+usdc_sonic_to_eth_20000 impact $ -20.029640 ( -0.10 %) timeEstimate 4
+wbtc_eth_to_sonic_10000sats impact $ -0.021865 ( -0.49 %) timeEstimate 1
+wbtc_sonic_to_eth_10000sats impact $ -0.180893 ( -4.01 %) timeEstimate 4
+wbtc_sonic_to_eth_500000sats impact $ -2.409983 ( -1.07 %) timeEstimate 4
+wbtc_sonic_to_eth_2400000sats impact $ -20.831625 ( -1.93 %) timeEstimate 4
+
+== All-in net estimate after bridge/exit costs ==
+d=150: attack=5.22, inbound=0.23, exit=1.54, all-in net=3.46 USSD/USD, outY=33
+d=200: attack=6.76, inbound=0.30, exit=1.97, all-in net=4.49 USSD/USD, outY=49
+d=224: attack=7.46, inbound=0.33, exit=2.17, all-in net=4.96 USSD/USD, outY=57
+d=250: attack=8.20, inbound=0.36, exit=2.38, all-in net=5.45 USSD/USD, outY=67
+d=300: attack=9.56, inbound=0.43, exit=2.78, all-in net=6.36 USSD/USD, outY=86
+d=400: attack=12.07, inbound=0.56, exit=3.51, all-in net=8.00 USSD/USD, outY=130
+d=480: attack=13.89, inbound=0.67, exit=4.38, all-in net=8.84 USSD/USD, outY=169
+d=500: attack=14.32, inbound=0.70, exit=4.52, all-in net=9.10 USSD/USD, outY=180
+d=1000: attack=22.84, inbound=1.36, exit=7.44, all-in net=14.04 USSD/USD, outY=488
+d=2000: attack=32.48, inbound=2.70, exit=16.70, all-in net=13.09 USSD/USD, outY=1271
+d=2687: attack=36.39, inbound=3.62, exit=19.31, all-in net=13.46 USSD/USD, outY=1869
+d=5000: attack=43.30, inbound=6.70, exit=25.44, all-in net=11.16 USSD/USD, outY=4021
+d=7000: attack=46.10, inbound=9.38, exit=29.39, all-in net=7.34 USSD/USD, outY=5952
+d=10000: attack=48.29, inbound=13.38, exit=34.45, all-in net=0.46 USSD/USD, outY=8895
+d=12000: attack=49.11, inbound=16.05, exit=37.56, all-in net=-4.50 USSD/USD, outY=10870
+d=14000: attack=49.65, inbound=18.72, exit=40.54, all-in net=-9.62 USSD/USD, outY=12852
+d=23350: attack=50.42, inbound=31.20, exit=53.76, all-in net=-34.54 USSD/USD, outY=22156
+Min deposit for all-in net > $5 (estimated): 226.06 USSD; + 9000 sats WBTC ($4.03) + fees -> ~$ 230.46
+
+== Operator rebalance history (RangeSet logs) ==
+count: 26 last: 1797847979 avg gap h: 3.58 median h: 0.36 max h: 29.75
+gap hours sorted: [0.03, 0.04, 0.05, 0.08, 0.09, 0.09, 0.1, 0.14, 0.16, 0.18, 0.29, 0.33, 0.36, 0.38, 0.45, 0.63, 1.07, 1.29, 1.32, 2.53, 5.22, 7.52, 12.41, 24.97, 29.75]

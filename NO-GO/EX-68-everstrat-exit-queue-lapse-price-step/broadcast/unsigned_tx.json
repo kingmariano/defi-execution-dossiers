@@ -1,0 +1,73 @@
+{
+  "package": "EX-68-Everstrat-ExitQueue-lapse",
+  "warning": "UNSIGNED TEMPLATE ONLY. No private key, nonce, signature or key-bearing RPC URL. Canonical execution is run.sh (dry-run default). Do NOT broadcast from a public mempool on Ethereum mainnet. NO-GO: no live priced batch, keeper processes in minutes, conditional step is dust/below gas.",
+  "chainId": 1,
+  "pinned_block": 26682540,
+  "example_recipient": "0x000000000000000000000000000000000000bEEF",
+  "transactions": [
+    {
+      "step": "1_wrap_WETH",
+      "chainId": 1,
+      "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "value": "200000000000000000",
+      "data": "0xd0e30db0",
+      "note": "WETH.deposit() with 0.2 ETH (default EX68_WETH_IN; guard (0,1e18])."
+    },
+    {
+      "step": "2_approve_WETH_router",
+      "chainId": 1,
+      "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "value": "0",
+      "data": "0x095ea7b3000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "note": "WETH.approve(SwapRouter, max)"
+    },
+    {
+      "step": "3_buy_EVE_V3",
+      "chainId": 1,
+      "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "value": "0",
+      "data": "0x414bf389000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000008fe6a43672fca70d41e112b8426387665fd061ec0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000f486570000000000000000000000000000000000000000000000000002c68af0bb14000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+      "note": "exactInputSingle(WETH->EVE, fee=3000, recipient, deadline=4102444800, amountIn=0.2e18, amountOutMinimum=1, sqrtPriceLimitX96=0); replaces recipient with sender and minOut with EX68_MIN_EVE_OUT."
+    },
+    {
+      "step": "4_approve_EVE_AMM",
+      "chainId": 1,
+      "to": "0x8FE6A43672fCa70d41e112B8426387665fD061EC",
+      "value": "0",
+      "data": "0x095ea7b300000000000000000000000042c618d9457be7cb3b836f7fd3332e2800c48a8bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "note": "EVE.approve(AMM, max)"
+    },
+    {
+      "step": "5_queue_exit",
+      "chainId": 1,
+      "to": "0x42c618D9457BE7cb3b836F7FD3332E2800C48a8b",
+      "value": "0",
+      "data": "0x39d8ad7000000000000000000000000000000000000000000000000001420c1956e9638effffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+      "note": "AMM.exit(requestedETH=90648245472682894, maxTokensToBurn=max, priceTolerance=1e18) with AMM.freeBalance()==0; pushes request into current batch 24; requires >=minBatchExitETH (0.001 ETH). Amounts dynamic; regenerate."
+    },
+    {
+      "step": "6_cancel_after_expiry_or_unpriced",
+      "chainId": 1,
+      "to": "0x42c618D9457BE7cb3b836F7FD3332E2800C48a8b",
+      "value": "0",
+      "data": "0x9219e5100000000000000000000000000000000000000000000000000000000000000018",
+      "note": "AMM.cancelRedemption(batchId=24) escape hatch; allowed if batch unpriced or priced >3 days ago; returns escrowed EVE once. Example batch 24; use actual batchId returned."
+    },
+    {
+      "step": "7_sell_EVE_V3",
+      "chainId": 1,
+      "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "value": "0",
+      "data": "0x414bf3890000000000000000000000008fe6a43672fca70d41e112b8426387665fd061ec000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000beef00000000000000000000000000000000000000000000000000000000f486570000000000000000000000000000000000000000000000000de2453848fbe7e500000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+      "note": "exactInputSingle(EVE->WETH, fee=3000, recipient, deadline, amountIn=EVE balance, amountOutMinimum=1, limit=0); example amountIn=256112172870303999232."
+    },
+    {
+      "step": "8_unwrap_WETH",
+      "chainId": 1,
+      "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "value": "0",
+      "data": "0x2e1a7d4d00000000000000000000000000000000000000000000000002c26bde6e0bb383",
+      "note": "WETH.withdraw(WETH balance); example amount=198839936630895491 (exact amount dynamic from step 7)."
+    }
+  ]
+}

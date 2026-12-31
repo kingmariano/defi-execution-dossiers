@@ -1,0 +1,32 @@
+{
+ "eth_to_bsc": {
+  "route": "LI.FI LayerSwap route Ethereum native ETH -> BSC WBNB (also direct LayerSwap/Across/Stargate USDC/ETH fallbacks)",
+  "live_quote": "0.001 ETH -> 0.003325427010108992 WBNB; toAmountMin 0.003308799875058447; fees LiFi fixed $0.0038 + LayerSwap 0.44% $0.006638; gas ~178,498 L1 gas ($0.0321 quoted at 0.117 gwei; $0.0423 at fresh 0.155 gwei); exec ~24s",
+  "asset": "ETH->BNB/WBNB",
+  "fee": "~0.69% + L1 gas ~$0.03-$0.04",
+  "time": "~24 sec",
+  "minimum": "quote at 0.0001 ETH worked (output 0.0003227 BNB) but fee-heavy; 0.001 ETH size used",
+  "failure_modes": [
+   "LiFi/LayerSwap downtime",
+   "L1 gas spike",
+   "BSC congestion"
+  ],
+  "fallback": "Across BSC->ETH quote at 0.01 WBNB (toAmount 0.002960786797128785 ETH, 8s); Stargate/Celer USDC; CEX Binance"
+ },
+ "bsc_to_eth": {
+  "route": "LI.FI gasZipBridge WBNB BSC -> native ETH Ethereum",
+  "live_quote": "0.002528 WBNB -> 0.000740759189109634 ETH; 0.0018 WBNB -> 0.000526704894959711 ETH; 0.003 WBNB -> 0.000879499293099392 ETH; LiFi fixed fee 0.25% ($0.0029 at 0.002528) + BSC gas $0.0049; exec ~8s",
+  "asset": "WBNB->ETH",
+  "fee": "~0.25% + ~$0.005 BSC gas + quote spread (~1.9% total on 0.002528 quote)",
+  "time": "~8 sec",
+  "minimum": "works at $0.8-$1.1",
+  "failure_modes": [
+   "gasZip/LiFi route liquidity",
+   "BSC outage"
+  ],
+  "fallback": "Across (toAmount 0.0029608 ETH for 0.01 WBNB), Stargate, CEX Binance BNB->ETH"
+ },
+ "gas_token_acquisition": "Fund 0.001 ETH -> 0.003325 BNB via LayerSwap/LI.FI; 0.003 BNB covers exploit principal + 0.0000569 BNB gas; leftover ~0.000325 BNB. Repatriate recovered WBNB (0.0025279 + XAUT->WBNB ~0.002237) via gasZipBridge; quote loss ~1.87% + $0.0049 gas, ~$0.046 on $2.18 recovered.",
+ "all_in_eth_treasury_net_usd": "0.68324957137634271883844248158034398632859509838788",
+ "conclusion": "ETH<->BSC routes live and cheap (<$0.10 round trip), but all-in net $0.68 still far below $5 floor; bridge is not the blocking issue for MING."
+}

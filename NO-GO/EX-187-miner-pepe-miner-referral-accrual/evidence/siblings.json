@@ -1,0 +1,53 @@
+{
+  "siblings": [
+    {
+      "target": "PepeMinerToken MPEPE staking miner 0x26e6B07013748a1C9C12ff17A51A95e40456689C",
+      "chain": "BSC",
+      "address": "0x26e6B07013748a1C9C12ff17A51A95e40456689C",
+      "tvl_liquidity": "2,089,166,923.46 MPEPE (~$0.0198 at MPEPE $9.49e-12)",
+      "estimated_extractable": "token pool dust <$0.03; same 100%/day +20% referral + quote bug; not economic",
+      "status": "live same template, dust",
+      "evidence": "live_reads_pinned_141282937.json mpepe_balance_staking, codehash same as cake miner"
+    },
+    {
+      "target": "PepeMinerToken CAKE miner 0x18951EEe359A98fFC22b7F22641Db6E7f8571A5A",
+      "chain": "BSC",
+      "address": "0x18951EEe359A98fFC22b7F22641Db6E7f8571A5A",
+      "tvl_liquidity": "0.020122503289 CAKE (~$0.029)",
+      "estimated_extractable": "dust <$0.03",
+      "status": "live same template, dust",
+      "evidence": "cake_balance_miner"
+    },
+    {
+      "target": "InGamePepeReward proxy 0x0E7F2229F4741a2Df3EC47c341D3605e2a984F7d",
+      "chain": "BSC",
+      "address": "proxy 0x0E7F2229F4741a2Df3EC47c341D3605e2a984F7d; impl 0x9A159EC1783AbB05Bb55D4231e0951f1b8518Fb5",
+      "tvl_liquidity": "90,648,551,713.758 MPEPE (~$0.86)",
+      "estimated_extractable": "0 unprivileged; claimReward requires VALIDATOR_ROLE ECDSA signature held solely by owner EOA 0x700945DA7E3FBb37af4CAb42DCeEbbDfcA341Bf5; arbitrary signature reverts on fork; zero ClaimReward events historically",
+      "status": "inaccessible without validator signature / privileged signer",
+      "evidence": "live_reads_pinned_141282937.json proxy_*, fork test test_reward_proxy_claim_and_token_miners"
+    },
+    {
+      "target": "MPEPE/WBNB pair 0xd60f323965eD3D6b90e66eA676414A31D53A0b98",
+      "chain": "BSC",
+      "address": "0xd60f323965eD3D6b90e66eA676414A31D53A0b98",
+      "tvl_liquidity": "35,868,866,094.73 MPEPE / 0.000751159666 WBNB (~$0.34 + $0.34 = ~$0.69 TVL)",
+      "estimated_extractable": "n/a (market for MPEPE, not protocol pool)",
+      "status": "thin token market; token pools dust",
+      "evidence": "mpepeWbnb_reserves"
+    },
+    {
+      "target": "Other Miner PEPE deployments / chains",
+      "chain": "none found",
+      "address": "-",
+      "tvl_liquidity": "DefiLlama historical adapter listed only BSC addresses; deployer 0x700945 nonce sweep found no other live value contracts; no other chains",
+      "estimated_extractable": "0",
+      "status": "no cross-chain sibling",
+      "evidence": "dossier lineage addresses/miner-pepe.json, verified on live codehashes"
+    }
+  ],
+  "duplicate_overlap": {
+    "checked": "pocs/INDEX.csv, extractables/, execution-campaign/reports/",
+    "overlap": "Only EX-187 Miner PEPE; no duplicate target. Template overlaps other BSC 'miner' ponzi dossiers (e.g., other EX contracts) but distinct deployment."
+  }
+}

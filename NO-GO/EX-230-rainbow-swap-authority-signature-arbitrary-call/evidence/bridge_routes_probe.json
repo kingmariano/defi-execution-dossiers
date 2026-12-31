@@ -1,0 +1,19 @@
+{
+ "official_bridge": {
+  "urls": [
+   "https://ton.org/bridge",
+   "https://bridge-v3.ton.org/"
+  ],
+  "probe": "bridge-v3 app bundle contains string \"The bridge is scheduled to close. Please withdraw all funds\"; search result reports shutdown 2026-09-01; official ETH-TON bridge not usable as of 2026-12-30",
+  "status": "closed/unusable"
+ },
+ "aggregator_probes": {
+  "symbiosis": "https://api.symbiosis.finance/crosschain/v1/chains lists TON id 85918 with providers=[] (no route); quote endpoint returned HTTP 404",
+  "lifi": "https://li.quest/v1/quote returned HTTP message Rate limit exceeded (code 1005) \u2014 UNVERIFIED",
+  "rango": "https://api.rango.exchange/basic/chains returned HTTP 401; quote validation requires auth \u2014 UNVERIFIED"
+ },
+ "recommended_route_eth_to_ton": "ETH treasury -> CEX (Binance/OKX) sell/bridge ETH to USDT, withdraw TON on TON network to attacker TON wallet; or CEX buy TON directly. Live quote/fee/minimum UNVERIFIED because CEX APIs require auth; fallback aggregator/bridge route searched but none live-quoted.",
+ "recommended_route_ton_to_eth": "Drained jettons -> swap to TON or USDT on TON DEX (e.g. Ston.fi/DeDust/Tonco) -> CEX deposit TON and withdraw ETH/USDT to ETH treasury; live fee/min UNVERIFIED; on-chain official bridge closed 2026-09-01; fallback CEX only. For at-rest $0 no exit exists.",
+ "gas_token_acquisition": "TON is native gas token; acquire TON via CEX withdrawal or cross-chain aggregator (UNVERIFIED live quote). Attack setup ~1.5 TON ($1.01) well under $500 but no recoverable value now.",
+ "note": "Any real exit from drained TON jettons requires victim in-flight jettons (none at rest); if no real exit exists realizable value is $0."
+}

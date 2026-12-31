@@ -1,0 +1,55 @@
+{
+ "duplicate_check": {
+  "pocs_INDEX_csv": "only EX-389 for Chikn Farm; no other EX entry references Chikn/worm/farm addresses",
+  "extractables": "only EX-389 dossier",
+  "execution_reports_EX01_223": "no existing report references Chikn Farm or 0x85fd/0xA268/0x8a9a/0x93c4",
+  "conclusion": "No duplicate/overlap; sole Chikn finding."
+ },
+ "siblings": [
+  {
+   "target": "4 Chikn WORM farms (wormLP, feedDual, fertDual, wormDual)",
+   "chain": "Avalanche",
+   "address": "0x85fd...127FF, 0xA268...938f, 0x8a9a...488b, 0x93c4...c76B",
+   "tvl_or_bal_usd": "WORM 632,324,065.431 @ spot $90-$177; max realizable exit $32.17",
+   "estimated_extractable_usd": 0,
+   "status": "all 4 affected; negative per claim (-$0.01493 at best batch gas, best 50-WORM exit); full-drain gas $188,986 vs $32.17 gross exit",
+   "evidence": "fresh_live_state2.json / chikn_fork_fresh.log / calculations.json"
+  },
+  {
+   "target": "Other Chikn farming contracts: farmingEggLP_V1/V2/V3, farmingFeedLP_V1, farmingFertLP_V1",
+   "chain": "Avalanche",
+   "address": "0x6863..Da90, 0x4BFe..dE45, 0x160F..8C5F, 0x5B0F..2021, 0x5a43..d0AB",
+   "tvl_or_bal_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "zero WORM/FEED/FERT/EGG/USDC balance at fresh pin; not value-bearing for this bug",
+   "evidence": "sibling_farm_balances.json / sibling_all_balances.json"
+  },
+  {
+   "target": "farmingWormLP_V1 USDC dust 205 USDC",
+   "chain": "Avalanche",
+   "address": "0x85fdcA3741395B7F9faa70Bf7cc40f4AC89127FF",
+   "tvl_or_bal_usd": 205.0,
+   "estimated_extractable_usd": 0,
+   "status": "NOT reachable by claimReward; guarded authorized/owner rescue; addAuthorized/removeAuthorized/transferOwnership/renounce revert Ownable",
+   "evidence": "sibling_all_balances.json / admin_negative_controls.json"
+  },
+  {
+   "target": "Chikn ecosystem other value contracts (chikn FEED 11,739; egg FERT 130,181/EGG 1,421; feed FEED 571,892; fert FERT 9,509; roostr EGG 100,001; roostrBulkRoosting EGG 417,274; coqfightEgg EGG 143,190; USDC 0.001655 dusts)",
+   "chain": "Avalanche",
+   "address": "see sibling_all_balances.json",
+   "tvl_or_bal_usd": "token balances listed",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged path found in dossier scope; not part of stale-activeFarm bug",
+   "evidence": "sibling_all_balances.json"
+  },
+  {
+   "target": "Cross-chain Chikn deployments",
+   "chain": "other",
+   "address": "none",
+   "tvl_or_bal_usd": 0,
+   "estimated_extractable_usd": 0,
+   "status": "Chikn Farm is Avalanche-only per addresses/chikn-farm.json and DefiLlama; no cross-chain siblings",
+   "evidence": "addresses/chikn-farm.json"
+  }
+ ]
+}

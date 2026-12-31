@@ -1,0 +1,123 @@
+{
+ "ex_id": "EX-327",
+ "protocol": "StarCrazy",
+ "chain": "IoTeX EVM (chainId 4689)",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 55993125,
+ "state_checked_at": "2026-12-30T04:13:50Z",
+ "min_capital_usd": 71.35,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none — atomic flashloan impossible: requires 23 held GFA NFTs across 8,476 multi-block reentrancy cycles and 238 block-separated claims; Mimo v2 GFT/WIOTX pair has 1,085,928 GFT flash liquidity and Mimo v3 pools 1,816 GFT but atomicity/NFT collateral fails and no NFT lending market exists on IoTeX",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 715.41,
+ "max_profit_usd": 715.41,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH/USDC -> BSC (Stargate/Across or CEX) -> BSC USDC/USDT -> ioTube BSC TokenCashier 0x78de1E0b76523Ac6E190F89FFC46571346940204 -> IoTeX TokenCashier 0xa016f866a606221E9C9E6ab3a942Bfc81F6074f4 -> USDC_b 0x037346e5a5722957ac2cab6ceb8c74fc18cea91d / USDT_b 0x42c9255d5e522e83b16ea11a3ba04c2d3afca079 -> swap to IOTX/WIOTX on Mimo v2 router 0x147CdAe2BF7e809b9789aD0765899c06B361C5cE; time ~5-15 min; modeled $3 input leg; fallback Binance CEX native IOTX withdrawal; Ethereum-side ioTube assets deprecated after Feb-2026 incident; live quote UNVERIFIED",
+ "bridge_route_chain_to_eth": "exitAll() sells drained GFT on Mimo v2 GFT/WIOTX pair 0x53bdD401A871bD0F84e94619edCc0c24489D4AaB (fork-realized 482,852.14 GFT -> 318,600.27 WIOTX) -> unwrap WIOTX->native IOTX -> swap IOTX to USDT_b/USDC_b on Mimo -> ioTube IoTeX TokenCashier 0xa016f866a606221E9C9E6ab3a942Bfc81F6074f4 withdraw to BSC -> Stargate/Across or CEX to Ethereum; keep ~0.5-5 IOTX fee; time ~5-20 min; modeled $3 output leg; total modeled $6; live quote UNVERIFIED; fallback CEX/Binance IOTX",
+ "private_mempool": "No verified Flashbots-style private relay on IoTeX (chain 4689); use own/direct low-latency node; atomic single-tx buy of all 23 GFA listings prevents copycats (only 4 listings remain), batch 6 cycles/tx (<10M gas block limit), finality ~2.5s blocks, claim once per block immediately; existing stakers may leak part of rewards during ~10min drain but cannot replicate without tokens",
+ "siblings": [
+  "AlianaMinting v1 0xdAE9c3b046171c0f5f8B295655b1bcB92C245938 holds 489,083.137598 GFT + 23,386 GFA; live fork PASS: 482,852.141204 GFT drained -> 318,600.268504 WIOTX -> expected net $715.41",
+  "AlianaMinting v2 0xe42dD4118c658F0420bD2582229fD888bfD2543D holds 14,585.267287 GFT + 458 GFA, same reentrancy ordering but stale lastRewardBlock 34,508,107 first update credits 6,005.56 GFT to existing stakers at labor 1,597,783 before any attacker can deposit/manipulate labor; not exploitable for attacker gain",
+  "AlianaSale 0xCf5868F75c5d693a60Be343DDab4deD0eEBDBFc7 holds 27 active GFA listings (selected 23: 18 A + 5 manip for 17,937 GFT; ownerCut 700 bps); 4 leftover listings insufficient for copycat; 5 cheaper listings sold between blocks 55990886-55993125",
+  "Mimo v2 GFT/WIOTX pair 0x53bdD401A871bD0F84e94619edCc0c24489D4AaB reserves 1,085,928 GFT / 1,008,425 WIOTX; Mimo v3 pools 0x140530... (1,817 GFT/1,708 WIOTX) and 0x46EFc4... (49/41) add <$2 optional exit",
+  "No duplicate: pocs/INDEX.csv and all reports have only EX-327 for StarCrazy; not EX-400/401 vs EX-51 or EX-371 vs EX-150; other AlianaMinting only v2"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: source/bytecode mismatch, pause, or full 8,476-cycle reduction not executed end-to-end",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verified public source at commit e9e11d2 and live code hashes; 2-cycle/18-token/full-drain fork tests; exact coin arithmetic + 10-cycle gas benchmark; preflight aborts on state change; confidence MEDIUM"
+  },
+  {
+   "risk": "Market/liquidity: GFT sale slippage/price collapse on Mimo v2 pair",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork exact sequential buy+sell realized 318,600 WIOTX; 31% of WIOTX reserve accounted; optional v3 pools add <$2; net remains >$5 under >99% adverse move"
+  },
+  {
+   "risk": "Execution: 1,414 batched cycle transactions over ~1h; block gas limit 10M; RPC/nonce failure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "6 cycles/tx = 6.69M gas <10M; sequential nonce; direct node; run.sh full orchestration; worst-case loss ~$71.35 if interrupted"
+  },
+  {
+   "risk": "MEV/front-running: copycat or existing stakers claiming inflated rewards during 238-block drain",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Atomic buy of all 23 listings leaves only 4; one claim per block ~10min; own/direct node; even 50% leakage still >$350"
+  },
+  {
+   "risk": "Bridge/funding: ioTube BSC relayer/witness delay/pause, ETH->BSC leg, gas token acquisition",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "BSC<->IoTeX supported per docs; fallbacks CEX IOTX/Stargate; modeled $6; live quote UNVERIFIED but margin large"
+  },
+  {
+   "risk": "Regulatory/legal: exploit/accounting bug, sanctions/CEX KYC/off-ramp",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody, lawful jurisdiction, on-chain accounting exploit; not legal advice"
+  },
+  {
+   "risk": "Counterparty/admin: CEO 0x4127 can pause, change rewardPerBlock, withdraw GFT via withdrawTokens",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Active developer; preflight checks paused=false/code/labor/rewardPerBlock; execute promptly; abort on changes; worst-case loss ~$71"
+  },
+  {
+   "risk": "Token behavior: GFT ERC223/DSToken semantics, GFA ERC721 approvals, 7% sale cut",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork executes real router/sale/mint transfers; exact balances logged; preflight validates"
+  },
+  {
+   "risk": "Valuation/oracle: dossier used $0.002228 mark and 33.6k GFT patient path; missed deeper pool and labor=1 path",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Used exact fork sale proceeds and live reserves; documented all differences; conservative v2-only route"
+  },
+  {
+   "risk": "Worst-case loss: buy tokens $41.95 + gas $23.40 + bridge $6 = ~$71.35 if exploit fails before drain",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight/fork green before broadcast; capital <$500; stop/rollback plan; residual NFTs/gas only"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/StarCrazyExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/CycleBench.t.sol",
+  "evidence/ExploitFull.t.sol",
+  "evidence/FreshReentrancy.t.sol",
+  "evidence/activity_logs.json",
+  "evidence/bridge_route_notes.json",
+  "evidence/broadcast_abort_no_key.log",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/cycle_gas_bench.log",
+  "evidence/dossier_reconciliation.json",
+  "evidence/exit_liquidity.json",
+  "evidence/flashloan_analysis.json",
+  "evidence/fork_full_exploit.log",
+  "evidence/fork_reentrancy_18_token.log",
+  "evidence/fork_reentrancy_two_token.log",
+  "evidence/live_state_pin.json",
+  "evidence/sale_listings_pin.json",
+  "verdict.json"
+ ]
+}

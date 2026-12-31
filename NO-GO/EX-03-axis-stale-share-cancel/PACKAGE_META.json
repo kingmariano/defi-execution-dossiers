@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-03",
+  "protocol": "Axis \u2014 StakedUSDx (sUSDx) async redeem vault",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 3.3,
+  "min_capital_usd": 352164.37,
+  "loops": 0,
+  "maturity_days": 7,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Trigger not manufacturable: requires a third-party USDx deposit while attacker redeem request is PENDING; StakedUSDx.deposit pulls USDx from msg.sender and no permissionless protocol function can create a third-party deposit. No victim deposit exists at pin.",
+    "Live circulating-USDx cap: vault holds 39,542,068.18 USDx of 45,586,357.45 totalSupply, leaving only 6,044,289.267385 USDx outside the vault. Fork sweep with attacker+victim <= cap peaks at +3.396076 USDx gross (~$3.30 net) at attacker 4.0M/victim 2.044M; dossier 3M/12M scenario impossible and live max < $5 floor.",
+    "Under $500 budget: attacker 500 USDx with hypothetical 12M victim yields 3.031348e-7 USDx (~$0.0000003), net -$0.085 after gas; break-even capital ~$352,164 (704x $500 budget).",
+    "Reward window closes: unvestedRewards 6,104.945382323734049312 USDx at pin; periodFinish 1797947411 = 2026-12-22T13:50:11Z (13h18m from pin); after that distortion is 0 unless REWARD_MANAGER Safe funds new rewards.",
+    "Exit/liquidity gate: Curve sUSDx/USDx pool drains at ~$467k USDx (3M sUSDx -> 466,805 USDx vs ~3.19M nominal); full position exit requires vault requestRedeem + 7-day cooldown + REDEMPTION_SERVICER Safe servicing + claim; immediate Curve exit fees/slippage exceed profit at all meaningful sizes."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

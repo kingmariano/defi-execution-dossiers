@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-18",
+  "protocol": "Rezerve Money",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682321,
+  "state_checked_at": "2026-12-22T00:22:35Z",
+  "min_capital_usd": 431.28,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 516.19,
+  "maturity_days": 3,
+  "maturity_date": "2026-12-25T00:22:35Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "No bridge needed: target is Ethereum mainnet (chain 1) = ETH treasury chain; gas token is ETH. Acquire RZR for arming via Uniswap V2 Router02 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D / pair 0xaa38D5755d313f03390Dce8b570fB01Cc591DfFd: 1,000 RZR exact-out costs 0.290783 WETH = $431.17 at live reserves (72,805.44 RZR / 20.8172 WETH).",
+  "bridge_route_chain_to_eth": "No bridge needed: same Ethereum mainnet. Repatriate RZR profit via Uniswap V2 Router02/pair RZR->WETH->ETH: 1,287 RZR -> 0.360533 WETH ($534.59); 990 RZR -> 0.278446 WETH ($412.88); combined 2,277 RZR -> 0.629479 WETH ($933.39); pair WETH-side liquidity $30.87k.",
+  "private_mempool": "Ethereum mainnet: submit inflate front-run via Flashbots Protect REDACTED/fast or MEV Blocker https://rpc.mevblocker.io (or bloXroute/Merkle/Titan); strict ordering via Flashbots relay eth_sendBundle [signed_inflate_tx, signed_victim_tx] in same block; never public mempool; victim using private RPC or re-simulation prevents front-run.",
+  "siblings": [
+    "AppStaking Ethereum primary 0xcD43c9c6ECCA33a0C3EF6E509f7559c5C5e46399 (impl 0xF5df434c01802D7629AE80985ed2e60B7f8a920A): live code/state; 174,087.64 RZR staked, lastId=427, 26 all-time PositionSold, latest block 23,882,144 (2025-11-26T09:52:11Z); $0 now / $516.19 net per modeled 1,300 RZR victim ticket.",
+    "AppStaking Sonic legacy proxy 0xd060499DDC9cb7deB07f080BAeB1aDD36AA2C650 -> impl 0x7b2947621a72AF5D4d0F60bD75d98552fA40D064 (Sonic block 84436383): related buyPosition pattern; impl live; not fork-reproduced (UNVERIFIED).",
+    "Staking4626 lstRZR 0xB33f4B9C6f0624EdeAE8881c97381837760D52CB (impl 0xD6940E909C79Bb9c0C74Ac3b7091119E891CfAf5): dossier secondary insolvency/gap observation (~14.2k RZR gap); separate issue, not reproduced (UNVERIFIED).",
+    "RZR exit market Uniswap V2 pair 0xaa38D5755d313f03390Dce8b570fB01Cc591DfFd: 72,805.44 RZR / 20.8172 WETH (~$61.8k); caps exit size; also Curve scrvUSD pool ~$3.6k.",
+    "Other positions/token IDs 1..426: no active buyPosition orderflow observed (latest direct tx block 26,574,737 ~2026-12-07; zero logs last 5,000 blocks)."
+  ],
+  "blockers": [
+    "Decisive: requires a third-party victim buyPosition(tokenId) transaction; none exists. All-time PositionSold=26, latest block 23,882,144 (2025-11-26T09:52:11Z), zero in last ~2.9M blocks (~391 days); zero direct AppStaking txs in 26,670,000..26,682,321. Cannot manufacture trigger: self-buy reverts 'Cannot buy your own position'; two attacker addresses round-trip at -13 RZR (1% resell fee) + gas.",
+    "Dossier PoC fabricates the buyer with vm.prank; expected profit now is $0. Conditional modeled ticket (1,000 RZR armed, 1,300 RZR sale) nets $540.98 face / $516.19 after DEX exit ($431.17 buy cost, $947.47 sell proceeds, $0.11 gas) only if a real buyer appears.",
+    "Retained 990 RZR split stake is locked 3 days (withdrawCooldownPeriod=259,200s) if exited via startUnstaking/completeUnstaking; cash 1,287 RZR is immediate; full realization maturity 2026-12-25T00:22:35Z from pin.",
+    "Sonic legacy AppStaking variant is live (impl slot verified) but exploit path not fork-reproduced; reported as UNVERIFIED related surface."
+  ],
+  "risks": [
+    {
+      "risk": "Counterparty/victim: no real buyer buyPosition orderflow exists",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not arm without confirmed live pending buyer tx; monitor mempool/PositionSold; gate broadcast on VICTIM_CONFIRMED=YES"
+    },
+    {
+      "risk": "Smart contract: bug fixed/paused or AppStaking upgraded by governor/guardian",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight impl codehash/underEmergencyPause/variables; pinned-block pin; abort on change"
+    },
+    {
+      "risk": "Smart contract: tx revert/rounding/tax/cooldown",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-tested deployed bytecode; ownerOf/cooldown checks; bounded params; account for 5%/yr tax on declared value"
+    },
+    {
+      "risk": "Market: RZR price drop or exit slippage during 3-day stake lock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Sell 1,287 RZR cash immediately; exit 990 RZR at maturity; monitor pair depth ~$30.9k WETH side"
+    },
+    {
+      "risk": "Execution: inflate tx not ordered before victim tx",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private Flashbots bundle [inflate,victim]; adequate priority fee; inspect victim allowance; abort if victim private"
+    },
+    {
+      "risk": "MEV/copycat: searchers/builder see strategy or censor bundle",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private submission only; never public mempool; atomic bundle; competitor sellers possible"
+    },
+    {
+      "risk": "Bridge: no cross-chain bridge used (Ethereum native)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "None needed; RZR/WETH stays on Ethereum mainnet"
+    },
+    {
+      "risk": "Regulatory/legal: RZR token classification, jurisdiction, sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain; no KYC/CEX; seek counsel for material size"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata/approve_staking_max.txt",
+    "broadcast/calldata/buyPosition_token427.txt",
+    "broadcast/calldata/increaseAmount_token427_restore_1287e18.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RezerveFrontRun.s.sol",
+    "broadcast/src/RezerveFrontRunExecutor.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/AppStaking.source.sol",
+    "evidence/activity_summary.txt",
+    "evidence/bridge_and_exit.txt",
+    "evidence/broadcast_arm_dryrun.log",
+    "evidence/broadcast_preflight.log",
+    "evidence/calculations.txt",
+    "evidence/defillama_prices.json",
+    "evidence/fork_tests/RezerveLive.t.sol",
+    "evidence/live_fork_test.log",
+    "evidence/negative_controls.txt",
+    "evidence/pinned_block_26682321.json",
+    "evidence/positionsold_events.json",
+    "evidence/prior_RezerveAppStakingFrontRun.t.sol",
+    "evidence/rpc_reads.txt",
+    "evidence/txlist_latest_page.json",
+    "evidence/unverified.txt",
+    "verdict.json"
+  ]
+}

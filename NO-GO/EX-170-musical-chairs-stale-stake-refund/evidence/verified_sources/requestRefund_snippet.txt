@@ -1,0 +1,91 @@
+--- requestRefund / permissionlessTimeoutRefund / harvest excerpts ---
+    }
+
+    /**
+     * @notice Allows a player to request a refund from a cancelled or failed game.
+     * @param gameId The ID of the game from which to request a refund.
+     */
+    function requestRefund(uint256 gameId) external nonReentrant {
+        Game storage game = games[gameId];
+        if (game.state != GameState.Cancelled && game.state != GameState.Failed) revert GameNotCancelledOrFailed();
+        if (refundClaimed[gameId][msg.sender]) revert AlreadyRefunded();
+        if (!game.depositedPlayers[msg.sender]) revert NoDepositFoundForRefund();
+        game.depositedPlayers[msg.sender] = false; // Mark as not deposited after refund
+        refundClaimed[gameId][msg.sender] = true;
+        --game.depositCount; // This is crucial for maintaining state consistency.
+        // solhint-disable-next-line avoid-low-level-calls, no-empty-blocks
+        (bool sent, ) = msg.sender.call{value: stakeAmount}(""); // solhint-disable-line check-send-result
+        if (!sent) revert ETHRefundFailed();
+        emit RefundClaimed(gameId, msg.sender, stakeAmount);
+    }
+
+    // --- View Functions ---
+
+    /**
+     * @notice Retrieves detailed information about a specific game.
+     * @param gameId The ID of the game to query.
+     * @return id The game's ID.
+     * @return state The current state of the game.
+     * @return players An array of registered player addresses.
+     * @return depositCount The number of players who have deposited.
+     * @return createdAt The timestamp of game creation.
+     * @return endedAt The timestamp when the game ended.
+     * @return loserAddress The address of the game's loser.
+     */
+    function getGameInfo(uint256 gameId) external view returns (
+        uint256 id,
+        GameState state,
+
+    /**
+     * @notice Allows a player to permissionlessly withdraw their deposit if the backend halts.
+     * @param gameId The ID of the game.
+     */
+    function permissionlessTimeoutRefund(uint256 gameId) external nonReentrant {
+        Game storage game = games[gameId];
+        if (game.id == 0) revert GameNotFound();
+        if (game.state == GameState.Finished || game.state == GameState.Cancelled || game.state == GameState.Failed) revert GameAlreadyEnded();
+        if (block.timestamp < game.createdAt + GAME_TIMEOUT_DURATION) revert GameTimeoutNotReached();
+        if (refundClaimed[gameId][msg.sender]) revert AlreadyRefunded();
+        if (!game.depositedPlayers[msg.sender]) revert NoDepositFoundForRefund();
+
+        game.depositedPlayers[msg.sender] = false;
+        refundClaimed[gameId][msg.sender] = true;
+        --game.depositCount; // Extremely important for maintaining pot calculation consistency
+
+        (bool sent, ) = msg.sender.call{value: stakeAmount}("");
+        if (!sent) revert ETHRefundFailed();
+        emit RefundClaimed(gameId, msg.sender, stakeAmount);
+    }
+
+    /**
+     * @notice Permanently disables future upgrades for this proxy.
+     * @dev Once called, `_authorizeUpgrade` will always revert.
+     */
+    function lockUpgradesPermanently() external onlyOwner {
+        upgradesPermanentlyLocked = true;
+        emit UpgradesPermanentlyLocked();
+    }
+
+    /**
+     * @notice Overrides the UUPS upgrade authorization to include the permanent lock check.
+     * @param newImplementation The address of the new logic contract.
+     */
+    function _authorizeUpgrade(address newImplementation) internal override {
+        if (upgradesPermanentlyLocked) revert UpgradesAreLocked();
+        super._authorizeUpgrade(newImplementation);
+    }
+    
+    /**
+     * @notice Safely rescues ETH that was accidentally sent to the contract address.
+     * @dev This mathematically prevents the owner from touching player stakes or accumulated commissions.
+     */
+    function rescueOrphanETH() external onlyOwner nonReentrant {
+        uint256 amount = orphanETH;
+        if (amount == 0) revert NoOrphanETH();
+        orphanETH = 0; // Checks-Effects-Interactions
+        
+        (bool sent, ) = owner().call{value: amount}("");
+        if (!sent) revert ETHTransferFailed();
+        emit OrphanETHRescued(amount);
+    }
+

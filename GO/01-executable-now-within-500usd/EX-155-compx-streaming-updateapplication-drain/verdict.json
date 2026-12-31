@@ -1,0 +1,105 @@
+{
+ "ex_id": "EX-155",
+ "protocol": "Compx Streaming",
+ "chain": "Algorand",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 68192450,
+ "state_checked_at": "2026-12-24T21:01:35Z",
+ "min_capital_usd": 0.6,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (unnecessary: bootstrap capital 0.209 ALGO = $0.023; no Algorand flashloan provider needed)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 7.8,
+ "max_profit_usd": 7.8,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Kraken/Coinbase sell ETH->ALGO (live ALGOUSD online, min order $0.50, ~0.4% fee) -> withdraw ALGO to attacker (~minutes, small network fee). On-chain fallback: Ethereum Wormhole Token Bridge 0x3ee18B2214AFF97000D974cf647E7C347E8fa585 -> Algorand WETH ASA 887406851 (15-30 min guardians, source gas + <0.01 ALGO) -> Tinyman WETH/ALGO pool YTKHYGTTWZADGXJ3NC5R4MQJB64XUL5OEMXDOO23UKVGQSWKOSG2MRVZ6M -> ALGO; requires >=0.1 ALGO seed for opt-in/redeem. xChain/Allbridge USDC auto-bootstrap UNVERIFIED (docs conflict).",
+ "bridge_route_chain_to_eth": "Aggregate ~71.5 ALGO -> Tinyman v1.1 WBTC/ALGO pool J5ILI5RQGUAXSTATLZKVR5DD5RPANXPFPTDIYYXURWIK42JBGWS3HAWRTI (0.36% fee + ~0.34% impact) -> Wormhole WBTC ASA 1058926737 -> Wormhole Token Bridge Algorand app 842126029 (M7UT7JWIVROIDGMQVJZUBQGBNNIIVOYRPC7JWMGQES4KYJIZHVCRZEGFRQ) -> Ethereum 0x3ee18B2214AFF97000D974cf647E7C347E8fa585 (~15 sec guardians; redeem ~180k gas at 0.115 gwei) -> Uniswap v3 WBTC->ETH (0.30% conservative + ~200k gas); net $7.80. Fallback: Kraken/Coinbase deposit ALGO -> sell ALGO/ETH -> withdraw ETH.",
+ "private_mempool": "Algorand has no public mempool/private relay (no Flashbots/MEV Blocker). Submit each atomic 3-txn group (UpdateApplication+close+pay) directly to own/algod node; replacement pays txn Sender so copycats cannot redirect; process top ALPA app first; no priority-fee MEV market; worst-case copycat loses one app payout (~$2.72).",
+ "siblings": [
+  "80 new valuable + 11 new zero-balance 95-byte stream apps created by same 10 Compx creators outside DefiLlama 1,255-owner list; all 91 simulated OK and included in 221 targets ($1.95+$0.11 net).",
+  "Known 130 dossier apps with asset opt-in (88 valuable +42 zero-balance 95-byte sweepers) all simulated OK.",
+  "Fixed/checked controls: app 3427070616 update reverts assert pc=297 (OnCompletion check); app 2644040233 admin update rejected; factory 1702574687 admin-checked; 491 other creator apps len81 no assets/no value; no same protocol on other chains; pocs/INDEX.csv only EX-155 and no EX-01..83 overlap."
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: target app upgraded/fixed or emptied before execution",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Fresh preflight checks live approval sha16/hash and round; execute immediately; abort on mismatch; atomic per-app groups isolate failures"
+  },
+  {
+   "risk": "Smart contract: replacement program failure on edge app",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "221/221 simulated OK at round 68192450 including 13 timestamp-note cases; negative controls pass; atomic revert loses only 0.006-0.007 ALGO fee"
+  },
+  {
+   "risk": "Market: ALPA/small-token exit slippage or liquidity change",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Use live Tinyman v1.1 pools; 0.36% fee + measured 0.34% ALPA impact; exclude cAlgo/cCOMPX/unpriced dust; net computed conservatively"
+  },
+  {
+   "risk": "Execution: insufficient ALGO, opt-in/storage, RPC or nonce failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Bootstrap 0.209 ALGO self-funds from app 2651580266; script preflights balance/opt-ins/compile/fees and stops on failure; worst-case loss <$0.50"
+  },
+  {
+   "risk": "MEV/front-run: copycat or proposer reorders UpdateApplication",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "No public mempool/priority fee on Algorand; atomic groups; pays txn Sender; direct node submission; process highest-value first; bounded loss one app payout"
+  },
+  {
+   "risk": "Bridge: Wormhole Algorand->Ethereum delay/stuck VAA",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Only ~$7.9 profit bridged; WTT redeem/resume UI; fallback CEX Kraken/Coinbase ALGO deposit/sell/ETH; no principal locked"
+  },
+  {
+   "risk": "Regulatory/legal: exploit classified as unauthorized access",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Read-only analysis; user decides jurisdiction; public permissionless Algorand contracts; no third-party funds held"
+  },
+  {
+   "risk": "Counterparty/admin: Compx backend creators fix apps or recipients sweep",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Permissionless UpdateApplication; no admin role needed; act now; preflight detects code/balance changes"
+  },
+  {
+   "risk": "Token behavior: cAlgo/cCOMPX illiquid or insolvent, ATARD sent to legacy recipient, freeze/clawback",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Value cAlgo/cCOMPX $0; ATARD loss $0.00015; ASAs checked default-frozen false; ignore unpriced dust"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/drain_program.teal",
+  "broadcast/execute_compx.py",
+  "broadcast/run.sh",
+  "broadcast/targets.json",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/compute_economics.py",
+  "evidence/exploit_simulation_final.json",
+  "evidence/fetch_and_simulate.py",
+  "evidence/live_state_final.json",
+  "evidence/negative_controls.json",
+  "evidence/scan_siblings.py",
+  "evidence/siblings_new_valuable.json",
+  "verdict.json"
+ ]
+}

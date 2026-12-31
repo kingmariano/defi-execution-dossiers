@@ -1,0 +1,170 @@
+{
+ "ex_id": "EX-107",
+ "protocol": "Super DCA (legacy SuperDCAGauge)",
+ "chain": "Unichain (chain id 130)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 67396185,
+ "state_checked_at": "2026-12-24T20:35:44Z",
+ "min_capital_usd": 1.5545,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary: dust principal (1 wei ETH, 1 wei USDC, ~6.4e-12 DCA); Uniswap v4 PoolManager native flash accounting holds 1,400.19 DCA / 34.6265 WETH / 1,302,742.39 USDC at pin but no leverage benefit; gas not flashloanable",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 1,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 3.9739,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Unichain gas funding: Relay quote 0.001 ETH -> 0.000986467444 ETH (min out 0.000950165443) via depository 0x4cd00e387622c35bddb9b4c962c136462338bc31; L1 gas 0.0000106148 ETH ($0.01632) + relayer fee 0.0000135326 ETH ($0.02080), total 1.35% ($0.03712), timeEstimate=1, min accepted 0.00002 ETH at 64.96% cost; fallback canonical OP Stack L1StandardBridgeProxy 0x81014F44b0a345033bB2b3B21C7a1A308B35fEeA / OptimismPortalProxy 0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2 (deposit minutes, withdrawal 7-day challenge).",
+ "bridge_route_chain_to_eth": "Exploit exits as native ETH on Unichain via old ETH/DCA pool; Relay Unichain->Ethereum quote 0.0025 ETH -> 0.002466242583 ETH (min out 0.002409025755; relayer fee 0.0000337574 ETH=$0.05190 + L1 fee $0.000043; 1.35%, timeEstimate=4); min accepted 0.00002 ETH costs 86.74%; fallback canonical OptimismPortal 7-day withdrawal (prove/finalize) uneconomic for daily dust, possible monthly; daily net $3.97391 before bridge, ~$3.92 after daily Relay bridge.",
+ "private_mempool": "Unichain is OP-Stack with centralized sequencer (https://mainnet-sequencer.unichain.org in superchain config) and no public mempool; no Flashbots/MEV-Blocker private relay verified for Unichain (UNVERIFIED); use direct sequencer via PRIVATE_RPC_URL; atomic single-tx triggerAndSell; canonical bot and JIT liquidity race can dilute L=1 pool position.",
+ "siblings": [
+  {
+   "target": "Legacy gauge duplicate USDC/DCA + ETH/DCA (target)",
+   "chain": "Unichain 130",
+   "address": "old gauge 0xdB5c81D1d9cAB87482372863053455526629BA80; dup ids 0xd4c88a44b1b4245a73a5beae9951b9b7ccb95864172ae2332861685ad0be0281 / 0xc48ddbe59588bca10e4bf3f36a4c27b350dbc6c45300fca50dc6e76c70983b13; exit old ETH/DCA id 0x5643bba67fc1de0dab2f303511feb461b92a66c8fd2c33e7ef225cf92d20dcd5",
+   "tvl_or_liquidity": "old gauge staked 3,010 DCA; 166.67 DCA/day community emission; old ETH/DCA exit 0.002584394 ETH/day; dup pools uninitialized",
+   "estimated_extractable_usd": 3.9739,
+   "status": "live unprivileged; max daily net $3.9739 < $5 -> NO-GO; immediate now $0",
+   "evidence": "evidence/pinned_state.json; evidence/calculations.json; evidence/fork_fresh_pin_67396185.log"
+  },
+  {
+   "target": "New gauge Unichain duplicate pools",
+   "chain": "Unichain 130",
+   "address": "new gauge 0x8E89b081498095669007DA306dCd7Ce7cab43A80; new USDC/DCA id 0xfb28d77950a83643efdcae4e0d952d7d1f8f66c92253cc63d914531038ddbb3f; new ETH/DCA id 0x341b812b1e570a3143c3d10d09aa9fa87b9b2482a647f0e0f406dc22e3c74d25",
+   "tvl_or_liquidity": "enforces tickSpacing=60; canonical pools already spacing 60; swap requires verified router",
+   "estimated_extractable_usd": 0,
+   "status": "duplicate init reverts InvalidTickSpacing/already initialized; no sibling bug",
+   "evidence": "evidence/fork_fresh_pin_67396185.log negative controls"
+  },
+  {
+   "target": "Old gauge Optimism",
+   "chain": "Optimism 10",
+   "address": "old gauge 0xb4f4Ad63BCc0102B10e6227236e569Dce0d97A80; DCA owner 0x7098Bf7DFF80532aa6bbDB52DF4Ac4992Bec3A80",
+   "tvl_or_liquidity": "old gauge code 17,720 B, staked 0x3ef9... ; DCA owner is new gauge not old",
+   "estimated_extractable_usd": 0,
+   "status": "no DCA mint rights; _tryMint fails",
+   "evidence": "evidence/sibling_chains.json"
+  },
+  {
+   "target": "Old gauge Base",
+   "chain": "Base 8453",
+   "address": "old gauge 0xBc5F29A583a8d3ec76e03372659e01a22feE3A80; DCA owner 0xC07E21c78d6Ad0917cfCBde8931325C392958892",
+   "tvl_or_liquidity": "old gauge code 17,720 B, staked 0x1f525... ; DCA owner dev EOA",
+   "estimated_extractable_usd": 0,
+   "status": "no DCA mint rights",
+   "evidence": "evidence/sibling_chains.json"
+  },
+  {
+   "target": "DCA token Arbitrum",
+   "chain": "Arbitrum 42161",
+   "address": "DCA 0xb1599CDE32181f48f89683d3C5Db5C5D2C7C93cc; owner 0xC07E21c78d6Ad0917cfCBde8931325C392958892",
+   "tvl_or_liquidity": "supply 10,000 DCA; no old gauge/hook path",
+   "estimated_extractable_usd": 0,
+   "status": "no mint path",
+   "evidence": "evidence/sibling_chains.json"
+  },
+  {
+   "target": "Other duplicate tick spacings / WBTC pool / duplicate EX",
+   "chain": "Unichain / n/a",
+   "address": "dup spacing 20/200 ids; new WBTC/DCA 0xb48839b7...; pocs/INDEX.csv",
+   "tvl_or_liquidity": "spacing 20/200 not initialized at pin (open to future competition); WBTC pool liquidity 0",
+   "estimated_extractable_usd": 0,
+   "status": "no uninitialized better sibling; grep finds only EX-107",
+   "evidence": "evidence/pinned_state.json"
+  }
+ ],
+ "blockers": [
+  "Profit < $5: theoretical unopposed community emission 166.666666666666636330 DCA/day exits for $3.97526 gross / $3.97391 net (old ETH/DCA 0.002584394 ETH, ETH $1538.18, cycle gas 582,091 x 1.5e6 wei = $0.001343 + L1 $0.000004); first-day net $3.96981 after $0.00410 setup; immediate expected net now $0 because first add forfeits pending 0.847609 DCA to developer.",
+  "Race/JIT: canonical trigger active (5 RewardIndexUpdated logs/1000 blocks, last block 67396016 ~169s before pin; tx gas 158,816 effGasPrice 600,001 wei); competing duplicate spacing or JIT liquidity added to our spacing-60 duplicate pool before trigger dilutes L=1 share; realistic net ~$2.7-3.0/day; break-even trigger interval ~11-22s.",
+  "Exit/bridge: best live exit legacy ETH/DCA $3.975/day (new ETH $2.78, new USDC $2.77, old USDC $0.1364); Relay Unichain->ETH daily fee $0.0519 (1.35%) cuts to ~$3.92/day; min accepted 0.00002 ETH costs 86.74%; accumulating 30d (~$119 gross) is streaming yield, not immediate extractable, and needs >1.3 days + admin/race survival.",
+  "Admin/sibling gate: dev EOA 0xC07E... has DEFAULT_ADMIN/MANAGER roles on old gauge and can setMintRate(0) or return DCA ownership; new gauge blocks duplicates; OP/Base/Arbitrum old gauges have no DCA mint rights (owners new gauge/dev EOA).",
+  "What flips: DCA/ETH exit price +26% (DCA >~$0.03) or higher mintRate/community share so net >=$5/day, plus durable private ordering vs keeper/JIT; ability to capture developer 50% share (not possible in code)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: hook distribution/settlement reverts",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fork test full path at fresh pin passes; preflight checks owner/mintRate/staked; triggerAndSell atomic; owner sweep"
+  },
+  {
+   "risk": "Smart contract: dev admin sets mintRate=0 or transfers DCA ownership",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Execute promptly; preflight checks live owner/mintRate; worst-case loss gas ~$0.005"
+  },
+  {
+   "risk": "Market: DCA/ETH price or exit liquidity moves; old ETH/DCA pool depth changes",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Quote live old ETH/DCA before trigger; daily size ~166 DCA near spot; no locked principal"
+  },
+  {
+   "risk": "MEV/front-run: canonical bot steals accrual intervals; competing duplicate pool or JIT liquidity dilutes L=1 position",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Direct sequencer RPC, single-tx triggerAndSell, shorter trigger cadence; no public mempool relay verified; residual high"
+  },
+  {
+   "risk": "Execution: gas/L1 fee spike or failed setup tx",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Setup/trigger preflight and dry-run; failed tx reverts atomically; L2 gas ~$0.0013/day, L1 ~$0.000004"
+  },
+  {
+   "risk": "Bridge: Relay downtime/quote drift; Unichain exit minimum/fees",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use quote immediately; canonical OptimismPortal fallback for larger accumulation; keep small balance on Unichain"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless emissions farming; tax on minted/sold DCA",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Non-custodial wallet; record transactions; no CEX reliance"
+  },
+  {
+   "risk": "Counterparty/admin: dev EOA controls roles/fees/treasury",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "No admin role used by exploit; monitor role events; stream can stop; loss limited to gas"
+  },
+  {
+   "risk": "Token behavior: DCA SuperchainERC20 standard transfers work; dust USDC/DCA needed for L=1",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork confirms approvals/transferFrom/swap; acquire tiny dust or dry-run cheat-funds only"
+  },
+  {
+   "risk": "Exit/repatriation: daily net <$5; cumulative needs >1 day; daily bridge fee 1.35%",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Accumulate monthly to amortize bridge fee; still expected-now <$5 so verdict NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/ExploitHelper.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/canonical_trigger_activity.json",
+  "evidence/fork_fresh_pin_67396185.log",
+  "evidence/fork_package_helper_pin_67396185.log",
+  "evidence/pinned_state.json",
+  "evidence/prices_live.json",
+  "evidence/sibling_chains.json",
+  "evidence/superchain_unichain.toml",
+  "verdict.json"
+ ]
+}

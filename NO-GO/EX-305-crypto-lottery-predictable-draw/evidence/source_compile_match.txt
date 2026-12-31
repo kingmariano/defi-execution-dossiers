@@ -1,0 +1,12 @@
+EX-305 source verification at fresh pins:
+- Source: research/.../wave_41/work/crypto-lottery/recon/src (verified CryptoLottery, solc 0.8.17+commit.8df45f5f, optimizer runs=200)
+- Local compile: ~/.svm/0.8.17/solc-0.8.17 --bin-runtime --optimize --optimize-runs 200 CryptoLottery.sol
+  compiled runtime len = 23577 bytes, runtime keccak = 0x75a08b2648d77ecc375b30319f38821357b025b53380bc45f47a3b60fc301002
+  metadata-stripped executable len = 23524 bytes, exec keccak = 0x07dc98528c6eccb2c7a429a34f902b6d14b67d57b7ff1f53e713c8ffb5d1d9f4
+- Deployed fresh-pin code:
+  Polygon   block 99926046 code len 23577 keccak 0xcd7080085c486ceea07a37437c8abc63eca49b6f6ce837914d582c9b930f982a exec keccak 0x07dc9852...
+  Celo      block 86693844 code len 23577 keccak 0x082a11801d926d02446b3e75ace1df5370c5eb5a5f2bafac1bd4ec412f06f667 exec keccak 0x07dc9852...
+  Avalanche block 104415588 code len 23577 keccak 0xb6df82f7f38920bb52bc0a5d5d722e6280baf4c364081c07782b6ccd54883db6 exec keccak 0x07dc9852...
+  BSC sibling 0xbB18... code len 23577 balance 0 BNB at block 142282296 (fresh scan 142282296)
+  KCC sibling 0xED6a... code len 23577 balance 0 KCS at block 58683186
+- Conclusion: deployed executable bytecode on all three live chains is byte-for-byte identical to compiled source; only trailing 53-byte Solidity metadata/IPFS hash differs by compilation source layout.

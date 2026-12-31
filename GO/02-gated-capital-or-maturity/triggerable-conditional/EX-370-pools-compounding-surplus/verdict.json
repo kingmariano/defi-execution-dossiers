@@ -1,0 +1,120 @@
+{
+ "ex_id": "EX-370",
+ "protocol": "Pools",
+ "chain": "Robinhood Chain",
+ "verdict": "GO",
+ "category": "triggerable_conditional",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 149635633,
+ "state_checked_at": "2026-12-30T07:32:11Z",
+ "min_capital_usd": 47.2,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary (working capital dust 0.03 ETH ~$47; no Aave/Morpho/Euler on Robinhood 4663; Balancer V2 vault WETH/HOOKR balance 0; Uniswap v4 unlock wrap blocked by FeeSplitter.collectFees PoolManagerAlreadyUnlocked check)",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 1,
+ "expected_profit_now_usd": 5.5,
+ "max_profit_usd": 39.05,
+ "maturity_days": 0.191,
+ "maturity_date": "2026-12-30T12:07:00Z (conservative attributed-only check_profit gate at 24h fee rate; ~2026-12-30T11:29Z including measured pending pool fees)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across native ETH mainnet SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Robinhood SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978; live 0.03 ETH quote fee 6,652,288,012,159 wei ($0.0104), fill ~2s; L1 deposit gas ~0.000035 ETH; fallback canonical Delayed Inbox 0x1A07cc4B... depositEth ~10min; gas token is native ETH",
+ "bridge_route_chain_to_eth": "Across Robinhood SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live 0.04 ETH quote fee 73,017,090,243,592 wei ($0.1145), fill ~6s; fallback canonical Outbox 0xf0ce991e... 7-day challenge",
+ "private_mempool": "Robinhood Chain (Arbitrum Nitro Orbit L2) has centralized sequencer, no public pending-tx mempool and no verified Flashbots/MEV Blocker relay; submit directly to sequencer RPC https://rpc.mainnet.chain.robinhood.com/ or own/trusted private RPC with priority fee (priority gas auction, 100ms blocks, no revert protection). No bundle endpoint documented.",
+ "siblings": [
+  "tokenId 505052 legacyB recipient 0xF9526dd3361fe0ba6b7a99533ed471d3e808e99a / FeeSplitter 0xeFF166AAf189323c58dc27eD1206EB2C37FaACDf / HOOKR 0x18E674231A58c239Dc7DaeDcffE15Ec3A24cff5c: 0.072753 ETH + 91450.642 HOOKR attributed (+pending ~0.00111 ETH + 2795 HOOKR), 1e20 cost 0.227811 ETH, net now -$41.20; 7d fee stream 0.5605 ETH c0 + 592360 HOOKR = $2,122 (0.185-0.193 ETH/day); GO stream target $5.5 at 2026-12-30T12:07Z conservative; fork-pass",
+  "tokenId 4457972 (dossier historical PoC): amounts(4457972)=0 now; historical +0.00008 ETH at block 148112516 not live; dead/claimed",
+  "Full 39,457 positive-attributed positions scan (35,334 legacyB, 3,874 legacyA, 249 current): max net now +$0.02; 0 positions >$1; 0 positions >$5; sum positive net 2.38e-5 ETH; no other live stream",
+  "legacyA recipient 0x666da63451a502a323677c2ef5f763181358be9b: 1.228 ETH total attributed, max position net <=$0.02; 10 AmountsReceived events in last 5M blocks",
+  "current recipient 0xf585b5D728A8fdE743027307BF5F3556E3B9C58D: 0.05127 ETH attributed, max position net <=$0.02",
+  "Other Pools components (LiquidityLauncher, strategies, LBPStrategy v4, CCA factory, vaults, token splitter/vesting) no unprivileged custody path found; Pools deployed only on Robinhood (pools.json chains_claimed robinhood, missing [])",
+  "Duplicate/overlap: no other 416 pocs/INDEX.csv or EX-01..EX-223 report targets Pools/CompoundingClaimRecipient; EX-370 unique"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: claim/callback revert (liquidity floor not met, position owner changed, amounts reset)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh fork-pass; preflight ownerOf/minLiquidityIncrease/amounts; on-chain profit guard; atomic revert"
+  },
+  {
+   "risk": "Smart contract: splitter/position ownership or protocol implementation changed before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify codehash/owner/minLiquidityIncrease/live amounts immediately before tx; no admin setter on CompoundingClaimRecipient"
+  },
+  {
+   "risk": "Market/exit: HOOKR price fall/volatility changes net or swap impact; fee volume decays (6h rate 0.135 ETH/day vs 24h 0.185)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live check_profit recalculates at current price; on-chain minProfit guard; abort if rate/maturity uneconomic; atomic revert"
+  },
+  {
+   "risk": "Competition/keeper race: active executor claims tokenId 505052 at ~break-even before us (6 claims/7d, net $0.24-$39.10)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Monitor every block; submit promptly at first >=$5.5 window with priority fee to Robinhood sequencer; if keeper wins, amounts reset and tx reverts (gas-only loss); retry next cycle"
+  },
+  {
+   "risk": "Execution: sequencer ordering/RPC failure/nonce race/partial tx",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Single atomic tx (collectFees+claim+callback+v4 swap); direct sequencer/trusted RPC; retry; 0.03 ETH capital within budget"
+  },
+  {
+   "risk": "MEV/front-run: no public mempool but sequencer sees tx; copycat/keeper can submit first after seeing state",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Robinhood no public pending pool; priority fee; our tx atomic and preflight rechecked; revert if late"
+  },
+  {
+   "risk": "Bridge: Across relayer/destination failure or quote drift; L1 gas spike",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Small 0.03 ETH capital; live quote; fallback canonical Delayed Inbox/Outbox 10min/7d; funds remain in EOA"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless open-executor design; token/launchpad jurisdiction",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Own wallet; no KYC/allowlist needed on-chain; legal review if operating as business; design-intent caveat documented"
+  },
+  {
+   "risk": "Counterparty/admin: Uniswap docs describe incentivized executor role; protocol could treat as design-intent",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No contract cap/admin gate; permissionless claim immutable; document design-intent caveat; exit promptly"
+  },
+  {
+   "risk": "Token behavior: HOOKR external ERC20 (no blacklist/hook observed); v4 pool hookless but price/liquidity can change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fork-real transfers and v4 swap passed; recheck token/pool at execution; atomic revert if swap delta bad"
+  }
+ ],
+ "files": [
+  "verdict.json",
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/check_profit.py",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/PoolsClaim.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx_plan.json",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/claim_history_505052.json",
+  "evidence/duplicate_check.json",
+  "evidence/fee_stream_logs_505052.json",
+  "evidence/fork_test_positive_and_negative.log",
+  "evidence/fork_test_source.sol",
+  "evidence/lender_checks_robinhood.json",
+  "evidence/live_state_robinhood_pin_149635633.json",
+  "evidence/position_scan_summary.json",
+  "evidence/raw_rpc_robinhood_pin.json"
+ ]
+}

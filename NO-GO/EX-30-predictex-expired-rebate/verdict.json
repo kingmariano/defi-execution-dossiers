@@ -1,0 +1,663 @@
+{
+  "ex_id": "EX-30",
+  "protocol": "PredictEX (PerpetualLimitTradeManager / LimitOrderBook)",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73543256,
+  "state_checked_at": "2026-12-22T01:05:00Z",
+  "min_capital_usd": 0.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> wrap WETH on Ethereum -> Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> unwrap WETH to Base ETH (gas token). Live Across quotes 2026-12-22: 0.01 WETH fee 0.0000038595 WETH (~$0.00572), 2s; 0.001 WETH fee ~$0.00306, 2s; minimal 0.0005 WETH (~$0.74 retained, fee ~$0.00292), 2s; 0.0001 WETH too low. Fallback canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (~1-2min L1 gas only) or CEX. Gas need is tiny: one executeOrders uses 375,216 gas at 6,000,000 wei (~0.00000225 ETH ~$0.00334). USDC acquisition not needed (victim rebate is USDC); USDC ETH->Base Across 1 USDC fee 0.002753 USDC (~1s), 10 USDC fee 0.004553 USDC. Min all-in capital ~$0.02 fees/gas; under $500.",
+  "bridge_route_chain_to_eth": "Profit is Base USDC (0.1 USDC per expired order) -> Across Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live quote 1 USDC fee 0.013439 USDC (1.3439%, 7s), 100 USDC fee 0.033239 USDC (0.0332%, 7s); 0.1 USDC is below Across minimum ('Sent amount is too low relative to fees'), so need >=1 USDC (>=10 orders; 11 orders net ~$1.0498 after gas+bridge). Fallback canonical Base L2StandardBridge 0x4200000000000000000000000000000000000010 withdrawal requires 7-day challenge + L1 finalize gas; CEX minimum/KYC likely >>0.1 USDC; or retain USDC on Base (no bridge cost). Single 0.1 USDC conditional order: gross $0.10, measured gas $0.003337, net ~$0.09666 but not bridgeable via Across alone; live net now $0 (0 orders).",
+  "private_mempool": "Base has no public P2P mempool and no Flashbots Protect (Ethereum mainnet only); nodes forward txs to the single sequencer, which sees plaintext and orders them. Submit directly via trusted Base sequencer/private RPC set as RPC_URL (cast send --rpc-url $RPC_URL / forge script --rpc-url $RPC_URL --broadcast). Any unapproved caller can choose executorAddr and take the fixed 0.1 USDC rebate first; once expired order is visible to sequencer/RPC a copycat can replace/call executeOrders and steal rebate. Use private trusted RPC and submit immediately after expiry; live NO-GO zero orders/all closed so no broadcast.",
+  "siblings": [
+    {
+      "target": "PredictEX perp 100000 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xcc4373760c536d15f2cd4d8873298da20edeb2fc",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797272364; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100001 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x69132f2365ffeb9f1bedeaf8fb8969482d254b2e",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797009964; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100002 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xef712a0c7953059c5a5fb8c10ac1ee1a0a5ad3f6",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797262512; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100003 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xe1d7a10844bc0bf8ad25ddc44949b70a8daedd1e",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797194903; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100004 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x405923164fcc2e72ff9367355cb4c78b552414a4",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796584864; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100005 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xe94d68c571523d51606d4089fa73e58a77fdb0c4",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796926335; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100006 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xfe86ffffa1dd89caf3213c3c0ec6f941ea6857b9",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797535910; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100007 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xb0f89c3da6e97088b18c6ff24a9d3ef7fd223a41",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796329859; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100008 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xa53c6d7db7a0dd05be19bc33f4e7493b054baabb",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797704559; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100009 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x8bcd038749a718bd031fe86ad4378047c44f8653",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797892218; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100010 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xe627a66ed2de71931ba43c5c57918b39feebf33a",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797452866; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100011 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x598463352d3b9aeba00ee83c794de05596a50320",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796669472; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100012 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xfbcb294a17bfb4d5ea2f72d3905f6b695fa110de",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796761550; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100013 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x7e1201d6e89e5b327ac4ca3071a15de3bfe84978",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796329888; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100014 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x7bce5a92c222e37f7bd841c4dcb739d545ed17c7",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797212629; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100015 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x490fce7e7b5b814a9be7cad3ca3488802b42d082",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797881190; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100016 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x4fc33b063c65458f64702d451ab1d06c7460ad54",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797447866; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100017 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xf2e3410e82dc1b644186489ef8641f8459d7ad29",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100018 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x993f3652187574fca3f2623dbc3ec25b0dd878b4",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797628136; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100019 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xc0d598a4cc10c1189ed2fc613c183671f40ba4a1",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797892454; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100020 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x116b8b97ac11feff035a0a5b3cf37c933d95b2a3",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797639518; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100021 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xcf3ba29f91ada344b041e06902746ae0fd9c6341",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100022 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x0948f9fc1be2a25e62f882f3037c530ce6dd6508",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797886152; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100023 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xa38a415e292cf2bf228d112acf762f216b53fcdd",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=2; oracleTs=1797337797; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100024 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xe43cdb2d52e5cde20cf47e633e0ea9f848a8bff2",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797797794; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100025 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x9e62fa3d6ea7cafbadaac535a41f86fe0d8e955b",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100026 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xefcf25851bd95b1aa2c10c50f6d144cfd9c85e04",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797483280; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100027 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x836f75d8f48c4a11062d13b01dd1d530f35f6da9",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797309816; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100028 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x6997ac0136af750d5ab1396500c0b96fdb9c7d09",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797337821; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100029 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x59603ad5cdb91f007e3b73f04c1d693fb54858a3",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796493154; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100030 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xa1a00b862da285e79f7684f7502b6f7da57e4dd2",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100031 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x026a658b9f6c47a6d7bd8886adb5f3f62176c13f",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797708013; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100032 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x9da081d2e8c37fe38ad645ac35d33035c1e65af3",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797005005; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100033 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xf3fe46dcf22afe4299451fde86a1f9d342e5908c",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797691832; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100034 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x50b58b72b9ca7fe46f90f3ba9d011d5578ea94ca",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796586208; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100035 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x49d40fc79b7e04091de94415fea6cc8b76538782",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796329926; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100036 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x6c4a4649b0ca24dba5707c1e1a039b504238b590",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797202446; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100037 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x0804fd495532e136d1e1c390b3e65c14e2c29a1a",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1797691575; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100038 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x87762c6211b59d62f1ae6f13b83d418536259755",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796329947; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100039 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x427f623751109071aad9806f52d9009ff3c6e31c",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100040 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x8da726fe0bda2905f494aea7ae13fb12c763f52c",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100041 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xbf8a14cf1a052b03470c7d23b8679748b35aa3c7",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100042 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x1b1300a0eeb11a69999aebcb9d6770a427607620",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100043 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xf9d823020a9ff2973dce40b2be1d488ddb7dc36c",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100044 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xc4d779e5589074f379cb056f579afdd9cb54ba8e",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100045 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x80b169361e5d4332b4897597f7d193f4a3b6937b",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100046 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x8dbcb59f72ea1784e293b6ca518799dc6a762f99",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100047 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x44f8bce179941cf70a3a917b5ee6d11cffc1fb3e",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100048 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xbff12d95fd7f3faee014e138139e0f8ab62372aa",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100049 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xb9c677a6167edea06858efdba361e730387d77eb",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100050 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xb57c9605f06ddb07f5001b9414f761451867d1ea",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100051 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x66303c942ea4dda656be1b6e667ebaaa8db36f36",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100052 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x29de9ab9c60bb23f55fb1c8c77a15bf202bb537f",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100053 LimitOrderBook",
+      "chain": "Base",
+      "address": "0xbc0d572ac9469f9f8a92b2b27ff32fbf1b94cd09",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100054 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x937aece8d52775cb5886e8f06dee605223648725",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100055 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x5cdfa3c034da6e2d5b344dd3af09cbbf153aa6b0",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100056 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x1c53004e90bf9287893604164524950221a72922",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100057 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x83778ca80fc7e7fa8a61c03de52304c6dcbd5a7c",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100058 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x55b5a159f390315d5359935aea01e0ec45f22535",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    },
+    {
+      "target": "PredictEX perp 100059 LimitOrderBook",
+      "chain": "Base",
+      "address": "0x858055077ff7b7842e4a754de979a3781be5d2b9",
+      "tvl_liquidity_usd": 0,
+      "estimated_extractable_usd": 0,
+      "status": "LOBCodehash 0xf187...5077; orderCount=0; perpState=0; oracleTs=1796310612; marketClosed=true; fixed rebate 0.1 USDC if expired order existed; NO-GO",
+      "evidence": "evidence/decoded_state.json"
+    }
+  ],
+  "blockers": [
+    "Zero active orders: all 60 PredictEX order books (perp IDs 100000-100059) have orderCount()==0 at pinned block 73543256 (and 100000 rechecked 0 at latest block 73554669); no victim order exists to expire.",
+    "All 60 markets are closed and oracles stale at pin: oracle update times 1796310612..1797892454 (ages 1,588,414..6,572 s) vs MAX_ORACLE_AGE_SEC=3; perp 100000 oracle 1797272364 unchanged, age 626,662 s. executeOrders requires timeLimit<=oracleUpdateTime and tradeViaOrderBook modifier updateFundingAndPricesBefore(perpId,true); live fork direct call reverts 'market is closed' before rebate branch.",
+    "Victim order cannot be manufactured by attacker: posting for another trader requires ECDSA signature from traderAddr; live brokerCount=1 and isBrokerAllowed(address(0))=false, so a valid order also needs the sole whitelisted broker address+broker signature. No permissionless trigger; not triggerable_conditional.",
+    "Fixed 0.1 USDC rebate per expired order (fReferralRebateCC=1844674407370955272 ABDK, all 60 perps identical); measured executeOrders gas 375,216 -> net ~$0.09666/order, below $5 single-order threshold; needs ~53-54 victim orders for >$5.",
+    "Single 0.1 USDC is below Across Base->ETH minimum (1 USDC, 'Sent amount is too low relative to fees'); need >=11 orders to accumulate bridgeable 1 USDC; canonical bridge requires 7-day challenge; not loopable (MAX_ORDERS_PER_TRADER=1, order wiped on expiry, requires new victim each time).",
+    "Historical bug is real and unfixed on deployed verified code (module 0x0e8c... codehash 0xb007...; fork-positive at block 70410122: unapproved attacker +100000 dec6 USDC), but live conditions make expected profit now $0 and max now $0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: executeOrders revert (outdated oracles/market closed/delay/not expired), module/proxy pause/upgrade, order wiped/executed, close-only branch",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Preflight orderCount>0, OPEN digest, pollRange deadline<=now, !marketClosed, oracle age<=3s; simulate; abort on revert; re-verify codehash/module"
+    },
+    {
+      "risk": "Oracle: stale Pyth/custom oracle, MAX_ORACLE_AGE_SEC=3, market close flag, off-chain updater liveness/permissioning",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor getOracleUpdateTime/isPerpMarketClosed; act only fresh/open; live all 60 closed; oracle refresh permissioning UNVERIFIED"
+    },
+    {
+      "risk": "Market: USDC depeg/blacklist/redemption, ETH gas price; fixed 0.1 USDC nominal",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Standard Base USDC; tiny amounts; keep on Base; live quotes; abort if gas > reward"
+    },
+    {
+      "risk": "Execution: Base gas/L1 data fee spike, RPC failure, nonce/replacement, wrong digest, wrong executor address, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Measured 375,216 gas; preflight/simulation; pass own EX30_EXECUTOR_ADDRESS; fresh EOA; trusted RPC; private key never stored"
+    },
+    {
+      "risk": "MEV/front-running: copycat calls executeOrders first and chooses own executorAddr, public RPC leak, sequencer ordering",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Base no public mempool; own/private sequencer RPC; submit immediately when expired+fresh; tiny fixed reward still attracts copycats"
+    },
+    {
+      "risk": "Bridge/repatriation: Across 0.1 USDC below 1 USDC min, canonical 7-day wait+L1 gas, CEX min/KYC, bridge failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Accumulate >=11 orders for 1 USDC; Across 7s fee 0.013439; keep USDC on Base; canonical/CEX fallback"
+    },
+    {
+      "risk": "Regulatory/legal: prediction-market/perpetual jurisdiction, KYC/geofencing, sanctions, exploiting trader allowance, USDC regulated asset",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "NO-GO read-only; no sanctions interaction; legal review before executing; comply with jurisdiction"
+    },
+    {
+      "risk": "Counterparty: factory owner 0x4a48..., maintainer 0x4423..., oracle factory/updaters 0xb0f3..., sole whitelisted broker, upgradeable modules/beacon",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Verify owner/module/beacon/codehash; preflight; monitor; no funds locked; owner can pause/upgrade/change rebate"
+    },
+    {
+      "risk": "Operational: zero victim orders live, wait for off-chain orderflow, $5 threshold, accumulation/bridge complexity",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Default preflight aborts NO-GO; do not broadcast; stop if no orderflow; live worst-case loss $0"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/foundry.toml",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/test/PredictexFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "broadcast/calldata/executeOrders_template.txt",
+    "evidence/broadcast_fork_test.log",
+    "evidence/broadcast_preflight_run.log",
+    "evidence/calculations.json",
+    "evidence/decoded_state.json",
+    "evidence/fork_live_pin_negative_controls.log",
+    "evidence/fork_positive_historical_70410122_gas.log",
+    "evidence/latest_recheck.json",
+    "evidence/market_bridge.json",
+    "evidence/mempool_notes.md",
+    "evidence/perpetual_rebates.json",
+    "evidence/perpetual_static_info.txt",
+    "evidence/pinned_block.json",
+    "evidence/rpc_raw.json",
+    "evidence/source_metadata.json",
+    "evidence/src/IPerpetualOrder.sol",
+    "evidence/src/LimitOrderBook.sol",
+    "evidence/src/LimitOrderBookFactory.sol",
+    "evidence/src/OracleConstants.sol",
+    "evidence/src/PerpetualLimitTradeManager.sol",
+    "evidence/unverified.md"
+  ]
+}

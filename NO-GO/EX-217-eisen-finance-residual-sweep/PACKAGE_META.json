@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-217",
+  "protocol": "EISEN Finance",
+  "chain": "Monad/BSC/Soneium/Mode",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.034,
+  "max_profit_usd": 0.191,
+  "min_capital_usd": 1.542,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: maximum verified on-chain net after target-chain gas across all chains is $0.19098 (Monad $0.12468, BSC $0.05509, Soneium $0.00477, Mode $0.00252, Taiko WETH $0.00237, Scroll $0.00156); best all-in ETH-treasury route (Monad) nets only +$0.03408.",
+    "BSC is all-in negative (-$0.00695) after Relay funding and exit; Soneium/Mode residuals ($0.0059/$0.0026) are below Relay minimum (HTTP 400) and official 7-day OP exit costs exceed value; Taiko/Arbitrum/Scroll/Hemi dust is gas-negative or below fixed bridge fees.",
+    "One-shot non-loopable mutable dust: fixed residual balances become zero after sweep; owner EOA can upgrade facets; no flashloan lever because principal is $0 and gas-only capital is <$0.006 per chain (flashloans cannot pay native gas or scale fixed diamond balances).",
+    "Dossier omitted the Monad WSOL residual (1,114,297 raw = 0.001114297 SOL -> 6.854669 WMON, ~$0.0601) and used stale prices; corrected max on-chain net is still $0.19098, far below $5.",
+    "UNVERIFIED: Hemi exit route (~$0.0032 gross) not simulated; per-chain ERC20 inventory beyond the dossier's 1,234-token scan plus live wrapped/stable checks was not re-enumerated on all 23 chains; Blast excluded dead chain."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

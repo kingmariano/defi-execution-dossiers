@@ -1,0 +1,10 @@
+EX-399 negative controls / verification (fresh Ethereum fork pin 26740779)
+1. Graveyard holds zero value: eth_getBalance(Graveyard)=0; USDC.balanceOf=0; WETH.balanceOf=0; DAI.balanceOf=0. Direct protocol extractable = $0.
+2. Deployed Graveyard source exact_match on Sourcify has `if (owner == address(this)) { return (node, State.OWNED); }` with NO _REGISTRY_V1.setResolver(node,0). Codehash 0x297caf... unchanged from dossier; immutable (no proxy/upgrade).
+3. Positive control: v1Owner prank setResolver(node, attackerResolver) + setOwner(node, Graveyard); Graveyard.clear([dnsName]) succeeds; ENS.resolver(node) remains attackerResolver (never zero). Deployed-code bug present at fresh pin.
+4. Canonical ENSv2 control: after warp past v2 expiry, real ETHRegistrar commit/register with USDC mints name to victim; UniversalResolver.resolve returns VICTIM while legacy ENSv1 resolver still returns ATTACKER. Canonical path not spoofed.
+5. Boundary: Graveyard.clear on an expired/non-owned node calls _BASE_REGISTRAR.register + setResolver(0); only the owner==this branch skips resolver clearing.
+6. GraveyardRepairer absent from manifest at commit 567be9ef and main; deployer 0xeb4200... txlist latest 2026-11-19 block 26448734. No repair transaction observed.
+7. Oracle price control: getRegisterPrice(vitalik, available=0, 365d, USDC) = base 8000021 + premium 99999952316285 raw; getBasePrice=8000020944000; fuzz 1000 runs non-zero/non-overflow.
+8. Setup gas measured 260,799 gasleft (new resolver+setResolver+setOwner+clear); estimated total tx gas ~350,000; at pin gas price 0.0737 gwei = $0.04, at evidence 0.6848 gwei = $0.39. No meaningful capital barrier; no profit.
+9. No permissionless function sends Graveyard/ENS funds to an arbitrary caller; clear only modifies registry records.

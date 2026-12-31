@@ -1,0 +1,135 @@
+{
+ "ex_id": "EX-384",
+ "protocol": "Basenames",
+ "chain": "Base",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 77120635,
+ "state_checked_at": "2026-12-30T07:08:22Z",
+ "min_capital_usd": 0.01,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none/unnecessary: path needs zero token capital (5+ letter name price 0 at old oracle); only Base gas ~0.0000015 ETH is needed; decisive gate is an off-chain current-root Merkle proof, which a flashloan cannot supply",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "none",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH is native gas token on Base (no gas-token swap). ETH->Base: official Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010, fee L1 gas only, ~1-3 min; fallback Across SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bC64C (<1 min, small fee) or Coinbase CEX ETH on Base",
+ "bridge_route_chain_to_eth": "Base->Ethereum: canonical withdrawal via L2StandardBridge 0x4200...0010 has 7-day challenge period; fast Across/Stargate bridge (~minutes, fee) or Coinbase CEX withdrawal. For a $0-0.02 name NFT value no economic bridge exists (NO-GO).",
+ "private_mempool": "Base EVM: Merkle private RPC https://base.merkle.io or bloXroute Base Protect via PRIVATE_RPC_URL; Base sequencer public ordering makes sandwich/front-run possible; never keys in files. No private relay needed for NO-GO.",
+ "siblings": [
+  {
+   "target": "EARegistrarController / stale old oracle",
+   "chain": "Base",
+   "address": "0xd3e6775Ed9B7dC12B205C8E608Dc3767B9e5eFdA / 0x46114792Cc08Baf79006f25Ec9eE23AC64e119ca",
+   "tvl_or_liquidity": "live bug: controllers(EA)=true; only active discount 0.001 ETH with CBIdDiscountValidator root 0x6e991f...; live cliche quote URC 95.556 ETH vs EA 0",
+   "estimated_extractable_usd": 0,
+   "status": "NO-GO: proof-gated and no cash exit",
+   "evidence": "evidence/live_state_pinned.json; evidence/calculations.json; evidence/fork_tests_ex384.log"
+  },
+  {
+   "target": "UpgradeableRegistrarController / new oracle",
+   "chain": "Base",
+   "address": "0xa7d2607c6BD39Ae9521e514026CBB078405Ab322 / 0x508CFE43aa84b8048cB6d39037cE0dc96d8aDc75",
+   "tvl_or_liquidity": "active production controller; startPremium=100 ET, endValue=4.768e13; same proof-gated discount system",
+   "estimated_extractable_usd": 0,
+   "status": "not vulnerable to zero-premium bypass (new oracle charges full premium)",
+   "evidence": "evidence/live_state_pinned.json"
+  },
+  {
+   "target": "Legacy RegistrarController",
+   "chain": "Base",
+   "address": "0x4cCb0BB02FCABA27e82a56646E81d8c5bC4119a5",
+   "tvl_or_liquidity": "controllers(legacy)=false; URC stored legacy slot points 0x4cCb not EA",
+   "estimated_extractable_usd": 0,
+   "status": "removed from BaseRegistrar controllers; only cross-controller one-time 0.001 ETH discount gap requires proof; immaterial",
+   "evidence": "evidence/live_state_pinned.json; dossier secondary finding"
+  },
+  {
+   "target": "Other chains/other Basenames registries",
+   "chain": "Base/Ethereum",
+   "address": "ENS registry 0xB94704422c2a1E396835A571837Aa5AE53285a95 / L1 resolver",
+   "tvl_or_liquidity": "not this stale oracle path",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling with same stale controller+zero-premium oracle",
+   "evidence": "address map; dossier"
+  }
+ ],
+ "blockers": [
+  "Eligibility proof gate (decisive): EA only exposes discountedRegister(); its sole active discount uses CBIdDiscountValidator 0x6E89... with root 0x6e991f8bf610d9b4bf3f711184fb8fd32c459b2fdbf4a4b7082ff1c9d1771685, verifying MerkleProofLib.verify(proof, root, keccak256(abi.encodePacked(msg.sender))). The dossier's historical proof validates false at the fresh pin (tested), no attacker-controlled leaf/proof exists, no on-chain way to obtain or forge a proof, and it is one use per address (cb.id pre-2024-08-09 / Coinbase verification off-chain credential). discountedRegister reverts InvalidDiscount without it.",
+  "No realizable cash exit: the exploit yields a Basenames ERC-721 name, not ETH; OpenSea snapshot shows floor ~0.00001 ETH (~$0.016), 24h volume $0.02, 3.46M total supply, 1262 listed; no observable bid for the live premium-window name 'cliche'; the ~95.56 ETH avoided protocol premium is not cash. Realizable value ~$0-0.02, far below $5 and below extraction/exit costs.",
+  "No permissionless trigger manufacture: current-root Merkle tree cannot be modified by an unprivileged actor; owner 0xF7F5... could remove EA controller or rotate oracle at any time; historical replay of block 18473572 proof fails at current root (root rotated since).",
+  "Dossier errors: BaseRegistrar address typo in dossier (missing 'A4' in 0x03c4738Ee98aE44591e1A4F3CaB6641d95DD9a; correct deployed address 0x03c4738Ee98aE44591e1A4A4F3CaB6641d95DD9a); dossier's ~100 ETH quote used vm.warp(2,518,736,050) (2049) on 'jesse' which is registered until expiry 2,510,960,049, not a live available name; live available 'cliche' verified with 95.556378720998221588 ETH URC quote at pin 77120635."
+ ],
+ "risks": [
+  {
+   "risk": "Eligibility/credential: current-root Merkle proof unavailable/not held; historical proof invalid; cannot forge leaf for msg.sender",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Only attempt if you independently hold a valid current-root proof for the exact executing address; package preflight reverts otherwise"
+  },
+  {
+   "risk": "Smart contract admin: owner 0xF7F5... can remove EA controller, change oracle, deactivate discount or rotate root at any time",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight controllers(EA), ea.prices()==old oracle, discount active/validator, root unchanged; act only if immediately valid"
+  },
+  {
+   "risk": "Market/exit: name NFT liquidity is effectively zero (OpenSea floor 0.00001 ETH, 24h volume $0.02, no bid for cliche)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not count avoided premium as cash; assume realizable value $0; NO-GO"
+  },
+  {
+   "risk": "Timing/premium decay: new oracle premium halves every day; available premium-window names expire/are registered by others; live cliche quote fell from 98.06 to 95.56 ETH within an hour",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "If ever eligible, monitor isAvailable and quote; still not cash"
+  },
+  {
+   "risk": "MEV/front-run: public mempool copy of registration for a valuable premium name; Base sequencer ordering",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use Merkle/bloXroute Base private RPC via PRIVATE_RPC_URL; single discountedRegister tx"
+  },
+  {
+   "risk": "Bridge/repatriation: ETH on Base requires bridge back to Ethereum (7-day canonical withdrawal or fast bridge fee); cross-chain gas/fees exceed any name value",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No need to bridge for NO-GO; if ever sold, use Across or CEX and value net of fees"
+  },
+  {
+   "risk": "Regulatory/legal: cb.id/Coinbase verification eligibility involves KYC identity; using another person's proof/address would be unauthorized",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Do not use third-party credentials; only own eligible address with valid proof"
+  },
+  {
+   "risk": "Token behavior: names expire/renew yearly; name is ERC-721 on BaseRegistrar, can be transferred but no liquidity",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "None needed beyond NO-GO; do not pay 95 ETH to renew"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/DiscountedRegister.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/Ex384_fork_test.sol",
+  "evidence/calculations.json",
+  "evidence/eligibility_and_market.json",
+  "evidence/fork_tests_ex384.log",
+  "evidence/live_state_pinned.json",
+  "evidence/premium_window_scan.json",
+  "verdict.json"
+ ]
+}

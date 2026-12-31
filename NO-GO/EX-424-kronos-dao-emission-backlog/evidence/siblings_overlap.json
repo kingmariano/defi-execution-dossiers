@@ -1,0 +1,67 @@
+{
+ "siblings": [
+  {
+   "target": "Kronos DAO stale emission backlog (this finding)",
+   "chain": "Kaia",
+   "address": "Staking 0x39281362641Da798De3801B23BFBA19155B57f13; Distributor 0x9DeA4aCBD3DAa3807BfAF27d75E1D91f0CABad70; Treasury 0x03c812eE50e244909efE72e8c729976ACc5C16bb",
+   "tvl_or_liquidity": "emission backlog 6,732,215.881 KRNO; exit pool 33.155 KLAY + 4,787.466 KRNO ($1.63 total)",
+   "estimated_extractable_usd": 0.411,
+   "status": "LIVE; fresh fork PASS; one-shot cap 310 mints; hard pool cap $0.8145",
+   "evidence": "raw_state_fresh.json; fork_optimal400.log; fork_test_fresh.log"
+  },
+  {
+   "target": "KlaySwap KRNO/native KLAY pool",
+   "chain": "Kaia",
+   "address": "0x193ce4066aebe1911feb03425d4312a7b6514081",
+   "tvl_or_liquidity": "33.155148785507234814 KLAY / 4,787.465933444 KRNO",
+   "estimated_extractable_usd": 0.8145,
+   "status": "only exit; hard cap",
+   "evidence": "raw_state_fresh.json"
+  },
+  {
+   "target": "Other KlaySwap KRNO pairs (WKLAY/KUSDT/KUSDC/KDAI/KETH)",
+   "chain": "Kaia",
+   "address": "factory 0xc6a2ad8cc6e4a7e08fc37cc5954be07d499e7654",
+   "tvl_or_liquidity": "tokenToPool returns 0x0 for all tested tokens; only native KLAY pool exists",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling pool",
+   "evidence": "raw_state_fresh.json + factory call log (evidence/siblings_overlap.json)"
+  },
+  {
+   "target": "Other chains / deployments",
+   "chain": "all",
+   "address": "addresses/kronos-dao.json lineage",
+   "tvl_or_liquidity": "only Kaia chain; no Ethereum/BSC/etc deployments",
+   "estimated_extractable_usd": 0,
+   "status": "none",
+   "evidence": "addresses/kronos-dao.json"
+  },
+  {
+   "target": "BondFourToFour / internal bond / KASH / EKL / KRNO bond contracts",
+   "chain": "Kaia",
+   "address": "0x1e82..,0x3f32..,0x16dc..,0xFA3A.. etc (legacy bonds)",
+   "tvl_or_liquidity": "dust balances (largest 0x16dc holds ~239 KDAI, 4,788 sKRNO; internal bonds ~7,280 sKRNO; total small)",
+   "estimated_extractable_usd": 0,
+   "status": "dormant legacy bonds; deposit/redeem paths closed/owner-only per lineage; UNVERIFIED individually (not counted; no permissionless path identified in this path)",
+   "evidence": "addresses/kronos-dao.json; earlier wave_67 kronos_balances.json"
+  },
+  {
+   "target": "wsKRNO wrapper",
+   "chain": "Kaia",
+   "address": "0xE944134903694EBdbB56aaDcfBdF400fB52ea487",
+   "tvl_or_liquidity": "0.000965 wsKRNO; holds ~5,031,541 sKRNO (likely reserve backing, owner-only)",
+   "estimated_extractable_usd": 0,
+   "status": "no permissionless extract identified; UNVERIFIED wrapper withdrawal mechanics",
+   "evidence": "addresses/kronos-dao.json; wave_67 kronos_balances.json (not in current workspace)"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv + 416 execution-campaign reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-424 covers Kronos DAO / KRNO; EX-423 is separate BSC Jade Protocol; no prior EX report mentions Kronos/KRNO",
+   "evidence": "grep pocs/INDEX.csv; execution-campaign/reports"
+  }
+ ]
+}

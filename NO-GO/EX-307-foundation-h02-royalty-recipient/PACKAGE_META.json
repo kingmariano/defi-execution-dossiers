@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-307",
+  "protocol": "Foundation",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.07,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim-action gate cannot be manufactured: exploit requires a victim who owns a token from an attacker-controlled collection to approve NFTMarket and call setBuyPrice (escrow NFT); attacker cannot force holders to list.",
+    "Existing collections cannot be hijacked: RoyaltyRegistry.overrideAllowed is permissioned to collection owner/admin/registry owner (live overrideAllowed(FNDNFT721)=false; fresh-pin fork attacker setRoyaltyLookupAddress fails); Foundation collection royalties are creator/owner controlled.",
+    "Own-collection path is circular: fork at block 26739869 confirms seller_delta=0, attacker_eth_delta=0, attacker receives NFT, but the collection/token is attacker-created with no external market; profit requires victim-owned NFT of real value from a collection whose royalties attacker controls; none exists.",
+    "No victim listing and no external buyer observed: expected profit now $0 and max realizable $0; Base sibling has identical live bug at Base block 77063040 and same victim gate."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

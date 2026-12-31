@@ -1,0 +1,24 @@
+{
+  "note": "Live bridge route checks for EX-160 at 2026-12-24T20:52:58Z (Cronos pin 113839789)",
+  "eth_to_cronos_route": {
+    "protocol": "Symbiosis (independent third-party; Cronos docs list Symbiosis as the Ethereum-Cronos EVM option)",
+    "api": "POST https://api.symbiosis.finance/crosschain/v2/quote",
+    "quote_input": "0.002 ETH on Ethereum (chain 1) -> CRO on Cronos (chain 25), recipient 0x...dEaD, slippage 100 bps",
+    "quote_result": "input USDC value 3.084835 USDC; cross-chain fee 0.25 USDC (sUSDC); amount out 0.079023205843842300071 CRO ($2.579 at CRO $0.03264258); price impact 0.22%; estimatedTime 24 (seconds in API field; docs state 1-5 min typical cross-chain swaps)",
+    "contracts_verified_on_cronos_code": {
+      "metaRouter": "0xcE8f24A58D85eD5c5A6824f7be1F8d4711A0eb4C",
+      "metaRouterGateway": "0xAdB2d3b711Bb8d8Ea92ff70292c466140432c278",
+      "portal": "0xE75C7E85FE6ADd07077467064aD15847E6ba9877",
+      "bridge": "0x5523985926Aa12BA58DC5Ad00DDca99678D7227E"
+    },
+    "raw_quote_file": "symbiosis_eth_to_cro_quote.json",
+    "source_config": "github symbiosis-finance/js-sdk src/crosschain/config/mainnet.ts (Cronos metaRouter/metaRouterGateway/portal/bridge)"
+  },
+  "cronos_to_eth_route": {
+    "protocol": "Symbiosis same route reverse",
+    "quote_input": "15.17 CRO (chain 25) -> ETH (chain 1)",
+    "quote_result": "HTTP 400 {\"code\":0,\"message\":\"Amount is too low to cover fees\"}",
+    "fallback": "Crypto.com App centralized Bridge ETH/USDC/CRO (KYC account required, minimum withdrawal amount applies; exact account-tier fees and minimum cannot be verified without an account -> UNVERIFIED, and fixed min/fees exceed $0.50 gross). Official Cronos Bridge is IBC POS<->EVM only and does not cover Ethereum."
+  },
+  "conclusion": "Realizable value to ETH from the 14.77 CRO net (~$0.48) is $0 at this size; even before bridge costs, net is $0.483 < $5 GO threshold. Fallback CEX requires account/KYC and minimum withdrawal likely exceeds profit."
+}

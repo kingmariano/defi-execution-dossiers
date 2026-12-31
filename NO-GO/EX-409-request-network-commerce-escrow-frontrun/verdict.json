@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-409",
+  "protocol": "Request Network",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77079925,
+  "state_checked_at": "2026-12-30T04:52:40Z",
+  "min_capital_usd": 0.63,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (attacker principal $0; all-in gas $0.00379 at pinned block; victim USDC pulled via Permit2 in same tx)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Base native ETH via Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; live quote 0.01 ETH fee 2,879,131,720,139 wei (~$0.0044), fill ~2s, minDeposit 318,319,274,232,054 wei ($0.49); fallback Base canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH (~2-5 min, L1 gas) or CEX; ETH is Base gas token",
+  "bridge_route_chain_to_eth": "Base->Ethereum USDC via Across SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live 100 USDC quote fee 173,291 raw ($0.173291, 0.173%), output 99.826709 USDC, fill ~7s, minDeposit 0.531136 USDC; fallback swap USDC->ETH on Uniswap V3 Base pool 0xd0b53d9277642d899df5c87a3966a349a798f224 (1,068,922 USDC/2,473.485 WETH, $1,541.69/ETH) then Across ETH, or canonical L2StandardBridge 0x4200000000000000000000000000000000000010 withdraw (7-day challenge)",
+  "private_mempool": "Base OP Stack has no public P2P mempool and no Flashbots Protect/MEV Blocker support; submit direct to official sequencer RPC https://mainnet.base.org or trusted RPC (optional keyless https://base.merkle.io) with priority fee; keep victim signed payload private; copycat race only if payload leaks; single atomic chargePayment tx",
+  "siblings": [
+    "Base mainnet wrapper 0x9A73b3774183d07d4a2b585B04982F2Ec672B03b is the only vulnerable ERC20CommerceEscrowWrapper instance; 0 USDC/0 native/0 events, NO-GO conditional on victim signature",
+    "Sepolia testnet wrapper 0xc9b2eCBc2bfb38908f0Ee59729875959A09E6Ea5 at block 9822153: testnet only, no real value",
+    "Request Network deployment JSON 245 rows/19 readable chains: no other ERC20CommerceEscrowWrapper instance; older ERC20FeeProxy/escrow proxies distinct and not shown to have unbound merchant/operator bug; Tombchain dead/TVL 0",
+    "Other Coinbase collectors (ERC3009PaymentCollector, PreApprovalPaymentCollector, SpendPermissionPaymentCollector) share unbound merchant/operator pattern if used with wrapper, but no live user/payload; Permit2 path fork-proven",
+    "Overlap: EX-279 Base PrimusTip, EX-310 Solana Jade, EX-324 Base/Robinhood PumpBox unrelated; only EX-409 in pocs/INDEX.csv and reports"
+  ],
+  "blockers": [
+    "No live victim/value: wrapper USDC 0, native 0, nonce 1; predicted TokenStore 0x9199... code empty/0 USDC; eth_getLogs from dossier pin 76908532 to fresh pin 77079925 in 4 chunks returned 0 logs; dossier Blockscout logs/txs empty; extractable value now $0",
+    "Gate requires victim-signed Permit2 authorization (PermitTransferFrom over PaymentInfo hash excluding merchant/operator); no on-chain or pending signed payload exists and it cannot be manufactured permissionlessly; wrong/no signature controls revert",
+    "Dossier's 100 USDC example is a synthetic vm.deal payer; live fresh-pin fork 7/7 PASS proves conditional path only: if a victim signs and payload is observed first, attacker substitutes merchant=operator=attacker and nets amount - ~$0.004 gas; one-shot front-run race",
+    "What would flip: a live victim signs and exposes a wrapper Permit2 authorization for a non-dust amount (>~$5 net after gas/exit) before the legitimate tx or another attacker lands, or wrapper/TokenStore accrues USDC/stranded payment state; then triggerable_conditional one-shot with zero principal, no flashloan"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: wrapper/dependencies upgrade, pause or fix",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Wrapper immutable/no admin; live code hashes/immutables pinned; preflight checks chain id/hashes; old wrapper stays live even if deprecated"
+    },
+    {
+      "risk": "Smart contract: Permit2/escrow signature edge (ERC6492/contract payer) not live-tested",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh fork 7/7 tests + controls + 200-run fuzz against real Base contracts; validate code hashes; test payload before broadcast"
+    },
+    {
+      "risk": "Market/liquidity: no live victim/payload",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live state shows 0 balance/0 events/0 pending; count $0; NO-GO; monitor wrapper logs for future victim activity"
+    },
+    {
+      "risk": "Market: USDC depeg / exit slippage / bridge fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Canonical Base USDC; Across 0.173% quote; Uniswap V3 deep pool; one-shot amounts small"
+    },
+    {
+      "risk": "Execution: Base gas/L1 fee spike or RPC failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Pinned gas ~$0.0038-$0.0045; generous 500k gas; official/trusted RPC; preflight aborts on mismatch"
+    },
+    {
+      "risk": "MEV/front-run: copycat or malicious relayer sees victim signature and submits first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No Base public mempool; submit direct to sequencer immediately with priority fee; keep payload private; race unavoidable if relayer malicious; worst-case loss gas only"
+    },
+    {
+      "risk": "Bridge: Across ETH funding/USDC repatriation delay/failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Across quotes fill 2-7s, min deposit $0.49; fallbacks canonical L1/L2 bridge (7-day) or Base DEX swap"
+    },
+    {
+      "risk": "Regulatory/legal: stealing a user's authorized payment; misuse of Permit2 signature",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "NO-GO; do not broadcast; only act with genuine authorization/legal advice"
+    },
+    {
+      "risk": "Counterparty: Coinbase AuthCaptureEscrow/Permit2 admin or global pause",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard immutable contracts; code hashes pinned; wrapper has no admin path; monitor escrow state"
+    },
+    {
+      "risk": "Token behavior: USDC blacklist or transfer restriction; fee rounding",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested with real Base USDC 6dp; feeBps 0 in exploit; attacker not blacklisted currently"
+    },
+    {
+      "risk": "Off-chain/ordering: victim uses different collector or private sequencing",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Permit2 path proven; other collectors share pattern but untested live; no victim currently"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/build_unsigned_tx.py",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/Frontrun.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/CommerceEscrowFrontrun_fresh.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/dossier_reconciliation.json",
+    "evidence/economics.json",
+    "evidence/exit_and_gas_quotes.json",
+    "evidence/fork_all_controls_fuzz_freshpin.log",
+    "evidence/fork_exploit_freshpin.log",
+    "evidence/live_state_raw.json",
+    "evidence/live_state_summary.json",
+    "evidence/overlap_check.json",
+    "evidence/run_dryrun.log",
+    "evidence/siblings.json",
+    "verdict.json"
+  ]
+}

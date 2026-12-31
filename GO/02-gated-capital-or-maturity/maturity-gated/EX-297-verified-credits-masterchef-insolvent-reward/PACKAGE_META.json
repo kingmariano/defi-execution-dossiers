@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-297",
+  "protocol": "Verified Credits",
+  "chain": "Kava",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 10.47,
+  "max_profit_usd": 10.55,
+  "min_capital_usd": 50.4,
+  "loops": 1,
+  "maturity_days": 31,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "31-day maturity gate: seed(2,0) at T0 sets nextHarvestUntil=T0+2,678,400s; harvest only at block.timestamp >= readyAt; earliest 2027-01-30T04:00:00Z for T0=2026-12-30T04:00:00Z; no permissionless shorten/bypass.",
+    "Existing user 0x07b8... has 1,271,110,000-unit claim vs 948,670,924 balance (can drain contract before T31); owner can change interestRate/harvestInterval; monitor pool2 params/balance and abort if changed/drained.",
+    "multiUSDC depegged: nominal $948.67 is NOT realizable; real exit is 540.984 WKAVA through thin WKAVA/multiUSDC pools (~$14.5 spot); KAVA/exit price sensitivity can push net below $5 (~30% worse exit or KAVA at ~$0.0134).",
+    "Bridge destination delivery not fork-simulated (source-side Stargate send + quotes verified; LayerZero 1-5 min); fee 111.8-112.9 KAVA dynamic, manager reserves 115 WKAVA and quotes on-chain; fallback Axelar/CEX needed if route pauses.",
+    "Owner/build details: Kava EVM has no private mempool; copycat seeded at T0 could race T31 harvest first-come; confidence MEDIUM not HIGH."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

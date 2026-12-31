@@ -1,0 +1,104 @@
+{
+  "ex_id": "EX-412",
+  "protocol": "RoyalBet / SuperBet (WPOL LiquidityVault)",
+  "chain": "Polygon (chain ID 137)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99933883,
+  "state_checked_at": "2026-12-30T04:52:40Z",
+  "min_capital_usd": 0.0061,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary: capital is dust 0.001 WPOL=$0.000054; live WPOL flash liquidity exists but callback/contract overhead exceeds $0.054 profit (Aave V3 Polygon aToken 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97 28,355,340.13 WPOL @5bps; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 877,719.69 WPOL @0 fee; Uni V3 0.05% pool 0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB 1,633,595.50 WPOL @5bps; QuickSwap V2 pair 9,674.92 WPOL @0.3%; Morpho Blue 0 bytes code on Polygon)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0483,
+  "max_profit_usd": 0.0497,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay live quote 0.0001 ETH ($0.15719) -> 2.301509799469632777 POL ($0.126285), total impact -$0.030905 (-19.66%), ~1s; fallback Polygon PoS native bridge or CEX; POL is Polygon gas token",
+  "bridge_route_chain_to_eth": "Exit WPOL->USDC via QuickSwap V2 pair 0x6D9e8dbB2779853db00418D4DcF96F3987CFC9D2: 1.012536 WPOL -> 54,424 micro-USDC = $0.054413; repatriation uneconomic: Relay Polygon->Ethereum rejects 0.054424 USDC (min 0.2185 USDC), Across minDeposit 0.500147 USDC and 1 USDC quote fee 0.2024 USDC (~20.2%), CEX withdrawals also > gross; ETH treasury net <= $0",
+  "private_mempool": "Polygon PoS public mempool; no Flashbots Protect/MEV Blocker on Polygon. Use bloXroute Polygon Protect private RPC (POLYGON_PRIVATE_RPC env) or own Bor node/direct validator RPC; copycat can front-run the deposit to capture donation, so private submission recommended; worst-case loss gas ~$0.006",
+  "siblings": [
+    "Polygon WPOL LiquidityVault 0x4A4E4a65C9FF4cC7c6aAB6B0754731648615F6B5: 1.011536248873001299 WPOL, $0.0544 gross / $0.0483 net - LIVE target (this report)",
+    "Polygon USDC LiquidityVault 0x48c03dea44E9c9fc8D25cD9defa107E4747fEf91 (impl 0x0f3990...): totalShares=0, totalAssets=0, 0 USDC - LIVE fresh, $0 extractable",
+    "Polygon POL MatchExchange 0xccdf36acaaa8c868b4b6e198207bad2ee0aa6600: 59.194422541701766144 WPOL ($3.19), holder/operator/owner gated - $0 unprivileged",
+    "Polygon MatchArena 0xdCBAa77a989Acb93e9420b0e386Fc97A4e6B90Ae: 200 POL ($10.80), cancelUnaccepted(8) refunds player1 only - $0 unprivileged",
+    "Base/BSC RoyalBet deployer family (8 deployments each): fresh codehash check matches dossier, no target vault codehash 0xc106e86d and no token balances - $0"
+  ],
+  "blockers": [
+    "Profit < $5: live gross capture 1.011536248871988762 WPOL; QuickSwap V2 sale of 1.012536 WPOL payout yields only 54,424 micro-USDC = $0.054413; after ~405,000 gas at 275 gwei (0.111375 POL = $0.006012) net on Polygon is $0.04835 (ideal single-context max $0.04975), ~100x below the $5 GO floor",
+    "No economic ETH-treasury repatriation: Relay Polygon->Ethereum minimum 0.2185 USDC (rejects 0.054424 and 0.1 USDC); Across minimum deposit 0.500147 USDC and ~20.2% fee on 1 USDC; both exceed gross, so net to ETH treasury <= $0",
+    "One-shot not loopable: after first deposit totalShares=1000 dead shares and residual 1,012,537 wei locked; second depositor loses 1 wei (negative control PASS); no time-accruing stream",
+    "Flashloan unnecessary: capital dust $0.000054; providers feasible (Balancer 0 fee, Aave 5 bps) but flash receiver overhead exceeds profit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: deposit/withdraw reverts or hidden guard/upgrade changes code",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh fork test at block 99933883 passes; proxy/impl codehash verified; preflight checks asset/totalShares/paused/deployed/market/balance; exact calldata in unsigned_txs.json"
+    },
+    {
+      "risk": "Market: WPOL price or QuickSwap exit slippage reduces already-dust value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "1 WPOL vs 9,674.9 WPOL/521.66 USDC reserves; live getAmountsOut=54,424 micro-USDC; negligible price impact; still <$5"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, or partial 5-tx sequence failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "405k gas at 275 gwei = $0.006; cap maxFee 400 gwei; call withdraw(shares) again if step 4 fails; abort on copycat deposit"
+    },
+    {
+      "risk": "MEV/front-run: copycat sees deposit tx and deposits first to capture donation",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Submit via bloXroute Polygon Protect/private RPC or own Bor node; low absolute value reduces incentive; abandon if totalShares!=0"
+    },
+    {
+      "risk": "Bridge: ETH->POL funding cost or POL->ETH repatriation minimum/fee exceeds profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge profit back (Relay min 0.2185 USDC / Across min 0.50 USDC > $0.054); treat ETH treasury net as $0 and only execute from existing Polygon gas if at all"
+    },
+    {
+      "risk": "Regulatory/legal: sweeping protocol-owned dust without authorization",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Protocol on-chain dust; no KYC/sanctions interaction; still unauthorized-taking grey area; NO-GO avoids it"
+    },
+    {
+      "risk": "Counterparty/admin: single owner EOA can pause or upgrade vault before execution",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "paused()==false and codehash verified at pin; execute promptly/privately; accept admin can front-run pause/upgrade"
+    },
+    {
+      "risk": "Token behavior: WPOL non-standard wrap/unwrap/fee-on-transfer",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Canonical Polygon WPOL (WETH-like) verified via fork deposit/withdraw/balanceOf; no fee-on-transfer observed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/ExploitFresh.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/fork_test.log",
+    "evidence/polygon_fresh_state.json",
+    "evidence/siblings_base_bsc_fresh.json"
+  ]
+}

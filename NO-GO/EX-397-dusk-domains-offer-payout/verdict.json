@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-397",
+  "protocol": "Dusk Domains \u2014 marketplace.place_offer seller_recipient binding gap",
+  "chain": "Dusk (mainnet, dusk:1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": "6154469",
+  "state_checked_at": "2026-12-30T05:29:43Z",
+  "min_capital_usd": 0.27,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none verified on Dusk L1 (DefiLlama Dusk protocols only Sozu; no Aave/Balancer/Uniswap/Morpho); exploit is non-atomic and requires victim owner signature in a later tx; 5 DUSK escrow self-funded",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Ethereum Uniswap V3 DUSK/USDT (token 0x940a2db1b7008b6c776d4faaca729d6d4a4aa551; pair 0xFf29D3E552155180809ea3A877408A4620058086, ~$182k liquidity), then Dusk Bridge ethereum-to-dusk migration contract 0x36B8e0B938c0172c20e14cc32E7f0e51dCf1084F (live code verified) -> Dusk payout account 2427XSRsdBpgBp3TtcYbFXc8NoGXX4pRZNurE1uRcSgsyGTo4yFJz3or2id85xZdGimEREB8ufEuW9UTPoX53r9ns4EsfSuLkzNMyqt4ha34A6T3DbjBKYNowih6YLGW1Zvi; ERC20 DUSK 1:1 native DUSK, ~1h, approve+migrate gas ~$0.265 (0.675 gwei, 250k gas estimated); fallback BSC migration 0x32979f040fEb67a5223acB0716Fe4c7a5956488c via PancakeSwap or CEX withdrawal.",
+  "bridge_route_chain_to_eth": "Dusk -> BSC only on official Dusk Bridge: dusk-to-bsc service, bridge account 24jFms4JqYdWb19jFn3CUjNUQz1AeRozYnwsHuUkLbXAj2gRBq598aLAJmqmsaPcsCNJTgTaJTaUZCXpT3s9UeWBsHTmd5hQx95JymZSUsmtwoibiB8AMp4bZjAiLMjmAH3x -> BSC payout 0xe6D0c4d8CA2C12b357A5b5470c53E86123Ab16da; fee 1 DUSK, min >1 DUSK (1.000000001), ~10h; then PancakeSwap BEP20 DUSK->USDT/WBNB (~$42k/$7.3k liquidity) and BSC->ETH bridge/CEX (Binance DUSK/USDT) -> ETH; fallback CEX deposit/withdraw. Not applicable at $0 live profit.",
+  "private_mempool": "Dusk L1 has no EVM-style public mempool/Flashbots/MEV-Boost; each node has a local mempool (mempoolTxs) and block generators order candidates by descending gasPrice (live 1 lux/gas; SDK max 10). Submit via own node /on/transactions/propagate, single tx, competitive gas; no private relay exists. Copycats cannot force victim signature; no value to steal from an open offer.",
+  "siblings": [
+    "Dusk Domains marketplace d8c003e0788548cb78ae029f0d7cfeb91aebc992a9ab200b31ac8967e35842b8 on Dusk: live block 6154469 config fee_bps=250, held_lux=0, next_order_id=19, unsettled_orders=9, 0 offers; no Offer order in orders 0..19; vault accounted=actual 37,719,970,000,000 lux (not bug-drainable) -> expected/max extractable $0.",
+    "Live order siblings: Fixed Open ids 5 agent.dusk 5,001 DUSK, 8 degen.dusk 15,000 DUSK, 9 hodl.dusk 10,500 DUSK, 10 x.dusk 500,000 DUSK ($26,499), 11 btc.dusk 51,300 DUSK; Auctions Open ids 6 si.dusk 10,000 DUSK, 12 doge.dusk 5,000 DUSK, 17 vault.dusk 10,500 DUSK; id 18 bitcoin.dusk ReturnPending 500 DUSK. None are Offer; listing requires owner transfer_and_call signature so attacker cannot choose seller_recipient there.",
+    "Theoretical x.dusk malicious 5 DUSK offer: if victim owner signed acceptance, attacker nets 4.875 DUSK + name for 0.125 DUSK fee; but victim signature cannot be forced and live frontend bundle index-CgBVeZoF.js (sha256 fba51808...025560) blocks with \"This offer pays a different seller address\" -> not realizable, $0.",
+    "Sibling/duplicate check: only one mainnet Dusk Domains deployment (testnet not economic); all 7 contracts code hashes verified from live deploy txs; pocs/INDEX.csv (417 rows) has only EX-397; no prior reports (365 at check) reference d8c003e0/Dusk Domains.",
+    "Other Dusk chain protocols: DefiLlama chain Dusk lists only Sozu; no other marketplace/fork sibling with same place_offer bug found; no flashloan venue found."
+  ],
+  "blockers": [
+    "Victim-owner signature gate cannot be manufactured: acceptance requires the name owner to sign store.transfer_and_call(name, marketplace, custody_intent); market place_offer alone only escrows buyer DUSK (5 DUSK min, refundable). Fresh DuskVM emulator on exact deployed WASM confirms payouts and that seller=buyer/seller_manager=buyer are rejected but seller_recipient=attacker accepted; owner signature still mandatory.",
+    "No live offers/exploitable orders at fresh block 6154469: marketplace.config held_lux=0, next_order_id=19, unsettled_orders=9; orders 0..19 are 6 Fixed (one ReturnPending) + 3 Auctions, 0 Offer; indexer /marketplace/offers returns []; on-chain marketplace/contract balances held_lux=0.",
+    "Official live production frontend blocks the malicious acceptance: https://dusk.domains/assets/index-CgBVeZoF.js (1,067,874 B, sha256 fba51808a6483d019a001ef37e2456348856023506043151a8c8cb1052025560) contains exact guard throwing \"This offer pays a different seller address. Review that address before accepting.\" when current.terms.seller_recipient != selected sellerRecipient; source prepareFrozenCall.ts:286-288 confirms. SDK acceptOffer lacks check but still requires owner signature.",
+    "Even hypothetical voluntary 5 DUSK acceptance is below $5: attacker proceeds 4,875,000,000 lux ($0.2584) minus 125,000,000 fee + 130,000,000 gas ceiling (0.13 DUSK, 1 lux/gas) = 4.745 DUSK (~$0.2515) on-chain, then Dusk->BSC bridge fee 1 DUSK -> 3.745 DUSK (~$0.198) before BSC swap/withdraw fixed costs and ~10h delay; min on-chain attempt capital 5.13 DUSK = $0.27188.",
+    "No permissionless loop/trigger or maturity stream: every acceptance needs a distinct victim signature; 0 live offers; no admin bypass; contract bug remains but cannot be triggered unilaterally. Expected net now $0, max now $0."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: place_offer does not bind seller_recipient to seller/owner (confirmed on deployed WASM)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; requires owner acceptance; official frontend guard blocks; verify live WASM hashes before any future interaction"
+    },
+    {
+      "risk": "Victim-signature gate: owner must sign store.transfer_and_call; attacker cannot manufacture",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not fund; dry-run only; 0 live offers"
+    },
+    {
+      "risk": "Client guard: live web frontend rejects mismatched seller_recipient; SDK acceptOffer lacks check if a holder signs via script/third-party client",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Cannot rely on third-party clients ignoring recipient; no live offers; read-only research only"
+    },
+    {
+      "risk": "Market/liquidity: 0 offers; min 5 DUSK offer nets ~$0.25 on-chain (~$0.20 after Dusk->BSC 1 DUSK fee), below $5; exit ~10h + fixed costs",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No execution; only high-value name theoretically uncapped but still victim-gated"
+    },
+    {
+      "risk": "Execution: Dusk tx serialization/nonce/gas/signer command failure",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run + prebuilt fnArgs from official driver; verify driver sha256 b8408d...; simulate; signer command nonzero aborts"
+    },
+    {
+      "risk": "MEV/ordering: Dusk local mempool and gasPrice ordering; no private relay; copycats can copy offer but cannot force victim acceptance",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Own node, single tx, no funds at risk in offer escrow refundable; no value stealable without victim signature"
+    },
+    {
+      "risk": "Bridge/funding: ETH->Dusk approve+migrate gas ~$0.265 + ~1h; Dusk->BSC 1 DUSK fee + ~10h; bridge outage/upgrade/pause",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Official Dusk Bridge verified contracts; fallback BSC migration/CEX; skip execution since expected $0"
+    },
+    {
+      "risk": "Smart contract/admin: contracts owned by deployment owner b8258e9d...ff411; pause/upgrade/fix possible",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor metadata/deploy txs; no capital at risk in NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: inducing holder to accept low-price offer and redirecting proceeds may be deceptive/unauthorized depending on jurisdiction",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not attempt; read-only analysis; no contact/broadcast/transfer"
+    },
+    {
+      "risk": "Token behavior: DUSK native gas 9 decimals; name asset illiquid on secondary market; no guaranteed DEX exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not count name mark as cash; realizable now $0; bridge/CEX only"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/prepare_offer.mjs",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/bridge_routes_and_gas.json",
+    "evidence/calculations.json",
+    "evidence/client_guard_source_check.json",
+    "evidence/defillama_dusk_protocols.json",
+    "evidence/dry_run_output.txt",
+    "evidence/dusk_bridge_docs.json",
+    "evidence/fetch_live_dusk.mjs",
+    "evidence/fresh_code_verification.json",
+    "evidence/fresh_dusk_indexer_api.json",
+    "evidence/fresh_dusk_live_state.json",
+    "evidence/fresh_emulator_poc.json",
+    "evidence/fresh_emulator_poc.txt",
+    "evidence/fresh_fuzz_seed1.out",
+    "evidence/fresh_fuzz_seed2.out",
+    "evidence/fresh_fuzz_seed3.out",
+    "evidence/frontend_live_bundle_guard.json",
+    "evidence/market_prices_and_dex_liquidity.json",
+    "evidence/overlap_check.json",
+    "verdict.json"
+  ]
+}

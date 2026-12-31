@@ -1,0 +1,25 @@
+{
+ "ex_id": "EX-295",
+ "probe_time_utc": "2026-12-30T02:05:00Z",
+ "source_url": "https://www.syndaopro.xyz/api/faucet",
+ "source_code_repo": "https://github.com/kellycryptos/SynArc (route.ts app/api/faucet/route.ts, cloned read-only for source review)",
+ "get_read_only": {
+  "request": "GET https://www.syndaopro.xyz/api/faucet?wallet=0x000000000000000000000000000000000000F00d&network=mainnet",
+  "response": {
+   "eligible": true,
+   "network": "mainnet",
+   "amount": 10
+  },
+  "note": "GET handler only reads local in-memory claim map and returns eligibility; it does not sign or transfer (source lines 78-132)."
+ },
+ "post_invalid_address_probe": {
+  "request": "POST https://www.syndaopro.xyz/api/faucet body {\"walletAddress\":\"0x\",\"network\":\"mainnet\"}",
+  "http_status": 500,
+  "response": {
+   "error": "Address \"0x\" is invalid."
+  },
+  "note": "Reaches key validation + privateKeyToAccount (~lines 189-206) before failing at address encoding; missing key would return 500 {\"error\":\"Deployer private key not configured on Mainnet...\"}. No transfer/state change possible because address 0x cannot be ABI-encoded and no valid recipient is supplied."
+ },
+ "post_valid_claim_not_executed": "NOT EXECUTED by this audit (would move 10 sARC from deployer; hard rule no transfers). On-chain precedent: 73 holders at exactly 10 sARC and 71+25 historical 10 sARC transfers documented in dossier evidence token_holders.json/token_transfer_logs.json.",
+ "mainnet_token_address": "0x8f4b429794ABa4607d177b100Cc5e481D22d0ad4"
+}

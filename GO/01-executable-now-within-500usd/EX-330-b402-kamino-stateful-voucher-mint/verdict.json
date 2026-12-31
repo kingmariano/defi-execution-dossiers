@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-330",
+  "protocol": "b402 Solana shielded pool + Kamino per-user adapter",
+  "chain": "Solana",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 487659672,
+  "state_checked_at": "2026-12-30T04:23:51Z",
+  "min_capital_usd": 1.6,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none - required capital is dust (~$1.60: 0.05 USDC input deposit + ~0.007 SOL ATA rent/fees); exploit is sequential multi-tx (1232-byte Solana v0 tx cap forces commit_inputs + adapt_execute_v2 per proof and Merkle state updates) so no atomic flashloan can repay; Kamino USDC reserve has 7,275,784.88 USDC and SOL reserve 353,795.56 SOL available, but no callback/atomic path exists for this sequence",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 10.68,
+  "max_profit_usd": 11.15,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH -> Solana: Circle CCTP v2 standard USDC transfer domain 0 Ethereum to domain 5 Solana; Ethereum TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d, Ethereum MessageTransmitterV2 0x81D40F21F12A8F0E3252Bccb954D722d4c464B64, Solana MessageTransmitterV2 CCTPV2Sm4AdWt5296sk4P66VBZ7bEhcARwFaaS9YPbeC, Solana TokenMessengerMinterV2 CCTPV2vPZJS2u2BBsUoscuikbYjnpFmbFsvvuJdgUMQe; protocol fee 0, ~15-19 min, Ethereum burn gas ~$0.03 at 0.086 gwei/ETH $1537; swap ~0.5 USDC -> ~0.0085 SOL on Jupiter (0.00% price impact) for ATA rent/fees; fallback Wormhole/deBridge or CEX SOL/USDC withdrawal",
+  "bridge_route_chain_to_eth": "Solana -> ETH: swap 0.1029986 SOL -> 6.096212 USDC on Jupiter (live quote BisonFi, 0.00% price impact, slippage 100 bps), add 5.155435 USDC, Circle CCTP v2 standard USDC transfer domain 5 Solana to domain 0 Ethereum (same CCTP v2 contracts; 0 protocol fee, ~15-19 min, Ethereum mint gas ~$0.03); fallback CEX deposit or Wormhole/deBridge. Net after all costs ~$10.68",
+  "private_mempool": "Solana has no EVM-style public mempool, but default RPC forwards to leader/TPU and is copyable. Use Jito Block Engine sendBundle (https://mainnet.block-engine.jito.wtf/api/v1/bundles, attach tip) or private sendTransaction via Jito/Helius Sender/Triton with priority fee; exploit is sequential txs (shield -> commit_inputs+adapt_execute_v2 Attack A -> victim-pub commit+adapt_execute_v2 Attack B USDC/SOL -> unshield) due 1232-byte v0 tx cap, so submit each pair back-to-back and keep keys/proofs local; any observer can overwrite victim PendingInputs PDA (griefing) or victim can withdraw.",
+  "siblings": [
+    "b402 EVM privacy pools (Base 0x26111e2379E5fC0A7Cd8728fe52c7b84CA4fbE85, BNB/Arbitrum 0x9dB0eDC77C9047a06Fd6dE82c892630DAa5eF601): standard Railgun, no unprivileged stateful-adapter bug; dust balances on EVM pools, $0",
+    "b402 Jupiter adapter 3RHRcbinCmcj8JPBfVxb9FW76oh4r8y21aSx4JFy3yx7: stateless, delta check enforced; $0",
+    "Other Kamino per-user obligations: 10 deposits matched by 10 withdrawals; only USDC F1SBD... (5.155435 USDC) and SOL BFHk... (0.1029986 SOL) remain open; $0 other",
+    "b402 canonical token vaults (127 configs): 15 nonzero, total $0.000460 dust; Attack A only drains dust",
+    "pocs/INDEX.csv and existing EX-01..EX-223 reports: no duplicate/overlap with EX-330; only b402 target is this dossier"
+  ],
+  "blockers": [
+    "NOT a blocker to GO: full end-to-end proof/tx bundle not executed on local validator; requires local Groth16 proofs from public repo mmchougule/b402-solana commit b29f3f6 zkeys (adapt_final.zkey, transact_final.zkey) and Merkle path reconstruction over 693 leaves; zkey<->deployed-VK byte comparison not recomputed (deployed verifier hash unchanged)",
+    "Target obligations are live per-user positions (5.155435 USDC + 0.1029986 SOL); owner can withdraw at any time before attack lands",
+    "Solana private inclusion/priority fee and CCTP relay timing are live execution variables; CCTP fast-fee quote not fetched (standard fee 0)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: pool/adapter upgraded, paused, or verifier changed before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight re-verifies six program body hashes, pause flags false, verifier pointers, adapter registry enabled; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: ZK proof/circuit or transaction bundle fails at runtime",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Public repo zkeys present; test on cloned local validator first; abort on simulation failure; no mainnet broadcast fixed"
+    },
+    {
+      "risk": "Market/exit: SOL/USDC price or Jupiter route moves, CCTP timing",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quote 0.00% impact for exact amount; 100 bps slippage tolerance; small size ~$11; fallback CEX/deBridge"
+    },
+    {
+      "risk": "Execution: tx size limit/compute/ATA rent/missing account",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use commit_inputs 812B + adapt_execute_v2 split as pool requires; create ATAs first; budget priority fees; verify all accounts locally"
+    },
+    {
+      "risk": "MEV/front-run: copycat overwrites victim PendingInputs or copies adapter tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Private Jito/Helius submission; commit+adapt back-to-back; only attacker private outSpendingPub[1] can spend output note; worst-case griefing ~$0.6"
+    },
+    {
+      "risk": "Counterparty: victim withdraws obligation collateral before execution",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute now after preflight; abort if collateral 0; risk only ~$0.6 setup if victim exits first"
+    },
+    {
+      "risk": "Bridge: CCTP delay/relay failure or wrapped USDC issue",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use official CCTP v2 standard transfer ($0 fee); fallback Wormhole/deBridge or CEX; keep amounts small"
+    },
+    {
+      "risk": "Regulatory/legal: token or market classification, sanctions, jurisdiction",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Lawful jurisdiction; no KYC bypass; small size; not legal advice"
+    },
+    {
+      "risk": "Token behavior: kUSDC/kSOL exchange-rate changes or reserve fees alter redeemable value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Compute live reserve exchange rates on-chain in preflight and floor output; value stable within cents"
+    },
+    {
+      "risk": "Worst-case loss: key compromise or failed exploit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Max capital at risk ~$1.60-$2 plus $0.05 sunk deposit; keys from env only; no leverage/flashloan; inspect generated bundle before broadcast"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/b402_execute.py",
+    "broadcast/run.sh",
+    "evidence/adapter_txs_summary.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/commit_inputs_public_inputs.json",
+    "evidence/exit_liquidity_and_costs.json",
+    "evidence/fresh_pin_summary.json",
+    "evidence/kamino_obligations_live.json",
+    "evidence/plan.json",
+    "evidence/raw_solana_state.json",
+    "evidence/source_verification.json",
+    "evidence/unverified.json",
+    "evidence/vault_balances_and_prices.json"
+  ]
+}

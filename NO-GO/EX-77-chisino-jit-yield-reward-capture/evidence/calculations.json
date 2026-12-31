@@ -1,0 +1,94 @@
+{
+ "ex_id": "EX-77",
+ "pinned_block": 35105418,
+ "pinned_timestamp": 1797902429,
+ "pinned_timestamp_utc": "2026-12-22T01:20:29Z",
+ "eth_price_usd_at_check": 1478.5029795,
+ "live_state": {
+  "pendingYieldAssets_pusd": "3.470049175554214017",
+  "eligibleSupply_pusd": "1575.331611187781722905",
+  "totalSupply_pusd": "7679.860129591973891441",
+  "totalManagedAssets_usdm": "7683.330178767528105458",
+  "lastHarvest": 1795978750,
+  "harvestCooldown": 3600,
+  "seconds_since_harvest": 1923679,
+  "rewarder_pusd_balance": "16.524793652552483661",
+  "aave_usdm_liquidity": "2447608.754902515265944208",
+  "aave_flashloan_premium_bps": 5,
+  "safe_excluded": false,
+  "vault_excluded": true,
+  "prize_excluded": true,
+  "feepool_excluded": true
+ },
+ "mechanism": {
+  "split_ratio_feePool_per_yield": "0.4998938815990565086192482444366275526934",
+  "split_source": "historical trace at block 33181738: yield 308.323449337801852140 -> vault 154.129005877483816960 / feePool 154.129005877483816961 / prize 0.065437582834218219 (exact sum)",
+  "feePool_share_now_pusd": "1.734656351707401914707338250779386472075",
+  "eligible_at_distribution_A_pusd": "1575.581611187781722905",
+  "formula": "A = eligibleSupply + 0.25 (Safe ticket fee remains eligible while vault/prize excluded); net = P*(X-3)/(A+(X-3)) - f*X - 3; f=0.0005; P=Y*split_ratio"
+ },
+ "current_economics": {
+  "direct_own_capital_500_usdm_X": 500,
+  "direct_own_capital_500_net_pusd": "-2.5840336505",
+  "direct_own_capital_500_fork_measured_net_pusd": "-2.584121871356325947",
+  "direct_infinite_capital_asymptote_net_pusd": "-1.2653436483",
+  "flashloan_optimal_X_usdm": "765.4058350917",
+  "flashloan_fee_at_optimum_usdm": "0.3827029175",
+  "flashloan_optimal_net_pusd": "-2.8170402890",
+  "flashloan_guard_run_at_block_35106516_amount_usdm": "766.077197557059900918",
+  "flashloan_guard_run_expected_net_pusd": "-2.816715281361221142",
+  "conclusion": "No positive-profit size exists at live state; every attack loses >=1.265 pUSD (unbounded own capital), -2.584 pUSD at $500 budget, or -2.817 pUSD at optimal Aave flashloan."
+ },
+ "timing_gate": {
+  "measured_accrual_rate_pusd_per_day": "0.1568390798",
+  "rate_source": "foundry vm.warp on live fork: pending 3.470049 at day 0, 5.979474 at day 16, 13.821428 at day 66, 17.585566 at day 90, 27.780105 at day 155, 50.051253 at day 297 (exact linear slope 0.15683908 pUSD/day)",
+  "flashloan_break_even": {
+   "required_feePool_share_P": "6.8647121445",
+   "required_pendingYieldAssets_Y": "13.7323387967",
+   "days_from_pin": 65.43,
+   "timestamp": 1803555751.018973,
+   "date_utc": "2027-02-25T11:42:31Z"
+  },
+  "flashloan_net_5_usd": {
+   "required_Y": "27.6271603864",
+   "days_from_pin": 154.02,
+   "date_utc": "2027-05-25T01:56:13Z"
+  },
+  "flashloan_net_10_usd": {
+   "required_Y": "40.3886923349",
+   "days_from_pin": 235.39,
+   "date_utc": "2027-08-14T10:44:46Z"
+  },
+  "direct_500_budget_break_even": {
+   "required_Y": "25.0264174969",
+   "days_from_pin": 137.44,
+   "date_utc": "2027-05-08T11:57:48Z"
+  },
+  "direct_infinite_capital_break_even": {
+   "required_Y": "6.0012736911",
+   "days_from_pin": 16.14,
+   "date_utc": "2027-01-07T04:40:38Z",
+   "note": "asymptotic only; requires unbounded own capital to approach P-3=0"
+  }
+ },
+ "historical_positive_control": {
+  "block": 33181738,
+  "pending_before_pusd": "308.323447508373176992",
+  "flash_amount_usdm": "20460",
+  "flashloan_net_usdm_profit": "129.891530390103736434",
+  "reproduced": "foundry fork at block 33181738, real Aave V3 flashLoanSimple, ticket NFT 1"
+ },
+ "capital": {
+  "flashloan_route_principal_usd": 0,
+  "gas_and_bridge_min_capital_usd_estimate": 2.0,
+  "budget_usd": 500,
+  "fits_budget": true,
+  "own_capital_500_route_net_now_usd": -2.58,
+  "loopability": "none at current state; after any play() the pending yield resets to 0 and must re-accrue over weeks/months; one-shot per harvest window"
+ },
+ "verdict_economics": {
+  "expected_profit_now_usd": -2.58,
+  "max_positive_extractable_now_usd": 0.0,
+  "note": "expected_profit_now_usd uses best feasible $500-budget own-capital route (-2.584 pUSD); optimal Aave flashloan is -2.817 pUSD before gas. No positive size exists."
+ }
+}

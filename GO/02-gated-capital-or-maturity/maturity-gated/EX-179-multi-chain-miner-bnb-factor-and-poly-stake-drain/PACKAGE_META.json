@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-179",
+  "protocol": "Multi-Chain Miner",
+  "chain": "BSC (+ Polygon secondary)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 26.45,
+  "max_profit_usd": 26.45,
+  "min_capital_usd": 10.48,
+  "loops": 65,
+  "maturity_days": 197.81,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maturity/time gate: 65 three-day compound() calls (195d) + 242,786s final wait = 197.810023d; maturity 2027-07-10T17:18:36Z from BSC pin 2026-12-24T21:52:10Z. Daily-compound shortcut 188 calls + 257,447s = 190.98d (~2027-07-03) at ~$0.28 extra gas.",
+    "Capital fits $500: all-in minimum $10.48 combined (primary $9.768 = 0.0062 ETH ticket + $0.0834 source gas for 0.02081761 BNB; secondary $0.7082 = 0.0004 ETH -> 10.77202649 POL + gas); shortfall $0.",
+    "Profit >= $5: primary gross 0.058003664651775017 BNB = $26.837; all-in net at maturity $26.345 after BSC gas $0.236, funding fees $0.136, return fees ~$0.20; Polygon secondary gross 5.032140625 POL = $0.287, all-in net ~$0.108; combined expected/max $26.45.",
+    "Pool competition risk during 197.8 days: contract holds finite 0.062296 BNB; other users/withdrawals could drain it first (worst-case loss ~$10.5 primary + $1.3 secondary including gas/fees). Helper plan-1 0.01 BNB deposit is intentionally forfeited (~$4.63) as referral cost; net already includes it.",
+    "UNVERIFIED: Polygon stake source unverified (deployed bytecode fork-proven, 33/33 selectors match MATIC_STAKE); fallback bridges (Relay/Across/Stargate/CEX) not all live-quoted (LiFi/LayerSwap primary quoted live; Relay unauth quote throttled); BNB price unhedged over 197.8d."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

@@ -1,0 +1,22 @@
+EX-18 UNVERIFIED ITEMS AND EXACT BLOCKERS
+- UNVERIFIED: live pending mempool has no buyPosition(tokenId) transaction. Public RPC
+  cannot expose pending txs; we verified no PositionSold events in the last ~391 days and
+  no direct AppStaking transactions in 26,670,000..26,682,321. Blocker: no mempool/orderflow
+  feed or own node; also if any buyer submits via private RPC it is invisible.
+- UNVERIFIED: off-chain Rezerve UI/API intent to buy any tokenId. No on-chain orderbook or
+  listing exists; baseURI https://uri.rezerve.money/api/staking/ was not scraped/verified.
+  Blocker: off-chain service; no buyer commitment exists on-chain.
+- UNVERIFIED: exact victim RZR balance/allowance; the 1,300 RZR ticket is a modeled baseline
+  (same as dossier PoC). A front-run can target up to min(victim balance, allowance); no
+  live victim exists to bound it. Blocker: no victim address/tx.
+- UNVERIFIED: actual Uniswap V2 router swap transaction was not fork-executed; buy/sell
+  outputs are exact constant-product calculations from live getReserves() and pair fee 0.3%
+  (RZR is a standard ERC20 with no observed transfer fee in the fork PoC transfers).
+  Blocker: no router swap test; arithmetic is deterministic from reserves.
+- UNVERIFIED: Sonic legacy AppStaking variant 0xd060499DDC9cb7deB07f080BAeB1aDD36AA2C650
+  -> impl 0x7b2947621a72AF5D4d0F60bD75d98552fA40D064 was checked live at Sonic block 84436383
+  (impl slot present, proxy codehash 0x7b5c...7815) but its exploit path was not fork-reproduced.
+  Blocker: separate Sonic fork/reproduction out of scope; related surface only.
+- UNVERIFIED: Staking4626 lstRZR observation from dossier not re-tested; separate issue,
+  not counted in EX-18 economics. Blocker: separate contract analysis.
+- UNVERIFIED: gas price 75,002,072 wei may change; capital USD uses DefiLlama ETH/RZR snapshot.

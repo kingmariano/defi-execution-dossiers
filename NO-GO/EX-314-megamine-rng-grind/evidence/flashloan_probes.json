@@ -1,0 +1,39 @@
+{
+ "chain": "megaeth",
+ "pin_block": 35808466,
+ "required_asset": "ETH stake 2,500,000,000,000 wei = 0.0000025 ETH (~$0.003857) + gas; no flashloan needed",
+ "atomic_flashloan_required_asset": {
+  "providers_checked": [
+   {
+    "provider": "Aave V3 canonical PoolAddressesProvider",
+    "address": "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e",
+    "code_len_bytes": 0,
+    "result": "no code"
+   },
+   {
+    "provider": "Aave V3 canonical Pool",
+    "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+    "code_len_bytes": 0,
+    "result": "no code"
+   },
+   {
+    "provider": "Balancer V2 canonical Vault",
+    "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "code_len_bytes": 2109,
+    "result": "codehash 0x0631eb... is an unrelated recovery/forwarding contract (selectors recoverETH/transferTokensTo/changeForwardingAddress), not Balancer Vault"
+   },
+   {
+    "provider": "Morpho Blue canonical",
+    "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+    "code_len_bytes": 0,
+    "result": "no code"
+   }
+  ],
+  "result": "No verified lender on MegaETH; funds required are dust so atomic flashloan unnecessary."
+ },
+ "acquisition_only_flashloan": "not applicable: attacker needs native ETH only for 0.0000025 ETH stake + gas; no token acquisition required.",
+ "lp_receipt_pt_flashloan": "not applicable: MINE/WETH Uniswap V3 pool has no ERC20 LP receipt token (positions NFT); no receipt token used by GridMining.",
+ "collateralized_loop": "not applicable: no lending market/verified lender on MegaETH; required capital is $0.0039 stake.",
+ "cross_chain_non_atomic": "ETH bridged from Ethereum via Across minDeposit 0.000324275 ETH (~$0.50) or canonical MegaETH bridge; capital is tiny but bridge minimum dominates; non-atomic funding is the only practical route.",
+ "final_determination": "unnecessary (required stake+gas is dust: 0.0000025 ETH stake + ~0.0000087 ETH gas for 12 rounds; no flashloan provider verified on MegaETH); flashloan_feasible=false, provider='', fee=0"
+}

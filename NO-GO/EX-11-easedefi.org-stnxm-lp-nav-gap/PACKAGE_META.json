@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-11",
+  "protocol": "Easedefi.org (Ease / Armor) \u2014 stNXM",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 3.42,
+  "max_profit_usd": 13.07,
+  "min_capital_usd": 1186.4,
+  "loops": 2,
+  "maturity_days": 2.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "External-capital max net now is $3.42 at block 26682321 (best route 0.8 WETH via Uni V3 0.3% wNXM/WETH -> stNXM pool -> redeem/finalize: gross +$3.96, gas $0.211, 2-day 5% opportunity $0.325) \u2014 below $5 threshold",
+    "Optimum requires $1,186.19 all-in capital (0.8 WETH), >$500 budget by $686.40; within $500 budget (10-11 wNXM desired out via V2) net is only ~$2.20-$2.37 after gas and 2-day opportunity",
+    "withdrawDelay=172800s (2 days) locks capital and cannot be flashloaned atomically; finalize window is only 1 day after ready (2026-12-24T00:22:35Z to 2026-12-25T00:22:35Z) or shares return; owner EOA 0x4789... can pause/change delay/percent",
+    "Holder-only max $13.07 net requires ~50 wNXM (~$2,256.20) pre-existing inventory; acquiring 50 wNXM through on-chain DEX consumes the spread (50 wNXM V2 full roundtrip ~$0.06 after gas before opportunity, negative after; split grid max $3.42 all-in)",
+    "Live code/state still vulnerable (code hashes identical, pool TWAP/NAV unchanged) but economics and capital gate make it NO-GO; dossier 'pool reaches NAV after optimal buy' slightly overstated (loop1 +0.266552, loop2 +0.020321, loop3 -0.222861 wNXM at fixed 30 wNXM; total bounded ~0.304 wNXM)"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

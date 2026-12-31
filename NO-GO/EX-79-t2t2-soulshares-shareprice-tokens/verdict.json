@@ -1,0 +1,124 @@
+{
+  "ex_id": "EX-79",
+  "protocol": "T2T2 (T2SoulSharesFinance)",
+  "chain": "Ethereum (chain id 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682616,
+  "state_checked_at": "2026-12-22T02:00:14Z",
+  "min_capital_usd": 15.92,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none — EOA-only tx.origin gate blocks contract flashloan and capital is dust ($15.92 all-in); flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 4,
+  "expected_profit_now_usd": 3.71,
+  "max_profit_usd": 3.89,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none — target chain is Ethereum mainnet (ETH treasury chain); native ETH, $0 bridge fee, instant, no minimum; gas token ETH native; fallback if capital starts elsewhere: Across/Stargate/rollup bridge to Ethereum (not needed, not priced)",
+  "bridge_route_chain_to_eth": "none — profit is native ETH on Ethereum (sellShares unwraps WETH internally); no bridge/swap needed; fallback token exit pools Uni V3 fee 3000 in evidence/rooms_all_26682616.json; CEX exit UNVERIFIED",
+  "private_mempool": "Ethereum: Flashbots Protect REDACTED (alt MEV Blocker https://rpc.mevblocker.io; bundle eth_sendBundle https://relay.flashbots.net); set RPC_URL and run ./run.sh --broadcast --stage primary --cycles 4; 8 EOA-only sequential txs due sharesCaller msg.sender==tx.origin; never public mempool (hardcoded amountOutMinimum=0)",
+  "siblings": [
+    "Ethereum 0x125016 room 7059689498325622784 (primary): supply 2, roomEth 15,639,901,398,018,006 wei, PEPE 3,504,965.973 / XEN 217,695.795 / RLB 9.3533 / RNDR 0.4132; 4 cycles net $3.71; live/fork-proven",
+    "Ethereum 0x125016 other 14 rooms: only target room positive; 11 lose 0.0004–0.0166 ETH per 1-cycle test; 3 revert in sellShares due dust/no V3 swap; $0",
+    "Ethereum 0x0aae rooms 7060906875327426560 + 7060916809100238848: MIKE 139.150 + 133.156; empty-sig bindRoomAddr works; drain 455,288,480,069,933 wei gross, net ≈$0.18; sharesPool 796,902,861,505,489 wei stuck (signed buyShares needed)",
+    "Ethereum 0xA875 54 rooms: 0 roomETH/masterFee; sharesPool 0.06307636213097782 ETH stuck behind verifySinger; tokens tested: Rait profit 1,191,615,280,658 wei ($0.0018 < gas); GORILLA reverts TransferHelper TRANSFER_FROM_FAILED; YOYO/SINK/BEND/LMR/TOKEN/DOVA/T2T2 no usable swap; no material value",
+    "Ethereum 0x125016 unallocated PEPE 1,655,780 (~$6.45) held but not in any SwapData room balance; not extractable via sellShares; no unprivileged sweep found",
+    "Base T2MultiverseSoulShares family (0xE173... etc) dossier audit only; not re-audited live; UNVERIFIED outside extraction path",
+    "No duplicate/overlap with other EX dossiers or prior reports (grep T2T2/soulshares found only EX-79 and dossier)"
+  ],
+  "blockers": [
+    "Decisive: expected net now $3.71 (primary 4 cycles gross 2,756,068,781,210,019 wei = $4.0937 at ETH $1485.34 minus gas 3,930,353 × 66,429,061 wei = $0.3878) is below the $5 minimum-profit threshold; max verified aggregate incl 0x0aae ≈$3.89 also below $5",
+    "Dossier profit 2,751,167,526,694,569 wei was confirmed near live 2,756,068,781,210,019 (+4,901,254,515,450 wei from V3 price drift); net $3.71 vs dossier $3.57 due lower basefee 0.0664 vs 0.0894 gwei and ETH $1485.34 vs $1475.71",
+    "Dossier mislabeled room token 0x06450dEe... as XCN 217,695.8; on-chain symbol is XEN (worth ≈$0.00065), XCN balance is 0; RNDR 0.413217 is separate and present",
+    "5th cycle loses 57,038,215,963,033 wei; stop at 4; basefee break-even ≈0.701 gwei; all-in capital primary $15.92 / combined $31.26 (<$500), immediate, no lock",
+    "0xa875 secondary value blocked/dust: sharesPool 0.063076 ETH stuck, only Rait swap succeeds at $0.0018 < gas; GORILLA/YOYO/SINK/BEND/LMR/TOKEN/DOVA revert; Base family not re-audited (UNVERIFIED)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code upgrade/pause/state drained before submit; room supply/token balances changed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh/script check chainid=1, both codehashes, paused=false, supply=2, roomEth and PEPE/XEN/RLB/RNDR thresholds, exact buy price; recheck latest block"
+    },
+    {
+      "risk": "Smart contract: sellShares reverts/slippage/rounding; V3 swap amountOutMinimum=0",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-proven 4 cycles at pin; stop after 4 (5th negative); if buy lands and sell fails hold share and retry sell; max stuck loss 0.010455 ETH ($15.53)"
+    },
+    {
+      "risk": "Market: PEPE/XEN/RLB/RNDR price or pool depth move, USD marks, ETH price",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact proceeds measured in ETH wei on fork at live pools; deep PEPE/RLB/RNDR V3 pools; XEN contribution tiny; stop if sell proceeds < buy price"
+    },
+    {
+      "risk": "Execution: basefee spike >0.70 gwei, RPC/nonce/key failure across 8 sequential EOA txs",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Basefee guard default 0.5 gwei and script max; sender balance guard; dry-run default; key only env; private RPC; revert costs gas only"
+    },
+    {
+      "risk": "MEV/front-running: public mempool copycat buys share first or sandwiches amountOutMinimum=0 V3 swaps",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Mandatory Flashbots Protect/MEV Blocker/bloXroute private RPC; do not public mempool; small profit means one sandwich erases edge"
+    },
+    {
+      "risk": "Bridge: none for Ethereum->Ethereum base path; fallback funding from other chain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge used; profit native ETH; fallback Across/Stargate/rollup bridge not needed and not priced"
+    },
+    {
+      "risk": "Regulatory/legal: exploit classification, sanctions, jurisdiction, tax",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Self-custody EOA, no on-chain KYC/CEX; user jurisdiction/legal review; not legal advice"
+    },
+    {
+      "risk": "Counterparty: owner/admin upgrade, dormant room shareholders sell their 2 shares first, Uniswap pools",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No admin role needed; codehash/state preflight immediately before submit; dormancy since 2024; falsifier room tokens gone -> abort"
+    },
+    {
+      "risk": "Sibling/unverified: Base family not re-audited; unallocated PEPE not tracked; dust tokens in 0xa875 rooms not individually swapped",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live state shows no unprivileged sweep/sharesPool signature gate; sibling table enumerated; UNVERIFIED blockers documented"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/EX79T2T2.s.sol",
+    "broadcast/src/AttackToken.sol",
+    "broadcast/test/EX79Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/T2SoulSharesFinance_0x125016_verified.sol",
+    "evidence/T2SoulSharesFinance_0xa875_0x0aae_excerpts.txt",
+    "evidence/a875_room_tokens_26682616.json",
+    "evidence/a875_token_liquidity_26682616.json",
+    "evidence/block_headers.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/fork_a0aae_a875_negative_26682616.log",
+    "evidence/fork_original_poc_26682616.log",
+    "evidence/fork_target_allrooms_26682616.log",
+    "evidence/latest_crosscheck.json",
+    "evidence/live_state_26682616.json",
+    "evidence/rooms_all_26682616.json",
+    "evidence/source_verification.json",
+    "evidence/UNVERIFIED.md"
+  ]
+}

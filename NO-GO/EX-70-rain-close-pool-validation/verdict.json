@@ -1,0 +1,127 @@
+{
+ "ex_id": "EX-70",
+ "protocol": "Rain",
+ "chain": "Arbitrum One",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 535522070,
+ "state_checked_at": "2026-12-22T01:11:19Z",
+ "min_capital_usd": 277.82,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 10,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 8.18,
+ "maturity_days": 0.0833,
+ "maturity_date": "2026-12-22T03:11:19Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay intents 0.20 ETH -> 0.199885891733153531 ETH on Arbitrum (relayer 0.000114108 ETH + source gas 0.000004081 ETH, ~$0.175 total, ~1 min); fallback official Arbitrum L1GatewayRouter 0x4Dbd4fc535AcC7B0b4d6E6eA0a563E2C8cE7f0E9 depositETH (L1 gas only, ~10-15 min). Gas token is native ETH on Arbitrum; acquire USDT via Uniswap V3 WETH/USDT 0.05% pool 0x641C00A822e8b671738d32a431a4fb6074e5c79d (0.199386 WETH -> 294.789902 USDT), then RAIN via Uniswap V3 USDT/RAIN 0.3% pool 0x12A46B5De0C34ade7eEE54a2c3310001b303A20e (~94.3158 USDT -> 56,202.0775 RAIN bond).",
+ "bridge_route_chain_to_eth": "Sell RAIN bond+profit 58,794.5227 RAIN -> 96.991408 USDT on 0x12A46...A20e; swap USDT -> WETH on 0x641C...c79d and unwrap; Relay intents 0.196 ETH -> 0.195884864540566895 ETH on Ethereum (relayer 0.000115135 ETH + gas 0.000000721 ETH, ~$0.171, ~3 min); fallback official Arbitrum withdrawal via L1GatewayRouter/Outbox (~7-day challenge, L1 gas only), CEX/KYC fallback. Best-case net after gas/DEX/bridge ~$8.18 (only if zero disputes).",
+ "private_mempool": "Arbitrum One has no public peer-to-peer mempool (sequencer-private queue; Priority Gas Auction ordering since 2026-09-23, Timeboost express lane decommissioned); no canonical Flashbots/MEV-Blocker relay on Arbitrum. Submit batch close tx and later claim tx via trusted RPC https://arb1.arbitrum.io/rpc, own node, or direct sequencer endpoint https://arb1-sequencer.arbitrum.io/rpc (eth_sendRawTransaction/conditional only) with priority fee; never public Ethereum mempool. Does not prevent post-close openDispute within 2h.",
+ "siblings": [
+  "53 vulnerable non-AI closePool(uint256) pools at pin 535522070 (1 live + 52 ended): ended balances 1,117,839.998 USDT + 4,957,585.895926 RAIN + 100 raw dust, matching dossier; 53/53 pool owners are existing voters able to openDispute",
+  "Live pool 0x0000ee6167936E03B58d80D2F4a3A5B6EEC86f6f (USDT, allFunds 10, end 1863561600): early-close fork profit 4.458062 USDT with 3 USDT votes; bond 10 USDT; owner has 10M votes on all 3 options; dispute proof -13 USDT",
+  "Big RAIN 0x373294BC2f56e495714C19C4E94e28dD7b89df66 (allFunds 864,148.4064 RAIN): invalid winner fork profit 2,592.445219 RAIN (~$4.31 gross, $2.68 net DEX); bond 56,202.0775 RAIN (~$93.4); owner voter; dispute proof -56,202.0775 RAIN",
+  "0x729bF9bcf0ef11dF5C33a3597A58BCDc270bD2C7 (USDT allFunds 397.65): profit 1.192948 USDT, bond 10 USDT, owner voter; dispute proof -10 USDT",
+  "0x5969e2ae7aFBb090c3ac891f67C8A6546dA62251 (USDT allFunds 198): profit 0.594 USDT, bond 100 USDT; 6 other v1-current USDT pools total 0.297 USDT, 10 USDT bonds; 0x64c78a v1-earlier bond 20 USDT pays 0 fee; 35 v2-earlier USDT pools 100 USDT bond for ~0.03 USDT each",
+  "RAIN2 0xA6FD82aF0F8f78e36431105704058ed7859bB5A6: profit 544.777146 RAIN (~$0.905 gross), bond 56,202.0775 RAIN; 3 small v1-current RAIN pools bond 5,973.86 RAIN each for <0.01 USD; all owners voters; no cross-protocol duplicate among EX dossiers"
+ ],
+ "blockers": [
+  "Decisive victim-inaction dependency: all 53/53 vulnerable non-AI pools have the pool owner as an existing voter; within the 2h DISPUTE_WINDOW any owner/voter can openDispute(), after which attacker gets 0 and loses the bond. Fork-proven: 0x729b owner dispute -> -10 USDT; big RAIN owner dispute -> -56,202.077502644738819929 RAIN (~-$93.4); live pool owner dispute -> -13 USDT (10 bond + 3 votes).",
+  "Best single target <$5: live early-close 4.458062 USDT gross; big RAIN 2,592.445 RAIN = $4.31 gross / $2.6756 net after bond DEX round-trip; 0x729b 1.192948 USDT; 0x5969 0.594 USDT. Reaching >$5 requires combining 10 pools (live + 9 ended), all assuming zero owner disputes; best-case no-dispute net ~$8.18 after gas/DEX/bridge, while any single dispute loses 10-100 USDT or $93.4 (total selected bonds at risk ~$276). At 5% per-pool dispute probability EV ~-$5; at 10% ~-$19.",
+  "Dossier bond error: claims 10 USDT bond each (~520 total); live measured bonds are 10 USDT (v1-current USDT), 20 USDT (v1-earlier 0x64c78a), 100 USDT (v2-earlier/v2-earlier2 USDT), 5,973.86 RAIN (v1-current/v2-earlier RAIN), 56,202.0775 RAIN (v2-earlier2 RAIN). All-52 parallel bond need = 3,790 USDT + 186,527.81 RAIN (~$4,100), >$500 and far above $520.",
+  "Dossier arithmetic error: says ~2,592 RAIN is ~$4.3k at implied ~$0.00165/RAIN; actual 2,592.445 RAIN x $0.0016619 = $4.31 (1000x off). Dossier also did not fork-test RAIN-base claim/bond path; we verified it works but bond is 56,202.0775 RAIN, and v1-earlier 0x64c78a pays 0 fee to resolutionProposer.",
+  "2-hour DISPUTE_WINDOW (7200 s) cannot be shortened or bypassed by unprivileged caller (tooEarly is resolver-only); claim only after endTime+7200; deliberate 95% winningPoolShare freeze (~$2.9k user principal across pools) for ~$8 best-case creates regulatory/operational/griefing risk."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: pool owner/voter calls openDispute within 2h (owner is voter in 53/53 pools)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No permissionless mitigation: tooEarly resolver-only; cannot remove existing votes or shorten 7200s window; fork proves bond loss -10 USDT/-56,202.0775 RAIN/-13 USDT; NO-GO"
+  },
+  {
+   "risk": "Smart contract: closePool reverts on changed bond quote, finalized pool, or resolverIsAI",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight poolFinalized/resolverIsAI/allFunds; EX70_RAIN_IN buffer (57,000 RAIN recommended); atomic batch revert leaves tokens recoverable; gas ~$0.3"
+  },
+  {
+   "risk": "Market: RAIN price/liquidity/slippage; 0.3% pool $49.6k liquidity, 24h volume ~$9.2k",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live Quoter quotes; selected 56,202 RAIN bond (~$94) is small; buy+sell bond round-trip net $2.6756; refresh quote, avoid larger RAIN pools"
+  },
+  {
+   "risk": "Execution: 2h wait, claim timing, nonce/key handling, RPC failure, gas spike",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Dry-run first; key only env; single close batch and claim tx; wait 7202s; beneficiary-only executor; preflight; worst case bond stuck/lost on dispute"
+  },
+  {
+   "risk": "MEV/front-run/copycat on Arbitrum private sequencer queue (PGA)",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Arbitrum no public mempool; submit via direct sequencer endpoint/trusted RPC with priority fee; batch atomic close; but copycat can close pool first; gas loss only"
+  },
+  {
+   "risk": "Bridge: Relay solver failure/delay; official 7-day fallback",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Relay round-trip ~$0.35; fallback official L1GatewayRouter (~7d) or CEX; bounded ~$295 roundtrip; keep on Arbitrum if needed"
+  },
+  {
+   "risk": "Regulatory/legal: deliberate freeze of 95% winningPoolShare (~$2.9k user funds) for ~$8 best-case; griefing/malicious conduct",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No legitimate business purpose; avoid broadcast; legal/regulatory/operational risk dominates; NO-GO"
+  },
+  {
+   "risk": "Counterparty/admin: pool owner/resolver/disputeResolver and off-chain dispute resolution control",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Owner is existing voter 53/53; resolver/disputeResolver can overturn invalid winner and refund disputer; no mitigation; decisive blocker"
+  },
+  {
+   "risk": "Token behavior: RAIN ERC20 burn/transfer, USDT proxy",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork claims/sweeps verified for both USDT and RAIN; standard ERC20; executor approvals scoped per pool"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Selected-set bonds at risk 183 USDT + 56,202 RAIN (~$276.4) + DEX ~$1.6 + gas ~$0.3 + bridge ~$0.35 if all disputed; one big RAIN dispute ~-$94; one 100 USDT bond dispute ~-$100; bounded <$500 but multiple of $8.18 best-case gain"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/RainExecutor.sol",
+  "evidence/RainExecutor.evidence.sol",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/dispute_risk.md",
+  "evidence/final_live_recheck.json",
+  "evidence/fork_test.log",
+  "evidence/fork_test_bundle.t.sol",
+  "evidence/fork_test_dispute.t.sol",
+  "evidence/fork_test_live.t.sol",
+  "evidence/fork_test_perpool.t.sol",
+  "evidence/live_state_pin.json",
+  "evidence/siblings_table.md",
+  "evidence/source_verification.md",
+  "evidence/unverified_blockers.md",
+  "verdict.json"
+ ]
+}

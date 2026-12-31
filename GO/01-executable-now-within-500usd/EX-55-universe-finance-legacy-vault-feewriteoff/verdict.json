@@ -1,0 +1,143 @@
+{
+  "ex_id": "EX-55",
+  "protocol": "Universe Finance (legacy v1 UNIVERSE-LP vaults)",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682521,
+  "state_checked_at": "2026-12-22T01:02:47Z",
+  "min_capital_usd": 489.82,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 352.24,
+  "max_profit_usd": 918.63,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None \u2014 target is Ethereum mainnet (chain ID 1), the treasury chain; native ETH is the gas token. Capital is 0.33 WETH obtained by wrapping ETH via WETH9 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 deposit() or from existing WETH; no bridge fee/time/minimum. Fallback: Uniswap V3 WETH/USDC 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 or CEX withdrawal.",
+  "bridge_route_chain_to_eth": "None \u2014 profit is realized on Ethereum mainnet: USDC/WBTC -> WETH via Uniswap V3 SwapRouter02 0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45 exactInputSingle fee=500 pools 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (USDC/WETH) and 0x4585FE77225b41b697C938B018E2Ac67Ac5a20c0 (WBTC/WETH), then WETH.withdraw to native ETH. Fork exit at block 26682521 measured 0.237575458401230171 ETH gross ($352.4666), 413,335 exit gas, 0.05% swap fee, fill <1 block, no minimum. Fallback: 0.3% pools 0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8 and 0xCBCdF9626bC03E24f779434178A73a0B4bad62eD, 1inch/CoW, or hold USDC/WBTC/WETH in kind.",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect RPC REDACTED (default BROADCAST_RPC_URL) or MEV Blocker https://rpc.mevblocker.io. Recommended same-block Flashbots relay https://relay.flashbots.net eth_sendBundle with all 8 EOA exploit txs (or 13 incl exit) and sequential nonces because public mempool copycat risk is high between trigger and inflated deposit. Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_EOA_ONLY=YES_I_UNDERSTAND_EOA_SEQUENCE ./submit.sh",
+  "siblings": [
+    {
+      "target": "Universe legacy vault #1 (USDC/WETH 0.3%)",
+      "chain": "Ethereum",
+      "address": "0xDba8d7Fd59a1406A5F101680230802B131c56aED",
+      "tvl_or_balance": "hidden tokensOwed 554.021262 USDC + 0.136792100105267154 WETH = $756.97",
+      "estimated_extractable_usd": 756.97,
+      "status": "live vulnerable; included in package; codehash bd389e...",
+      "evidence": "evidence/rpc_reads.json; evidence/fork_test.log"
+    },
+    {
+      "target": "Universe legacy vault #2 (WBTC/WETH 0.3%)",
+      "chain": "Ethereum",
+      "address": "0x49bA6F7E2C6eeEB6b8aFeBFa9333d23223592Af8",
+      "tvl_or_balance": "hidden tokensOwed 0.00246087 WBTC + 0.034604453160301553 WETH = $162.23",
+      "estimated_extractable_usd": 162.23,
+      "status": "live vulnerable; included in package; codehash 38c4e1...",
+      "evidence": "evidence/rpc_reads.json; evidence/fork_test.log"
+    },
+    {
+      "target": "Other Universe lineage vaults (148 entries, 54 codehash clusters; current v0.7.6 Ethereum/Polygon)",
+      "chain": "Ethereum/Polygon",
+      "address": "lineage_contracts.json",
+      "tvl_or_balance": "current vaults include owned tokensOwed via PositionHelper",
+      "estimated_extractable_usd": 0,
+      "status": "no other 23643-byte legacy runtime; fixed/different implementation",
+      "evidence": "wave_12 work universe-finance lineage_contracts.json; evidence/siblings.json"
+    },
+    {
+      "target": "Other EX dossiers overlap check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-55 targets Universe Finance",
+      "evidence": "pocs/INDEX.csv; grep extractables"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: deposit/withdraw revert, hidden guard or state changed before broadcast",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehash/totals; pinned fork proof; Flashbots same-block bundle; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: owner-only setters (owner 0x101a...3165) or fee config change",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Non-upgradeable (impl/admin slots zero); owner inactive; private same-block bundle; re-check state"
+    },
+    {
+      "risk": "Market: ETH/WBTC price move pushes 0.33 WETH capital over $500 or changes USD profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "0.33 WETH leaves $10.18 headroom under $500; deep exit pools; token amounts fixed"
+    },
+    {
+      "risk": "Execution: contract wallet/relayer used so tx.origin != msg.sender and deposit reverts",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "EOA-only gate acknowledged; script uses EOA key only; dry-run fork proof"
+    },
+    {
+      "risk": "Execution: partial sequence lands (trigger or big deposit without withdraw)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Flashbots same-block 8-tx bundle; retry withdraw from same EOA; principal recoverable"
+    },
+    {
+      "risk": "MEV/front-running: copycat completes trigger/deposit sequence from public mempool",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker + relay eth_sendBundle all txs same block; sequential nonces; no public RPC"
+    },
+    {
+      "risk": "Bridge: none on Ethereum mainnet",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge dependency; same-chain exit swaps and WETH unwrap"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless capture of idle legacy fee dust",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Public on-chain functions; no allowlist/KYC/sanctions path; self-custodial execution"
+    },
+    {
+      "risk": "Counterparty: another actor drains hidden fees first or owner collects fees",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Check live totals immediately before broadcast; private bundle; abort if totals zero/changed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX55UniverseLegacyDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/liveness.json",
+    "evidence/rpc_reads.json",
+    "evidence/siblings.json",
+    "evidence/v1_runtime.hex",
+    "evidence/v2_runtime.hex",
+    "verdict.json"
+  ]
+}

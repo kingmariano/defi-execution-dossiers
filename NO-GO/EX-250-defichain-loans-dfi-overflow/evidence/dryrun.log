@@ -1,0 +1,19 @@
+== EX-250 dry-run: read-only preflight
+rpc=https://defichain-rpc.publicnode.com subversion=/DeFiChain:4.2.5/ blocks=6726255 best=13deedb9c2c9d42f836ddb565023f21b3271aa05c29c4abb8905286555f3d567 mediantime=1798600491
+softforks_count 21 max_softfork_height 4463000
+exploit_tx_present c0248c396a0be9fe6122cab0c4f0c1ab4f8160bdde85893a9afd592732cfef0e block_height 6564035 block_time 1793664798 op_return_len 208
+active_DFI_pools ['DUSD-DFI']
+disabled_valuable_DFI_pools 9 ['ETH-DFI', 'BTC-DFI', 'USDT-DFI', 'DOGE-DFI', 'LTC-DFI', 'BCH-DFI', 'USDC-DFI', 'SOL-DFI']
+oracle_live_count 0
+PREFLIGHT OK: v4.2.5 overflow path live; economics NO-GO (valuable pools status=false; no verified permissionless DFI exit)
+== EX-250 dry-run: reproduce mainnet overflow payload with local builder
+RPC=https://defichain-rpc.publicnode.com (read-only dry-run; no key required)
+subversion=/DeFiChain:4.2.5/ blocks=6726255 best=13deedb9c2c9d42f836ddb565023f21b3271aa05c29c4abb8905286555f3d567
+exploit_tx c0248c396a0be9fe6122cab0c4f0c1ab4f8160bdde85893a9afd592732cfef0e block 6564035 time 1793664798
+from_script 0014021980eaf85d90d88c0e634baa5ba6d9c7e519c9
+small_script 00148b4c9ee6372a3f49fa6307566f2418af96f69617 amount_sat 1
+large_script 0014cfce8aa2a9d68061fb0e7adf19584f3e24f2d19c amount_sat 9223372036854775807
+token_id 0 rebuilt_matches_mainnet_payload True
+negative_control: normal overspend tx without overflow must revert not enough balance (see evidence/regtest_poc_output.txt)
+DRY-RUN OK: v4.2.5 consensus bug live; economics NO-GO (no permissionless DFI exit / disabled valuable pools).
+== dry-run complete. NO-GO: mint is live but exit is blocked/zero realizable value; do not broadcast for profit.

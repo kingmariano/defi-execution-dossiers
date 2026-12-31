@@ -1,0 +1,69 @@
+{
+ "dossier_pin": 26725085,
+ "fresh_pin": 26740814,
+ "fresh_timestamp": 1798605851,
+ "fresh_time_utc": "2026-12-30T04:44:11Z",
+ "differences": [
+  {
+   "item": "MarginPool stored USDC",
+   "dossier": "847764 units",
+   "live": "847765 units",
+   "reason": "competitor 0xfa4e... deposited 1 micro-USDC at block 26740094 (tx 0x99f56f6d...); actual 847865 has 100 unaccounted units not withdrawable because transferToUser subtracts stored assetBalance"
+  },
+  {
+   "item": "max payout/gross",
+   "dossier": "payout 847700, net 847699",
+   "live": "payout 847766 (all stored+deposit), net 847765",
+   "reason": "fork test removes full stored balance; PoC left 65 units"
+  },
+  {
+   "item": "gas price / ETH price",
+   "dossier": "0.046276264 gwei / $1576.365",
+   "live": "0.058357531 gwei / $1539.05",
+   "reason": "live pinned reads"
+  },
+  {
+   "item": "net after gas",
+   "dossier": "+$0.685947",
+   "live": "+$0.6446 (gross 0.847765 - $0.2032 gas)",
+   "reason": "higher live gas and lower ETH price; gas sensitivity (breakeven ~0.245 gwei)"
+  },
+  {
+   "item": "SAMB latent USD",
+   "dossier": "$5052 + $252.27",
+   "live": "$50.52 + $2.5227",
+   "reason": "dossier scaled SAMB oracle prices 100x too high (SAMB1 price 2,526,000/1e8=$0.02526; SAMB2 840,900/1e8=$0.008409)"
+  },
+  {
+   "item": "total latent residual",
+   "dossier": "~$5548",
+   "live": "~$297.0 nominal (WBTC $214.75 + wstETH $29.19 + SAMB $53.04)",
+   "reason": "corrected SAMB; still gated"
+  },
+  {
+   "item": "MarginPool code size",
+   "dossier": "3541 bytes",
+   "live": "5689 bytes codehash 0x9d898af594a89433d5214c6b8a36a777f71622fb2fd211630199c04e8a5e746b; identical at 26725085 and 26740814",
+   "reason": "dossier snapshot field wrong/other metric; deployed bytecode unchanged"
+  },
+  {
+   "item": "competitor activity",
+   "dossier": "only prior 9 Dec 2026 WETH/APE exploit",
+   "live": "new actor 0xfa4e... set rETH pricer 0xefbb... at 26740087, whitelisted product + created oToken 0x462C... at 26740088-26740089, deposited 1 micro-USDC and minted 1e8 oTokens at 26740094; expiry 1798617600",
+   "reason": "live logs since dossier pin"
+  },
+  {
+   "item": "Aevo L2 core",
+   "dossier": "no unprivileged path; closed-source proxies",
+   "live": "not re-audited in this execution pass; not claimed; verdict rests on Ethereum Gamma",
+   "reason": "UNVERIFIED closed-source L2 surface; no impact on Ethereum path"
+  }
+ ],
+ "confirmed": [
+  "Controller paused flags false/false; pausers zero; owner Safe 0x43a4...",
+  "Oracle/Whitelist/OtokenFactory permissionless paths unchanged; source verified",
+  "WBTC/wstETH/SAMB ManualPricers bot-gated; ChainlinkPricer only WETH; UniswapPricer only APE; none price WBTC/wstETH/SAMB; fork reverts confirm gating",
+  "Aevo prior exploit WETH/APE residual drained as dossier states",
+  "MarginPool stored/actual WETH 1,841,620 wei, APE 138,208,633,789 wei dust; WBTC/wstETH/SAMB balances match dossier"
+ ]
+}

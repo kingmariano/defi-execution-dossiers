@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-05",
+  "protocol": "XION Finance (XION chain-level x/abstractaccount + cosmos-sdk x/auth unordered-tx replay)",
+  "chain": "XION (xion-mainnet-1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Exact nanosecond gate: replay requires prior execution then block.Time.UnixNano() == timeout_timestamp.UnixNano(); CometBFT v0.40 block time is validator median precommit timestamp and block.Time > LastBlockTime; unprivileged actor cannot manufacture equality",
+    "No identified signed unordered victim tx with predictable/future matching timeout; random collision ~1e-9 per block (~3.6e-7 over 10 min max TTL), effectively 0 for nanos=0 timeouts",
+    "No private mempool or timestamp influence exists for ordinary users; only privileged validator/consensus participation could try",
+    "Live node still v34.0.0-sec / v0.55.2-rc1-xion.1 at height 27292438 (2026-12-22T00:59:36Z) with upgrade_plan null; fix not deployed"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

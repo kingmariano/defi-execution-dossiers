@@ -1,0 +1,22 @@
+{
+ "command": "forge test --match-path test/MocaFork.t.sol -vvvv (fork Moca pin 39467530 via MOCA_RPC=https://moca.drpc.org)",
+ "result": "PASS 1/1",
+ "pin": 39467530,
+ "crossUploadStatus_gas_in_fork": 121314,
+ "eth_estimateGas_from_attacker": 122756,
+ "assertions": [
+  "chainid 2288",
+  "block 39467530",
+  "owner 0x195A...",
+  "19 requests, sample request exists/enabled/owner 0x9eA0..., validators whitelisted",
+  "attacker unverified and no OPERATOR_ROLE before",
+  "crossChainUpdateStatus reverts AccessControlUnauthorizedAccount",
+  "crossUploadStatus from attacker succeeds -> isProofVerified=true, validatorVersion=default, blockNumber/timestamp set",
+  "arbitrary victim/fake requestId 0xDEADBEEF getProofStatus.isVerified=true",
+  "emitCrossChainEvent emits VCCrossChainPackage arbitrary args"
+ ],
+ "negative_controls": [
+  "guarded wrapper crossChainUpdateStatus reverts for attacker",
+  "legacy UV 0xFc04 has owner=0 and request count 0"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-302",
+  "protocol": "AirNFTs",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.09,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No observable exit/bid for the acquired NFT: AirNFTs active listings are asks, not bids; legacy collection 0xF5db... has 1,704 active asks with min ask 0.0001 BNB ($0.0456) and median 0.2 BNB; offers are seller-only and keyed to listing IDs so a new owner cannot accept them",
+    "External NFTScan page shows floor 0.001 BNB and 0 sales in 24h; raw eth_getLogs over last 5,000 blocks for the legacy NFT and marketplace returned 0 events; therefore realizable value is $0",
+    "Dossier economics wrong: id816 0.031 BNB ($14.14) stale price vs 0.0001 BNB min ask ($0.0456) is ~$14.10 loss; the '11.3 BNB active ask/$5,109 profit' is an unrealizable self-ask spread; even cheapest fillable id2264 at 0.0001 BNB has no buy/sell spread and optimistic 0.001 BNB floor sale nets only ~$0.38 (< $5) with no buyer",
+    "Flashloan does not create an exit: Aave V3 BSC 124,925.96 WBNB (5 bps) and Balancer 0.000435 WBNB (0%) verified, but no same-tx NFT buyer to repay; capital is dust ($0.046-$14.16 < $500) so flashloan unnecessary/impossible for atomic profit",
+    "Fresh fork at block 142284175 proves buy(63)/buy(816) still succeed (2/2 PASS), so the bug is real but economically worthless; no privileged fix needed to explain NO-GO"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,101 @@
+{
+  "fetched_at_utc": "2026-12-22T00:40:00Z",
+  "source": "LI.FI /v1/quote public API (dummy fromAddress 0x...dEaD, slippage 0.5%)",
+  "asset_prices_used_usd": {
+    "ETH": 1487.37,
+    "BNB": 440.88
+  },
+  "eth_to_bsc_gas_funding": {
+    "tool": "layerswap",
+    "fromChain": 1,
+    "toChain": 56,
+    "fromToken": "ETH",
+    "toToken": "BNB",
+    "fromAmount": "500000000000000",
+    "toAmount": "1660770000000000",
+    "toAmountMin": "1652470000000000",
+    "executionDurationSec": 22,
+    "feeCosts": [
+      {
+        "name": "LIFI Fixed Fee",
+        "amount": "1250000000000",
+        "amountUSD": "0.0019",
+        "percentage": "0.0025"
+      },
+      {
+        "name": "LayerSwap fee",
+        "amount": "4990000000000",
+        "amountUSD": "0.007406",
+        "percentage": "0.0100"
+      }
+    ],
+    "gasCosts": [
+      {
+        "type": "SEND",
+        "amount": "14283306678960",
+        "amountUSD": "0.0212"
+      }
+    ]
+  },
+  "bsc_to_eth_profit_return": {
+    "tool": "relaydepository",
+    "fromChain": 56,
+    "toChain": 1,
+    "fromToken": "BNB",
+    "toToken": "ETH",
+    "fromAmount": "20072954724883012",
+    "toAmount": "5889823659666486",
+    "toAmountMin": "5860374541368153",
+    "executionDurationSec": 5,
+    "feeCosts": [
+      {
+        "name": "LIFI Fixed Fee",
+        "amount": "50182386812207",
+        "amountUSD": "0.0221",
+        "percentage": "0.0025"
+      },
+      {
+        "name": "Relayer Gas fee",
+        "amount": "15638824090177",
+        "amountUSD": "0.0069",
+        "percentage": "0.0008"
+      },
+      {
+        "name": "Relayer Service fee",
+        "amount": "87377850413434",
+        "amountUSD": "0.0385",
+        "percentage": "0.0044"
+      }
+    ],
+    "gasCosts": [
+      {
+        "type": "SEND",
+        "amount": "6558650000000",
+        "amountUSD": "0.0029"
+      }
+    ]
+  },
+  "note": "Return quote was requested for 0.020072954724883012 BNB; exact post-attack return is 0.020066074174882997 BNB (0.034% lower), approximated linearly in calculations_goose.py -> ~0.0058878 ETH out; net after all gas/bridge/swap = $7.99 at pinned state.",
+  "fallbacks": [
+    "LayerSwap BNB->ETH (same provider used ETH->BSC; ~22-24s)",
+    "Stargate V2 / deBridge DLN via LI.FI if Relay/LayerSwap unavailable",
+    "Binance CEX BNB deposit -> ETH withdrawal (requires KYC; withdrawal fee ~0.0005-0.001 BNB, minutes-hours)"
+  ],
+  "exit_liquidity": {
+    "pancake_v1_pair1_wbnb_egg": "0xd1B59D11316E87C3a0A069E80F590BA35cD8D8D3",
+    "pair1_reserves": {
+      "WBNB_wei": 21710162141170471574,
+      "EGG_wei": 10101052826942308537000053
+    },
+    "pancake_v1_pair2_busd_egg": "0x19e7cbECDD23A16DfA5573dF54d98F7CaAE03019",
+    "pair2_reserves": {
+      "BUSD_wei": 10156970387571484648231,
+      "EGG_wei": 10758488424125514498881101
+    },
+    "router_v1": "0x05fF2B0DB69458A0750badebc4f9e13aDd608C7F",
+    "router_factory": "0xBCfCcbde45cE874adCB698cC183deBcF17952812",
+    "exit_bnb_wei": 18514684724883011,
+    "exit_busd_wei": 8143276831369820190,
+    "exit_note": "Exit computed in fork and exact integer model: sell 8649.760056565475525825 EGG -> 0.018514684724883011 BNB or 8.14327683136982 BUSD; price impact negligible (<0.02%)."
+  }
+}

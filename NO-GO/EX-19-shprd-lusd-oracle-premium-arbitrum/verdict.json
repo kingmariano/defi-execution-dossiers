@@ -1,0 +1,111 @@
+{
+ "ex_id": "EX-19",
+ "protocol": "SHPRD",
+ "chain": "Arbitrum One (42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 535512713,
+ "state_checked_at": "2026-12-22T01:20:00Z",
+ "min_capital_usd": 150.5,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": true,
+ "loops": 4,
+ "expected_profit_now_usd": 0.92,
+ "max_profit_usd": 1.39,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Across ETH (Ethereum)->ETH (Arbitrum): 0.13 ETH -> 0.129983265685184722 ETH (fee ~0.000016734 ETH/$0.025, ETA 2s, isAmountTooLow=false), then Uniswap v3 ETH/USDC 5bp on Arbitrum (~$0.02) to ~175 USDC. Fallbacks: canonical Arbitrum Bridge (~10 min), Stargate V2, Binance CEX.",
+ "bridge_route_chain_to_eth": "Across USDC (Arbitrum)->USDC (Ethereum): 176 USDC -> 175.968012 USDC (fee 0.031988 USDC/18.18bp, ETA 7s, isAmountTooLow=false); swap USDC->ETH on Ethereum Uniswap v3 (~5bp + ~$0.02). Fallbacks: canonical 7-day Arbitrum withdrawal, deBridge DLN, Binance CEX.",
+ "private_mempool": "Arbitrum One has no public mempool: centralized FIFO sequencer; submit enter()/exit() directly via a direct Arbitrum sequencer RPC (RPC_URL) with ./run.sh enter|exit --broadcast; optional Timeboost express lane if available; Flashbots Protect/MEV Blocker are Ethereum-only. ShprdExecutor batches each phase in one tx; exit has min-final guard.",
+ "siblings": [],
+ "blockers": [
+  "Profit < $5 after all costs: live-pin fork max net ~$1.39 (4x150 USDC loops gross 1.854132 USDC) and expected net now ~$0.92 (150 USDC cycle gross 1.131132; 175 USDC optimum single gross 1.165049); trivial loop does not exceed $5.",
+  "Liquidity cap: cheap LUSD depth only ~215 LUSD (Camelot v3 158.83 + Uniswap v3 56.28) with 50 bp vault exit fee; 5th loop negative (-16,992 raw), decay 1,131,132 -> 491,324 -> 183,369 -> 48,307 -> -16,992 raw.",
+  "Mainnet LUSD ~$1.02758 vs Arbitrum ~$1.0005-1.0018; bridging LUSD in (0.25% + gas / 0.6% out) destroys the 2.7% spread, so no larger-size bridge rescue.",
+  "Dossier lock claim inaccurate: actual vault blocks only same-timestamp redeem (wait 1s/next timestamp succeeds, error 0x53d55585 on wait 0); no 1000s lock, but still NO-GO on economics."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault proxy/closed source revert, hidden guard, upgrade or pause",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Bytecode hash 0x78db4f68 checked before broadcast; full fork simulation; exit min-final guard reverts atomically; owner rescue on executor"
+  },
+  {
+   "risk": "Oracle: Chainlink LUSD answer updates, ages out or converges to DEX",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight checks feed >100.5e6 and simulates full path; stop when spread below fees"
+  },
+  {
+   "risk": "Market: LUSD pool depth/price convergence, 50 bp exit fee and AMM slippage",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Optimize size against live quote (175 USDC single / 4 loops); min-final guard; stop at marginal delta <= 0"
+  },
+  {
+   "risk": "Execution: gas/L1 data spike, nonce/RPC failure, wrong chain or insufficient gas token",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Chain-id 42161 check, gas/ETH balance preflight, --slow broadcast, direct sequencer RPC"
+  },
+  {
+   "risk": "MEV/front-running/copycat on ~1s entry-exit gap",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No Arbitrum public mempool; atomic enter/exit helper txs; direct sequencer; min-final guard; bounded ~$1-2 spread"
+  },
+  {
+   "risk": "Bridge: Across contract/delay, wrapped asset, canonical 7-day fallback or CEX fallback",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live Across quote (2s in, 7s out, not-too-low); small amounts; fallback canonical bridge/deBridge/CEX"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions, KYC/allowlist, securities classification",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless 963D vault and DEX; own non-sanctioned wallet; no KYC needed; no securities"
+  },
+  {
+   "risk": "Counterparty: vault manager/strategist rebalance or oracle update during 1s gap",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Short exposure, bytecode/state preflight, atomic exit with min-final guard, no admin role used"
+  },
+  {
+   "risk": "Token behavior: LUSD depeg or canonical bridge issue",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Use local Arbitrum LUSD only; do not bridge LUSD in; min-out/breakeven guard"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/ShprdArb.s.sol",
+  "broadcast/src/ShprdExecutor.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/defillama_lusd_price.json",
+  "evidence/dryrun_broadcast_script.log",
+  "evidence/fork_live_pin.log",
+  "evidence/fork_live_poc150.log",
+  "evidence/fork_pin_poc150.log",
+  "evidence/guard_abort_check.log",
+  "evidence/live_context.json",
+  "evidence/raw_rpc_pin_live.json",
+  "evidence/share_proxy.bytecode.txt",
+  "evidence/vault_impl.bytecode.txt",
+  "evidence/vault_proxy.bytecode.txt",
+  "verdict.json"
+ ]
+}

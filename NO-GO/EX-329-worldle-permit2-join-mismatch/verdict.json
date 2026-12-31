@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-329",
+  "protocol": "Worldle",
+  "chain": "World Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 39631999,
+  "state_checked_at": "2026-12-30T03:00:37Z",
+  "min_capital_usd": 0.55,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (Aave V3 Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 has no code on World Chain; Balancer V2 Vault 0xBA1222...F2C8 holds 0 WLD/DLY/USDC; requestedAmount=0 exploit needs zero principal; WLD/USDC V3 pools only add 0.3%-1% fee)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.1,
+  "max_profit_usd": 2.1,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across Ethereum->World Chain ETH (live 0.01 ETH quote output 0.009998721771190047 ETH, fee 0.000001278229909953 ETH ~$0.002, ~2s, minDeposit 0.000325025677028485 ETH); fallback canonical OP Stack bridge/Relay/LiFi/CEX; native gas token ETH (WETH predeploy 0x4200000000000000000000000000000000000006)",
+  "bridge_route_chain_to_eth": "Swap WLD to USDC.e on World Chain Uniswap V3 0.3% pool 0xC19BC89ac024426F5A23c5bb8bc91D8017c90684 (466023 WLD/30081 USDC.e), then Across World->Ethereum USDC.e (live 1.67 USDC.e -> 1.645585 USDC, fee 0.024415 ~1.46%, ~7s, minDeposit 0.50014 USDC); direct WLD Across unsupported HTTP 400; fallback canonical WLD bridge 0x4200000000000000000000000000000000000010 (7-day challenge) or CEX",
+  "private_mempool": "World Chain OP Stack L2 with centralized sequencer: no public pending-tx mempool and no documented Flashbots/MEV-Blocker/builder private relay; submit via trusted RPC/own node (RPC_URL env only), send joinWithPermit+resolve back-to-back after dry-run; private-relay availability UNVERIFIED (none documented)",
+  "siblings": [
+    "Royale 0x03D6ec933E452283a0CaC468F487F327d1baE9ba World Chain: 7 WLD + 156 DLY + 66 airdropped ERC20s; net all tokens ~$2.10; live fork drain PASS; NO-GO economics",
+    "Duel 0xDD7F09089ECA6759232c0C088326Dc2cBC04971F World Chain: same joinWithPermit bug; 0 WLD/0 DLY, 22 airdrop tokens incl 248 BEAST/10 UNO; fork drain BEAST PASS; extractable ~$0.066 upper bound",
+    "Daily 0xae4456BDED0a265dc6EF5832132F2117f18C47BD World Chain: 985342565 DLY + 24 airdrops; separate WorldID claim contract, not joinWithPermit; claimDaily requires valid WorldID proof and DLY exit dust; $0 realizable",
+    "WLD/USDC.e Uniswap V3 pools 0xC19BC89ac024426F5A23c5bb8bc91D8017c90684 and 0x610E319b3A3Ab56A0eD5562927D37c233774ba39: exit liquidity 466k/30k and 409k/80k; used only for exit",
+    "DLY Uniswap V2 0xC526100DCBDd719bD9ef93FD5af753335F5D4F3A and V3 0x02125d48.../0xa6f1ab4f...: dust reserves 0.0002276 DLY + 1.09e-9 WLD; realizable $0; no other chains/deployer contracts"
+  ],
+  "blockers": [
+    "Live gross realizable value across all 68 ERC20s in Royale+Duel is only $2.1527; all-in net after swaps/Across/gas ~$2.10, below the $5 GO threshold",
+    "7 WLD is only $1.6695 gross at live $0.2385; DLY 156 realizable output capped by DLY/WLD pair holding 1,089,884,798 wei WLD (~$2.6e-10); DLY dossier mark not realizable",
+    "UNO displayed $38.56 DEX price is manipulated: its Uniswap V3 USDC pool 0x3e4f... holds only 0.017828 USDC total, so 30 UNO realizes <=$0.0178 not $1,157",
+    "No permissionless time-accruing stream: drain is one-shot capped by current balances; future deposits depend on third-party players; Daily 985M DLY needs WorldID proof and has no exit",
+    "Additional airdropped tokens missed by dossier add only ~$0.48 gross (ORB $0.35, ORO $0.03, UNO $0.018, rest <$0.1) and do not reach $5"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Permit2/joinWithPermit/resolve",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fork-proven at exact World Chain block 39631999; 8 tests PASS incl negative controls; codehashes unchanged"
+    },
+    {
+      "risk": "Market: exit liquidity / honeypot airdrops",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Only count on-chain pool reserves; UNO fake price capped to 0.0178 USDC; DLY excluded; dust honeypots can only lower value"
+    },
+    {
+      "risk": "Execution: gas/RPC/revert/Permit2 nonce",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Script preflight checks balance, code size, unused nonce; dry-run default; trusted RPC; use fresh EOA without EIP-7702 delegation"
+    },
+    {
+      "risk": "MEV/front-running/copycat",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "World Chain no public mempool; trusted RPC; tiny $2.10 value not MEV-worthy; gameId binds resolver and attacker player"
+    },
+    {
+      "risk": "Bridge: Across/canonical delay or failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across ~2-7s with canonical 7-day/CEX fallback; USDC.e/ETH canonical; min deposit remains as ETH gas"
+    },
+    {
+      "risk": "Regulatory/legal: on-chain game drain",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No contract KYC/allowlist; user must assess jurisdiction; value ~$2"
+    },
+    {
+      "risk": "Counterparty/admin: immutable contracts, third-party tokens",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Royale/Duel have no owner/admin/pause; WLD/Permit2 canonical; no oracle dependency"
+    },
+    {
+      "risk": "Token behavior: non-standard spam tokens",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Airdrops valued at $0 unless verified pool reserves; transfer restrictions only reduce already-dust value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/WorldleDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/WorldleExploit.t.sol",
+    "evidence/all_token_balances_alchemy.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dexscreener_pair_reserves_pin.json",
+    "evidence/dexscreener_token_pairs.json",
+    "evidence/dexscreener_worldchain_pairs_full.json",
+    "evidence/dly_pair_state.json",
+    "evidence/factory_pair_scan.json",
+    "evidence/factory_pool_liquidity_caps.json",
+    "evidence/fork_fresh.log",
+    "evidence/lender_liquidity.json",
+    "evidence/prices_live.json",
+    "evidence/state_summary.json",
+    "evidence/token_balances_at_pin.json",
+    "evidence/uno_token_pair_state.json",
+    "evidence/worldchain_exit_liquidity.json",
+    "evidence/worldchain_gas_and_native.json",
+    "evidence/worldchain_live_state_block.json",
+    "verdict.json"
+  ]
+}

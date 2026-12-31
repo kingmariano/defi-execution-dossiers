@@ -1,0 +1,7 @@
+Negative controls / exclusions (Polygon pin 99625185, fork-test):
+1. claimStuckFunds before deadline reverts (tested: early call returns false; contract RefundNotReady requires block.timestamp > deadline). Tested in broadcast/test/Ex213Fork.t.sol.
+2. Leg amount > stray balance cannot be claimed: _settleRefund checks bal >= amountIn; router balance is only 30,000 raw USDC; maximum claimable = 30,000 raw.
+3. CherumRouter 0xa0eca... holds 20,000 raw USDC but rescue() is onlyOwner whenPaused; batchSwap pulls amountIn and sweeps only excess over pre-pull baseline, so baseline stray cannot be extracted.
+4. CherumClaim 0xfdb201... holds 10,000 raw USDC; held(USDC)=0 and contract has no ERC20 sweep; claims require valid Merkle leaf/proof; not extractable.
+5. Other chains' current Cherum deployments (Ethereum/Base/Arbitrum/Optimism/BNB/HyperEVM) show 0 tested canonical token balances at fresh pins; Safe treasury under 2-of-3 owner not reachable.
+6. Across Polygon->Ethereum USDC quote at 29,994 raw returns AMOUNT_TOO_LOW (0.5 USDC also AMOUNT_TOO_LOW); 1 USDC quote fee 29,835 raw (2.98%).

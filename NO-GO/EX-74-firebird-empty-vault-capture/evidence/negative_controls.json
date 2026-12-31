@@ -1,0 +1,28 @@
+{
+ "chain": "Polygon",
+ "pinned_block": 99465144,
+ "runner": "forge test --match-contract FirebirdForkProofTest -vvv",
+ "tests": [
+  {
+   "name": "test_latest_exploit_capture",
+   "expected": "PASS",
+   "what": "positive empty-supply capture + pair.burn at fresh pin"
+  },
+  {
+   "name": "test_negative_contract_caller_blocked",
+   "expected": "PASS",
+   "what": "contract caller reverts with contract not support (checkContract)"
+  },
+  {
+   "name": "test_negative_nonfirst_depositor_gets_zero_shares",
+   "expected": "PASS",
+   "what": "benign first depositor takes vault; second depositor gets 0 shares"
+  },
+  {
+   "name": "test_negative_same_block_withdraw_reverts",
+   "expected": "PASS",
+   "what": "same-block withdraw reverts REENTR MINT-BURN"
+  }
+ ],
+ "result": "4 passed, 0 failed at block 99465144 and block 99453000; see fork_latest.log and fork_pinned_99453000.log"
+}

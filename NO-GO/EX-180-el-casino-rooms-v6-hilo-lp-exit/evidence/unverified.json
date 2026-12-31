@@ -1,0 +1,25 @@
+{
+ "ex_id": "EX-180",
+ "unverified": [
+  {
+   "item": "Other 42 V6 CasinoGameBaseV6 rooms exploitability",
+   "blocker": "Only HiLo V6 rooms have a deterministic idle SAFE payout path fork-tested; other game engines (dice/slots/crash/etc) use different state machines and were not individually fork-exploited. Irrelevant to NO-GO because combined WTF/TEST exit liquidity caps at $0.6465 WETH ($0.65) total and gas per room ~$0.205.",
+   "impact": "none on verdict"
+  },
+  {
+   "item": "Potential unindexed third-party DEX pool for WTF or TEST on Robinhood Chain",
+   "blocker": "Checked Uniswap V3 factory 0x1f7d7550... all fee tiers (100/500/3000/10000): only official 1% pools exist; no other AMM factory found in protocol docs/inventory; blockscout API returned Cloudflare challenge. Any unindexed pool with WETH would change exit math but is not in protocol/known DEX registry.",
+   "impact": "low; even 10x WETH depth would still likely <$5 after costs"
+  },
+  {
+   "item": "V7 HiLo fixed source verification by fork",
+   "blocker": "V7 fix confirmed by dossier Sourcify source diff (CasinoGameBaseV7._exitValue availableLiquidity); not fork-tested because V7 uses RABBIT token and is not target.",
+   "impact": "none on target"
+  },
+  {
+   "item": "Dossier old-pin 145270000 live state verified on-chain at fresh pin only",
+   "blocker": "Raw reads at old pin 145270000 were also saved in raw JSON and equal fresh state for all key fields (poolBalance, totalShares, lockedLiability, totalStreaks).",
+   "impact": "none"
+  }
+ ]
+}

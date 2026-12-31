@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-225",
+  "protocol": "Pennysia",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "swapEnabled()=false at fresh Ethereum block 26740056 (and dossier pin 26724718); executeSwap reverts SwapDisabled() 0x0a4f9ef2 before route parsing; setSwapEnabled is onlyOwner",
+    "sodaxOpenEnabled()=false; executeSodaxAttempt gated by owner flag; cancelAndRecoverSodax reverts NotAuthorizer() 0x9e5c42e8 for non-operator",
+    "Owner 0xF2DBC9404e7e4dA11c3BaAAb876a77526e648E91 is a Safe v1.4.1 proxy with threshold 3/3, three code-less EOA owners, empty module list, guard=0; no permissionless re-enable path",
+    "No live funded+approved victim: funded USDC/wstETH holders (0xf2ff 106.401437 USDC, 0x56ebc 689.475978 USDC + 0.0173677 wstETH, 0x5a6ab 19 raw USDC) all have allowance 0; max-allowance holder 0x022a...0707 has 0 USDC balance; YUNO max-allowance victim 0x40a8...9497 has 0 balance; Settlement token balances 0",
+    "Dossier YUNO address 0x04b4f5286e0f93e965292b922b9cd1677512f122 has no code; correct YUNO token is 0x4b4f5286e0f93e965292b922b9cd1677512f1222 (YUNo.finance, 18 decimals) and its victim balance is 0",
+    "What would flip verdict: owner 3/3 Safe calls setSwapEnabled(true) AND a holder with balance grants/re-grants allowance to Settlement (or new buggy deployment with approved users); neither is permissionless or expected"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-428",
+  "protocol": "Omicron",
+  "chain": "Arbitrum",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 538201423,
+  "state_checked_at": "2026-12-31T00:22:38Z",
+  "min_capital_usd": 37.52,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Impossible for atomic path: Aave V3 Arbitrum has 14,455.19 WETH / 429,518.96 USDC at 5 bps; Balancer Vault 105.02 WETH / 126,467.85 USDC / 216.30 MIM at 0 bps; MIM/OMIC unlisted and no UniV3 OMIC pools; deposit locks payout 432,000s (fork same-block redeem returns 0). Non-atomic own capital $35.70 working capital required.",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 31,
+  "expected_profit_now_usd": 8.55,
+  "max_profit_usd": 53.97,
+  "maturity_days": 9.88,
+  "maturity_date": "2027-01-09T21:28:24Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Arbitrum One native ETH via LI.FI Across: 0.023 ETH -> 0.02293576315555618 ETH ($37.0757), fees $0.1038 + L1 gas $0.294 = $0.3978 loss; ~minutes; fallback canonical Arbitrum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth(address) selector 0x439370b1 (~10 min, L1 gas) or Relay/Stargate. ETH is native Arbitrum gas token.",
+  "bridge_route_chain_to_eth": "Arbitrum One->Ethereum native ETH via LI.FI Relay: 0.006 ETH -> 0.0059423785 ETH ($9.6059), fees $0.0931 + gas $0.0135 = $0.1066 loss; 0.016 ETH loss $0.1551; 0.05 ETH loss $0.314; accumulate profit and bridge once. Fallback canonical Arbitrum outbox withdrawal ~7-day challenge + L1 claim, or CEX.",
+  "private_mempool": "Arbitrum One single sequencer FCFS with no public P2P mempool and no Flashbots-style bundle relay; submit atomic 5-deposit script tx directly to sequencer RPC (https://arb1.arbitrum.io/rpc) or private RPC via PRIVATE_RPC_URL; use Arbitrum Timeboost express lane for priority at reset. Copycat can only front-run price reset; atomic tx all-or-nothing, monitor lastDecay/bondPrice.",
+  "siblings": [
+    "BondMIM 0xF4455Aa7447Bc4aC127E3593eAAEfE109Ede6f1a: active Z2O reserve depositor, maxPayout 120.15 OMIC/deposit, price 245 fresh, reset 2027-01-04T21:28:23Z, maxDebt 1e15",
+    "BondLP 0x490b7e951692A1e81017d9Cef82876d2894d7c49: active Z2O liquidity depositor, principle Sushi OMIC/MIM LP 0xCF4f4f34..., calculator 0x289B030a..., maxPayout 469.34 OMIC/deposit, price 126 fresh, reset 2027-01-04T09:30:10Z, maxDebt 1e16",
+    "Old 0x6185f3d36b3D0ED280094B3732542A1662dBFe97 (reserve USDC) and 0x32a715C09e1E3F6b810A16aDacCa0656DdffE97a (LP): active flags but price100/fee10000 underflow revert -> dead, $0",
+    "Old 0x073c1BF7b6cf1706b967899Df2C5055F03307CF7, 0xD70301D4b0336361BB9385f1D54541d87D57B348, 0x77A9EB2544435d80F2e0f43566e14E3Be192449B (OMIC/USDC LP): price300/fee100% pays 1/3 nominal vs LP cost, Treasury 0x503E values full LP at 14.45157 OMIC -> unprofitable, $0",
+    "Delisted old 0x6F95C4b67430153d42836e63d3d73FE3F4fa8F33, 0xBE22F4c106C947655E23F7007b20E487cD6F5eC8, 0x8dD7C4Be122B747e4b3448E3DbDD6011fD645744: flags false, $0",
+    "Other chains: OMIC absent on Optimism/Base/BSC; Ethereum/Polygon RPC 403/401 UNVERIFIED; no overlap with other pocs/INDEX.csv rows or EX-01..EX-416 reports"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract/admin: EOA manager 0x8fC6c84A... can change terms/depositors/calculators; code reconfiguration",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Code hashes unchanged at both pins; preflight terms/flags/prices; payout recorded in bond after deposit and redeemable; avoid if terms change"
+    },
+    {
+      "risk": "Market: OMIC $0.02758 / MIM $0.013165 price or depeg changes; OMIC/USDC pool USDC 1,200.07 shrinks ~1-1.3%/cycle; profit decays 4-6%/cycle",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-optimize size each cycle against live reserves; stop when profit<gas; split exit OMIC/USDC + OMIC/MIM; 5-day cycles limit exposure"
+    },
+    {
+      "risk": "Competition/MEV: active competitor deposits into BondMIM/LP (block 538164307 tx 0xc933... 174.94 MIM), resets price/raises debt; front-run at reset",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Atomic 5-deposit script tx, direct sequencer/private RPC, Timeboost priority, abort if bondPrice!=100, retry next decay/reset; monitor lastDecay"
+    },
+    {
+      "risk": "Execution: Arbitrum gas/L1 data fee, revert on maxPayout/maxDebt/price movement, RPC/nonce issue",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork-tested exact script (swap exact-out, max deposits), preflight caps, dry-run, gas $0.17-0.20/cycle, all-or-nothing tx"
+    },
+    {
+      "risk": "Capital/liquidity: atomic flashloan impossible due 432000s vesting; requires own non-atomic capital $35.70 + bridge",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Min all-in $37.52 fits $500; LI.FI Across funding quote $0.3978, canonical Arbitrum inbox fallback; check balance before deposit"
+    },
+    {
+      "risk": "Bridge: LI.FI Relay/Across delay/failure, L1 gas variance, canonical 7-day challenge",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live quotes saved; accumulate and bridge profit once; canonical bridge/CEX fallback; keep principal on Arbitrum across cycles"
+    },
+    {
+      "risk": "Token/counterparty: Sushi LP/Treasury valuation relies on nominal calculator 0x289B; Treasury owns 99%+ LP; OMIC/MIM standard ERC20 no fee/blacklist observed",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified source/code and exact fork fills; 5-day lock only; exit via deep OMIC/USDC pair"
+    },
+    {
+      "risk": "Regulatory/legal: DeFi reserve-currency, no KYC route, self-custody",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain contracts; user jurisdiction compliance; modest size"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/OmicronOps.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_omicron.log",
+    "evidence/dossier_pin_vs_fresh.json",
+    "evidence/economics_omicron.json",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork/OmicronFreshLoop.t.sol",
+    "evidence/fork/Vm.sol",
+    "evidence/fork/fork_loop.log",
+    "evidence/fork/fork_neg.log",
+    "evidence/fork/fork_opt.log",
+    "evidence/fork/fork_opt_2cyc.log",
+    "evidence/fork/foundry.toml",
+    "evidence/loops_curve.json",
+    "evidence/omicron_siblings_raw.json",
+    "evidence/pin_block.json",
+    "evidence/raw_reads_omicron.json",
+    "evidence/recent_logs_competitor.json",
+    "evidence/siblings_extra.json",
+    "evidence/siblings_overlap.json",
+    "evidence/source/OMICMIMBondCalc.sol",
+    "evidence/source/OMICToken.sol",
+    "evidence/source/OmicronBondLP.sol",
+    "evidence/source/OmicronBondMIM.sol",
+    "evidence/source/OmicronTreasury.sol",
+    "verdict.json"
+  ]
+}

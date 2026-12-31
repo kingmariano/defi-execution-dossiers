@@ -1,0 +1,15 @@
+{
+  "note": "Unsigned calldata templates for EX-180 (Robinhood Chain chainId 4663). NO-GO package; never put keys here. All amounts are decimal strings / wei. Sign only from env key after reading README.",
+  "chain_id": 4663,
+  "target_game": "0x7Fa82e87c6b72c323aA60E215376450A30536d61",
+  "token_WTF": "0x334eCF7C48AF13c035d17856f980699Aa76f47fd",
+  "transactions_in_order": [
+    {"stage": "approve", "to": "0x334eCF7C48AF13c035d17856f980699Aa76f47fd", "method": "approve(address,uint256)", "selector": "0x095ea7b3", "args": ["0x7Fa82e87c6b72c323aA60E215376450A30536d61", "max"], "when": "once before open"},
+    {"stage": "open", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "stake(uint256)", "selector": "0xa694fc3a", "args": ["2000000000000000000000000"], "when": "T0"},
+    {"stage": "open", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "start(uint256)", "selector": "0x95805dad", "args": ["floor(availableLiquidity()*199/10000) each, repeat 20x"], "when": "T0 after stake"},
+    {"stage": "reveal", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "reveal(uint256)", "selector": "0xc2ca0ac5", "args": ["bet ids created in open; repeat 20x"], "when": "after >=2 L2 blocks and <=240 L2 blocks"},
+    {"stage": "request", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "requestUnstake(uint256)", "selector": "0x23095721", "args": ["stakerShares(sender)"], "when": "after reveals moved streaks to SAFE"},
+    {"stage": "claim", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "claimUnstake()", "selector": "0x0a3ec230", "args": [], "when": "after EXIT_DELAY=244 L2 blocks from request"},
+    {"stage": "settle", "to": "0x7Fa82e87c6b72c323aA60E215376450A30536d61", "method": "settleExpired(uint256)", "selector": "0x87641eb2", "args": ["100"], "when": "after IDLE_BLOCKS=36000 L2 blocks from reveal"}
+  ]
+}

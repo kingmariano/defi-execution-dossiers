@@ -1,0 +1,164 @@
+{
+  "ex_id": "EX-92",
+  "protocol": "ZoomSwap",
+  "chain": "IoTeX",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 55811633,
+  "state_checked_at": "2026-12-24T20:35:57Z",
+  "min_capital_usd": 0.0023,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not applicable/unnecessary: required asset is ERC-721 ticket ownership held by 39 EOA owners (0 approvals, buy/multiBuy revert, no ticket market/NFT lending); no fungible flashloan can satisfy ownerOf(msg.sender); claim needs only 0.851084 IOTX gas ($0.0023)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 12.2,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Ethereum treasury -> IoTeX: swap ETH to CIOTX 0x9F90B457Dea25eF802E38D470ddA7343691D8FE1 on Ethereum, bridge via ioTube (bridge.iotex.io) to IoTeX WIOTX 0xa00744882684c3e4747faefd68d283ea44099d03 then unwrap to native IOTX; ~2-5 min, inbound fee historically 0 / 0.1% service charge plus ETH source gas; fallback CEX withdrawal of IOTX to IoTeX mainnet. Current ioTube v7 contracts/live minimum/fee UNVERIFIED (no API quote); ioTube had a reported Feb-2026 Ethereum-side exploit.",
+  "bridge_route_chain_to_eth": "Claim yields ZM on IoTeX. Sell 17,670.03 ZM via ZoomSwap router 0x147cdae2bf7e809b9789ad0765899c06b361c5ce on ZM/WIOTX pair 0x3396d2ec0dd33e6a86bd201208aec8415b0b2991 (0.30% fee) -> 5,080.8881 WIOTX = $13.7285 gross at IOTX $0.002702; unwrap WIOTX->IOTX; bridge via ioTube IoTeX->Ethereum or CEX. Conservative fee 500 IOTX=$1.351 + Ethereum unlock gas ~422,525 gas at 0.247 gwei=$0.160 gives max net ~$12.20 (0.1% fee scenario ~$13.53). Fallback CEX/ IoTeX->BSC bridge (historical 15-20 IOTX).",
+  "private_mempool": "IoTeX has no known Flashbots/MEV-Protect/bloXroute/Titan/Merkle relay (Roll-DPoS ~2.5s blocks, public mempool). Mitigation: multiClaim is one atomic tx and requires msg.sender==ownerOf(ticket), so no copycat can execute or front-run the claim; submit via own/private IoTeX RPC if available (PRIVATE_RPC_URL) or public RPC with explicit IOTEX_NO_PRIVATE_RELAY_ACK=YES in submit.sh; never broadcast without reading README.",
+  "siblings": [
+    {
+      "target": "Active ZoomSwap lottery multiClaim (119 unclaimed winning tickets / 39 EOA owners)",
+      "chain": "IoTeX",
+      "address": "0x743eAE3D00CA22d62276D245689f8a11257265a7",
+      "liquidity_or_cap": "17,670.029868639837521 ZM lottery balance; DEX exit $13.73 gross at pin 55811596",
+      "estimated_extractable": "$0 external (owner-only); max $12.20 net for one of 39 ticket-owner EOAs",
+      "status": "LIVE, owner-gated, all owners EOAs, 0 ticket approvals, buy/multiBuy revert (drawed=1 issue 113)",
+      "evidence": "evidence/winners_live_scan.json; evidence/ownership_gate_and_controls.json; evidence/zm_exit_math.json"
+    },
+    {
+      "target": "ZoomSwap lottery proxy #2",
+      "chain": "IoTeX",
+      "address": "0xdb8bcc617816c009267a5ae4f7976bfd6d09a6b5",
+      "liquidity_or_cap": "10 ZM (~$0.008)",
+      "estimated_extractable": "$0 now (issueIndex=3, drawed=0, no winning tickets)",
+      "status": "LIVE idle/dust",
+      "evidence": "evidence/siblings_live.json"
+    },
+    {
+      "target": "Standalone lottery v1 templates 0xa7a6..., 0xdb99..., 0x3c33..., 0xac9e...",
+      "chain": "IoTeX",
+      "address": "0xa7a6e4966a5d28a7054a6a3d2516147abba73131; 0xdb99b73adf5d87c861acc798b08de33af29cc372; 0x3c3351d1d66bfd60034d8d8e262a8e984ed8bfea; 0xac9e6ac50bddd0f65901f7dc6f9ef31eeee5a122",
+      "liquidity_or_cap": "~5 ZM total (4 + 1 + 0 + 0)",
+      "estimated_extractable": "$0 (uninitialized/no winning tickets/dust)",
+      "status": "dust",
+      "evidence": "evidence/siblings_live.json"
+    },
+    {
+      "target": "ZoomSwap AirdropPool (ZM custodian, not lottery)",
+      "chain": "IoTeX",
+      "address": "0xdcbed258c93417b635ef9c24ea59fc40d78d3fd8",
+      "liquidity_or_cap": "161,994.2189 ZM",
+      "estimated_extractable": "$0 (no duplicate-claim entry point)",
+      "status": "not a sibling bug",
+      "evidence": "evidence/siblings_live.json; dossier discovery"
+    },
+    {
+      "target": "Other chains",
+      "chain": "none",
+      "address": "n/a",
+      "liquidity_or_cap": "n/a",
+      "estimated_extractable": "$0",
+      "status": "addresses/zoomswap.json chains_claimed=[iotex]; no cross-chain sibling",
+      "evidence": "addresses/zoomswap.json"
+    }
+  ],
+  "blockers": [
+    "Owner-only gate: multiClaim loops require msg.sender == lotteryNFT.ownerOf(ticketId) for every entry; all 119 unclaimed winning tickets are held by 39 EOAs (code size 0), all 119 getApproved == 0, buy/multiBuy revert at drawed()==1/issueIndex 113, and no ticket marketplace/lending/flashloan exists; a fresh wallet reverts 'not from owner' for multiClaim and claimReward.",
+    "No permissionless acquisition: winning ticket cannot be bought from the lottery while drawed; ERC-721 transfer requires the current owner's signature; no wrapper contract among 39 owners exposes a call; therefore expected net now for an external attacker is $0.",
+    "Dossier economics overstated: live ZM price $0.000783153 (DefiLlama ts 1798142872) vs dossier $0.001563547 (~2.0x stale); live DEX exit for 17,669.377 ZM max owner = 5,080.7021 WIOTX = $13.7285 gross; ticket527 k40 exit $13.6968; after gas + conservative 500 IOTX ioTube fee ($1.351) + ETH dest gas ($0.160), max net ~$12.20 (not $27.56).",
+    "Dossier gas label wrong: 851,084 gas x 1e12 wei = 0.851084 IOTX (~$0.00230), not 0.000851 IOTX (USD estimate was ~right); dossier k=2 trace narrative 58,069,803,920,813,720,000 wei is wrong; live trace = 881,416,666,663,141,000,000 wei = 2 x 440.7083333315705 ZM (its own PoC log matched this).",
+    "Flashloan cannot fix the gate: required asset is ERC-721 ownership, not fungible capital; claim needs only gas; no NFT flashloan/market/lending.",
+    "Bridge/bridge-risk for a holder: ioTube outbound fee historically 500 IOTX ($1.35) and reported Feb-2026 Ethereum-side exploit make $12.2 razor-thin; dossier-block bytecode comparison UNVERIFIED due Babel 3,000-block history pruning (fresh code hashes + impl slot + unchanged state verified)."
+  ],
+  "risks": [
+    {
+      "risk": "Access gate: caller is not owner of one of 119 winning tickets (39 EOAs, 0 approvals, buy blocked)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None permissionless; only current owner or voluntary transfer/OTC acquisition unlocks; cannot be flashloaned; detect and skip"
+    },
+    {
+      "risk": "Smart contract: lottery proxy upgrade/pause or logic change before claim",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight EIP-1967 slot equals 0xa68d79fa5a3eb754e037cb70d39a082fdda080bc and re-read ownerOf/claimInfo/reward; abort on change"
+    },
+    {
+      "risk": "Smart contract: COPIES too high exceeds ZM balance -> ERC20 transfer revert",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Script checks reward*COPIES <= ZM.balanceOf(lottery); k=40 works, k=41 reverts; use COPIES<=40 for ticket 527"
+    },
+    {
+      "risk": "Market: ZM price collapse and thin exit liquidity (0.30% pair; 608k WIOTX / 2.09M ZM)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live router quote at pin; max all-lottery sale 5,080.89 WIOTX ($13.73); split to other pools only if sane; do not count stale DefiLlama price"
+    },
+    {
+      "risk": "Execution/RPC: wrong chain, stale RPC, nonce/gas/key handling; dry-run failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "submit.sh enforces chain 4689, owner preflight, env-only key, abort conditions; keep >=1 IOTX gas; private submit"
+    },
+    {
+      "risk": "MEV/ordering: public IoTeX mempool has no private relay; copycat or ticket-transfer race",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Owner-only check prevents third-party claim; atomic single tx; own/private RPC if available; explicit IOTEX_NO_PRIVATE_RELAY_ACK"
+    },
+    {
+      "risk": "Bridge: ioTube fee (500 IOTX conservative), minimum, delay, reported Feb-2026 Ethereum-side exploit",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Model 500 IOTX + dest gas; fallback CEX or BSC bridge; for ~$12 consider CEX or leaving on IoTeX; bridge only after sale"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions/tax on claimed ZM conversion",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use compliant venue/self-custody; report income; on-chain exit exists"
+    },
+    {
+      "risk": "Counterparty/admin: lottery owner 0xF1Fe.../admin 0xD67b... upgrade/reset; ioTube witness/bridge counterparty",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Monitor impl slot and admin; no privilege required for claim; minimize bridge exposure"
+    },
+    {
+      "risk": "Token behavior: ZM must behave standard 18-dec ERC20; safeTransfer reverts on insufficient balance",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified balanceOf/trace transfer semantics at pin; total check in script"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/BroadcastMultiClaim.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/broadcast_build.log",
+    "evidence/calculations.json",
+    "evidence/live_state_probe.json",
+    "evidence/ownership_gate_and_controls.json",
+    "evidence/preflight_abort.log",
+    "evidence/siblings_live.json",
+    "evidence/winners_live_scan.json",
+    "evidence/zm_dex_pairs_decoded.json",
+    "evidence/zm_dex_pairs_live.json",
+    "evidence/zm_exit_math.json",
+    "evidence/zm_quotes_and_owner_opt.json",
+    "verdict.json"
+  ]
+}

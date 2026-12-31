@@ -1,0 +1,125 @@
+{
+ "ex_id": "EX-285",
+ "protocol": "Mayfair Fund",
+ "chain": "Arbitrum One (42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 537908700,
+ "state_checked_at": "2026-12-30T01:31:26Z",
+ "min_capital_usd": 0.88,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none usable atomically \u2014 MAY has zero lender liquidity and no permissionless acquisition: Aave V3 Arbitrum reserve absent (DataProvider returns 0/0/0, oracle getAssetPrice reverts), Balancer V2 Vault MAY=0, UniV3 MAY/WETH pool 0xC4cB50b2Ad4bEbB59d7ebe3cbEA9a747725c613C liquidity()=0 with 584,491 wei MAY / 3,051 wei WETH, no UniV2/Sushi/Camelot pairs, no bridge (l1Address() reverts), no flashloan function in staking contracts",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "ETH gas only: L1 Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth() payable (~10-15 min, ~$0.01-0.05 at 0.0488 gwei) or Relay/Across fast bridge. NO ETH->MAY acquisition route: MAY is a native Arbitrum ERC20 with no l1Address()/gateway mapping, no bridge, no DEX liquidity (sole UniV3 MAY/WETH pool 0xC4cB...613C has liquidity()=0, 584,491 wei MAY / 3,051 wei WETH; no UniV2/Sushi/Camelot pairs; Balancer Vault MAY=0; no Aave reserve); no flashloan lender. Only private OTC/holder transfer (holder 0xa9A22eF391E6E9B3eFb4D9210e13F327662a23c4 has 13,761 MAY) could supply MAY but is not permissionless.",
+ "bridge_route_chain_to_eth": "None viable: MAY has no sell venue or bridge \u2014 UniV3 MAY/WETH pool 0xC4cB50b2Ad4bEbB59d7ebe3cbEA9a747725c613C liquidity()=0 with dust 584,491 wei MAY / 3,051 wei WETH (Gecko reserve $1.12e-11, 24h volume 0); no UniV2/Sushi/Camelot pairs; Balancer Vault MAY=0; Aave no reserve; l1Address() reverts/no canonical or third-party bridge; no CEX route verified. Realizable USD=$0; nominal 53.281454 MAY = $0.329 at only observable mark $0.0061771836/MAY (<$5), $1.465 at dossier upper $0.0275 (<$5).",
+ "private_mempool": "Arbitrum One centralized FIFO sequencer has no public pending-tx mempool; no canonical Flashbots Protect/MEV Blocker Arbitrum relay confirmed. Audit-only submission via own/private Arbitrum RPC (RPC_URL/PRIVATE_RPC_URL env) or direct sequencer https://arb1-sequencer.arbitrum.io/rpc; script aborts unless operator already privately holds MAY. NO-GO: do not broadcast from a fresh EOA (no MAY acquisition/exit). Existing holder 0xa9A22... could race/drain the 53.28 MAY reserve first.",
+ "siblings": [
+  "Staking v1b 0x5f54638dade598b9c478ecab330c3e62861d00c1: LIVE bug, MAY balance 53.281454420747907053, nominal 53.281454 MAY extractable; realizable $0 (no acquisition/exit)",
+  "Staking v1a 0xe401c80962c521e751454fc1c9ff34014e0b8ffb: same buggy code, MAY balance 0; pool0 ledger 401,335.58 MAY but zero token balance -> getReward fails",
+  "Staking v1c 0xf2a8208eab311193221294b8f3a33707affb90ac: same buggy code, MAY balance 0; 5 BPT/ALP pools positive RPT but zero MAY reward token -> transfer fails",
+  "Staking v2 0x3ad426dc2f005b721359a94f8b8d71b8890b3068: holds 161,522.3019 MAY but pool0 rewardPerToken=0, periodFinish=0, lastUpdateTime=0, pool1 empty; only owner reactivation (privileged) could create rewards",
+  "MAY UniV3 pool 0xC4cB50b2Ad4bEbB59d7ebe3cbEA9a747725c613C: liquidity=0, 584,491 wei MAY / 3,051 wei WETH; zero realizable exit",
+  "Balancer DTF ManagedPools / Vault: Vault MAY=0; underlying balances ~0; no MAY market",
+  "Duplicate/overlap check: all 416 pocs/INDEX.csv + EX-01..EX-223; only EX-285 targets Mayfair; EX-284 Marlin different; EX-103 Kassandra stakeFor different protocol; no duplicate target"
+ ],
+ "blockers": [
+  "NO permissionless MAY acquisition: UniV3 MAY/WETH pool 0xC4cB...613C liquidity()=0 with 584,491 wei MAY / 3,051 wei WETH; no UniV2/Sushi/Camelot pairs; Balancer V2 Vault MAY=0; Aave V3 no reserve; MAY l1Address() reverts/no bridge; only pre-existing holders/v2 staking (owner-only) hold MAY",
+  "NO realizable exit: realizable USD=$0; at only observable zero-liquidity mark $0.0061771836/MAY the entire 53.281454 MAY reserve is $0.329 gross (<$5 floor); even at dossier upper $0.0275/MAY it is $1.465 gross (<$5); after ~$0.023 gas nominal net $0.306/$1.442 and no market exists to sell",
+  "Not loopable/stream-less: single finite 53.281454 MAY reserve in old Staking v1b drains once to 1 wei (periodFinish 1,718,391,161 expired, rewardPerToken frozen 383,213,117,309,211,775); v2 rewards disabled (RPT=0/periodFinish=0); any partial MAY seed only extracts 38.32% until reserve exhausted"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: old Staking paused/upgraded or reserve drained by another MAY holder before stake/exit",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight codehash/paused/reserve/rewardPerToken; atomic two-call sequence; helper onlyOwner; check reserve before stake"
+  },
+  {
+   "risk": "Smart contract: stakeFor bug fixed in newer deployment/hidden guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verified deployed bytecode/source and fork reproduction at fresh block 537908700; codehash unchanged; stale local code would abort"
+  },
+  {
+   "risk": "Market: zero exit liquidity, no bid for MAY; observed price is zero-liquidity mark",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Decisive NO-GO; verified liquidity()=0, no V2/Sushi/Camelot pairs, Balancer/Aave zero, no bridge; realizable $0; do not count mark as cash"
+  },
+  {
+   "risk": "Market: MAY price/mark manipulation or nominal value illusion",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Valued at both live $0.006177 and dossier upper $0.0275 marks; gross max $0.329/$1.465 both <$5; no oracle dependency"
+  },
+  {
+   "risk": "Execution: no acquisition path for MAY from a fresh EOA; flashloan/provider failure",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Script aborts if owner MAY balance 0 and prints NO-GO; no pointless swaps/approvals; no flashloan attempt (impossible); capital preserved"
+  },
+  {
+   "risk": "Execution: gas spike, RPC/key/nonce error, helper exit failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Gas ~$0.023 at pin; env-only key; /tmp build dirs; helper MayfairFresh onlyOwner exitAndReturn recovery for principal/reward"
+  },
+  {
+   "risk": "MEV/front-run: existing MAY holder (13,761 MAY) or another MAY holder drains 53.28 MAY reserve first",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Private Arbitrum RPC/direct sequencer; check reserve just before stake; helper onlyOwner; first-come wins cannot be prevented if holder acts first"
+  },
+  {
+   "risk": "Bridge/asset: MAY unbridgeable (no l1Address, no gateway mapping), stranded on Arbitrum",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified l1Address() reverts and no canonical/fast bridge route; NO-GO; do not attempt bridge or count ETH repatriation"
+  },
+  {
+   "risk": "Regulatory/legal: token characterization, sanctions, tax; no CEX off-ramp",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody protocol calls; small nominal size; consult local rules; no KYC/allowlist in protocol"
+  },
+  {
+   "risk": "Counterparty/admin: staking owner EOA 0x99834733... can pause; v2 owner 0x4D96f2... can reactivate rewards; token simple ERC20 no mint",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Preflight paused=false; execute immediately; do not rely on v2 owner action; monitor owner/state; helper protects principal"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/MayfairExecute.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/DryRun.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/block_headers_pinned.json",
+  "evidence/calculations_mayfair.json",
+  "evidence/code_hashes_arbitrum.json",
+  "evidence/dry_run_broadcast.log",
+  "evidence/exit_liquidity_may.json",
+  "evidence/flashloan_checks.json",
+  "evidence/fork_exploit_fresh_pin.log",
+  "evidence/fork_reproduction_test.sol",
+  "evidence/live_state_fresh.json",
+  "evidence/live_state_summary.json",
+  "evidence/mayfair_poolinfo_all_pools.json",
+  "evidence/raw_rpc_pin_537908700.json",
+  "evidence/siblings_duplicates.json",
+  "verdict.json"
+ ]
+}

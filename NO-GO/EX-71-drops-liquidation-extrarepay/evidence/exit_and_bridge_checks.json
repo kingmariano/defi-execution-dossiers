@@ -1,0 +1,22 @@
+{
+ "cross_chain": "none - Ethereum mainnet (chain id 1) is the ETH treasury chain; native ETH gas; no bridge required, 0 fee, instant, no minimum",
+ "profit_assets": [
+  "USDT (1,000,000 units max via D1-USDT borrow)",
+  "cETH claim 401,124,466 units (0.149626622228254040 ETH paper; illiquid because D1-ETH cash=8 wei)"
+ ],
+ "usdt_exit": {
+  "route": "USDT -> WETH Uni V3 fee100 pool 0xc7bBeC68d12a0d1830360F8Ec58fA599bA1b0e9b or fee500 pool 0x11b815efB8f581194ae79006d24E0d814B7697F6; WETH.withdraw -> ETH",
+  "fees": "0.01% (fee100) or 0.05% (fee500) + gas ~$0.2; on $0.9988 USDT the swap costs more than fee; retain USDT or swap only above ~$2,000",
+  "repatriation": "already on Ethereum treasury chain; no bridge"
+ },
+ "cex_route": "UNVERIFIED (CEX deposit/withdrawal/fiat off-ramp not checked; on-chain settlement sufficient)",
+ "raw_checks": {
+  "eth_usd_oracle": "1479.43141913 (oracle 0x79B994AeA4Fd6Dea9b6EE807c2704Fa36219b5f6 getUnderlyingPrice(D1-ETH))",
+  "usdt_usd_oracle": "0.9988 (same oracle getUnderlyingPrice(D1-USDT))",
+  "uniswap_v3_factory": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+  "usdt_weth_fee500_pool": "0x11b815efB8f581194ae79006d24E0d814B7697F6 (token0 WETH, active liquidity 449646646456405382)",
+  "usdt_weth_fee100_pool": "0xc7bBeC68d12a0d1830360F8Ec58fA599bA1b0e9b (factory getPool verified)",
+  "weth": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+  "bridge": "none \u2014 same chain (Ethereum chain id 1)"
+ }
+}

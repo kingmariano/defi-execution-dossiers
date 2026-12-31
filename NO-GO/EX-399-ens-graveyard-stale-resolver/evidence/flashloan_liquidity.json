@@ -1,0 +1,39 @@
+{
+  "determination": "unnecessary/impossible for value extraction: no borrowable protocol asset or profit token; required setup capital is gas only (~$0.04 at pin / ~$0.40 at evidence gas price); attack is non-atomic multi-year/victim-dependent so no atomic flashloan can complete it.",
+  "hypotheses": {
+    "atomic_flashloan_required_asset": {
+      "required_asset": "none for extraction; attacker needs only ETH gas and an ENSv1 name they already own",
+      "mainnet_lenders_checked": {
+        "aave_v3_pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "aave_premium_bps": 5,
+        "aave_weth_aToken": "0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
+        "aave_weth_available_wei": 405063338808871761939224,
+        "aave_weth_available": 405063.33880887175,
+        "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+        "balancer_weth_balance_wei": 1214758524206056705942,
+        "balancer_weth_balance": 1214.7585242060568,
+        "balancer_fee_bps": 0,
+        "balancer_dai_balance": 70678.01843702278,
+        "balancer_usdc_balance": 243511.540046
+      },
+      "verdict": "feasible lenders exist for WETH/DAI/USDC but borrowing any of them cannot create a victim or force a legacy ENSv1 payment; any flashloan fee is a pure loss; ecosystem has no Graveyard-held funds to repay a loan from."
+    },
+    "acquisition_only_flashloan": {
+      "feasible": false,
+      "reason": "An ENSv1 .eth name is an ERC721 registry/node record, not a fungible token with flashloan market; even if acquired, no same-tx repayment source exists because the exploit yields no protocol asset and victim payment takes years/optional victim."
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "applicable": false,
+      "reason": "No LP/receipt/PT token exists for ENSv1 names or Graveyard governance; ENS name NFTs not flashloanable in checked lenders."
+    },
+    "flashloan_plus_collateralized_loop": {
+      "applicable": false,
+      "reason": "No collateral/debt loop; no price/oracle extraction; no yield."
+    },
+    "cross_chain_non_atomic": {
+      "atomic_impossible_reason": "Requires (1) ENSv1 name ownership at setup, (2) ENSv2 reservation lapse years later (vitalik.eth 2544318709 = 2050-08-17, 23.6 years), (3) a victim to re-register lapsed name on ENSv2 and a separate legacy ENSv1-resolving payer to send value. No transaction can span this.",
+      "best_funding": "Ethereum mainnet treasury is already on target chain; hold ETH gas only. No bridge."
+    }
+  },
+  "final": "unnecessary (gas capital dust ~$0.04 at pin / ~$0.40 current; no profit token) and impossible atomically; no protocol asset to borrow against or repay"
+}

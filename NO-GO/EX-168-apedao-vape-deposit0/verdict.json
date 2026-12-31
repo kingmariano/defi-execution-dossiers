@@ -1,0 +1,140 @@
+{
+ "ex_id": "EX-168",
+ "protocol": "ApeDAO (vAPE MasterChef MC3)",
+ "chain": "Fantom Opera (chain id 250)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 124503818,
+ "state_checked_at": "2026-12-24T20:08:04Z",
+ "min_capital_usd": 0.0023,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary (zero principal; gas-only 3,899,449 gas x 1.025013 gwei = 0.00399699 FTM = $0.00228; no flash loan fee); gate is control of an existing staker EOA key, not flashloanable",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 3.8979,
+ "max_profit_usd": 3.8979,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "UNVERIFIED/no active route found: Across rejects chain 250; deBridge supported chains excludes 250; Relay chains list excludes 250; LiFi HTTP 429; Binance FTMUSDT/FTMUSDC/FTMETH status BREAK. Default staker 0x149C... already holds 1.028075 FTM for gas (needs 0.003997 FTM); fresh-address funding route unverified.",
+ "bridge_route_chain_to_eth": "UNVERIFIED/no verified live route: same provider failures (Across/deBridge/Relay exclude 250; LiFi 429; Binance FTM markets BREAK). USDC exit on Fantom cannot be economically repatriated to ETH treasury; fixed bridge/CEX costs would exceed $3.90 gross.",
+ "private_mempool": "Fantom Opera (chain 250) has no private mempool/MEV relay found; txs gossip to validators and are visible before inclusion. Mitigation: direct trusted validator/own node RPC, immediate low-profile 38-tx sequence from staker EOA; cannot batch atomically because all stakers are EOAs; front-run risk high.",
+ "siblings": [
+  {
+   "target": "MC3 live farm (27 pools)",
+   "chain": "Fantom",
+   "address": "0xe3AddfE4194062bD2C8011a3E51322887236871d",
+   "tvl_or_liquidity": "7.216B vAPE rewards after massUpdate; vAPE/WFTM pair 32.7796 WFTM / 27.209B vAPE; WFTM/USDC pair 1,022,244.887 USDC / 1,791,280.772 WFTM",
+   "estimated_extractable_usd": 3.8979,
+   "status": "live bug; requires one of 20 existing staker EOA keys; net <$5",
+   "evidence": "evidence/calculations.json; evidence/fork_fresh_pin_all.log"
+  },
+  {
+   "target": "MC2 legacy farm",
+   "chain": "Fantom",
+   "address": "0x0E8f5Ff48C01F57b5e2b34266F094f93B4B9Ca88",
+   "tvl_or_liquidity": "649.298877M old vAPE; old vAPE Spooky/Sushi/Spirit getPair(WFTM)=0",
+   "estimated_extractable_usd": 0,
+   "status": "bug live (993.98M old vAPE pending drains on deposit(0)) but old vAPE has no DEX pair => $0 realized",
+   "evidence": "evidence/fork_fresh_pin_all.log test_old_mc2_drains; evidence/stakers_and_routes_raw.json"
+  },
+  {
+   "target": "MC1 legacy farm",
+   "chain": "Fantom",
+   "address": "0x477A58915730AD197Ac49B5848AA4EB9CEbff229",
+   "tvl_or_liquidity": "9 WFTM stake; old vAPE1 totalSupply=0",
+   "estimated_extractable_usd": 0,
+   "status": "no reward token supply/value",
+   "evidence": "evidence/live_state_raw.json"
+  },
+  {
+   "target": "Cross-chain / other family",
+   "chain": "none",
+   "address": "deployer 0x1b176c9eb1fd92c86d6181f08653d62140e025db",
+   "tvl_or_liquidity": "6 creations + 1 Spooky pair; no factory/other chains",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling above target",
+   "evidence": "extractables/conditional/EX-168-apedao-vape-deposit0.md lineage; evidence/live_state_raw.json"
+  }
+ ],
+ "blockers": [
+  "Existing-staker key gate (decisive): caller must be one of 20 unique active staker EOAs with pending rewards (42 active positions, 34 pending>0, 16 unique pending addresses; all eth_getCode=0). Fresh wallet deposit accrues 0 pending after emissions ended 1643104800 (fork negative control); no transferable stake/receipt token and no permitted way to manufacture the gate.",
+  "Profit < $5 (decisive): gross exit 3.900211 USDC; gas 0.00399699 FTM = $0.00228; net $3.89793. Family max = $3.89793 (MC2 old vAPE has no DEX pair; MC1 token supply 0).",
+  "Cross-chain/repatriation unverified/no route (decisive): Across unsupported chain 250, deBridge excludes 250, Relay chains exclude 250, LiFi HTTP 429, Binance FTMUSDT/FTMUSDC/FTMETH status BREAK; Fantom USDC cannot be economically moved to ETH treasury.",
+  "Ordering/public mempool risk: 38 sequential deposit(1,0) calls from an EOA cannot be batched atomically; 19 other staker EOAs can drain the same vAPE after first call; public Fantom mempool/gossip increases race risk.",
+  "What flips verdict: user proves control of an existing staker EOA, a verified Fantom->ETH route with fee keeping net >= $5 exists, and higher realizable exit liquidity emerges; current maximum $3.90 and stale thin pair make this NO-GO."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: MC3 already drained/state changed, pair reserves emptied by third party, token transfer issue",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight MC3 codehash, staker pending>0, MC3 vAPE balance>0, pair reserves/token order; execute immediately; abort on mismatch"
+  },
+  {
+   "risk": "Market/exit: stale thin vAPE/WFTM pair (last swap 2022; 32.78 WFTM) and WFTM/USDC changes reduce USDC exit below $4",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Live reserve reads and exact AMM math; atomic swap sequence; dust size; abort if pair order/reserves empty"
+  },
+  {
+   "risk": "Execution/key gate: requires one of 20 existing staker EOAs (42 active positions, 34 pending>0, all EOAs); fresh deposit accrues 0 pending",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Only execute if user already controls a staker key; no transferable position; fork-verified fresh-wallet negative control; decisive NO-GO"
+  },
+  {
+   "risk": "MEV/front-run/order: public Fantom gossip; 38 sequential EOA txs cannot be batched; other stakers can drain rewards first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Direct trusted validator/own node RPC, low-profile immediate sequence; accept gas-only loss if raced; residual risk high"
+  },
+  {
+   "risk": "Bridge: no verified live ETH<->Fantom route (Across unsupported, deBridge excludes 250, Relay chains exclude 250, LiFi 429, Binance FTM markets BREAK)",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Verify bridge independently before any funding/repatriation or do not proceed; gas already present on default staker; no ETH treasury value assumed"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting live Fantom farm; sanctions/KYC; disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized security research, permitted jurisdiction, coordinate disclosure; low absolute value"
+  },
+  {
+   "risk": "Counterparty/admin: MC3 owner/deployer EOA 0x1b176... controls owner functions; no pause/sweep of rewards found",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live read owner/poolLength/rewardsToken; no admin dependency in exploit; preflight state"
+  },
+  {
+   "risk": "Token behavior: vAPE standard ERC20, safevAPETransfer caps at MC3 balance; pair token orders WFTM/vAPE and USDC/WFTM",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork tests assert token order, balances and exact outputs at pin 124503818"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/ApeDaoFresh.t.sol",
+  "evidence/bridge_routes_fantom.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_pin_all.log",
+  "evidence/live_state_raw.json",
+  "evidence/rpc_calls_raw.json",
+  "evidence/stakers_and_routes_raw.json",
+  "evidence/stakers_ftm_balances_and_providers.json",
+  "verdict.json"
+ ]
+}

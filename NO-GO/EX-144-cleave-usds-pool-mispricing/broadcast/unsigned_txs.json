@@ -1,0 +1,46 @@
+{
+ "note": "Unsigned transaction templates at Ethereum block 26702457. Replace from/nonce with your account. Prefer run.sh/submit.sh Foundry scripts, which compute calldata dynamically. NO-GO (net ~$0.15 << $5).",
+ "chainId": 1,
+ "transactions": [
+  {
+   "step": "1_approve_usds_optionrouter",
+   "to": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+   "value": "0",
+   "gas": "51767",
+   "data": "0x095ea7b30000000000000000000000007e7f3dcf8a00a06e526e0a21e0f120e4273a3498ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "from": "REPLACE_WITH_SENDER",
+   "nonce": "REPLACE_WITH_NONCE"
+  },
+  {
+   "step": "2_buyPWithToken_x20USDS_before_maturity_1798185600",
+   "to": "0x7E7F3dCF8a00A06e526e0a21e0f120e4273A3498",
+   "value": "0",
+   "gas": "354149",
+   "data": "0x84d9152d0000000000000000000000009799236cfe61625f14dddbcee7f6dd7de5d158d2000000000000000000000000518044329ecf82d3c0584e98e914da1aa0dbb712000000000000000000000000d2bd918435f3db43f6b04d5af6831a6b2eae4d71000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000000c80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001158e460913d000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006b2e227f",
+   "from": "REPLACE_WITH_SENDER",
+   "nonce": "REPLACE_WITH_NONCE"
+  },
+  {
+   "step": "3_settle_after_maturity",
+   "to": "0x9799236cfe61625f14ddDbCee7f6Dd7de5d158d2",
+   "value": "0",
+   "gas": "281916",
+   "data": "0x11da60b4",
+   "from": "REPLACE_WITH_SENDER",
+   "nonce": "REPLACE_WITH_NONCE"
+  },
+  {
+   "step": "4_redeem_P_after_settle",
+   "to": "0x9799236cfe61625f14ddDbCee7f6Dd7de5d158d2",
+   "value": "0",
+   "gas": "98415",
+   "data": "0x7cbc237300000000000000000000000000000000000000000000000119ce36746ac76f320000000000000000000000000000000000000000000000000000000000000000",
+   "from": "REPLACE_WITH_SENDER",
+   "nonce": "REPLACE_WITH_NONCE"
+  },
+  {
+   "step": "5_exit_swaps",
+   "note": "Use ExitSwap Foundry script: approve USDS->Uniswap V3 SwapRouter, swap USDS->USDC fee 3000, approve USDC, swap USDC->WETH fee 500, unwrap WETH to ETH. Gas ~331,593. Not signable as one static tx (two approvals + two swaps)."
+  }
+ ]
+}

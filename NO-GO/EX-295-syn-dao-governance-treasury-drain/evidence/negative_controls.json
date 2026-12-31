@@ -1,0 +1,30 @@
+{
+ "ex_id": "EX-295",
+ "controls": [
+  {
+   "name": "EURC pointer dead",
+   "observation": "Treasury.eurcToken=0x89b50855aa3be2f677cd6303cec089b5f319d72a has runtime code size 0 on Arc mainnet; eurcBalance=0; releaseMilestone only transfers usdcToken. 110000 micro-EURC (0.11 EURC) sits at mainnet EURC 0xbef5... but is unreachable through deployed Treasury.",
+   "evidence": "live_state_arc_39005436.json; SynArcTreasury_deployed_commit_adf10cc.sol (releaseMilestone uses IERC20(usdcToken).safeTransfer only)"
+  },
+  {
+   "name": "native 0.33 USDC trapped",
+   "observation": "Treasury native balance is 0.33 USDC (330000000000000000 wei) but old Treasury has no receive/native-transfer/sweep function and no arbitrary-call execution; only ERC20 transfers exist.",
+   "evidence": "SynArcTreasury_deployed_commit_adf10cc.sol has no receive/fallback/selfdestruct and no payable transfer out"
+  },
+  {
+   "name": "crowdfund escrows empty",
+   "observation": "All 10 deployer-created SynArcCrowdfund escrows have 0 native, 0 USDC, 0 sARC, 0 EURC at block 39005436.",
+   "evidence": "extra_reads_arc_39005436.json"
+  },
+  {
+   "name": "governor state not yet succeeded at pin",
+   "observation": "Governor.state(170)=3 (Defeated), state(171) reverts Proposal does not exist; proposalCount=170; attacker must create new proposal and wait executionDelay=172800s.",
+   "evidence": "live_state_arc_39005436.json"
+  },
+  {
+   "name": "second drain not repeatable",
+   "observation": "After releaseMilestone, executedReleases[key]=true and proposalReleased[proposalId]=true; usdcBalance becomes 0. No new USDC in Treasury.",
+   "evidence": "fork_test_arc_39005436.log; fork_trace_arc_39005436.log"
+  }
+ ]
+}

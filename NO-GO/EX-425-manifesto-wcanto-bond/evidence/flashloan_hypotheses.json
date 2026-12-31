@@ -1,0 +1,37 @@
+{
+  "target": "EX-425 Manifesto Canto (frozen at block 21975909)",
+  "hypotheses": {
+    "1_atomic_flashloan_required_asset": {
+      "asset": "WCANTO (18 dp) to deposit into WCANTO bond 0xb6FdEd38434BC74d281210F2D2E0BA8bDD833FDa",
+      "providers_checked": "No Aave V3 / Balancer V2 / Uniswap V3 / Morpho / Euler deployment verified on Canto (chain 7700); only UniswapV2-style Canto DEX pairs. NOTE/WCANTO 0x2379... holds 775.134296696749718849 WCANTO, USDC/WCANTO 0x67dc... holds 1120.023247716150757345 WCANTO, Matrix/WCANTO 0x53ae... holds 5886.402578391214060337 WCANTO; pair flash swap fee 0.3%.",
+      "amount_needed": "400 WCANTO for the fork-tested 200-WCANTO deposit (double transferFrom pulls 400); optimized 1096 WCANTO.",
+      "fee_math": "0.3% pair flash fee on 400 WCANTO = 1.2 WCANTO (~0.00157 NOTE); on 1096 WCANTO = 3.288 WCANTO (~0.0043 NOTE).",
+      "repayment_path": "IMPOSSIBLE ATOMIC: deposit() consumes 2x amount of WCANTO immediately; payout MNF is only redeemable after vestingTerm=259,200s (bond.terms word5=259200; fork test redeems only after vm.warp(+259201)). No same-transaction repayment source exists. No WCANTO lent by any verified lending market.",
+      "determination": "impossible atomically (3-day vest lock)"
+    },
+    "2_acquisition_only_flashloan": {
+      "hypothesis": "Borrow WCANTO (or WAVAX/USDC to buy WCANTO), deposit bond, repay from exit proceeds in same tx.",
+      "blocker": "Same vesting lock: exit proceeds arrive >=259,200s after deposit, so no same-tx repayment; also flash fee+gas reduces the margin. Non-atomic alternative: buy WCANTO with ~0.66 NOTE (400 WCANTO split) or ~2.90 NOTE (optimal 1096 WCANTO) and wait 3 days.",
+      "determination": "impossible atomically; non-atomic self-funded"
+    },
+    "3_lp_receipt_pt_token_flashloan": {
+      "sMNF": "sMNF (0x5F3a84ab43869f6dc552032c2804ceF5F062CaE6) is a rebasing receipt token; no verified lending or flash source on Canto.",
+      "LP": "NOTE/MNF pair LP can be flash-borrowed only by swapping pair assets (MNF out); pair holds 5.666863499 MNF; used successfully for the atomic JIT path below.",
+      "determination": "MNF pair flash swap feasible for JIT path; WCANTO/sMNF receipt flash not available/not useful for bond"
+    },
+    "4_flashloan_collateralized_loop": {
+      "hypothesis": "Flash borrow, deposit as collateral, borrow again to loop bond deposits.",
+      "finding": "No verified lending market on Canto accepting WCANTO, sMNF or MNF; no loop exists. Not applicable.",
+      "determination": "impossible (no lender/market)"
+    },
+    "5_cross_chain_or_non_atomic": {
+      "finding": "Bond path is inherently non-atomic due to 3-day vesting; best funding is self-funded NOTE from Canto DEX (0.66-2.90 NOTE, <$500 budget). Cross-chain funding/repatriation is unavailable while Canto is halted and LayerZero support ended 2026-07-31.",
+      "determination": "non-atomic, requires chain live and 3-day wait"
+    },
+    "6_final": {
+      "jit_component": "FEASIBLE atomically: NOTE/MNF pair 0xF65af1E61D7aC87d73E347D17E369Dc2118E9517 flash swap of 5 MNF (borrow 5,000,000,000 raw; repay 5,015,045,135 raw; fee 0.015045135 MNF = $0.07193), fork test test_jit_rebase_2 PASS, profit 578,929,487 raw MNF -> 2.495765703821262558 NOTE ($2.498 net after fee), gas 802,552.",
+      "bond_component": "IMPOSSIBLE atomically for WCANTO due 259,200s vesting; non-atomic self-funded 0.66-2.90 NOTE.",
+      "verdict_record": "flashloan_feasible=true for JIT MNF flash-swap component; flashloan_provider=NOTE/MNF pair flash swap; flashloan_fee_usd=0.07193; bond slice non-atomic."
+    }
+  }
+}

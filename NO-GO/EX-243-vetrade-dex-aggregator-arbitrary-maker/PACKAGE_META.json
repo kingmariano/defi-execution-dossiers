@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-243",
+  "protocol": "VeTrade DEX Aggregator (VeAggregate2)",
+  "chain": "VeChain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.0002927,
+  "max_profit_usd": 0.0001212,
+  "min_capital_usd": 0.000414,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Finding 1 has 0 live funded approval pairs at pin 26806432: 43,889 Approval logs -> 1,554 unique pairs; 25 allowances >0 all holder balance=0; 895 balances >0 all allowance=0; current extractable $0. Victim funding+approval cannot be manufactured permissionlessly.",
+    "Finding 2 live but gas-negative dust: 0.03 VET wraps to 0.02988 BVET = $0.0001212 gross; gas 113,190 * 1e13 wei = 1.1319 VTHO = $0.0004140; net -$0.0002927 before BVET unwrap/exit or bridge; gross << $5.",
+    "Dossier stale/misleading economics: said 0.04 VET ~$0.000169 gross and omitted gas; fresh D747 holds 0.03 VET (no VET->BVET event in range, cause UNVERIFIED) and net is negative; legacy 0x036F dropped from ~2406 to 611.76 VET via owner-origin txs.",
+    "Upper bound across all 25 proxies is 624.05 VET ~$2.53 < $5 and only D747 responds to vulnerable selector; other 0xeb7a 227k VTHO holder is separate out-of-scope contract with withdraw reverting from attacker.",
+    "Repatriation uneconomic: no LI.FI/Relay support for chain 100009 (UNVERIFIED exact bridge/CEX fee), fixed funding/withdrawal cost exceeds $0.000121 gross."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

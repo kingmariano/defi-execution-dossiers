@@ -1,0 +1,42 @@
+{
+ "pin": 26740383,
+ "checked_at": "2026-12-30T03:50:13Z",
+ "aave_v3_ethereum_pool": {
+  "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+  "code_size": "2400",
+  "flashloan_premium_total": "5",
+  "pool_vooi_balance": "0",
+  "getReserveData_vooi": {
+   "result": "all reserve fields zero / zero addresses (VOOI is not a listed Aave V3 reserve)",
+   "getReserveTokensAddresses": "reverted (no reserve)",
+   "raw_result": "0x000...000"
+  }
+ },
+ "balancer_v2_vault": {
+  "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "code_size": "24512",
+  "vault_vooi_balance": "0"
+ },
+ "morpho_blue": {
+  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+  "code_size": "15623",
+  "morpho_vooi_balance": "0"
+ },
+ "uniswap_v3_vooi_weth_1pct": {
+  "address": "0xBB74E44A48b46660A4236572f82c3719Cf82B56D",
+  "vooi_balance": "5415915764860228124 [5.415e18]",
+  "weth_balance": "328",
+  "liquidity": "0"
+ },
+ "uniswap_v4_pool_manager": {
+  "address": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+  "code_size": "24009",
+  "vooi_balance": "1335466187556334021143430 [1.335e24]",
+  "note": "Aggregate token custody across V4 pools; V4 unlock()/take() flash accounting requires settlement within the same lock/transaction; cannot satisfy VOOIStaking 7-day cooldown/time accrual."
+ },
+ "conclusion": {
+  "atomic_flashloan": "impossible for this exploit even if VOOI liquidity existed: stake->reward accrual->withdraw->7-day cooldown->claimWithdraw spans >=7 days; an atomic flashloan must repay in the same tx; no same-block path to compound a positive reward or withdraw principal before cooldown.",
+  "lenders_verified": "Aave V3 VOOI reserve absent and Pool VOOI balance 0; Balancer V2 Vault VOOI 0; Morpho Blue VOOI 0; Uniswap V3 1% VOOI/WETH pool holds 5.4 VOOI with 0 liquidity; only Uniswap V4 PoolManager holds VOOI (1.335M) but flash accounting is same-unlock atomic and unusable for time lock.",
+  "capital": "required plan capital ~$305.51 in own ETH is below $500 budget; flashloan unnecessary even absent time lock."
+ }
+}

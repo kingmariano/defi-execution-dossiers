@@ -1,0 +1,118 @@
+{
+ "pinned_block": 99628950,
+ "block_hash": "0xd3c4671bde2a0c6b2606b2991e2c8ba07ca019826c776e0c28043d5c1c530b37",
+ "block_timestamp": 1798148958,
+ "prices_usd": {
+  "ETH": 1565.2997300499999,
+  "POL": 0.05735298345,
+  "USDC": 0.99970477425,
+  "source": "DefiLlama current at timestamp 1798151473"
+ },
+ "fresh_state": {
+  "pool_sqrtPriceX96": 18830979847126455609140,
+  "pool_tick": -305063,
+  "twap_tick_60": -305063,
+  "twap_delta_tickCumulatives": -18303780,
+  "vault_totalSupply": 93110496,
+  "position_amount0_raw": 34627837554368968671,
+  "position_amount1_raw": 0,
+  "position_liquidity": 228056305241889,
+  "vault_idle_wpol_raw": 128191,
+  "vault_idle_usdc_raw": 51739092,
+  "vaultSpec": [
+   150,
+   15,
+   60,
+   10250
+  ],
+  "pool_wpol_balance": "0x0000000000000000000000000000000000000000000120cf98bcf702c9c5fe99",
+  "pool_usdc_balance": "0x00000000000000000000000000000000000000000000000000000006b1823538",
+  "gasPrice_wei": 276000100203
+ },
+ "theoretical_ceiling": {
+  "idle_token1_usdc": 51.739092,
+  "max_k_from_threshold_floor": 1.0251,
+  "max_gross_before_manipulation_usd": 1.266853194029846,
+  "note": "isTwapWithinThreshold allows floor(priceNow*10000/priceTwap)<=10250 => price ratio <1.0251. Single-pass profit = A(k-1)Y/(kX+Y+kA) -> Y(k-1)/k ~ $1.267 for A->inf. Repeated passes each profit=(k-1)/k * (idle USDC withdrawn), so total over all passes <= Y(k-1)/k < $1.27, before any manipulation cost. Decisively below $5."
+ },
+ "fork_results_balancer_flash": {
+  "provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8; flash fee 0%; live WPOL balance 869,208.875644 WPOL, USDC 399,523.482214",
+  "factor": 1.01238,
+  "profit_usdc_by_D": {
+   "1000": 243111,
+   "3826": 563559,
+   "5000": 605798,
+   "10000": 683390,
+   "20000": 726963,
+   "50000": 754867,
+   "100000": 764482,
+   "300000": 770984,
+   "800000": 773030
+  },
+  "optimal_D_wpol": 800000,
+  "borrow_wpol_with_buffer": 805000,
+  "borrow_usdc": 400,
+  "gross_profit_usdc_raw": 773030,
+  "gross_profit_usdc": 0.77303,
+  "gross_profit_usd": 0.7728017816384776,
+  "gas_used_total_deploy_plus_attack": 1843056,
+  "deploy_gas": 1127567,
+  "attack_gas": 715489
+ },
+ "aave_v3_math": {
+  "provider": "Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "premium_bps": 5,
+  "available_wpol": "28308031.973041716541249952",
+  "available_usdc": "1727880.582658",
+  "borrow_notional_usd_at_D800k": 45979.1,
+  "fee_5bps_usd": 22.98955,
+  "note": "5 bps on ~$45.9k notional ~= $22.9 fee vs $0.77 gross profit -> deeply negative; Aave not feasible for this size. For D=10k borrow ~$1,016 fee ~$0.508 > gross ~0.68; still lower than Balancer zero-fee."
+ },
+ "exit": {
+  "primary_route": "Relay v2 native USDC.e(Polygon 0x2791...4174) 0.773030 -> native ETH(Ethereum)",
+  "output_eth": 0.000475819847136588,
+  "output_usd": 0.7448006782753334,
+  "min_output_eth": 0.000455454757679142,
+  "fee_impact_usd": 0.028416,
+  "time_s": 4,
+  "alt_usdc_route": {
+   "output_usdc": 0.731572,
+   "output_usd": 0.731356021107621,
+   "impact_usd": 0.041493,
+   "time_s": 4
+  },
+  "usdc_is_canonical_bridged": true
+ },
+ "funding": {
+  "route": "Relay v2 native ETH(Ethereum) 0.0001 ETH -> native POL(Polygon)",
+  "input_eth": 0.0001,
+  "input_usd": 0.156529973005,
+  "output_pol": 2.167380243997989,
+  "output_usd": 0.12430572326387362,
+  "impact_usd": 0.032079,
+  "time_s": 1,
+  "origin_tx_gas_est": 32433,
+  "origin_tx_gas_eth": 2.242379770689e-06,
+  "origin_tx_gas_usd": 0.003509996449729072,
+  "eth_gas_price_wei": 69138833,
+  "poly_gas_pol": 0.5086836406797404,
+  "poly_gas_usd": 0.029174524425190897,
+  "leftover_pol": 1.6586966033182486,
+  "leftover_pol_mtm_usd": 0.09513119883868272,
+  "leftover_pol_to_eth": {
+   "output_eth": 4.3829494410067e-05,
+   "output_usd": 0.06860629576830586,
+   "impact_usd": 0.026728,
+   "time_s": 4.5
+  }
+ },
+ "combined": {
+  "gross_profit_usd": 0.7728017816384776,
+  "expected_net_now_usd_full_repatriation": 0.6534,
+  "expected_net_now_usd_leftover_pol_mtm": 0.6799,
+  "max_profit_usd_feasible_budget": 0.6534,
+  "min_capital_usd": 0.16,
+  "min_capital_note": "0.0001 ETH funding input ($0.1565) + Ethereum funding-tx gas (~$0.004); Polygon gas paid from bridged POL; attack principal is 805k WPOL + 400 USDC Balancer zero-fee flashloan (0 capital). Under $500 by >3000x.",
+  "flashloan_fee_usd": 0
+ }
+}

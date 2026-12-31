@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-93",
+  "protocol": "moto.fun",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 253.03,
+  "min_capital_usd": 84.09,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Current state at pin 26702554: 0 Frozen tokens (70 Trading, 6 Graduated, 76 total); no new TokenCreated/Trade since dossier; pair reserves unchanged; trigger requires an external floor-hitting buy.",
+    "Cannot manufacture profitably: forced self-trigger (buy 4.0486 ETH to floor, front-run, self-graduate incl 0.015 bounty) loses 0.643586893 ETH (~$985) in best of 54 scenarios across top 3 tokens, needs ~$6,194 capital (> $500 by ~$5,700), and solver could not turn positive; expected net now=$0.",
+    "Conditional max if victim triggers: x=0.0522 WETH accepted (x=0.0525 reverts floor check), gross +0.168139967806585468 ETH incl 0.015 bounty=$257.26; gas 2,213,738 at 0.247 gwei+1 gwei tip=$4.22 -> net $253.03; min capital $84.09. Dossier's x=0.03/0.09074 ETH was not max and its claim x=0.05 reverts is WRONG (x=0.05 succeeds +0.147124 ex-bounty / +0.162124 incl bounty).",
+    "Dossier forced loss -0.658586893 ETH ex-bounty exactly matches live -0.643586893 incl 0.015 self-keeper bounty; both negative and capital-gated.",
+    "Flashloan unnecessary/impossible for trigger: capital 0.0522 WETH=$79.87 under $500; Balancer 0%/Aave 5bps feasible but saves <=$0.04; victim floor-buy is cross-tx cannot be atomic flashloaned; forced 4.05 ETH flashloan unrepayable due -0.6436 ETH loss.",
+    "TWAP warm (poke + 181s wait) and 15-minute SELL_REOPEN_DELAY; once Frozen, post-freeze atomic sandwich is permissionless but races other keepers/searchers; private bundle required; unverified logs via dRPC (state enumeration proves 0 Frozen)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,77 @@
+{
+  "ex_id": "EX-408",
+  "pinned_block": 17252598,
+  "old_pin": 17230783,
+  "state_checked_at": "2026-12-30T04:55:07Z",
+  "btc_usd_oracle": {
+    "address": "0x6eb37645602835CEAd80a34d17B00029369d7C0d",
+    "usdOracle": "0xc555c100db24df36d406243642c169cc5a937f09",
+    "latestAnswer": 4846494000000,
+    "decimals": 8,
+    "price": 48464.94,
+    "cross_check_coinbase": "48686.8"
+  },
+  "registration_fees_live": {
+    "unique_6char_wei": 247601668339927,
+    "unique_usd": 12.0,
+    "xai_3char_wei": 1031673618083356,
+    "xai_3char_usd": 50.0,
+    "test_4char_wei": 515836809041678,
+    "test_4char_usd": 25.0,
+    "dossier_old_pin_unique_wei": 249023793825819,
+    "dossier_old_pin_matches": true
+  },
+  "gas_estimate": {
+    "l1_fee_rate_wei_per_diff_at_pin": 1875000000,
+    "gas_price_wei": 1000100,
+    "commit_analog": {
+      "gas": 44761,
+      "l1_diff_size": 30,
+      "total_wei": 101015476100,
+      "usd": 0.0049
+    },
+    "register_analog": {
+      "gas": 445076,
+      "l1_diff_size": 302,
+      "total_wei": 1011370507600,
+      "usd": 0.04902
+    },
+    "post_register_estimate": {
+      "gas": 156382,
+      "l1_diff_size_assumed": 150,
+      "total_wei": 437647638200,
+      "usd": 0.02121,
+      "note": "fork test total 646,219 gas for commit+register+unwrap+reclaim+setResolver+setOwner+reads; post gas = remainder; diff assumed 150 (UNVERIFIED exact diff on fork)"
+    },
+    "total_gas_wei": 1550033621900,
+    "total_gas_usd": 0.0751,
+    "fork_test_total_gas": 646219,
+    "fork_test_log": "evidence/fork/citrea_fork_freshpin.log"
+  },
+  "all_in_attack_cost": {
+    "unique_6char_cbtc": 0.000249152,
+    "unique_6char_usd": 12.0751,
+    "xai_3char_usd": 50.0751,
+    "funding_overhead_model_usd": 1.0,
+    "funding_overhead_note": "Modeled conservative $1.00 Ethereum->Citrea swap/bridge/swap/L1 gas; exact LayerZero Bridge Hub/Squid quote requires connected wallet or API and is UNVERIFIED. Even if $5, total < $500."
+  },
+  "realizable_exit": {
+    "marketplace_or_dex_pair": "NONE OBSERVED",
+    "live_exit_value_usd": 0,
+    "evidence": "Namoshi subgraph: 144 registrations all .citrea, 0 .btc; 151 wrapped ERC1155; NameWrapper token transfers are mint-only/controller wraps; no DEX pair for name tokens; no live Namoshi/OpenSea/Citrea NFT orderbook bid found; Namoshi docs only claim generic ERC1155 marketplace compatibility, no venue/listings. Resolver address of unique.citrea is victim address, no escrow/funds."
+  },
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "net_if_executed_now_usd": -12.0751,
+  "min_capital_usd": 13.08,
+  "worst_case_loss_usd": 12.0751,
+  "flashloan": {
+    "required_asset": "native cBTC for registration fee + gas (~0.000249 cBTC = $12.08)",
+    "atomic_flashloan_of_required_asset": "No native-cBTC flashloan provider verified; Aave-architecture Zentra on Citrea is ERC20-market lending (wcBTC/USDC/ctUSD) and even an ERC20 wcBTC flashloan would require repayment in wcBTC from the exploit output, which is non-fungible name control with no immediate cBTC inflow; atomic repayment impossible. Amount is $12 dust vs $500 budget; unnecessary.",
+    "acquisition_only": "Could borrow ~$12 wcBTC to pay fee, but attack produces no fungible proceeds; cannot repay in same tx and no exit market to repay later. Not viable.",
+    "lp_receipt_pt": "Not applicable: Namoshi names are ERC-721 BaseRegistrar tokens / ERC-1155 NameWrapper tokens, not LP/receipt/PT tokens; no lending/flashloan market for them.",
+    "flashloan_collateralized_loop": "Not applicable: no yield-bearing receipt/collateral; loop would add debt with no output.",
+    "cross_chain_non_atomic": "Attack requires commit then >=10s wait then register/unwrap/reclaim, so it is naturally non-atomic; best funding is self-funded ~$12.08 via Bitcoin->cBTC or Ethereum USDC/WBTC->Citrea bridge + Satsuma/JuiceSwap swap. Flashloan cannot span blocks.",
+    "determination": "unnecessary (capital is $12.08 dust under $500 budget) AND impossible to self-repay atomically because output is non-fungible name control; no verified native cBTC lender"
+  }
+}

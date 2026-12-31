@@ -1,0 +1,53 @@
+No files changed, compilation skipped
+Traces:
+  [1535813] → new Ex77Attack@0x9f7cF1d1F558E57ef88a59ac3D47214eF25B6A06
+    └─ ← [Return] 7671 bytes of code
+
+  [144567] Ex77Attack::run()
+    ├─ [3307] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::isEffectivelyPaused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2639] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::migrationPending() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2774] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::excluded(0x0C2336821E0769AD3e12Bb306992637197791589) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2774] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::excluded(0xbc8582eb31fFd0202d241620c967f5914388888a) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [2774] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::excluded(0xB332b6D3579C24C1F1A789Bc232e135Dd1F4Bf0c) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [34025] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::pendingYieldAssets() [staticcall]
+    │   ├─ [26675] 0x99B09549CA6e0F082E449D341111290e50F5cdB2::pendingYield(7679860129591973891441 [7.679e21]) [staticcall]
+    │   │   ├─ [23384] 0x5dF82810CB4B8f3e0Da3c031cCc9208ee9cF9500::balanceOf(0x99B09549CA6e0F082E449D341111290e50F5cdB2) [staticcall]
+    │   │   │   ├─ [18281] 0x34CA0A24E0b7cbCEB77088AE539f57BA0650fC05::balanceOf(0x99B09549CA6e0F082E449D341111290e50F5cdB2) [delegatecall]
+    │   │   │   │   ├─ [10474] 0x7e324AbC5De01d112AfC03a584966ff199741C28::getReserveNormalizedIncome(0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7) [staticcall]
+    │   │   │   │   │   ├─ [5371] 0x9FCa6A771996e13a7bc160D04906d4DaAf4066eD::getReserveNormalizedIncome(0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7) [delegatecall]
+    │   │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000034d3a5e880e09b3a9202f24
+    │   │   │   │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000034d3a5e880e09b3a9202f24
+    │   │   │   │   └─ ← [Return] 7683332171930715341364 [7.683e21]
+    │   │   │   └─ ← [Return] 7683332171930715341364 [7.683e21]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000302f2c1c85ccf4c3
+    │   └─ ← [Return] 3472042338741449923 [3.472e18]
+    ├─ [2737] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::eligibleSupply() [staticcall]
+    │   └─ ← [Return] 1575331611187781722905 [1.575e21]
+    ├─ [3510] 0xe237cbd7a4A758250b0906EBf2BaBa8CDd88B7C6::lastHarvest() [staticcall]
+    │   └─ ← [Return] 1795978750 [1.795e9]
+    ├─ [2344] 0xe237cbd7a4A758250b0906EBf2BaBa8CDd88B7C6::harvestCooldown() [staticcall]
+    │   └─ ← [Return] 3600
+    ├─ [2774] 0x4fd02a1A80923cE1D7E70A8719421431Ea286941::excluded(0x7ACFFA20dc59b17aDa1fb90952dD3Ae361E32726) [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::envOr("EX77_FLASH_AMOUNT", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("EX77_MIN_PENDING_YIELD", 13735000000000000000 [1.373e19]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("EX77_MIN_NET_USDM", 5) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("DRY_RUN", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("EX77_PREFLIGHT_ONLY", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ emit Preflight(pendingYieldAssets: 3472042338741449923 [3.472e18], eligibleSupply: 1575331611187781722905 [1.575e21], flashAmount: 766077197557059900918 [7.66e20], expectedNetUsdm: -2816715281361221142 [-2.816e18], deployedAtBlock: 35106516 [3.51e7])
+    └─ ← [Revert] EX77 NO-GO: pending yield below break-even guard
+
+
+Error: script failed: EX77 NO-GO: pending yield below break-even guard

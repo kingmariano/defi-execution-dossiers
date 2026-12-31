@@ -1,0 +1,32 @@
+    function _burnBDIToWETH(uint256 _bdiAmount, bytes memory _mmData) internal returns (uint256) {
+        MMParams memory mmParams = abi.decode(_mmData, (MMParams));
+
+        (address[] memory underlyings, uint256[] memory underlyingAmounts) =
+            _burnBDIAndGetUnderlyingAndAmounts(_bdiAmount);
+
+        // Convert underlying to WETH
+        bool success;
+        for (uint256 i = 0; i < underlyings.length; i++) {
+            // If we already have WETH then just skip it (e.g. yvBOOST or yveCRV)
+            if (underlyings[i] != WETH && mmParams.routers[i] != address(0)) {
+                IERC20(underlyings[i]).safeApprove(mmParams.routers[i], 0);
+                IERC20(underlyings[i]).safeApprove(mmParams.routers[i], underlyingAmounts[i]);
+                (success, ) = mmParams.routers[i].call(mmParams.routerCalldata[i]);
+                IERC20(underlyings[i]).safeApprove(mmParams.routers[i], 0);
+                require(success, "!swap");
+            }
+        }
+
+        uint256 totalWETH = IERC20(WETH).balanceOf(address(this));
+        return totalWETH;
+    }
+
+    function _burnBDIAndGetUnderlyingAndAmounts(uint256 _bdiAmount)
+        internal
+        returns (address[] memory, uint256[] memory)
+    {
+        (address[] memory assets, ) = IBasket(BDPI).getAssetsAndBalances();
+        uint256[] memory deltas = new uint256[](assets.length);
+        address[] memory underlyings = new address[](assets.length);
+        uint256[] memory underlyingAmounts = new uint256[](assets.length);
+

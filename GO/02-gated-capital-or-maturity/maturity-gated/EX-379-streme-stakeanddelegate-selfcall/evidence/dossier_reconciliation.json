@@ -1,0 +1,40 @@
+{
+ "pin": {
+  "block": 77071914,
+  "block_hex": "0x498062a",
+  "timestamp": 1798604758,
+  "hash": "0x039f3b597c65167052ffab4a6eef7fc5798d0d1176dfc9d6a0a7174e1c5506a4",
+  "baseFeePerGas": 5000000,
+  "gasLimit": 40000000,
+  "gasUsed": 2880697,
+  "gasPrice": 6000000,
+  "chainId": 8453
+ },
+ "dossier_errors": [
+  {
+   "claim": "vuln_staked_values_corrected.json total spot value 1.93e-6 WETH ($0.0027) and TF5 top clone $0.00205",
+   "live_fact": "Actual TF5 top clone swap output 0.000195468992559262 WETH (~$0.3017); total 180 funded unbricked clone spot value using live Uniswap V3 sqrtPrice ~0.00075-0.00124 WETH (~$1.15-1.91). The corrected file used pool token balance ratio, ignoring Uniswap V3 slot0 sqrtPrice; wrong by ~133x.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "Reward flow 0.00979 WETH ($13.7) valve-gated / uneconomic",
+   "live_fact": "Reward tokens are TF5-like SuperTokens priced ~1e-10 WETH each; 3 pools each hold ~5B reward tokens and ~$13-46 WETH sell-side liquidity. Permissionless free-mint of 50% GDA units (300 calls/pool) unlocks ~$46 WETH max extraction over 20d; net all-in ~$43.5. Dossier used token reserve ratio ~7.4e-13 WETH/TF5 instead of live sqrtPrice 1.0019e-10.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "vault admin exploit currently zero-value",
+   "live_fact": "Confirmed live at fresh pin: 0x06F1 initialize() still callable, takeover succeeds on fork; LETS allocation fully claimed (27B/27B), amountAvailableToClaim=0, pool flow rate 0, GDA claimAll pays 0 LETS; LETS pool holds 27.028B LETS but not seizable via admin role. Zero current value confirmed.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "180 funded unbricked clones; 468 vulnerable impl clones; 449 unbricked; 19 bricked; 472 total",
+   "live_fact": "Matches live scan exactly: 472 code-bearing EIP-1167 clones; 468 to impl 0x39eFc; 449 unitDecimals=18; 19 unitDecimals=max; 180 unbricked funded; 199 all funded.",
+   "live_pin": 77071914
+  },
+  {
+   "claim": "Top clone TF5 balance 1,970,935.037927800878032653",
+   "live_fact": "Live balance 1,970,935.038439996479485890 (+0.000512 TF5 accrued since old pin)",
+   "live_pin": 77071914
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-163",
+  "protocol": "MOKEE (MokeeProtocol V3 legacy vaults)",
+  "chain": "Base (primary); BSC; Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 4.9,
+  "max_profit_usd": 5.02,
+  "min_capital_usd": 5.61,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics: gross max $5.180 across Base+BSC+Ethereum; gas $0.1608; local net $5.019; bridge spans $0.1228; all-in ETH-treasury net $4.897 < $5 GO floor (shortfall ~$0.103), with profit split across 3 chains and no loop.",
+    "Non-atomic timing: 61s inactivity + 120s challenge + second 120s challenge (~303s, 7 tx x 3 chains); atomic flashloan impossible despite ample Aave/Balancer/Uniswap liquidity; capital $5.61 under $500 not binding.",
+    "Copycat/shared-B0 race and bridge/gas variance: rival plan can drain same contract balance first (worst-case loss D+gas up to ~$5.61 across all three); 1% deposit fee and dust left; tiny absolute return cannot justify execution.",
+    "Dossier understated optimal extraction (used D leaving 6.3e12/4.0e13/1.6e13 wei dust) but omitted 7-tx intrinsic gas and bridge funding/repatriation ($0.123); corrected all-in net remains <$5.",
+    "Not a false positive: deployed bytecode unchanged; fork tests at Base 74760730 (B0 594300000000000), BSC 141277100 (6606200000000000), ETH 26702475 (800000000000000) drain to 0; V11 fixed, V4/early variants zero, no new deployments (deployer nonces match)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

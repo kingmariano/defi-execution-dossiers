@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-110",
+  "protocol": "AquaBera (Kodiak/Wasabee ICHIVault)",
+  "chain": "Berachain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 5020.0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No empty Kodiak/Wasabee vault at fresh pin 30563708: 24 Kodiak + 8 Wasabee vaults all have totalSupply>0; fresh fork confirms the donation PoC works only on a newly created empty vault with a fabricated victim.",
+    "Exploit requires a subsequent external victim deposit of V after attacker seed+donation D≈999V; victim orderflow cannot be manufactured permissionlessly or embedded in the attacker's atomic transaction.",
+    "Only zero-supply Honeypot vault has 0.014282916176078467 WBERA (~$0.000975) in uncollectable uncollected fees (fork-proven withdraw returns only new deposit); different template and not claimed exploitable.",
+    "Economics: $5 victim profit needs D_min=999×$5−1=$4,994 (PoC 1001V=$5,005) + acquisition/gas/bridge ≈$5,020 > $500 budget; within $500 max profit V≈$0.50 (<$5 GO threshold).",
+    "Flashloan infeasible: donation must remain locked across separate victim tx (atomic repayment impossible); BEX flash fee 100% (net −$4,989 on $5 target), Bend Morpho 0-fee has only 260.995 WBERA (~$17.81) and 0 HENLO, Kodiak pool 1% has ~$707 WBERA/~$300 HENLO (shortfalls proved, fork-tested 100 WBERA Morpho repay and 1,000 revert).",
+    "Expected net now $0; non-atomic, non-loopable, victim-gated."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

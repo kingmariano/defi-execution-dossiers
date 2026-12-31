@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-289",
+  "protocol": "Perseid Finance",
+  "chain": "Scroll",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Attacker access: harvest(1,to) computes pending for and pays only the existing staker 'to'. Fresh fork proof: KEEPER PED before=0/after=0 while staker gained 18,480,744.311445967855686808 PED; fresh harvest(1,self) pays 0. Requires victim/existing-staker private key — not permissionless.",
+    "Fresh stake impossible: tokenPerBlock()=0 and deposit()/withdraw() revert 'Farm: not start yet' (verified eth_call + fork), so an attacker cannot create userInfo[1].amount>0; flashloan cannot create historical state or transfer stake (no LP/receipt token).",
+    "Exit liquidity <$5: only PED market iZiSwap pool 0x47ED4E0a52716e91a4F37914b04B2252B5B5fcDF holds 4.817651 USDT total (raw 4817651) with state liquidity/liquidityX words 0; max gross realizable for all 18.48M PED is $4.817651 before gas/bridge, below $5 even for a cooperating staker.",
+    "CoinGecko/DefiLlama nominal ~$363,946 at $0.01969 is a mark from the 9.96M PED pool side with $0 24h volume and ~$198 TVL; not cash. No bridge/CEX PED route; BSC token is unrelated.",
+    "Dossier/INDEX errors: INDEX.csv says chain BSC (actual Scroll, BSC farm code 0); headline 'permissionless harvest drains' requires existing staker identity (payout fixed to to). Would flip only with attacker-controlled existing staker key AND >$5 active PED exit liquidity, or owner re-enabling deposits plus a funded buyer."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

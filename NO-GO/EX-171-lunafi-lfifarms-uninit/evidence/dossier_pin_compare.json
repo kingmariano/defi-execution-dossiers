@@ -1,0 +1,82 @@
+{
+ "dossier_pin": {
+  "number": 99575270,
+  "hash": "0xd930c8b2708015e0061eca54045ae838bd19154d41fdb1d98b0ad116297f503c",
+  "timestamp": 1798068433
+ },
+ "fresh_pin": {
+  "number": 99629263,
+  "hash": "0xc6a4cff3eb50c6facfd9071b1972a1e8b816f3656c5eaa59e6f9a7adbe273092",
+  "timestamp": 1798149427,
+  "iso": "2026-12-24T21:57:07+00:00",
+  "baseFeePerGas": 250000000000,
+  "number_hex": "0x5f038cf"
+ },
+ "reconciliation": [
+  {
+   "item": "LFiFarms initialized?",
+   "dossier": "uninitialized: reward=0, fund=0, rewardPerSecond=0, totalAllocPoint=0, farmLength=0, no roles",
+   "live": "same at fresh pin; initialize(address,address,address) eth_call from attacker returns success (0x)",
+   "match": true
+  },
+  {
+   "item": "FundDistributor requesters[LFiFarms]",
+   "dossier": "true (added block 29319793 tx 0x81ca...)",
+   "live": "true; requester tx verified via drpc receipt block 0x1bf6271=29319793",
+   "match": true
+  },
+  {
+   "item": "FundDistributor old LFI balance",
+   "dossier": "788835094669492672832545",
+   "live": "same exact wei at fresh pin",
+   "match": true
+  },
+  {
+   "item": "LFiFarmsV2",
+   "dossier": "also uninitialized, not requester, no value",
+   "live": "farmLength=0 reward=0 fund=0; initialize from attacker succeeds; FundDistributor.requesters[LFiFarmsV2]=false; FundDistributor2.requesters false",
+   "match": true
+  },
+  {
+   "item": "QuickSwap pair reserves",
+   "dossier": "WETH/LFI pool listed; WETH out 2812006598433472 wei",
+   "live": "reserves WETH=10429789757866754, oldLFI=2130559430045993212192945; exact swap out=2812006598433472 wei; fork verified",
+   "match": true
+  },
+  {
+   "item": "ETH/USD",
+   "dossier": "$1,515.73",
+   "live": "$1,547.54 at fresh pin 99629263 (Chainlink 0xF968...)",
+   "match": "price/time difference; fresh gross USD $4.3517 vs dossier ~$4.26"
+  },
+  {
+   "item": "net economics",
+   "dossier": "~$4.26 net (at $1515.73)",
+   "live": "gross $4.3517; all-in net $4.2588 (conservative, ignoring leftover 0.1485 POL worth $0.0084); still < $5",
+   "match": "below $5 floor"
+  },
+  {
+   "item": "gate",
+   "dossier": "one block between deposit and harvest",
+   "live": "same block pendingReward=0 verified fork; requires block.timestamp > setupTimestamp (>=1 second / next block); non-atomic 2-tx sequence",
+   "match": true
+  },
+  {
+   "item": "secondary finding LFiFarmsV2",
+   "dossier": "uninitialized but not a requester; no value",
+   "live": "confirmed uninitialized; not requester on either FundDistributor; no drain path",
+   "match": true
+  },
+  {
+   "item": "LFiFarms creation tx",
+   "dossier": "created at block 29319113 tx 0xe419...",
+   "live": "tx/receipt fetched via drpc; block 0x1bf5fc9=29319113; see historical_deploy_txs.json",
+   "match": true
+  }
+ ],
+ "dossier_claims_found_wrong": [
+  "Dossier calls ~$4.26 \"net\" but that is essentially the gross WETH value at $1515.73 (0.0028120066*1515.73 = $4.2620); after all-in gas/bridge/token-swap costs at fresh state net is $4.2588 at $1547.54 (still below $5).",
+  "Dossier does not mention thin exit pool depth (0.0104298 WETH reserve) and absence of alternative exits (no UniV2/Sushi/UniV3 pools; Firebird DAI/LFI dust; Ethereum root LFI has no observed DEX pools).",
+  "Dossier PoC passes but the live state at fresh pin confirms exact old LFI balance and exact WETH out; no material state change."
+ ]
+}

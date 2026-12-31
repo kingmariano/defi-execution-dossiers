@@ -1,0 +1,125 @@
+{
+  "ex_id": "EX-365",
+  "protocol": "MoonPie",
+  "chain": "Asset Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 2263857,
+  "state_checked_at": "2026-12-30T04:22:53Z",
+  "min_capital_usd": 3.34e-05,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Uniswap V3 xRWA/USDT 3000 pool 0xD3133BC015E20DDbeF61205e8Cf1A577f966AB15 holds 5,446,382.817089668232526079 xRWA; flash(recipient,amount0,amount1,data) fee 0.30%; needed top-up 0.015785169968944017 xRWA -> fee 0.0000473555 xRWA ($0.000000070), repay 0.0158325255 xRWA. Feasible but unnecessary: own working capital is only $0.0000234 (dust), flash adds contract complexity with no benefit.",
+  "flashloan_fee_usd": 7e-08,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.010057,
+  "max_profit_usd": 0.010057,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Asset Chain via Asset Chain Native Bridge (bridge.assetchain.org): Ethereum BridgeAssist USDC 0x85FCf4D25895Eeb5306643777F1205331415F51a / USDT 0x26fa2991f15473B3502D767b49e5805753b8F7F8 / WETH 0x1B2322a56f43DBDcB19fcd97527EeB734EEeD119 -> Asset Chain assists 0xA6c8B33edD4894E42d0C5585fEC52aAC6FF9147d / 0x196434734f09DFE6D479b5a248a45cfbe516382a / 0x32cA10Bb1af2535937b8D84aAA6DBfe95dc15A5d; live feeSend=0,feeFulfill=0,paused=false, limit USDC 1e12 raw,USDT/WETH 1e24 raw, 3-relayer consensus, exchangeRate evm.42420=1. Then swap bridged USDT/USDC/WETH to native RWA gas on swap.assetchain.org (native RWA ~$0.00054857). Fallback MoonPieV2 bridge proxy 0x3ef2Dfe905502b82b1f47bCF5D4B13C0Fc7CE10f (impl 0x13cC0012863C34f7ba7ff4da6Ad79bdA65B70276) or CEX. Ethereum source gas/claim > $0.01 profit.",
+  "bridge_route_chain_to_eth": "Asset Chain->ETH: swap xRWA->USDT on Uni V3 pool 0xD3133BC015E20DDbeF61205e8Cf1A577f966AB15 (0.3%) then BridgeAssist USDT 0x196434734f09DFE6D479b5a248a45cfbe516382a send(amount,'evm.1') (rate 1e12, min 0.01 USDT) -> fulfill 0x26fa2991f15473B3502D767b49e5805753b8F7F8 on Ethereum; contract fee 0 but Ethereum fulfillment gas > full $0.0101 gross. Alternative xRWA 1:1 to Arbitrum via 0x14d65D3E8491E51742a237Ce84993897bBA13131 -> 0x5116990d844bda038DBD037D943FcB7481b5Fee7 then sell RWA/WETH pool 0x066b28f0c160935cf285f75ed600967bf8417035 at ~$0.001409/RWA (net ~$0.0096 before Arbitrum gas). Fallback MoonPie bridge/CEX. Net to ETH treasury $0.",
+  "private_mempool": "Asset Chain (Fantom-Lachesis aBFT EVM L1) has no documented Flashbots/MEV-Blocker public private relay. Mitigation: direct/own validator RPC via env PRIVATE_RPC_URL, sorted per-clone calls, pre-funded top-up xRWA, atomic per-tx calls. Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_NET_0_01_USD PRIVATE_KEY=<env> PRIVATE_RPC_URL=<env> ./run.sh --broadcast. Copycat can initialize first; prize is $0.01, worst-case loss gas ~$0.00001 plus at most one top-up ~$0.0014.",
+  "siblings": [
+    "Asset Chain 44 clones total (28 V2 + 16 legacy), all scanned at pin 2263857: 2 V2 hold 1,682,685,485,759,220 + 105,944,545,296,762 raw xRWA; 15 legacy hold 6,830,043,900,000,000,000 raw total (0.05-0.9824262 each); 27 clones hold 0; no new TokenDeployed logs after block 1748603",
+    "All 15 legacy clones unlockable: top-up to 1 whole xRWA then legacy __initialize + buyTokens with fake payment yields 1e18 xRWA and drains pre-existing balance; verified all 15 in threshold probe and dry-run; total gain exactly 6,831,832,530,031,055,982 raw",
+    "Original launched tokens 43,996,244,176,800,000,000,000,000,000 raw: drainable from clones via fake payment but 0 Uniswap V3 pools vs xRWA or WETH across fee tiers 100/500/3000/10000 -> no observable exit, realizable $0",
+    "Other chains: no factory/impl code at 0xac50.. / 0xcf31.. / 0x7e4064.. on Ethereum/Arbitrum/Base/BSC/Bitlayer; only MoonPieV2 bridge proxies (Base 0x9d5d330C18FDb3Af2BC99187Ab19645CA395ACD5, Arbitrum 0x3B030B479116D4AC55793968e677d07660C0C0d5) distinct bridge ABI; no launchpad sibling",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-365 for MoonPie; no EX-01..EX-223 report overlaps MoonPie; historical attacker txs 2106715-2106800 anchor confirmed"
+  ],
+  "blockers": [
+    "Live capped value < $5: total extractable 6.831832530031055982 xRWA (V2 0.001788630031055982 + legacy 6.8300439). Realizable at live Uni V3 price $0.001478056 USDT/xRWA = $0.010098 gross, $0.010057 net after DEX fees/buy/gas. Stale oracle ($0.012639, updated 2026-09-30) would imply $0.08635 but is 8.55x above DEX/Arbitrum market ($0.001409) and not realizable.",
+    "One-shot static balances: 17 clones holding xRWA are fully drained in one pass; loops=0; no time-accrual/epoch stream; 27 other clones and new deployment count zero since block 1748603.",
+    "ETH bridge/repatriation uneconomic: Asset Chain Bridge USDT fulfillment on Ethereum costs >$0.01 gross; native RWA/source gas and bridge claim exceed value; net to ETH treasury $0.",
+    "Dossier claimed legacy sub-1-token xRWA not extractable; live fork proves top-up+legacy buy unlocks all 6.8300439 xRWA (still <$5). Dossier also valued at stale oracle; live DEX is 8.55x lower. What would flip: extractable xRWA >= ~3,383,000 at current DEX price (or original-token exit liquidity plus much larger balance).",
+    "Flashloan does not change value: Uni V3 xRWA/USDT pool can flash 0.0157852 xRWA for 0.3% fee = 0.00004736 xRWA ($7e-8), repay 0.0158325 xRWA; working capital is already dust $0.0000234."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: MoonPie/SafeLaunch clones fixed/upgraded or another caller initializes first",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight exact clone/impl/xRWA codehashes, balances and oracle; submit sorted quickly via private/own RPC"
+    },
+    {
+      "risk": "Smart contract: legacy quote/payment threshold rounding causes PurchaseExceedsSupply or 0-token buy",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Hardcoded per-clone 1-token payment thresholds verified in fork; require quote(payment)==1e18 and clone balance zero in script; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: xRWA blacklist/lock activated by multisig",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live isLockActive=false and attacker not blacklisted; preflight; multisig could freeze accounts later"
+    },
+    {
+      "risk": "Market: xRWA DEX price falls or slippage/fee; stale oracle overstates by 8.55x",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Value at live Uni V3 slot0 price $0.001478 with 0.3% fee; dust size negligible price impact; Arbitrum route checked lower"
+    },
+    {
+      "risk": "Execution: gas spike, revert, nonce/RPC failure, key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run fork, env-only PRIVATE_KEY, status preflight, own node; worst-case gas ~$0.00001 plus stuck top-up ~$0.0014"
+    },
+    {
+      "risk": "MEV/front-run/ordering: public copycat sees permissionless __initialize and takes clone first",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Private/own validator RPC, highest-balance-first minimal top-up order, atomic per-clone calls; loss bounded by gas/top-up"
+    },
+    {
+      "risk": "Bridge: ETH<->Asset Chain bridge/claim liveness, Ethereum gas, 3-relayer consensus",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for $0.01 gross; if tested use native BridgeAssist with fee=0/limit/paused checks, MoonPie bridge fallback/CEX; net to ETH $0"
+    },
+    {
+      "risk": "Regulatory/legal: none material for permissionless takeover of uninitialized public contracts",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, lawful jurisdiction, no KYC/allowlist on path, no security sale"
+    },
+    {
+      "risk": "Counterparty/admin: factory/oracle/xRWA multisig, upgradeable bridge proxies",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Path does not rely on admin action; preflight codehashes/oracle; multisig can still blacklist or pause future"
+    },
+    {
+      "risk": "Token behavior: xRWA ERC20 standard 18 decimals; legacy tokens unverified but no value/exit relied on",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork exercises deployed xRWA transfers and legacy bytecode; original tokens have zero Uni V3 pools and are not counted"
+    },
+    {
+      "risk": "Worst-case loss: gas plus at most one stranded top-up if a broadcast transfer lands and init/buy fails; bridge attempt loses >$0.50",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run and preflight; per-clone tx order; recovery instructions in README; do not bridge"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/MoonpieSweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/MoonpieFresh.t.sol",
+    "evidence/asset_chain_live_state.json",
+    "evidence/bridge_route_live_reads.json",
+    "evidence/dry_run_simulation.log",
+    "evidence/economics.json",
+    "evidence/fork_test.log",
+    "evidence/legacy_topup_thresholds.log",
+    "evidence/sibling_chain_code_checks.json",
+    "verdict.json"
+  ]
+}

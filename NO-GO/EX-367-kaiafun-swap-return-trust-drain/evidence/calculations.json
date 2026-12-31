@@ -1,0 +1,42 @@
+{
+  "pin_block": 236393763,
+  "dossier_pin_block": 236269671,
+  "gross": {
+    "wklay_wei": 1533647943202215277,
+    "wklay": 1.5336479432022152,
+    "usd": 0.03636527881498165,
+    "diamond_wklay_before_wei": 1533647943202215857,
+    "diamond_wklay_after_wei": 580,
+    "attacker_wklay_profit_wei": 1533647943202215277,
+    "note": "WKLAY unwraps 1:1 to KAIA via WKLAY.withdraw"
+  },
+  "costs": {
+    "gas_used_conservative": 2300000,
+    "gas_price_wei": 27500000000,
+    "gas_kaia": 0.06325,
+    "gas_usd": 0.00149976002983125,
+    "fork_measured_deploy_gas": 907053,
+    "fork_measured_drain_gas": 1247198,
+    "note": "Includes intrinsic/calldata buffer over measured 2,154,251 gas."
+  },
+  "local_net_usd": 0.034866,
+  "local_net_kaia": 1.470398,
+  "eth_treasury_net_usd": 0.0,
+  "eth_treasury_reason": "Kaia Bridge Aggregator provider minimums ~0.06 USDT (Rhino) to 0.2-1 USDT (Layerswap), plus swap gas/fee and CEX withdrawal minima > $0.06; gross is $0.0364 so treasury net after bridge is <= $0.00. Keep as dust only.",
+  "min_capital": {
+    "local_gas_only_kaia": 0.06325,
+    "local_gas_only_usd": 0.0015,
+    "cold_eth_bridge_min_usd": 0.06,
+    "principal_usd": 0,
+    "budget_usd": 500
+  },
+  "threshold_gap": "Local net $0.0349 is ~143x below the $5 GO threshold.",
+  "dossier_reconciliation": {
+    "dossier_claims": "fork PoC net 1.533647943202215277 WKLAY; no timing prerequisite; atomic-ish immediate sell; gas ~3,020,872.",
+    "fresh_observations": "fresh pin same WKLAY balance 1533647943202215857 and same profit 1533647943202215277 wei; BUT deployed diamond reverts same-block sell with \"Modifiers: one block, one function\" \u2014 vm.roll required; exploit is non-atomic two-block. Optimized helper total gas 2.15M (deploy 0.907M + drain 1.247M) vs dossier 3.02M; economics still << $5."
+  },
+  "prices": {
+    "kaia_usd": 0.023711621025,
+    "eth_usd": 1541.93
+  }
+}

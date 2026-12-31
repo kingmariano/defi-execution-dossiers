@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-77",
+  "protocol": "Chisino (pUSD StableYieldWrapper / ScratchGame / FeeDistributor JIT yield reward capture)",
+  "chain": "MegaETH mainnet",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -2.58,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 2.0,
+  "loops": 0,
+  "maturity_days": 65.43,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live pendingYieldAssets is 3.470049 pUSD at block 35105418, 4.0x below the 13.732339 pUSD Aave flashloan break-even and 7.2x below the $500-budget direct-capital break-even 25.026417 pUSD",
+    "All current-state sizes lose money: optimal Aave flashloan X=765.41 USDm nets -2.817 pUSD before gas (guard sim at block 35106516: X=766.08, net -2.8167); $500 direct capital nets -2.584 pUSD (fork measured -2.584122); unlimited own-capital asymptote -1.265 pUSD",
+    "Yield accrual at measured 0.15683908 pUSD/day requires 65.43 days to flashloan break-even (2027-02-25T11:42:31Z) and 154.02 days for $5 net (2027-05-25T01:56:13Z); no permissionless way to manufacture yield",
+    "No fund lock (flashloan route gas/bridge only, min ~$2); no positive verdict category fits while expected net is negative -> no_go",
+    "One-shot race: any play() harvests pending yield and resets the bucket; MegaETH single sequencer sees pending tx, no private bundle",
+    "USDm exit/bridge quotes UNVERIFIED (LI.FI 429); negative live net is decisive independent of exit"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

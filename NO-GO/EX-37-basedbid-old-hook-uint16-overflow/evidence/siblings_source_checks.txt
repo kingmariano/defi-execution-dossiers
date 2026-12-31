@@ -1,0 +1,10 @@
+Vulnerability status of BasedBid hooks (from archived Etherscan verified sources in wave_10/work/basedbid/raw/hooksrc_*):
+- Ethereum 0xe4544f99e39B0d120366814F9C84a6BeAb2350CC (target, code hash 0x3fc025...e912): BasedBidHookLib.validateAndSetDistribution uses `uint16 total = ... + ... + ...;` and `unchecked { total += customWalletBps[i]; }`; distributeFees uses rewardAmt = amount * rewardFeeBps / nonLiqBps and no notDuringDistribution guard -> vulnerable.
+- Ethereum 0x72ec860218a711e54c7ca5a390c9a625947890cc (3 pools): validation moved to BasedBidHookViewLib but uses uint256 checked sum and per-field <= BPS reverts ("F-01 ... prior version summed into uint16 inside unchecked block") -> fixed.
+- Ethereum 0x558c8768a17ddcabbdbdd75a99433609933fdacc (9 pools): same uint256 checked validation with F-01 comment -> fixed.
+- Base 0x4d667e420bd4a42969cb27251a3f9a24661fd0cc, 0xea6e57d5fa362c1fba4f52ee19138a4e79f310cc: same uint16 unchecked validation -> vulnerable, live native claims dust.
+- BSC 0x80daefefb1fc0942c7ac6cc65766a9bb085990cc, 0x8e6b0a1b73f8ecf08bbb910c283cb3f4077d50cc: same uint16 unchecked validation -> vulnerable, live native claims dust/zero.
+- Robinhood 0x2485f30207230128276da25ca030c77ea3ddd0cc: same uint16 unchecked validation -> vulnerable, live native claims dust.
+- Arc 0x2ff97fd4a58c653aade8f968e98de577b8d65acc, 0x5436513a25c5fe04bb7c1f16bc6a6aa988835acc, 0x0be4c82f9b4791076aaeca04996db454747a1acc: fixed uint256 validation F-01 -> not vulnerable despite larger native claims.
+- Robinhood/Base/BSC other hooks (0x7358, 0xcb9d, 0x30f2, 0x6b71, etc.) are fixed-source generations.
+Sibling live balances at recheck (siblings_live.json): Base 58,484,712 / 10,008 wei; BSC 0 / 90,896,090,117 wei; Robinhood 3,183,863,930,145 wei native claims — all dust relative to Ethereum target.

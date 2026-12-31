@@ -1,0 +1,83 @@
+{
+  "pin": {
+    "chain": "ethereum",
+    "chain_id": 1,
+    "block": 26702791,
+    "hash": "0xde619f0fdbe7b64355df35c9ec85567434ec667f7874e113124c8ea7cb101c03",
+    "timestamp": 1798146215,
+    "time_iso": "2026-12-24T21:03:35+00:00",
+    "eth_gas_price_wei": 104505216,
+    "eth_usd": 1536.88422286
+  },
+  "live_state": {
+    "usdc_balance_proxy_raw": 710762302,
+    "usdc_balance_proxy": 710.762302,
+    "old_eth_test_bridge_usdc_raw": 1083428,
+    "old_eth_test_bridge_usdc": 1.083428,
+    "polygon_legacy_usdc_total": 608.299222,
+    "polygon_nonzero_rollups": 14,
+    "polygon_total_rollups": 35,
+    "blockHeight": 33216759,
+    "currentRootHash": "0x0a02e932ec73cc74a38dc6437e1bc19c81cf7e88906f6553e0a8f4a500797a02",
+    "version": 2,
+    "owner_safe": "0x230Dfb03F078B0d5E705F4624fCC915f3126B40f",
+    "safe_threshold": 2,
+    "safe_owners": 4,
+    "proxy_admin": "0xfe455bacaf1968f1ae6a322b8ffbe56840e2f590",
+    "verifier_key": "0x0701c58cb73e870b8da74294bb1a820e346546e4d3cdca393aa84d3716d3787c",
+    "verifier": "0x14DACD534ddc676601B27f41Eb541a7951524a2F",
+    "verifier_messages_length": 1000,
+    "prover": "0x5343B904Bf837Befb2f5A256B0CD5fbF30503D38",
+    "validator": "0x41582701CB3117680687Df80bD5a2ca971bDA964",
+    "last_rollup_verified_block": 26046439,
+    "last_proxy_log_block": 26058633
+  },
+  "code_hashes": {
+    "proxy_keccak": "0x8568655fd9a85715edcfd5cc750e5c80aab3c5e1215677003f56f2d85cc4b8da",
+    "proxy_len": 806,
+    "impl_keccak": "0x4d0ae128df2dcaae123f8802479fc3c4fcd4563b4caedb1ac14759f165323b73",
+    "impl_len": 12734,
+    "verifier_keccak": "0xda23a6ab8bd6575b7f8f06a10e7da972890b2bc19b833044fdfbef1bcc2ca6fb",
+    "verifier_len": 23661,
+    "admin_keccak": "0x3df9e86dd3c9cbafa900817a50ca434fafe3b0467f0cf2d3c193cd37e548a2ea",
+    "owner_safe_keccak": "0xb89c1b3bdf2cf8827818646bce9a8f6e372885f8c55e5c07acbd307cb133b000"
+  },
+  "gate": {
+    "verifyRollup_selector": "0xb8cdbd27",
+    "modifier": "onlyProver: require(provers[msg.sender] == 1, 'You are not a prover')",
+    "attacker_eth_call_result": "revert 'You are not a prover'",
+    "validator_signature_required": "minValidators = validatorsArray.length*2/3+1 = 1; signer must be in validatorSets[0] = [0x41582701CB3117680687Df80bD5a2ca971bDA964]",
+    "verifier_soundness": "deployed verifier 0x14DACD... (codehash 0xda23a6ab... unchanged) accepted invalid burn proof in historical exploit; verifyCommitHash is empty placeholder",
+    "historical_exploit": {
+      "tx1": "0xf43abdac5422087f645d77923eb1c825178bff3eb86d17d40fa18d89701e1814",
+      "tx1_paid_usdc": 1828589.378132,
+      "tx2": "0xda88fb9273c703a4d2647c744362f58b6db4e104d7a203a75d4b67e3d54858c8",
+      "tx2_paid_usdc": 90202.820016,
+      "attacker_direct_total_usdc": 1918792.198148,
+      "reported_gross_loss_usdc": 1918793.198148
+    }
+  },
+  "economics_now": {
+    "realizable_unprivileged_usd": 0,
+    "attempt_gas_usd": 0.0048,
+    "min_capital_usd": 0.0048,
+    "expected_profit_now_usd": 0,
+    "max_profit_unprivileged_usd": 0,
+    "conditional_if_prover_resumes_gross_usdc": 710.762302,
+    "conditional_gas_estimate_usd": "~0.5-2 at 0.1045 gwei depending proof size; not realizable now"
+  },
+  "flashloan": {
+    "feasible": false,
+    "provider": "none",
+    "fee_usd": 0,
+    "reason": "zero principal needed (gas only); cannot bypass onlyProver with any flashloaned asset; bridge payout is raw USDC transfer inside verifyRollup"
+  },
+  "reconciliation_vs_dossier": {
+    "usdc_balance_dossier": "710.762302 at block 26693702; live 710.762302 at block 26702791 unchanged",
+    "blockHeight_root": "equal (33,216,759 / 0x0a02e932...)",
+    "verifier_impl_hashes": "equal to dossier values at fresh pin",
+    "last_rollup_verified": "dossier last block 26,046,439; live scan confirms max RollupVerified block 26,046,439; zero after",
+    "post_exploit_logs": "dossier said 16 Burned + 2 MintAdded after exploit; live scan confirms 16 Burned + 2 MintAdded after block 26,046,439 (Burned max 26,047,221; MintAdded at 26,058,629/33); last log block 26,058,633",
+    "legacy_balances": "old ETH test 1.083428 USDC and Polygon 14/35 rollups total 608.299222 USDC match dossier exactly"
+  }
+}

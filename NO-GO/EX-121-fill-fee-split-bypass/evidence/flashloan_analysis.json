@@ -1,0 +1,22 @@
+{
+ "final_determination": "impossible / unnecessary (no live extractable asset; modeled path requires future third-party fees; capital for launch is dust ~0.03-0.05 SOL; no flashloan helps)",
+ "hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "result": "Not applicable/impossible: there is no upfront token to borrow that creates value atomically. Existing launch quote balances are all 0 raw WSOL; existing launches have caller==launch.creator gate (fresh control fails Custom(6000) for attacker). Attacker-created launch starts with 0 fees and needs future third-party trading to accrue fees; flashloan cannot borrow future fees and must be repaid same tx.",
+   "live_balances_raw": 0
+  },
+  "2_acquisition_only_flashloan": {
+   "result": "Not viable: no token acquisition generates fees; self-trading to manufacture fees pays 100 bps swap fee + DLMM/pool fees, while bypass only recovers the 50% platform share of fees (e.g., pay 100M raw for 100M fees, recover at most 100M via bypass minus protocol/LP/price impact, net negative even before 0.3% flash fee).",
+   "modeled_best_case": "100M raw WSOL self-trade -> at best recover 100M raw via inflated LP position but pays 100 bps fees + 20% DLMM protocol fee + slippage; net negative; no atomic profit."
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+   "result": "Not applicable: launch DLMM position NFT/pool is owned by launch PDA; remove_liquidity/remove_position/close_position selectors forbidden by pro_cpi allowlist (30/43 forbidden per dossier fuzz; fresh deployed ELF hash unchanged); no lending/borrow market for launch PDA position or future fees."
+  },
+  "4_flashloan_collateralized_loop": {
+   "result": "Not possible: future launch fees are not a tokenized receivable/collateral; no loan market prices them; launch PDA signs only allowlisted DLMM instructions (claim_fee/swap), not arbitrary collateral transfer; leverage cannot manufacture third-party fees."
+  },
+  "5_cross_chain_non_atomic": {
+   "result": "Only non-atomic route (new launch + wait for third-party trading volume) yields no current value; no permissionless trigger can manufacture third-party trading volume profitably; existing launches belong to other creators and have 0 quote balances. So no realizable value now; future conditional fees only."
+  }
+ }
+}

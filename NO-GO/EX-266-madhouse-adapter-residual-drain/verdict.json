@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-266",
+  "protocol": "Madhouse",
+  "chain": "Monad",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 135173025,
+  "state_checked_at": "2026-12-30T01:28:39Z",
+  "min_capital_usd": 2.056,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (unnecessary: capital 5 WMON + 2 USDC = $2.045 + ~$0.012 gas, under $500 budget; any fee reduces <$1 net)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.834,
+  "max_profit_usd": 0.834,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Circle CCTP ETH->Monad USDC (0 bps protocol fee, ~13-19 min standard) + Across/Relay or MonadBridge (Wormhole NTT/Axelar) for MON gas; live LI.FI/Relay quote 0.01 ETH ($15.409)->15.3037 USDC (0.71% cost, ~1s)",
+  "bridge_route_chain_to_eth": "Relay/Across/LI.FI Monad->Ethereum (live quote 0.7 USDC->0.000437 ETH ~$0.673 after $0.0264 fees = 3.77%); fallback Circle CCTP USDC->ETH; unwrap WMON to MON for MonadBridge",
+  "private_mempool": "No global public mempool or private relay on Monad; RPC forwards to next 3 leaders' local mempools; atomic per-drain call via direct/own RPC + priority fee",
+  "siblings": [
+    "Target adapter 0x478152a1F8cD3FDd75309CC642376ef9655d50b1: 21.547543 WMON + 0.658284 USDC (~$0.850) - LIVE, only valuable adapter",
+    "Other 22 Madhouse adapters: 0 native/WMON/USDC; spam dust only - $0 extractable",
+    "21 additional token balances on target adapter: unpriced spam/dust (no DefiLlama feed) - $0 realizable",
+    "Similar-class aggregator dust sweeps EX-233/235/264/268: distinct contracts/chains - no duplicate target"
+  ],
+  "blockers": [
+    "Profit < $5: max extractable ~$0.834 net ($0.84622 gross drain; adapter total value $0.85048) after gas and 1% iZiSwap pool fee, ~6x below $5 floor",
+    "No time-accruing/repeatable stream: adapter residual static since 2025-11-24 (one inbound WMON/USDC event); one-shot drain to 3 wei WMON / 0 USDC",
+    "Bridge-back of ~$0.70 costs ~$0.026 (3.77%) per LI.FI quote, reducing realizable net to ~$0.70-0.80; owner can rescue residual any time",
+    "Verdict flips to GO only if adapter residual grows above ~$5 (e.g., ~560 WMON or WMON+USDC equivalent)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract / proxy upgrade / pause of adapter or iZiSwap",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pinned code hash and EIP-1967 impl slot match dossier; fresh fork 2/2 PASS; no pause seen in path"
+    },
+    {
+      "risk": "Hidden caller guard / adapter function revert",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Direct unprivileged call from test contract succeeded on deployed bytecode at fresh block; selector 0x5566c1d9 present"
+    },
+    {
+      "risk": "Market / price / exit liquidity (WMON/USDC)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "WMON unwraps 1:1 to MON; USDC canonical; live LI.FI quote for bridge; only ~$0.85 exposure"
+    },
+    {
+      "risk": "Execution / gas / RPC / nonce",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain-id preflight (143), balance checks, atomic seed+drain calls, simulate with run.sh before submit"
+    },
+    {
+      "risk": "MEV / front-running / copycat",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No Monad private relay; each drain call atomic; direct RPC + priority fee; worst-case loss gas + ~1% seed fee <$0.02"
+    },
+    {
+      "risk": "Bridge / funding / repatriation failure or fixed fees",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Relay/CCTP live quoted; test small; fallback CEX or swap to USDC; fixed costs make tiny profit uneconomic"
+    },
+    {
+      "risk": "Regulatory / legal / sanctions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless sweep of protocol dust; no KYC/allowlist in path; assess jurisdiction"
+    },
+    {
+      "risk": "Counterparty / admin rescue or upgrade",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Execute promptly; monitor owner 0x64ce225A... rescueTokens; no approvals or locks"
+    },
+    {
+      "risk": "Token behavior (USDC blacklist / WMON)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard canonical tokens, tiny amount; no unusual hooks observed in fork"
+    },
+    {
+      "risk": "Oracle failure (unused)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No oracle in exploit path; prices used only for valuation reporting"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/src/MadhouseDrainer.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/adapter_all_token_balances.json",
+    "evidence/adapter_token_history.json",
+    "evidence/bridge_quotes_lifi.json",
+    "evidence/broadcast_pkg_fork_test.log",
+    "evidence/calculations.json",
+    "evidence/codehashes.json",
+    "evidence/fork_poc_fresh.log",
+    "evidence/live_state_monad.json",
+    "evidence/prices_llama.json",
+    "verdict.json"
+  ]
+}

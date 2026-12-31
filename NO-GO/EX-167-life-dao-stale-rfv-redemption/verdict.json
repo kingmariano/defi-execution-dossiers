@@ -1,0 +1,116 @@
+{
+ "ex_id": "EX-167",
+ "protocol": "Life DAO",
+ "chain": "Avalanche",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 104005344,
+ "state_checked_at": "2026-12-24T20:38:37Z",
+ "min_capital_usd": 3.0733,
+ "flashloan_feasible": false,
+ "flashloan_provider": "unnecessary - required MIM 0.002871635267887521 = $0.00004527; gas $0.04167; Balancer Vault MIM balance 0, Aave V3 MIM reserve tokens zero/inactive; UniV2 LF flash swap possible in principle with 0.3% fee (~$0.00000014) but cannot lift <$5 result",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -14.878,
+ "max_profit_usd": 0.153389,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Avalanche Bridge Ethereum 0x8EB8a3b98659Cce290402893d0123abb75E3ab28 -> Avalanche 0xEb1bB70123B2f43419d070d7fDE5618971cc2F8f; ETH arrives as WETH.e 0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB; fee $3 flat for WETH (0.025% min $3 max $250 other tokens), ~20 min (96 Ethereum confirmations), Ethereum L1 gas ~$0.0316 at 0.342 gwei; then swap WETH.e->AVAX gas and MIM on TraderJoe. Fallback CEX AVAX withdrawal or third-party Relay/Li.fi/Stargate (quote UNVERIFIED).",
+ "bridge_route_chain_to_eth": "Avalanche Bridge 0xEb1b... -> Ethereum 0x8EB8...; USDC.e offboard enabled, fee 0.1% min $12 max $1000 (WETH offboard $20 min). 0.195145 USDC.e is 61x below $12 minimum; can swap to native USDC on TraderJoe pair 0x2a8a315e82f85d1f0658c5d66a452bbdd9356783 (240,454 USDC.e / 240,016 USDC, 0.3% fee) then bridge/CCTP still uneconomic; CEX fallback not economic. Realizable to ETH treasury $0.",
+ "private_mempool": "Avalanche C-Chain has no standard Flashbots/MEV-Blocker private relay; 4-tx EOA sequence is non-atomic and a copycat/validator can call redemption first. Mitigation: atomic helper contract (adds ~0.6-0.8M gas, net falls to ~$0.067) or private/own RPC; dust value makes ordering defense uneconomic.",
+ "siblings": [
+  "Old LifeRedistribution 0x921E40DbFdA4B3C7339f6F7D197e2C021160eC8b (Avalanche, target): 195,145 raw USDC.e ($0.195106) + 670,729.756522482 LF; RFV=558; permissionless swap; fork-proven; single-chain net $0.15339, one-shot.",
+  "LifeRedistribution V2 0xC432EEc308E35382C580Dd930a5d629f3Da12552 (Avalanche): 694,063.706358 USDC.e ($694k) + 8,514.03 nLF; not unprivileged - requires nLF; nLF 0x9D000eA13463cC21a59775FBA4C92d7e02e2a0a6 supply 132,898.1, owner EOA 0xf643..., no TraderJoe pairs nLF/MIM, nLF/USDC, nLF/WAVAX; exact V2 source gate UNVERIFIED via Etherscan (dossier cites Snowtrace verified owner-only nLF mint).",
+  "TraderJoe LF/MIM pair 0xd7cDC2e47aB29a6b651704e39374Bb9857F02e02: 59.154789 MIM / 722.623268 LF (~$1.38); acquisition venue, not a cap (need 0.034972401 LF).",
+  "TraderJoe LF/USDC.e pair 0x797984e905e838e0683b0543fb98a53961d80316: 133,267 raw LF / 22 raw USDC.e ($0.000022) dust, no exit.",
+  "USDC.e exit pools: USDC.e/native USDC 0x2a8a... reserves 240,454.247424 USDC.e / 240,016.085846 USDC; USDC.e/WAVAX 0xa389... 169,103.963433 USDC.e / 29,592.8036 WAVAX; deep exit for 0.195 USDC.e.",
+  "TimeTreasury 0x1E63a2eB2827db56d3CB1e1FF17ef1040B2d3D3f / TimeStaking 0x3c09... legacy family: manager-only / 1:1 stake-unstake, no free extraction (dossier lineage; details not individually fork-tested UNVERIFIED); no duplicate EX report/dossier."
+ ],
+ "blockers": [
+  "Profit below $5 threshold: single-chain maximum net now $0.15339 (gross USDC.e $0.195106 - MIM $0.000045 - gas $0.04167 at 20 gwei); after USDC.e->native USDC swap $0.14692; ~33x below $5.",
+  "Cross-chain ETH-treasury economics negative: Avalanche Bridge inbound WETH minimum fee $3 + Ethereum L1 gas $0.0316 + outbound USDC.e minimum fee $12 => treasury roundtrip net -$14.878; 0.195145 USDC.e is 61x below $12 outbound minimum and realizable to ETH treasury $0.",
+  "One-shot / not loopable: full drain empties USDC.e balance to 0; second redemption with 1 wei LF pays 0 (negative control PASS); fixed residual 0.195145 USDC.e.",
+  "Owner sweep/front-run risk: owner EOA 0xf64355CCb38874DBDAAe3d604D306A8bA2c8388a can call transfer(owner,USDC.balanceOf,USDC) or setRfv(0) at any time; any copycat can execute the public 4-tx sequence first.",
+  "V2 sibling 694,063.706358 USDC.e is not unprivileged-extractable: requires nLF with no DEX pair liquidity and owner-only mint (live owner EOA; no nLF/MIM, nLF/USDC, nLF/WAVAX TraderJoe pairs)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: old LifeRedistribution verified permissionless swap; source/codehash live; standard LF/USDC.e tokens",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verified source and fork test at pin 103874586; exact rounding drain 195,145 USDC.e; no hidden role/pause"
+  },
+  {
+   "risk": "Market: thin MIM/LF pair (59.15 MIM / 722.62 LF) and USDC.e peg; required 0.035 LF/0.00287 MIM is negligible; USDC.e exit deep ($240k)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Amounts tiny vs reserves; quote exact; USDC.e valued $0.9998"
+  },
+  {
+   "risk": "Execution: 4 sequential EOA transactions non-atomic, MIM stuck in pair if split, RPC/gas failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Run via one forge broadcast or atomic helper; preflight checks; total capital at risk $0.0417 on-chain"
+  },
+  {
+   "risk": "MEV/front-running: copycat/validator observes LF buy/approval and redeems 195,145 USDC.e first; no standard private relay on C-Chain",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Atomic helper or private RPC; prize $0.195 so unlikely; gas loss bounded ~$0.04"
+  },
+  {
+   "risk": "Bridge: Avalanche Bridge $3 inbound / $12 outbound minimum, ~20 min inbound, third-party quotes unverified",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not bridge dust from ETH treasury; realizable to treasury $0; stay on Avalanche or skip (NO-GO)"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless old contract, no KYC/allowlist; tiny residual",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Direct contract interaction only; no sanction nexus; bounded value"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA 0xf643... can sweep USDC.e or setRfv(0); Avalanche validators; nLF owner",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Execute immediately if at all; residual fixed 0.195145 USDC.e so loss bounded; owner not needed for exploit"
+  },
+  {
+   "risk": "Token behavior: USDC.e legacy bridged (no new onboards, offboard still enabled); LF standard 9-dec; no transfer fees",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verified decimals/balances/pairs; USDC.e swap to native USDC available but bridge minimum blocks ETH repatriation"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/LifeDaoDrain.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/LifeDaoDrain.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/LifeRedistribution.source.sol",
+  "evidence/aave_lender_check.json",
+  "evidence/avax_block_103874586.json",
+  "evidence/avax_block_104005344.json",
+  "evidence/avax_live_state.json",
+  "evidence/broadcast_dryrun_simulate.log",
+  "evidence/broadcast_guard_refusal.log",
+  "evidence/calculations.json",
+  "evidence/codehashes.json",
+  "evidence/defillama_prices.json",
+  "evidence/exit_liquidity_pin.json",
+  "evidence/fork_test_pin_103874586.log",
+  "evidence/mempool_and_bridge_notes.md",
+  "evidence/prior_overlap_check.txt",
+  "evidence/source_metadata.json",
+  "verdict.json"
+ ]
+}

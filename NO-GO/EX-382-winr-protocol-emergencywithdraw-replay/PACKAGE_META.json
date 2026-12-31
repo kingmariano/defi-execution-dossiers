@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-382",
+  "protocol": "WINR Protocol (WINREscrow; duplicate of JustBet EX-311)",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4898.56,
+  "min_capital_usd": 6.24,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Decisive blocker: own-leaf Merkle proof is not permissionlessly obtainable. Leaf=keccak256(bytes.concat(keccak256(abi.encode(msg.sender,amount,epoch)))) bound to msg.sender; only merkleRoots[epoch] is on-chain; fresh proof-surface check: selector 0xbc1b101b absent in 66 frontend JS chunks, sitemap 120 URLs no emergency/proof route, /emergency /recover /proof /merkle /verify /withdraw and /api/* all 404, last 60k blocks escrow logs = 58 Settled + 1 Deposited + 0 EmergencyWithdrawal.",
+    "Trigger requires off-chain settler EOA 0x308a0f4Fd17a4c4d4c0f57796F5eD73F1Ce50bFA to include attacker balance in a future settle root AND disclose sibling Merkle path; settle is onlySettler and cannot be forced. PoC succeeds only via vm.prank(settler) single-leaf root with empty proof, not available to real attacker.",
+    "Dossier economics overstated: 32.76M WINR headline nominal ~$24,585 counted NAV as cash; live Kyber full-escrow exit is 5,398.566824 USDC.e (78.04% haircut). PoC B=1M WINR costs ~$780 (> $500 budget); $500 budget k=2 theoretical net ~$427.78; theoretical max budget-capped $4,898.56 only if proof existed.",
+    "Duplicate: same deployed WINREscrow proxy/impl and root cause as EX-311 JustBet; parent must deduplicate and not create a duplicate GO.",
+    "What would flip verdict: public/verified operator proof-retrieval API or emergency tree publication for any user's own leaf against a settled root; then triggerable_conditional (~$427.78 at $500 k=2, ~$4,898.56 full-escrow exit ceiling).",
+    "UNVERIFIED: off-chain operator proof issuance policy; fallback bridge alternatives (Wormhole/Mayan/CEX); WINRBankroll/legacy contract re-audit beyond dossier/state check."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

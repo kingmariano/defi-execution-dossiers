@@ -1,0 +1,51 @@
+=== 0xA875 bindRoomAddr ===
+function bindRoomAddr(uint256 sharesSubject, uint timestamp, bytes memory _signature) payable external sharesCaller whenNotPaused ReentrancyLock returns (bool) {       
+     
+       
+        address addr_ =msg.sender;
+        uint256 supply = sharesSupply[sharesSubject];
+        if (supply == 0) {
+            buyInterShares(sharesSubject, 1, supply,1,timestamp,_signature);
+        }
+
+        if (roomId2AddrMap[sharesSubject] != address(0)) {
+            delete addr2RoomIdMap[roomId2AddrMap[sharesSubject]];
+            delete roomId2AddrMap[sharesSubject];
+        }
+        roomId2AddrMap[sharesSubject] = addr_;
+        addr2RoomIdMap[addr_] = sharesSubject;
+        return true;
+    }
+
+    function getBindRoomAddr( uint256 roomId ) public view  returns (address addr) {
+        return roomId2AddrMap[roomId];
+    }
+
+    fallback() external payable {
+        emit Deposit(msg.sender, msg.valu
+
+=== 0x0aae bindRoomAddr ===
+function bindRoomAddr(uint256 sharesSubject, uint timestamp, bytes memory _signature) payable external sharesCaller whenNotPaused ReentrancyLock returns (bool) {       
+     
+       
+        address addr_ =msg.sender;
+        uint256 supply = sharesSupply[sharesSubject];
+        if (supply == 0) {
+            buyInterShares(sharesSubject, 1, supply,1,timestamp,_signature);
+        }
+
+        if (roomId2AddrMap[sharesSubject] != address(0)) {
+            delete addr2RoomIdMap[roomId2AddrMap[sharesSubject]];
+            delete roomId2AddrMap[sharesSubject];
+        }
+        roomId2AddrMap[sharesSubject] = addr_;
+        addr2RoomIdMap[addr_] = sharesSubject;
+        return true;
+    }
+
+    function getBindRoomAddr( uint256 roomId ) public view  returns (address addr) {
+        return roomId2AddrMap[roomId];
+    }
+
+    fallback() external payable {
+        emit Deposit(msg.sender, msg.valu

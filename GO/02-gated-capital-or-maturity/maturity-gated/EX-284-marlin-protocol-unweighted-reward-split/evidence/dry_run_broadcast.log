@@ -1,0 +1,60 @@
+Preflight L2 OK chain=42161 RD_POND=41114810451310842209925294 RS_totalSupply=504677903833742802673936 rewardPerEpoch=2932843750000000000000
+[dry-run] running local fork exploit reproduction at pinned block 537908700
+No files changed, compilation skipped
+
+Ran 5 tests for test/DryRun.t.sol:FreshExploitTest
+[PASS] testA_FreshPin_5MPond() (gas: 6282568)
+Logs:
+  pin ts: 1798594286
+  e0: 134119
+  snapshot e0 after deposit: 0
+  target: 0xbA21C226a076f1Edd85c8FD40AdDb66E9705f612
+  targetEpoch: 134130
+  targetCommission: 10
+  attackerSnap: 5000000000000000000000000
+  totalSnap: 5504677903833742802673936
+  pendingBefore: 469171121702663966762484
+  reward: 1198761827954538956152
+  netProfit: 1198761827954538956151
+
+[PASS] testB_FreshPin_ScaledStake() (gas: 6237010)
+Logs:
+  target: 0xbA21C226a076f1Edd85c8FD40AdDb66E9705f612
+  targetEpoch: 134130
+  attackerSnap: 598000000000000000000000
+  totalSnap: 1102677903833742802673936
+  gasIssueTickets: 147223
+  gasWithdrawRewards: 202811
+  gasWithdrawStake: 254807
+  reward: 715726875195059811944
+  netProfit: 715726875195059811943
+
+[PASS] testC_SnapshotTimingAndNegativeControl() (gas: 772163)
+Logs:
+  balAt e0: 0
+  balAt e0+1: 1000000000000000000000
+  totalAt e0+1: 505677903833742802673936
+  negativeControlReward: 0
+
+[PASS] testD_GasMeasure() (gas: 927381)
+Logs:
+  gas depositAndSetSigner: 261152
+  gas createStashAndDelegate: 348456
+  targetPondAfter: 1
+
+[PASS] testE_FreshPin_PlanStake() (gas: 6236993)
+Logs:
+  target: 0xbA21C226a076f1Edd85c8FD40AdDb66E9705f612
+  targetEpoch: 134130
+  attackerSnap: 573824940364821200000000
+  totalSnap: 1078502844198564002673936
+  gasIssueTickets: 147223
+  gasWithdrawRewards: 202811
+  gasWithdrawStake: 254819
+  reward: 702187248484134479364
+  netProfit: 702187248484134479363
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 40.83ms (119.67ms CPU time)
+
+Ran 1 test suite in 41.32ms (40.83ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+DRY-RUN complete. No transaction was signed or broadcast.

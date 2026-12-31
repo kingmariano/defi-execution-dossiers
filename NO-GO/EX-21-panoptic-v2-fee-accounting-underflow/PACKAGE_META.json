@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-21",
+  "protocol": "Panoptic V2",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.013,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Guardian lock active: PanopticPool.isSafeMode()==3 at block 26682350 (RiskEngine lockMode adds 3); dispatch fresh-position branch reverts StaleOracle() (0x88cce429); RiskEngineV2.unlockPool is onlyGuardian with no permissionless trigger or scheduled date.",
+    "No unprivileged position ownership: fresh sender numberOfLegs==0; passing another holder's tokenId into dispatch enters fresh branch (s_positionBalance[msg.sender][tokenId]==0) and reverts StaleOracle; positions are internal per-account balances with no transfer function; short-leg settlement only credits when msg.sender==owner.",
+    "Third-party dispatchFrom on C084 reverted AccountInsolvent(0,4) (0xcdef092d) and credited attacker CT0/CT1 assets 0; owner C084 5-leg settlement under lock succeeded without revert but debited 2.693203 USDC + 0.000553309 WETH premium, no inflated underflow payout at current state.",
+    "Historical attacker contract 0x5714e9f17EA7660450F03F241574ef6D05940163 has 0 legs live; no reusable attacker-owned short position exists.",
+    "All 39 value-bearing sibling pools across Ethereum/Base/Robinhood remain guardian-locked (safeMode>=3); other chains have no value-bearing pools."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

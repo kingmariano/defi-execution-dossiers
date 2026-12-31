@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-96",
+  "protocol": "Pumper Launchpad (legacy PumperProtocolToken self-transfer balance inflation)",
+  "chain": "Stable",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 2.09,
+  "max_profit_usd": 2.09,
+  "min_capital_usd": 2.29,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Verified live cap: at fresh pin 51825229 total legacy custody is 4.382870827282748332 WgUSDT (~$4.38 at $1.00/WgUSDT), below the $5 GO floor before any cost; dossier pinned 51657011 totals match exactly",
+    "Verified mandatory cost: LayerZero USDT0 quoteSend Stable->Ethereum (EID 30101) nativeFee = 1.594217324596406049 USDT0 at block 51825312 (plus ~$0.08 Stable gas and ~$0.62 Ethereum funding) leaves max net ~$2.09; gross cap can never reach $5 from this bug family",
+    "Dossier omitted outbound bridge/funding costs; its 'net positive' PoC 1.1415 WgUSDT is gross of gas and ~$1.59 fixed repatriation fee",
+    "No provider/size/loop can exceed the fixed 4.38 WgUSDT live custody; only a future increase in legacy pool/reward balances above ~$7.5-8.0 gross (or elimination of outbound fees) would flip verdict"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

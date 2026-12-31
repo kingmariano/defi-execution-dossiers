@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-312",
+  "protocol": "Lympo",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.54,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Caller-bound signature gate: signed preimage includes msg.sender; fresh block 99,925,600 eth_call verify(top voucher, 0x611909...)=true but verify(attacker 0x...bEEF)=false; fork claim from attacker reverts 'invalid signature'; cannot forge backend verifyAddress 0x57765e6916408c2AC49ff84a8fb53d8c48738091 ECDSA signature",
+    "No permissionless claimant: all 386 unique historical claimants at fresh pin scanned (eth_getCode) = 378 EOAs + 8 23-byte EIP-7702 delegation accounts (5 MetaMask EIP7702StatelessDeleGator signature-gated, 2 receive-only Forwarder, 1 fixed-recipient sweeper to 0x000b300b0eb3d6cd66b53aa6fa557a6cd8c6ce99); none exposes unauthenticated call to claim; exploit requires private key/control of one of 386 past claimants (privileged/victim role we lack)",
+    "Bug itself confirmed but bounded: fork at fresh pin replays top 7,890 SPORT voucher 27x via trailing bytes to drain 213,030 SPORT (claim balance 213,548.461256456 -> 518.461256456; 28th reverts); 68 SPORT malleated high-s twin pays only original caller; drain only works for the bound claimant",
+    "Hypothetical exit only if claimant key controlled: 213,030 SPORT sold across only 3 QuickSwap V2 pools (TVL $273.8/$99.7/$38.9; 24h volume $1.3/$1.5/$0.13) yields 81.7009 WPOL + 53,342.34 TOWER + 57,595.44 REVV = $12.3832 gross, ~$12.2 net after $0.003 gas and ~$0.03-0.15 bridge; unprivileged attacker realizable value $0",
+    "No loop/maturity/manufacturable gate: single depleting drain of 27 vouchers; no time accrual, no permissionless trigger, flashloan unnecessary (gas $0.003, 0 SPORT principal) and no SPORT lender liquidity; not economically loopable",
+    "Dossier framing error: calls it EXTRACTABLE/conditional with net_usd=0 but does not quantify that the gate is a private key of one of 386 claimants (and that hypothetical exit is ~$12.4 gross); gate cannot be manufactured permissionlessly"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

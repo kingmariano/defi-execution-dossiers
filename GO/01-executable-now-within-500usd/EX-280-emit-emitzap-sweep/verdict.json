@@ -1,0 +1,104 @@
+{
+ "ex_id": "EX-280",
+ "protocol": "EMIT \u2014 EmitZap",
+ "chain": "PulseChain",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 28435178,
+ "state_checked_at": "2026-12-30T01:37:45Z",
+ "min_capital_usd": 27.76,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed \u2014 working capital 5,085,601 PLS = $25.23 + official bridge minimum 0.018 ETH = $27.66, far under $500; PulseX V2 EMIT/WPLS pair 0x1D05... holds 50,809.18 EMIT / 869,959,626.63 WPLS (flash-swappable); Aave V3 fork-copy at 0x87870... lacks EMIT/WPLS/bridged-WETH 0x02Dc reserves; Balancer Vault holds only 93.2785 WPLS (~$0.00046) and 0 EMIT; Uniswap V3 WPLS/WETH pools liquidity=0; Morpho code=0",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 54.25,
+ "max_profit_usd": 54.79,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> official PulseChain OmniBridge token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D (Ethereum) -> PulseChain mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef; 0% fee inbound, 65 ETH blocks (~13-19 min), min 0.018 ETH (~$27.66; PLS/WPLS mediator 0xe20E...->0x0e18... min 50,000 WPLS ~$0.25); receive bridged WETH 0x02DcdD04e3F455D838cd1249292C58f3B79e3C3C then swap ~$25.2 to WPLS on PulseX (0.2% fee). Fallback: PulseSwap/Hyperlane USDC, Liberty Swap, CEX.",
+ "bridge_route_chain_to_eth": "PulseChain profit WPLS/PLS -> swap to bridged WETH 0x02DcdD... on PulseX (0.2%) -> PulseChain token mediator 0x4fD0aaa... 0.30% fee, 65 PulseChain blocks (~11-15 min) -> claim via Ethereum 0x1715a3... (~200k L1 gas at 0.0854 gwei ~$0.026) -> unwrap WETH to ETH; min 0.018 WETH (~$27.66) met by ~$54 profit; net repatriated ~$54.25. Fallback: swap to USDC via PulseSwap/Hyperlane/CEX; WPLS mediator 0xe20E... min 50,000 WPLS.",
+ "private_mempool": "PulseChain has no Flashbots Protect. Use BlockFerret private RPC https://rpc.blockferret.win (chainId 369, no key; forwards signed txs privately through Vouch Orderflow Hub) or own full node/direct validator RPC; PulseChain MEV-Boost v1.9 fork exists. 8 owner-only atomic batches; never public mempool. Copycat can call zap permissionlessly; worst-case front-run loss gas + ~$3.8 EMIT roundtrip spread recoverable via finalize([]).",
+ "siblings": [
+  "EmitZap 0x61BA... is only live valuable target; old variants 0xB66C9D97404574517f0599aa151f9d4fdc050927 (4625B, hash 0xe7f6d7...) and 0xD74a3B78F40fBAb10a50e5A36905b9168ed31067 (5043B, hash 0x89373e...) hold 0 WPLS/WETH/WBTC/vPLS at pin",
+  "EMISSIONS 0x7Cc0... 95 pools; 32 tokens reachable (27 EMIT-paired + 4 WPLS pools); V1 pools 3,4,6,13 router-pair mismatch skipped; inaccessible UFO 0x49eD ($4.826), RHPEPE ($0.0099), VDO ($0.0033), MOST ($0.00065)",
+  "Same bug-class distinct targets EX-364 MintClub BSC, EX-232 Rubic, EX-235 Soheil.fi, EX-116 Dark Matter \u2014 no duplicate target/asset; pocs/INDEX 416 rows and local reports contain only EX-280"
+ ],
+ "blockers": [],
+ "risks": [
+  {
+   "risk": "Smart contract: owner EOA 0xb838... emergencyWithdraw rescue or future config/code changes",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehashes (Zap 0x549729..., EMISSIONS 0xfa3a35...), owner/config reads; execute promptly; abort on change; fork-verified at pin"
+  },
+  {
+   "risk": "Smart contract/token behavior: EMIT 5% transfer fee, LP-ratio donation, RHINO ~2% tax causes slippage/revert",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Exact fork sequence and EMIT prefund math; 2.5% RHINO buffer; net profit already after taxes/fees; abort on LP=0"
+  },
+  {
+   "risk": "Market: exit liquidity/price impact on 32 token sales; thin PulseX V2 pairs",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live reserves/quotes at pin; actual fork swaps executed for every token; realized net 11.044M WPLS; exclude unreachable dust"
+  },
+  {
+   "risk": "Execution: gas spike, tx revert, nonce/key handling, 45M block gas cap",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "8 batches <45M gas; conservative 0.0006339 PLS/gas; owner-only contract; env vars only; dry-run evidence; preflight checks"
+  },
+  {
+   "risk": "MEV/front-running: public mempool copycat calls zap first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "BlockFerret private RPC/Vouch or own node; atomic owner-only batches; worst-case recover capital via finalize([])"
+  },
+  {
+   "risk": "Bridge/cross-chain: PulseChain bridge delay/upgrade/0.3% fee, L1 gas, 0.018 ETH min",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Mediators/AMB code verified both chains; 0.3% fee ~$0.16 immaterial; fallback PulseSwap/Hyperlane/USDC/CEX; keep profit as PLS/WETH on PulseChain if return delayed"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/KYC/tax; public permissionless exploit",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "No CEX required; on-chain permissionless; legal review before publication/business use"
+  },
+  {
+   "risk": "Counterparty/admin: upgradeable official bridge admin keys, PulseX protocol risk, owner EOA",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Verify code hashes; execute promptly; consider bridging only after profit realized on PulseChain; fallback routes"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Sweep.s.sol",
+  "broadcast/src/EmitSweeper.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_and_private.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/emit_fork_harness.t.sol",
+  "evidence/emit_fork_sequence.log",
+  "evidence/pools_pin.json",
+  "evidence/reconciliation.json",
+  "evidence/rpc_state.json",
+  "evidence/siblings_duplicates.json",
+  "evidence/token_valuations.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

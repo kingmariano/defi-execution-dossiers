@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-215",
+  "protocol": "Dirol",
+  "chain": "Monad",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 1.54,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No realizable attacker profit: 1 WMON trade actual net -$0.000604 after gas (input 1 MON $0.008825, output 8,807 raw USDC $0.008805, gas $0.000584); every 0.1–5,000 WMON size has negative actual net (-$0.00044 to -$0.04396)",
+    "Fee bypass is avoided protocol fee on own swap, not cash received; live API calldata already sets quotedAmountOut=0; counterfactual fee-saved model at 1 WMON is +$0.002233 after gas (<$5); $5 fee-saved needs ~1,780 WMON notional while actual trade net remains negative",
+    "Cross-chain fixed costs: Relay ETH->MON 0.001 ETH funding loses $0.041463; Across USDC Monad->Ethereum min 1 USDC fee $0.024247 vs 8,807 raw USDC output; realizable value to ETH $0",
+    "Not loopable: no replenishing pool/claim, every swap loses gas+spread; Morpho Blue 0-fee WMON flashloan feasible/fork-tested but cannot make losing roundtrip profitable; Core holds 1 wei MON and no tokens/victim funds"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

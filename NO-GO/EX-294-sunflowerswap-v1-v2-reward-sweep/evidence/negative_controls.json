@@ -1,0 +1,35 @@
+{
+ "ex_id": "EX-294",
+ "controls": [
+  {
+   "name": "normal V2 staker cannot claim historical acc",
+   "observation": "Fresh V2 stake sets rewardDebt=user.amount*acc/1e12 at deposit; only subsequent acc growth is claimable. Dossier fork control PASS (test_control_fresh_v2_staker_no_retroactive_reward).",
+   "evidence": "research/.../sunflowerswap/evidence/poc_local.log"
+  },
+  {
+   "name": "V1 reward token has no exit",
+   "observation": "SFR_V1 0xe05e... has no V2 or V1 factory pair against WETH or PCC (getPair returns 0x0); its 25,893 SFR_V1 at V1 contract cannot be sold.",
+   "evidence": "v1_factory_and_sfrv1_pairs_eth_26739863.json"
+  },
+  {
+   "name": "Moonbeam secondary chain halted",
+   "observation": "Moonbeam frozen at block 16796699 (2026-08-10) after network halt; no transaction can be included; no migrated contracts on Base.",
+   "evidence": "dossier final_state.json and Moonbeam chain status"
+  },
+  {
+   "name": "No sibling value on other Ethereum contracts",
+   "observation": "V2 factory 15 pairs, V1 factory 3 pairs; only V2 pool3 has the V1 coupling; V1 staked PCC 422,249.265779 PCC; V2 SFR balance 0 at pin.",
+   "evidence": "live_state_eth_26739863.json; extra_reads_eth_26739863.json"
+  },
+  {
+   "name": "Flashloan does not change economics",
+   "observation": "Atomic Aave V3 WETH flashloan fork test PASS at pin: borrow 0.0005 WETH, fee 0.00000025 WETH (5 bps), net before gas 0.00000742264 WETH = $0.0114; but fresh 18-block accrual gross is $0.0160 and full-cycle gas ~$0.0424, net ~-$0.0266. Unnecessary because min capital ~$0.10 (10.86 PCC = $0.035 + gas).",
+   "evidence": "fork_test_eth_26739863.log test_aave_flashloan_atomic; extra_reads_eth_26739863.json aave_WETH_liquidity_in_aWETH=405054.6 WETH, premium=5"
+  },
+  {
+   "name": "Existing bots have already captured stream",
+   "observation": "2 distinct bot recipients (0xf393... contract and 0xd3cb... EIP-7702 designee) executed 28 sweeps in 10.09h; total 2.68828 SFR gross $2.845 vs measured gas $2.690 -> combined net $0.155; current gap 18 blocks, MC SFR=0; last gaps 41-72 blocks.",
+   "evidence": "competitor_sweeps_eth_26736935_26739935.json; calculations.json"
+  }
+ ]
+}

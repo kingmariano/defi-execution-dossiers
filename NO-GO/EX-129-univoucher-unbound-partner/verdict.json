@@ -1,0 +1,170 @@
+{
+ "ex_id": "EX-129",
+ "protocol": "UniVoucher",
+ "chain": "Base (+ Ethereum, BSC, Polygon, Arbitrum, Optimism, Avalanche)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 74767949,
+ "state_checked_at": "2026-12-24T20:26:05Z",
+ "min_capital_usd": 0.07695,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none/unnecessary: capital is dust gas=$0.00161; live Balancer V2 Vault 0xBA1222... holds 21.3016 WETH + 52,095.99 USDC fee 0 (fork-tested 0.01 WETH flashLoan repaid same tx fee=0), Aave V3 Pool premium 5 bps aWETH 0xd4a0... holds 18,699.428 WETH, Uniswap V3 0.05% pool 2,465.11 WETH/1,047,246.84 USDC, Morpho Blue 92,410.97 WETH; no principal acquired, gas cannot be flash-borrowed",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 1.5961,
+ "maturity_days": 0,
+ "maturity_date": "N/A (victim-signature-gated; no scheduled gate)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH mainnet -> Base via deBridge DLN (srcChainId 1 -> 8453, native ETH): live 0.00005 ETH ($0.07695) -> 0.000020904 ETH ($0.03217), delay ~2s (covers $0.00161 gas); 0.001 ETH ($1.539) -> 0.000969530 ETH ($1.492), 2s; 0.00002 ETH rejected ERROR_LOW_GIVE_AMOUNT. Fallback: canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (proofMaturityDelaySeconds=86400; slow 1-day+ withdrawal), or CEX withdraw to Base (tier UNVERIFIED).",
+ "bridge_route_chain_to_eth": "Base -> ETH mainnet via deBridge DLN (8453 -> 1, native ETH): live 0.001 ETH ($1.539) -> 0.000949652 ETH ($1.4615), delay 12s, fee ~$0.077; 0.0003 ETH -> 0.000250212 ETH; 0.02 ETH -> 0.019934734 ETH. Max Base 1% theoretical profit $1.60 becomes ~$1.46 net after bridge before funding; still <$5. Fallback canonical L1 bridge withdrawal (slow proof maturity) or CEX. Gas-token acquisition is native Base ETH via same bridge or existing Base ETH balance.",
+ "private_mempool": "Base is an L2 with centralized Coinbase sequencer and no public mempool; tx goes directly to sequencer. Exploit has no standalone Base trigger: victim-signed redeemCard must be observed in a public mempool/RPC relay (Ethereum mainnet/BSC/Polygon) or leaked; front-run is submitted atomically via protected/private Base RPC (PRIVATE_RPC_URL) or sequencer path. For Ethereum mainnet sibling use Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io: forge script script/BroadcastFrontrun.s.sol:BroadcastFrontrun --rpc-url $PRIVATE_RPC_URL --broadcast -vvv. Victim private submission eliminates attack.",
+ "siblings": [
+  {
+   "target": "EX-129 UniVoucher Base singleton",
+   "chain": "Base",
+   "address": "0x51553818203e38ce0E78e4dA05C07ac779ec5b58",
+   "tvl_or_liquidity": "$159.77 TVL (0.00062022 ETH + 158.5544 USDC + 0.286279 USDT); nextCardNumber=2828",
+   "estimated_extractable": "$0 now (no pending victim; active sample cards 1 wei); max $1.596 if a victim card equaled full TVL",
+   "status": "bug live fork-proven at block 74767949; victim-gated",
+   "evidence": "evidence/raw_live_base_pin.json; evidence/forge_live_fork.log"
+  },
+  {
+   "target": "UniVoucher Ethereum singleton",
+   "chain": "Ethereum",
+   "address": "0x51553818203e38ce0E78e4dA05C07ac779ec5b58",
+   "tvl_or_liquidity": "$5.62 (0.00281979 ETH + 1.095768 USDC + 0.19 USDT); nextCardNumber=39",
+   "estimated_extractable": "$0 now; max $0.0562",
+   "status": "same codehash; no pending victim",
+   "evidence": "evidence/raw_live_state_7chains.json"
+  },
+  {
+   "target": "UniVoucher BSC singleton",
+   "chain": "BSC",
+   "address": "0x51553818203e38ce0E78e4dA05C07ac779ec5b58",
+   "tvl_or_liquidity": "$4.45 (0.005653 BNB + 4.1862 USDT); nextCardNumber=1013",
+   "estimated_extractable": "$0 now; max $0.0445",
+   "status": "same codehash; no pending victim",
+   "evidence": "evidence/raw_live_state_7chains.json"
+  },
+  {
+   "target": "UniVoucher Polygon singleton",
+   "chain": "Polygon",
+   "address": "0x51553818203e38ce0E78e4dA05C07ac779ec5b58",
+   "tvl_or_liquidity": "$26.15 (0.1 POL + 0.85 USDC + 25.310748 USDT); nextCardNumber=103",
+   "estimated_extractable": "$0 now; max $0.2615",
+   "status": "same codehash; no pending victim",
+   "evidence": "evidence/raw_live_state_7chains.json"
+  },
+  {
+   "target": "UniVoucher Arbitrum/Optimism/Avalanche singletons",
+   "chain": "Arbitrum / Optimism / Avalanche",
+   "address": "0x51553818203e38ce0E78e4dA05C07ac779ec5b58 (all 3)",
+   "tvl_or_liquidity": "Arb $0.015; Optimism ~$0; Avalanche $0",
+   "estimated_extractable": "$0",
+   "status": "same codehash; no pending victim",
+   "evidence": "evidence/raw_live_state_7chains.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "pocs/INDEX.csv (223 dossiers), EX-01..EX-83 reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable": "no other dossier/report covers UniVoucher contract or partner-unbound bug",
+   "status": "checked",
+   "evidence": "pocs/INDEX.csv; research/campaigns/remaining-defi-categories/addresses/univoucher.json"
+  }
+ ],
+ "blockers": [
+  "Victim signature/tx required and untriggerable: redeemCard requires ECDSA signature from slotId (cardToSlot[cardId]) over 'Redeem card:'+cardId+'to:'+to; only partner is unbound. No pending victim tx/signature on chain or in Base mempool; live active sample cards 1022823-1022827 hold 1 wei each; 10,000-block Base logs for contract are empty; attacker cannot forge signature.",
+  "Hard live TVL cap <$5: total contract TVL across all 7 chains is $195.9967, Base $159.7658, Polygon $26.1485; 1% of entire Base TVL = $1.5977 (net $1.596 after $0.00161 gas), sum of 1% across all chains $1.9597; never reaches $5 GO threshold. Live sample dust cards yield 1 wei < gas.",
+  "Base has centralized sequencer and no public mempool, so even victim exposure on Base is absent without RPC leak; any victim using private submission eliminates the attack. Gas-only min capital $0.00161 (or $0.077 bridge funding), flashloan unnecessary; NO-GO blocker is victim dependency + cap."
+ ],
+ "risks": [
+  {
+   "risk": "No victim pending signed redemption / victim submits privately",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Cannot trigger; monitor only public mempools/RPC leaks; abort without victim calldata; NO-GO"
+  },
+  {
+   "risk": "Attacker cannot forge slotId signature or card inactive",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight getCardData active and simulation; ECDSA signature impossible to forge; no speculative tx"
+  },
+  {
+   "risk": "MEV/copycat races same leaked signature",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Single atomic tx; private/protected RPC; worst-case loss gas $0.00161"
+  },
+  {
+   "risk": "Base no public mempool / sequencer ordering hides victim tx",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No Base trigger; only public-mempool chains or leaked relays; victim private submission kills path"
+  },
+  {
+   "risk": "Smart contract change/upgrade/pause (none found)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Immutable singleton verified codehash all 7 chains; recheck code/fee before call"
+  },
+  {
+   "risk": "Market/token behavior (USDC/USDT/ETH)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Standard tokens live, no token acquisition; fee-on-transfer tokens not profitable"
+  },
+  {
+   "risk": "Bridge fixed fee/slippage exceeds small profit",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Do not bridge for <$2; deBridge 0.001 ETH costs ~$0.077; fallback CEX/canonical slow bridge; NO-GO"
+  },
+  {
+   "risk": "Execution/RPC/gas spike",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight chain id 8453, fee, active card; bounded gas; private RPC"
+  },
+  {
+   "risk": "Counterparty/owner admin functions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "withdrawFees only owner fees; abandoned-card owner cancel after 5 years only; cannot take active user cards early"
+  },
+  {
+   "risk": "Regulatory/legal (payments gift-card front-running)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Jurisdiction review; no execution recommended; NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/build_unsigned_tx.py",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/script/BroadcastFrontrun.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_template.json",
+  "evidence/UniVoucherLiveFork.t.sol",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/final_recheck.json",
+  "evidence/forge_live_fork.log",
+  "evidence/raw_bridge_routes.json",
+  "evidence/raw_debridge_tiny_eth_to_base.json",
+  "evidence/raw_live_base_pin.json",
+  "evidence/raw_live_state_7chains.json",
+  "evidence/raw_pol_price.json",
+  "verdict.json"
+ ]
+}

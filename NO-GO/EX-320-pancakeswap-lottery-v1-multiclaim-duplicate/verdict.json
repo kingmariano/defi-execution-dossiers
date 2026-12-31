@@ -1,0 +1,152 @@
+{
+ "ex_id": "EX-320",
+ "protocol": "PancakeSwap Lottery (Legacy V1)",
+ "chain": "BSC",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 142280124,
+ "state_checked_at": "2026-12-30T01:30:52Z",
+ "min_capital_usd": 14.25,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none: required asset is ERC-721 ownership of an unclaimed winning ticket; no PLT lending/flashloan market and no owner approval (getApproved=0, isApprovedForAll=0 for all 6 tickets/4 owners); CAKE flashloan cannot satisfy ownerOf(msg.sender)==ticket owner",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 1184.09,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "Ethereum -> BSC: Relay (https://api.relay.link/quote) ETH->USDT on BSC, live reference quote 0.002 ETH -> 3.057662 USDT (0.91% loss, ~1s), or CEX Binance ETH->BSC USDT/BNB withdrawal; BSC native gas token BNB via Relay ETH->BNB BSC or PancakeSwap. Gas price 0.05 gwei at pin; claim ~1.43M gas = ~$0.033.",
+ "bridge_route_chain_to_eth": "BSC -> Ethereum: CAKE -> USDT on PancakeSwap V2 CAKE/USDT pair 0xa39af17ce4a8eb807e076805da1e2b8ea7d0755b (0.25% fee; pinned reserves -> 1189.320142211173791735 USDT for 808.3459238095752 CAKE), then Relay BSC USDT -> Ethereum ETH quote 1189.320142211173791735 USDT -> 0.767213908924283434 ETH ($1184.140726; impact $3.948470 0.33%), ~4s. Fallback: CEX BSC USDT withdrawal (~$1-5 fee). NO-GO for fresh attacker because ticket not acquirable.",
+ "private_mempool": "BSC: bloXroute Protect BSC private RPC endpoint or 48Club validator private RPC; submit with PRIVATE_RPC_URL=<endpoint> CONFIRM_BROADCAST=YES ./submit.sh --broadcast (forge script --rpc-url $PRIVATE_RPC_URL --broadcast). Never use public BSC mempool. claim is owner-only so copycat cannot call multiClaim; private exit swap prevents sandwiching.",
+ "siblings": [
+  {
+   "target": "PancakeSwap Lottery V1 duplicate multiClaim (this)",
+   "chain": "BSC",
+   "address": "proxy 0x3C3f2049cc17C136a604bE23cF7E42745edf3b91; impl 0x1698E1C459c64bcf8f44D9116260080d15d79E09",
+   "liquidity_or_cap": "817.465310335513216964 CAKE contract balance; 6 unclaimed winning tickets x 9.623165759637802 CAKE",
+   "estimated_extractable": "$0 fresh attacker; $1184.09 theoretical if caller already owns a ticket",
+   "status": "LIVE, fork-proven at block 142280124; owner-gated (msg.sender==ownerOf)",
+   "evidence": "evidence/bsc_pinned_state.json; evidence/forge_live_verify.log"
+  },
+  {
+   "target": "ZoomSwap Lottery multiClaim duplicate (EX-92 sibling family)",
+   "chain": "IoTeX",
+   "address": "0x743eAE3D00CA22d62276D245689f8a11257265a7",
+   "liquidity_or_cap": "17,670.029868639837521 ZM; 119 unclaimed winning tickets held by 39 EOAs",
+   "estimated_extractable": "$0 fresh attacker; EX-92 NO-GO for same owner gate",
+   "status": "LIVE, prior report EX-92 NO-GO; same Pancake/Goose multiClaim bug family, different protocol/chain",
+   "evidence": "execution-campaign/reports/EX-92-zoomswap-lottery-multiclaim-duplicate/verdict.json"
+  },
+  {
+   "target": "PancakeSwap Lottery V2",
+   "chain": "BSC",
+   "address": "0x5aF6D33DE2ccEC94efb1bDF8f92Bd58085432d2c",
+   "liquidity_or_cap": "n/a",
+   "estimated_extractable": "$0",
+   "status": "Not affected: claimTickets zeroes owner per entry, requires msg.sender==owner, batch<=100 + nonReentrant",
+   "evidence": "dossier source review"
+  },
+  {
+   "target": "Other 5 unclaimed V1 winning tickets",
+   "chain": "BSC",
+   "address": "tickets 2164676, 2168392, 2171178, 2176951, 2176967",
+   "liquidity_or_cap": "same 817.465 CAKE V1 balance",
+   "estimated_extractable": "$0 fresh; same owner gate",
+   "status": "LIVE; owners are 3 other EOAs + 0x5baf...; all getApproved=0 and no operator approvals",
+   "evidence": "evidence/bsc_pinned_state.json"
+  }
+ ],
+ "blockers": [
+  "Owner-only gate: multiClaim loops require msg.sender == lotteryNFT.ownerOf(ticketId) for every array entry; fork tests show non-owner call reverts 'not from owner' (evidence/forge_live_verify.log) and broadcast preflight aborts for a fresh key (evidence/broadcast_abort_nonowner.log).",
+  "No permissionless acquisition: all 6 unclaimed winning V1 tickets are held by 4 EOAs (code size 0, nonces 12/197/8241/14355), getApproved=0 for all 6, isApprovedForAll=0 for OpenSea conduit/Seaport/Pancake NFT on all 4 owners, no ticket DEX/lending/flashloan market, and issueIndex=499/lastTimestamp=2021 means no new tickets can be bought; dossier's 'buy at entitlement' requires voluntary owner sale/transfer and is not available.",
+  "Fresh attacker expected profit = $0 (do not send funds). Bug is live and real; what would flip to GO: current owner transfers one of the six tickets to the attacker or a valid owner-signed marketplace order appears (theoretical net $1184.09, nominal capital ~$14.25 at entitlement + gas).",
+  "Dossier overstates acquisition: it assumes an attacker can buy a winning ticket from its owner at ~$14.30; this is a victim/owner-dependent action, not permissionless, and no on-chain listing/approval exists."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: V1 proxy upgraded/fixed or implementation changed before claim",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight EIP-1967 impl slot equals 0x1698E1C459c64bcf8f44D9116260080d15d79E09 and code hash check; abort on mismatch"
+  },
+  {
+   "risk": "Smart contract: ticket already claimed or duplicate count exceeds V1 CAKE balance",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight getClaimStatus==false; compute copies=floor(balance/reward); script enforces reward*copies<=balance"
+  },
+  {
+   "risk": "Market: CAKE price drop or DEX/bridge slippage on 808 CAKE exit",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Pinned reserves, PancakeSwap V2 minOut 1180 USDT, Relay quote; split exit if needed"
+  },
+  {
+   "risk": "Execution: wrong chain/key, RPC failure, nonce ordering",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "submit.sh checks chain id 56 and owner; env-only key; dry-run first; no key in files"
+  },
+  {
+   "risk": "MEV/front-running: sandwich on CAKE->USDT exit or copycat on claim",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "bloXroute/48Club private RPC for claim/exit; claim cannot be copied because ownerOf check"
+  },
+  {
+   "risk": "Bridge: Relay or CEX BSC->ETH failure/delay",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Relay quote ~4s; fallback CEX BSC USDT withdrawal or Across; funds remain on BSC until bridged"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions/jurisdiction on NFT/token sale",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless contracts; local legal review; no KYC on-chain"
+  },
+  {
+   "risk": "Counterparty/admin: V1 owner/admin Safe upgrades or sweeps residual CAKE",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Monitor EIP-1967 slot and V1 balance; claim promptly if already owner"
+  },
+  {
+   "risk": "Token behavior: CAKE blacklist/fee or NFT transfer restriction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Canonical CAKE; verify transfer/claim path dry-run; exit to USDT immediately"
+  },
+  {
+   "risk": "Victim/owner dependence: ticket owner will not sell or transfer ticket",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Decisive blocker for fresh attacker; no workaround; only act if you already own a ticket or receive one voluntarily"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/BroadcastMultiClaim.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/Ex320Live.t.sol",
+  "evidence/broadcast_abort_nonowner.log",
+  "evidence/bsc_pinned_state.json",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/forge_live_verify.log",
+  "evidence/pancake_exit_calc.json",
+  "evidence/pancake_routers_quote.json",
+  "evidence/relay_quote_cake_exit.json",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

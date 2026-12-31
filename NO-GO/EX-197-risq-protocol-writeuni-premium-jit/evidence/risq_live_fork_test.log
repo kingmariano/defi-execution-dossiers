@@ -1,0 +1,49 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 2.89s
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/RisqLive.t.sol:44:35:
+   |
+44 |     function pancakeCall(address, uint amount0, uint amount1, bytes calldata) external {
+   |                                   ^^^^^^^^^^^^
+
+
+Warning: the following cheatcode(s) are deprecated and will be removed in future versions:
+  snapshot(): replaced by `snapshotState`
+  revertTo(uint256): replaced by `revertToState`
+Ran 4 tests for test/RisqLive.t.sol:RisqLiveTest
+[PASS] test_exploit_x1_and_gas() (gas: 806132)
+Logs:
+  mint shares: 1000000000000000000000
+  withdraw amount: 1074295235580708506
+  final UNI: 1074295235580708506
+  profit wei UNI: 74295235580708506
+  gas approve: 56721
+  gas provide: 119891
+  gas unlock: 68257
+  gas withdraw: 95646
+
+[PASS] test_flashloan_pcs_pair_locked() (gas: 1192707)
+Logs:
+  pair token0 reserve: 252603148781433398364
+  pair token1 reserve: 26347272607495801115340
+  pair UNI balance: 26347272607495801115340
+  flashloan repay wei UNI: 1002506265664160402
+  flash fee wei UNI: 2506265664160402
+  helper shares locked: 1000000000000000000000
+  helper prefund before: 1002506265664160402
+  helper UNI after: 0
+
+[PASS] test_optimizer_within_500() (gas: 88668160)
+Logs:
+  best X wei: 115000000000000000000
+  best profit wei UNI: 147309518823818589
+
+[PASS] test_pinned_state() (gas: 128473)
+Logs:
+  fork block: 141279052
+  live state matches dossier values exactly
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 999.65ms (2.25s CPU time)
+
+Ran 1 test suite in 1.00s (999.65ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

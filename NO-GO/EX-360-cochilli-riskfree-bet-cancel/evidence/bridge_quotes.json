@@ -1,0 +1,47 @@
+{
+ "captured_at": "2026-12-30T05:20:32Z",
+ "eth_usd_chainlink_base": {
+  "feed": "0x71041dddad3595F9CEd3DcCFBe3D1F4b0a16Bb70",
+  "answer": 153900178888,
+  "decimals": 8,
+  "usd": 1539.00178888,
+  "updated_at_ts": 1798602725
+ },
+ "eth_l1": {
+  "chain_id": 1,
+  "latest_block_hex": "0x198089c",
+  "gasPrice_wei": 78574007,
+  "L1StandardBridge": "0x3154Cf16ccdb4C6d922629664174b904d80F2C35",
+  "OptimismPortal": "0x49048044D57e1C92A77f79988d21Fa8fAF74E97e",
+  "depositETH_gas_estimate_0.001ETH": 659419,
+  "depositETH_L1_gas_cost_eth": 5.1813193121933e-05,
+  "depositETH_L1_gas_cost_usd": 0.07974059690223981,
+  "bridge_code_sizes": {
+   "L1StandardBridge": 2513,
+   "OptimismPortal": 2096
+  }
+ },
+ "base_l2": {
+  "chain_id": 8453,
+  "L2StandardBridge": "0x4200000000000000000000000000000000000010",
+  "L2ToL1MessagePasser": "0x4200000000000000000000000000000000000016",
+  "L2StandardBridge_code_size": 2055,
+  "L2ToL1MessagePasser_code_size": 2055,
+  "gas_token": "ETH",
+  "l2_gas_price_wei": 6000000
+ },
+ "routes": {
+  "eth_to_base": "Canonical OP Stack Base bridge: L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35.depositETH(uint32 minGasLimit, bytes extraData) payable on Ethereum -> Base L2; ETH gas token arrives; ~1-5 min; min any; L1 gas only (~$0.08 at pin) + L2 execution; failure: low minGasLimit can fail L2 leg and funds recoverable/replay on Base; fallback Relay/Across/LiFi (quote APIs returned 429/403 at pin, UNVERIFIED) or CEX.",
+  "base_to_eth": "Canonical Base withdrawal: L2StandardBridge 0x4200000000000000000000000000000000000010 / L2ToL1MessagePasser 0x4200000000000000000000000000000000000016 -> prove/finalize on Ethereum OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e after 7-day challenge + L1 gas (~$0.01-0.1); fallback fast bridge Relay/Across/LiFi (quotes 429/403 UNVERIFIED) or CEX (Coinbase Base withdrawal/sell USDC/ETH, KYC/availability UNVERIFIED).",
+  "gas_token": "Base native gas token is ETH; acquire by bridging ETH from Ethereum (same canonical/Relay route) or swap USDC->ETH on Base Uniswap V3 (deep liquidity) if starting from USDC."
+ },
+ "quote_api_attempts": {
+  "relay_api": "HTTP 429 Too Many Requests at 2026-12-30T05:??Z",
+  "lifi_api": "HTTP 403 Forbidden",
+  "status": "UNVERIFIED live fast-bridge quotes; canonical contracts verified on-chain"
+ },
+ "repatriation_economics": {
+  "ex360": "Profit is old TOSHI -> swap to WETH on 8 Base pools (fork-simulated aggregate output 0.00077182 WETH for 73.98M tokens = $1.19 gross; net after buy/gas $0.89). Then unwrap WETH to native ETH and bridge. Canonical Base->ETH costs 7-day delay; any fast bridge fixed fee likely consumes most of ~$0.89; net repatriated value <= $0.89 before bridge and likely near $0 after fast-bridge/CEX fees.",
+  "ex361": "Profit is USDC direct transfer; canonical Base USDC bridge/withdrawal or Base DEX swap; for holder only; no unprivileged value."
+ }
+}

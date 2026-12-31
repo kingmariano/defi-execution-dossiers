@@ -1,0 +1,182 @@
+{
+ "source_height": 10748935,
+ "source_block_time": "2026-09-15T22:00:11.471677161Z",
+ "chain_halted": true,
+ "gross_extraction": {
+  "max_T_lp_units": 2357113441022,
+  "max_earned_xfi_wei": 145502950933771649672,
+  "max_earned_xfi": "145.502950933771649672",
+  "residual_xfi_wei": 13431966,
+  "external_xfi_price_usd": "0.004619554838360864",
+  "external_mark_usd": "0.672158860981888218715293285723236608",
+  "note": "External spot mark is not a realizable exit; on-chain DEX route math below is used."
+ },
+ "exit_routes": {
+  "direct_usdc_wxfi": {
+   "pair": "0x8d1afcee42c72fb3344e87a5abc5a1b7bbd20cb1",
+   "reserves_usdc_raw": 19251749077,
+   "reserves_wxfi_raw": 702845887699171250055560,
+   "out_usdc_raw": 3972715,
+   "out_usdc": 3.972715,
+   "usd": "3.9718773744949106027285"
+  },
+  "twohop_wxfi_xusd_usdc": {
+   "pair10": "0x90b71b077bd5b7ae47a19153cd8e7bb5b8077e80",
+   "pair11": "0xae5bcc1ef83cc3d3a8f69e9eb5380458edbc1788",
+   "out_xusd_raw": 2218123369457417368,
+   "out_usdc_raw": 4002337,
+   "out_usdc": 4.002337,
+   "usd": "4.0014931288561693997663"
+  },
+  "direct_weth_wxfi_mark_only": {
+   "pair": "0xbbf79b4b797e13212e9d8fcbf1e8c1658a2b7407",
+   "out_weth_raw": 2576640362517669,
+   "out_weth": 0.002576640362517669,
+   "mark_usd_at_eth_spot": "4.1320718844809045710849113482331",
+   "note": "WETH is a bridged asset (deBridge wrapper) with no direct USD pool; converting to ETH requires a bridge not verifiable while CrossFi is halted, so this is an upper-bound mark."
+  },
+  "optimized_split_direct_and_twohop": {
+   "out_usdc_raw_continuous": "4031142.607703258000417807238149057589104477060377222965797714211775479",
+   "split_twohop_wxfi_wei": "84755468918921985933.94",
+   "split_direct_wxfi_wei": "60747482014849663738.06",
+   "usd": "4.030292663052593446951751575423252904536001547647459643924673741319286",
+   "note": "Best USDC-realizable exit at pinned reserves after 0.30% UniswapV2 fee and price impact."
+  },
+  "upper_bound_including_weth_mark": {
+   "usd": "4.416662045395829628845550640529499328836727525676557841837791201912437",
+   "split_wxfi_wei": {
+    "direct_usdc": "0",
+    "twohop": "69841416448210391842.56",
+    "weth": "75661534485561257829.44"
+   },
+   "note": "Includes WETH marked at ETH spot without bridge/exit cost; even this upper bound is < $5."
+  },
+  "route_table": [
+   {
+    "pair_index": 0,
+    "pair": "0xf040c889e7639c54cfd1d53c11bc2cf27fefb54d",
+    "token0": "0x608a092cda76620c06bd9d75b1d1719cdc36600f",
+    "reserve0": 12976844614722621185542407,
+    "reserve1_wxfi": 1528722546926754466081,
+    "blockTimestampLast": 1777034031,
+    "out_token0_raw": 1124696535858692321519545,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 1,
+    "pair": "0xbbf79b4b797e13212e9d8fcbf1e8c1658a2b7407",
+    "token0": "0xa084d905e3f35c6b86b5e672c2e72b0472dda1e3",
+    "reserve0": 9948560369985858,
+    "reserve1_wxfi": 415043644563569467039,
+    "blockTimestampLast": 1776789860,
+    "out_token0_raw": 2576640362517669,
+    "usd_exit_verified": "WETH/WXFI pair; WETH marked at ETH spot but no direct USD exit"
+   },
+   {
+    "pair_index": 2,
+    "pair": "0x8d1afcee42c72fb3344e87a5abc5a1b7bbd20cb1",
+    "token0": "0x7bbce15166bbc008ec1adf9b3d6bba0602fce7ba",
+    "reserve0": 19251749077,
+    "reserve1_wxfi": 702845887699171250055560,
+    "blockTimestampLast": 1786297856,
+    "out_token0_raw": 3972715,
+    "usd_exit_verified": "USDC direct (pair 2)"
+   },
+   {
+    "pair_index": 3,
+    "pair": "0xd0ac6c077213f80e166d95f32314f2499523f079",
+    "token0": "0x417c85b9d0826501d7399feef417656774d333cc",
+    "reserve0": 23110,
+    "reserve1_wxfi": 159288246277490729858,
+    "blockTimestampLast": 1761656185,
+    "out_token0_raw": 11015,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 4,
+    "pair": "0xcb1d21b2059c01a3c6a5879f7d68016f1beef9fe",
+    "token0": "0x38e88b1ed92065ed20241a257ef3713a131c9155",
+    "reserve0": 43920300,
+    "reserve1_wxfi": 1059588333880208460926,
+    "blockTimestampLast": 1789070413,
+    "out_token0_raw": 5288952,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 5,
+    "pair": "0x528ec4a562a2a26582554f0cb941c702b578b01f",
+    "token0": "0x40f6226bb42e440655d5741eb62ee95d0159f344",
+    "reserve0": 50139945706910259,
+    "reserve1_wxfi": 452183060145670483791,
+    "blockTimestampLast": 1777429222,
+    "out_token0_raw": 12178534268705579,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 6,
+    "pair": "0xa0ac01752d3e6ba6a1347fda15de4082226c328d",
+    "token0": "0x5b9bec66bb3d1559fc6e05bfcae7a1b5cdf678be",
+    "reserve0": 253705606,
+    "reserve1_wxfi": 261351320670152188392,
+    "blockTimestampLast": 1786292067,
+    "out_token0_raw": 90557482,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 7,
+    "pair": "0xb2ac4a877dc76bfaf7259789eca3f5efb1480789",
+    "token0": "0x979b05e391c3544824e7ec19d064ae4f0198741c",
+    "reserve0": 2446808871581650518,
+    "reserve1_wxfi": 14721418288344389097,
+    "blockTimestampLast": 1745312425,
+    "out_token0_raw": 2221381878649071659,
+    "usd_exit_verified": "unpriced/unknown token pair; no verified USD exit"
+   },
+   {
+    "pair_index": 10,
+    "pair": "0x90b71b077bd5b7ae47a19153cd8e7bb5b8077e80",
+    "token0": "0x8bd5fe9286b039cc38d9b63865a8e87736382ccf",
+    "reserve0": 123399742029586357356,
+    "reserve1_wxfi": 7925341983542593358005,
+    "blockTimestampLast": 1786292596,
+    "out_token0_raw": 2218123369457417368,
+    "usd_exit_verified": "XUSD then USDC via pair 11 (lpXFI pair 10)"
+   }
+  ]
+ },
+ "gas": {
+  "assumed_gas_units": 1500000,
+  "base_fee_and_min_gas_price_wei": 500000000000,
+  "gas_xfi": 0.75,
+  "gas_usd": 0.0034646661287706477,
+  "gas_token_buffer_xfi": 1.0,
+  "note": "CrossFi min_gas_price/base_fee from fresh /evmos/feemarket/v1/params and /base_fee; 1.5M gas covers approve+swaps+addLiquidity+stake+transfer+getReward+withdraw+burn; no L1 data fee."
+ },
+ "min_capital": {
+  "lp_need_usdc_raw": 3454697,
+  "lp_need_xusd_raw": 1790396107867039034,
+  "usdc_swap_in_raw": 3396435,
+  "xusd_out_raw": 1790396594448335174,
+  "total_usdc_needed_raw": 6851132,
+  "total_usdc_needed": 6.851132,
+  "total_usdc_needed_usd": 6.849687475813912,
+  "round_trip_unwind_usdc_raw": 6831183,
+  "round_trip_loss_usdc": 0.019949,
+  "gas_usd": 0.0034646661287706477,
+  "gas_token_buffer_usd": 0.004619554838360864,
+  "min_capital_usd_onchain": 6.857771696781044,
+  "budget_usd": 500,
+  "fits_500_budget": true,
+  "note": "On-chain capital only; any CEX/deBridge funding fixed fee is UNVERIFIED and additive."
+ },
+ "max_profit_usd_realizable_usdc": 4.0302926630525935,
+ "max_profit_upper_bound_with_weth_mark_usd": 4.41666204539583,
+ "expected_profit_now_usd": 0.0,
+ "expected_profit_now_note": "CrossFi mainnet is halted at height 10748935 since 2026-09-15T22:00:11Z; 0x transaction can be included, so realizable value now is $0. Even on chain resume, best USDC exit at pinned reserves is $4.03 < $5 floor.",
+ "loop": {
+  "loopable": false,
+  "loops": 0,
+  "one_shot": true,
+  "reason": "Finite reward pool (145.502950933785081638 XFI); periodFinish=1753784611 < timestamp, dt=0 so rewardPerTokenStored never grows; after one T claim, paid[receiver]=RPT and residual 13,431,966 wei < 1 wei per LP unit step, cannot be claimed by any T split. No repeat/stream."
+ }
+}

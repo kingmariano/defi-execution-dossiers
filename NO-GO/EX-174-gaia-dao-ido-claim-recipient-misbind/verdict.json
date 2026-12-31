@@ -1,0 +1,97 @@
+{
+  "ex_id": "EX-174",
+  "protocol": "Gaia DAO",
+  "chain": "Avalanche C-Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104003209,
+  "state_checked_at": "2026-12-24T19:57:12Z",
+  "min_capital_usd": 0.12,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary: no external principal or token acquisition; claim() delivers 1 GAIA to msg.sender and helper swaps atomically; only native AVAX gas ~0.00694-0.01385 AVAX ($0.041-$0.082); Aave V3 Avalanche GAIA getReserveData config=0 (unlisted) and TraderJoe JLP is V2 pair with no flash callback",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.1,
+  "max_profit_usd": 1.36,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Avalanche WAVAX via Relay (live quote 0.01 ETH $15.344250 -> 2.584934022 WAVAX $15.218720; totalImpact -$0.125530 + fee.gas $0.028849, ~1 min, evidence/relay_eth_to_avax_0.01eth.json); unwrap WAVAX to native AVAX for gas. Fallback: Avalanche Bridge/Core ETH->WAVAX.e or CEX ETH->AVAX withdrawal.",
+  "bridge_route_chain_to_eth": "Avalanche USDC.e 0xA7D7079b0FEaD91F3e65f86E8915Cb59c1a4C664 -> Ethereum ETH via Relay (live quote 1.399763 USDC.e $1.400422 -> 0.000885865122 ETH $1.367916; totalImpact -$0.032506 + fee.gas 0.012064 AVAX $0.071104, ~4 min, evidence/relay_usdce_avax_to_eth_1.4.json). Fallback: TraderJoe USDC.e->WAVAX then bridge/CEX.",
+  "private_mempool": "No canonical Flashbots-style private mempool on Avalanche C-Chain. Submit single atomic GaiaClaimSweeper deployment via own/private RPC (PRIVATE_RPC_URL) or direct validator peer; public mempool only risks first-mover copycat of the single 1 GAIA allocation (max loss gas ~$0.04).",
+  "siblings": [
+    "No sibling claimable allocation: only victim 0xe25C0E141b98A5a449fbd70CFDA45F6088486C74 has unclaimed purchasedAmount 1,000,000,000 raw GAIA; remaining 18.346942625 GAIA in GaiaIDO is owner-only withdrawRemainingGAIA().",
+    "No other Gaia DAO deployments/chains found (DefiLlama Avalanche only; BSC token 0x25be... distinct); JLP is the sole GAIA exit pool."
+  ],
+  "blockers": [
+    "Expected all-in net from ETH treasury is $1.10 (target-chain exit $1.26; hold USDC.e already funded $1.36), below the mandatory $5 GO floor; single non-loopable 1 GAIA allocation (loops=0).",
+    "Cross-chain roundtrip costs ~$0.30 (Relay funding $0.154, USDC.e->ETH $0.104) plus $0.041 Avalanche gas consume ~25-30% of $1.40 gross; even zero-bridge already-funded max net $1.36 < $5.",
+    "First-mover race: victim or copycat can call claim(victim) first and zero the allocation; no private mempool on Avalanche; only $1.40 at stake. Flip condition: additional unclaimed allocations >=~3.6 GAIA or GAIA exit value >=~3.7x, or parent waiver of sub-$5 non-loopable rule."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: claim/swap reverts or guards changed in GaiaIDO/token",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests at pin 104003209; preflight finalized/cancelled/purchasedAmount/balance checks; atomic constructor reverts all on failure"
+    },
+    {
+      "risk": "Market: AVAX/GAIA price, JLP slippage, USDC.e depeg",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "1 GAIA tiny vs 200 GAIA JLP reserve; exact fork output 1,399,763 raw USDC.e; value capped at ~$1.40"
+    },
+    {
+      "risk": "Execution: RPC failure, nonce/ordering, key handling, gas spike",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic deployment, env-only private key, dry-run simulation, private/direct RPC, conservative maxFee"
+    },
+    {
+      "risk": "MEV/front-running: victim or copycat claims first from public mempool",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Atomic deployment via own/private RPC; accept capped $1.40; no public mempool submission"
+    },
+    {
+      "risk": "Bridge: Relay relayer pause/quote expiry/slippage on ETH->AVAX and USDC.e->ETH",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use live quotes with minOut bounds, fallback Avalanche Bridge/CEX; leftover WAVAX remains recoverable"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions if fallback used; tax on ~$1.40",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Prefer on-chain Relay; comply with local law and report small gain"
+    },
+    {
+      "risk": "Counterparty/admin: multisig owner actions or token tax changes",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Owner cannot alter claim logic without upgrade (no proxy); monitor finalized/purchasedAmount before submit; verify token tax at execution"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/GaiaClaimSweeper.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ExploitFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/forge_script_dryrun_pin104003209.log",
+    "evidence/fork_test_pin104003209.log",
+    "evidence/live_reads_pin104003209.json",
+    "evidence/relay_eth_to_avax_0.01eth.json",
+    "evidence/relay_usdce_avax_to_eth_1.4.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-398",
+  "protocol": "DXDao DXD Guild (SnapshotERC20Guild)",
+  "chain": "Gnosis (chain id 100)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.8074,
+  "max_profit_usd": 2.0498,
+  "min_capital_usd": 7.86,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "One-shot gross extraction 2.0499853 xDAI = $2.049995 at pin 50049288; local max after min-lock acquisition/sellback $2.049766; all-in ETH-treasury net $1.8074 (after Relay funding+repatriation) — all far below $5 GO threshold even before cost.",
+    "Guild native balance fixed at 2,049,985,300,000,000,000 wei; after drain guild native=0, proposal Executed, no recurs/epoch/stream (loops=0, not loopable); WXDAI 0.05 unreachable due no permission/getERC20Limit=0.",
+    "Fresh fork at 50049288 proves live exploit (concrete gas 1,394,720; 1,000-run fuzz PASS; Balancer zero-fee flashloan PASS), but dossier headline $1.995 omitted token recovery, bridge costs, and used stale pair reserves at 50035452 (cost 0.0547 vs current 0.0462 for min lock); dossier also mislabeled pair reserve ratio as 0.0135% of total supply (actual 0.07869%) and code size as 42,890 bytes (actual 21,444 bytes).",
+    "Only 300s proposal window (permissionlessly triggered, non-atomic) + 14,400s xDXD lock; no loan/atomic variant can span; no path to >$5 at current state. Verdict flips only if guild native balance rises to >=~5 xDAI or bridge/exit costs fall enough for >$5 net."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

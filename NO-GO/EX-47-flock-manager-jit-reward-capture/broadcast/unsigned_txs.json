@@ -1,0 +1,55 @@
+{
+ "note": "Unsigned raw-tx plan for Robinhood Chain 4663; example UP/WETH vault, X=$500 at pin 143743370 (exchangeRate 1379482214545701617, expected shares 15851828511788267081). Replace from/nonce/gas and recompute withdraw shares from step 2 actual receipt; never sign blindly. Suggested maxFeePerGas=100000000 wei, maxPriorityFeePerGas=50000000 wei (base fee 20022000 wei at pin).",
+ "chainId": 4663,
+ "from": "<EOA_ADDRESS>",
+ "transactions": [
+  {
+   "nonce": 0,
+   "chainId": 4663,
+   "maxFeePerGas": 100000000,
+   "maxPriorityFeePerGas": 50000000,
+   "gasLimit": 800000,
+   "step": 1,
+   "to": "0x8697bb63743678640710b1270e98772a29642b3c",
+   "value": "0",
+   "data": "0x095ea7b300000000000000000000000046a22e09662b952f952b4896281c6f1d28349c8dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "meaning": "approve vault to pull LP"
+  },
+  {
+   "nonce": 1,
+   "chainId": 4663,
+   "maxFeePerGas": 100000000,
+   "maxPriorityFeePerGas": 50000000,
+   "gasLimit": 800000,
+   "step": 2,
+   "to": "0x46a22e09662b952f952b4896281c6f1d28349c8d",
+   "value": "0",
+   "data": "0xb6b55f250000000000000000000000000000000000000000000000012f784f96db4cc000",
+   "meaning": "deposit X LP (example ~$500 UP/WETH at pin 143743370)"
+  },
+  {
+   "nonce": 2,
+   "chainId": 4663,
+   "maxFeePerGas": 100000000,
+   "maxPriorityFeePerGas": 50000000,
+   "gasLimit": 800000,
+   "step": 3,
+   "to": "0x46a22e09662b952f952b4896281c6f1d28349c8d",
+   "value": "0",
+   "data": "0xfdb5a03e",
+   "meaning": "permissionless EOA reinvest (must be tx.origin); harvests pending and pays 2% bounty"
+  },
+  {
+   "nonce": 3,
+   "chainId": 4663,
+   "maxFeePerGas": 100000000,
+   "maxPriorityFeePerGas": 50000000,
+   "gasLimit": 800000,
+   "step": 4,
+   "to": "0x46a22e09662b952f952b4896281c6f1d28349c8d",
+   "value": "0",
+   "data": "0x2e1a7d4d000000000000000000000000000000000000000000000000dbfd020b7d8c7649",
+   "meaning": "withdraw shares minted by step 2 (recompute from receipt if state moved)"
+  }
+ ]
+}

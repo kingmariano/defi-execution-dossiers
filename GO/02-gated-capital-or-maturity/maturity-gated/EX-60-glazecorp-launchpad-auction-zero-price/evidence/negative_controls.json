@@ -1,0 +1,36 @@
+{
+ "block": 143745762,
+ "fork_command": "forge test -vv in scratch project with vm.createSelectFork(https://rpc.mainnet.chain.robinhood.com, 143745762)",
+ "cases": [
+  {
+   "name": "pre_zero_zero_maxPayment_reverts",
+   "result": "PASS (negative control)",
+   "detail": "0xFc9C682B41dFFD96533a9e93aa1093e4eCd8b89B at pin currentPrice=18434531466960162331938; low-level buy(attacker,epochId,now,0) returns ok=false, USDG delta 0"
+  },
+  {
+   "name": "at_zero_zero_payment_succeeds",
+   "result": "PASS",
+   "detail": "warp to zeroAt=1797924169; buy returns paid=0 and transfers 5,383,345 raw USDG (5.383345 USDG) to receiver"
+  },
+  {
+   "name": "second_buy_same_block_reverts",
+   "result": "PASS (negative control)",
+   "detail": "after first zero buy epoch restarts at minimumPrice; second buy(maxPayment=0) returns ok=false and drains 0"
+  },
+  {
+   "name": "full_vest_sweep_366d",
+   "result": "PASS",
+   "detail": "warp +366 days, buy all 146 current auctions once: 18 succeed with USDG, total 3,552,376,611 raw = 3,552.376611 USDG"
+  },
+  {
+   "name": "next_zero_sweep_no_competition",
+   "result": "PASS",
+   "detail": "warp sequentially to each pinned zeroAt, buy all 146 current auctions at zero: 18 yield USDG, total 653,787,032 raw = 653.787032 USDG by t=1798033035 (2026-12-23T13:37:15Z)"
+  },
+  {
+   "name": "vesting_linearity",
+   "result": "PASS",
+   "detail": "res35 remainingRevenue falls linearly from 2,107.253379 USDG at pin to 0 by +7 days; earnedRevenue(fe44) caps at 846.107931 USDG"
+  }
+ ]
+}

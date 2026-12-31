@@ -1,0 +1,73 @@
+{
+ "note": "Unsigned transaction templates at pin block 26746630. DEMO recipient/attacker 0x...dEaD must be replaced by your own address. Amounts shown are fork-dryrun expected values; regenerate stake amount from actual swap fill. amountOutMinimum is 1,050,000 DEAI and 0.33 WETH defaults (override via env in script).",
+ "chain_id": 1,
+ "pin_block": 26746630,
+ "demo_attacker": "0x000000000000000000000000000000000000dEaD",
+ "phase_stake": [
+  {
+   "step": 1,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value_wei": "311500000000000000",
+   "data": "0xd0e30db0",
+   "note": "WETH.deposit()"
+  },
+  {
+   "step": 2,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value_wei": "0",
+   "data": "0x095ea7b3000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "approve router max"
+  },
+  {
+   "step": 3,
+   "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+   "value_wei": "0",
+   "data": "0x414bf389000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000001495bc9e44af1f8bcb62278d2bec4540cf0c05ea0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000dead00000000000000000000000000000000000000000000000000000000773594000000000000000000000000000000000000000000000000000452ab997f88c00000000000000000000000000000000000000000000000de589d32bd931c4000000000000000000000000000000000000000000000000000000000000000000000",
+   "note": "exactInputSingle WETH->DEAI fee3000 at pin; expected out 1168594476212186821906200 DEAI"
+  },
+  {
+   "step": 4,
+   "to": "0x1495bc9e44Af1F8BCB62278D2bEC4540cF0C05ea",
+   "value_wei": "0",
+   "data": "0x095ea7b30000000000000000000000008dba1f564458dd46283ca3a4cdf6ca019963ab42ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "approve DAILY3 max"
+  },
+  {
+   "step": 5,
+   "to": "0x8DBA1f564458dd46283ca3a4CDf6CA019963aB42",
+   "value_wei": "0",
+   "data": "0xa694fc3a00000000000000000000000000000000000000000000f775a22c9c1819434f18",
+   "note": "stake expected swap output; use actual DEAI balance"
+  }
+ ],
+ "phase_claim": [
+  {
+   "step": 1,
+   "to": "0x8DBA1f564458dd46283ca3a4CDf6CA019963aB42",
+   "value_wei": "0",
+   "data": "0x4e71d92d",
+   "note": "after lockPeriod +1s; pays 1390896497599460019216810 DEAI at pin (or partial before lock)"
+  },
+  {
+   "step": 2,
+   "to": "0x1495bc9e44Af1F8BCB62278D2bEC4540cF0C05ea",
+   "value_wei": "0",
+   "data": "0x095ea7b3000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "approve router"
+  },
+  {
+   "step": 3,
+   "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+   "value_wei": "0",
+   "data": "0x414bf3890000000000000000000000001495bc9e44af1f8bcb62278d2bec4540cf0c05ea000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000000077359400000000000000000000000000000000000000000000012688a674d13b359f21aa0000000000000000000000000000000000000000000000000494654067e100000000000000000000000000000000000000000000000000000000000000000000",
+   "note": "exactInputSingle DEAI->WETH fee3000; expected 356490636955889598 wei WETH at pin"
+  },
+  {
+   "step": 4,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value_wei": "0",
+   "data": "0x2e1a7d4d00000000000000000000000000000000000000000000000004f2825875822fbe",
+   "note": "unwrap expected WETH to ETH"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-46",
+  "protocol": "Token Mill",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 484400329,
+  "state_checked_at": "2026-12-22T00:58:43Z",
+  "min_capital_usd": 1.7833,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 1,
+  "expected_profit_now_usd": 0.639968,
+  "max_profit_usd": 0.639968,
+  "maturity_days": 0,
+  "maturity_date": "2026-12-22",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->Solana via LiFi diamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE / Relay: 0.002 ETH ($2.972) -> 0.050573563 SOL, fee $0.0309 + L1 gas $0.0135 = $0.0444, ~1s; 0.0012 ETH ($1.783) -> 0.030289434 SOL with $0.0434 fees+gas (tight for all-25 0.02993 SOL). Fallbacks: Wormhole Portal, deBridge, CEX; SOL is native gas token so no separate gas swap needed.",
+  "bridge_route_chain_to_eth": "SOL->ETH via LiFi gasZipBridge: 0.06 SOL -> 0.002298337388 ETH ($3.4155), fee $0.0087 + gas $0.0031, ~9s; 0.012 SOL -> 0.000459578 ETH ($0.6830) fee $0.0017 + gas $0.0024; 0.00071 SOL returned no route (404), so accumulate >=~0.01 SOL. Fallbacks: Wormhole Portal wSOL->ETH, deBridge, CEX (KYC).",
+  "private_mempool": "No general private mempool on Solana (TPU/gossip to leader). Mitigation: single atomic tx (deposit->claim->withdraw->sell) via RPC/direct TPU; optional Jito bundle with tip (endpoint/tip accounts not hardcoded/verified); set priority fee env; monitor leader schedule; never split txs; copycat race H.",
+  "siblings": [
+    "Solana V1 same program: 127 fresh capturable markets (124 no staking + 3 empty acc) total pending 71,839,618 lamports ($4.1724 gross); only 25 net-positive total net 11,018,739 lamports ($0.63997); top 9MG... net 1,152,906 lamports ($0.06696)",
+    "Solana V1 non-positive: 102 fresh capturable markets net-negative after 1,133,000/618,000 rent; 477 non-fresh/no-pending; duplicate claim and buy-sell roundtrip negative",
+    "Solana V2 program JoeGXemoPqPeGPEXA3Z3UbjoPoGqqfbg8PD58M7Rqj2: 716 markets 545.116891875 SOL WSOL (dossier); no pending-staking first-staker path; negative (live re-enumeration not repeated UNVERIFIED)",
+    "Avalanche V1 factory 0x501ee2D4AA611C906F785e10cC868e145183FCE4: 1128 markets 4550.54 WAVAX; reserves match liabilities, 0 excess, 2/5 Safe; negative (dossier artifact)",
+    "Monad V2 factory 0xe70d21aD211DB6DCD3f54B9804A1b64BB21b17B1: 191 markets 92541.07 WMON; reserves exact, 2/5 Safe; negative (dossier artifact)"
+  ],
+  "blockers": [
+    "Total net across all 25 positive markets 11,018,739 lamports = $0.63997 < $5; top market 1,152,906 lamports = $0.06696",
+    "Even gross pending staking fees across all 127 fresh capturable markets = 71,839,618 lamports = $4.1724 < $5; after unavoidable 515,000/618,000 rent only 25 markets positive",
+    "One-shot per market: claim zeroes pending_staking_fees; duplicate claim returns 0 extra (gross identical 2,290,906); no loop; 102 other fresh markets net-negative",
+    "Race-sensitive first-staker capture with no private mempool; loser loses 1,138,000 lamports ($0.066) per new market; public state mutable",
+    "Design ambiguity: dossier-cited EVM TMStaking.sol comment says first deposit/vesting gets accumulated fees intended; exact source not present in workspace (UNVERIFIED)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: non-fresh accumulator/claim 0, program upgrade, wrong account state",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "preflight ProgramData ELF SHA-256 c83bab..., market owner/quote mint, staking fresh check, simulateTransaction, net floor"
+    },
+    {
+      "risk": "Design intent: first-staker bootstrap documented in EVM sibling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "treat as design ambiguity; parent may reclassify; still NO-GO by economics"
+    },
+    {
+      "risk": "Market: SOL price, tiny base token liquidity, sell slippage/roundtrip fees",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "1-lamport buy/sell same tx; simulate exact base_out; SOL canonical; no external swap"
+    },
+    {
+      "risk": "Execution: wrong cluster/RPC fail/expired blockhash/CU or tx size/key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "genesis hash check; 957B wire <1232; CU 400k; dry-run default; env-only keys; priority fee env"
+    },
+    {
+      "risk": "MEV/front-running: first-staker race/copycat takes pending fees; leader reorder/censor",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "single atomic tx; direct TPU/Jito bundle optional; priority fee; monitor leader; do not split"
+    },
+    {
+      "risk": "Bridge: Solana<->ETH relay/GasZip/Wormhole counterparty, route minimum/404, wrapped asset",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "small amount; quote check; fallbacks Wormhole/deBridge/CEX; accept only confirmed routes"
+    },
+    {
+      "risk": "Regulatory/legal: SOL/CEX KYC fallback, sanctions, design dispute",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "on-chain only; sanctions screening; tiny size; document intended-design ambiguity"
+    },
+    {
+      "risk": "Counterparty: V1 upgrade authority 3pWyg... can upgrade/change config",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "verify ELF hash before each run; monitor upgrade slot; execute quickly"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/token_mill_execute.py",
+    "broadcast/token_mill_lib.py",
+    "evidence/calculations.json",
+    "evidence/dry_run_top_market.json",
+    "evidence/dry_run_top_market.log",
+    "evidence/lifi_quotes_min_capital.json",
+    "evidence/lifi_quotes_realistic.json",
+    "evidence/lifi_quotes_return_sizes.json",
+    "evidence/lifi_quotes_solana.json",
+    "evidence/live_state_and_rents.json",
+    "evidence/negative_controls.json",
+    "evidence/run_sh_dry_run.log",
+    "evidence/slot_epoch.json",
+    "evidence/solana_v1_capture_fresh.json",
+    "evidence/solana_v1_capture_fresh.log",
+    "evidence/v1_programdata.json",
+    "evidence/verify_controls.log",
+    "evidence/verify_controls.py",
+    "verdict.json"
+  ]
+}

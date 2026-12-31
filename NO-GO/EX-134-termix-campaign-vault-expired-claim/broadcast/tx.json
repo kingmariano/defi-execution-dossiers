@@ -1,0 +1,77 @@
+{
+ "note": "EX-134 NO-GO. Unsigned example calldata for Base chain id 8453. Fresh permissionless path pays 10 raw USDC (0.00001 USDC) vs measured gas ~$0.0036 per slot (all 1000 slots 0.01 USDC reward vs ~$2.62 gas). Bound-provider path requires an existing bound-provider key; not an unprivileged extraction.",
+ "chainId": 8453,
+ "protocol": "TermiX",
+ "verdict": "NO-GO",
+ "addresses": {
+  "CampaignVault_USDC": "0x97d14D248d956148a34E4fe636CDdBa8BB80E551",
+  "IdentityRegistry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+  "USDC": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "USDT": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2"
+ },
+ "fresh_mode": {
+  "campaignId": "0xd27c01bbfb175a4ea843250133bf37f6852867d6fb6c1b3b2cf9749cdcf8fdfd",
+  "slotKey": "0x6b4f0f7884e61d3d80a3585df934cd5545ad78f204b1cb7788089a0329abdf2b",
+  "example_register_data": "0x1aa3a008",
+  "transactions": [
+   {
+    "step": 1,
+    "to": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+    "function": "register()",
+    "value": "0",
+    "data": "0x1aa3a008",
+    "note": "mint agent NFT; returns agentId (example uses 1)"
+   },
+   {
+    "step": 2,
+    "to": "0x97d14D248d956148a34E4fe636CDdBa8BB80E551",
+    "function": "claimSlot(bytes32,bytes32,uint256)",
+    "value": "0",
+    "data": "0x6a7a3b33d27c01bbfb175a4ea843250133bf37f6852867d6fb6c1b3b2cf9749cdcf8fdfd6b4f0f7884e61d3d80a3585df934cd5545ad78f204b1cb7788089a0329abdf2b0000000000000000000000000000000000000000000000000000000000000001",
+    "note": "agentId must be actual registered id; slotKey example 0x6b4f..."
+   },
+   {
+    "step": 3,
+    "to": "0x97d14D248d956148a34E4fe636CDdBa8BB80E551",
+    "function": "submitSlot(bytes32,bytes32,bytes32)",
+    "value": "0",
+    "data": "0x97dde72bd27c01bbfb175a4ea843250133bf37f6852867d6fb6c1b3b2cf9749cdcf8fdfd6b4f0f7884e61d3d80a3585df934cd5545ad78f204b1cb7788089a0329abdf2b82156569856c52eccaa39538eb4fa9df9307ca029af1a59e221594ec292fbbb7",
+    "note": "arbitrary deliveryHash"
+   },
+   {
+    "step": 4,
+    "to": "0x97d14D248d956148a34E4fe636CDdBa8BB80E551",
+    "function": "claimSubmittedSlotAfterTimeout(bytes32,bytes32)",
+    "value": "0",
+    "data": "0xf8ebcdb0d27c01bbfb175a4ea843250133bf37f6852867d6fb6c1b3b2cf9749cdcf8fdfd6b4f0f7884e61d3d80a3585df934cd5545ad78f204b1cb7788089a0329abdf2b",
+    "note": "pays bound provider = msg.sender 10 raw USDC"
+   }
+  ]
+ },
+ "bound_provider_campaigns": [
+  {
+   "campaign": "0x566110a5d57f3827ee709a23295ee67ad31001d2f6078f5a13fa0a8045b78eae",
+   "slotKey": "0x2bb9df5f93ebcfb7fdf63c18a4543815509386c1d788316cae1070b7724a13f5",
+   "boundProvider": "0x80d3A05D7A82aF3dB1d2F4Eb53C367c0B26D2b7b",
+   "slotState": "Claimed(4)",
+   "payoutRaw": 98000,
+   "note": "submitSlot then claimSubmittedSlotAfterTimeout; anyone can front-run reclaimAbandonedSlot to refund brand and block provider"
+  },
+  {
+   "campaign": "0xcf68ddf1ea656bdcc2bcbbb100c4ffa35c2b3bbab1307ca4523b208f24ade588",
+   "slotKey": "0x2ae69c67e1babd3fc67fb2b2af51c1c85ba2e8863600f236eb0bd66f6a5077cd",
+   "boundProvider": "0x482F6d9E7933a9C45CB2DDEA789C48746Aa842fD",
+   "slotState": "Claimed(4)",
+   "payoutRaw": 98000,
+   "note": "same race"
+  },
+  {
+   "campaign": "0x2fdf0eb0719d3a29dbfe404c1ab918e5a8c151ba8440e4b1fb224cc99ef756e1",
+   "slotKey": "0xdd977a154068255ee3ffa1b898d4cd3e9e92c39f00f4297c9cc7e269fc7dc4b5",
+   "boundProvider": "0x610A2d8d9cf26B27d243e0c44202e6389565ac52",
+   "slotState": "Submitted(5)",
+   "payoutRaw": 98000,
+   "note": "claimSubmittedSlotAfterTimeout permissionless, pays provider only"
+  }
+ ]
+}

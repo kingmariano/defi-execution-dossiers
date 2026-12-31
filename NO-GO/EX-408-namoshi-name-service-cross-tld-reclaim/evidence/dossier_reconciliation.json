@@ -1,0 +1,78 @@
+{
+  "ex_id": "EX-408",
+  "dossier_pin": 17230783,
+  "fresh_pin": 17252598,
+  "block_headers": {
+    "old": {
+      "number": 17230783,
+      "hash": "0xb6208bbcf648dd1f4bb2255958def1bd7029741cfebf1f15555056717e1a29b2",
+      "timestamp": 1798564126
+    },
+    "fresh": {
+      "number": 17252598,
+      "hash": "0x90697b9e340b34c36821285cdb12197eada82403357f2430683fbbb42fafaa16",
+      "timestamp": 1798607756
+    }
+  },
+  "differences": [
+    {
+      "item": "Contracts/code",
+      "dossier": "Registry 0x9fA2..., BaseRegistrar 0xDB81..., Controller 0xa087..., NameWrapper 0xd141..., Resolver 0x7163..., PriceOracle 0x6eb3...",
+      "live": "all 6 contracts same bytecode at old pin and fresh pin; keccak hashes: registry 0x061689d7..., registrar 0x05d099e8..., controller 0x34bf9a7e..., namewrapper 0xe034baeb..., resolver 0x71a21579..., oracle 0xd523a0dd...",
+      "difference": "none; no upgrade/proxy/pause"
+    },
+    {
+      "item": "Victim unique.citrea registry ownership",
+      "dossier": "owner NameWrapper 0xd141..., resolver PublicResolver 0x7163..., BaseRegistrar ownerOf(labelhash) NameWrapper, nameExpires(false) 1810004269, nameExpires(true) 0, NameWrapper balance victim 1",
+      "live": "identical at fresh pin; NameWrapper getData owner 0x0994..., fuses 196608 (0x30000), expiry 1817780269; resolver addr(unique.citrea)=0x0994...; available(label,false)=0, available(label,true)=1",
+      "difference": "none"
+    },
+    {
+      "item": "BTC namespace registrations",
+      "dossier": ".btc namespace zero registered names at block 17230783",
+      "live": "Goldsky subgraph at block 17253276: 144 registrations, all .citrea, zero .btc; 151 wrapped domains; 295 domain nodes; unique.btc has zero owner and available(label,true)=1",
+      "difference": "none; still zero .btc names, all 144 .citrea labels targetable"
+    },
+    {
+      "item": "Rent price",
+      "dossier": "unique 365d = 249,023,793,825,819 wei (~$12 at BTC/USD 48,188.166342)",
+      "live": "old pin reproduces 249,023,793,825,819 wei exactly; fresh pin 247,601,668,339,927 wei = $12.00 at live oracle BTC/USD 48,464.94; 3-char xai 1,031,673,618,083,356 wei = $50.00; 4-char 515,836,809,041,678 wei = $25.00",
+      "difference": "fee changed with BTC/USD oracle ($48,188.17 -> $48,464.94) and 365d quote is USD-pegged $12/$50/$25; dossier USD approximation ~$12/$50 still valid"
+    },
+    {
+      "item": "Exploit PoC",
+      "dossier": "testRealNameTakeover and testRandomReclaimAndUnwrappedVictim PASS at 17230783",
+      "live": "fresh fork at 17252598 PASS: attacker registers unique.btc, unwrap selector 0x0222b979 returns true, reclaim selector 0xaacbefce returns true, Registry.owner(unique.citrea) becomes attacker 0xA77aCC, setResolver succeeds; negative controls random reclaim and non-owner reclaim revert",
+      "difference": "none; exploit still live"
+    },
+    {
+      "item": "NameWrapper unwrap selector",
+      "dossier": "selector 0x0222b979 args (bytes32 labelhash,address registrant,address controller,bool isBTC)",
+      "live": "deployed selector 0x0222b979 takes (uint256,address,address,bool) per selector scan; same 32-byte labelhash ABI encoding; function name not verified in source (unverified Blockscout) but raw selector PoC succeeds",
+      "difference": "ABI type is uint256 not bytes32; same calldata layout and behavior; dossier label name \"unwrap\" not source-verified"
+    },
+    {
+      "item": "Registry/BaseRegistrar reclaim ABI",
+      "dossier": "reclaim(uint256 id,address owner,bool isBTC) selector 0xaacbefce",
+      "live": "confirmed selector 0xaacbefce with (uint256,address,bool) in registrar bytecode; docs page shows outdated 2-arg reclaim(uint256,address) (0x28ed4f6c) not present",
+      "difference": "docs outdated; deployed 3-arg matched PoC; no issue"
+    },
+    {
+      "item": "Economic gain",
+      "dossier": "\"gain: control of any existing name; resolver hijack; name ownership/records can be transferred/sold\"",
+      "live": "no observable exit: no Namoshi/Citrea NFT marketplace/bid/DEX pair found; Namoshi subgraph shows no resale marketplace activity; docs only generic ERC1155 \"easier to trade\" claim; resolver has no funds; name control is non-fungible and produces $0 immediate cash. Registration fee $12.00 + gas $0.08 + funding ~$1 = $13.08 all-in cost vs $0 realizable.",
+      "difference": "dossier omits exit market; dossier \"gain\" is non-cash; corrected realizable value $0, not a GO"
+    }
+  ],
+  "dossier_claims_wrong": [
+    "Dossier does not establish any live exit/bid/price for Namoshi names; its claimed economic gain (name control, sale/hijack) is unrealizable now ($0) and costs $12.08+ on-chain.",
+    "Dossier calls selector 0x0222b979 unwrap(bytes32 labelhash,address registrant,address controller,bool isBTC); deployed selector actually takes uint256 as first ABI type (same 32-byte labelhash word). Name is not source-verified.",
+    "Dossier cites 6-char ~$12 and 3-char ~$50 at old pin; correct, but live 3-char $50, 4-char $25, 5+ char $12 at fresh pin; fee is USD-pegged and varies with oracle.",
+    "Dossier omits that all 144 registrations are .citrea (zero .btc) across ~7 months, no market/resale depth; target names have brand value only hypothetical off-chain."
+  ],
+  "unverified": [
+    "Exact live ETH->Citrea LayerZero Bridge Hub/Squid quote, min amount and fee (no public quote endpoint without wallet; docs only; model $1.00 overhead). Does not change NO-GO.",
+    "Exact Citrea L1 diff size for unwrap/reclaim tx (assumed 150; gas cost immaterial $0.02).",
+    "Whether any private off-chain buyer exists for a taken-over name (no observable bid; not counted)."
+  ]
+}

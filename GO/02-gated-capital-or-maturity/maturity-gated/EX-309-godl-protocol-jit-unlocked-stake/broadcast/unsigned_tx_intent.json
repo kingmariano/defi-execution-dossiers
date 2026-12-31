@@ -1,0 +1,41 @@
+{
+  "program": "mineWsRs2Rmw2jPMkVbgAbDjV1E23yQ8TEodaX3iza4",
+  "program_data": "EpjVg7EaB3ehPnKqyzBdspPL4CVBEpAAHLmSAf4U9bFT",
+  "verified_source_commit": "25a627e02507ed3e373d3beb9c11d19db28cb0a5",
+  "elf_sha256": "8e6443424189c528b4dd544e682fa724ce83d75e8a30d6a00d9861d0d167eba5",
+  "pinned_slot": 487617557,
+  "accounts": {
+    "config": "EdftHBeEWwhpMPd9MZdPrGMGTKKXN9unt76xdqmmoKsd",
+    "treasury": "5epGzdW6veQwLQiQs1L45uUQ8jdSLQHWL8RbC7uTWVY3",
+    "gold_vault": "7SAZa5WvT7W24455wzN1hqagbyeKyiczSo7qeCfkA3Sz",
+    "sol_motherlode": "AhPnZM8RFnVwejGGXn4rA3aow4HERBNpZFwi69S9MFS3",
+    "godl_mint": "GodL6KZ9uuUoQwELggtVzQkKmU1LfqmDokPibPeDKkhF",
+    "xaut_mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+    "treasury_godl_ata": "Fgf2TRqoSWRtpM4RgXSqGsXRY1QpQ3rb355ixpUAT9zN",
+    "gold_vault_xaut_ata": "3ZDjTFDqN4a67PGmCA2tjziysjC1A6E8aj9yZtNyJM6u"
+  },
+  "instructions": {
+    "deposit_unlocked": {
+      "tag": 38,
+      "data_layout": "u8 tag=38 | u64 id LE | u64 amount GODL raw LE | i64 lock_duration=0 LE",
+      "accounts": ["signer(w,s)", "godl_mint", "signer_godl_ata(w)", "stake_v2_pda(w,id)(w)", "stake_godl_ata(w)", "treasury(w)", "executor(signer)", "system_program", "token_program", "ata_program", "gold_vault"],
+      "purpose": "Creates new StakeV2 with 1x weight and lock_duration=0 (withdrawable immediately; no minimum hold on deployed commit)."
+    },
+    "exit_bundle": {
+      "instructions": [
+        {"tag": 71, "name": "ClaimStakeGold", "accounts": ["signer(w,s)", "stake_gold_pda(w,wallet)(w)", "gold_vault(w)", "gold_vault_xaut_ata(w)", "recipient_xaut_ata(w)", "xaut_mint", "system_program", "token_program", "ata_program", "stake_v2_pda(w,id)(w)"]},
+        {"tag": 39, "name": "WithdrawV2", "data": "u8 tag=39 | u64 id | u64 amount=stake.balance", "accounts": ["signer(w,s)", "godl_mint", "recipient_godl_ata(w)", "stake_v2_pda(w,id)(w)", "stake_godl_ata(w)", "treasury(w)", "system_program", "token_program", "ata_program", "gold_vault"]},
+        {"tag": 56, "name": "CloseStakeV2", "data": "u8 tag=56 | u64 id", "accounts": ["signer(w,s)", "godl_mint", "recipient_godl_ata(w)", "stake_v2_pda(w,id)(w)", "stake_godl_ata(w)", "treasury", "treasury_godl_ata(w)", "system_program", "token_program", "ata_program", "stake_gold_pda(w,wallet)(w)"]}
+      ],
+      "purpose": "Claims accrued XAUT0 gold, withdraws all principal GODL, claims pending GODL yield via CloseStakeV2 and reclaims stake/vault rent."
+    }
+  },
+  "plan": {
+    "capital_usdc_solana": 300,
+    "recommended_horizon_days": 90,
+    "maturity_date": "2027-03-30T01:51:56Z",
+    "expected_net_usd": 12.55,
+    "min_capital_usd_90d": 100.61,
+    "max_profit_365d_usd": 141.08
+  }
+}

@@ -1,0 +1,159 @@
+{
+ "ex_id": "EX-81",
+ "protocol": "Pear DAO (PEX)",
+ "chain": "BNB Smart Chain (BSC), chain id 56",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 140744900,
+ "state_checked_at": "2026-12-22T01:28:40Z",
+ "min_capital_usd": 2226.05,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - no external PEX lender or liquidity; same-pair Pancake V2 flash swap cannot nest rebase (Pancake: LOCKED); Aave V3 BSC Pool and Balancer V2 Vault hold 0 PEX; capital/inventory gate remains",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 162.5,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "ETH->BSC gas funding via Relay intent bridge native ETH->BNB: live quote 0.01 ETH ($14.782) -> 0.033355920884617597 BNB ($14.672), fee $0.110 (0.74%), ~1s, minOut 0.0326888 BNB, route deposit contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; fallback Binance CEX BEP20 BNB withdrawal (KYC/fees) or Stargate V2 (UNVERIFIED live quote). BSC gas ~0.000056 BNB at 0.05 gwei for ~1.13M gas. Required PEX principal (1.156M-3.487M PEX) is NOT acquirable via DEX/bridge: buying from target pair breaks rebase precondition (full WBNB-only simulation loses; other PEX pools <$1.11; Aave/Balancer PEX=0); only existing holders/OTC.",
+ "bridge_route_chain_to_eth": "After sandwich, sell profit slice PEX->WBNB on Pancake router, unwrap WBNB->BNB, Relay native BNB->ETH: live quote 0.371722222219643499 BNB ($163.506) -> 0.110037605359645408 ETH ($162.658 at quote), fee ~$0.367 (total impact -0.51%), ~4s, minOut 0.1078368532524525 ETH; net after BSC gas/funding ~$162.50. Fallbacks: Binance CEX BNB BEP20->ETH ERC20 (~10-60min, KYC/trade/fee) or Stargate V2 BSC->Ethereum UNVERIFIED quote; or hold BNB/USDT on BSC.",
+ "private_mempool": "BSC public mempool; use bloXroute BSC Protect RPC https://bsc.rpc.blxrbdn.com (or 48Club/Puissant private endpoint) via PRIVATE_RPC_URL with CONFIRM_BROADCAST=YES; atomic helper prevents intermediate-state theft but a PEX-holding copycat can replicate or call Vault.rebase() first; endpoint auth/availability UNVERIFIED; never submit execute to public mempool.",
+ "siblings": [
+  {
+   "target": "Pear DAO Vault (target)",
+   "chain": "BSC",
+   "address": "0x263e0910C8c1B77B80CB9947B0FAC3735a6FEf4C",
+   "tvl_or_liquidity": "Vault 82.496981332158535595 WBNB + 1,588.35 PEX + 29,890.002590393404498544 LP; Mine allowance 3,985,604.750259591297040394 PEX",
+   "estimated_extractable_usd": 162.5,
+   "status": "live vulnerable; NO-GO capital/inventory gated; max 90,880.147 PEX",
+   "evidence": "evidence/bsc_live_rpc_reads.json; evidence/calculations.json"
+  },
+  {
+   "target": "Legacy Pear Vault",
+   "chain": "BSC",
+   "address": "0xbb736d0d3a8841c7ce999313889ee40067533b71",
+   "tvl_or_liquidity": "~5.11 PEX + 0.000300 WBNB + 6.078e14 LP",
+   "estimated_extractable_usd": 0.01,
+   "status": "legacy residual; same runtime code hash; no material allowance/state",
+   "evidence": "addresses/pear-dao.json; evidence/calculations.json"
+  },
+  {
+   "target": "Legacy Pear DOTC/Bank/staking proxies",
+   "chain": "BSC",
+   "address": "0x5fafea86...; 0xdd0b278b...; 0x9c41c4b6...; others",
+   "tvl_or_liquidity": "dust: <=120 PEX or <=$0.001 stablecoins each",
+   "estimated_extractable_usd": 0.25,
+   "status": "legacy residual; no identified extraction path",
+   "evidence": "addresses/pear-dao.json; work/pear-dao/evidence/pear_creations_state.json"
+  },
+  {
+   "target": "PEX/WBNB ApeSwap, Cake/PEX, PEX/USDT, PEX/BUSD pools",
+   "chain": "BSC",
+   "address": "0x93FDbdBc...; 0x1b64933a...; 0xf069160b...; 0xed98c8eb...",
+   "tvl_or_liquidity": "$0.69 / $1.11 / $0.00085 / $0.00035 reserves",
+   "estimated_extractable_usd": 0.0,
+   "status": "dust; no Vault hook/allowance",
+   "evidence": "evidence/pex_markets_geckoterminal.json; evidence/bsc_live_rpc_reads.json"
+  },
+  {
+   "target": "Other chains / duplicate EX dossiers",
+   "chain": "any",
+   "address": "none",
+   "tvl_or_liquidity": "PEX deployed only on BSC; grep of extractables/pocs/reports found no other EX for Pear DAO/PEX/0x263e0910",
+   "estimated_extractable_usd": 0.0,
+   "status": "no cross-chain or duplicate sibling",
+   "evidence": "extractables/README.md; pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Capital gate vs $500: minimum all-in for >= $5 net is ~$2,226.05 (X=1,156,405.79 PEX; shortfall $1,726.05); absolute break-even X=852,790 PEX (~$1,642); optimized max X=3,487,284.98 PEX (~$6,712.66 all-in, shortfall $6,212.66); under-$500 fork control at 250,000 PEX loses 930.4727 PEX.",
+  "Token/inventory not permissionlessly acquirable: only material PEX pool is the target pair itself ($60.7k reserve; other pools <$1.11; Aave V3 BSC Pool/Balancer V2 Vault PEX balance 0; no active CEX listing verified). Buying 1.16M-3.49M PEX from the target pair raises pair WBNB above Vault WBNB, breaks rebase precondition, and full WBNB-only buy/sell simulation is negative (best -0.001217 BNB over 0.25-30 BNB spend); only existing PEX holders or private OTC sellers can execute.",
+  "No flashloan escape: no external PEX lender/liquidity; same-pair Pancake V2 flash swap trying Vault.rebase() reverts Pancake: LOCKED (fork-verified); acquisition-only WBNB flashloan breaks precondition/loses.",
+  "One-shot / not loopable: max cycle consumes Mine allowance to 234,483 wei and leaves pair WBNB 83.201 > Vault WBNB 70.654; no positive 2-cycle path found; any third party can call rebase() first and spoil the opportunity.",
+  "Dossier USD profit overstated: 3.4M PoC reproduces exact 85,029.864 PEX but selling that profit slice yields only 0.348596 WBNB ($153.32) before bridge/gas, not $163.6; optimized max profit slice is 0.371722 WBNB = $163.49, net to ETH ~$162.50 after gas/funding/exit.",
+  "Off-chain steps UNVERIFIED: BSC private RPC auth/availability, Relay fill/min/latency, fallback CEX/Stargate routes; no live broadcast/sign performed.",
+  "What flips: executor already holds >=1,156,406 PEX (or sources OTC without touching pair) -> GO capital_gated (min ~$2,226 for ~$5, max $162.50 net at 3,487,285 PEX); or genuine third-party PEX flash lender with fee < profit; Vault upgrade/pause/allowance consumption fixes bug."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: Vault proxy/impl upgrade, pause, hidden guard, or Mine allowance/state change before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Re-check bytecode hashes 0x1764.../0xd7d8..., rebaseTime, allowance, reserves immediately pre-broadcast; atomic helper NO_PROFIT revert; live admin Safe 0x33b229... unchanged at pin"
+  },
+  {
+   "risk": "Market/liquidity: PEX/WBNB price/slippage, exit depth, profit-slice sale moves pool",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Fork/calculator exact exit; sell only profit slice (<=0.6% pool), not principal; pair-implied price; NO_PROFIT guard"
+  },
+  {
+   "risk": "Token/inventory: required 1.14M-3.49M PEX not DEX-acquirable without breaking precondition; no active CEX; OTC/whale UNVERIFIED; illiquid principal",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Only execute with pre-held or OTC PEX; never buy from target pair; treat as decisive NO-GO; if forced liquidation of 3.487M PEX into pair, ~$1,192 slippage loss vs spot"
+  },
+  {
+   "risk": "Execution: wrong chain/gas/RPC/nonce/key handling, reorg, failed helper deployment/approval",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "run.sh chain-id 56 check, code-hash and balance preflight, dry-run default, CONFIRM_BROADCAST gate, atomic helper; no keys in files; gas loss bounded ~$0.03-0.5"
+  },
+  {
+   "risk": "MEV/front-running/copycat: searcher/whale calls rebase() first or replicates sandwich; public mempool exposure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "bloXroute BSC Protect/48Club private route; atomic helper prevents intermediate theft; preflight immediately before tx; NO_PROFIT revert; endpoint auth UNVERIFIED"
+  },
+  {
+   "risk": "Bridge: Relay solver failure/quote expiry/refund, funding BNB fee, CEX fallback KYC/freeze",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Small test transfers; live quotes; fallback Binance CEX/Stargate; keep BNB on BSC if needed; net cost ~$0.48 included in $162.50"
+  },
+  {
+   "risk": "Regulatory/legal: manipulation characterization, tax, KYC/AML/sanctions if using CEX",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Permissionless BSC contracts; operate only in permitted jurisdiction; review legal/tax treatment; avoid sanctioned addresses; do not use CEX if KYC concerns"
+  },
+  {
+   "risk": "Counterparty/admin: Vault governor/admin Safe upgrades or changes config; PEX minter EOA can mint; Mine/StakingPool admin",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Live admin/governor/impl checked; monitor state; no reliance on future admin action; if upgraded/fixed, bug resolved"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/PearSandwich.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/BroadcastContractFork.t.sol",
+  "evidence/PearLive.t.sol",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_build.log",
+  "evidence/broadcast_contract_fork.log",
+  "evidence/bsc_code_hashes.json",
+  "evidence/bsc_live_rpc_reads.json",
+  "evidence/bsc_pinned_block_header.json",
+  "evidence/calculations.json",
+  "evidence/fork_commands.md",
+  "evidence/fork_test_output.log",
+  "evidence/pex_markets_geckoterminal.json",
+  "evidence/prices_liquidity.json",
+  "evidence/run_sh_guard_abort.log",
+  "evidence/source_pex_token.sol",
+  "evidence/source_vault.sol",
+  "evidence/unverified_blockers.md",
+  "verdict.json"
+ ]
+}

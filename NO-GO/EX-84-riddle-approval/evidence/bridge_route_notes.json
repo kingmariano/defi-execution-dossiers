@@ -1,0 +1,24 @@
+{
+ "checked_at": "2026-12-24T20:20Z",
+ "eth_to_xrplevm": {
+  "route": "Ethereum ETH -> wrap WETH -> Axelar ITS / Squid Router -> XRPL EVM WETH 0x50498dC52bCd3dAeB54B7225A7d2FA8D536F313E -> swap part to native XRP for gas on XRPL EVM DEX (Moai/Surge/XRiSE33)",
+  "fee": "UNVERIFIED: Squid route API requires registered x-integrator-id (returned 401 Integrator ID is invalid); modeled $0.50 fee + Ethereum gas ~$0.05 + XRPL EVM gas $0.0058 => min capital ~$0.56",
+  "time": "Axelar docs: a few minutes; XRPL EVM block time ~5.7s",
+  "min": "no documented minimum on Axelar ITS; gas top-up requires XRP which is native gas token",
+  "fallback": "Binance ETH deposit -> sell ETH/USDT -> buy XRP -> withdraw XRP on XRP Ledger (Binance XRPUSDT verified live; XRP withdrawal fee/min not queried without account) -> Squid/Axelar XRPL -> XRPL EVM (docs <1 XRP, ~3 min); or Wormhole Portal WTT/USDC.e NTT to XRPL EVM (WETH 0xccD433A96A4DE148596F4E31Ab8ad1348077590B, USDC.e 0xf75339EfD56B1da680BD4dE0f4086f24499275E7) then DEX swap to XRP",
+  "failure_modes": [
+   "Axelar relayer/gateway delay or governance pause",
+   "XRPL EVM DEX thin liquidity for WETH->XRP",
+   "XRPL EVM chain halt",
+   "CEX KYC/region/suspension",
+   "no private mempool on XRPL EVM"
+  ]
+ },
+ "xrplevm_to_eth": {
+  "route": "Stolen Riddle tokens have NO market/DEX/buyer -> cannot be sold; any residual XRP can be sent via Axelar/Squid XRPL EVM -> XRPL/ETH or swapped on XRPL EVM DEX and bridged back",
+  "fee": "UNVERIFIED live Squid quote; residual 0.007 XRP dust below any economic bridge",
+  "time": "minutes",
+  "fallback": "hold XRP on XRPL EVM or CEX if listed; profit proceeds = $0"
+ },
+ "stale_exit_caveat": "DefiLlama Riddle TVL (~$6,231 at 2026-12-23) is from stale getReserves() with zero actual pair balances; not realizable"
+}

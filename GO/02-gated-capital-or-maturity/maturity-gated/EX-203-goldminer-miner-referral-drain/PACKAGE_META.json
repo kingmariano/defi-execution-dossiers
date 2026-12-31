@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-203",
+  "protocol": "GoldMiner",
+  "chain": "Sonic",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 8.1718,
+  "max_profit_usd": 8.2305,
+  "min_capital_usd": 0.367,
+  "loops": 0,
+  "maturity_days": 15.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Maturity gate: 14 daily hatch compounding cycles + sell phase; full extraction matures 2027-01-08T20:01:33Z (15 days) from pin 2026-12-24T20:01:33Z; cannot be accelerated on-chain because getGoldSinceLastHatch caps at 86400s*miners",
+    "Dossier $4.06 profit understated: daily hatchGold doublings + referral stream yield $8.321187 gross trading profit; net after all costs $8.1718 now / $8.2305 max",
+    "Minimum capital $0.367 (Relay 0.0002 ETH + Ethereum source/claim gas reserve) <= $500 budget; all-in worst-case loss <$0.60",
+    "Pool caps total extraction: TVL $9.045 (USDC 8.949636 + 3.825486 S); 7% dev fees cap attacker at ~93% of pool (~$8.41 pre-gas)",
+    "Competition/copycat can drain shared finite pools over 15 days; pools unchanged since block 83,000,000; monitor and abort if balances move",
+    "Cross-chain liveness dependencies: Relay quote/relayer, CCTP standard attestation (~15 min) and Ethereum claim gas; standard CCTP fee 0 per docs but getMinFeeAmount unavailable on deployed proxy (UNVERIFIED if Circle changes schedule); Relay 26.55 S reverse quote rate-limited (scaled conservatively from live 22 S quote)"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

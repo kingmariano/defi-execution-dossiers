@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-183",
+  "protocol": "ApplePie",
+  "chain": "BNB Smart Chain (56)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 6.47,
+  "max_profit_usd": 7.45,
+  "min_capital_usd": 7.76,
+  "loops": 90,
+  "maturity_days": 90,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "90-day wall-clock maturity: PIES_TO_OVEN_1MINERS=86400s accrual cap, no permissionless shortcut; atomic flashloan impossible (same-block deposit loses 77.65% and sellPies reverts at zero accrual); maturity date 2027-03-24T20:05:55Z from fresh pin timestamp 1798142755; 90 daily claims required",
+    "Thin absolute edge vs $5 floor: 90-day optimized gross $7.516, net $6.472 at saved prices; max net $7.452 at 210 days; a >~25% drop in BUSD/CAKE/BNB or sustained BSC gas >~0.18 gwei can push net near/below $5",
+    "Pool competition/micro-TVL: liquid TVL only ~$12.1 across eight miners (Pie/Burger illiquid); other historical miners can sellPies during the 90 days (balances unchanged across 147k blocks/18h to fresh pin); owner EOAs can setAcceptingToken (strand, not steal) or transfer ownership"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

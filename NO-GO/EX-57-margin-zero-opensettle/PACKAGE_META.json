@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-57",
+  "protocol": "Margin Zero (OptionMarketOTMFE / OpenSettlement)",
+  "chain": "Sonic mainnet (chain ID 146)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.910423,
+  "max_profit_usd": 0.964527,
+  "min_capital_usd": 0.295311,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: expected net extractable value from ETH treasury is ~$0.910423 after gas and Relay funding/repatriation (gross $0.968322; in-kind $0.964527), far below the $5 campaign NO-GO threshold (shortfall ~$4.09 net / ~$4.03 gross).",
+    "One-shot/no loop: only expired option 3 has profit (245.706481782616840725 GOGLZ); options 1 and 2 openSettle profit=0; after option 3 settles loops=0; other old markets hold only dust or are frozen; no future profitable option exists now.",
+    "Hard upper bound: option 3's entire collateral is 66.6667 wS (~$1.61), so no variant on option 3 can reach $5; GOGLZ gross needed for $5 at current price is ~1,995 GOGLZ (~8.1x current 245.7 GOGLZ).",
+    "Bridge fixed fees consume ~$0.053 of the ~$0.968 gross round trip (0.0002 ETH funding fee $0.022615 + reverse fee $0.030636); even with S pre-held net is $0.964527 < $5.",
+    "No protected Sonic private relay/builder verified; public direct-node submission has first-settlement race (loss limited to ~$0.004 gas due atomic executor).",
+    "Source-to-bytecode compiler equivalence not independently recompiled (verified-source cache + unchanged runtime codehash/behavior); not a decisive blocker."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

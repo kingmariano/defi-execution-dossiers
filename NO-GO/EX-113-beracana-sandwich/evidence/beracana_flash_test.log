@@ -1,0 +1,82 @@
+Compiling 7 files with Solc 0.8.23
+Solc 0.8.23 finished in 4.12s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/BeracanaBackrun.t.sol:79:51:
+   |
+79 |                 try h.backrun(ys[k],true) returns(uint256 p){ if(p>bestP){bestP=p;bestY=ys[k];} } catch {}
+   |                                                   ^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/BeracanaBackrun.t.sol:86:14:
+   |
+86 |             (uint256 p)=h.backrun(bestY,true);
+   |              ^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/BeracanaFlash.t.sol:34:51:
+   |
+34 |     function uniswapV3FlashCallback(uint256 fee0, uint256 fee1, bytes calldata) external {
+   |                                                   ^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:106:129:
+    |
+106 |                 try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                                                 ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/BeracanaFresh2.t.sol:133:9:
+    |
+133 |         uint256 snap = vm.snapshotState();
+    |         ^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:82:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                  ^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:111:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                               ^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+   --> test/BeracanaFresh2.t.sol:138:125:
+    |
+138 |             try helper.attackXY(x, y, true) returns (uint256 profit, uint256 p1, uint256 ib2, uint256 ibBack, uint256 wEnd, uint256 ibEnd) {
+    |                                                                                                                             ^^^^^^^^^^^^^
+
+Warning (5667): Unused try/catch parameter. Remove or comment out the variable name to silence this warning.
+  --> test/BeracanaMultiRound.t.sol:47:53:
+   |
+47 |             try h.cycle(x,y) returns(uint256 profit,uint256 wEnd){
+   |                                                     ^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+  --> test/BeracanaMultiRound.t.sol:65:31:
+   |
+65 |         uint256 x=0.04 ether; uint256 y=0.12 ether;
+   |                               ^^^^^^^^^
+
+
+Ran 1 test for test/BeracanaFlash.t.sol:BeracanaFlashTest
+[FAIL: LOK] test_flash_backrun_atomic() (block: 30564265) (gas: 1137153)
+Logs:
+  DEEP token0 0x6969696969696969696969696969696969696969
+  DEEP token1 0xac03CABA51e17c86c921E1f6CBFBdC91F8BB2E6b
+  DEEP fee 3000
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 18.75ms (6.10ms CPU time)
+
+Ran 1 test suite in 19.07ms (18.75ms CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/BeracanaFlash.t.sol:BeracanaFlashTest
+[FAIL: LOK] test_flash_backrun_atomic() (block: 30564265) (gas: 1137153)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

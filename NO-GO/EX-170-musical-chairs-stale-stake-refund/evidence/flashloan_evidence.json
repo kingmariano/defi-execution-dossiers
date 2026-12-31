@@ -1,0 +1,50 @@
+{
+ "required_asset": "none (requestRefund(115) is a zero-value call; it pays out ETH to msg.sender)",
+ "principal_needed_wei": 0,
+ "gas_only_estimate_wei": 5067786595780,
+ "hypotheses": [
+  {
+   "name": "atomic flashloan of required asset",
+   "provider_examples": [
+    "Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD (aWETH 0xe50fA9b3c56FfB159cB0FCA61F5c9D750e8128c8)",
+    "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+   ],
+   "live_weth_liquidity_wei": {
+    "AaveV3_aWETH": 14833035046893016156656,
+    "BalancerV2": 107208212911496962441
+   },
+   "fees": {
+    "AaveV3_premium_total_bps": 5,
+    "BalancerV2_bps": 0
+   },
+   "test": "No asset needs to be borrowed; attack sends zero value. Moreover returning the refund to a flashloan contract fails because depositedPlayers[msg.sender] is false unless msg.sender is the registered depositor. Fork test confirms arbitrary caller reverts NoDepositFoundForRefund.",
+   "result": "Not applicable / unnecessary; cannot bypass actor gate."
+  },
+  {
+   "name": "acquisition-only flashloan",
+   "test": "No token or position must be acquired; caller already owns the historical 0.0007 ETH deposit claim.",
+   "result": "Not applicable."
+  },
+  {
+   "name": "LP/receipt/PT token flashloan",
+   "test": "No LP/receipt/PT token is involved; refund is native ETH claim keyed by depositor address.",
+   "result": "Not applicable."
+  },
+  {
+   "name": "flashloan + collateralized loop",
+   "test": "No collateral or borrow loop; only one refund per gameId per depositor (refundClaimed guard); game 115 is the only cancelled/failed game with depositCount>0.",
+   "result": "Not applicable; loops=0."
+  },
+  {
+   "name": "cross-chain / non-atomic variant",
+   "test": "Single call from the registered depositor on Arbitrum; no time lock beyond per-call actor requirement. Flashloan cannot represent the depositor.",
+   "result": "Not applicable; actor-gated to 0xFb08..."
+  }
+ ],
+ "final_determination": "unnecessary (capital is dust: principal 0, gas ~$0.0078, bridge min ~$0.56 working capital) AND actor-gated (flashloan cannot satisfy depositedPlayers[msg.sender] for any other caller).",
+ "exact_fee_if_borrowed_for_reference": {
+  "AaveV3_0.05pct_of_0.0022ETH_wei": 1100000000000,
+  "USD": 0.001702132134131,
+  "BalancerV2": 0
+ }
+}

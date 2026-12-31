@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-260",
+  "protocol": "Injex Finance (Injex Limit Orders)",
+  "chain": "Injective (injective-1, CosmWasm)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live CW20 escrow is zero: DOJO balanceOf(limit)=0 at pin 198202797; the only 1 DOJO escrow was already drained in old canceled order 453 (time 1797435214..., 2026-12-16T15:33:34Z), and all 6 CW20 orders use DOJO. Current extractable value $0.",
+    "Contract bank balances are not reachable via the CW20 path: 4.171 INJ = 4.071 INJ open native-order escrow + 0.1 INJ fee surplus; every other native/IBC denom bank balance matches open native-order liabilities; cancel_order on phantom CW20 emits Wasm execute to offer_denom and cannot move bank denoms; no public withdraw/return handler.",
+    "Economics: setup fee 0.01 INJ = $0.04922 + gas (~$0.0005-0.0024) versus $0 live extractable and historical 1 DOJO worth $0.000262 at dossier mark with no observable DEX exit; historical net was negative.",
+    "No loop/stream: CW20 escrow is one-shot per external deposit; no permissionless refill, no time-accruing mechanism; loopable=false, loops=0; DOJO has no DexScreener pair.",
+    "UNVERIFIED residual caveats: unsolicited CW20 transfers not reflected in order state cannot be enumerated; stranded shroom factory balance 405,674,608,650,499,145,312 raw has no matching order and no public withdrawal handler/verified exit; exact Injective Peggy live fee quote unavailable (documented $10 withdrawal fee)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-241",
+  "protocol": "Titan Exchange",
+  "chain": "Solana mainnet-beta",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.007128,
+  "max_profit_usd": 0.036828,
+  "min_capital_usd": 0.052918,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic ceiling <$5: typical onboarded quota25 tracker nets 120,000 lamports = $0.007128 at SOL $59.40; max live quota128 tracker nets 620,000 lamports = $0.036828 (4 txs of 32 pairs); even unlimited quota draining entire 8.462 SOL vault at 0.5% leakage nets 40,780,000 lamports = $2.422 after per-tx fees, still <$5.",
+    "Precondition/gate: fresh wallets have no SponsorshipTracker and fail UninitializedAccount (live sim funded 46Nb3...); Initialize/Modify require sponsor authority 46Nb3c42... signature; only 2 of 12,052 trackers have quota >25 and quota128 belongs to Titan deployer dpycD9RwY5PQw375YvkrmPU7neAM4JTbwtMMWeXBcKL; quota is finite u16 with no recharge/time accrual.",
+    "Cross-chain costs: live ETH->Solana LI.FI quote fees $0.138 (fixed $0.0385 + relayer gas $0.0549 + service $0.0446) is 3.75x max profit $0.0368; Solana->ETH reverse fixed costs same order >=$0.14; net to ETH treasury <=$0.",
+    "Dossier corrections: claimed max single tx ~25 pairs / 6 txs = 610,000 lamports; live 32 pairs/tx (64 instructions, 1126 bytes, 137,856 CU) -> 4 txs = 620,000 lamports, still <$5. Claimed 25,000,000 lamport (0.025 SOL) tip float required; false because SponsorTipPayment credits 1,005,000 before each paired 1,000,000 tip transfer; LiteSVM success from 770,879 lamports (rent floor ~890,880); incremental capital $0 for funded wallet.",
+    "What flips verdict: vault scales >~200x or net leakage >~83x; sponsor authority dropped/permissionless tracker creation with >702 controlled quota25 wallets; attacker obtains deployer or hundreds of onboarded keys; bridge fixed fee <$0.03. None live."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,121 @@
+DRY-RUN (simulation only, no signature/broadcast) stage1 via configured RPC_URL
+Compiling 19 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.22s
+Compiler run successful!
+Traces:
+  [368731] Stage1RegisterDeposit::run()
+    ├─ [0] VM::envOr("VAULT_ADDRESS", 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("HEIR_ADDRESS", 0x0000000000000000000000000000000000000B0b) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::deal(0x00000000000000000000000000000000000A11cE, 100000000000000000000 [1e20])
+    │   └─ ← [Return]
+    ├─ [2371] 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [18227] 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089::getPlan(0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return] false, 0, 0, 0, 0, false, 0, false, 0x0000000000000000000000000000000000000000, 0
+    ├─ [2372] 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089::protocolFeeBps() [staticcall]
+    │   └─ ← [Return] 100
+    ├─ [0] console::log("chainId", 8453) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("vault", 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("owner", 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("heir", 0x0000000000000000000000000000000000000B0b) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("B0", 594300000000000 [5.943e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("feeBps", 100) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("D", 606428571428570 [6.064e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("net per claim", 600364285714285 [6.003e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("payout two claims", 1200728571428570 [1.2e15]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("expected net profit before gas", 594300000000000 [5.943e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("wait after this stage (seconds)", 61) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::startBroadcast(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [220394] 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089::registerInheritance([0x0000000000000000000000000000000000000B0b], [10000 [1e4]], 1, 0x0000000000000000000000000000000000000000)
+    │   ├─ emit PlanRegistered(param0: 0x00000000000000000000000000000000000A11cE, param1: 60, param2: 1, param3: 1)
+    │   └─ ← [Stop]
+    ├─ [57117] 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089::deposit{value: 606428571428570}()
+    │   ├─ emit NativeDeposited(param0: 0x00000000000000000000000000000000000A11cE, param1: 600364285714285 [6.003e14], param2: 6064285714285 [6.064e12])
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  chainId 8453
+  vault 0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089
+  owner 0x00000000000000000000000000000000000A11cE
+  heir 0x0000000000000000000000000000000000000B0b
+  B0 594300000000000
+  feeBps 100
+  D 606428571428570
+  net per claim 600364285714285
+  payout two claims 1200728571428570
+  expected net profit before gas 594300000000000
+  wait after this stage (seconds) 61
+
+SKIPPING ON CHAIN SIMULATION.
+
+=== Transactions that will be broadcast ===
+
+
+Chain 8453
+
+### Transaction 1 ###
+
+accessList           []
+chainId              8453
+gasLimit             0
+gasPrice             
+input                0x1bcedeb4000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000b0b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000002710
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                0
+to                   0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089
+type                 eip1559
+value                0
+data (decoded): registerInheritance(
+  [0x0000000000000000000000000000000000000B0b],
+  [10000],
+  1,
+  0x0000000000000000000000000000000000000000
+)
+
+### Transaction 2 ###
+
+accessList           []
+chainId              8453
+gasLimit             0
+gasPrice             
+input                0xd0e30db0
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                1
+to                   0xCeA2BDF46a1806F042B7c6AACa6f63Ce1b3d0089
+type                 eip1559
+value                606428571428570
+data (decoded): deposit()
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: [local-workspace]/execution-campaign/reports/EX-163-mokee-inheritance-repeat-claim/broadcast/broadcast/Stage1RegisterDeposit.s.sol/8453/dry-run/run-latest.json
+
+Sensitive values saved to: [local-workspace]/execution-campaign/reports/EX-163-mokee-inheritance-repeat-claim/broadcast/cache/Stage1RegisterDeposit.s.sol/8453/dry-run/run-latest.json
+

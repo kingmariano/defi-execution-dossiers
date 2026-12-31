@@ -1,0 +1,35 @@
+{
+ "chainId": 4663,
+ "network": "Robinhood Chain",
+ "note": "UNSIGNED template transactions at pinned state. NO-GO package: step 1 buy(1) costs 0 wei and can be done by anyone; step 2 claimWinnings() only succeeds after the permissioned owner/relayer calls resolveMarket(0,1) (NOT included; we do not have that role). Replace PLACEHOLDER_SENDER. No keys/signatures.",
+ "placeholder_sender": "0x000000000000000000000000000000000000bEEF",
+ "transactions": [
+  {
+   "step": 1,
+   "kind": "buy",
+   "to": "0x507C5052E5493746Fac99b2b8E74371B02d50800",
+   "data": "0xd96a094a0000000000000000000000000000000000000000000000000000000000000001",
+   "value": "0",
+   "gas": "160000",
+   "description": "NO.buy(1) with msg.value=0 -> mints 1 wei NO (costToBuy(1)=0). Anyone can call; race-loss if NO supply nonzero."
+  },
+  {
+   "step": 2,
+   "kind": "wait_permissioned",
+   "to": "0xFd8c213013144922Ed0f9Bc29195DE20a1Fd0D57",
+   "data": "0x6055733300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+   "value": "0",
+   "gas": "200000",
+   "description": "GATE: only owner 0x4209... or relayer 0x4f77... can call resolveMarket(0,1). Attacker cannot execute; included for completeness. Outcome deterministically NO per dossier external GeckoTerminal data (not re-queried)."
+  },
+  {
+   "step": 3,
+   "kind": "claim",
+   "to": "0x507C5052E5493746Fac99b2b8E74371B02d50800",
+   "data": "0xb401faf1",
+   "value": "0",
+   "gas": "100000",
+   "description": "NO.claimWinnings() burns 1 wei NO and pays 0.000941718365738548 ETH (YES pool) to holder."
+  }
+ ]
+}

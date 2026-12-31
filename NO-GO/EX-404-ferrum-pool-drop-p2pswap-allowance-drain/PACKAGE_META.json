@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-404",
+  "protocol": "Ferrum",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0644,
+  "min_capital_usd": 0.163,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Gross drainable value is fixed dust: 6,000 raw USDT + 6,375 raw USDC + 100 FRM + 188.666600666666666666 2KEY + tiny 2KEY/PHNX = $0.0644247 total exit value; even zero-gas maximum is $0.06442, 77.6x below the $5 floor.",
+    "Full-cycle gas is 1,510,686 (deploy+drain 1,002,730 + sell 465,956 + 42,000 intrinsic; measured fork). At pinned base fee 68,061,868 wei gas costs $0.1585; at modelled 0.07 gwei $0.1630 -> net now -$0.0941 to -$0.0986. Break-even gas price is 0.02766 gwei (at 0.01 gwei net is only +$0.0411).",
+    "One-shot standing-allowance drain, not a live repeatable stream: all 23 live allowances / 10 funded balances are unchanged and exactly match the dossier; no permissionless way to manufacture >=$5 of new approvals or victim balances exists.",
+    "USDT allowances on old PoolDrop 0x953816 and P2pSwap 0xac9726/0xd579/0x390c/0x3ac588 (1.52 USDT total) are non-executable because USDT transferFrom returns empty data and the contracts decode bool; live fork negative controls revert with victim balance unchanged.",
+    "What would flip verdict: a new approval/balance worth >=$5 to any of 0x953816, 0x9aab2992, 0xac9726, 0xd579, 0x390c, 0xe65d, 0x3ac588 (not present now), or gas <=0.02766 gwei plus much larger live balances (gas alone still cannot lift $0.064 past $5)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

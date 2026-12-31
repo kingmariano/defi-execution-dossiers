@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-171",
+  "protocol": "LunaFi (LFiFarms/FundDistributor)",
+  "chain": "Polygon PoS (chain id 137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 4.26,
+  "max_profit_usd": 4.26,
+  "min_capital_usd": 0.56,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "all-in net $4.2588 (gross $4.3517) at pinned ETH/USD $1,547.54 is below the $5 GO floor; min capital $0.5631 fits the $500 budget",
+    "exit liquidity cap: only material exit is QuickSwap V2 oldLFI/WETH pair with 0.010429789757866754 WETH reserve; selling 788,835.094669 oldLFI yields exactly 0.002812006598433472 WETH; no UniV2/Sushi/UniV3/WPOL/Ethereum alternative exit",
+    "atomic full exploit impossible: LFiFarms.updateFarm requires block.timestamp > lastRewardTime; same-block harvest pending=0 (fork-verified), so 2-tx wait >=1s/next block required and flashloan cannot span txs; LFiFarms.initialize is publicly front-runnable"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

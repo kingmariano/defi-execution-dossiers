@@ -1,0 +1,104 @@
+{
+ "ex_id": "EX-20",
+ "protocol": "NoxFund",
+ "chain": "BNB Smart Chain (56)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 140737661,
+ "state_checked_at": "2026-12-22T01:20:00Z",
+ "min_capital_usd": 279598.8,
+ "flashloan_feasible": false,
+ "flashloan_provider": "",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 241653.4,
+ "maturity_days": 45,
+ "maturity_date": "2027-02-05T00:34:22Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "deBridge DLN Ethereum USDT->BSC USDT: 278,700 USDT -> 277,776.340440597807387631 BSC USDT (fee ~$923.66=0.331%, ETA ~75 min); to deliver 278,671.959 needs ~279,598.60 USDT (fee ~$926.64). If ETH treasury: swap ETH->USDT on Ethereum (~5bp) first; direct 187 ETH quote -> 275,434.243780 BSC USDT. Gas BNB via deBridge 0.01 ETH -> 0.033445288079891863 BNB (ETA 3 min). Fallback: Binance CEX, Stargate.",
+ "bridge_route_chain_to_eth": "deBridge DLN BSC USDT->Ethereum USDC: 278,700 -> 277,999.957487 USDC (fee $700.04=0.251%, ETA 57 min); BSC USDT->Ethereum USDT: 278,700 -> 278,029.413152 (fee $670.59, ETA 57 min); 20 USDT -> 19.950101 USDC (fee $0.05, ETA 12 min). Max final 522,509.423 BSC USDT -> ~521,252.20 ETH USDT (fee ~$1,257.4). Fallback: Binance CEP20->ERC20 withdrawal (~$1-5, KYC), Stargate.",
+ "private_mempool": "BSC has a public mempool: use bloXroute BSC Protect protected RPC (BSC_PRIVATE_RPC_URL/RPC_URL) or validator-direct 48Club RPC / NodeReal MegaNode private tx; submit with forge script ... --rpc-url \"$BSC_PRIVATE_RPC_URL\" --sig \"runEnter()\" --broadcast --slow or cast send --rpc-url \"$BSC_PRIVATE_RPC_URL\" \"$EXECUTOR_ADDRESS\" \"enter(uint256)\" \"$BIG_AMOUNT\". Copycat/withdrawal race high over 45-day window.",
+ "siblings": [],
+ "blockers": [
+  "Live pool depletion invalidates 45-day maturity: balance 258,272.756114 USDT at 140737661, -11,535.437574 (-17,598.9 USDT/day net) in 15.73h from dossier pin; any D>=0 needs net outflow <= A/45 = 5,728.3 USDT/day, current is 3.07x and Dec1->Dec21 avg 10,244.6/day (1.79x); projected depletion ~14.7 days < 45d; locked principal (max path 222,938.07 USDT at risk after referral) likely impaired.",
+  "Capital gate for max path: 278,664.959026 big +7 setup = 278,671.959026 USDT + ~$926.64 bridge-in + ~$0.2 gas = ~$279,598.8 all-in vs $500 budget, shortfall ~$279,099; smaller D~12.69 USDT (~$20 all-in) yields >$5 only under frozen-state assumption and still loses principal under live outflow.",
+  "Frozen-state fork still passes: profit 243,825.739148 USDT (PoC) / 243,837.464148 (package incl setup) gross; net after deBridge round-trip ~$241,653.4; 45-day lock (3,888,000 s) to 2027-02-05T00:34:22Z; flashloan impossible; no early exit/secondary market; no siblings.",
+  "Dossier 45-day warp assumes no other depositor action: live 15.73h has 27 Deposited (1,231.45 USDT) vs 1,263 ROIWithdrawn (7,784.76), 29 PrincipalWithdrawn (4,587.97), 34 ReferralWithdrawn (332.59) - assumption falsified."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: withdraw revert, reentrancy, hidden guard or insolvency",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Verified 32-selector ABI, no owner/admin/pause/upgrade, nonReentrant, exact bytecode hash check, full fork path; preflight available checks"
+  },
+  {
+   "risk": "Market: pool depletion / competing depositors withdraw ROI or principal before 45d maturity",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight computes net outflow vs A/45 (currently 17,598.9 vs 5,728.3 USDT/day); exit aborts if available < principal; do not enter while outflow exceeds threshold"
+  },
+  {
+   "risk": "Execution: gas/BNB, nonce/RPC/key handling, wrong chain",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Chain-id 56, BNB/USDT balances, --slow, dry-run simulation, private RPC, no keys in files"
+  },
+  {
+   "risk": "MEV/front-run/copycat of 8-address self-referral chain or day-45 withdrawal race",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "bloXroute BSC Protect or validator-direct private RPC; atomic enter() bundle; fresh actor contracts"
+  },
+  {
+   "risk": "Bridge: deBridge contract/delay/wrapped asset, CEX fallback counterparty",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Live deBridge quotes (75/57 min), failover Stargate/Binance CEX, small chunks, verify tx hashes; ~$2,184 round-trip fees on max"
+  },
+  {
+   "risk": "Regulatory/legal: Ponzi scheme participation, sanctions, KYC/AML, securities/lottery",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No KYC in contract; self-custody; but participation in insolvent Ponzi is toxic in some jurisdictions - legal review required"
+  },
+  {
+   "risk": "Counterparty: admin/upgrade/keeper risk or USDT issuer blacklist",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No admin/owner/upgrade/keeper in bytecode; deployer has no role; canonical BSC USDT"
+  },
+  {
+   "risk": "Token behavior: BSC USDT proxy/blacklist, transfer restrictions",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Use canonical BSC USDT; fresh actor addresses; minimal approvals"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/NoxFundBsc.s.sol",
+  "broadcast/src/NoxFundExecutor.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/NoxFund.verified.abi.json",
+  "evidence/NoxFund.verified.sol",
+  "evidence/bridge_quotes.json",
+  "evidence/dryrun_broadcast_script.log",
+  "evidence/events_pin_to_live_raw.json",
+  "evidence/events_summary_pin_to_live.json",
+  "evidence/fork_live_pin.log",
+  "evidence/fork_pin_poc.log",
+  "evidence/guard_abort_check.log",
+  "evidence/live_context.json",
+  "evidence/raw_rpc_pin_live.json",
+  "verdict.json"
+ ]
+}

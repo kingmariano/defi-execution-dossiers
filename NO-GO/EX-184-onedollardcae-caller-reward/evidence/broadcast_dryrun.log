@@ -1,0 +1,21 @@
+EX-184 preflight: chain=42161 totalUsers=2 contractUSDC=0 (batch 1 has 2 historical zero-balance users; no live funded victim)
+DRY RUN (no --broadcast): preflight only; no victim/funds moved.
+No files changed, compilation skipped
+Traces:
+  [60021] Ex184Execute::run()
+    ├─ [0] VM::envOr("DRY_RUN", 1) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [24979] 0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e::getUsersInfo(1) [staticcall]
+    │   └─ ← [Return] [User({ balance: 0, wETH: 0, investAmount: 1000000 [1e6], rewardRatio: 100, burnTime: 1742100386 [1.742e9], inBatch: 1 }), User({ balance: 0, wETH: 1064582448554677 [1.064e15], investAmount: 3000000 [3e6], rewardRatio: 100, burnTime: 1742839208 [1.742e9], inBatch: 1 })]
+    ├─ [9750] 0xaf88d065e77c8cC2239327C5EDb3A432268e5831::balanceOf(0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e) [staticcall]
+    │   ├─ [2553] 0x86E721b43d4ECFa71119Dd38c0f938A75Fdb57B3::balanceOf(0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [2533] 0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e::totalUsers() [staticcall]
+    │   └─ ← [Return] 2
+    ├─ emit Plan(totalUsers: 2, batchUsers: 2, validInvestors: 0, contractUsdc: 0, dryRun: true, note: "NO-GO: no funded investor in batch 1; victim deposit required")
+    └─ ← [Stop]
+
+
+Script ran successfully.
+Dry run complete. Broadcast only with CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX184 bash submit.sh (requires a live funded batch 1).

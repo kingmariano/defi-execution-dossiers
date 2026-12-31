@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-231",
+  "protocol": "RATS Finance Aggregator",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.6,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Own-swap fee avoidance only, no absolute profit: live PancakeSwap V2 quotes at pin 142286200 give 10 WBNB->4,560.313273 USDT->9.935459 WBNB = -0.064541 WBNB (-$29.45, -0.6454%); 500 USDT round-trip = 497.423222 USDT (-$2.58); venue fee (implied 25 bps)+impact is positive at every size.",
+    "At $500 wallet budget maximum single-swap fee saving is 0.8% x $500 = $4.00 (<$5); $5 saving needs $625 notional > budget; no loopable positive cycle.",
+    "Flashloan cannot repay/profit: Aave V3 BSC 10 WBNB loan requires 10.005 WBNB (5 bps fee $2.2817) but bypass round-trip leaves 9.935459 WBNB, shortfall 0.069541 WBNB ($31.73); zero-fee shortfall $29.45; Pancake pair 25 bps shortfall $40.88; Balancer V2 WBNB liquidity only 0.000435 WBNB.",
+    "No third-party/protocol custody: router holds 2,817,674,076,715 wei WBNB ($0.00129), 0 USDT, 0 BNB; paid fee leg is caller's own tokenIn capped by amountIn; no victim or protocol funds reach attacker."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

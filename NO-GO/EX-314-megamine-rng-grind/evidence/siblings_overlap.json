@@ -1,0 +1,36 @@
+{
+ "siblings_searched": [
+  {
+   "target": "Megamine GridMining (primary)",
+   "chain": "MegaETH",
+   "address": "0x04aa48b2a431a8bb163a00003a37db7f41209c5d",
+   "tvl_or_liquidity": "Grid ETH 0.016984821130505064; no active round deposits; sole MINE/WETH pool 0.00023104 WETH",
+   "estimated_extractable_usd": 0.27,
+   "status": "NO-GO; requires third-party victim deposit; live self-mining capped <$0.35",
+   "evidence": "evidence/raw_rpc_pin.json; evidence/calculations.json"
+  },
+  {
+   "target": "MineBean GridMining (lineage sibling)",
+   "chain": "Base",
+   "address": "0x9632495bDb93FD6B0740Ab69cc6c71C9c01da4f0",
+   "tvl_or_liquidity": "live rounds; separate protocol covered by EX-316",
+   "estimated_extractable_usd": 0,
+   "status": "NOT same bug: verified Base GridMining source calls Chainlink VRF requestRandomWords/rawFulfillRandomWords; winningBlock=randomWords[0]%25, not block.prevrandao/blockhash",
+   "evidence": "research/.../wave_42/work/minebean/source/extracted/GridMining/contracts__GridMining.sol lines 381-445; research/.../addresses/minebean.json"
+  },
+  {
+   "target": "Other Megamine deployer contracts (Treasury/Staking/AutoMiner/RewardVault/EscrowVault)",
+   "chain": "MegaETH",
+   "address": "0x34cdb86ab4be37e5c5ed74bba2c0caf581c4e872 / 0x572eddc077b122cba0d6e314b25153fc988b975f / 0x00ea3dd7c83caf3052826e1c8f2b3366a3d86913 / 0x20f7... / 0x5b17...",
+   "tvl_or_liquidity": "AutoMiner holds 1.1017 ETH accumulatedFees (owner/executor 0xFB54); EscrowVault 1,296.4 MINE; RewardVault 1 wei MINE",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged value path; operator/owner-only in prior audit and fresh state unchanged",
+   "evidence": "evidence/live_state_pin.json; dossier lineage scan"
+  }
+ ],
+ "duplicates_overlap": {
+  "pocs_index_rows_matching": "Only EX-314 (this dossier)",
+  "prior_reports_overlap": "none",
+  "note": "Search of all 416 pocs/INDEX.csv rows and execution-campaign/reports/ found no other Megamine/GridMining report; EX-316 is Base MineBean (different protocol/bug, VRF-fixed GridMining). No overlap with EX-51/EX-150/EX-371/EX-400/EX-401."
+ }
+}

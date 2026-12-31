@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-54",
+  "protocol": "Single Finance \u2014 legacy SmartChef p40 (SINGLE-SINGLE-Accelerator-0115-2027)",
+  "chain": "Cronos EVM mainnet (chain id 25)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 7.2249,
+  "max_profit_usd": 8.16,
+  "min_capital_usd": 492.17,
+  "loops": 0,
+  "maturity_days": 24.46,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: profit is a forced 24.46-day long, not an arbitrage. Fork net $7.2249 (490 USDC) before carry / $5.5829 after 5%/yr carry / $4.598 at 8% carry; forced-lock maturity until Cronos block 118,192,000 (~2027-01-15T12:45Z).",
+    "Decisive market risk: buying 18.59M SINGLE pumps the $4,367-TVL VVS pair ~50%; independent price-normalising arbitrage negative control gives -$151.32 on 500 USDC spend; mark-to-market at pre-trade spot after rewards is -$83.75; break-even requires +48.4% SINGLE appreciation or zero arbitrage for 24.46 days.",
+    "First-claim race at bonusEndBlock: existing 25.82M SINGLE stakers can withdraw first; pool shortfall ~1.157M SINGLE (~$24.86) vs attacker full claim, full withdraw can revert/under-recover.",
+    "Lock: withdraw/withdrawAll/emergencyWithdraw all revert 'not yet' before block 118,192,000; depositing 1 block before end earns 0.06685 SINGLE for 10M stake (~$0.0000014), no economic shortening.",
+    "Flashloan impossible for lifecycle (must hold stake across 4.83M blocks); no LP/receipt token; non-atomic SINGLE borrow not viable under $500; own capital fits budget so capital is not blocker.",
+    "Thin liquidity: VVS SINGLE/USDC.e TVL $4,367, 24h volume $4.2; other SINGLE pools $541/$17; no CEX/hedge verified.",
+    "SmartChef source not verified on public explorer; exit path fork-verified only via vm.roll/vm.warp to bonusEnd; maturity timestamp \u00b13.5d depending future block time; CRO Relay/CEX fees dynamic."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,70 @@
+{
+  "pin_fresh": 99624301,
+  "pin_fresh_timestamp": 1798141984,
+  "pin_dossier": 99584868,
+  "pin_dossier_timestamp": 1798082830,
+  "prices": {
+    "wmatic_usd_at_fresh_pin": "0.0560173015818231627016981876255124139346558947260670378196639",
+    "wmatic_usd_source": "Uniswap V3 WMATIC/USDC 0.05% pool 0xB6e57ed85c4c9dbfEF2a68711e9d6f36c56e0FcB slot0 sqrtPriceX96=18751701282042150535408 (token0 WMATIC 18, token1 USDC 6) at block 99624301",
+    "dimo_usd_twap_at_fresh_pin": "0.010367529913681157",
+    "dimo_usd_twap_at_dossier_pin": "0.010022046749561539",
+    "dimo_spot_after_rot_before_pump": "0.010427529533350132",
+    "dimo_spot_after_pump": "2.612327025034435024",
+    "pol_gas_price_wei_latest": "280000000000"
+  },
+  "fork_scenarios": {
+    "scenario_1m_dcx": {
+      "credits": "1000000000000000000000000",
+      "dimo_paid_to_receiver_wei": "382800465032442964065",
+      "dimo_paid_tokens": "382.800465032442964065",
+      "dimo_paid_usd_at_twap": "3.968695272194910161770375328418623205",
+      "total_wmatic_deposited_for_run_wei": "302000000000000000000000",
+      "final_wmatic_wei": "298099702216767072051289",
+      "total_wmatic_loss_wei": "3900297783232927948711",
+      "total_wmatic_loss_tokens": "3900.297783232927948711",
+      "total_wmatic_loss_usd": "218.484157167519587144759852415942833058552947129162674966688",
+      "estimated_attack_gas_units_separate_txs": 22000000,
+      "gas_cost_pol_at_280gwei": "6.16",
+      "gas_cost_usd": "0.345066577744030682242460835773156469837480311512572952969130",
+      "all_in_cost_usd_including_gas": "218.829223745263617827002313251716146527105687149450627919657"
+    },
+    "scenario_10m_dcx_same_pump": {
+      "credits": "10000000000000000000000000",
+      "dimo_paid_to_receiver_wei": "3828004650324429640654",
+      "dimo_paid_tokens": "3828.004650324429640654",
+      "dimo_paid_usd_at_twap": "39.686952721949101617745223403840956678",
+      "final_wmatic_wei": "297463393827700843421724",
+      "total_wmatic_loss_wei": "4536606172299156578276",
+      "total_wmatic_loss_tokens": "4536.606172299156578276",
+      "total_wmatic_loss_usd": "254.128436111642290814397664747465566434064153925907826557011",
+      "all_in_cost_usd_including_gas": "254.473502689386321496640096425209037269641634503652853626674"
+    }
+  },
+  "flashloan": {
+    "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "balancer_wmatic_liquidity_at_pin_wei": "870233277607606787699255",
+    "balancer_flash_fee_bps": 0,
+    "balancer_fork_test": "PASS 300,000 WMATIC borrowed+repaid fee 0; full 125-block rotation then Balancer flashloan pump/mint/reverse passed at block 99624301; total WMATIC deposited 4000 (2000 rotation + 2000 own repayment buffer), final 99.702216767072051289 WMATIC, net loss 3900.297783232927948711 WMATIC",
+    "aave_v3_polygon_pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+    "aave_wmatic_aToken": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97",
+    "aave_wmatic_aToken_underlying_balance_at_pin_wei": "28307492511797009319336598",
+    "aave_flashloan_premium_total_bps": 5,
+    "aave_fee_300k_wmatic_wei": "150000000000000000000",
+    "aave_fork_test": "PASS basic 300k WMATIC flashLoanSimple at block 99624301; premium 150 WMATIC; total own loss 23163.395417365005575959 WMATIC in that scenario (without rotation inventory, pump/mint/reverse cost higher); Aave is feasible but costs 150 WMATIC more than Balancer.",
+    "min_own_capital_with_balancer_flashloan_wmatic": "3900.297783232927948711",
+    "min_own_capital_with_balancer_flashloan_usd_before_gas": "218.484157167519587144759852415942833058552947129162674966688"
+  },
+  "realizable_value": {
+    "dcx_transfer": "reverts (onlyRole TRANSFERER_ROLE)",
+    "dcx_transferFrom": "always reverts InvalidOperation()",
+    "dcx_approve": "always reverts InvalidOperation()",
+    "dcx_burn": "onlyRole BURNER_ROLE",
+    "dcx_redeem_function": "none in verified DimoCredit.sol",
+    "dex_or_market": "none (non-transferable; cannot form a DEX pair)",
+    "face_accounting_rate_usd_per_dcx": "0.001",
+    "realizable_usd_per_dcx": "0.00",
+    "realizable_value_1m_dcx_usd": "0.00",
+    "net_result_1m_dcx_after_all_costs_usd": "-218.829223745263617827002313251716146527105687149450627919657",
+    "max_realizable_profit_usd": 0
+  }
+}

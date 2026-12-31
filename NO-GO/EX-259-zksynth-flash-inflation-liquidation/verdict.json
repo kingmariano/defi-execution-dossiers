@@ -1,0 +1,164 @@
+{
+  "ex_id": "EX-259",
+  "protocol": "ZKSynth",
+  "chain": "Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 537924627,
+  "state_checked_at": "2026-12-30T02:48:29Z",
+  "min_capital_usd": 6.37,
+  "flashloan_feasible": true,
+  "flashloan_provider": "cUSD/fUSD ERC-20X (ERC-3156) flashLoan on Arbitrum; flashLoanFee()=0; maxFlashLoan = 2^256-1-totalSupply",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.78,
+  "max_profit_usd": 1.78,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Target chain Arbitrum One (42161). If ETH treasury is on Ethereum mainnet: canonical Arbitrum DelayedInbox 0x8315177aB297bA92A06054cE80a67Ed4DbD7Ed3a (~10-15 min) or Relay/LiFi instant (~$0.05-$0.30). If treasury already on Arbitrum: no bridge. Seed 0.004 ETH (~$6.17) is wrapped to WETH and recovered in the same tx; no token acquisition needed (cUSD/fUSD minted by zero-fee flashLoan).",
+  "bridge_route_chain_to_eth": "Stay on Arbitrum One: WETH unwraps to native ETH free via WETH.withdraw; USDC is native Arbitrum USDC; ARB 0.01 and WBTC 2 sats (~$0.0019) cost more gas to swap than value. Arbitrum->Ethereum mainnet canonical rollup withdrawal ~7 days + L1 gas, or Relay/Withdraw ~$0.1-$1; fixed exit cost exceeds the ~$1.78 net so realizable to Ethereum treasury is <=$0.",
+  "private_mempool": "Arbitrum One has no canonical Flashbots Protect/MEV Blocker relay; transactions go to the Arbitrum sequencer via https://arb1.arbitrum.io/rpc (or paid bloXroute/Merkle private relay if configured). Exploit is atomic single-tx; low value (~$2) makes copycat/front-run uneconomic; worst-case loss ~$0.20 gas.",
+  "siblings": [
+    {
+      "target": "Pool C legacy v1.1.0 zero-fee flash inflation liquidation",
+      "chain": "Arbitrum",
+      "address": "PoolC 0x8d6E834277E4f513BacF83B0A87524c913eF8691; impl 0x21992fd2eaaf432f724d6c08eb1c2833fa3c9654",
+      "liquidity_or_cap": "accessible fresh-priced borrower collateral 0x1034 WETH/ARB/USDC + 0x5401 WBTC = $0.34269 gross; pool also holds lUSDC 66,328.44879546 ($1,682.10 redeemable, blocked) and shares=0 collateral",
+      "estimated_extractable": "$0.34269 gross ($0.139 net after gas allocation)",
+      "status": "LIVE, fork-proven at block 537924627; lUSDC and 0xc98f blocked by Price not fresh",
+      "evidence": "evidence/arb_final_pin_raw.json; evidence/ex259_fork_test.log"
+    },
+    {
+      "target": "Pool F legacy v1.1.0 zero-fee flash inflation liquidation",
+      "chain": "Arbitrum",
+      "address": "PoolF 0x0546458d110Dff9D394C0F4621423Bc8f009A779",
+      "liquidity_or_cap": "accessible 0x92ff WETH 0.001 + 0x90f8 USDC 0.1 = $1.64396 gross; pool holds WETH 0.0025, USDC 0.110444, fUSDT 0.1",
+      "estimated_extractable": "$1.64396 gross ($1.64 net)",
+      "status": "LIVE, fork-proven at block 537924627",
+      "evidence": "evidence/arb_final_pin_raw.json; evidence/ex259_fork_test.log"
+    },
+    {
+      "target": "Pool C lUSDC collateral (Lodestar)",
+      "chain": "Arbitrum",
+      "address": "lUSDC 0x7b571111daff9428f7563582242ed29e5949970e; 4 borrower accounts 0x1345/0x75a7/0x0507/0x6093",
+      "liquidity_or_cap": "66,328.44879546 lUSDC = 1,682.100044 USDC redeemable (Lodestar getCash 2,104.088353 USDC); redeem eth_call return 0",
+      "estimated_extractable": "$1,682.10 if oracle fixed; $0 now",
+      "status": "LIVE BLOCKED: PoolC getAssetPrice(lUSDC) and getAccountLiquidity revert Price not fresh; Lodestar PriceOracleProxyETH requires startedAt==updatedAt; Chainlink USDC/USD last 20 rounds all differ; admin/guardian only _setAggregators",
+      "evidence": "evidence/oracle_lusdc_evidence.json; evidence/lusdc_chainlink_rounds.json"
+    },
+    {
+      "target": "0xc98f USDC 0.022208 (Pool C)",
+      "chain": "Arbitrum",
+      "address": "0xc98F11DAAAC76D3ef368fDF54fbbA34FfD951976",
+      "liquidity_or_cap": "0.022208 USDC, shares 7,741,385,251,403,726",
+      "estimated_extractable": "$0 blocked; accountCollaterals includes zero-balance lUSDC so getAccountLiquidity reverts Price not fresh",
+      "status": "LIVE BLOCKED",
+      "evidence": "evidence/arb_final_pin_raw.json; evidence/ex259_fork_test.log"
+    },
+    {
+      "target": "Scroll v0.6.0 SyntheX pools",
+      "chain": "Scroll",
+      "address": "deployments 534352 (Pool A etc)",
+      "liquidity_or_cap": "0 collateral/0 synth custody at dossier pin 37292592",
+      "estimated_extractable": "0",
+      "status": "no value in dossier evidence (not re-read live; UNVERIFIED current Scroll)",
+      "evidence": "research/.../wave_34/work/zksynth/evidence/scroll_code_at_37292592.json"
+    },
+    {
+      "target": "SynthEx EscrowedSYX claim (EX-176)",
+      "chain": "Arbitrum",
+      "address": "EscrowedSYX 0xd4b3e086ad2132acfd51b692ee3c58da84218888",
+      "liquidity_or_cap": "10,000 SYX claim; no SYX DEX liquidity ($0 in EX-176)",
+      "estimated_extractable": "0; different contract/asset/path - not a duplicate",
+      "status": "separate dossier",
+      "evidence": "execution-campaign/reports/EX-176-synthex-escrowed-claim-unlock/REPORT.md"
+    }
+  ],
+  "blockers": [
+    "Profit floor: live accessible fresh-priced collateral is only $1.986655 gross; after ~$0.20 Arbitrum gas expected net now is ~$1.78, short of the $5 floor by ~$3.22 and below dossier's ~$2.02 claim.",
+    "lUSDC collateral $1,682.10 (66,328.44879546 lUSDC redeemable at exchangeRate 253,601,595,503,817; Lodestar getCash 2,104.09 USDC) is fully blocked: PoolC PriceOracle.getAssetPrice(lUSDC) and Lodestar PriceOracleProxyETH.getUnderlyingPrice(lUSDC) revert Price not fresh because getPriceFromChainlink requires startedAt==updatedAt and Chainlink USDC/USD last 20 rounds all have 11-13s difference; no permissionless oracle update (admin/guardian only _setAggregators); SytheX source 0xD89b... has no update.",
+    "0xc98f (USDC 0.022208) is also blocked: its accountCollaterals list includes lUSDC with zero balance, so PoolLogic.accountLiquidity calls the stale lUSDC oracle and reverts; accessible set is exactly the 4 dossier victims (PoolC 0x1034 WETH/ARB/USDC + 0x5401 WBTC; PoolF 0x92ff WETH + 0x90f8 USDC).",
+    "Other pool token balances are inaccessible: shares=0 collateral holders cannot be liquidated (liquidate requires liq.debt>0); Pool._transfer reverts TRANSFER_FAILED (shares non-transferable); no admin/withdraw path; only 11 accounts have shares>0 & collateral (4 lUSDC, 1 zero-balance-lUSDC 0xc98f, 4 accessible victims, 2 zero-collateral debt accounts).",
+    "No time-accruing/loop/repeat path: all accessible positions liquidate in one flashloan transaction; lUSDC oracle is structurally stale unless privileged admin acts; cross-chain exit fees exceed profit. Would flip to GO only if PoolC lUSDC aggregator/oracle is fixed externally (then ~$1,682 > $5) or new fresh-priced borrowers deposit >$5 collateral."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: liquidate/mint reverts or flash fee changes",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight checks flashLoanFee==0, pools unpaused, victim balances; atomic transaction reverts all if any leg fails; dry-run/fork proof; residual: lose ~$0.20 gas only"
+    },
+    {
+      "risk": "Market: WETH/ARB/WBTC/USDC prices drop before liquidation",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Execute atomically immediately; small fixed collateral; at live prices $1.9867 gross; price would need >2.5x to approach $5; residual: still <$5"
+    },
+    {
+      "risk": "Execution: Arbitrum gas spike, RPC/nonce failure, L1 data fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Reliable Arbitrum RPC, fixed gas limit, fresh nonce; gas ~$0.20; retry if needed; residual: still NO-GO"
+    },
+    {
+      "risk": "MEV/front-running: copycat sees flashloan and copies tx",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Atomic single tx; direct sequencer RPC; low profit ~$2 makes copycat uneconomic; worst-case lose gas only; residual: negligible"
+    },
+    {
+      "risk": "Bridge/liquidity: no economical exit for ARB/WBTC dust; repatriation cost > profit",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Count only WETH/USDC; unwrap WETH free on Arbitrum; ignore dust; stay on Arbitrum; residual: realizable <=$1.78"
+    },
+    {
+      "risk": "Regulatory/legal: flashloan/liquidation abuse flag, jurisdiction",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No broadcast; read-only/fork evidence; no funds moved; small size; residual: low"
+    },
+    {
+      "risk": "Counterparty/admin: SyntheX L1Admin upgrades/pauses pools or fixes oracle",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No dependence on admin; execute atomically if ever done; monitor admin state; residual: if admin fixes lUSDC, verdict would flip to GO"
+    },
+    {
+      "risk": "Oracle failure (lUSDC): stale price locks $1,682.10 upside",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified live revert Price not fresh; no permissionless update; do not count blocked value; monitor aggregator change before re-evaluation; residual: decisive blocker; external admin action required"
+    },
+    {
+      "risk": "Token behavior: lUSDC redeemability depends on Lodestar market cash; WBTC 2 sats/ARB dust uneconomic",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "lUSDC getCash 2,104.09 > redeem 1,682.10 but oracle blocks withdrawal; ignore dust ~$0.002; do not broadcast; residual: none"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/BroadcastZKSynth.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/arb_account_audit.json",
+    "evidence/arb_final_pin_raw.json",
+    "evidence/arb_prices.json",
+    "evidence/BroadcastContractForkTest.t.sol",
+    "evidence/economics_calculations.json",
+    "evidence/ex259_fork_test.log",
+    "evidence/lusdc_chainlink_rounds.json",
+    "evidence/oracle_lusdc_evidence.json",
+    "evidence/siblings_overlap.md",
+    "evidence/ZKSynthForkTest.t.sol"
+  ]
+}

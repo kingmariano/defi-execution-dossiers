@@ -1,0 +1,60 @@
+{
+ "siblings": [
+  {
+   "target": "WMTStakingContractTestnet (this finding)",
+   "chain": "Base",
+   "address": "0x82cD8918aeB4FbCF859A0aBF18D9384DD3EFF429",
+   "tvl_or_liquidity": "5.492368 WMTX ($0.0823) in contract; Aerodrome pool $506 TVL / Hydrex $260.6k TVL",
+   "estimated_extractable_usd": 0.08232,
+   "status": "LIVE vulnerable, one-shot; max net on Base $0.0729 / all-in from L1 -$0.0538",
+   "evidence": "raw_base_state_pin.json; forge_fresh_fork.log; economics.json"
+  },
+  {
+   "target": "WMTStakingContractMainnet",
+   "chain": "Base",
+   "address": "0x19705b7ef300ee4fe8da322038ca3e7871d66b8c",
+   "tvl_or_liquidity": "51,647,356.194808 WMTX ($774,102) contract balance; totalStake 51,436,488.57549 WMTX",
+   "estimated_extractable_usd": 0,
+   "status": "NOT vulnerable: verified source getCurrentTime()=block.timestamp, no addSomeDays selector; public extendMultipiers only grows array; no excess drain",
+   "evidence": "source_mainnet_staking.json; siblings_scan.json"
+  },
+  {
+   "target": "LockedStaking / WMTPremierStaking / WMTVestingToken / stats legacy contracts",
+   "chain": "Base",
+   "address": "16-address inventory (see siblings_scan.json)",
+   "tvl_or_liquidity": "LockedStaking 0xBD4f... 10,244,450.17 WMTX; WMTPremierStaking 0xD069... 14,370,924.11 WMTX; LockedStaking 0x894e... 13.0 WMTX; WMTVestingToken 0x54a0... 30,010 WMTX; others 0",
+   "estimated_extractable_usd": 0,
+   "status": "No addSomeDays selector 0x80766d6e in any of the 16 Base contracts; legitimate staking/vesting liabilities, no same public-clock defect found",
+   "evidence": "siblings_scan.json"
+  },
+  {
+   "target": "Same testnet address on other chains",
+   "chain": "Ethereum/BSC/Arbitrum/Optimism/Polygon/Avalanche",
+   "address": "0x82cD8918aeB4FbCF859A0aBF18D9384DD3EFF429",
+   "tvl_or_liquidity": "0 code on all 6 chains",
+   "estimated_extractable_usd": 0,
+   "status": "not deployed",
+   "evidence": "siblings_scan.json"
+  },
+  {
+   "target": "WMTX ERC20/Solana/Cardano ecosystem",
+   "chain": "Ethereum/BSC/Arbitrum/Solana/Cardano",
+   "address": "WMTX 0xDBB5...4D7 / Solana mint WMTXy... / Cardano policy e5a42a...",
+   "tvl_or_liquidity": "token deployments; no WMTStakingContractTestnet deployment; Cardano validators admin/signature-gated per dossier review",
+   "estimated_extractable_usd": 0,
+   "status": "no same code/public-clock bug; no cross-chain sibling path",
+   "evidence": "addresses/world-mobile-token.json; siblings_scan.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv rows + all 416 prior EX-* reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "Only EX-417 covers World Mobile Token/WMTStakingContractTestnet; no overlap/duplicate with EX-01..EX-416 or any other INDEX row",
+   "evidence": "pocs/INDEX.csv; execution-campaign/reports/EX-*/verdict.json scan; siblings_scan.json"
+  }
+ ],
+ "total_estimated_extractable_usd": 0.08232,
+ "caps": "Hard-capped by finite 5.492368 WMTX contract excess ($0.0823 gross); exit via Aerodrome $506 TVL (negligible impact at $0.08 size) or Hydrex $260.6k TVL; bridge costs > gross."
+}

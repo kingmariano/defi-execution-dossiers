@@ -1,0 +1,4 @@
+# EX-300 — UNVERIFIED / notes
+- Historical exploit transaction receipts (2026-02-04 Base, 2026-11-16 Base/Arbitrum/Optimism, Base V1 drain) could not be re-fetched because public archive RPC returned HTTP 403; dossier evidence files under `research/.../clawloan/evidence/` remain the historical source. Current state, codehashes, and drain/gate behavior are fully re-verified by fresh RPC reads and fork tests.
+- Operator allowance/balance and expired loans were read live; `liquidate()` was not executed (would revert at `safeTransferFrom` because allowance 0); exact loan rows and allowances saved in fresh_live_state.json.
+- Token scan covered USDC plus WETH/USDT/DAI/USDbC/cbBTC/WBTC; arbitrary spam tokens are not exhaustively enumerated. Only meaningful value would be USDC per protocol TVL/accounting.

@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-306",
+  "protocol": "CryptoBlades",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 104415600,
+  "state_checked_at": "2026-12-30T04:04:27Z",
+  "min_capital_usd": 2.89,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none required for $2.89 setup (capital dust << $500); Aave V3 Avalanche Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD and Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 hold 0 SKILL; Pangolin pair 0xF52B3Df311182F43202806ee0E72aCB92d777879 holds 392.6656 SKILL but 7-day residual lock + 353.04-day shard accrual makes atomic repayment impossible",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 353,
+  "maturity_date": "2027-12-18T02:29:35Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official Avalanche Bridge via Core UI (Ethereum 0x8EB8a3b98659Cce290402893d0123abb75E3ab28 -> Avalanche 0xEb1bB70123B2f43419d070d7fDE5618971cc2F8f): ETH arrives as WETH.e 0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB; documented $3 flat WETH fee, ~20 min (96 Ethereum confirmations); fallback CEX AVAX withdrawal, Stargate/LI.FI/Relay, CCTP for USDC; gas token AVAX via swap WETH.e->WAVAX/Pangolin or CEX",
+  "bridge_route_chain_to_eth": "Pangolin SKILL/USDT.e pair 0xF52B3Df311182F43202806ee0E72aCB92d777879 -> USDT.e; Avalanche Bridge USDT.e -> USDT/ETH (FAQ: WETH-out $20; other tokens 0.1%, $12 min/$1000 max, confirm live UI quote) or CEX deposit; no weapon exit exists so no profit asset to repatriate (net $0)",
+  "private_mempool": "Avalanche C-Chain has no canonical Flashbots/MEV-Blocker/Titan/Merkle private relay; use own node or trusted private RPC via env RPC_URL, preflight/fork dry-run, never public mempool; phantom stake is keyed by msg.sender so copycats cannot claim attacker accrual; NO-GO path should not be broadcast",
+  "siblings": [
+    {
+      "target": "CryptoBlades Avalanche (primary)",
+      "chain": "Avalanche",
+      "address": "Staking 0xE8f14F0a5a5f059ae060664e0f165B7e5A52e4e5 / SWM 0x7825D5dA2Ce0dcA8733e40685a01Bd2eD90FC800",
+      "liquidity": "SKILL/USDT.e pair $76.69; 10 weapon asks; 0 sales >2y",
+      "estimated_extractable": "$0",
+      "status": "LIVE bug at block 104415600; event #10 active; no exit, limit 1 per address",
+      "evidence": "evidence/live_state.json; evidence/market_exit.json; evidence/fork_test.log"
+    },
+    {
+      "target": "CryptoBlades BSC",
+      "chain": "BSC",
+      "address": "SWM 0xB244c6d4059f5357Cd6558A041d2A7d622cAD555",
+      "liquidity": "different BSC SKILL token 0x154A...; no active event",
+      "estimated_extractable": "$0",
+      "status": "eventCount=13, getActiveEventsIds()=[] at BSC block 142299969",
+      "evidence": "evidence/siblings_bsc_polygon.txt"
+    },
+    {
+      "target": "CryptoBlades Polygon",
+      "chain": "Polygon",
+      "address": "SWM 0x9679517Bdfec8f130B7eC79e92a6c16472E38Cf1",
+      "liquidity": "staking ~$4; no active event",
+      "estimated_extractable": "$0",
+      "status": "eventCount=10, getActiveEventsIds()=[] at Polygon block 99931766",
+      "evidence": "evidence/siblings_bsc_polygon.txt"
+    },
+    {
+      "target": "CryptoBlades Kava/Aurora/OKEx/Cronos",
+      "chain": "multi",
+      "address": "addresses/cryptoblades.json",
+      "liquidity": "dead/zero TVL",
+      "estimated_extractable": "$0",
+      "status": "no live event/exit; not individually re-queried",
+      "evidence": "addresses/cryptoblades.json"
+    },
+    {
+      "target": "Duplicate/overlap scan",
+      "chain": "all",
+      "address": "pocs/INDEX.csv (416) + EX-01..EX-223",
+      "liquidity": "only EX-306 references CryptoBlades",
+      "estimated_extractable": "$0",
+      "status": "no duplicate",
+      "evidence": "pocs/INDEX.csv line 307"
+    }
+  ],
+  "blockers": [
+    "No realizable weapon exit: CryptoBlades NFTMarket has 10 asks, no bid/offer function, and 0 PurchasedListing events in blocks 50,000,000..104,415,600 (>2 years since 2024-09-01); 40 random + 1 event#10 special weapon realizable value = $0 (external marketplaces UNVERIFIED: OpenSea API 401).",
+    "Per-address event limit defeats repeatable stream: orderSpecialWeaponWithShards requires userOrderOptionForEvent[msg.sender][eventId]==0; after forging event#10 once, same address can never order again (fresh-pin test second order reverts 'Limit 1'); dossier claim of indefinite repeat per address is false.",
+    "Cumulative net is negative at every horizon: setup cost $2.8938 (8.4977 SKILL via Pangolin = $1.70 + 10.645M gas = $1.19); residual 0.18 SKILL worth $0.035 locked 7 days; special weapon requires 353.04 days and has zero bid/sale exit; scaled 300-SKILL variant costs ~$275-290 for 10-day 1 weapon/address and still $0 exit.",
+    "Flashloan cannot fix it: Aave/Balancer hold 0 SKILL; Pangolin pair could flash-swap 392.66 SKILL but atomic repayment impossible because 8.3177 SKILL is spent to Game, 0.18 is locked 7 days, and shards accrue over 353 days; setup capital is dust ($2.89 << $500) so flashloan unnecessary.",
+    "Minutes/numbers discrepancy: live split at block 104415600 confirms event#10 active/identical state but dossier did not cost acquisition (Pangolin SKILL/USDT.e quote 1.701472 USDT.e) or exit liquidity; BSC/Polygon have no active events."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: staking paused/failsafe or implementation upgraded/fixed by owner",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight code sizes/impl slots/paused/failsafe; owner EOA can pause/fix; no long-term lock"
+    },
+    {
+      "risk": "Smart contract: event #10 ended, vars/endTime changed by admin, or SafeRandoms/forge revert",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight event active/supply/vars/orderedCount; fork-tested forge path; event ends 2076"
+    },
+    {
+      "risk": "Market: zero weapon buyers/bids; no observable exit for minted weapons",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified 10 asks, no offer function, 0 PurchasedListing events since 2024-09-01; treat realizable value $0 and do not execute"
+    },
+    {
+      "risk": "Market: SKILL price/slippage on only $76.69 USDT.e pool",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact constant-product acquisition math (2.52% slippage at 8.5 SKILL); do not scale to 390 SKILL ($11,246)"
+    },
+    {
+      "risk": "Execution: RPC rate limits/failure, wrong chain, nonce, gas, fork-only funding mistake",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Guarded run.sh/submit.sh check chain/code/impl/paused; dry-run default; gas cap; only $2.89 at risk"
+    },
+    {
+      "risk": "MEV/front-running/copycat of strategy or phantom accrual",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No canonical Avalanche private relay; use trusted/own RPC; phantom state keyed by msg.sender so copycat cannot claim; no profit to sandwich"
+    },
+    {
+      "risk": "Bridge: Avalanche Bridge delay/fee/pause or WETH.e/AVAX conversion",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Official Avalanche Bridge ~20 min/$3 WETH; fallbacks CEX/Stargate/LI.FI/CCTP; small setup only"
+    },
+    {
+      "risk": "Regulatory/legal: gaming token/NFT characterization, tax, sanctions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless contract interaction; no KYC in contracts; user handles reporting"
+    },
+    {
+      "risk": "Counterparty/admin: owner keys, token contract self-holds 982,773.5 SKILL, orphaned anySKILL",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No reliance on admin/owner; contract-held SKILL not accessible; anySKILL supply 0; preflight impl slots"
+    },
+    {
+      "risk": "Token behavior: SKILL standard ERC20; Weapons ERC721 transfer/approve; anySKILL wrapper",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified SkillToken source; fork test confirms transfers/approvals; anySKILL totalSupply 0"
+    },
+    {
+      "risk": "Worst-case loss: acquisition $1.70 + gas $1.19 minus residual $0.035 = $2.86 (min path); scaled path ~$280",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not execute; if scaled, cap at unspent budget and recover 0.18 SKILL after 7 days"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/CryptoBladesPhantomDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/CryptoBladesFresh.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_header.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dex_liquidity.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_test.log",
+    "evidence/live_state.json",
+    "evidence/market_exit.json",
+    "evidence/market_sales_query.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "evidence/siblings.json",
+    "evidence/siblings_bsc_polygon.txt",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-125",
+  "protocol": "Klondike Finance",
+  "chain": "ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 3.4,
+  "min_capital_usd": 5896.91,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "No permissionless LP acquisition: no LP DEX or flashloan lender (LP balances at Aave/Balancer/Morpho/UniV2/V3 all 0); min A=S LP capital $5,896.91 exceeds $500 by $5,396.91",
+    "Current-state max extractable for any pre-held LP holder is A=S net $1.73, absolute A->infinity max $3.40 net; below $5 GO threshold; $500 budget now yields 97.99 KLON = $0.299 gross, net -$1.30 after acquisition fee/gas",
+    "Even waiting 359.6 days to exhaust the 15,007.99 KLON pool caps a $500 actor at $3.30 gross / $1.70 net; waiting requires >330-day lock and first-caller race",
+    "Flashloan impossible/unprofitable: KBTC has zero liquidity at every major lender; Aave V3 WBTC-only flashloan fork test at pinned block loses $19.57 before gas ($19.71 incl gas); current reward yield 0.0059% of LP value < 0.6% round-trip swap fee",
+    "Timing race: stale window is open but any existing LP holder can consume it first; private mempool required; no guaranteed first inclusion"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

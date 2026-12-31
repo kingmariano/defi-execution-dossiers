@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-331",
+  "protocol": "City (Obyte DAG autonomous agents; legacy City AA + new-City governance takeover)",
+  "chain": "Obyte DAG",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": "MCI 12301618",
+  "state_checked_at": "2026-12-30T04:21:24Z",
+  "min_capital_usd": 21.89,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none - Obyte DAG has no lending/flashloan venue (live DefiLlama Obyte protocols: Counterstake, Ostable, Oswap AMM, Prophet, Obyte Friends, Kivach, Pythagorean, OSWAP Token, City; no money market) and governance takeover requires a 3-day challenge + many sequential triggers so atomic borrow/repay impossible; capital ~5.29 GBYTE (~$20.15) fits $500 budget",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 8,
+  "expected_profit_now_usd": 112.98,
+  "max_profit_usd": 116.54,
+  "maturity_days": 3,
+  "maturity_date": "2027-01-02T04:21:25Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH -> Obyte: Counterstake ETH export contract 0x1057ce85F19b1338E1ea0f18ab733F2191683456 (alt 0x74aF8A878317E0F6e72e302FbcDF5f3009186398) -> import AA HMB57L2KHMXHJ5OO7ZPTBP4AA3NAATOK (alt UUHRSJZOQK25ICZRLPN3I2TGSDZSUM2A), assistant reward 0.001 ETH (~$1.54), ~20-30 min, live API 403 UNVERIFIED; receive ETH_2 then swap ETH_2->GBYTE on Oswap pool AGGZ6CBX77BX2T353GEF765VBXF6ROWA (live state x=575.366 GBYTE, y=1.40717 ETH; swap_fee 0.003, arb_profit_tax 0.9; 5.29123 GBYTE costs ~0.0131116 ETH_2 ~$20.15 in chunks); GBYTE is gas token. Fallback: Counterstake USDC export 0x4ADD6AB943e7908Bb51e7878755D0CA322C898d6 -> import AA APK5BB3FHLOPEU45D6ACELSH4UI2MEHL -> Oswap GBYTE/USDC_2 WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3SG, or Biconomy/CEX GBYTE",
+  "bridge_route_chain_to_eth": "Obyte -> ETH: swap extracted GBYTE->ETH_2 on Oswap AGGZ6CBX77BX2T353GEF765VBXF6ROWA (0.3% swap_fee, split chunks to avoid 90% arb tax) then Counterstake GBYTE/ETH export AA H2SVLDNYWYI3ISCQYH5VSTOTQBJ7PZSU to Ethereum (alt export ERC-20 GBYTE 0x31F69dE127C8A0fF10819C0955490a4Ae46Fcc2a); ~1% assistant + ~20-30 min + Ethereum claim gas ~$0.03; fallback Biconomy GBYTE/USDT CEX or Oswap GBYTE/USDC_2 -> USDC export; budgeted all-in funding/exit/trigger costs ~$5.37, net ~$112.98 on 512-plot plan",
+  "private_mempool": "Non-EVM Obyte DAG: no private mempool, no miners/builders, no Flashbots/MEV Blocker/bloXroute/Merkle/Titan; units propagate publicly to hubs/peers and AAs execute deterministically. Mitigation: preflight at fresh MCI, trusted hub over TLS, keys env-only, sequential triggers waiting for AA responses, monitor governance during 3-day challenge; any new-City land holder can counter-vote randomness_aa with higher support during challenge (can block commit), and once committed only trigger.address==randomness_aa can allocate so copycats cannot steal the mint; swap chunks <=500 CITY spaced >1s/alternate addresses to avoid 90% arb tax.",
+  "siblings": [
+    "Legacy City AA CITYC3WWO5DD2UM6HQR3H333RRTD253Q: vulnerable negative-rent mint still live (1,089.343 GBYTE + 32,148.333 CITY_OLD) but primary path plot-gated: needs 1,375 CITY_OLD vs old Oswap 6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV 506.118 CITY_OLD + Odex 0.00001; existing plot owner could extract ~$21.02 old pool cap",
+    "Current City AA CITY22RWZTXX3UDPVQEDJLXM7BQNXCGP rent: fixed (requires rented_amount>0 and required_fee>0); same AA has permissionless governance/randomness path = target",
+    "Current City governance DDE372D335RX2GSDZYYJY7VZXZDNXWWE: 0 state vars -> vacant; old governance AIVNIR6L3MXRD6MVRGHZTNBALGRW3IRL has 74 vars/leaders not permissionless",
+    "New Oswap pool DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W: 20,562.69 CITY_NEW / 33.2936 GB actual; only exit market (24h volume 0); old pool 6SLF 5.506 GB",
+    "Odex FVRZTCFXIDQ3EYRGQSLE5AMWUQF4PRYJ: old CITY 0.00001, new CITY 0; no liquidity",
+    "pocs/INDEX.csv and existing reports: only EX-331 for City/Obyte; EX-94 is Obyte Friends (different AAs/assets); no duplicate/sibling overlap"
+  ],
+  "blockers": [
+    "NOT a blocker to GO: primary dossier rent path requires ownership of an existing old City plot; permissionless plot purchase needs 1,375 CITY_OLD but live old-CITY liquidity is 506.118 Oswap + 0.00001 Odex -> use secondary new-City governance takeover instead",
+    "Governance takeover is locked by exact 3-day challenge (259,200s); any new-City land holder with higher user_land can counter-vote and reset/beat leader during challenge (worst-case loss ~$22 in plots+gas/bridge)",
+    "Requires two Obyte messaging-attested addresses with distinct usernames (attestors JBW7.../5KM3...) and deploying a custom attacker AA for randomness_aa; attestation/AA deploy not executed live (UNVERIFIED)",
+    "New-City governance/build/leave path was verified from exact on-chain definitions/source but not re-executed on local aa-testkit (only legacy rent PoC CI 52302292694 on old source); Obyte trigger gas/throughput and Counterstake live quote (API 403) unverified"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/governance: hidden blocker in new-City governance/new AA path; definitions differ from source",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fresh definitions canonically equal dossier saved definitions and source checks; new gov state empty; preflight re-validates; small 6-plot test cycle first"
+    },
+    {
+      "risk": "Counterparty/challenge: existing land holder counter-votes randomness_aa with higher support during 3-day challenge",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Vote early, monitor leader/support/timestamp continuously, abort if leader changes; cost at risk ~$22 in two plots + gas/bridge"
+    },
+    {
+      "risk": "Operational: two messaging-attested usernames or custom AA deployment unavailable",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use live public attestors JBW7.../5KM3... from env-configured accounts; deploy minimal standalone AA paying base bytes; fallback alternate prepared accounts; only ~$2 lost if abandoned early"
+    },
+    {
+      "risk": "Market/exit: Oswap DKJENT liquidity 33.29 GB with 0 24h volume; chunked sales could move price or LPs withdraw",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Exact v2 bonding-curve simulation with 1% swap_fee + 90% arb tax; sell <=500 CITY chunks spaced >1s scrolling; stop if pool reserve below gas/bridge buffer; only 33 GB pool caps profit"
+    },
+    {
+      "risk": "Execution/gas: ~3,000 sequential triggers for 512 plots; hub throughput/time; trigger fees or AA bounces",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Budget 0.1 GBYTE (~$0.38); test 6-plot cycle; wait for AA responses; build within 600s matching window; abort on bounce; native GBYTE gas acquired in same Oswap swap"
+    },
+    {
+      "risk": "Bridge: Counterstake assistant reward/min live quote UNVERIFIED (API 403), 20-30 min delay, claim risk",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Budget 0.001 ETH (~$1.54) each way + 1% export; small test transfer; fallback USDC Counterstake or Biconomy/CEX; exact rates checked at execution"
+    },
+    {
+      "risk": "MEV/copycat: public Obyte DAG exposes vote/leader and plan; copycat or community counter-vote",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No private mempool exists; monitor and abort if challenged; after commit only randomness_aa can allocate so mint cannot be stolen; loss capped at ~$22 setup"
+    },
+    {
+      "risk": "Regulatory/legal: token minting/AA manipulation, jurisdiction, KYC/attestation",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Lawful jurisdiction; no KYC bypass; small size; not legal advice"
+    },
+    {
+      "risk": "Token behavior: CITY_NEW issuer can mint; dumped token collapses; only one pool exit with zero volume",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Do not count City AA nominal balance; model exact pool impact; stop before reserve exhausted; after pool drained remaining CITY_NEW worth $0"
+    },
+    {
+      "risk": "Worst-case loss: counter-vote, key compromise, failed bridge, or abandoned build",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Max planned hot-wallet exposure ~$22.3 (2 plots $19.82 + gas/bridge ~$2.5); no leverage/flashloan; keys env-only; test small cycle; plots remain owned if challenge lost"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/city_execute.cjs",
+    "broadcast/run.sh",
+    "evidence/bridge_and_exit_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fresh_pin_summary.json",
+    "evidence/live_defi_llama_obyte.json",
+    "evidence/plan.json",
+    "evidence/primary_path_plot_gate.json",
+    "evidence/raw_hub_responses.json",
+    "evidence/source_verification.json",
+    "evidence/unverified.json"
+  ]
+}

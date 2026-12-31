@@ -1,0 +1,107 @@
+{
+  "ex_id": "EX-35",
+  "protocol": "Magic Eden / Limit Break Payment Processor V2",
+  "chain": "Ethereum mainnet (chain id 1); siblings on Base/Polygon/Arbitrum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 26682333,
+  "state_checked_at": "2026-12-22T00:24:59Z",
+  "min_capital_usd": 0.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.52,
+  "max_profit_usd": 4.82,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum mainnet native; no bridge or token swap required (gas in ETH). Cross-chain siblings (Base/Polygon/Arbitrum) require canonical bridges; not needed for main target.",
+  "bridge_route_chain_to_eth": "Ethereum mainnet native; sell drained NFTs on Ethereum marketplace for ETH. No bridge. Optional GU->Immutable zkEVM route UNVERIFIED.",
+  "private_mempool": "Flashbots Protect RPC REDACTED (or MEV Blocker https://rpc.mevblocker.io) via forge script --broadcast / cast send; public mempool risks copycat sweeper bots",
+  "siblings": [
+    "Magic Eden open forwarder 0x5ebc127fae83ed5bdd91fc6a5f5767E259dF5642 (Ethereum, signer=0, factory-trusted): live",
+    "Alternative forwarder 0xb233e3602BB06AA2c2dB0982BBaf33c2b15184C9 (Ethereum, signer=0): live",
+    "PPv2 same source on Base 73553420, Polygon 99463690, Arbitrum 535519186 (codehash differs by chain immutables; Polygon has recent AcceptOfferERC721 logs; victim enumeration incomplete)",
+    "Terraforms 5 live approved tokens (floor ~0.2237 ETH each) BLOCKED by fallback/royaltyInfo decode revert",
+    "ENS 83 owners/286 names expired (ownerOf reverts) - not drainable",
+    "ApeChain PPv3 0x9a1D00000000fC540e2000560054812452eB5366 UNVERIFIED"
+  ],
+  "blockers": [
+    "Live public marketplace verification (2026-12-22, block 26682799): GoT floor ask 0.0008399 ETH but 30d 19 sales avg 0.000249 ETH and 6% on-chain royalty; XRC floor 0.0009444 ETH with $0 7d volume; Merge no live OpenSea floor and $0 7d volume; Escher floor 0.0002 ETH with $0 7d volume and 0.5% royalty; no live public bids or exact-token sales verified (OpenSea offers/listings/search gated, configured API key invalid)",
+    "Best evidence-based net $4.82 (GoT at actual 30d avg sale + other 8 tokens at asking/reference floors after fees/royalties and 9-tx gas) and conservative expected net $2.52 (50% illiquidity haircut on zero-volume collections) both below $5; previous $5.86 GO relied on stale/unverified floor quotes, omitted GoT royalty, and ignored zero recent liquidity",
+    "If no buyer materializes, immediate realizable exit value is ~$0 (only GoT has recent sale history, ~$0.34 net); all 9 tokens remain owned/approved at block 26682799 and drain mechanism works but profit <$5",
+    "Balanced live surface: WETH/USDC/DAI allowances dust/zero; 30 blue-chip scans zero live transferable approvals except Terraforms blocked by fallback() royaltyInfo decode; ENS names expired; GU 1,421 tradable cards below gas at cheapest listing (UNVERIFIED upside)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: token transfer reverts (non-tradable GU tokens, fallback/royalty decode on Terraforms, transfer hooks)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run simulation, isTradable preflight, only tested compatible collections, abort on revert"
+    },
+    {
+      "risk": "Market: NFT floor asks are not bids; XRC/Merge/Escher $0 7d volume and stale OpenSea index (Escher owner wrong); GoT realized 30d sales ~30% of floor; exit may realize $0",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use GoT actual recent sales avg, 50% illiquidity haircut on zero-volume floors, treat best-case $4.82 as below $5 and NO-GO; abort unless verified bid"
+    },
+    {
+      "risk": "Execution: gas price spike, RPC/nonce failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas balance preflight, private RPC, gas-only loss capped ~$0.12"
+    },
+    {
+      "risk": "MEV/front-running: copycat sweeper bots or victim revocation before tx lands",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Flashbots Protect/MEV Blocker private submission, verify owner/approval immediately before broadcast; does not fix exit liquidity"
+    },
+    {
+      "risk": "Bridge: none on main path; cross-chain sibling bridge delays/challenge periods",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Main path Ethereum-only; do not count cross-chain profits"
+    },
+    {
+      "risk": "Regulatory/legal: draining third-party approvals is unauthorized asset transfer; sanctions/legal exposure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Legal/compliance review; minimal footprint; NO-GO pending legal and exit proof"
+    },
+    {
+      "risk": "Counterparty: victim revokes approval; forwarder owner/admin cannot pause PPv2; factory trusts clones",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Execute quickly after preflight; immutable contracts verified"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/MagicEdenDrain.s.sol",
+    "broadcast/src/ReceiptNFT.sol",
+    "broadcast/test/MagicEdenLiveFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/chain_liveness.json",
+    "evidence/dry_run.log",
+    "evidence/followup_ownership_and_royalties.json",
+    "evidence/fork_tests.log",
+    "evidence/liquidity_exit.md",
+    "evidence/marketplace_verification.md",
+    "evidence/negative_controls_and_checks.md",
+    "evidence/opensea_got_stats.json",
+    "evidence/pinned_block.json",
+    "evidence/raw_reads.json",
+    "evidence/source_and_code.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

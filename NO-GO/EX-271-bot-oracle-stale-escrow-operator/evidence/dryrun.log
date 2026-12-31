@@ -1,0 +1,42 @@
+PREFLIGHT chain=677 block=35485422 phase=phase1
+PREFLIGHT coord=0x9A39fc7A9385F820CC9820E291519762DA0720a3 ops=0xfC059C84744843B1651bfa414D5500c0dF8Ca9D1 coordinator_balance=160600000000000000 ops_balance=100000000000000000
+PREFLIGHT nextRequestId=147 accruedProtocolFees=70600000000000000 minStake=100000000000000000 unbondingPeriod=3600 operatorCount=1
+PREFLIGHT coord_impl_slot=0x0000000000000000000000003b088943ad69b6fcf518f2159e274564b77ae879 ops_impl_slot=0x0000000000000000000000008301ddd175abfead18a3a3755debfb5d52cc05d2
+PREFLIGHT stale_requests_101_105=Pending fees=5x0.018 BOT escrow=0.09 BOT
+WARNING (NO-GO): This exploit captures 0.081 BOT (90% of 0.09 BOT stale escrow); net after
+~0.0184 BOT gas at 20 gwei is ~0.0626 BOT (~$0.21 at ~$3.383/BOT). Official BOT Chain bridge
+requires >10 USDT outbound with min 1 USDT fee; profit cannot be repatriated to ETH treasury.
+Finite one-shot escrow, not repeatable. Do NOT broadcast; audit/dry-run only.
+DRY-RUN (no signing, no broadcast): fork test at pinned BOT block 35483527.
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 438.63ms
+Compiler run successful!
+
+Ran 4 tests for test/Ex271Fork.t.sol:Ex271ForkTest
+[PASS] test_challenge_escape_after_unbonding() (gas: 666062)
+Logs:
+  unstaked_while_disputed_wei: 100000000000000000
+  requester_refund_wei: 0
+
+[PASS] test_fresh_exploit_permissionless_operator_steals_stale_escrow() (gas: 1295114)
+Logs:
+  stolen_fees_wei: 81000000000000000
+  exec_gas_used: 918250
+  gas_cost_wei_at_20gwei: 18365000000000000
+  net_profit_wei_before_usd: 62635000000000000
+  withdraw_timestamp: 1798600842
+
+[PASS] test_negative_control_non_operator_cannot_fulfill_and_refund_races() (gas: 161816)
+[PASS] test_pinned_state_and_stale_requests() (gas: 373319)
+Logs:
+  pin_block: 35483527
+  pin_timestamp: 1798597242
+  coordinator_balance_wei: 160600000000000000
+  accrued_protocol_fees_wei: 70600000000000000
+  stale_escrow_wei: 90000000000000000
+  stale_request_count: 5
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 15.19s (35.98s CPU time)
+
+Ran 1 test suite in 15.19s (15.19s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+DRY-RUN complete: no transaction signed or broadcast.

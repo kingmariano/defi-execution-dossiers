@@ -1,0 +1,45 @@
+{
+ "hypotheses": [
+  {
+   "id": "1_atomic_flashloan_required_asset",
+   "asset": "USDT",
+   "required_amount_raw": 0,
+   "live_pair": "SunSwap V2 WTRX/USDT TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ",
+   "pair_code_len": 8865,
+   "pair_code_sha256": "025102024f4154becc0b124ae60650e622f59d53d698cc367e022e62d5e059d2",
+   "pair_has_swap_selector_0x022c0d9f": true,
+   "pair_has_uniswapV2Call_0x10d1e85c": true,
+   "illustrative_borrow_raw": 3000000,
+   "repay_formula": "ceil(borrow*1000/997)",
+   "repay_raw_if_borrow_3usdt": 3009028,
+   "fee_raw": 9028,
+   "fee_usd_at_0999": 0.009019,
+   "live_usdt_reserve_raw": 43539815824382,
+   "determination": "not needed; principal required is 0; borrowing 3 USDT adds 0.009027 USDT fee plus extra contract-call energy, strictly worse"
+  },
+  {
+   "id": "2_acquisition_only_flashloan",
+   "required_acquisition": "none (attacker needs 0 USDT/TRX token principal; receives 3 USDT from contract)",
+   "determination": "unnecessary; no asset to acquire; only TRX/energy gas float ~11.562525 TRX (TronSave 900s quote) must be pre-funded; no TRX flashloan provider verified and energy rental is non-atomic/upfront"
+  },
+  {
+   "id": "3_LP_receipt_PT_token_flashloan",
+   "determination": "not applicable; no LP/receipt/PT token exists or is used; exploit touches only MultiSender + USDT; no AMM position"
+  },
+  {
+   "id": "4_flashloan_collateralized_loop",
+   "determination": "not applicable; no collateral/loop; target balance is finite 3 USDT one-shot; borrowing/collateral adds fee and debt, cannot increase balance"
+  },
+  {
+   "id": "5_cross_chain_non_atomic",
+   "determination": "exploit is a single atomic Tron transaction with no lock/time/epoch/victim; only TRX gas funding is non-atomic (CEX/bridge minutes), principal 0; cross-chain flashloan substitute unnecessary"
+  },
+  {
+   "id": "6_final",
+   "determination": "unnecessary (capital is dust: principal 0, gas/energy ~$3.46-4.50 all-in, under $500 budget; any flashloan fee/yield reduces net)",
+   "flashloan_feasible": false,
+   "flashloan_provider": "none (unnecessary: principal 0; only ~11.56 TRX energy rental + bandwidth/activation buffer; TRON TVM has no Aave/Morpho/Balancer; SunSwap V2 pair TFGDb... can flash-swap but borrowing adds 0.3% fee and no benefit)",
+   "flashloan_fee_usd": 0
+  }
+ ]
+}

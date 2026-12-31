@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-277",
+  "protocol": "DefiEdge",
+  "chain": "Arbitrum/Optimism/Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.34,
+  "max_profit_usd": 0.46,
+  "min_capital_usd": 5.5,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 even gross: all 9 live strategies sum to $0.8620 (Arbitrum $0.8063, Optimism $0.0459, Polygon $0.0098) at ETH $1539/BTC $48032.",
+    "On-chain net after gas is $0.444 (Arb+OP $0.4587); all-in ETH-treasury optimal is Arbitrum-only $0.3447 (bridge funding $0.0353 + return $0.0445 + gas $0.3818); Optimism and Polygon standalone are negative after bridges.",
+    "Single-shot first-depositor capture per strategy, not loopable and no time accrual; after mint totalSupply>0 (Optimism retains ~2% locked shares); no cumulative path reaches $5.",
+    "Dossier errors: 'no effective locked minimum' false on Optimism (~2% locked shares, ts_after_burn 12,826,234,853,475); Polygon gas $190.88 wrong by ~6000x (POL not ETH); stale ETH $3000 valuation.",
+    "What would flip: additional zero-supply strategies with >~$4.2 AUM appear, or stranded AUM/token prices rise >5x, or gas/bridge costs become zero/shared so gross >$5."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

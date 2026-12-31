@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-220",
+  "protocol": "Guave",
+  "chain": "Polygon/Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.030767,
+  "max_profit_usd": 0.030767,
+  "min_capital_usd": 0.0154,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics: maximum optimized local net is $0.030767 (gross $0.041154), below the $5 GO floor by >160x; dossier $0.0412 net omitted gas and mis-scaled Polygon gas 1000x (real gas 117,883 x 280 gwei = 0.0330064 POL = $0.001857/call, not $0.00000235).",
+    "Non-repatriable: Polygon->ETH Across quote for actual $0.041154 USDC returns HTTP 400 AMOUNT_TOO_LOW; official PoS claim gas >> $0.04; Base->ETH actual ~$0.033 also AMOUNT_TOO_LOW; ETH->Polygon native Across route not enabled; ETH-treasury net <= $0.",
+    "Base token inventory/economics: 9 of 22 nonzero Base tokens have invalid 1-byte 0xef code and revert (PENGU/SNOWBALL/UNOTF/AROS/META/USOTF/NOTF/GEM/WCOR); 8 swept tokens have no DEX price/pair and MAGA has 0 liquidity; tier0 fee $0.0094005/call exceeds every Base token value except SANTA ($0.010615 -> +$0.000066 before risk).",
+    "No loop: one-time router dust pot; no epoch/victim/yield; binding constraint is available balance, not capital ($0.0154 consumed << $500).",
+    "Flashloan unnecessary (capital dust 0.1650625 POL=$0.009285; provider liquidity verified) and cannot fund gas outside loan."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,126 @@
+{
+ "ex_id": "EX-132",
+ "protocol": "PFWA Markets",
+ "chain": "Robinhood Chain",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 145911552,
+ "state_checked_at": "2026-12-24T20:50:03Z",
+ "min_capital_usd": 0.51,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed \u2014 required principal 0 wei (NO.costToBuy(1)=0; buy(1) with msg.value 0); no Robinhood flashloan lender used or verified; a positive flashloan adds fee and cannot bypass the owner/relayer resolveMarket gate",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 1.42,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH -> Across v3 native ETH (zero token) Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Robinhood SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978; live quote 0.0005 ETH fee 0.000004629080 ETH (0.926%), output 0.000495371 ETH, ~2 s, min deposit 0.000323497 ETH, max instant 128,390 ETH; fallback canonical Arbitrum Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth (~10 min, L1 gas; L1 Bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3); gas token native ETH",
+ "bridge_route_chain_to_eth": "Robinhood native ETH -> Across SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote 0.000941718365738548 ETH fee 0.000015057679 ETH (1.599%), output 0.000926660687 ETH, ~6 s, min deposit 0.000323497 ETH; fallback canonical Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 7-day challenge + L1 claim gas, or CEX; no DEX swap needed for ETH profit",
+ "private_mempool": "Robinhood Chain (Arbitrum Nitro) has a centralized sequencer and no public pending-tx mempool/known private relay; submit via official sequencer https://rpc.mainnet.chain.robinhood.com/ or trusted private RPC, FIFO ordering; copycat can mint 1 wei NO first and dilute payout, and privileged resolver dominates outcome",
+ "siblings": [
+  "PFWA legacy market 0 (primary): factory 0xFd8c213013144922Ed0f9Bc29195DE20a1Fd0D57, YES 0x86F1895b12211F2385F128c5F99E46d2223C057F pool 941,718,365,738,548 wei, NO supply 0; net after gas/bridge $1.42 < $5 and resolveMarket owner/relayer gated",
+  "PFWA legacy market 1: same factory, 0 ETH, both supply 0, unresolved expiry 1788743743 -> $0",
+  "PFWA v1 markets 79/80: factory 0x2502aB7E69dDb3157683A82E603360Ada9B6E647, pools 0.00836056 + 0.00287953 ETH, expired but buy(1) reverts and unauthorized resolve reverts; both sides supply nonzero -> $0",
+  "PFWA v2 markets 51/181/183/186: factory 0x7B38e940Cd649bc0C701c42eE1A6ceff75584afa, pools 0.01336785 + 3x0.0015 ETH, expiry 1798357363-1798470479 (future Dec 27-28 2026, grace 7200s), both sides supplied, resolver unauthorized -> not currently extractable",
+  "PFWA v2a market 0: 0x5a6b79cdf64a880896f2df496e5988b9a5c3d6e7, 0 ETH -> $0; no other-chain PFWA factory found; EX-185 PFWA Sherwood is different protocol/contracts, no overlap"
+ ],
+ "blockers": [
+  "Privileged resolver gate: resolveMarket(0,1) reverts for random caller at pinned block (eth_call + fork test); only owner 0x420944b441715E34Dd672AE0Eb4526A7AD7d1EEF or relayer 0x4f77C413e6B2c6463812EFAa2033373c075cd7d9 can resolve; market has been unresolved ~112 days past expiry+grace and has no permissionless trigger or time unlock",
+  "Profit below $5 GO floor even if resolver acts NO: gross 0.000941718365738548 ETH = $1.4507 at pinned ETH $1,540.48; net after ~233k gas ($0.0071) and 1.599% Across bridge fee ($0.023) = $1.4204, shortfall $3.58",
+  "Resolution outcome NO relies on external GeckoTerminal historical data not re-queried (UNVERIFIED); if resolved YES attacker loses only gas. Live 288-market scan found no larger permissionless one-sided unresolved market; what would flip verdict is permissionless resolution plus >=$5.3 gross one-sided pool"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: factory/implementation/clone code or rounding changes/unexpected guard",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight checks factory/impl/token clone codehashes, no proxy impl/admin slots, exact market/token state and costToBuy(1)=0; fork mint/claim PASS; abort on mismatch"
+  },
+  {
+   "risk": "Privileged resolver never acts or resolves YES",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Cannot force or manufacture; monitor only; expected net now $0; NO dust costs 0 principal so worst case gas only; decisive NO-GO"
+  },
+  {
+   "risk": "Outcome data/oracle: GeckoTerminal INJOH historical FDV incorrectly assessed",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "External data not re-queried (UNVERIFIED); 1 wei NO costs 0 so YES resolution loses only ~$0.007 gas; do not rely on payout"
+  },
+  {
+   "risk": "Race: another actor mints 1 wei NO first or resolver/whale mints NO",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Buy early; private RPC; but winningSupply>1 dilutes 1-wei payout; resolver can act against attacker; no full mitigation"
+  },
+  {
+   "risk": "Execution: RPC rate limit/gas/revert/nonce/key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Preflight chain id/head age/state/gas cap; env-only key; signer check; dry-run default; 0-value buy limits loss to gas"
+  },
+  {
+   "risk": "MEV/front-running: Robinhood has no private mempool/relay",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use sequencer/trusted RPC; buy and claim atomic individually; no public mempool; but provider/sequencer sees tx and copycat can dilute"
+  },
+  {
+   "risk": "Bridge: Across/canonical bridge delay, min deposit or fee change",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live quote 2-6 s, min 0.000323497 ETH, max/maxInstant verified; canonical Delayed Inbox/Outbox fallback; small $0.50 float"
+  },
+  {
+   "risk": "Regulatory/legal: prediction market/gambling/sanctions/allowlist",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "NO-GO; do not broadcast; lawful venue/jurisdiction if ever audited; small value and no principal"
+  },
+  {
+   "risk": "Counterparty/admin: owner/relayer EOA keys and factory admin control",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No role available; package requires explicit CONFIRM_NO_GO_OVERRIDE=YES; abort on resolver state mismatch; residual absolute gate"
+  },
+  {
+   "risk": "Worst-case loss: gas and bridge float only (0 principal at risk)",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "buy(1) costs 0 wei; if YES resolution claim reverts and dust is abandoned; max loss ~$0.007 gas or ~$0.51 temporary bridge float if recovery fails"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/calldata.txt",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/PfwaClaim.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/PfwaFork.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_gate_abort.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/fork_test.log",
+  "evidence/fork_test.sol",
+  "evidence/full_market_scan.json",
+  "evidence/overlap_check.txt",
+  "evidence/pinned_state.json",
+  "evidence/price_sources.json",
+  "evidence/raw_rpc.json",
+  "evidence/siblings.json",
+  "evidence/siblings_negative_checks.json",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "pin_block": 89310946,
+ "pin_timestamp_ms": 1798607973000,
+ "prices": {
+  "trx_usd": 0.28571399999999997,
+  "usdt_usd": 0.999
+ },
+ "gross": {
+  "balance_raw": 3000000,
+  "balance_ui": 3.0,
+  "usdt_price": 0.999,
+  "gross_usd": 2.997
+ },
+ "energy": {
+  "energy_used": 177885,
+  "energy_penalty_included": 118391,
+  "base_energy": 59494,
+  "getEnergyFee_sun": 100
+ },
+ "energy_costs": {
+  "burn_trx": 17.7885,
+  "burn_usd": 5.082423,
+  "tronsave_live_900s_trx": 11.562525,
+  "tronsave_live_900s_usd": 3.303575,
+  "dossier_claim_18_sun_trx": 3.20193,
+  "dossier_claim_18_sun_usd": 0.914836,
+  "dossier_claim_18_sun_net_usd": 2.082164,
+  "dossier_claim_15_sun_trx": 2.668275,
+  "dossier_claim_15_sun_usd": 0.762364,
+  "dossier_claim_15_sun_net_usd": 2.234636,
+  "zero_energy_max_gross_usd": 2.997
+ },
+ "bandwidth": {
+  "raw_data_hex_bytes": 463,
+  "signed_tx_estimate_bytes": 532,
+  "free_net_limit_bytes": 600,
+  "worst_burn_if_no_free_trx": 0.0,
+  "note": "signed estimate 532 B < 600 free daily bandwidth; if exhausted, burn negligible; raw_data 463 B -> 0.463 TRX"
+ },
+ "exit": {
+  "sunswap_pair": "TFGDbUyP8xez44C76fin3bn3Ss6jugoUwJ",
+  "reserves_WTRX_ui": 152268440.338736,
+  "reserves_USDT_ui": 43539815.824382,
+  "swap_3_USDT_to_WTRX_raw": 10460192,
+  "swap_3_USDT_to_WTRX_ui": 10.460192,
+  "swap_3_USDT_value_usd_after_0p3pct": 2.988623,
+  "plain_usdt_transfer_energy_recipient_holds_usdt": 64285,
+  "plain_usdt_transfer_energy_recipient_empty": 130285,
+  "plain_transfer_rent_65sun_hold_usdt_trx": 4.178525,
+  "plain_transfer_rent_65sun_hold_usdt_usd": 1.193863,
+  "plain_transfer_rent_65sun_empty_usdt_trx": 8.468525,
+  "plain_transfer_rent_65sun_empty_usdt_usd": 2.419576,
+  "plain_transfer_burn_100sun_hold_usdt_trx": 6.4285,
+  "plain_transfer_burn_100sun_hold_usdt_usd": 1.836712,
+  "plain_transfer_burn_100sun_empty_usdt_trx": 13.0285,
+  "plain_transfer_burn_100sun_empty_usdt_usd": 3.722425
+ },
+ "scenarios": {
+  "A_live_tronsave_exploit_plus_cex_deposit_transfer": {
+   "exploit_energy_trx": 11.562525,
+   "exit_transfer_trx": 4.178525,
+   "total_target_chain_cost_trx": 15.74105,
+   "total_target_chain_cost_usd": 4.497438,
+   "gross_usd": 2.997,
+   "net_target_chain_usd": -1.500438,
+   "note": "before CEX/bridge fixed fees (which only reduce net); recipient deposit address assumed to hold USDT so 64,285 energy"
+  },
+  "B_burn_exploit_plus_cex_deposit_transfer": {
+   "exploit_energy_trx": 17.7885,
+   "exit_transfer_trx": 6.4285,
+   "total_target_chain_cost_trx": 24.217,
+   "total_target_chain_cost_usd": 6.919136,
+   "gross_usd": 2.997,
+   "net_target_chain_usd": -3.922136
+  },
+  "C_zero_cost_staked_energy_upper_bound": {
+   "gross_usd": 2.997,
+   "after_sunswap_0p3pct_usd": 2.988623,
+   "net_before_bridge_or_cex_usd": 2.988623,
+   "note": "assumes zero energy opportunity cost + free bandwidth; still < $5 and any bridge/CEX fixed fee reduces further"
+  },
+  "D_dossier_hypothetical_18_sun_with_exit_transfer": {
+   "total_energy": 242170,
+   "cost_trx": 4.35906,
+   "cost_usd": 1.245444,
+   "net_usd": 1.751556,
+   "note": "even if unverified 18 SUN market existed, net after exploit+exit transfer < $1.76, still < $5"
+  }
+ },
+ "min_capital": {
+  "principal_usd": 0,
+  "flashloan_fee_usd": 0,
+  "token_acquisition_usd": 0,
+  "onchain_tronsave_energy_trx": 11.562525,
+  "onchain_tronsave_energy_usd": 3.303575,
+  "bandwidth_buffer_trx": 0.532,
+  "bandwidth_buffer_usd": 0.152,
+  "account_activation_buffer_trx": 0.1,
+  "account_activation_buffer_usd": 0.028571,
+  "onchain_min_existing_account_trx": 12.094525,
+  "onchain_min_existing_account_usd": 3.455575,
+  "onchain_min_new_account_trx": 12.194525,
+  "onchain_min_new_account_usd": 3.484147,
+  "funding_cost_buffer_usd_estimate": 1.0,
+  "allin_min_estimate_usd": 4.484147,
+  "note": "fits $500 budget; funding-cost buffer $1 is a conservative lower-bound estimate, live CEX/bridge quote UNVERIFIED"
+ },
+ "expected_profit_now_usd": -1.500438,
+ "max_profit_usd": 2.997,
+ "break_even_balance_usd_at_live_tronsave_energy_plus_transfer": 4.497438,
+ "what_would_flip": {
+  "min_gross_usd_for_net_ge_5_after_live_tronsave_exploit_plus_cex_transfer_before_bridge_fee": 9.4974,
+  "min_contract_usdt_balance_for_net_ge_5_before_bridge_fee": 9.5069,
+  "note": "At live TronSave 65 SUN + 64,285-energy exit transfer, contract balance needs >=~9.51 USDT gross just to net $5 before any CEX/bridge fee; with >=~$1-1.9 fixed exit fees needs >=~10.5-11.4 USDT. Current 3.0 USDT gross $2.997 is far below."
+ },
+ "break_even": {
+  "energy_price_break_even_sun_exploit_only": 58.97,
+  "energy_price_break_even_sun_exploit_plus_exit_transfer_64285": 43.31,
+  "note": "Gross in TRX = $2.997 / $0.285714 = 10.4896 TRX = 10,489,600 sun. Exploit-only break-even 58.97 SUN/energy; including exit transfer 43.30 SUN/energy. Live TronSave quote 65 SUN > both; dossier claimed 18 SUN would be positive but <$5 total."
+ }
+}

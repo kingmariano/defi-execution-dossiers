@@ -1,0 +1,44 @@
+{
+  "pinned_block": 28443022,
+  "asset": "PLS (native, 18dp) / WPLS ERC20 0xA1077a294dDE1B09bB078844df40758a5D0f9a27",
+  "H1_atomic_flashloan_required_asset": {
+    "native_PLS": "No Aave V3 PoolAddressProvider on PulseChain: canonical 0xa97684ead0e402dC232d5A977953DF7ECBaB3CDb has code length 0 (cast code => 0x). Native PLS cannot be flash-loaned on Aave/Balancer anyway.",
+    "Balancer_V2_Vault": {
+      "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+      "live_codehash_pulsechain": "0x9eb70db20a41bfbf4b022fd070fa7f154b7c4aec98177120dde7a958384f4e66",
+      "eth_codehash": "0x9eb70db20a41bfbf4b022fd070fa7f154b7c4aec98177120dde7a958384f4e66",
+      "protocol_fees_collector": "0xce88686553686DA562CE7Cea497CE749DA109f9F",
+      "getFlashLoanFeePercentage": 0,
+      "WPLS_balance_at_pin_wei": 93278545746737255017,
+      "WPLS_balance_at_pin": 93.27854574673726,
+      "required_WPLS_for_X_optimal": 12144.78,
+      "shortfall_WPLS": 12051.50,
+      "verdict": "Balancer V2 Vault exists with identical bytecode and 0 fee, but holds only 93.28 WPLS vs 12,144.78 WPLS needed -> insufficient by 12,051.5 WPLS; cannot fund the deposit."
+    },
+    "PulseX_V2_pair_flash_swap": {
+      "pair": "0x6753560538ECa67617A9Ce605178F788bE7E524E (USDC/WPLS)",
+      "reserves": {"USDC_raw": 315652373580, "WPLS_raw": 65139556103857545261239255468, "USDC_decimals_assumed": 6},
+      "liquidity_sufficient": true,
+      "fees": "PulseX V2 swap fee ~0.29% (typical); flash swap possible in principle",
+      "repayment_feasibility": "IMPOSSIBLE atomically: reward accrues per second across 200 days (2%/day, 400% gross) and withdraw requires 5-day cooldown (WITHDRAW_COOLDOWN=432000s); cutoff 7d (CUTOFF_STEP=604800). One 7-day withdraw returns 12.6% of deposit after 10% tax, while 28% upfront fees (10% owner + 18% fee receiver) are paid on deposit and 2% referral is paid to another account. Net single-cycle is -15.4% of X, so no same-tx/next-block repayment is possible. Full drain requires 29 withdrawals over 201 days."
+    },
+    "verdict_H1": "infeasible atomically; irrelevant because principal is only ~$0.058 (dust, far below $500)"
+  },
+  "H2_acquisition_only_flashloan": {
+    "math": "Borrow X=12,144.78 WPLS (12,144.78 PLS) -> deposit -> fees 3,400.54 PLS leave system; attacker receives 126 PLS after 7d (12.6% of X). Repayment due in same tx requires 12,144.78 PLS, but no balance exists until day ~56 break-even and full only day 201. Atomic repayment impossible. Non-atomic loan requires collateral and >200d duration; own capital is $0.058.",
+    "verdict": "infeasible atomically; unnecessary (dust capital)"
+  },
+  "H3_LP_receipt_PT_token_flashloan": {
+    "exists": false,
+    "reason": "SoarPLS deposits are internal accounting entries (mapping deposits[user] + checkpoint), non-transferable; no ERC20 receipt/LP/PT token exists for a deposit. Only the contract itself holds PLS. Nothing to flash-loan."
+  },
+  "H4_flashloan_plus_collateralized_loop": {
+    "exists": false,
+    "reason": "No lending market/collateral listing for SoarPLS deposits (unverified abandoned ROI contract, no token); loop would still require 201-day accrual and repayment cannot occur within a flashloan."
+  },
+  "H5_cross_chain_non_atomic_substitute": {
+    "reason": "No atomic path. Non-atomic own-capital is sufficient: 12,144.78 PLS = $0.0579 at live price; funding via PulseChain bridge / PulseX requires fixed gas > principal; capital itself is dust and within $500.",
+    "verdict": "non-atomic own capital only"
+  },
+  "final_determination": "impossible atomically (multi-block 200-day accrual + 5-day cooldown); principal is dust ($0.058) so flashloan unnecessary. No flashloan fee incurred (0)."
+}

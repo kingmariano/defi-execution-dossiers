@@ -1,0 +1,130 @@
+{
+ "ex_id": "EX-134",
+ "protocol": "TermiX",
+ "chain": "Base",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 74757991,
+ "state_checked_at": "2026-12-24T19:52:53Z",
+ "min_capital_usd": 0.03,
+ "flashloan_feasible": false,
+ "flashloan_provider": "Not applicable: fresh path needs no principal (only ~0.00000238 ETH = $0.00364 Base gas); bound-provider path requires ownership of one of 3 hardcoded bound-provider EOAs (identity/authorization), which cannot be flashloaned or bought; max fresh reward 0.01 USDC all 1000 slots vs ~$2.62 gas.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0.29,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Base native ETH gas via canonical OP Stack L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 on Ethereum depositETH (~$0.019 L1 gas at 0.0968 gwei + L2 gas, ~1-3 min, no claim) or deBridge DLN DlnSource 0xeF4fB24a... (flat 0.001 ETH = $1.537 + 4 bps + ~4 bps margin, ~minutes); USDC alternative Circle CCTP V2 TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d (domain 6, standard fee 0, ~13-19 min; fast ~20s fee). Fallback deBridge/canonical.",
+ "bridge_route_chain_to_eth": "Base -> Ethereum via CCTP V2 TokenMessengerV2 0x28b5a0e9... burn USDC (standard fee 0, ~13-19 min) then Uniswap V3 USDC/WETH 0.05% pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 on Ethereum (gas ~$0.02 + 0.05% fee), total exit ~$0.037 for 0.29 USDC bound profit; alternative deBridge DLN flat 0.001 ETH ($1.537) + 4 bps + margin; canonical L2StandardBridge 0x4200...0010 withdraw requires 7-day challenge + prove/finalize (not economic); fallback CEX. Fresh path max $0.01 gross < exit costs => realizable $0.",
+ "private_mempool": "Base is OP Stack L2 with centralized sequencer and no public pending-tx mempool; Flashbots Protect/MEV Blocker are Ethereum-only. Submit directly to Base sequencer RPC https://mainnet.base.org or private provider/own node; no public front-run surface, sequencer orders tx. Copycat cannot redirect bound payouts (hardcoded slotBoundProvider) and fresh reward is dust; use atomic submit+claim tx for bound path to avoid reclaimAbandonedSlot griefing.",
+ "siblings": [
+  "TermiX CampaignVault USDT 0x911d5c2a20dDA9bE9daE53fE3AD9183e5b583D7f Base: same impl 0x8e245..., 0 USDT balance",
+  "TermiX CampaignVault 0x437F619289C7bb6ad6dcBF4D97A6442453172A29 Robinhood chain 4663 (block 145899736): impl slot 0x97d14..., USDG balance 0, known campaigns empty",
+  "TermiX CampaignVault USDC 0x5BaE7834B32a4b357F65dd20248068993466D294 BSC: 478.905 USDC but fixed impl 0xc591... has CampaignExpired selector 0x8320b483 (codehash 0xad985d...)",
+  "TermiX CampaignVault USDT 0x16261F2BCbE8Ee47065C5ecB4be32c1571289809 BSC: 282.675 USDT but same fixed impl",
+  "TermiX Escrow/Staking Base 0xc3d963E0856A2c2d6F75C83C1355f680fd8F9f10 / 0x8320448539DcafdE9C26B4F538504BB180DE55B3: different contracts, no expiry defect proven, excluded",
+  "No overlap in pocs/INDEX.csv or EX-01..EX-83 reports"
+ ],
+ "blockers": [
+  "Value/access: vault USDC balance is 0.31 USDC total = 3x0.1 committed expired slots + 0.01 dust; fresh permissionless path on 0xd27c pays 10 raw (0.00001 USDC) per slot, max 1000 slots = $0.01 gross < $5 even at zero gas.",
+  "Fresh path gas-negative: measured register gas 111,269 + claim/submit/claim 284,811 = 396,080 gas at Base 6e6 wei = $0.003644/slot vs $0.00001 reward; all 1000 slots 284,922,269 gas = $2.62131 vs $0.01 reward => net -$2.61131.",
+  "Bound-provider path inaccessible: 0.098 USDC net per slot (3 slots = $0.294 gross / ~$0.289 net) is payable only to hardcoded slotBoundProvider EOAs 0x80d3A05D..., 0x482F6d9E..., 0x610A2d8d...; fresh attacker cannot impersonate ownerOf(agentId)==msg.sender; no flashloan can acquire identity.",
+  "Dossier omitted permissionless reclaimAbandonedSlot: at fresh pin 0x5661 and 0xcf68 are still Claimed(4), so anyone can call reclaimAbandonedSlot to refund the brand 100,000 raw and make provider submitSlot revert (fork-tested); only 0x2fdf Submitted(1 slot, 0.098 USDC) is guaranteed provider-claimable.",
+  "Cross-chain exit: fresh max gross $0.01 < CCTP+Uniswap exit cost ~$0.037 (or deBridge flat $1.537); bound 0.29 USDC is not attacker-accessible. Robinhood vault zero balance; BSC fixed impl (CampaignExpired present) with 478.9 USDC + 282.675 USDT excluded.",
+  "No lock/maturity gate (all expired Aug-Sep 2026; block.timestamp 1,798,141,973 > expiries); no new logs after dossier pin 74,115,000->74,757,991; governance/upgrade owner EOA 0x7E06... can fix anytime."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault upgraded/fixed/paused or implementation changed",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash vault 0x864cc9ad..., impl 0x8bd0defc..., identity 0xd0e45b1d..., EIP-1967 slot 0x8e245...; abort mismatch"
+  },
+  {
+   "risk": "Smart contract: reclaimAbandonedSlot griefing blocks bound provider claims on 0x5661/0xcf68",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Bound provider submit+claim atomically before anyone refunds brand; fresh dust path unaffected; NO-GO"
+  },
+  {
+   "risk": "Identity/access: bound provider keys not controlled by attacker",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not assume provider keys; fresh path documented net-negative; no flashloan can acquire bound identity"
+  },
+  {
+   "risk": "Execution: gas spike/Base sequencer outage, RPC failure, nonce ordering, partial tx failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Preflight gas/code/state; script checks slot+caller; retry; no principal locked, max gas loss ~$0.0036"
+  },
+  {
+   "risk": "MEV/front-running: Base sequencer ordering, copycat fresh dust slots",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Direct sequencer submission; single tx per slot; copycat pays more gas than 0.00001 USDC reward; bound payout hardcoded to provider"
+  },
+  {
+   "risk": "Bridge: canonical bridge upgrade/pause, CCTP message delay, deBridge solver failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Canonical L1 bridge primary ~$0.02, deBridge/CCTP fallbacks; tiny amounts; abort if pending/quote changes"
+  },
+  {
+   "risk": "Regulatory/legal: USDC/USDG terms, sanctions/blacklist, KYC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Self-custody/DEX; no CEX needed; dust size; lawful jurisdiction"
+  },
+  {
+   "risk": "Counterparty/admin: Base owner EOA 0x7E06... UUPS upgrade, feeRecipient, IdentityRegistry admin",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Codehash/config preflight; no standing approvals; fresh path only; owner can fix at will"
+  },
+  {
+   "risk": "Token behavior: USDC upgradeable proxy/blacklist/pause; USDT/USDG similar",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Canonical token addresses live-verified; balance-delta accounting; fork-tested"
+  },
+  {
+   "risk": "Timing/race: brand/anyone calls reclaimAbandonedSlot before provider submits, or brand reclaimExpired closes campaign",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Atomic submit+claim for bound path; fresh claim+submit in immediate sequence; only affects bound payout to brand"
+  },
+  {
+   "risk": "Worst-case loss: fresh attempt one slot ~$0.00364 gas + ~$0.02 canonical bridge funding = ~$0.03 total, reward $0.00001; bound attempt requires provider key and gas ~$0.0015, no bond locked (staking=0), principal never posted; max loss bounded to gas/bridge",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "NO-GO do not broadcast; cap gas; no bond/principal exposure"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX134TermixClaim.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/tx.json",
+  "evidence/UNVERIFIED.md",
+  "evidence/crosschain_routes_and_fees.json",
+  "evidence/ex134_bound_dryrun.log",
+  "evidence/ex134_broadcast_dryrun.log",
+  "evidence/ex134_calculations.json",
+  "evidence/ex134_fork_test.log",
+  "evidence/ex134_fork_test_source.sol",
+  "evidence/ex134_historical_txs.json",
+  "evidence/ex134_rpc_reads.json",
+  "evidence/ex134_slots_siblings.json",
+  "evidence/ex134_source_excerpts.txt",
+  "verdict.json"
+ ]
+}

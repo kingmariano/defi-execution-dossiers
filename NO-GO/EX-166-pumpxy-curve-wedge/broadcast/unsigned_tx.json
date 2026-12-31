@@ -1,0 +1,40 @@
+{
+  "chain": "Zircuit",
+  "chain_id": 48900,
+  "pinned_block": 39102854,
+  "pinned_block_hash": "0x1e5a9eafe7654ec64d653c769e4e1948cb024d7aa08261928014cb7d34941a06",
+  "status": "NO-GO templates only; do not broadcast without a live third-party victim buy",
+  "txs": [
+    {
+      "step": "arm_setup_buy",
+      "from": "$PRIVATE_KEY",
+      "to": "0xdFe9Ce0Ce67ABE5e3bA158591345F49AbCCE53b2",
+      "value_wei": "1000000000000",
+      "value_hex": "0xe8d4a51000",
+      "data": "0xd96a094a0000000000000000000000000000000000000000000000000000000000000000",
+      "signature": "buy(uint256)",
+      "argument": "minOut=0",
+      "note": "Setup position costs 1e12 wei + gas; buys 352,347,000,000,000,000,000,000 raw tokens. This is only a trapped option; expected net now is $0 because no victim exists."
+    },
+    {
+      "step": "exit_sell_1_wei_token",
+      "from": "$PRIVATE_KEY",
+      "to": "0xdFe9Ce0Ce67ABE5e3bA158591345F49AbCCE53b2",
+      "value_wei": "0",
+      "data": "0xd79875eb00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+      "signature": "sell(uint256,uint256)",
+      "argument": "quantity=1 raw token wei, minReturn=0",
+      "note": "Only captures the wedge if a third-party buy already landed in the same block; at live state wedge=balance-(20/55)*inv(supply)=0 so this pays 0."
+    },
+    {
+      "step": "exit_sell_remaining",
+      "from": "$PRIVATE_KEY",
+      "to": "0xdFe9Ce0Ce67ABE5e3bA158591345F49AbCCE53b2",
+      "value_wei": "0",
+      "data": "0xd79875eb<amount_hex64><minReturn_hex64>",
+      "signature": "sell(uint256,uint256)",
+      "argument": "quantity=balanceOf(actor) after the 1-wei sell, minReturn=0",
+      "note": "Computed at runtime by script/PumpXYWedge.s.sol; do not reuse a stale amount."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "chain": "avalanche",
+ "providers_checked": {
+  "AaveV3Pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "AaveV3_aToken_WAVAX": "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97",
+  "AaveV3_WAVAX_liquidity_raw": 10154324177796356857778253,
+  "AaveV3_flashloan_premium_bps": 5,
+  "BalancerVault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "Balancer_WAVAX_balance_raw": 1548522390693481029835,
+  "Balancer_flashloan_fee_bps": 0,
+  "AaveV3_wMEMO_balance_raw": 0,
+  "Balancer_wMEMO_balance_raw": 0,
+  "AaveV3_OTWO_balance_raw": 0,
+  "Balancer_OTWO_balance_raw": 0,
+  "UniswapV3_wMEMO_WAVAX_fee500_pool": "0x0000000000000000000000000000000000000000",
+  "UniswapV3_wMEMO_WAVAX_fee3000_pool": "0x0000000000000000000000000000000000000000"
+ },
+ "hypotheses": {
+  "atomic_flashloan_required_asset": "IMPOSSIBLE: wMEMO/OTWO not listed on Aave/Balancer/UniV3 (zero live balance/zero pool); bond payout locked 432000s (5 days) so any WAVAX flashloan used to buy wMEMO cannot be repaid same tx.",
+  "acquisition_only_flashloan": "IMPOSSIBLE for same reason: deposit records bondInfo payout and redeem same block cannot release OTWO before vesting; no atomic exit.",
+  "LP_receipt_PT_token": "NOT APPLICABLE: no LP/receipt/PT token exists for wMEMO bond; underlying wMEMO is ERC20 and no lender lists it.",
+  "collateralized_loop": "NOT APPLICABLE: no collateral market/borrow venue for OTWO/wMEMO; lock is 5 days.",
+  "cross_chain_nonatomic": "Best non-atomic funding: bridge ~0.01 ETH->~2.806 AVAX via LI.FI/LayerSwap costs ~$0.44 > entire gross $0.52 and > net $0.38; capital required on-chain is dust (~0.0005 AVAX wMEMO + ~0.023 AVAX gas), but bridge fixed cost dominates."
+ },
+ "conclusion": "flashloan unnecessary (capital on-chain is dust ~0.0005 AVAX + gas) but atomic flashloan impossible due to 432000s vesting; verdict NO-GO due profit cap <$5 and negative all-in from ETH treasury."
+}

@@ -1,0 +1,57 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 754.73ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+  --> test/RezerveLive.t.sol:83:19:
+   |
+83 |         (bool ok, bytes memory ret) = address(staking).call(abi.encodeWithSelector(staking.buyPosition.selector, tokenId));
+   |                   ^^^^^^^^^^^^^^^^
+
+
+Ran 5 tests for test/RezerveLive.t.sol:RezerveLiveTest
+[PASS] test_live_state_checks() (gas: 62224)
+Logs:
+  harbergerTaxRate: 50000000000000000
+  resellFeeRate: 10000000000000000
+  withdrawCooldown: 259200
+  buyCooldown: 86400
+  totalStaked: 174087635622882362709041
+  lastId: 427
+
+[PASS] test_negative_no_restore() (gas: 1138294)
+Logs:
+  no_restore_declared: 13000000000000000000
+  no_restore_bought_amount: 10000000000000000000
+  no_restore_buyer_paid: 13000000000000000000
+  newId_unused: 428
+
+[PASS] test_negative_self_buy_reverts() (gas: 977932)
+Logs:
+  self_buy_success: 0
+  newId: 428
+
+[PASS] test_negative_two_attacker_addresses_no_profit() (gas: 1286964)
+Logs:
+  combined_liquid_loss: 1013000000000000000000
+  combined_staked: 1000000000000000000000
+  combined_economic_delta_abs: 13000000000000000000
+
+[PASS] test_positive_frontrun() (gas: 1368768)
+Logs:
+  tokenId: 427
+  taxPaid: 0
+  gas_create: 395669
+  gas_split: 399439
+  gas_increase: 143658
+  gas_buy: 273701
+  buyer_paid: 1300000000000000000000
+  bought_amount: 10000000000000000000
+  bought_declared: 1300000000000000000000
+  kept_amount: 990000000000000000000
+  kept_declared: 1287000000000000000000
+  seller_cash_delta: 287000000000000000000
+  seller_economic_gain: 1277000000000000000000
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 187.91ms (369.98ms CPU time)
+
+Ran 1 test suite in 198.53ms (187.91ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

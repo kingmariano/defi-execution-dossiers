@@ -1,0 +1,38 @@
+{
+ "ex_id": "EX-295",
+ "verified_source_basis": "Read-only shallow clone of public repo https://github.com/kellycryptos/SynArc. Commit adf10cc (\"fix(footer)...\", parent of c208996 hardening and d8a882d); later commits c208996 and d8a882d are the audit-fixed versions NOT deployed on Arc mainnet.",
+ "deployed_runtime": {
+  "Treasury": {
+   "address": "0x8205e9782Fe54fD2aaD895b436B695db169F3d7B",
+   "runtime_size": 21478,
+   "keccak256": "0x6b06011165c3ad6dc4ce0ca7bde92ca134d4f0e3a456486bb921657bde315551"
+  },
+  "Governor": {
+   "address": "0x4f76Fc6a76b16F58826739aC8EeCf7067FDE0025",
+   "runtime_size": 7742,
+   "keccak256": "0xb2c0cdede8b1a3d91675c5298fbbc2d1e3390f427939859937efc4dc525e23bd"
+  },
+  "Token": {
+   "address": "0x8f4b429794ABa4607d177b100Cc5e481D22d0ad4",
+   "runtime_size": 7967,
+   "keccak256": "0xba8cc34e9dbb509adbfc37e7a24cdcc0e2e4dfa40761993c5f4d2102269cbe87"
+  }
+ },
+ "bytecode_selector_checks": {
+  "Treasury_getProposalExecutionData(uint256)_selector_9573c73d_present": true,
+  "Treasury_releaseMilestone(uint256,uint256,bytes32,bytes32,address,uint256,uint8)_selector_3204c813_present": true,
+  "Governor_getProposalExecutionData(uint256)_selector_9573c73d_present": true,
+  "bytecode_ascii_Treasury_contains_54687265652d776179 (\"Three-way...\")": true,
+  "bytecode_ascii_Governor_contains_50726f706f73616c (\"Proposal...\")": true,
+  "evidence_file": "extra_reads_arc_39005436.json (selector checks) + get_code output in live_state_arc_39005436.json"
+ },
+ "behavioral_proof": "Fork test at block 39005436 executed deployed Treasury bytecode releaseMilestone -> Governor.getProposalExecutionData -> USDC.transfer(attacker,330000); trace in fork_trace_arc_39005436.log. Fixed c208996 source removes Governor fallback (requires registeredOrders) and adds Unauthorized check for non-agent under threshold; deployed old code lacks those restrictions.",
+ "pre_audit_fixes_not_deployed": [
+  "no proposal threshold",
+  "no quorum/minimum forVotes besides for>against",
+  "arbitrary votingDuration accepted",
+  "Treasury.releaseMilestone uses public Governor.getProposalExecutionData fallback and is callable by any caller below humanReviewThreshold",
+  "humanReviewThreshold 50 USDC > 0.33 USDC treasury",
+  "deliverable documentHash derived from attacker-supplied public proposal URI"
+ ]
+}

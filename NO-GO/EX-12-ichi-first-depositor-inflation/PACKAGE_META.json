@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-12",
+  "protocol": "ICHI (legacy ICHIVault 0.7.6)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 20.05,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live dossier vault 0x2e39d3dAbF280E51a5FB20983Ae68884E5ebAE2a (AUSD/USDT) totalSupply=10,012,507,202 at block 26682321, ~$10,003.88 active Uniswap V3 positions; first deposit occurred at block 20630546 (tx 0xf190580929a39304bf4429606dcf03ea6a9807b2aafe63de14a1ea35d1f7709e, 2024-08-29), so zero/dust-supply first-depositor condition is absent",
+    "Live old sequence no longer zeros victim: attacker 1 AUSD deposit + 20 AUSD donation + victim 5 AUSD deposit -> victim 4,927,931 shares (not 0), attacker loses ~20.82 AUSD; to zero a 5 AUSD victim today would require donation >~50 billion AUSD-equivalent",
+    "Exploit requires a subsequent victim deposit (external orderflow) even on a genuinely zero/dust-supply legacy vault; victim action cannot be manufactured permissionlessly and will not occur on demand",
+    "No live zero-supply active-liquidity vault found: 118 Ethereum legacy vaults (9 zero-supply, 4 with assets = uncollectable tokensOwed fees only, position liquidity 0, fork-proven withdraw returns only new deposit) + 311 vaults scanned on Arbitrum/Celo/Linea/Mantle/Polygon (no zero-supply active-liquidity target); Base/BSC/long-tail states UNVERIFIED due RPC 429/API plan limits",
+    "Historical PoC +5 AUSD reproduced only at historical block 20630545 (attacker profit 5,000,000 raw AUSD); expected profit now $0; non-atomic and victim-gated; flashloan impossible across separate victim tx; no loopability"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

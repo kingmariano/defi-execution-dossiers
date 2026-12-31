@@ -1,0 +1,23 @@
+{
+ "address": "0x851f9ac5077843188bb75cae7323b21e1eeef6e8",
+ "chain": "polygon",
+ "etherscan_contract_name": "SwitchCelerPolygon",
+ "verified_source_retrieved": true,
+ "source_sha256": "a2b1c1a039f035a7149a28336ea87543df6473cdc502781d3d003cec05e0b70f",
+ "owner_constructor": "owner = msg.sender; reward = msg.sender;",
+ "owner_live": "0xE5E020DE34A0be71D22dccF7ec3d98e8538181a3",
+ "functions": {
+  "swap": "swap(IERC20 fromToken,IERC20 destToken,uint256 amount,uint256 expectedReturn,uint256 minReturn,address recipient,uint256[] distribution) public payable; uses amount in _swapInternal, pulls amount from msg.sender via universalTransferFrom, never swaps contract-held residual; amount=0 reverts INSUFFICIENT_OUTPUT_AMOUNT",
+  "transferToken": "transferToken(address token,uint256 amount) external onlyOwner { IERC20(token).universalTransfer(owner, amount); }",
+  "setOwner": "onlyOwner",
+  "getTokenBalance": "onlyOwner view",
+  "onlyOwner": "require(msg.sender == owner, \"Only owner can call this function.\")"
+ },
+ "live_checks_at_pin": {
+  "owner_call": "0xE5E020DE34A0be71D22dccF7ec3d98e8538181a3",
+  "swap_amount0": "reverts UniswapV2: INSUFFICIENT_OUTPUT_AMOUNT",
+  "transferToken_from_attacker": "reverts Only owner can call this function",
+  "residual_usdce": "28390281"
+ },
+ "conclusion": "v2+ residual balances (32.32 USDC.e on Polygon etc.) are trapped and onlyOwner-recoverable; not unprivileged-extractable."
+}

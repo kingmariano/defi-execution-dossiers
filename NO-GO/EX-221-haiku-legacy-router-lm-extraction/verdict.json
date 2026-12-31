@@ -1,0 +1,135 @@
+{
+  "ex_id": "EX-221",
+  "protocol": "Haiku",
+  "chain": "Base/Arbitrum/Ethereum/Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 74778088,
+  "state_checked_at": "2026-12-24T21:22:00Z",
+  "min_capital_usd": 0.0041,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 0 principal (gas only: CoW path 112,334 gas + L1 sample 819,856,836 wei = $0.001043); Aave V3 Base Pool 0xA238\u2026d1c5 (5 bps; aWETH 18,706.55 WETH / USDC 24,105,011.72) and Arbitrum Pool 0x794a\u202614aD (aWETH 14,860.36 / USDC 19,411,890.3), Balancer Vault 21.19/107.24 WETH and 52,255/7,037 USDC verified; fee-bypass flashloan needs >=$5,000 volume for $5 net > $500 budget",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.001001,
+  "max_profit_usd": 4.3e-05,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Base: Across 0.001 ETH quote fee 1,967,432,567,555 wei (0.000001967 ETH = $0.00303), fill 2s; 0.0002 ETH returns AMOUNT_TOO_LOW; fallback official Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (L1 deposit gas > dust); ETH is Base gas token. ETH->Arbitrum Across 0.001 ETH fee 4,548,018,419,623 wei ($0.00703), fill 2s; ETH->Polygon USDC 1 USDC fee $0.005076, fill 1s.",
+  "bridge_route_chain_to_eth": "Base->ETH: Across 1 USDC quote fee 20,560 micro-USDC ($0.02056), fill 7s, but actual dust ~$0.033 returns HTTP 400 AMOUNT_TOO_LOW; official Base bridge withdrawal requires Ethereum L1 claim gas >> $0.000043; CEX fixed fee >$0.01. Arbitrum->ETH: Across 0.001 ETH fee 14,876,174,603,093 wei ($0.0230), 1 USDC fee $0.02056; ACHIVX has no DexScreener pair so exit $0. Net repatriated value of current dust = $0 (negative if attempted).",
+  "private_mempool": "Base: no traditional public mempool; OP-stack sequencer ordering via https://mainnet.base.org; Flashbots Protect supports Ethereum mainnet/Sepolia/Holesky only, not Base; bloXroute BackRunMe/Protect supports Base with paid account (BLXROUTE_BASE_RPC_URL + BLXROUTE_AUTH). Submit via cast send --private-key $PRIVATE_KEY --rpc-url $PRIVATE_RPC_URL 0xeeee\u202660eE delegatecallMulticall(...) or direct sequencer; copycat cap $0.000042. Arbitrum: no classic public mempool/Timeboost sequencer; Ethereum mainnet Flashbots Protect/MEV Blocker; Polygon Private Mempool/bloXroute.",
+  "siblings": [
+    "Router v1 0x24aC\u2026B2C7 on 9 chains (Base 74778088, Arb 536394467, Eth 26702723, BSC 141284800, Sonic 84580922, Bera 30565592, OP 161273563, Avax 104006308, Gnosis 49959385) + Polygon 0x2d1f\u2026D9FF; live approvalSigner gate; agents dust/zero",
+    "Base CoW Agent 0x07DE\u2026 42 raw USDC ($0.000042) + Across Agent 0x1b36\u2026 1 raw USDC ($0.000001); net -$0.001001 after gas",
+    "Arbitrum CoW Agent 0x07DE\u2026 100 raw ACHIVX (no pair -> $0), CoW router 1 raw ARB-ETH-C; Across Agent not created",
+    "Berachain Router holds 19 spam airdrop tokens no price/pair -> $0 (not drainable via approvalSigner; owner rescue only)",
+    "Base Router 1 wei WETH (rescue onlyOwner); LayerZeroReceiver 0 native/token balances",
+    "Legacy LM 0x580a Arb 24 NFTs $18.2159; 0xfb00 Arb 2 $0.3092; 0xfb00 Base 1 $0.7357; total $19.2608 conditional victim-only; fixed 0x210b Arb 3 $0.9976 / Base 8 $711.55 not legacy bug",
+    "Newer routers 0x9bd4\u20261df5 / 0x1905\u2026fa80 19,180 B fixed (0x1905 call reverts); legacy variants 0x68bb/615f/ead1/7784 no funds"
+  ],
+  "blockers": [
+    "Unconditional approvalSigner drain is dust: 42 raw USDC ($0.000042) + 1 raw USDC ($0.000001) = $0.000043 gross; CoW path net -$0.001001 (gas+L1 $0.001043), Across path net -$0.001154; Arbitrum ACHIVX 100 raw has no DexScreener pair -> $0.",
+    "Legacy LM zero-slippage positions $19.2608 are holder-locked (removeLiquidity requires keyToOwner; addLiquidity pulls caller tokens); attacker cannot manufacture a victim; 1% victim slippage bound ~$0.19 << $5; fixed manager not vulnerable.",
+    "Fee bypass saves 20 bps of caller's own swap, not protocol funds; with Aave 5 bps + DEX >=5 bps net <=10 bps -> needs >=$5,000 volume for $5 net; $500 budget yields <=$1 gross/$0.75 net; flashloan liquidity verified but uneconomic.",
+    "Dust cannot be repatriated: Across Base->ETH ~$0.033 USDC returns AMOUNT_TOO_LOW (1 USDC fee $0.02056); official Base bridge L1 claim gas >> dust; ETH->Base 0.0002 ETH AMOUNT_TOO_LOW (0.001 ETH fee $0.00303).",
+    "Dossier wrong that EOA 0x0aD6\u2026 is approvalSigner: mapping false at dossier pin 74540188 and fresh 74778088, agents(0)=0; direct call reverts."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Router/LM owner pause, rescue, upgrade or approvalSigner change before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehashes, owner/pauser, currentUser==1, feeRate, approvalSigners/agents; fork-test at pin; abort on mismatch | Residual: Centralized owner Safe can pause/change; current state live"
+    },
+    {
+      "risk": "Smart contract: CoW/Across permissionless router behavior upgrades or blocks delegatecallMulticall/handleV3AcrossMessage",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Re-verify Sourcify codehash and fork call succeeds; use direct call dry-run; abort if revert | Residual: Low"
+    },
+    {
+      "risk": "Smart contract: legacy LM removeLiquidity is keyOwner-gated; no unprivileged withdrawal; fixed manager unaffected",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not attempt keyOwner positions; only simulate negative control; no bypass exists in source | Residual: Reverts / no path"
+    },
+    {
+      "risk": "Market: USDC dust depeg / ACHIVX no DEX pair / no exit liquidity",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Treat ACHIVX as $0; only USDC dust $0.000043; verify DexScreener pairs live | Residual: Value already dust"
+    },
+    {
+      "risk": "Execution: gas/L1 fee exceeds dust; key/nonce/RPC errors; accidental broadcast",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Dry-run default with dummy key unless CONFIRM_BROADCAST=YES; --skip-simulation preflight; do not broadcast economically | Residual: Net negative -$0.001"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays public CoW/Across calldata and takes 42 raw USDC first",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Base sequencer no public mempool or bloXroute Protect; value at risk $0.000042; no approvals | Residual: Bounded dust loss"
+    },
+    {
+      "risk": "Bridge/cross-chain: Across AMOUNT_TOO_LOW for dust, official L1 claim gas, bridge delay/failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge dust; if material value appears later quote Across/Stargate/official bridge; abort if fee >= value | Residual: Decisive blocker, net $0"
+    },
+    {
+      "risk": "Regulatory/legal: KYC/sanctions/tax; fee-bypass circumvention of aggregator fee",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "On-chain only, no CEX; legal review before any business use of bypass | Residual: Low for dust"
+    },
+    {
+      "risk": "Counterparty/admin: owner Safe/upgradeable Router, CoW/Across governance, token issuers",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Monitor owner/pauser/codehash events; limit exposure; abort if changed | Residual: Centralized admin can block"
+    },
+    {
+      "risk": "Token behavior: unknown 1-wei airdrops or honeypot tokens in Agents; Base unknown-token list unverified",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Checked dossier-listed + common tokens; treat unknown tokens as $0; fork-test transfers before any interaction | Residual: Only dust possible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/remappings.txt",
+    "broadcast/run.sh",
+    "broadcast/script/HaikuDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/achivx_market.json",
+    "evidence/arbitrum_supplemental.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/duplicates_check.json",
+    "evidence/etherscan_tokentx.json",
+    "evidence/finance_flashloan_bridge.json",
+    "evidence/haiku_fork_test.log",
+    "evidence/haiku_fork_test.sol",
+    "evidence/historical_dossier_pin.json",
+    "evidence/lm_positions_valuations.json",
+    "evidence/router_logs_dossier_to_fresh.json",
+    "evidence/rpc_state.json",
+    "evidence/siblings.json",
+    "evidence/source_AgentImplementation.sol",
+    "evidence/source_Router.sol",
+    "evidence/source_UniswapV3LiquidityManager_legacy.sol",
+    "evidence/source_notes.md",
+    "evidence/tokentx_extra_balances.json",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

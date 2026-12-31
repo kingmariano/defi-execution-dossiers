@@ -1,0 +1,37 @@
+{
+ "eth_treasury_chain": "Ethereum mainnet (chain id 1)",
+ "target_chain": "MegaETH mainnet (chain id 4326)",
+ "eth_to_chain": {
+  "primary": "MegaETH canonical OP Stack Standard Bridge L1StandardBridge 0x0CA3A2FBC3D770b578223FBB6b062fa875a2eE75 on Ethereum; send native ETH directly or depositETH(uint32,bytes); same ETH minus L1 gas credited to sender on MegaETH",
+  "asset": "native ETH",
+  "fee": "Ethereum L1 gas only (no bridge protocol fee observed in docs); optional L2 gas passed in depositETH",
+  "time": "docs: ~1-2 minutes (one L1 block finality + sequencer relay)",
+  "minimum": "no protocol minimum; amount must cover L1 gas/dust (practical min ~0.0001-0.001 ETH; quote UNVERIFIED)",
+  "risks": [
+   "canonical bridge contract/sequencer dependency",
+   "L1 congestion gas",
+   "wrong-chain/address error"
+  ],
+  "fallbacks": "Rabbithole bridge (rabbithole.megaeth.com/bridge) using LI.FI/Aori intent routes; third-party Across, Stargate (LayerZero), deBridge, Portal/Wormhole, Relay; live quotes UNVERIFIED (LI.FI API returned HTTP 429 at check time)"
+ },
+ "chain_to_eth": {
+  "primary": "MegaETH canonical OP Stack Standard Bridge L2StandardBridge 0x4200000000000000000000000000000000000010 -> prove/finalize on Ethereum L1 after OP Stack challenge period (7-day nominal; third-party L2BEAT/Crypto reports also cite ~3.5-day execution delay)",
+  "asset": "native ETH (or canonical bridged ERC-20 if supported)",
+  "fee": "L2 + L1 prove/finalize gas only; time: ~7+ days canonical",
+  "minimum": "no protocol minimum; bridge claim gas on L1",
+  "fast_fallbacks": "LI.FI/Aori via Rabbithole, Relay, deBridge, Across (seconds-minutes, fee varies; quote UNVERIFIED); can keep USDm/USDC on MegaETH as fallback",
+  "risks": [
+   "7-day challenge delay",
+   "L1 claim gas",
+   "third-party solver/bridge counterparty",
+   "quote opacity"
+  ]
+ },
+ "profit_asset": "USDm (MegaUSD, 0xFAfDdbb3FC7688494971a79cc65DCa3EF82079E7, 18 decimals, totalSupply 17,358,464.835722490970107006 at pin)",
+ "usdm_acquirability": {
+  "primary": "MegaETH Rabbithole USDm Bridge converts USDC to USDm at 1:1 per official docs; fallback LI.FI/Aori or MegaETH DEX swap from ETH/USDC",
+  "gas_token": "ETH native on MegaETH; acquire via canonical ETH deposit above",
+  "reverse_usdm_to_usdc_1to1": "UNVERIFIED; swap via DEX/LI.FI or keep USDm",
+  "exit_liquidity_check": "USDm is $1 stablecoin; Aave V3 aToken holds 2,447,608.75 USDm; DEX/pool depth for USDm->ETH/USDC not directly enumerated (UNVERIFIED); flashloan route requires no USDm capital"
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-275",
+  "protocol": "Bucket Farm / BucketProtocol V1 (Pond pipe-output drain)",
+  "chain": "Sui",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live package-version gate: BucketProtocol.version='8' at fresh checkpoint 361449745 (and 361452274); all existing Pond packages link buck v22/v24 whose package_version=7; exact historical PTB pond::deposit_to_center<ATTACK,vSUI>(1,295,780,874,831) simulates to FailedTransaction MoveAbort code 99 in 0x0b6ba988...::buck::assert_valid_package_version (instruction 45)",
+    "No Pond package linked to buck v28 exists: full scans show SCALLOP 15 versions latest v15 -> buck v22; NAVI 23 latest v23 -> buck v24; NAVI_UNI 23 latest v23 -> buck v24; max buck linkage 24",
+    "Re-arm is privileged/admin-only: requires publishing a Pond package linked to buck v28 (package_version 8) or BucketProtocol admin (buck AdminCap) calling update_protocol_version/remove_test_version/add_test_version to 7; create_pipe also requires AdminCap; no unprivileged path",
+    "PointCenter<DROP> remains claimable=false; 2026-12-28 admin tx 98DhbSQy removed only the SUI witness rule from stake/unstake policies; fresh fuzz shows stake succeeds 5/5 but claim abort 2 and unstake without own account abort 4 / pool balance abort 1; flow_rate=0 on all 33 pools; no value extraction opened",
+    "Flashloan/funding cannot bypass gate: exploit is zero-principal PTB; buck v28 flash_borrow calls assert_valid_package_version and cannot invoke old Pond v22/v24 code; any deposit_to_center path aborts before value transfer",
+    "Remaining Bucket<vSUI>.collateral_vault 1,295.780874831 vSUI (~$757.87) is not realizable now; realizable value = $0; historical 15,000 vSUI drain already occurred and vault reduced from 16,295.780874831 to 1,295.780874831"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

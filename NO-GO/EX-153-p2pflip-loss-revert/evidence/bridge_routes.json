@@ -1,0 +1,40 @@
+{
+  "fresh_block": 190099567,
+  "eth_to_matchain": {
+    "route": "ETH treasury -> (A) Router Nitro (official Matchain docs: supports USDT/USDC/WETH between Matchain and 25+ chains, with optional BNB Gas TopUp) OR (B) swap/bridge ETH->BNB on BSC (CEX or LayerZero/Stargate) then official Matchain native BNB bridge at bridge.matchain.io/native (BSC chain 56 -> Matchain chain 698); for token capital, official Hyperlane token bridge bridge.matchain.io (MAT/USDT/USDC/EURC)",
+    "asset": "ETH -> WETH/USDT/BTC? or BNB gas token; Matchain native gas token is BNB",
+    "fee": "UNVERIFIED live quote: Router/Hyperlane fee page and native bridge UI are JS/wallet-gated and no public HTTP quote API was read; official docs say bridge contracts can be upgraded/paused. Token bridge uses Hyperlane warp route validators; native BNB bridge deposits arrive after BSC confirmation.",
+    "time": "BNB deposit: after BSC tx confirms (minutes). Token bridge: after Hyperlane message delivery (minutes, UNVERIFIED). Native BNB withdrawal: prove on BSC after output root (~hour) then 7-day challenge period before finalize on BSC.",
+    "minimum": "UNVERIFIED (not exposed by simple JSON-RPC read); bridge UI requires wallet.",
+    "failure_modes": "bridge pause/upgrade, validator/Hyperlane route outage, wrong route/asset, BSC gas needed, 7-day withdrawal challenge for native BNB",
+    "fallback": "Router Nitro vs Hyperlane token bridge vs CEX supporting Matchain; if no route, hold on Matchain / use alternate bridge"
+  },
+  "matchain_to_eth": {
+    "route": "Profit is USDT (0xB6dc...); (preferred) bridge USDT directly via bridge.matchain.io Hyperlane warp route to supported chain, then swap/bridge to ETH; fallback swap USDT->WETH on MSwap then route WETH; direct DEX exit quotes are terrible",
+    "asset": "USDT -> ETH",
+    "fee": "UNVERIFIED live quote (Hyperlane warp route fee not exposed via simple RPC; UI wallet-gated)",
+    "time": "minutes (Hyperlane) + destination finality; native BNB route would be prove+7-day challenge",
+    "minimum": "UNVERIFIED; USDT bridge minimum/fee unknown",
+    "failure_modes": "route unsupported to Ethereum directly (may need intermediate chain), low liquidity/min fee, Hyperlane validator liveness, contract pause",
+    "fallback": "swap USDT->WETH on MSwap 0xBD41... (NOT economic: 1 USDT -> 433494383873006 WETH ~$0.66690076498174862058, ~99.3% loss) or USDT/USDC dust; hold USDT on Matchain if no economical bridge",
+    "dex_exit_quotes": {
+      "USDT_WBNB_pair": "0xD79C8dCd2400c602CF1eC6a4371DEBEf1210C792",
+      "reserves_USDT": "7701132 (7.701132 USDT)",
+      "reserves_WBNB_wei": "88407582387249420 (0.08840758 WBNB)",
+      "1_USDT_to_WBNB_wei": "91288021342870",
+      "value_usd_at_external_BNB_457_50": "0.0417642697643630250",
+      "USDT_WETH_pair": "0xBD4183F0Fb3D13622AccafcA66ebC95CD7A51a99",
+      "reserves_WETH_wei": "3781937183737293 (0.00378194 WETH)",
+      "1_USDT_to_WETH_wei": "433494383873006",
+      "value_usd_at_ETH_1538_43": "0.66690076498174862058",
+      "note": "Both MSwap exit pools are imbalanced/stale vs external prices: 1 USDT swaps to ~$0.0418 via WBNB or ~$0.6669 via WETH; realizable DEX exit value far below $1/USDT. USDT/WBNB implied BNB=$10,910 vs external $457.50."
+    }
+  },
+  "gas_token_acquisition": "Acquire BNB on Matchain via official BNB bridge from BSC (requires BNB on BSC first) or Router Nitro gas top-up; at 1e6 wei/gas, 300k gas = 3e11 wei = 0.0000003 BNB (~$0.00014) plus Matchain L1 security fee ~0.0000002-0.0000004 BNB/tx (docs), total per tx well under $0.001.",
+  "live_bridge_sources": [
+    "https://docs.matchain.io/utilities/bridges",
+    "https://docs.matchain.io/utilities/fees",
+    "https://docs.matchain.io/development/contracts (MSwap/Oku addresses)",
+    "bridge.matchain.io/native page (7-day BNB withdrawal challenge)"
+  ]
+}

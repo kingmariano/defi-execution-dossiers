@@ -1,0 +1,76 @@
+{
+ "funding_eth_to_robinhood": {
+  "canonical": "Arbitrum canonical bridge (portal.arbitrum.io/bridge?destinationChain=robinhood-chain&sourceChain=ethereum): deposit ~10 min; no protocol fee beyond L1 Ethereum gas + L2 retryable gas; deposit ETH to receive native ETH gas token; manually redeemable within 7 days if L2 retryable fails. Source: https://docs.robinhood.com/chain/bridging",
+  "fallbacks": [
+   "Relay (intents, seconds)",
+   "Across (intents, seconds)",
+   "LiFi/0x cross-chain swaps (seconds-minutes)",
+   "Stargate/LayerZero OFT (tokens; minutes)",
+   "Chainlink CCIP/Transporter (minutes)"
+  ],
+  "gas_token_acquisition": "Deposit native ETH via canonical bridge; ETH is the native gas token on Robinhood Chain (chainid 4663); wrap via WETH.deposit() at 0x0bd7d308f8e1639fab988df18a8011f41eacad73. Acquire UP/USDG/RVH/evaUSDC via Velodrome-style factory 0xfa5429aeba338bea2bfcc1b9a889862ee395bc28 pools (WETH/USDG 0xae92..., UP/USDG 0x8708..., WETH/RVH 0xfbb3...) and Giga ClassicPool 0xc27e... (Velo volatile fee 30 bps; Giga fee 3000/1e6=0.30%). Mint LP by addLiquidity/mint; round-trip costs >=0.6% on swapped side plus gas and price impact."
+ },
+ "repatriation_robinhood_to_eth": {
+  "canonical": "Arbitrum canonical bridge withdrawal: initiate on Robinhood Chain, wait 7-day challenge period, claim on Ethereum and pay L1 gas. Source: https://docs.robinhood.com/chain/bridging",
+  "fallbacks": [
+   "Relay/Across/LiFi intent bridges seconds-minutes (fee ~0.1-1% + gas)",
+   "Swap LP->WETH->ETH on Robinhood before bridging"
+  ],
+  "fees_time_min": "Canonical: L1 claim gas at Ethereum ~0.0576 gwei (measured 2026-12-22) ~$0.02-0.1, 7 days. Fast bridge: seconds-min, ~0.1-1%. Minimum: gas only on canonical; intent bridges practical minimum ~$1-5.",
+  "net_impact": "At current state gross $500 attack $0.161; measured gas $0.150; LP round-trip acquisition >$1.5; any round-trip bridge >$0.05 leaves net negative."
+ },
+ "private_mempool": {
+  "chain": "Robinhood Chain (Arbitrum Orbit, chainid 4663)",
+  "fact": "Mempool is private; no public pending-tx visibility. Sequencer orders by PGA tip (EIP-1559 maxPriorityFeePerGas) per 100ms block; ties by arrival; blocks have 1 round; no public mempool route needed. Fast Feed is post-execution (WETH ticket min 0.0007/round, max 200/round) and cannot see pending txs.",
+  "route": "Submit EIP-1559 tx directly to https://rpc.mainnet.chain.robinhood.com with maxPriorityFeePerGas tip (e.g., 0.05 gwei) and maxFeePerGas covering base fee+tip; do not use public broadcast delay. No Flashbots/MEV Blocker on Robinhood Chain.",
+  "sources": [
+   "https://docs.robinhood.com/chain/priority-gas-auction",
+   "https://docs.robinhood.com/chain/sequencer-feed",
+   "https://docs.robinhood.com/chain/gas-and-fees"
+  ]
+ },
+ "siblings": [
+  {
+   "target": "WETH/UP FlockManagerVault",
+   "address": "0x46a22e09662b952f952b4896281c6f1d28349c8d",
+   "tvl_usd": 18475.1,
+   "pending_usd": 0.28504,
+   "status": "live same code; JIT path live; keeper every 49m"
+  },
+  {
+   "target": "WETH/RVH FlockManagerVault",
+   "address": "0xe599c891839804292ed2776ccb7a6335f91bc459",
+   "tvl_usd": 6909.33,
+   "pending_usd": 0.03909,
+   "status": "live same code; low reward stream; keeper 45.8h"
+  },
+  {
+   "target": "UP/USDG FlockManagerVault",
+   "address": "0x3ba2e57660ef84c8431b374d3684d2510f897ac0",
+   "tvl_usd": 5851.36,
+   "pending_usd": 0.03949,
+   "status": "live same code; keeper 2.36h"
+  },
+  {
+   "target": "Giga evaUSDC/RVH GigaFlockVault",
+   "address": "0x8f3ea5d1333971f38026e04747d985748385f645",
+   "tvl_usd": 4916.63,
+   "pending_usd": 1.35568,
+   "status": "live same code; keeper 1.29h; GIGA reward rate 7166.5/day vs dossier 20779/day"
+  },
+  {
+   "target": "FlockManagerVault v0 family",
+   "address": "0xd911df76267184f67bf2b15acf7a7bda452704c1 / 0x68e58125a777b28d5de89a39f85d7b608e86c5d0",
+   "tvl_usd": 0.0,
+   "pending_usd": 0.0,
+   "status": "dust/empty (totalSupply 2001 wei, totalBalance 2002 wei); not viable"
+  },
+  {
+   "target": "Other chains",
+   "address": "n/a",
+   "tvl_usd": 0,
+   "pending_usd": 0,
+   "status": "No Flock Manager deployment on other chains (single chain Robinhood); no cross-chain sibling"
+  }
+ ]
+}

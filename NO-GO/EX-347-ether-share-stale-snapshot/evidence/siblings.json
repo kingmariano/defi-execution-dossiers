@@ -1,0 +1,76 @@
+{
+ "siblings": [
+  {
+   "target": "CARDIP old LaunchpadRewardsDistributor",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x185598B2983772B0F5e677903657AD2efa2D525a",
+   "tvl_liquidity": "PoolManager holds 99,942,564.727 CARDIP (99.94% supply); fee-token balance 0; ETH 0.00020952 fully accounted; 24h volume 0",
+   "estimated_extractable_now_usd": 0,
+   "status": "vulnerable phantom registration works (share 99.9989%), but zero unharvested fees and zero 24h volume; last trade 2026-12-04; future holder fee 1% conditional",
+   "evidence": "evidence/live_state_decoded.json; evidence/poc_fresh.log"
+  },
+  {
+   "target": "GTI (GTA 6 Iguana) old distributor",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x7aa29c73b44ef3D3f794a9EcD3fe726f2A603468",
+   "tvl_liquidity": "PoolManager 87,500,594.655 GTI; distributor token/ETH delta 0; 24h volume 0.007512 ETH (3 trades)",
+   "estimated_extractable_now_usd": 0,
+   "status": "vulnerable, share 87.5867%, holder fee 150 bps; 24h holder fee $0.1735 -> attacker $0.152/day if volume repeats; last trade 2026-12-29",
+   "evidence": "evidence/live_state_decoded.json; evidence/fee_stream_history.json"
+  },
+  {
+   "target": "GRINCH old distributor",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x3DdBC1E07875Bf831a2e087963b8E48cA979eC92",
+   "tvl_liquidity": "PoolManager 99,766,634.819 GRINCH; delta 0; 24h volume 0",
+   "estimated_extractable_now_usd": 0,
+   "status": "vulnerable, share 99.8945%, holder fee 150 bps; zero 24h/7d volume; last trade 2026-12-22",
+   "evidence": "evidence/live_state_decoded.json; evidence/fee_stream_history.json"
+  },
+  {
+   "target": "FREEZE old distributor (V4B split-pool token)",
+   "chain": "Robinhood Chain 4663",
+   "address": "0xA6722C7d9a23adB8c98A9D17d24D2f4faF8A8877",
+   "tvl_liquidity": "PoolManager 16,672,448.019 FREEZE; 24h volume 0.02862 ETH; distributor fee delta 0",
+   "estimated_extractable_now_usd": 0,
+   "status": "phantom registration succeeds (share 83.9%) but holder feeBips=0 in hook config -> zero holder revenue; fee-trace confirms holders=0 on all trades; not extractable",
+   "evidence": "evidence/live_state_decoded.json; evidence/fee_stream_history.json"
+  },
+  {
+   "target": "V1 GTI old distributor / bonding curve",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x492eada6eD8Bc252c30258018174eAD55E0a189C (curve 0x33Cf7C57328575E3a8a7afB57B29160cfAEB262c)",
+   "tvl_liquidity": "PoolManager token balance 0; curve holds 592,997,740.34 GTI (600M supply, 7.702M circulating); 24h/7d volume 0; last trade 2026-11-12",
+   "estimated_extractable_now_usd": 0,
+   "status": "phantom borrow via PoolManager yields registeredBalance 0; buying curve tokens then syncing/selling costs holder+creator+platform fees > any future fee share; no volume for 47 days; not extractable now",
+   "evidence": "evidence/live_state_decoded.json; evidence/fee_stream_history.json"
+  },
+  {
+   "target": "AURACAT new family (E820 DirectLaunchFactory)",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x77A4652926d3e1dd769ef747F1BAC6643D7D488a / dist 0xc6c1d9e166f3647795e4f0B663E7b6a8bE62f94a",
+   "tvl_liquidity": "token code 4736 B / distributor code 8244 B (live-balance DirectLaunchEthDistributor); 24h volume 0",
+   "estimated_extractable_now_usd": 0,
+   "status": "new live-accounting family; not affected by stale registeredBalance snapshot; excluded",
+   "evidence": "evidence/live_state_decoded.json; evidence/source_notes.md"
+  },
+  {
+   "target": "SleepTOKEN new family (E820)",
+   "chain": "Robinhood Chain 4663",
+   "address": "0x15BBbfa57f6cB456E06188F763d263C0DD06a39c / dist 0xD18f7972bA13D16710d560c9ae56492088AF811d",
+   "tvl_liquidity": "token code 4736 B / distributor code 8244 B; 24h volume 0",
+   "estimated_extractable_now_usd": 0,
+   "status": "new live-accounting family; not affected; excluded",
+   "evidence": "evidence/live_state_decoded.json"
+  },
+  {
+   "target": "Ether Share Ink chain deployment (frontend VITE_INK_* factory)",
+   "chain": "Ink (chain id 57073)",
+   "address": "factory 0x53c11e887016E28a8D91081ac3F62535881f8300",
+   "tvl_liquidity": "launchCount=1: token 0x913a2b6d700de1adc8900514c8fb0592cfda4888 (4736 B DirectLaunchToken), distributor 0xad360a9d3958887a6d235b8086e7152c5ec36ad8 (8244 B DirectLaunchEthDistributor)",
+   "estimated_extractable_now_usd": 0,
+   "status": "new live-balance family only; no old 7666 B LaunchpadRewardsDistributor found; not vulnerable",
+   "evidence": "evidence/ink_sibling_check.json"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# UNVERIFIED items — EX-193
+
+- **2w1Q bridge new Xstream ABI exploit:** 2w1Q holds 0.23911205 WSOL, 0.01906667 Portal BNB, 117.41 old ZBC (no exit) and 0.01 USDTbs. The deployed program was upgraded at slot 173,953,592; old `store_msg` / `create_transaction_sender_withdraw` selectors revert `InstructionFallbackNotFound` (error 101) in fresh LiteSVM. New instruction names include `XstreamSenderWithdraw`, `XstreamWithdraw`, `XstreamStart`, etc., but no public source/decompiled entry path was proven; **excluded from base case/max** (potential ~$20+ net upside if later proven).
+- **Wormhole guardian signing latency:** observed last indexed emitter message at ~2.7 s indexing; real guardian quorum latency varies (seconds–minutes). Not material to GO; script waits for VAA availability and can retry.
+- **Bridge quotes:** LiFi/Layerswap/Mayan/Relay quotes in `bridge_routes_external.json` are live snapshots at 2026-12-24T22:44Z; execution may drift. Fallbacks (other LiFi route, CEX, LayerSwap) are documented; exact CEX withdrawal fee tiers were not quoted live.
+- **Solana flashloan providers:** not enumerated because final determination is unnecessary (zero principal; min $5.61 funded from ETH treasury; cross-chain non-atomic prevents atomic repayment). No provider assumed.
+- **Old ZBC valuation:** DefiLlama returns $0.001409 mark but Jupiter says not tradable and DexScreener returns null pairs; treated as $0 per brief (no observable exit). If a private OTC market exists, UNVERIFIED upside (~$0.28 nominal for 199.9 ZBC).
+- **Mantle-like L1 fee / other chain finality:** not applicable to BSC/Solana; BSC gas estimate 85,659 from live `eth_estimateGas`; Solana priority fee optional/unset (0) in cost model; users may add priority fee for speed.
+- **Attacker ATA rent recoverability:** assumed recoverable by closing SPL token account after swapping; counted in min capital not sunk cost. If not closed, sunk cost +$0.0459.

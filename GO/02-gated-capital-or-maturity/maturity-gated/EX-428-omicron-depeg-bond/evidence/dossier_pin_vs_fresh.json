@@ -1,0 +1,92 @@
+{
+ "dossier_pin": {
+  "block": 538148000,
+  "timestamp": 1798661320,
+  "utc": "2026-12-30T20:08:40+00:00"
+ },
+ "fresh_pin": {
+  "block": 538201423,
+  "timestamp": 1798676558,
+  "utc": "2026-12-31T00:22:38+00:00"
+ },
+ "rows": [
+  {
+   "item": "runtime bytecode",
+   "dossier": "recon snapshot hashes (OMIC a9d547a2, Treasury 4239bfd0, BondMIM 35451602, BondLP 8cac7d35, calculator 0x289B 20b000b6)",
+   "live": "fresh and dossier-pin code hashes identical for OMIC, Treasury, Staking, BondMIM, BondLP, pairs, calculator 0x289B (evidence/raw_reads_omicron.json code section)",
+   "diff": "code unchanged"
+  },
+  {
+   "item": "BondMIM state",
+   "dossier": "at 538148000 lastDecay 1798609347, currentDebt 105.528175172, bondPrice 156",
+   "live": "fresh lastDecay 1798666103, totalDebt 279.141883500, currentDebt 272.386262223, bondPrice 245; competitor deposit tx 0xc933... block 538164307 of 174.941880436 MIM -> 112.865729313 OMIC payout",
+   "diff": "third-party deposit after dossier pin; reset moved to 2027-01-04T21:28:23Z (4.879d from fresh pin)"
+  },
+  {
+   "item": "BondLP state",
+   "dossier": "lastDecay 1798623010, currentDebt 848.671755377, bondPrice 127",
+   "live": "lastDecay 1798623010, totalDebt 931.256060156, currentDebt 815.823422404, bondPrice 126",
+   "diff": "linear debt decay; reset 2027-01-04T09:30:10Z; identical lastDecay"
+  },
+  {
+   "item": "Treasury excessReserves",
+   "dossier": "307.722532237 OMIC",
+   "live": "369.798683360 OMIC",
+   "diff": "+62.076151123 from new bond collateral/mint accounting"
+  },
+  {
+   "item": "OMIC totalSupply",
+   "dossier": "93,754.759198725 OMIC",
+   "live": "93,867.624928038 OMIC",
+   "diff": "+112.865729313 from competitor BondMIM deposit payout"
+  },
+  {
+   "item": "OMIC/USDC pool reserves",
+   "dossier": "42,915.512794 OMIC / 1,216.372336 USDC; OMIC $0.0283434",
+   "live": "43,507.459837 OMIC / 1,200.069464 USDC; OMIC $0.027583",
+   "diff": "competitor sold ~570 OMIC, draining ~16 USDC and lowering price"
+  },
+  {
+   "item": "MIM price / ETH price",
+   "dossier": "MIM $0.01566; ETH $1,555.3",
+   "live": "MIM $0.013165 (WETH/MIM 121,678.9 MIM/WETH); ETH $1601.88 on-chain WETH/USDC (LI.FI $1614.93)",
+   "diff": "prices moved; fresh margins recomputed"
+  },
+  {
+   "item": "Socialized LP valuation",
+   "dossier": "full OMIC/MIM LP value 21,448.239829968 OMIC nominal",
+   "live": "21,460.885592844 OMIC nominal (calculator 0x289B)",
+   "diff": "+12.65 from reserve drift"
+  },
+  {
+   "item": "Single-cycle profit / capital",
+   "dossier": "0.01 ETH -> +0.002929126 ETH (~$4.56) with 1 LP deposit 450 OMIC +1 MIM deposit 120 OMIC; waits 4.56d +5d",
+   "live": "fresh 1+1 (0.01 ETH) fork profit 0.003295291 ETH ($5.28); optimized stacking 3 LP max +2 MIM max deposits uses 0.022284 ETH working capital and yields 0.005774869 ETH ($9.25 gross) first cycle; net all-in after gas/bridge ~$8.55; cycle2 +0.004854227 ETH ($7.78), cumulative $17.03 gross",
+   "diff": "dossier understated profit by ~2x and did not stack multiple maxPayout deposits per bond (maxPayout is per deposit, not per depositor); loopable every 5 days with diminishing curve (~$58 gross over 31 cycles until <gas)"
+  },
+  {
+   "item": "Active depositors",
+   "dossier": "'the two Z2O bonds are approved and live'; legacy 0x6F95 delisted",
+   "live": "also active flags: reserve 0x6185, liquidity 0x77A9, 0xD703, 0x073c, 0x32a7; all checked: old OmicronBondDepository fee=10000 (100% payout) and/or price100 underflow revert or 0x503E calculator undervalues OMIC/USDC LP; unprofitable/dead",
+   "diff": "dossier undercounted active depositor whitelist, but no additional extractable path"
+  },
+  {
+   "item": "Gas",
+   "dossier": "Arbitrum gas for ~10 txs <$0.10",
+   "live": "optimized cycle fork gas 5,225,778 +42k intrinsic at 20.476e6 wei =0.0001079 ETH ($0.173) + L1 buffer <=$0.20; matches <$0.10-0.20 range",
+   "diff": "tiny; included conservatively $0.20/cycle"
+  },
+  {
+   "item": "Bridge",
+   "dossier": "excluded",
+   "live": "ETH->Arbitrum 0.023 ETH via LI.FI Across: fees $0.1038 + L1 gas $0.294 = $0.3978, receives 0.022935763 ETH; Arbitrum->ETH 0.006 ETH Relay: fees $0.0931 + gas $0.0135=$0.1066; 0.016 ETH $0.1551",
+   "diff": "all-in cycle1 net $8.55 still >$5; min capital ~$37.52 <$500"
+  },
+  {
+   "item": "Flashloan",
+   "dossier": "no flash loan needed",
+   "live": "Aave V3 Arbitrum 5 bps (14,455 WETH,429,519 USDC); Balancer 0 bps (105 WETH,216 MIM,126,467 USDC); MIM/OMIC not listed; atomic impossible: deposit locks 432000s; fork same-block redeem returns 0 while payout stays locked",
+   "diff": "confirmed non-atomic own capital required; working capital $35.70+gas fits budget"
+  }
+ ]
+}

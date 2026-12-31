@@ -1,0 +1,3185 @@
+{
+ "queried_at": "2026-12-24T20:23:04.934672+00:00",
+ "mci_before": 12293812,
+ "mci_after": 12293812,
+ "old_definition": {
+  "data": [
+   "autonomous agent",
+   {
+    "doc_url": "https://friends.obyte.org/friends.json",
+    "getters": "{\n\n\t\t/* nonce: 271875 */\n\n\t\t$matching_timeout = 600;\n\n\t//\t$seconds_in_day = 86400; // 24 * 3600;\n\t\t$year = 31536000; // 365 * 24 * 3600;\n\n\t\t$ghost_admin = '3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y';\n\n\n\t\t$get_deposited_supply = () => var['total_locked'];\n\t\t\n\n\t\t$get_variables = () => {\n\t\t\tvar['variables'] OTHERWISE {\n\t\t\t\trewards_aa: 'TU54DXPXLYIMRMKYURIIEYHVMBDBKOCD',\n\t\t\t\tmessaging_attestors: 'JBW7HT5CRBSF7J7RD26AYLQG6GZDPFPS:5KM36CFPBD2QJLVD65PHZG34WEM4RPY2',\n\t\t\t\treal_name_attestors: 'JFKWGRMXP3KHUAFMF4SJZVDXFL6ACC6P',\n\t\t\t\treferrer_frd_deposit_reward_share: 0.02,\n\t\t\t\treferrer_bytes_deposit_reward_share: 0.01,\n\t\t\t\treferrer_deposit_asset_deposit_reward_share: 0.01,\n\t\t\t\tfollowup_reward_share: 0.1,\n\t\t\t\tmin_balance_instead_of_real_name: 50e9,\n\t\t\t}\n\t\t};\n\n\t\t$get_followup_reward_days = () => {\n\t\t\t'60': true,  // +2 months\n\t\t\t'150': true, // +3 months\n\t\t\t'270': true, // +4 months\n\t\t\t'450': true, // +6 months\n\t\t\t'720': true, // +9 months\n\t\t\t'1080': true, // +12 months\n\t\t\t'1620': true, // +18 months\n\t\t};\n\n\t\t$get_ceiling_price = () => {\n\t\t\t$constants = var['constants'];\n\t\t\t2^((timestamp - $constants.launch_ts)/$year)\n\t\t};\n\n\t\t$is_eligible_for_infriends = ($address, $received_amount) => {\n\t\t\t$get_variables().rewards_aa#5.$is_eligible_for_infriends($address, var['user_'||$address], $get_ceiling_price(), $get_followup_reward_days(), $received_amount OTHERWISE 0)\n\t\t};\n\n\t\t$get_rewards_description = ($rewards, $address) => {\n\t\t\t$res = {\n\t\t\t\tdesc: \"liquid \" || $rewards.user1.liquid/1e9 || \" FRD, locked \" || $rewards.user1.locked/1e9 || \" FRD\"\n\t\t\t};\n\t\t\tif ($rewards.user1.new_user_reward)\n\t\t\t\t$res.desc = $res.desc || \", including new user reward \" || $rewards.user1.new_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.user1.referred_user_reward) // someone referred me and this is my first friendship\n\t\t\t\t$res.desc = $res.desc || \", including referred user reward \" || $rewards.user1.referred_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.referrers[$address]) // referrer reward is not included in .locked, that's why \"plus\"\n\t\t\t\t$res.desc = $res.desc || \", plus referrer reward \" || $rewards.referrers[$address]/1e9 || \" FRD\";\n\t\t\t$res.desc||\".\"\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates_on_aa = ($deposit_asset, $aa) => {\n\t\t\t$params = definition[$aa][1].params;\n\t\t\t$bX = $params.x_asset == $deposit_asset AND $params.y_asset == 'base';\n\t\t\t$bY = $params.x_asset == 'base' AND $params.y_asset == $deposit_asset;\n\t\t\trequire($bX OR $bY, \"deposit asset must be one of the pool's assets and the other asset must be GBYTE\");\n\t\t\t$recent = var[$aa]['recent'];\n\t\t\trequire($recent AND $recent.current AND $recent.prev, \"no recent state of the pool\");\n\t\t\t$pmax = max($recent.current.pmax, $recent.prev.pmax);\n\t\t\t$pmin = min($recent.current.pmin, $recent.prev.pmin);\n\t\t\trequire($pmin > 0 AND $pmax > 0, \"pmin and pmax must be > 0\");\n\t\t\t{min: ($bX ? $pmin : 1/$pmax) * 0.9, max: ($bX ? $pmax : 1/$pmin) * 1.1}\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates = ($deposit_asset) => {\n\t\t\t$aa = var['deposit_asset_'||$deposit_asset];\n\t\t\trequire($aa, \"unknown deposit asset\");\n\t\t\t$get_deposit_asset_exchange_rates_on_aa($deposit_asset, $aa)\n\t\t};\n\n\t}",
+    "init": "{\n\t\t\n\t\t$followup_claim_term = 10; // days\n\n\t\t$constants = var['constants'] OTHERWISE {};\n\n\t\t// FRD token\n\t\t$asset = $constants.asset;\n\n\t\t$governance_aa = $constants.governance_aa;\n\n\t\t$variables = $get_variables();\n\n\t\t$ceiling_price = 2^((timestamp - $constants.launch_ts)/$year);\n\n\t\t$min_unlock_date = timestamp_to_string(timestamp + $year, 'date');\n\t\t$today = timestamp_to_string(timestamp, 'date');\n\n\n\t\tif ($asset)\n\t\t\t$received_amount = trigger.output[[asset=$asset]];\n\t\t$received_bytes_amount = max(trigger.output[[asset=base]] - 10000, 0);\n\t\t$deposit_asset = trigger.data.deposit_asset;\n\t\tif ($deposit_asset AND trigger.address != $governance_aa){\n\t\t\t$received_deposit_asset_amount = trigger.output[[asset=$deposit_asset]];\n\t\t\t$exchange_rates = $get_deposit_asset_exchange_rates($deposit_asset);\n\t\t}\n\n\t\t$governance_base_aa = 'P7VAMRL2AOEZL26TLDKWIEFFLMASRZ2Z';\n\n\t}",
+    "messages": {
+     "cases": [
+      {
+       "if": "{ trigger.data.define AND !$asset }",
+       "messages": [
+        {
+         "app": "asset",
+         "payload": {
+          "is_private": false,
+          "is_transferrable": true,
+          "auto_destroy": false,
+          "fixed_denominations": false,
+          "issued_by_definer_only": true,
+          "cosigned_by_definer": false,
+          "spender_attested": false
+         }
+        },
+        {
+         "app": "definition",
+         "payload": {
+          "definition": [
+           "autonomous agent",
+           {
+            "base_aa": "{$governance_base_aa}",
+            "params": {
+             "friend_aa": "{this_address}"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\t$constants.asset = response_unit;\n\t\t\t\t\t\t\t$constants.governance_aa = unit[response_unit].messages[[.app='definition']].payload.address;\n\t\t\t\t\t\t\t$constants.launch_ts = timestamp;\n\t\t\t\t\t\t\tvar['constants'] = $constants;\n\t\t\t\t\t\t\tresponse['asset'] = response_unit;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{ trigger.address == $governance_aa AND trigger.data.name }",
+       "messages": [
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tif (trigger.data.name == 'deposit_asset')\n\t\t\t\t\t\t\t\tvar['deposit_asset_'||$deposit_asset] = trigger.data.value;\n\t\t\t\t\t\t\telse {\n\t\t\t\t\t\t\t\t$variables[trigger.data.name] = trigger.data.value;\n\t\t\t\t\t\t\t\tvar['variables'] = $variables;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t$ghost_name = trigger.data.ghost_name;\n\t\t\t\t\ttrigger.address == $ghost_admin AND trigger.data.add_ghost AND $ghost_name\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\trequire(!is_valid_address($ghost_name), \"ghost_name must not be a valid address\");\n\t\t\t\t\trequire(!var['user_'||$ghost_name], \"this ghost already exists\");\n\t\t\t\t}",
+       "messages": [
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tvar['user_'||$ghost_name] = {\n\t\t\t\t\t\t\t\tbalances: {frd: 100e9}, // not included in total_locked\n\t\t\t\t\t\t\t\tunlock_date: false,\n\t\t\t\t\t\t\t\treg_date: $today,\n\t\t\t\t\t\t\t\tghost: true,\n\t\t\t\t\t\t\t\tlast_date: timestamp_to_string(timestamp, 'date'), // to make sure nobody gets new user rewards\n\t\t\t\t\t\t\t\tfirst_friend: '',\n\t\t\t\t\t\t\t};\n\t\t\t\t\t\t\tresponse['message'] = \"Added the new ghost account\";\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount OR trigger.data.term) AND trigger.data.deposit\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\t$username = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].username;\n\t\t\t\t\trequire($username, \"your address must be attested on a messaging service\");\n\n\t\t\t\t\t$messagingUserId = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].userId OTHERWISE $username;\n\t\t\t\t\t$m_addr = var['m_address_'||$messagingUserId];\n\t\t\t\t\trequire(!$m_addr OR $m_addr == trigger.address, \"only one account per messaging user is allowed\");\n\n\t\t\t\t\trequire(!is_aa(trigger.address), \"AAs not allowed to participate\");\n\n\t\t\t\t\t$user = var['user_'||trigger.address] OTHERWISE {balances: {frd: 0, base: 0}, unlock_date: false, reg_date: $today, current_ghost_num: 1, last_deposit_date: '', last_date: ''};\n\t\t\t\t\t$bNewUser = !$user.unlock_date;\n\n\t\t\t\t\t// total_balance is without reducers\n\t\t\t\t\t$total_balance_for_threshold = $user.balances.frd + $received_amount + ($user.balances.base + $received_bytes_amount + ($deposit_asset ? ($user.balances[$deposit_asset] + $received_deposit_asset_amount) * $exchange_rates.min : 0))/$ceiling_price;\n\t\t\t\t\t$bBigDeposit = $total_balance_for_threshold >= $variables.min_balance_instead_of_real_name;\n\t\t\t\t\tif (!$bBigDeposit)\n\t\t\t\t\t\t$user_id = attestation[[attestors=$variables.real_name_attestors, address=trigger.address, ifnone=false]].user_id;\n\t\t\t\t\trequire($user_id OR $bBigDeposit, \"your address must be real-name attested or you should deposit at least \"||($variables.min_balance_instead_of_real_name/1e9)||\" FRD\");\n\t\t\t\t\tif ($user_id){\n\t\t\t\t\t\t$addr = var['rn_address_'||$user_id];\n\t\t\t\t\t\trequire(!$addr OR $addr == trigger.address, \"only one account per real user is allowed\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$ref = trigger.data.ref;\n\t\t\t\t\tif (exists($ref)){\n\t\t\t\t\t\trequire(is_valid_address($ref), \"referrer address not valid\");\n\t\t\t\t\t\trequire(var['user_'||$ref], \"referrer doesn't exist\");\n\t\t\t\t\t\tif ($bNewUser){\n\t\t\t\t\t\t\t$user.ref = $ref;\n\t\t\t\t\t\t\tif (trigger.data.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$user.no_referrer_deposit_reward = true;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['ref_ignored'] = \"Referrer can be set only with the first deposit\";\n\t\t\t\t\t}\n\n\t\t\t\t\tif ($user.ref){\n\t\t\t\t\t\t$referrer = var['user_'||$user.ref];\n\t\t\t\t\t\t$bReferrerEligible = $referrer.unlock_date >= $min_unlock_date;\n\t\t\t\t\t\tif ($bReferrerEligible){\n\t\t\t\t\t\t\tif (!$user.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$ref_reward = floor($received_amount * $variables.referrer_frd_deposit_reward_share + ($received_bytes_amount * $variables.referrer_bytes_deposit_reward_share + $received_deposit_asset_amount * $exchange_rates.min * $variables.referrer_deposit_asset_deposit_reward_share) / $ceiling_price);\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['warning'] = \"Referrer's unlock date is less than 1 year in the future and they are not eligible to receive the deposit reward\";\n\t\t\t\t\t}\n\n\t\t\t\t\t$term = trigger.data.term OTHERWISE 365;\n\t\t\t\t\trequire($term >= 365, \"minimum term is 365 days\");\n\t\t\t\t\t$new_unlock_date = timestamp_to_string(timestamp + $term * 86400, 'date');\n\t\t\t\t\tif (!$bNewUser)\n\t\t\t\t\t\trequire($new_unlock_date >= $user.unlock_date, \"new unlock date must not go back\");\n\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$ref_reward}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{$user.ref}",
+            "amount": "{$ref_reward}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base + $received_bytes_amount;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] + $received_deposit_asset_amount;\n\t\t\t\t\t\t\t\trequire(length($user.balances) <= 5, \"maximum 3 deposit assets allowed, remove some old ones before adding new assets\");\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.unlock_date = $new_unlock_date;\n\t\t\t\t\t\t\tif ($user.last_deposit_date != $today){\n\t\t\t\t\t\t\t\t$user.last_deposit_date = $today;\n\t\t\t\t\t\t\t\t$user.last_day_frd_deposits = 0;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.last_day_frd_deposits = $user.last_day_frd_deposits + $received_amount;\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t\tif ($bNewUser AND $user_id)\n\t\t\t\t\t\t\t\tvar['rn_address_'||$user_id] = trigger.address;\n\t\t\t\t\t\t\tvar['m_address_'||$messagingUserId] = trigger.address;\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] += $received_bytes_amount;\n\n\t\t\t\t\t\t\tif ($ref_reward){\n\t\t\t\t\t\t\t\t$referrer.referrer_deposit_rewards = $referrer.referrer_deposit_rewards + $ref_reward;\n\t\t\t\t\t\t\t\tif ($bNewUser)\n\t\t\t\t\t\t\t\t\t$referrer.referred_users = $referrer.referred_users + 1;\n\t\t\t\t\t\t\t\tvar['user_'||$user.ref] = $referrer;\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\tif ($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount)\n\t\t\t\t\t\t\t\tresponse['message'] = \"Deposited\";\n\t\t\t\t\t\t\tresponse['unlock_date'] = $new_unlock_date;\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'deposit', owner: trigger.address, amount: $received_amount, bytes_amount: $received_bytes_amount, asset_amount: $received_deposit_asset_amount, deposit_asset: $deposit_asset, total_balance_for_threshold: $total_balance_for_threshold, ref_reward: $ref_reward});\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t$friend = trigger.data.friend;\n\t\t\t\t\t$days = trigger.data.days;\n\t\t\t\t\t$bConnect = trigger.data.connect;\n\t\t\t\t\t($bConnect OR trigger.data.followup AND $days) AND $friend\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\t$user1 = var['user_'||trigger.address];\n\t\t\t\t\trequire($user1, \"please make a deposit first\");\n\t\t\t\t\trequire($user1.unlock_date >= $min_unlock_date, \"your unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\trequire($friend != trigger.address, \"you cannot become friends with yourself\");\n\t\t\t\t\t$user2 = var['user_'||$friend];\n\t\t\t\t\trequire($user2, \"your friend must make a deposit first\");\n\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t$required_streak = ($user1.current_ghost_num + 1)^2;\n\t\t\t\t\t\trequire($user1.current_streak >= $required_streak, \"you need a \"||$required_streak||\"-day streak to befriend the next ghost, your current streak length is only \"||$user1.current_streak);\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($user2.unlock_date >= $min_unlock_date, \"your friend's unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\trequire(!$days, \"don't send days for the initial connect\");\n\t\t\t\t\t\trequire(!var['friend_'||trigger.address||'_'||$today], \"you already made a friend today, try tomorrow\");\n\t\t\t\t\t\tif (!$user2.ghost){\n\t\t\t\t\t\t\trequire(!var['friend_'||$friend||'_'||$today], \"your friend already made a friend today, try tomorrow\");\n\t\t\t\t\t\t\t$eligibility = $variables.rewards_aa#5.$are_eligible(trigger.address, $friend, $user1, $user2, $ceiling_price, $get_followup_reward_days(), $received_amount);\n\t\t\t\t\t\t\trequire($eligibility.user1_eligible, \"you are not eligible to make in-friends today\");\n\t\t\t\t\t\t\trequire($eligibility.user2_eligible, \"your friend is not eligible to make in-friends today\");\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($get_followup_reward_days()[$days], \"no such follow-up\");\n\n\t\t\t\t\t$isAB = trigger.address < $friend AND !$user2.ghost; // alphabetically sorted, or the ghost comes first\n\t\t\t\t\t$key = 'friendship_'||($isAB ? trigger.address||'_'||$friend : $friend||'_'||trigger.address);\n\t\t\t\t\t$friendship = var[$key] OTHERWISE {followup_reward_share: $variables.followup_reward_share}; // the share is fixed for all future followups\n\t\t\t\t\tif (!$bConnect){ // followup\n\t\t\t\t\t\trequire($friendship.initial.accept_ts, \"you are not friends\");\n\t\t\t\t\t\t$elapsed_days = (timestamp - $friendship.initial.accept_ts)/86400;\n\t\t\t\t\t\trequire($elapsed_days >= +$days, \"too early\");\n\t\t\t\t\t\trequire($elapsed_days <= $days + $followup_claim_term, \"too late\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$rewards = $variables.rewards_aa#20.$get_rewards(trigger.address, $friend, $user1, $user2, var['user_'||$user1.ref], var['user_'||$user2.ref], $ceiling_price, this_address, !$bConnect);\n\t\t\t\t\tif (!$bConnect){ // followup, multiply all rewards by followup_reward_share\n\t\t\t\t\t\t$followup_reward_share = $friendship.followup_reward_share;\n\t\t\t\t\t\t$rewards.user1.locked = floor($rewards.user1.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user1.liquid = floor($rewards.user1.liquid * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.locked = floor($rewards.user2.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.liquid = floor($rewards.user2.liquid * $followup_reward_share);\n\t\t\t\t\t}\n\t\t\t\t\t$rewards_description = $get_rewards_description($rewards, trigger.address);\n\n\t\t\t\t\t$index = $bConnect ? 'initial' : 'followup_'||$days;\n\t\t\t\t\tif ($user2.ghost)\n\t\t\t\t\t\t$friendship[$index] = {first: $friend, ts: timestamp};\n\t\t\t\t\tif (!$friendship[$index]){\n\t\t\t\t\t\t$friendship[$index] = {first: trigger.address, ts: timestamp};\n\t\t\t\t\t\tresponse['message'] = \"Registered your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\trequire(!$friendship[$index].accept_ts, $bConnect ? \"you are already friends\" : \"already paid\");\n\t\t\t\t\t\tif ($friendship[$index].first == trigger.address){\n\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\tresponse['message'] = \"Refreshed your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse{\n\t\t\t\t\t\t\t$bInTime = timestamp < $friendship[$index].ts + $matching_timeout;\n\t\t\t\t\t\t\tif (!$bInTime){\n\t\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\t\t$friendship[$index].first = trigger.address;\n\t\t\t\t\t\t\t\tresponse['message'] = \"Unfortunately, you are too late. Your friend has to send their request again within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\telse{ // pay rewards\n\t\t\t\t\t\t\t\t$friendship[$index].accept_ts = timestamp;\n\t\t\t\t\t\t\t\t$user1.balances.frd = $user1.balances.frd + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.balances.frd = $user2.balances.frd + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.locked_rewards = $user1.locked_rewards + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.locked_rewards = $user2.locked_rewards + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.liquid_rewards = $user1.liquid_rewards + $rewards.user1.liquid;\n\t\t\t\t\t\t\t\t$user2.liquid_rewards = $user2.liquid_rewards + $rewards.user2.liquid;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\t$yesterday = timestamp_to_string(timestamp - 86400, 'date');\n\t\t\t\t\t\t\t\t\t$bContinueStreak1 = $user1.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$bContinueStreak2 = $user2.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$user1.total_streak = $bContinueStreak1 ? $user1.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.total_streak = $bContinueStreak2 ? $user2.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user1.current_streak = $bContinueStreak1 ? $user1.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.current_streak = $bContinueStreak2 ? $user2.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t\t\t\t\t$user1.current_streak = 0; // reset the streak\n\t\t\t\t\t\t\t\t\t\t$user1.current_ghost_num = $user1.current_ghost_num + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t$user1.last_date = $today;\n\t\t\t\t\t\t\t\t\t$user2.last_date = $today;\n\t\t\t\t\t\t\t\t\tif ($rewards.user1.is_new){\n\t\t\t\t\t\t\t\t\t\t$user1.first_friend = $friend;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user2.new_user_rewards = $user2.new_user_rewards + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user2.new_users = $user2.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tif ($rewards.user2.is_new){\n\t\t\t\t\t\t\t\t\t\t$user2.first_friend = trigger.address;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user1.new_user_rewards = $user1.new_user_rewards + $rewards.user1.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user1.new_users = $user1.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t\tresponse['message'] = ($bConnect ? \"Now you've become friends and you've received the following rewards: \" : \"You've received followup rewards: \") || $rewards_description;\n\t\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'rewards', user1: trigger.address, user2: $friend, rewards: $rewards, followup: !$bConnect, days: $days, ghost: $user2.ghost});\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$friendship[$index].accept_ts}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$rewards.user1.liquid}"
+           },
+           {
+            "address": "{$friend}",
+            "amount": "{$rewards.user2.liquid}",
+            "if": "{!$user2.ghost}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tif ($friendship[$index].accept_ts){\n\t\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user1;\n\t\t\t\t\t\t\t\tvar['user_'||$friend] = $user2;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\tvar['friend_'||trigger.address||'_'||$today] = $friend;\n\t\t\t\t\t\t\t\t\tvar['friend_'||$friend||'_'||$today] = trigger.address;\n\t\t\t\t\t\t\t\t\tvar['total_new_user_rewards'] += $rewards.user1.new_user_reward + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\tif ($rewards.referrers){\n\t\t\t\t\t\t\t\t\t\t$referrer_totals = {total: 0};\n\t\t\t\t\t\t\t\t\t\tforeach($rewards.referrers, 2, ($addr, $reward) => {\n\t\t\t\t\t\t\t\t\t\t\t$user = var['user_'||$addr]; // it can be one of the connecting users whose var has already been updated\n\t\t\t\t\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.referral_rewards = $user.referral_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.locked_rewards = $user.locked_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\tvar['user_'||$addr] = $user;\n\t\t\t\t\t\t\t\t\t\t\t$referrer_totals.total = $referrer_totals.total + $reward;\n\t\t\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t\t\t\tvar['total_referral_rewards'] += 2 * $referrer_totals.total; // the same reward goes to the referred user\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t// users' locked rewards include the referred rewards but not the referrer rewards\n\t\t\t\t\t\t\t\tvar['total_locked'] += $rewards.user1.locked + ($user2.ghost ? 0 : $rewards.user2.locked) + $referrer_totals.total;\n\n\t\t\t\t\t\t\t\t// replace user1 and user2 with alphabetically sorted a and b\n\t\t\t\t\t\t\t\t$rewards.a = $isAB ? $rewards.user1 : $rewards.user2;\n\t\t\t\t\t\t\t\t$rewards.b = $isAB ? $rewards.user2 : $rewards.user1;\n\t\t\t\t\t\t\t\tdelete($rewards, 'user1');\n\t\t\t\t\t\t\t\tdelete($rewards, 'user2');\n\t\t\t\t\t\t\t\tdelete($rewards, 'total_balances');\n\t\t\t\t\t\t\t\t$friendship[$index].rewards = $rewards;\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'first'); // save storage space to make sure we don't exceed 1024 bytes\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'ts');\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar[$key] = $friendship;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{trigger.data.withdraw}",
+       "init": "{\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\trequire(timestamp_to_string(timestamp, 'date') >= $user.unlock_date, \"your balance unlocks on \"||$user.unlock_date);\n\t\t\t\t\trequire($user.balances.frd OR $user.balances.base OR length($user.balances) > 2, \"you have no balance\");\n\t\t\t\t\t$asset_balances = filter($user.balances, 5, ($a, $balance) => $a != 'base' AND $a != 'frd');\n\t\t\t\t\t$payments = [];\n\t\t\t\t\tforeach($asset_balances, 3, ($a, $balance) => {\n\t\t\t\t\t\t$payments[] = {\n\t\t\t\t\t\t\tapp: 'payment',\n\t\t\t\t\t\t\tpayload: {\n\t\t\t\t\t\t\t\tasset: $a,\n\t\t\t\t\t\t\t\toutputs: [{address: trigger.address, amount: $balance}],\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t};\n\t\t\t\t\t});\n\t\t\t\t}",
+       "messages": [
+        "{$payments[0] OTHERWISE ''}",
+        "{$payments[1] OTHERWISE ''}",
+        "{$payments[2] OTHERWISE ''}",
+        {
+         "app": "payment",
+         "payload": {
+          "asset": "base",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$user.balances.base}"
+           },
+           {
+            "address": "{$governance_aa}",
+            "amount": 1000
+           }
+          ]
+         }
+        },
+        {
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$user.balances.frd}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "data",
+         "payload": {
+          "update_user_balance": 1,
+          "address": "{trigger.address}"
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Withdrawn';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'withdrawal', address: trigger.address, balances: $user.balances});\n\t\t\t\t\t\t\tvar['total_locked'] -= $user.balances.frd;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $user.balances.base;\n\t\t\t\t\t\t\t$user.balances = {frd: 0, base: 0};\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{trigger.data.replace}",
+       "init": "{\n\t\t\t\t\trequire($received_amount, \"must send FRD\");\n\t\t\t\t\trequire(!$received_bytes_amount AND !$received_deposit_asset_amount, \"don't send other tokens\");\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t$out_deposit_asset = floor($received_amount * $ceiling_price / $exchange_rates.max);\n\t\t\t\t\t\trequire($user.balances[$deposit_asset] >= $out_deposit_asset, \"not enough deposit asset locked\");\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\t$out_bytes = floor($received_amount * $ceiling_price);\n\t\t\t\t\t\trequire($user.balances.base >= $out_bytes, \"not enough bytes locked\");\n\t\t\t\t\t}\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$out_bytes}",
+         "app": "payment",
+         "payload": {
+          "asset": "base",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$out_bytes}"
+           }
+          ]
+         }
+        },
+        {
+         "if": "{$out_deposit_asset}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$deposit_asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$out_deposit_asset}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Replaced';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'replace', address: trigger.address, received_amount: $received_amount, out_bytes_amount: $out_bytes, out_deposit_asset_amount: $out_deposit_asset, deposit_asset: $deposit_asset});\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $out_bytes;\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base - $out_bytes;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] - $out_deposit_asset;\n\t\t\t\t\t\t\t\tif ($user.balances[$deposit_asset] == 0)\n\t\t\t\t\t\t\t\t\tdelete($user.balances, $deposit_asset);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "new_definition": {
+  "data": [
+   "autonomous agent",
+   {
+    "doc_url": "https://friends.obyte.org/friends.json",
+    "getters": "{\n\n\t\t/* nonce: 381562 */\n\n\t\t$matching_timeout = 600;\n\n\t//\t$seconds_in_day = 86400; // 24 * 3600;\n\t\t$year = 31536000; // 365 * 24 * 3600;\n\n\t\t$ghost_admin = '3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y';\n\n\n\t\t$get_deposited_supply = () => var['total_locked'];\n\t\t\n\n\t\t$get_variables = () => {\n\t\t\tvar['variables'] OTHERWISE {\n\t\t\t\trewards_aa: 'Y3RJ7A7S7QOY5CQNYWLIBU6J5F3HLGU7',\n\t\t\t\tmessaging_attestors: 'JBW7HT5CRBSF7J7RD26AYLQG6GZDPFPS:5KM36CFPBD2QJLVD65PHZG34WEM4RPY2',\n\t\t\t\treal_name_attestors: 'JFKWGRMXP3KHUAFMF4SJZVDXFL6ACC6P',\n\t\t\t\treferrer_frd_deposit_reward_share: 0.02,\n\t\t\t\treferrer_bytes_deposit_reward_share: 0.01,\n\t\t\t\treferrer_deposit_asset_deposit_reward_share: 0.01,\n\t\t\t\tfollowup_reward_share: 0.1,\n\t\t\t\tmin_balance_instead_of_real_name: 5e9,\n\t\t\t}\n\t\t};\n\n\t\t$get_followup_reward_days = () => {\n\t\t\t'60': true,  // +2 months\n\t\t\t'150': true, // +3 months\n\t\t\t'270': true, // +4 months\n\t\t\t'450': true, // +6 months\n\t\t\t'720': true, // +9 months\n\t\t\t'1080': true, // +12 months\n\t\t\t'1620': true, // +18 months\n\t\t};\n\n\t\t$get_ceiling_price = () => {\n\t\t\t$constants = var['constants'];\n\t\t\t2^((timestamp - $constants.launch_ts)/$year)\n\t\t};\n\n\t\t$is_eligible_for_infriends = ($address, $received_amount) => {\n\t\t\t$get_variables().rewards_aa#5.$is_eligible_for_infriends($address, var['user_'||$address], $get_ceiling_price(), $get_followup_reward_days(), $received_amount OTHERWISE 0)\n\t\t};\n\n\t\t$get_rewards_description = ($rewards, $address) => {\n\t\t\t$res = {\n\t\t\t\tdesc: \"liquid \" || $rewards.user1.liquid/1e9 || \" FRD, locked \" || $rewards.user1.locked/1e9 || \" FRD\"\n\t\t\t};\n\t\t\tif ($rewards.user1.new_user_reward)\n\t\t\t\t$res.desc = $res.desc || \", including new user reward \" || $rewards.user1.new_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.user1.referred_user_reward) // someone referred me and this is my first friendship\n\t\t\t\t$res.desc = $res.desc || \", including referred user reward \" || $rewards.user1.referred_user_reward/1e9 || \" FRD\";\n\t\t\tif ($rewards.referrers[$address]) // referrer reward is not included in .locked, that's why \"plus\"\n\t\t\t\t$res.desc = $res.desc || \", plus referrer reward \" || $rewards.referrers[$address]/1e9 || \" FRD\";\n\t\t\t$res.desc||\".\"\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates_on_aa = ($deposit_asset, $aa) => {\n\t\t\t$params = definition[$aa][1].params;\n\t\t\t$bX = $params.x_asset == $deposit_asset AND $params.y_asset == 'base';\n\t\t\t$bY = $params.x_asset == 'base' AND $params.y_asset == $deposit_asset;\n\t\t\trequire($bX OR $bY, \"deposit asset must be one of the pool's assets and the other asset must be GBYTE\");\n\t\t\t$recent = var[$aa]['recent'];\n\t\t\trequire($recent AND $recent.current AND $recent.prev, \"no recent state of the pool\");\n\t\t\t$pmax = max($recent.current.pmax, $recent.prev.pmax);\n\t\t\t$pmin = min($recent.current.pmin, $recent.prev.pmin);\n\t\t\trequire($pmin > 0 AND $pmax > 0, \"pmin and pmax must be > 0\");\n\t\t\t{min: ($bX ? $pmin : 1/$pmax) * 0.9, max: ($bX ? $pmax : 1/$pmin) * 1.1}\n\t\t};\n\n\t\t$get_deposit_asset_exchange_rates = ($deposit_asset) => {\n\t\t\t$aa = var['deposit_asset_'||$deposit_asset];\n\t\t\trequire($aa, \"unknown deposit asset\");\n\t\t\t$get_deposit_asset_exchange_rates_on_aa($deposit_asset, $aa)\n\t\t};\n\n\t}",
+    "init": "{\n\t\t\n\t\t$followup_claim_term = 10; // days\n\n\t\t$constants = var['constants'] OTHERWISE {};\n\n\t\t// FRD token\n\t\t$asset = $constants.asset;\n\n\t\t$governance_aa = $constants.governance_aa;\n\n\t\t$variables = $get_variables();\n\n\t\t$ceiling_price = 2^((timestamp - $constants.launch_ts)/$year);\n\n\t\t$min_unlock_date = timestamp_to_string(timestamp + $year, 'date');\n\t\t$today = timestamp_to_string(timestamp, 'date');\n\n\n\t\tif ($asset)\n\t\t\t$received_amount = trigger.output[[asset=$asset]];\n\t\t$received_bytes_amount = max(trigger.output[[asset=base]] - 10000, 0);\n\t\t$deposit_asset = trigger.data.deposit_asset;\n\t\tif ($deposit_asset AND trigger.address != $governance_aa){\n\t\t\t$received_deposit_asset_amount = trigger.output[[asset=$deposit_asset]];\n\t\t\t$exchange_rates = $get_deposit_asset_exchange_rates($deposit_asset);\n\t\t}\n\n\t\t$governance_base_aa = '4SIF2REV5VPDNL7V46Q6UQFBOHK4DOEE';\n\n\t}",
+    "messages": {
+     "cases": [
+      {
+       "if": "{ trigger.data.define AND !$asset }",
+       "messages": [
+        {
+         "app": "asset",
+         "payload": {
+          "is_private": false,
+          "is_transferrable": true,
+          "auto_destroy": false,
+          "fixed_denominations": false,
+          "issued_by_definer_only": true,
+          "cosigned_by_definer": false,
+          "spender_attested": false
+         }
+        },
+        {
+         "app": "definition",
+         "payload": {
+          "definition": [
+           "autonomous agent",
+           {
+            "base_aa": "{$governance_base_aa}",
+            "params": {
+             "friend_aa": "{this_address}"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\t$constants.asset = response_unit;\n\t\t\t\t\t\t\t$constants.governance_aa = unit[response_unit].messages[[.app='definition']].payload.address;\n\t\t\t\t\t\t\t$constants.launch_ts = timestamp;\n\t\t\t\t\t\t\tvar['constants'] = $constants;\n\t\t\t\t\t\t\tresponse['asset'] = response_unit;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{ trigger.address == $governance_aa AND trigger.data.name }",
+       "messages": [
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tif (trigger.data.name == 'deposit_asset')\n\t\t\t\t\t\t\t\tvar['deposit_asset_'||$deposit_asset] = trigger.data.value;\n\t\t\t\t\t\t\telse {\n\t\t\t\t\t\t\t\t$variables[trigger.data.name] = trigger.data.value;\n\t\t\t\t\t\t\t\tvar['variables'] = $variables;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t$ghost_name = trigger.data.ghost_name;\n\t\t\t\t\ttrigger.address == $ghost_admin AND trigger.data.add_ghost AND $ghost_name\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\trequire(!is_valid_address($ghost_name), \"ghost_name must not be a valid address\");\n\t\t\t\t\trequire(!var['user_'||$ghost_name], \"this ghost already exists\");\n\t\t\t\t}",
+       "messages": [
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tvar['user_'||$ghost_name] = {\n\t\t\t\t\t\t\t\tbalances: {frd: 100e9}, // not included in total_locked\n\t\t\t\t\t\t\t\tunlock_date: false,\n\t\t\t\t\t\t\t\treg_date: $today,\n\t\t\t\t\t\t\t\tghost: true,\n\t\t\t\t\t\t\t\tlast_date: timestamp_to_string(timestamp, 'date'), // to make sure nobody gets new user rewards\n\t\t\t\t\t\t\t\tfirst_friend: '',\n\t\t\t\t\t\t\t};\n\t\t\t\t\t\t\tresponse['message'] = \"Added the new ghost account\";\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount OR trigger.data.term) AND trigger.data.deposit\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\t$username = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].username;\n\t\t\t\t\trequire($username, \"your address must be attested on a messaging service\");\n\n\t\t\t\t\t$messagingUserId = attestation[[attestors=$variables.messaging_attestors, address=trigger.address, ifnone=false]].userId OTHERWISE $username;\n\t\t\t\t\t$m_addr = var['m_address_'||$messagingUserId];\n\t\t\t\t\trequire(!$m_addr OR $m_addr == trigger.address, \"only one account per messaging user is allowed\");\n\n\t\t\t\t\trequire(!is_aa(trigger.address), \"AAs not allowed to participate\");\n\n\t\t\t\t\t$user = var['user_'||trigger.address] OTHERWISE {balances: {frd: 0, base: 0}, unlock_date: false, reg_date: $today, current_ghost_num: 1, last_deposit_date: '', last_date: ''};\n\t\t\t\t\t$bNewUser = !$user.unlock_date;\n\n\t\t\t\t\t// total_balance is without reducers\n\t\t\t\t\t$total_balance_for_threshold = $user.balances.frd + $received_amount + ($user.balances.base + $received_bytes_amount + ($deposit_asset ? ($user.balances[$deposit_asset] + $received_deposit_asset_amount) * $exchange_rates.min : 0))/$ceiling_price;\n\t\t\t\t\t$bBigDeposit = $total_balance_for_threshold >= $variables.min_balance_instead_of_real_name;\n\t\t\t\t\tif (!$bBigDeposit)\n\t\t\t\t\t\t$user_id = attestation[[attestors=$variables.real_name_attestors, address=trigger.address, ifnone=false]].user_id;\n\t\t\t\t\trequire($user_id OR $bBigDeposit, \"your address must be real-name attested or you should deposit at least \"||($variables.min_balance_instead_of_real_name/1e9)||\" FRD\");\n\t\t\t\t\tif ($user_id){\n\t\t\t\t\t\t$addr = var['rn_address_'||$user_id];\n\t\t\t\t\t\trequire(!$addr OR $addr == trigger.address, \"only one account per real user is allowed\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$ref = trigger.data.ref;\n\t\t\t\t\tif (exists($ref)){\n\t\t\t\t\t\trequire(is_valid_address($ref), \"referrer address not valid\");\n\t\t\t\t\t\trequire(var['user_'||$ref], \"referrer doesn't exist\");\n\t\t\t\t\t\tif ($bNewUser){\n\t\t\t\t\t\t\t$user.ref = $ref;\n\t\t\t\t\t\t\tif (trigger.data.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$user.no_referrer_deposit_reward = true;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['ref_ignored'] = \"Referrer can be set only with the first deposit\";\n\t\t\t\t\t}\n\n\t\t\t\t\tif ($user.ref){\n\t\t\t\t\t\t$referrer = var['user_'||$user.ref];\n\t\t\t\t\t\t$bReferrerEligible = $referrer.unlock_date >= $min_unlock_date;\n\t\t\t\t\t\tif ($bReferrerEligible){\n\t\t\t\t\t\t\tif (!$user.no_referrer_deposit_reward)\n\t\t\t\t\t\t\t\t$ref_reward = floor($received_amount * $variables.referrer_frd_deposit_reward_share + ($received_bytes_amount * $variables.referrer_bytes_deposit_reward_share + $received_deposit_asset_amount * $exchange_rates.min * $variables.referrer_deposit_asset_deposit_reward_share) / $ceiling_price);\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse\n\t\t\t\t\t\t\tresponse['warning'] = \"Referrer's unlock date is less than 1 year in the future and they are not eligible to receive the deposit reward\";\n\t\t\t\t\t}\n\n\t\t\t\t\t$term = trigger.data.term OTHERWISE 365;\n\t\t\t\t\trequire($term >= 365 AND $term <= 3650, \"minimum term is 365 days and maximum term is 3650 days\");\n\t\t\t\t\t$new_unlock_date = timestamp_to_string(timestamp + $term * 86400, 'date');\n\t\t\t\t\tif (!$bNewUser)\n\t\t\t\t\t\trequire($new_unlock_date >= $user.unlock_date, \"new unlock date must not go back\");\n\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$ref_reward}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{$user.ref}",
+            "amount": "{$ref_reward}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base + $received_bytes_amount;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] + $received_deposit_asset_amount;\n\t\t\t\t\t\t\t\trequire(length($user.balances) <= 5, \"maximum 3 deposit assets allowed, remove some old ones before adding new assets\");\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.unlock_date = $new_unlock_date;\n\t\t\t\t\t\t\tif ($user.last_deposit_date != $today){\n\t\t\t\t\t\t\t\t$user.last_deposit_date = $today;\n\t\t\t\t\t\t\t\t$user.last_day_frd_deposits = 0;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t$user.last_day_frd_deposits = $user.last_day_frd_deposits + $received_amount;\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t\tif ($bNewUser AND $user_id)\n\t\t\t\t\t\t\t\tvar['rn_address_'||$user_id] = trigger.address;\n\t\t\t\t\t\t\tvar['m_address_'||$messagingUserId] = trigger.address;\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] += $received_bytes_amount;\n\n\t\t\t\t\t\t\tif ($ref_reward){\n\t\t\t\t\t\t\t\t$referrer.referrer_deposit_rewards = $referrer.referrer_deposit_rewards + $ref_reward;\n\t\t\t\t\t\t\t\tif ($bNewUser)\n\t\t\t\t\t\t\t\t\t$referrer.referred_users = $referrer.referred_users + 1;\n\t\t\t\t\t\t\t\tvar['user_'||$user.ref] = $referrer;\n\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\tif ($received_amount OR $received_bytes_amount OR $received_deposit_asset_amount)\n\t\t\t\t\t\t\t\tresponse['message'] = \"Deposited\";\n\t\t\t\t\t\t\tresponse['unlock_date'] = $new_unlock_date;\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'deposit', owner: trigger.address, amount: $received_amount, bytes_amount: $received_bytes_amount, asset_amount: $received_deposit_asset_amount, deposit_asset: $deposit_asset, total_balance_for_threshold: $total_balance_for_threshold, ref_reward: $ref_reward});\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{\n\t\t\t\t\t$friend = trigger.data.friend;\n\t\t\t\t\t$days = trigger.data.days;\n\t\t\t\t\t$bConnect = trigger.data.connect;\n\t\t\t\t\t($bConnect OR trigger.data.followup AND $days) AND $friend\n\t\t\t\t}",
+       "init": "{\n\t\t\t\t\t$user1 = var['user_'||trigger.address];\n\t\t\t\t\trequire($user1, \"please make a deposit first\");\n\t\t\t\t\trequire($user1.unlock_date >= $min_unlock_date, \"your unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\trequire($friend != trigger.address, \"you cannot become friends with yourself\");\n\t\t\t\t\t$user2 = var['user_'||$friend];\n\t\t\t\t\trequire($user2, \"your friend must make a deposit first\");\n\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t$required_streak = ($user1.current_ghost_num + 1)^2;\n\t\t\t\t\t\trequire($user1.current_streak >= $required_streak, \"you need a \"||$required_streak||\"-day streak to befriend the next ghost, your current streak length is only \"||$user1.current_streak);\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($user2.unlock_date >= $min_unlock_date, \"your friend's unlock date must be \"||$min_unlock_date||\" or later\");\n\n\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\trequire(!$days, \"don't send days for the initial connect\");\n\t\t\t\t\t\trequire(!var['friend_'||trigger.address||'_'||$today], \"you already made a friend today, try tomorrow\");\n\t\t\t\t\t\tif (!$user2.ghost){\n\t\t\t\t\t\t\trequire(!var['friend_'||$friend||'_'||$today], \"your friend already made a friend today, try tomorrow\");\n\t\t\t\t\t\t\t$eligibility = $variables.rewards_aa#5.$are_eligible(trigger.address, $friend, $user1, $user2, $ceiling_price, $get_followup_reward_days(), $received_amount);\n\t\t\t\t\t\t\trequire($eligibility.user1_eligible, \"you are not eligible to make in-friends today\");\n\t\t\t\t\t\t\trequire($eligibility.user2_eligible, \"your friend is not eligible to make in-friends today\");\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\telse\n\t\t\t\t\t\trequire($get_followup_reward_days()[$days], \"no such follow-up\");\n\n\t\t\t\t\t$isAB = trigger.address < $friend AND !$user2.ghost; // alphabetically sorted, or the ghost comes first\n\t\t\t\t\t$key = 'friendship_'||($isAB ? trigger.address||'_'||$friend : $friend||'_'||trigger.address);\n\t\t\t\t\t$friendship = var[$key] OTHERWISE {followup_reward_share: $variables.followup_reward_share}; // the share is fixed for all future followups\n\t\t\t\t\tif (!$bConnect){ // followup\n\t\t\t\t\t\trequire($friendship.initial.accept_ts, \"you are not friends\");\n\t\t\t\t\t\t$elapsed_days = (timestamp - $friendship.initial.accept_ts)/86400;\n\t\t\t\t\t\trequire($elapsed_days >= +$days, \"too early\");\n\t\t\t\t\t\trequire($elapsed_days <= $days + $followup_claim_term, \"too late\");\n\t\t\t\t\t}\n\n\t\t\t\t\t$rewards = $variables.rewards_aa#20.$get_rewards(trigger.address, $friend, $user1, $user2, var['user_'||$user1.ref], var['user_'||$user2.ref], $ceiling_price, this_address, !$bConnect);\n\t\t\t\t\tif (!$bConnect){ // followup, multiply all rewards by followup_reward_share\n\t\t\t\t\t\t$followup_reward_share = $friendship.followup_reward_share;\n\t\t\t\t\t\t$rewards.user1.locked = floor($rewards.user1.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user1.liquid = floor($rewards.user1.liquid * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.locked = floor($rewards.user2.locked * $followup_reward_share);\n\t\t\t\t\t\t$rewards.user2.liquid = floor($rewards.user2.liquid * $followup_reward_share);\n\t\t\t\t\t}\n\t\t\t\t\t$rewards_description = $get_rewards_description($rewards, trigger.address);\n\n\t\t\t\t\t$index = $bConnect ? 'initial' : 'followup_'||$days;\n\t\t\t\t\trequire(!$friendship[$index].accept_ts, $bConnect ? \"you are already friends\" : \"already paid\");\n\t\t\t\t\tif ($user2.ghost)\n\t\t\t\t\t\t$friendship[$index] = {first: $friend, ts: timestamp};\n\t\t\t\t\tif (!$friendship[$index]){\n\t\t\t\t\t\t$friendship[$index] = {first: trigger.address, ts: timestamp};\n\t\t\t\t\t\tresponse['message'] = \"Registered your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\tif ($friendship[$index].first == trigger.address){\n\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\tresponse['message'] = \"Refreshed your request. Your friend must send their request within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t}\n\t\t\t\t\t\telse{\n\t\t\t\t\t\t\t$bInTime = timestamp < $friendship[$index].ts + $matching_timeout;\n\t\t\t\t\t\t\tif (!$bInTime){\n\t\t\t\t\t\t\t\t$friendship[$index].ts = timestamp;\n\t\t\t\t\t\t\t\t$friendship[$index].first = trigger.address;\n\t\t\t\t\t\t\t\tresponse['message'] = \"Unfortunately, you are too late. Your friend has to send their request again within 10 minutes, otherwise you both will have to start over. Expected rewards: \"||$rewards_description;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\telse{ // pay rewards\n\t\t\t\t\t\t\t\t$friendship[$index].accept_ts = timestamp;\n\t\t\t\t\t\t\t\t$user1.balances.frd = $user1.balances.frd + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.balances.frd = $user2.balances.frd + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.locked_rewards = $user1.locked_rewards + $rewards.user1.locked;\n\t\t\t\t\t\t\t\t$user2.locked_rewards = $user2.locked_rewards + $rewards.user2.locked;\n\t\t\t\t\t\t\t\t$user1.liquid_rewards = $user1.liquid_rewards + $rewards.user1.liquid;\n\t\t\t\t\t\t\t\t$user2.liquid_rewards = $user2.liquid_rewards + $rewards.user2.liquid;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\t$yesterday = timestamp_to_string(timestamp - 86400, 'date');\n\t\t\t\t\t\t\t\t\t$bContinueStreak1 = $user1.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$bContinueStreak2 = $user2.last_date == $yesterday;\n\t\t\t\t\t\t\t\t\t$user1.total_streak = $bContinueStreak1 ? $user1.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.total_streak = $bContinueStreak2 ? $user2.total_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user1.current_streak = $bContinueStreak1 ? $user1.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\t$user2.current_streak = $bContinueStreak2 ? $user2.current_streak + 1 : 1;\n\t\t\t\t\t\t\t\t\tif ($user2.ghost){\n\t\t\t\t\t\t\t\t\t\t$user1.current_streak = 0; // reset the streak\n\t\t\t\t\t\t\t\t\t\t$user1.current_ghost_num = $user1.current_ghost_num + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\t$user1.last_date = $today;\n\t\t\t\t\t\t\t\t\t$user2.last_date = $today;\n\t\t\t\t\t\t\t\t\tif ($rewards.user1.is_new){\n\t\t\t\t\t\t\t\t\t\t$user1.first_friend = $friend;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user2.new_user_rewards = $user2.new_user_rewards + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user2.new_users = $user2.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t\tif ($rewards.user2.is_new){\n\t\t\t\t\t\t\t\t\t\t$user2.first_friend = trigger.address;\n\t\t\t\t\t\t\t\t\t\t// record a new user reward for the opposite user\n\t\t\t\t\t\t\t\t\t\t$user1.new_user_rewards = $user1.new_user_rewards + $rewards.user1.new_user_reward;\n\t\t\t\t\t\t\t\t\t\t$user1.new_users = $user1.new_users + 1;\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\n\t\t\t\t\t\t\t\tresponse['message'] = ($bConnect ? \"Now you've become friends and you've received the following rewards: \" : \"You've received followup rewards: \") || $rewards_description;\n\t\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'rewards', user1: trigger.address, user2: $friend, rewards: $rewards, followup: !$bConnect, days: $days, ghost: $user2.ghost});\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$friendship[$index].accept_ts}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$rewards.user1.liquid}"
+           },
+           {
+            "address": "{$friend}",
+            "amount": "{$rewards.user2.liquid}",
+            "if": "{!$user2.ghost}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tif ($friendship[$index].accept_ts){\n\t\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user1;\n\t\t\t\t\t\t\t\tvar['user_'||$friend] = $user2;\n\t\t\t\t\t\t\t\tif ($bConnect){\n\t\t\t\t\t\t\t\t\tvar['friend_'||trigger.address||'_'||$today] = $friend;\n\t\t\t\t\t\t\t\t\tvar['friend_'||$friend||'_'||$today] = trigger.address;\n\t\t\t\t\t\t\t\t\tvar['total_new_user_rewards'] += $rewards.user1.new_user_reward + $rewards.user2.new_user_reward;\n\t\t\t\t\t\t\t\t\tif ($rewards.referrers){\n\t\t\t\t\t\t\t\t\t\t$referrer_totals = {total: 0};\n\t\t\t\t\t\t\t\t\t\tforeach($rewards.referrers, 2, ($addr, $reward) => {\n\t\t\t\t\t\t\t\t\t\t\t$user = var['user_'||$addr]; // it can be one of the connecting users whose var has already been updated\n\t\t\t\t\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.referral_rewards = $user.referral_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\t$user.locked_rewards = $user.locked_rewards + $reward;\n\t\t\t\t\t\t\t\t\t\t\tvar['user_'||$addr] = $user;\n\t\t\t\t\t\t\t\t\t\t\t$referrer_totals.total = $referrer_totals.total + $reward;\n\t\t\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t\t\t\tvar['total_referral_rewards'] += 2 * $referrer_totals.total; // the same reward goes to the referred user\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t// users' locked rewards include the referred rewards but not the referrer rewards\n\t\t\t\t\t\t\t\tvar['total_locked'] += $rewards.user1.locked + ($user2.ghost ? 0 : $rewards.user2.locked) + $referrer_totals.total;\n\n\t\t\t\t\t\t\t\t// replace user1 and user2 with alphabetically sorted a and b\n\t\t\t\t\t\t\t\t$rewards.a = $isAB ? $rewards.user1 : $rewards.user2;\n\t\t\t\t\t\t\t\t$rewards.b = $isAB ? $rewards.user2 : $rewards.user1;\n\t\t\t\t\t\t\t\tdelete($rewards, 'user1');\n\t\t\t\t\t\t\t\tdelete($rewards, 'user2');\n\t\t\t\t\t\t\t\tdelete($rewards, 'total_balances');\n\t\t\t\t\t\t\t\t$friendship[$index].rewards = $rewards;\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'first'); // save storage space to make sure we don't exceed 1024 bytes\n\t\t\t\t\t\t\t\tdelete($friendship[$index], 'ts');\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar[$key] = $friendship;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{trigger.data.withdraw}",
+       "init": "{\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\trequire(timestamp_to_string(timestamp, 'date') >= $user.unlock_date, \"your balance unlocks on \"||$user.unlock_date);\n\t\t\t\t\trequire($user.balances.frd OR $user.balances.base OR length($user.balances) > 2, \"you have no balance\");\n\t\t\t\t\t$asset_balances = filter($user.balances, 5, ($a, $balance) => $a != 'base' AND $a != 'frd');\n\t\t\t\t\t$payments = [];\n\t\t\t\t\tforeach($asset_balances, 3, ($a, $balance) => {\n\t\t\t\t\t\t$payments[] = {\n\t\t\t\t\t\t\tapp: 'payment',\n\t\t\t\t\t\t\tpayload: {\n\t\t\t\t\t\t\t\tasset: $a,\n\t\t\t\t\t\t\t\toutputs: [{address: trigger.address, amount: $balance}],\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t};\n\t\t\t\t\t});\n\t\t\t\t}",
+       "messages": [
+        "{$payments[0] OTHERWISE ''}",
+        "{$payments[1] OTHERWISE ''}",
+        "{$payments[2] OTHERWISE ''}",
+        {
+         "app": "payment",
+         "payload": {
+          "asset": "base",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$user.balances.base}"
+           },
+           {
+            "address": "{$governance_aa}",
+            "amount": 1000
+           }
+          ]
+         }
+        },
+        {
+         "app": "payment",
+         "payload": {
+          "asset": "{$asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$user.balances.frd}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "data",
+         "payload": {
+          "update_user_balance": 1,
+          "address": "{trigger.address}"
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Withdrawn';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'withdrawal', address: trigger.address, balances: $user.balances});\n\t\t\t\t\t\t\tvar['total_locked'] -= $user.balances.frd;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $user.balances.base;\n\t\t\t\t\t\t\t$user.balances = {frd: 0, base: 0};\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+        }
+       ]
+      },
+      {
+       "if": "{trigger.data.replace}",
+       "init": "{\n\t\t\t\t\trequire($received_amount, \"must send FRD\");\n\t\t\t\t\trequire(!$received_bytes_amount AND !$received_deposit_asset_amount, \"don't send other tokens\");\n\t\t\t\t\t$user = var['user_'||trigger.address];\n\t\t\t\t\trequire($user, \"you are not a user\");\n\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t$out_deposit_asset = floor($received_amount * $ceiling_price / $exchange_rates.max);\n\t\t\t\t\t\trequire($user.balances[$deposit_asset] >= $out_deposit_asset, \"not enough deposit asset locked\");\n\t\t\t\t\t}\n\t\t\t\t\telse{\n\t\t\t\t\t\t$out_bytes = floor($received_amount * $ceiling_price);\n\t\t\t\t\t\trequire($user.balances.base >= $out_bytes, \"not enough bytes locked\");\n\t\t\t\t\t}\n\t\t\t\t}",
+       "messages": [
+        {
+         "if": "{$out_bytes}",
+         "app": "payment",
+         "payload": {
+          "asset": "base",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$out_bytes}"
+           }
+          ]
+         }
+        },
+        {
+         "if": "{$out_deposit_asset}",
+         "app": "payment",
+         "payload": {
+          "asset": "{$deposit_asset}",
+          "outputs": [
+           {
+            "address": "{trigger.address}",
+            "amount": "{$out_deposit_asset}"
+           }
+          ]
+         }
+        },
+        {
+         "app": "state",
+         "state": "{\n\t\t\t\t\t\t\tresponse['message'] = 'Replaced';\n\t\t\t\t\t\t\tresponse['event'] = json_stringify({type: 'replace', address: trigger.address, received_amount: $received_amount, out_bytes_amount: $out_bytes, out_deposit_asset_amount: $out_deposit_asset, deposit_asset: $deposit_asset});\n\t\t\t\t\t\t\tvar['total_locked'] += $received_amount;\n\t\t\t\t\t\t\tvar['total_locked_bytes'] -= $out_bytes;\n\t\t\t\t\t\t\t$user.balances.frd = $user.balances.frd + $received_amount;\n\t\t\t\t\t\t\t$user.balances.base = $user.balances.base - $out_bytes;\n\t\t\t\t\t\t\tif ($deposit_asset){\n\t\t\t\t\t\t\t\t$user.balances[$deposit_asset] = $user.balances[$deposit_asset] - $out_deposit_asset;\n\t\t\t\t\t\t\t\tif ($user.balances[$deposit_asset] == 0)\n\t\t\t\t\t\t\t\t\tdelete($user.balances, $deposit_asset);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tvar['user_'||trigger.address] = $user;\n\t\t\t\t\t\t}"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "old_balances": {
+  "data": {
+   "balances": {
+    "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=": 500,
+    "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=": 332106373065,
+    "base": 360313771288,
+    "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=": 10
+   }
+  }
+ },
+ "new_balances": {
+  "data": {
+   "balances": {
+    "base": 119000078991
+   }
+  }
+ },
+ "old_state_vars": {
+  "data": {
+   "constants": {
+    "asset": "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=",
+    "governance_aa": "TDPGEXEUNXQFV2SVTJEKGDTL4EDFS226",
+    "launch_ts": 1767275655
+   },
+   "deposit_asset_RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=": "YDLB64237VRAYNOO4IPWQKM2CW3PYT3V",
+   "deposit_asset_S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6",
+   "friend_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_2026-01-07": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_2026-01-08": "J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M",
+   "friend_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_2026-01-13": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-02": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-04": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-05": "J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-07": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-12": "K64AXLJPJX5H7LCWIN6TNLLDG22LZRJX",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-18": "LI2QRAMWDXHDBOIRTQP7BJ6OSUVU43W3",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-23": "YG25H63YUK426IYASKHM2FJ7PDBNNW2M",
+   "friend_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_2026-01-28": "SB4DOE7I7MDPX6QTC7ARPFKINWBEOHHF",
+   "friend_5AMQWRNYLO3PBLZD6SDDWR6AXWB4UN56_2026-01-07": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+   "friend_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_2026-01-05": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_2026-01-06": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+   "friend_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_2026-01-07": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+   "friend_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_2026-01-08": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+   "friend_K64AXLJPJX5H7LCWIN6TNLLDG22LZRJX_2026-01-12": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_LI2QRAMWDXHDBOIRTQP7BJ6OSUVU43W3_2026-01-18": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_SB4DOE7I7MDPX6QTC7ARPFKINWBEOHHF_2026-01-28": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL_2026-01-02": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL_2026-01-05": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+   "friend_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL_2026-01-07": "J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M",
+   "friend_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL_2026-01-13": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+   "friend_YG25H63YUK426IYASKHM2FJ7PDBNNW2M_2026-01-23": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW_2026-01-04": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "friend_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW_2026-01-05": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+   "friend_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW_2026-01-06": "J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M",
+   "friend_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW_2026-01-07": "5AMQWRNYLO3PBLZD6SDDWR6AXWB4UN56",
+   "friendship_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767807082,
+     "rewards": {
+      "a": {
+       "is_new": true,
+       "liquid": 40845095,
+       "locked": 10408450954,
+       "new_user_reward": 10000000000
+      },
+      "b": {
+       "liquid": 430102852,
+       "locked": 14301028520,
+       "new_user_reward": 10000000000
+      }
+     }
+    }
+   },
+   "friendship_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767894065,
+     "rewards": {
+      "a": {
+       "liquid": 77811012,
+       "locked": 778110128
+      },
+      "b": {
+       "liquid": 68142039,
+       "locked": 681420391
+      }
+     }
+    }
+   },
+   "friendship_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1768316755,
+     "rewards": {
+      "a": {
+       "liquid": 77965816,
+       "locked": 779658168
+      },
+      "b": {
+       "liquid": 58265769,
+       "locked": 582657696
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767596599,
+     "rewards": {
+      "a": {
+       "liquid": 417679131,
+       "locked": 14176791317,
+       "new_user_reward": 10000000000
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 56599310,
+       "locked": 10565993102,
+       "new_user_reward": 10000000000
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_K64AXLJPJX5H7LCWIN6TNLLDG22LZRJX": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1768226864,
+     "rewards": {
+      "a": {
+       "liquid": 440931724,
+       "locked": 8162507706,
+       "new_user_reward": 3753190466
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 3753190,
+       "locked": 3790722370,
+       "new_user_reward": 3753190466
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_LI2QRAMWDXHDBOIRTQP7BJ6OSUVU43W3": {
+    "followup_reward_share": 0.33,
+    "initial": {
+     "accept_ts": 1768753137,
+     "rewards": {
+      "a": {
+       "liquid": 444786267,
+       "locked": 8441050264,
+       "new_user_reward": 3993187594
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 3993187,
+       "locked": 4033119469,
+       "new_user_reward": 3993187594
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_SB4DOE7I7MDPX6QTC7ARPFKINWBEOHHF": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1769620761,
+     "rewards": {
+      "a": {
+       "liquid": 454545227,
+       "locked": 11668656376,
+       "new_user_reward": 7123204106
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 7123204,
+       "locked": 7194436147,
+       "new_user_reward": 7123204106
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL": {
+    "followup_150": {
+     "accept_ts": 1780340609,
+     "rewards": {
+      "a": {
+       "liquid": 39093239,
+       "locked": 390932392
+      },
+      "b": {
+       "liquid": 5042491,
+       "locked": 50424919
+      }
+     }
+    },
+    "followup_60": {
+     "accept_ts": 1773165675,
+     "rewards": {
+      "a": {
+       "liquid": 43908303,
+       "locked": 439083031
+      },
+      "b": {
+       "liquid": 5513243,
+       "locked": 55132433
+      }
+     }
+    },
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767361404,
+     "rewards": {
+      "a": {
+       "is_new": true,
+       "liquid": 381779756,
+       "locked": 13817797567,
+       "new_user_reward": 10000000000
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 37504240,
+       "locked": 20375042406,
+       "new_user_reward": 10000000000,
+       "referred_user_reward": 10000000000
+      },
+      "referrers": {
+       "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y": 10000000000
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_YG25H63YUK426IYASKHM2FJ7PDBNNW2M": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1769165020,
+     "rewards": {
+      "a": {
+       "liquid": 449890316,
+       "locked": 8312205096,
+       "new_user_reward": 3813301934
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 3813301,
+       "locked": 3851434953,
+       "new_user_reward": 3813301934
+      }
+     }
+    }
+   },
+   "friendship_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW": {
+    "followup_60": {
+     "accept_ts": 1773247665,
+     "rewards": {
+      "a": {
+       "liquid": 43891705,
+       "locked": 438917057
+      },
+      "b": {
+       "liquid": 5578282,
+       "locked": 55782822
+      }
+     }
+    },
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767552327,
+     "rewards": {
+      "a": {
+       "liquid": 404008809,
+       "locked": 14040088097,
+       "new_user_reward": 10000000000
+      },
+      "b": {
+       "is_new": true,
+       "liquid": 38018095,
+       "locked": 10380180952,
+       "new_user_reward": 10000000000
+      }
+     }
+    }
+   },
+   "friendship_5AMQWRNYLO3PBLZD6SDDWR6AXWB4UN56_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767817816,
+     "rewards": {
+      "a": {
+       "is_new": true,
+       "liquid": 37796893,
+       "locked": 10377968931,
+       "new_user_reward": 10000000000
+      },
+      "b": {
+       "liquid": 49525635,
+       "locked": 10495256354,
+       "new_user_reward": 10000000000
+      }
+     }
+    }
+   },
+   "friendship_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767818940,
+     "rewards": {
+      "a": {
+       "liquid": 67559370,
+       "locked": 675593706
+      },
+      "b": {
+       "liquid": 58080546,
+       "locked": 580805464
+      }
+     }
+    }
+   },
+   "friendship_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW": {
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767730407,
+     "rewards": {
+      "a": {
+       "liquid": 66999087,
+       "locked": 669990870
+      },
+      "b": {
+       "liquid": 49107954,
+       "locked": 491079541
+      }
+     }
+    }
+   },
+   "friendship_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW": {
+    "followup_60": {
+     "accept_ts": 1773243075,
+     "rewards": {
+      "a": {
+       "liquid": 5513149,
+       "locked": 55131492
+      },
+      "b": {
+       "liquid": 5573050,
+       "locked": 55730509
+      }
+     }
+    },
+    "followup_reward_share": 0.1,
+    "initial": {
+     "accept_ts": 1767644691,
+     "rewards": {
+      "a": {
+       "liquid": 57646554,
+       "locked": 576465545
+      },
+      "b": {
+       "liquid": 48693136,
+       "locked": 486931363
+      }
+     }
+    }
+   },
+   "m_address_1314623443232230000": "5AMQWRNYLO3PBLZD6SDDWR6AXWB4UN56",
+   "m_address_1379034711451630000": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+   "m_address_1755926392": "K64AXLJPJX5H7LCWIN6TNLLDG22LZRJX",
+   "m_address_271281160175223000": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+   "m_address_334511432": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+   "m_address_347888593387258000": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+   "m_address_358690982180422000": "NSNOK3DXDHZ6PTUJZGSEGDBYVVVKJGMH",
+   "m_address_359826792988672000": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "m_address_411998369477820000": "H3PWEHSERXQCPGHBBLNTERDFTZPCOZOS",
+   "m_address_5253771959": "LI2QRAMWDXHDBOIRTQP7BJ6OSUVU43W3",
+   "m_address_576014993108107000": "YG25H63YUK426IYASKHM2FJ7PDBNNW2M",
+   "m_address_7219259606": "J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M",
+   "m_address_DominicMoser": "SB4DOE7I7MDPX6QTC7ARPFKINWBEOHHF",
+   "rn_address_gB4SZ+KOVatYncxEVmInRjo5boP2Mr9YV6pSZQqtyPM=": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+   "total_locked": 584858018108,
+   "total_locked_bytes": 360311482000,
+   "total_new_user_rewards": 137365768200,
+   "total_referral_rewards": 20000000000,
+   "user_3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG": {
+    "balances": {
+     "base": 91099970000,
+     "frd": 11966219250
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-13",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-07",
+    "liquid_rewards": 196621923,
+    "locked_rewards": 11966219250,
+    "reg_date": "2026-01-06",
+    "total_streak": 1,
+    "unlock_date": "2027-05-03"
+   },
+   "user_3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y": {
+    "balances": {
+     "base": 9441,
+     "frd": 482085497423
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL",
+    "last_date": "2026-01-28",
+    "last_day_frd_deposits": 100000000,
+    "last_deposit_date": "2026-03-10",
+    "liquid_rewards": 3550617329,
+    "locked_rewards": 104189057423,
+    "new_user_rewards": 58682884100,
+    "new_users": 8,
+    "referral_rewards": 10000000000,
+    "referred_users": 2,
+    "referrer_deposit_rewards": 563440710933,
+    "reg_date": "2026-01-02",
+    "total_streak": 1,
+    "unlock_date": "2027-08-02"
+   },
+   "user_5AMQWRNYLO3PBLZD6SDDWR6AXWB4UN56": {
+    "balances": {
+     "base": 50999990000,
+     "frd": 10377968931
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW",
+    "last_date": "2026-01-07",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-07",
+    "liquid_rewards": 37796893,
+    "locked_rewards": 10377968931,
+    "reg_date": "2026-01-07",
+    "total_streak": 1,
+    "unlock_date": "2027-08-30"
+   },
+   "user_David Friedman": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_H3PWEHSERXQCPGHBBLNTERDFTZPCOZOS": {
+    "balances": {
+     "base": 9999990000,
+     "frd": 0
+    },
+    "current_ghost_num": 1,
+    "last_date": "",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-10",
+    "reg_date": "2026-01-10",
+    "unlock_date": "2027-01-10"
+   },
+   "user_Hal Finney": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_J7TWGKSCRGLWV4JVFMQOD4O2YTP4PH2M": {
+    "balances": {
+     "base": 75999980000,
+     "frd": 12592998069
+    },
+    "current_ghost_num": 1,
+    "current_streak": 4,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-08",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-03",
+    "liquid_rewards": 259299806,
+    "locked_rewards": 12592998069,
+    "reg_date": "2026-01-03",
+    "total_streak": 4,
+    "unlock_date": "2027-12-24"
+   },
+   "user_K64AXLJPJX5H7LCWIN6TNLLDG22LZRJX": {
+    "balances": {
+     "base": 5109980000,
+     "frd": 3790722370
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-12",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-12",
+    "liquid_rewards": 3753190,
+    "locked_rewards": 3790722370,
+    "reg_date": "2026-01-11",
+    "total_streak": 1,
+    "unlock_date": "2027-08-05"
+   },
+   "user_LI2QRAMWDXHDBOIRTQP7BJ6OSUVU43W3": {
+    "balances": {
+     "base": 5499990000,
+     "frd": 4033119469
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-18",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-18",
+    "liquid_rewards": 3993187,
+    "locked_rewards": 4033119469,
+    "reg_date": "2026-01-18",
+    "total_streak": 1,
+    "unlock_date": "2027-01-18"
+   },
+   "user_NSNOK3DXDHZ6PTUJZGSEGDBYVVVKJGMH": {
+    "balances": {
+     "base": 9999990000,
+     "frd": 0
+    },
+    "current_ghost_num": 1,
+    "last_date": "",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-25",
+    "reg_date": "2026-01-25",
+    "unlock_date": "2027-01-25"
+   },
+   "user_Nick Szabo": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_Phil Zimmermann": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_SB4DOE7I7MDPX6QTC7ARPFKINWBEOHHF": {
+    "balances": {
+     "base": 9999990000,
+     "frd": 7194436147
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-28",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-21",
+    "liquid_rewards": 7123204,
+    "locked_rewards": 7194436147,
+    "reg_date": "2026-01-21",
+    "total_streak": 1,
+    "unlock_date": "2031-01-20"
+   },
+   "user_Satoshi Nakamoto": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_Tim May": {
+    "balances": {
+     "frd": 100000000000
+    },
+    "first_friend": "",
+    "ghost": true,
+    "last_date": "2026-01-01",
+    "reg_date": "2026-01-01",
+    "unlock_date": false
+   },
+   "user_VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD": {
+    "balances": {
+     "base": 0,
+     "frd": 0
+    },
+    "current_ghost_num": 1,
+    "last_date": "",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-06-08",
+    "ref": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "reg_date": "2026-06-07",
+    "unlock_date": "+012019-10"
+   },
+   "user_VYC2LXEXXYS4FZMXE3WNTT4E6XVU4IEL": {
+    "balances": {
+     "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=": 500,
+     "base": 50100440000,
+     "frd": 22275659955
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-13",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-06-01",
+    "liquid_rewards": 227565992,
+    "locked_rewards": 22275659955,
+    "new_user_rewards": 10000000000,
+    "new_users": 1,
+    "ref": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "reg_date": "2026-01-02",
+    "total_streak": 1,
+    "unlock_date": "2027-11-23"
+   },
+   "user_YG25H63YUK426IYASKHM2FJ7PDBNNW2M": {
+    "balances": {
+     "base": 1172559,
+     "frd": 8576434953
+    },
+    "current_ghost_num": 1,
+    "current_streak": 1,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-23",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-06-05",
+    "liquid_rewards": 3813301,
+    "locked_rewards": 3851434953,
+    "reg_date": "2026-01-23",
+    "total_streak": 1,
+    "unlock_date": "2031-06-04"
+   },
+   "user_ZCJD5VY24AJOCHAVKHGOFZHFP5EKE6YW": {
+    "balances": {
+     "base": 51499980000,
+     "frd": 21964961541
+    },
+    "current_ghost_num": 1,
+    "current_streak": 4,
+    "first_friend": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "last_date": "2026-01-07",
+    "last_day_frd_deposits": 0,
+    "last_deposit_date": "2026-01-05",
+    "liquid_rewards": 196496152,
+    "locked_rewards": 21964961541,
+    "new_user_rewards": 10000000000,
+    "new_users": 1,
+    "reg_date": "2026-01-04",
+    "total_streak": 4,
+    "unlock_date": "2028-01-25"
+   },
+   "variables": {
+    "followup_reward_share": 0.1,
+    "messaging_attestors": "JBW7HT5CRBSF7J7RD26AYLQG6GZDPFPS:5KM36CFPBD2QJLVD65PHZG34WEM4RPY2",
+    "min_balance_instead_of_real_name": 5000000000,
+    "real_name_attestors": "JFKWGRMXP3KHUAFMF4SJZVDXFL6ACC6P",
+    "referrer_bytes_deposit_reward_share": 0.01,
+    "referrer_deposit_asset_deposit_reward_share": 0.01,
+    "referrer_frd_deposit_reward_share": 0.02,
+    "rewards_aa": "TU54DXPXLYIMRMKYURIIEYHVMBDBKOCD"
+   }
+  }
+ },
+ "oswap_pool_balances": {
+  "data": {
+   "balances": {
+    "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=": 16624573,
+    "base": 27503727,
+    "glJs0n16njeZG9sIw5n53ipeYjjeXTe9VvATpX8/y48=": 2272694403
+   }
+  }
+ },
+ "oswap_pool_definition": {
+  "data": [
+   "autonomous agent",
+   {
+    "base_aa": "DYZOJKX4MJOQRAUPX7K6WCEV5STMKOHI",
+    "params": {
+     "x_asset": "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=",
+     "y_asset": "base",
+     "swap_fee": 0.01,
+     "exit_fee": 0.01,
+     "arb_profit_tax": 0.9,
+     "leverage_profit_tax": 0.25,
+     "leverage_token_tax": 0.1,
+     "base_interest_rate": 0.1,
+     "pool_leverage": 1,
+     "alpha": 0.5,
+     "period_length": 3600
+    }
+   }
+  ]
+ },
+ "dryrun_old_term_3650000": {
+  "data": [
+   {
+    "mci": 12293788,
+    "timestamp": 1798143115,
+    "trigger_address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+    "trigger_initial_address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+    "trigger_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "trigger_initial_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "aa_address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+    "bounced": false,
+    "response_unit": null,
+    "objResponseUnit": null,
+    "response": {
+     "responseVars": {
+      "warning": "Referrer's unlock date is less than 1 year in the future and they are not eligible to receive the deposit reward",
+      "message": "Deposited",
+      "unlock_date": "+012020-05",
+      "event": "{\"amount\":0,\"asset_amount\":false,\"bytes_amount\":9999990000,\"deposit_asset\":false,\"owner\":\"VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD\",\"ref_reward\":false,\"total_balance_for_threshold\":5074008430.75611,\"type\":\"deposit\"}"
+     },
+     "info": "no messages after filtering"
+    },
+    "balances": {
+     "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=": 500,
+     "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=": 332106373065,
+     "base": 370313771288,
+     "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=": 10
+    },
+    "logs": [],
+    "updatedStateVars": {
+     "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG": {
+      "m_address_1379034711451630000": {
+       "value": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+       "old_value": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD"
+      },
+      "user_VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD": {
+       "value": {
+        "balances": {
+         "base": 9999990000,
+         "frd": 0
+        },
+        "current_ghost_num": 1,
+        "last_date": "",
+        "last_day_frd_deposits": 0,
+        "last_deposit_date": "2026-12-24",
+        "ref": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+        "reg_date": "2026-06-07",
+        "unlock_date": "+012020-05"
+       },
+       "old_value": {
+        "balances": {
+         "base": 0,
+         "frd": 0
+        },
+        "current_ghost_num": 1,
+        "last_date": "",
+        "last_day_frd_deposits": 0,
+        "last_deposit_date": "2026-06-08",
+        "ref": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+        "reg_date": "2026-06-07",
+        "unlock_date": "+012019-10"
+       }
+      },
+      "total_locked": {
+       "value": 584858018108,
+       "old_value": 584858018108,
+       "delta": 0
+      },
+      "total_locked_bytes": {
+       "value": 370311472000,
+       "old_value": 360311482000,
+       "delta": 9999990000
+      }
+     }
+    }
+   }
+  ]
+ },
+ "dryrun_new_term_3650000": {
+  "data": [
+   {
+    "mci": 12293788,
+    "timestamp": 1798143115,
+    "trigger_address": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "trigger_initial_address": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+    "trigger_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "trigger_initial_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "aa_address": "FRDOJX6EL3STQRKZVJ4V6E6L4TKBHAEA",
+    "bounced": true,
+    "response_unit": "L4XH7vsZHOmTv0pEaki1p6IujPMplTn0DAe1O1+38h0=",
+    "objResponseUnit": {
+     "version": "4.0",
+     "alt": "1",
+     "timestamp": 1798143115,
+     "messages": [
+      {
+       "app": "payment",
+       "payload": {
+        "outputs": [
+         {
+          "address": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+          "amount": 9999990000
+         },
+         {
+          "address": "FRDOJX6EL3STQRKZVJ4V6E6L4TKBHAEA",
+          "amount": 18303
+         }
+        ],
+        "inputs": [
+         {
+          "unit": "7YzgCUqE3zOBCMFgqMaaMNZsEjT3Bf1ITUScAm8UPZY=",
+          "message_index": 2,
+          "output_index": 0
+         },
+         {
+          "unit": "eQHo7boox6+8jjrI/qC0ZZ5JBFcJqetbxFaXg+MqT5w=",
+          "message_index": 1,
+          "output_index": 1
+         }
+        ]
+       },
+       "payload_location": "inline",
+       "payload_hash": "qpwEfNRW7x8e9COiwvCXtkseh5/RcMtGbhXfO08AxnE="
+      }
+     ],
+     "authors": [
+      {
+       "address": "FRDOJX6EL3STQRKZVJ4V6E6L4TKBHAEA"
+      }
+     ],
+     "last_ball_unit": "WWbGZmnlLBAFggvhheW7M1bBfiYsFPoXgj47HWi6bos=",
+     "last_ball": "AdsmTYdiZ8knfwIw3HsboPQSmgcQqmdWGxcoR9ZwX78=",
+     "parent_units": [
+      "bnqQ3amL49klxDYYZ0zAs+WO0b5VN63zK7CjdhtwoJk="
+     ],
+     "headers_commission": 288,
+     "payload_commission": 400,
+     "unit": "L4XH7vsZHOmTv0pEaki1p6IujPMplTn0DAe1O1+38h0="
+    },
+    "response": {
+     "error": {
+      "message": "minimum term is 365 days and maximum term is 3650 days",
+      "formattedContext": "",
+      "codeLines": [
+       {
+        "lineNumber": 50,
+        "formula": "require($term >= 365 AND $term <= 3650, \"minimum term is 365 days and maximum term is 3650 days\");"
+       }
+      ],
+      "trace": [
+       {
+        "type": "aa",
+        "aa": "FRDOJX6EL3STQRKZVJ4V6E6L4TKBHAEA",
+        "xpath": "/messages/cases/3/init",
+        "line": 50
+       }
+      ]
+     }
+    },
+    "balances": {
+     "base": 119000088303
+    },
+    "logs": []
+   }
+  ]
+ },
+ "dryrun_normal_withdraw": {
+  "data": [
+   {
+    "mci": 12293788,
+    "timestamp": 1798143115,
+    "trigger_address": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+    "trigger_initial_address": "3QMXYRPPTUDLNYQ2LHZICEU5RZWZ6KKG",
+    "trigger_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "trigger_initial_unit": "oj8yEksX9Ubq7lLc+p6F2uyHUuynugeVq4+ikT67X6E=",
+    "aa_address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+    "bounced": true,
+    "response_unit": null,
+    "objResponseUnit": null,
+    "response": {
+     "error": {
+      "message": "your balance unlocks on 2027-05-03",
+      "formattedContext": "",
+      "codeLines": [
+       {
+        "lineNumber": 4,
+        "formula": "require(timestamp_to_string(timestamp, 'date') >= $user.unlock_date, \"your balance unlocks on \"||$user.unlock_date);"
+       }
+      ],
+      "trace": [
+       {
+        "type": "aa",
+        "aa": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+        "xpath": "/messages/cases/5/init",
+        "line": 4
+       }
+      ]
+     }
+    },
+    "balances": {
+     "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=": 500,
+     "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=": 332106373065,
+     "base": 360313781288,
+     "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=": 10
+    },
+    "logs": []
+   }
+  ]
+ },
+ "onchain_deposit_response": {
+  "data": [
+   {
+    "mci": 12013074,
+    "trigger_address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+    "aa_address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+    "trigger_unit": "5G8BZMeyWsNhcufr9wNTPHNkzEdApJjtx+rk+99Z0xQ=",
+    "bounced": 0,
+    "response_unit": "KDpvMWKdNJPE58NwOhR5AgB/o+ivDfG72kVanfstmCc=",
+    "response": {
+     "responseVars": {
+      "message": "Deposited",
+      "unlock_date": "+012019-10",
+      "event": "{\"amount\":0,\"asset_amount\":false,\"bytes_amount\":6399999990000,\"deposit_asset\":false,\"owner\":\"VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD\",\"ref_reward\":47405066935,\"total_balance_for_threshold\":4740506693575,\"type\":\"deposit\"}"
+     }
+    },
+    "timestamp": 1780931709,
+    "objResponseUnit": {
+     "version": "4.0",
+     "alt": "1",
+     "timestamp": 1780931709,
+     "messages": [
+      {
+       "app": "payment",
+       "payload": {
+        "asset": "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=",
+        "outputs": [
+         {
+          "address": "3Y24IXW57546PQAPQ2SXYEPEDNX4KC6Y",
+          "amount": 47405066935
+         },
+         {
+          "address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+          "amount": 327374933065
+         }
+        ],
+        "inputs": [
+         {
+          "unit": "kl72ovToEz8r+iKvyoza0ePozescSeb5X+macEfetho=",
+          "message_index": 2,
+          "output_index": 1
+         }
+        ]
+       },
+       "payload_location": "inline",
+       "payload_hash": "NbOb0kWu98I8bPhRQ+Hox4vi+CiguIC1iY2ZkO5jJSQ="
+      },
+      {
+       "app": "payment",
+       "payload": {
+        "outputs": [
+         {
+          "address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+          "amount": 9102
+         }
+        ],
+        "inputs": [
+         {
+          "unit": "LY8X0kplUXbqbax4gXnxDgQrJRdiz2Ds0uneSw0iphE=",
+          "message_index": 1,
+          "output_index": 1
+         }
+        ]
+       },
+       "payload_location": "inline",
+       "payload_hash": "9u96370Y448K+netJMI0XrORp/eIQhXsHia8YIenLrA="
+      }
+     ],
+     "authors": [
+      {
+       "address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG"
+      }
+     ],
+     "last_ball_unit": "iLyhIK3vss/PHEb8kmQTMv2tymhz8YF1PP3VyvMOXXY=",
+     "last_ball": "GK0dObabROuWbRdEgijaeMNaThvPsb1OQncKZ73R9e0=",
+     "parent_units": [
+      "5G8BZMeyWsNhcufr9wNTPHNkzEdApJjtx+rk+99Z0xQ="
+     ],
+     "headers_commission": 288,
+     "payload_commission": 610,
+     "unit": "KDpvMWKdNJPE58NwOhR5AgB/o+ivDfG72kVanfstmCc=",
+     "main_chain_index": 12013093,
+     "actual_tps_fee": null
+    }
+   }
+  ]
+ },
+ "onchain_withdraw_response": {
+  "data": [
+   {
+    "mci": 12013079,
+    "trigger_address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+    "aa_address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+    "trigger_unit": "pG2lmUetsXOLPWia1KiMZuAQUTGUJwIgyeqoN/59Lpc=",
+    "bounced": 0,
+    "response_unit": "kbwwI0JeUYccfRBHopN1Gk7pRwLbSKz0Oby8YKV7owM=",
+    "response": {
+     "responseVars": {
+      "message": "Withdrawn",
+      "event": "{\"address\":\"VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD\",\"balances\":{\"base\":6399999990000,\"frd\":0},\"type\":\"withdrawal\"}"
+     }
+    },
+    "timestamp": 1780931778,
+    "objResponseUnit": {
+     "version": "4.0",
+     "alt": "1",
+     "timestamp": 1780931778,
+     "messages": [
+      {
+       "app": "payment",
+       "payload": {
+        "outputs": [
+         {
+          "address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+          "amount": 366776021302
+         },
+         {
+          "address": "TDPGEXEUNXQFV2SVTJEKGDTL4EDFS226",
+          "amount": 1000
+         },
+         {
+          "address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD",
+          "amount": 6399999990000
+         }
+        ],
+        "inputs": [
+         {
+          "unit": "BWqAu7ZZ1IcT4MYpJKyS+tetjtspwxV3we7a6ER9JQg=",
+          "message_index": 0,
+          "output_index": 1
+         },
+         {
+          "unit": "5G8BZMeyWsNhcufr9wNTPHNkzEdApJjtx+rk+99Z0xQ=",
+          "message_index": 1,
+          "output_index": 0
+         }
+        ]
+       },
+       "payload_location": "inline",
+       "payload_hash": "a93LpO3zmspt85EPqY6gITMsp+LLqiFnZ9wM5x4PEzI="
+      },
+      {
+       "app": "data",
+       "payload": {
+        "update_user_balance": 1,
+        "address": "VVF7WIGIHT52JRGKPPIF5WFOV22Z46DD"
+       },
+       "payload_location": "inline",
+       "payload_hash": "5KjaxSkMKzofym13N5XgnT1siifz5C83v9VHlprtL/k="
+      }
+     ],
+     "authors": [
+      {
+       "address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG"
+      }
+     ],
+     "last_ball_unit": "82IN1CFWfks9GCH2q/lpiJEeutyIySPp7hGmTr3aLpE=",
+     "last_ball": "vUFioG2T87KTqQB+TgtZkGKASbm+yD7opXI4u3W66XY=",
+     "parent_units": [
+      "KDpvMWKdNJPE58NwOhR5AgB/o+ivDfG72kVanfstmCc=",
+      "pG2lmUetsXOLPWia1KiMZuAQUTGUJwIgyeqoN/59Lpc="
+     ],
+     "headers_commission": 288,
+     "payload_commission": 611,
+     "unit": "kbwwI0JeUYccfRBHopN1Gk7pRwLbSKz0Oby8YKV7owM=",
+     "main_chain_index": 12013101,
+     "actual_tps_fee": null
+    }
+   },
+   {
+    "mci": 12013079,
+    "trigger_address": "FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG",
+    "aa_address": "TDPGEXEUNXQFV2SVTJEKGDTL4EDFS226",
+    "trigger_unit": "kbwwI0JeUYccfRBHopN1Gk7pRwLbSKz0Oby8YKV7owM=",
+    "bounced": 0,
+    "response_unit": null,
+    "response": {
+     "info": "no messages after filtering"
+    },
+    "timestamp": 1780931778
+   }
+  ]
+ },
+ "oswap_rates": {
+  "BTC_USD": 48354,
+  "GBYTE_USD": 4.03897572614968,
+  "GBYTE_BTC": 8.352929904764196e-05,
+  "+X9n1ni9OpH/0PFXdmeB4f16wSxSivW4/qcyOt1UEDI=_USD": 26.694758371040336,
+  "/1ReF/OW7wud1rqomgWMSeaetx8WjyD6eSTnGurTftU=_USD": 0.06917036682704451,
+  "/5kIHLvQ+3Ui8Y4ibISTzMl7Dqc7LzumuW3G3/q2YXs=_USD": 1.0591115748261346e-14,
+  "/H3aURJJslUMAADH2Pl0lAramRAxkNslUVus1Zm0x3s=_USD": 4.493233917962175,
+  "/HOZkibdHHxUgk9cBgaVMMqqwqaMRNTD4etrapVngUY=_USD": 6.112733121835923,
+  "/JntB+nVkk5kGwO961iZztLC0pySUXq77Ygmh97VBsg=_USD": 147.49923756753589,
+  "/hYmnT8qDvPhKVQCbMLibB47qMu1DnKf0BKzYWe836c=_USD": 10090.221128205128,
+  "04p03vbBhbJaFynRssYgJzLQyx3gvZCHyNsnfuwTV4Q=_USD": 507.60069424666534,
+  "0IwAk71D5xFP0vTzwamKBwzad3I1ZUjZ1gdeB5OnfOg=_USD": 0.11307091919561274,
+  "0wT4tQdPYFDclcmL7VQjalU9HsKirIuVRtdlL0nzgOc=_USD": 0.06162300333657084,
+  "16UOrVNzxEW8qniMFPfB44qltdRcS1PeoBbKWFzNWtM=_USD": 47.37378865152565,
+  "1CisarBdvRZpnzh0RM5fyhQ5sRVJFaTIf62TWDgr7CU=_USD": 16.084397892857144,
+  "1EH1tYWZYjbzIzxn2bGbz6UrTvOICURIMIvJO6I7k18=_USD": 0.0949981497182911,
+  "2Yhd3w15wAKelu/gTC0QCxOznec5kCem3gJIMJWyr68=_USD": 4.102449472259705,
+  "2rionwusffAB8EkuubZY4XV2F4ZRfR0wlLC080kJU1M=_USD": 2.4169981359937744,
+  "332P04zGk9dFVRNX4qMTnAd+eQJLlRkFPw4fPy7T87I=_USD": 272.78540505264067,
+  "48H6E3pDj+dtXh+3A25MB0DbJeH8dlJRvUapVraoGXM=_USD": 177.83859355800752,
+  "4t1FplfMcmIFg9VrTj0CiwS6/OfWHZ8wZnAr6BW2rvY=_USD": 16.839042760126706,
+  "4z0vIgVQFnoarzWV0uZPMooP9eDlAldPowkQURtf9Ks=_USD": 226.3317904286588,
+  "5P1/Rd52FtcCYMdQAvYqZ9XzL5F+mBl0+v7mcWdCYvI=_USD": 0.26881339088835843,
+  "5ZGLa+j+n0X00ULyIHcGN2qitQYh7ZiWAV0bXnre1Vc=_USD": 50.600525729557674,
+  "63yobG9bLdynu6cGfmsDCXiAWDKpqTO1aniSYUykg1M=_USD": 16.136151072,
+  "6YKc/3NW3QE0yXJWX9At2g+ltwe9iN48pEkQFbWjSZQ=_USD": 21.498103792800002,
+  "7Hkyo8neOMpZspmPkYaiDBmAUHRgYKUJjPVr/BUjbvM=_USD": 0.04466238140497779,
+  "9V8nZuKfa8T3Hr1+40SXkkPeCS6w1+xkRFg4iqk9hws=_USD": 0.06352518154795475,
+  "9iPhTGoaXJp9RWJbfUdA3DClKSWHBiOAG03L4wO9VYE=_USD": 0.06917071267887864,
+  "A5sDMHjclmdezHF1bMIijuEKTr9PQk96rp3VObqM3L4=_USD": 21.075788649220154,
+  "A915azZUArcFkrhe83y71ywzwljD6SAM19vz8RVaOFA=_USD": 0.11307091919561274,
+  "AcPeWpaxV/7Uf1Nd7qATBFznhM2kE3dW/xm/sx3dALc=_USD": 0.01840045335725623,
+  "B0gczposuz+BmXmzPVrCYBqC0Au82GPhLu/iSR7Qu7I=_USD": 0.2813154422535211,
+  "BHFs1hflD8Ah0uxgZKgt3VxYU7IKdfK7H8zrJB67ho4=_USD": 4910.4222539157645,
+  "BL4R/w0zalvNTqWd0R2PEZ4L+bFQAKdfhpoumUSiD10=_USD": 21.067848308589557,
+  "Bow7g5NzCft3iDMwI/m80fPuGU4J9VZ+imQyyjUjKcM=_USD": 26.691868115973833,
+  "CLRouG1pCUOCLP152W7/fBvK+DaIPEDhJw5MPtRmZTY=_USD": 0.21173867508560001,
+  "CQqhqfe36Wiu570gKYpCB70Z4tdrx4l0/V8ouXRxdtw=_USD": 12.08398203431195,
+  "DInnmhQVcTV+OD7ZTGPLUddiF1gTwv2BQ1GqfAoxZCQ=_USD": 1.1686120843379428e-12,
+  "DSub+EnsAGjijMsuWnxXHdr1ChLrOPSLWN3TBekqOMM=_USD": 0.2066668925714286,
+  "DWHxguTkf7TyqRwR4UqefuB+T1jqPAoeYO8kUa8f0aQ=_USD": 0.06788688503375137,
+  "EaQwKwWXuAIrKWfWRxXpVhqF014+q2zshDORBq/BNxg=_USD": 3.259632568139244,
+  "FB47ak9W37b9Y/PUAkG5g5vhtgs0qXpbrI9MZzpaF5E=_USD": 1.2025788998434441e-11,
+  "FBJcq3QLqrdpoh5vCz7WFMdinC74yEFtfH++HZkcNRQ=_USD": 0.06904396718532475,
+  "H3yTRHYmq7lSE+0zLMPeMUV0OocdWLgahNueoefb8oo=_USD": 120.77791738250048,
+  "HPc2Gq4EuFQvNZiG9jBMJJpMCfijIxeIUXH4bQQkrg4=_USD": 14.764901729091427,
+  "I84mEA3cDcfp7jzAjFUnbyvIci/a4+L9BqEO3U/LNL8=_USD": 194.84069822762757,
+  "IpO7JJ0r7+Kq6nqKSr8Auwj8t+66bt/76rFiGzamrSg=_USD": 15051675.94409805,
+  "J8rvMMrIod1vqM6f3kTL8canhak4k3TdBnHtCuC2BiI=_USD": 0.053625238345607666,
+  "JQ+99D20Pc9ualNUSXoWb0UjOITXcUu5qJ73mvQj/UY=_USD": 4200.770039100754,
+  "JSVC8gpIjNHjENy84kYsCvzd5UTXMlYM8DX7O/C5fWE=_USD": 24.50828263168,
+  "K3pXf1819uTPbg2C9psz8cBfQYy6AeNNp/lLlKKsrs8=_USD": 180.18352336293393,
+  "KN2zsJTRRoS+t3YeLyinoQfdXazOF9Lwmkprgzo/4Mw=_USD": 0.0005755037941680001,
+  "KUcsfFYtmQ1104bbTccAGPiJnQKwPY96lZ2kas/Ogg8=_USD": 118.54847948188208,
+  "LiQyxMFYkR5vKjQDzJ50uPdAVI43JEuqzPsBC02MmLQ=_USD": 5147.090121893224,
+  "M4e+qKv/m7MW5pq7x9RLabZyPYHNgWyifLcw77zPPLg=_USD": 0.06963084090640001,
+  "MddkBWQeqp50dHes/7thDy+JQMGS5fLCzDI4RqhGlkE=_USD": 0.00024427365868722226,
+  "MmUBRd5HaPP8Rh0/11a29ZsqOPmSsm0TlGtj5ftdqQg=_USD": 0.04560363835853334,
+  "MuWHKWJjs8WShaq0XnNm74xzhEe0RjcxYB2rw/lAwBs=_USD": 1515.2070323472092,
+  "N0m5pYbs3Yh/H+QREqogThGq9U2K/IER8hZkomc2z+c=_USD": 118.54847948188208,
+  "N4cd3XBck0zm2wIcUda31+uzDwHtUTp582v/klqZb3s=_USD": 20.489639315999998,
+  "Nvz5JgvHm5InDFkWveBQY0RYR3a1ososUifb6rctbYc=_USD": 1.2202254206836456,
+  "ODH2YBWnfTKRUjDJtkDdHdWHWjAP/Gqk8wXpFp16CTk=_USD": 447263.7551183658,
+  "P+bT6OZY/eR765RrBORfAUl27FU/pAU10GMkuLc3s9U=_USD": 254.3943069930435,
+  "P3a+J2ALWSIAMGUvA6MN3zRsQrVS318E/i9kEPuIVDM=_USD": 19.963361581461015,
+  "P3s7KRrw5cO//qsXnW/zjWrKn0wsrTl5MwIX9c2yCYc=_USD": 60.967672521729064,
+  "P6WoFfx3aItWNn0X+j9F5etLfyZvA3sZhUUY1L+0H9g=_USD": 7.704793560952381,
+  "QbpXJYluRijUtwUV3+E86sWO9Htst4yD0MgbN5ksf+A=_USD": 26.95071165162066,
+  "TJON4xaLnKFm/1t0j5ZqOpjNrVHB/lYXk0/75mn/Uhs=_USD": 379.55374353752154,
+  "TKTmSpLhY2CF8s93OSVJvp/0e9pxrIeGrUm4c1svOLQ=_USD": 123.55871850972962,
+  "TLb4FqTdkb6TPovLNHHPpskcNgrGGmetM6esMCnb6x8=_USD": 2.3917984460111024e-07,
+  "TUTXt+hZTTqH9KrsO8ur6jP9rOu9kisXCKSdd9L1GJs=_USD": 2.328213705248862,
+  "U8XXkYaeWo39v7MoX1mAoAk67nQ5aEGBHbNOS1JAp/E=_USD": 7.502706869242474,
+  "UX8MryhqdD1oWE+bP+lN8vMwqVbza8BIcC5KaCGO40E=_USD": 12.768079289366975,
+  "V/jyPXbGIoRhfBXCEMP/xzMzaAsYC4oT0RWzJhdJs0Y=_USD": 0.054079080413898306,
+  "WLu7SV4bonrtE7xmfwJo6usHdE8LTue1/E5Dar0/cSs=_USD": 8.04458101857941e-15,
+  "WXGtkmJ6B9IhbqVGS3n4002A18Eke17B3u6cEc8CgGE=_USD": 18.52642621334292,
+  "X0OsB2ANpX29YKpcNvRSXtANgWxk5vYp1xn87R29Gkw=_USD": 16.084397892857144,
+  "XVcOuPaeqFfCMcK+ctWYmeNOcLz1xSSmXtzGkP3GGEY=_USD": 34.94582598231579,
+  "YtEVK0inFAj3cQ3CPkJl5Kb8Ax+VlI/dqcOb6GQP64k=_USD": 2758.329378830908,
+  "Z01x4iT44cwhUniC4mwO7TjsGZbMekthprzcYEIGDYk=_USD": 608.7775653042911,
+  "aJ5MFakXlZFSRjsKv8z3ergF9XNQomDHz+9fWzA7G6A=_USD": 32.92503934322559,
+  "ah1Ac+uWLSAnlLwf4stfks2UKgrYFZSD03VdIXT/d8w=_USD": 7402.8454989894135,
+  "b8yKH9yY38KozU+ci+JedDMPhgOPd5XRwkYPB6SCAXI=_USD": 1.5156719378238344,
+  "bQqTZjsw3JneuIqt5xUTIqCrUrR9NpNxCSHaKJQQ9qE=_USD": 59.975012,
+  "c3hJXqDTLlCLV1dHH5uAQ3xBaA6v4YpOwa93I4W+PS4=_USD": 56.48337274285714,
+  "c5hA7FPeTfMYIPYYDAO21O2lXb3ZkEUYde0iIGoUhLA=_USD": 138.8325103908,
+  "cQRGwGxGrOAcbQB4Cc5MpYq+o0sFsAHm1AKkQLtG+IE=_USD": 1018.686,
+  "dHSlbdPnTBfKiUkGNaF5GnBuUOZSevOoJGtiAWNGKWs=_USD": 18.844752108924098,
+  "dm2X1Edk7zwIFojvC/hOMqf1Wjn/oHJIGfM6s5sCBwQ=_USD": 26.922953948385103,
+  "eCpmov+r6LOVNj8KD0EWTyfKPrqsG3i2GgxV4P+zE6A=_USD": 0.3061656537733334,
+  "esC8JlAMSFER0VTy34d8G4aBySJAWAvIrNYuingerk8=_USD": 54.570916278543535,
+  "f2MRXIFTXNp7YO6Y6cBaaRCSckqp2ClUALZWG1nr87w=_USD": 4.375552054331624,
+  "f7d3bKY0hMc3z4bybUwF4MNYGjRSHY7AraUBWBpIiok=_USD": 0.07496462697212508,
+  "fYgAUsAApfJJfcR48dqKm5H599UgW3QtPnG1O92j5aw=_USD": 2409.0159390791628,
+  "ffYeWeN5Y16DzafTskwFIKdTNMZRsSgVe+iJCOJWIuk=_USD": 0.09642551465673685,
+  "g0Bg28oellWIiPU3ocpIfzSfjtCW1plU1Ja9EG7Aspg=_USD": 4.06488415170908,
+  "h28MjH8uqdWoQ/XFMX1FV84/Z3k3+CSVT0F8Qq3UVCo=_USD": 0.24734221798150338,
+  "h6mYASGX7ptUsf6HGv0r1sxeYg7ruR1S6PBmqFpmOHQ=_USD": 0.053625238345607666,
+  "hHV7owpFSiOQhd5fLLjom6d8TZgl+RiiOJpvnjDOnGc=_USD": 0.40568951992,
+  "hKOtoCUIjL1SMl51+xwbFDEOvQZ54DiqdmFSJn2HINQ=_USD": 7.211022667412907,
+  "hLWVGoDVso9RvGDvNZnYI5S7f07f3VklT0ViquQ31OA=_USD": 51.929756,
+  "hkQVsoYuimdu0ipmKVteU0Whnkhz8XNAKqsw8Nl/8ao=_USD": 3571.422879377432,
+  "hvoh6+rFuaiXbDijCf7z8ttJBwzuzMlqt2CkFCR1lW0=_USD": 34912.36857667645,
+  "i2u+xbd/bo/dLYVaRr7fxfPhDP2cYGV9Zk115MBTKnc=_USD": 6.282389053248698e-05,
+  "kJ/2JkNR0i8quYMA7tWCO/fcOVEyPJMrFg9uAmz2Kuw=_USD": 2227165.235682552,
+  "kWmWBW8cEIs27FQxw08EUSnR884MYbRj5qtWl/lu+D0=_USD": 1.2055721176000001e-11,
+  "lXpHJ/dKh0Gi7YomqjMdQLGd8bFCZMNhHgGvzr0lUig=_USD": 131.47824828757973,
+  "n4wyr7LfGSdwfGQpPLe0Hc7Q6VTNIMdX7XxvBT5+L9Y=_USD": 6.5120732932,
+  "nNeXTpN+1dZ66xtdhHa46zBBxvQiQCyHJssTD5dwtR8=_USD": 5.7390450665802126e-05,
+  "nr200DnC6h5NxaHunoEHkiI2cdPIwvbh2BhmSc+iy/Y=_USD": 0.0021095445867333334,
+  "p7xgn+Yu/XAPb8I+c+cBFPlNCIF/9NVNMPKGvYrz4xE=_USD": 1.9630053479629381,
+  "pVAbLEdq2qcRZ+G2RvaeArV8Ev6SDBZEnD5fgwJMB5U=_USD": 43320.918068231425,
+  "qHULmyVMK1KNlvPJIsTZnRx3DMnahtSnqknrrkEfQYM=_USD": 218.73198635120002,
+  "qXisXb20s+zgZadFTaY5CxGjZTA7PE80+DCXm5uYhoI=_USD": 4.19557507528,
+  "qi93eidNooUjneqPNUs5sdRJgQCNZfTFCYzXIPv5Gsw=_USD": 0.12170685597599999,
+  "qj+Bqxg8oiyhds5XiTszLKzbUscx1az81hCGMX0/iZY=_USD": 14.079575620294781,
+  "quDyKoFEB5Ww27IC9XKd9Pixvw7quvyfiRYVyhZZsiU=_USD": 8.015155381983334,
+  "rgd4SaiDBrY8L4BYkkWBl1Of9BuGXwPaACD5qu2h+pE=_USD": 0.014540451826086957,
+  "saFIWxcsDwm0/l6JvYStZih236M5j3HjavNcaSZITnA=_USD": 2769.337219290601,
+  "saVtQuIzfc7+H9Du1ehV8HgT2k5TtGWVFocBAUtUHlU=_USD": 8.289048588,
+  "tMuynX3sHToCA+qYerF8h7bj4BXcBrbgo+d5WxOsSJg=_USD": 0.20281539142329247,
+  "u6uJEEvRitLChJBKdfGatirsAB0yr3LEzrjl4aPV5uw=_USD": 2671.98355352021,
+  "uk6E87EozOFh0715ubHnB6jY8mnScQQD0jdU+MLW6y4=_USD": 0.2882916459320001,
+  "v5UKNfl7vPI7V7axdhR4QTCxWglk5l6VzLIsWQGGhVA=_USD": 1639.16506912,
+  "viWGuQQnKBkXbuBFryfT3oJd+KHRWMtCDfy7ZEJguaA=_USD": 17887.210181818184,
+  "wHzwUnmlgo4U8sLlSpL9+GFxyedh3hZtjoEQM0K3TFg=_USD": 12.08398203431195,
+  "wdCIncN9KcFZDdfMopw7mWiTVScW5mUCMXPiLVObNa8=_USD": 41.83747669359851,
+  "whhEzaermRqpF4q+EmdCvazqw6WchWeHQhBRSGFgUDY=_USD": 91118.36625971143,
+  "xCfa6cqq1qJRkHJFYJE/+7qAhA7m7nCUZOfl69b7Xtg=_USD": 50.58101592505696,
+  "xgmjTZN/nQgsilrsWV3CrFHgA33hYudNyzaer/+yaoA=_USD": 41.074861078635514,
+  "xj3mBIFQIWbwyoCwridK941D46bqklFf/1nctGgXiTo=_USD": 10.897714747101162,
+  "yVP89X/wYcvPm5zzhffLnz7Rt+4EdrfDJFJaQc7dSc4=_USD": 2.1724486346224174,
+  "yZXvEHHPSEGWFLNuNY8D7U6ukyytHOFpPw/ntpImK9c=_USD": 593.4252803048,
+  "ymCWKx3kZg06i9oG5c1n3K+BdsCz4uE32hZ94sT3CsU=_USD": 1.1771815259125292e-05,
+  "zOV1gwfK7j7coE7h9mY0ijqz4wrMLLXrKngokYmDGls=_USD": 0.05124421152215443,
+  "zVqtlrhFeZA7Cr0bCDZtaNwiI9UUAeDrs78T1yaZjb8=_USD": 0.2555179136122118,
+  "qlyp0+aY9Rtq2py63p0VXFHSgyXaE2xZ/+eECjv7oPU=_USD": 59.53334423739896,
+  "25Sz2z0oVyb0FNs8fGFo4iI+dOxWbucIVBW6J4la5vw=_USD": 8.718437417214357,
+  "2gO50pBk2osbkTBaOh9Qq4lmfbjj08ckCyhtLqh4OHo=_USD": 3.0760582738489113,
+  "9METL96Vco6XHERukAfDEfpsPqNDMqpQCUYGUMvBSWo=_USD": 0,
+  "iriEhDsrWWqNiMPhWdFuDIV0o7zOPkRj+dUco2trkws=_USD": 0.9806376352836523,
+  "LL0yjBh1IaHlP9nSuNI9C6bZvm4N2F4xqEEZDR8mESU=_USD": 6.789453786112789,
+  "xwoHntbD0oM2dy1p38+DPfPFl5DaRGGANAMex1FRXBA=_USD": 19.767633396607735,
+  "HOVkc+1F2+bYLAsUyMnf4YyZqSvt7U+jqor0uniK5Ls=_USD": 2.3649131569994688e-09,
+  "2uDtYKgrUcERWn3/JA0/1vrN6gWPrXPawpX4L2emw7c=_USD": 3.881065668988554e-09,
+  "LexY3uZFwpUJuiqZLnH4JRLz66iey0ZaS/+IJ+sqpuE=_USD": 2.914063643860074e-09,
+  "2Vmue0NuiUvoBk6BhCIlxuNaKch168SEDFOksPGGp18=_USD": 8.706215163049846e-10,
+  "s/71GTK1i/2mwAWKUpeXmzoY/tC7D4Fb7nnpkXTIytU=_USD": 5.642008968008946e-10,
+  "5NGJxR4Xsm4DNv5sVpHvvGq3HDN/HLEe53lR86QElq0=_USD": 2.3249206426163823e-10,
+  "zg0hzTffM6XwhKdvStyf6t/gsn1sbgLoqUANarxVZUQ=_USD": 8.206387097780458e-10,
+  "kp9qGizk/pttOMf+wb5AA9ofKnrNhC1XOEX/LJDPA3M=_USD": 9.001323900123883e-10,
+  "uNynqWdjeoJOF0vTnbVnr6PwfahsFu2RefP/JV+V6GA=_USD": 3.301774828101979e-09,
+  "mRxP9etS9+yM0x0GT3UyoxyTwpzYPab9LaRgD70fVvc=_USD": 1.933068664561944e-09,
+  "tewC6MLpX3ft78kg27gNKZyfkUK7SFgMQ5LuuWSbt1U=_USD": 0.025026711575619705,
+  "Tu86L1o9mn5g9MaAn18SaGmtudLqMeIcKm/vLkUJ3SY=_USD": 3.2703102975049547,
+  "1gglOky5XIH1h3QLh2rfs1SSb9dtsVCGJPzv7HaES+8=_USD": 0.09593529311075381,
+  "BQ4WxXvgsnrFjZyzUXGOtrtrVo1cWvLURCqbiqdWMBU=_USD": 1.9088776740837855e-05,
+  "O2U6LYIaopZ+NQEHT7GXDgSDpAxELhqieg+eaMp6gLE=_USD": 1.5362068359323474e-05,
+  "CuxoPhgLv9LW7VEPZbRXN7mQjiReuNhuT7S2xem1xTc=_USD": 2.949132650790425e-05,
+  "BOr+5fwuQa9NtfDbb1E9ADhtWPCEw8dNtGPbm86AcDQ=_USD": 8.675519272823692e-09,
+  "P41VzCfd0PPgfUzJqfgxC0Pw3+wKyfPBe6u3Qu9UfO0=_USD": 8.199016438689403e-09,
+  "LB1AWWhn4TZC3Vtp/70gnxjZZY6ph/WwRCt8wAaSX6Y=_USD": 1.4170248190620889e-05,
+  "WB4AuKd97jr/OSgwasYPcN2zvLebBjb6taGA8mpdzHA=_USD": 6.194384254253179e-09,
+  "AHVV8Um6AwHY9/nsX/YMZkWSBptWdn4g9aYVhNLcUWs=_USD": 456.71,
+  "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=_USD": 0.999758,
+  "Rqd8mi8+pOnlieU13G7RFFBJnY71D2/opd3ssaEcMZU=_USD": 0.99995,
+  "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=_USD": 1529.2,
+  "sjQqIb3eWczrFXcVqhqETeuxmss+G1SO/OSjxNRBPtc=_USD": 700.3709679163263,
+  "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=_USD": 48229,
+  "3WweeKWzl/RmG5wkZ8XQ4XKg8BbGKI756JMJKKfbO2A=_USD": 1.6573149508738649e-06,
+  "zN8X/+o3iXuhmfwNMVcI+pKRJmzLvFbrJ3yvjCHbRBE=_USD": 0.09390042961210798,
+  "3xfBzmukw+JfU1CA0ulXBnIojDG38q4tnA+hOA1ighg=_USD": 1.4432687405394177e-07,
+  "tfqJ1Z0oIG1gdQMmwk565dsr44CfaJJxn1t+GDXQ1Jg=_USD": 2.431160990710824e-07,
+  "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=_USD": 1.95466876503129e-14,
+  "K3nhaZq8yAIO1YthL1Z9VmQNRv6dHCPonRlqKNT+P6I=_USD": 1.7774715906877792e-11,
+  "HoKGB+QQ8+jZ4hZHqvZwNYcsrbP0Njztxn6t4BQro4M=_USD": 0.04390007040427398,
+  "++OFClOWWASO4wcyG7aghdwwtmhcODzhXkOSH7c1oRQ=_USD": 22.229582695770773,
+  "yuEojU0XlavWIdTSWlDWRXvBYaS2nLr/H6xaRDMTT5g=_USD": 0.9154048538557944,
+  "hEa773WAQ7AW23HNeHGreBm9w3vfwgv/D8BD7eyTJfc=_USD": 3.9925070448942526,
+  "AJPgbGGCu3/ugLW9QT5gMiI2XswjqXAKPtqYc8oK+HA=_USD": 5.1478018824192304e-05,
+  "UwA7a1/wObiBzK4YnZa8iQQn5hygGFUXv/cXpUIIlgA=_USD": 2.904861552046309e-07,
+  "kNWO9R4/oiZ7m+3k4RgBxR2Lrdb/rtfIYB2XKVytCc0=_USD": 5.123025531041547,
+  "rkLRiM+QHI73J4LxvOWj3Qu4Sqpqsg1WDNqaparKfAA=_USD": 1.947516867026232e-07,
+  "KMt8I2XieRnFOEn3xmDcKM6kkgS7RD7KkoWHVoL770I=_USD": 0.004925855636868797,
+  "UU9I0Na61PKI98uzbWYojr+/v2SUuCOu3Zebu3VNkSo=_USD": 3.1802807812062866e-08,
+  "oA/A7iAFWdtEX4y0FJwshzWOA3citlZTpoyNvbn1b7s=_USD": 9.77334382515645e-13,
+  "IVbn2nNRD2f3XsPHNEgY2tVenngw1AzpJcFMumvZF3o=_USD": 2.7643190039061853e-13,
+  "5Ol63Q6fNyXd8PwdTHa64tN9y9DAsGHqR0XRtoFW7bs=_USD": 0.8944355070211577,
+  "vii38wVxlw4eyGzZrF8DXCJoMN3hibE5d+CEmrcQAyo=_USD": 0.0001803254108693012,
+  "6llzwFRkeenH2LECsviW19hdRL0uxc+IHfjAooUO4O4=_USD": 0.9541553511671109,
+  "Z35OTOXFu1TVgfvniZsg8pZY35kKBxME9swo7OwJQuw=_USD": 3.318199420463488,
+  "b68GqdLEN49NJaxkZ4ZGztmnwiwFqM3uxMv0Qj1Ynp4=_USD": 1.6155743869704426e-10,
+  "to/fv5R0Ww+O84SKmySbCAjdFqB6hj9h8tNlc9M8bG0=_USD": 1.6191866430539605e-09,
+  "Mvgzp6rXuilmt7BXXJGnesjGwM+N0Hog0bG3LXv7MP8=_USD": 0.0051898052212912184,
+  "UJi0H5M29EpJJ9wuQ4rPoMgXfVctW8CmlcJAXFNHQHs=_USD": 9.77334382515645e-14,
+  "kBH9dNGm99CpFw/ep3x7O8UKO1mot66Rx4z8XecdhmU=_USD": 8.741544376250142e-14,
+  "fEp6xijf6poHYonQG2cPoBgtqoYwCRlNBec2qK/4HXU=_USD": 1.0835982159741924,
+  "fAmGezsOuWr6TEkUmKA6zYDZUUzeE0j95pvPgIcgTkM=_USD": 0.0043091342406862505,
+  "AuPo15GIXxi9WxNDnYc+RIx0rrBSDaHCNdAOIXPiJeM=_USD": 2.9492643712645863e-08,
+  "bw/c669nhPcgKS8oUMTfCUGmojoJRZEAVcFQ/D8Dm6Q=_USD": 376315344599.0865,
+  "64jfB9g50Spq4hXpCgmUb8oy7N3ROU3c1nt/KQVX8S0=_USD": 0.00016596203904937603,
+  "oBk8tCOZhY9Y1Rq/JchUpLG1bH1ljB9T+naiFFkfzVc=_USD": 1.1225494324595485e-05,
+  "pJ21aMKPXRUUk17lG/m4WegoFm0NUPGwFe6S/B9SBj0=_USD": 9.773343825156448e-12,
+  "lecf0plvu11ZkYfMmDcx49eko57VTQg5ZJ4SpSvijU0=_USD": 8.741544376250139e-13,
+  "4xntUEnN9EXQRKRAX7IIp7Av6RXFe1RzTgwytbCzR6U=_USD": 1.686139117240995e-06,
+  "T6nYoTuEFYKNcwnxZVeF8P9GC7EO50cpEBkqkcjKjE0=_USD": 9.77334382515645e-13,
+  "VocnhvjUD+nXvCulr+cuy02+9idVH1KMcVSjstVtnlo=_USD": 2.7643190039061853e-13,
+  "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=_USD": 0.03926026586431264,
+  "243S3rLz28JmOkxwakIkyZmvlbV3LcR5DNvWi9aAyTc=_USD": 4.210176808442728e-08,
+  "hPutBNl409Sy91myOt1wWmayimKmoFAES/9568vuAuc=_USD": 2.581099760179852e-06,
+  "CrSAU7bQ1rNcE4dvlhgBF2O2ZU2dbYtThQ910FkF8FY=_USD": 3.9093375300625796e-14,
+  "aIRmPI5UjsDLpbhkrmLMeuC7aDVivSthyhfSwo+3vWM=_USD": 5.5286364440778835e-14,
+  "hPmuKsfVWnWjUIDjeQE8ATDBT7nYbgfyy+Tz2hHDawo=_USD": 2.581215059664814e-09,
+  "jlrhHdRQha4abZhP6un5Gjvwje80KCgDgO5mA5P84fU=_USD": 9.668662389948437e-07,
+  "LZ1kBjAxyDOzFF6iJIELatbe47FmwgFUp9SSnb7UdyE=_USD": 0.011418745795451062,
+  "lPoEmreymRlvZSNJsTlokSjBZL1bZM9IFj7zWAsdyzg=_USD": 1.3582350057801895e-05,
+  "KxyAj3Yk9OFy+cweRFl8yjwYEmeg6scHoRXJsExun98=_USD": 715.2789267747977,
+  "1Rw5RpmwPystzAn7nSuZyAnjr1skwCIRFcQmTAe5ZQc=_USD": 9.998874419805447e-06,
+  "3XF+1slNoFxIVPvRupR5uf9AXluOm92nobzKyCCSE3c=_USD": 4.038571828577065,
+  "oYzTSEIvloW4P+lYe3J81FC6xvYJ5cD8BHMUCDCidl0=_USD": 8.078441832990584e-05,
+  "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=_USD": 6.697632378933433,
+  "glJs0n16njeZG9sIw5n53ipeYjjeXTe9VvATpX8/y48=_USD": 0.22243216414239006,
+  "sBfPv/5CQEhJCHpihhcMa8OZ/OKnGTjVJCUQ8cqI82g=_USD": 2.7996015665515325e-10,
+  "1v2HJJrlTXHeHjJ8PnZ7GQl5JguvPUCFvmeuQIoguGY=_USD": 3.90933753006258e-13,
+  "ak5vhkCU6gBserhJO8/Axow36EWM4BVDOhzB7aQOHYw=_USD": 1.7483088752500283e-13,
+  "8NgjxC+upBpN6ZoeCiaCLWE1XFkhlK+4rxB1kN4/Lys=_USD": 0.004059170459268432,
+  "NCx2LETma6vzYzGB+qYOtk4+R2bImHRBnIV9WWNaQD8=_USD": 8.102210372285697e-06,
+  "ojgx2jTzE7UyW8n+ZkfRBeb87PUYq5a9HTCc/4yb5qQ=_USD": 8.335429621150797e-07,
+  "q6FlGcxSamkLDe2qo+zCHga3bFnWWTM32E74nl1hQHo=_USD": 3.90933753006258e-12,
+  "3Nk5NWzs53WUf5k3P1CgwY79s8RHzJk9xChQWphFLjk=_USD": 5.528638007812371e-13,
+  "HRvZ927EJn+o94+cVoBFdk5+xjZcdLAJzzhSfOF0SAk=_USD": 3.447864337169498e-07,
+  "Pk6hUQNphGiNmMhRd6mwBU+LjtpJ1my4ZCVpbmdGG44=_USD": 1.95466876503129e-12,
+  "gtxO2wgEplbKI3qA1VQ2gqK2+J9e3PuPvDhyO1kO8VE=_USD": 3.90933753006258e-13,
+  "Vy8qi2hcTscFdO9KBIEUK6X7DO9qohfavk64DRI7VCI=_USD": 1.92969616121409e-07,
+  "UWkb/dR5Ssezzui9CoIblCVpJ4+9j7x054zpE9fH67o=_USD": 1.7004478669224416e-07,
+  "gnyujOHw3fcfei5fGp3rq3C5yJKRZCTVz5UfIpo1q9E=_USD": 0.0051569991485061846,
+  "zBev/ZFIUTr7Bj37T1CSr5AbHiZpAPlWhVm94MummQ4=_USD": 9.204669173037681e-06,
+  "Gno/c2L93gCSfeko3126fRgqdG0yGrKbwagloIGKwUE=_USD": 0.9058542528166088,
+  "R/dw7iUdsa9eGscXyJhydNPX5pX+calbvYGrR6Co/Gg=_USD": 48551.01083115736,
+  "TgGEpc402EO+PzwuZdmIVaOoWXs67lJxsLJ3Am5OrOY=_USD": 2.9581407787433515e-06,
+  "Npz8nqET30sLtr2pnSGHc1xNHbxewdybFZzwO4g/GFk=_USD": 1546.9490757894332,
+  "VznLI8jZrJvTf059lyqBJwqDyc0AzbGPYu2eMipCRbU=_USD": 5.123357194789448e-07,
+  "QSm+pB6VFLRcLUc1up/IlybWPUqzV6BYhG7HltgawUE=_USD": 0.006510335109389361,
+  "4DODgNTQgXMTINuKiI5cwFj1FGhcKLZPrSlAksffiBQ=_USD": 3.2541281055934545e-10,
+  "XRr03wOjVkrSqaUCCsKauDq+9O069iVsTWWPFRXCcaM=_USD": 1.0639036340744243e-07,
+  "Lyj4q+q9RGwGJY/8242zB/mWvJkhMlHygKOs70GbolQ=_USD": 26.979448150427697,
+  "ANBx3WfIU+Y3she/ATD25mml4L+TqJ+qfAnkXWhNwpw=_USD": 3.5030057330680324e-08,
+  "qcR0LTnT8+z9iCmpKzyfSfcUrS+zi2677+fprTBs0As=_USD": 1,
+  "swRiXPWyqNRFHrEetfBEnb55R3hUVhm5QH1L+RVj+B0=_USD": 1.4053939361042295e-06,
+  "SGPAq6XqVOCL+tZYOinWRIT8ZKj7tXCD19ubsXBFKcc=_USD": 8.47380659109358e-07,
+  "gFlZO0mYDbSeiRhuFFjPteLmvzjUKk2qFRD5odCbDOU=_USD": null,
+  "cQZVAFFh0Aaj5kMMydWoTqcMDxpfzGzEZhhEaQSVbHA=_USD": 0.016122458385831172,
+  "vkdLBK8BDOC+/fRDREoEJyBQhmtGFBrvSLFPiZ3cxU8=_USD": 83.70848000140307,
+  "aGRnOqwqLzY2Fi8Xy64TrXPXRNYRX4uXd+xBDM1jTVI=_USD": 20.10893214294854,
+  "d8nV6/5phQEhSoAQrXLXB6qXJEPXNszwMPNsH+WPvT4=_USD": 0.032207506433310044,
+  "t6q/16CkxzI8kZO3+EJy4wjUG2wnIJj19KA/EyrHILk=_USD": 1.95466876503129e-13,
+  "AbBrXzvBhpJQTbup0wPsr14bj8HttRLkKgTJDA5ItFo=_USD": 1.2362409408858362e-13,
+  "9HdrljMAeeBJnpWwyT2n+4pBldnFfbYFGltaT6E4y6g=_USD": 1.6688123401576305e-08,
+  "J98n2rfwcEqxSXPmoyrAezPc1Q4X6CzeZdygAe2IZaA=_USD": 3.99979786983103,
+  "F7p92HE2Z8B0hfo7PShrxR8AGy+1syxcM5RkHmsesAU=_USD": 8.278953764231503e-10,
+  "oCWNRNNrumaJNxe614zHTyEVww/if0ff4uEfLGWV9Ec=_USD": 1.5132904640657848e-05,
+  "2zJYkBqT6Sy05ZUdxPvS4tdk0+L8GZiN2octjlEDW3Q=_USD": 8.077944497183159e-09,
+  "UonMVVwFxcF4WVjSCFQa/fASrFrkHsEgo5leBbDNWnU=_USD": 0.054938891465218034,
+  "Hb7BJ+YWfgxH0rKKUBno6c0zmdnMtb830aQPlP7y5sk=_USD": 0.13391904183561548,
+  "PV1UH5DWPlxOIqO8KcerwgsL4p/MyCF+xvohHQyaaus=_USD": 2.1047085900288404e-08,
+  "VtTBpC56gZWJ0wQX/g9MEVyO7EmXtQZPhUIyFgseT/k=_USD": 7.467918753731788e-13,
+  "1pNOIDLtzJXNnyDRmjLCpo/QJ2545iryVMK4R6wyMc4=_USD": 1.5740532304032857e-10,
+  "SYsAo+NKlAUFkuPx0QnzndtwlUySzksmAwE9PK5TPuc=_USD": 0.4275202970941637,
+  "CZVWarDw+M6qCfhU1lqXuBoXmCASZjPGFxS+c1PjACg=_USD": 0.8550405941883275
+ },
+ "oswap_markets": [
+  {
+   "address": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G",
+   "full_market_name": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-GBYTE-USDC_2",
+   "market_name": "GBYTE-USDC_2",
+   "quote_symbol": "USDC_2",
+   "base_symbol": "GBYTE",
+   "quote_id": "qcR0LTnT8+z9iCmpKzyfSfcUrS+zi2677+fprTBs0As=",
+   "base_id": "base",
+   "lowest_price_24h": 4.005769540291206,
+   "highest_price_24h": 4.10470677120501,
+   "last_price": 4.051214762533995,
+   "quote_volume": 342.1097,
+   "base_volume": 84.282870563,
+   "id": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-GBYTE-USDC_2",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "qcR0LTnT8+z9iCmpKzyfSfcUrS+zi2677+fprTBs0As=",
+   "market_url": "https://oswap.io/#/swap/WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G"
+  },
+  {
+   "address": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT",
+   "full_market_name": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-GBYTE-WBTC_2",
+   "market_name": "GBYTE-WBTC_2",
+   "quote_symbol": "WBTC_2",
+   "base_symbol": "GBYTE",
+   "quote_id": "R/dw7iUdsa9eGscXyJhydNPX5pX+calbvYGrR6Co/Gg=",
+   "base_id": "base",
+   "lowest_price_24h": 8.259026695631635e-05,
+   "highest_price_24h": 8.797008403221714e-05,
+   "last_price": 8.342471190412288e-05,
+   "quote_volume": 0.00515224,
+   "base_volume": 60.62046365,
+   "id": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-GBYTE-WBTC_2",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "R/dw7iUdsa9eGscXyJhydNPX5pX+calbvYGrR6Co/Gg=",
+   "market_url": "https://oswap.io/#/swap/2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT"
+  },
+  {
+   "address": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA",
+   "full_market_name": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-GBYTE-ETH_2",
+   "market_name": "GBYTE-ETH_2",
+   "quote_symbol": "ETH_2",
+   "base_symbol": "GBYTE",
+   "quote_id": "Npz8nqET30sLtr2pnSGHc1xNHbxewdybFZzwO4g/GFk=",
+   "base_id": "base",
+   "lowest_price_24h": 0.0026037675375818626,
+   "highest_price_24h": 0.002724150059814762,
+   "last_price": 0.0026037675375818626,
+   "quote_volume": 0.038,
+   "base_volume": 14.261665605,
+   "id": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-GBYTE-ETH_2",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "Npz8nqET30sLtr2pnSGHc1xNHbxewdybFZzwO4g/GFk=",
+   "market_url": "https://oswap.io/#/swap/AGGZ6CBX77BX2T353GEF765VBXF6ROWA"
+  },
+  {
+   "address": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT",
+   "full_market_name": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-GBYTE-USDC",
+   "market_name": "GBYTE-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "GBYTE",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 4.096676541097349,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-GBYTE-USDC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT"
+  },
+  {
+   "address": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54",
+   "full_market_name": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-GBYTE-WBTC",
+   "market_name": "GBYTE-WBTC",
+   "quote_symbol": "WBTC",
+   "base_symbol": "GBYTE",
+   "quote_id": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 7.691095676280328e-05,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-GBYTE-WBTC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "market_url": "https://oswap.io/#/swap/WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54"
+  },
+  {
+   "address": "4NN3GFY42GSNKYOETG7HAQISULOLNYKK",
+   "full_market_name": "4NN3GFY42GSNKYOETG7HAQISULOLNYKK-GBYTE-ETH",
+   "market_name": "GBYTE-ETH",
+   "quote_symbol": "ETH",
+   "base_symbol": "GBYTE",
+   "quote_id": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.0028143010095324646,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "4NN3GFY42GSNKYOETG7HAQISULOLNYKK-GBYTE-ETH",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "market_url": "https://oswap.io/#/swap/4NN3GFY42GSNKYOETG7HAQISULOLNYKK"
+  },
+  {
+   "address": "WAON4KBBVHE6F2ZHKGON2KP3G7CJ27XA",
+   "full_market_name": "WAON4KBBVHE6F2ZHKGON2KP3G7CJ27XA-OUSD-USDC",
+   "market_name": "OUSD-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "OUSD",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "0IwAk71D5xFP0vTzwamKBwzad3I1ZUjZ1gdeB5OnfOg=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.9016393442622951,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "WAON4KBBVHE6F2ZHKGON2KP3G7CJ27XA-OUSD-USDC",
+   "type": "spot",
+   "base": "OUSD",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/WAON4KBBVHE6F2ZHKGON2KP3G7CJ27XA"
+  },
+  {
+   "address": "LEECDEWCDQHGSMCJCTGY3SD5T3R4IZ65",
+   "full_market_name": "LEECDEWCDQHGSMCJCTGY3SD5T3R4IZ65-OBIT-WBTC",
+   "market_name": "OBIT-WBTC",
+   "quote_symbol": "WBTC",
+   "base_symbol": "OBIT",
+   "quote_id": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "base_id": "/hYmnT8qDvPhKVQCbMLibB47qMu1DnKf0BKzYWe836c=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.7948717948717948,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "LEECDEWCDQHGSMCJCTGY3SD5T3R4IZ65-OBIT-WBTC",
+   "type": "spot",
+   "base": "OBIT",
+   "quote": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "market_url": "https://oswap.io/#/swap/LEECDEWCDQHGSMCJCTGY3SD5T3R4IZ65"
+  },
+  {
+   "address": "3HE3AWRWIQDVXR5RSRXQKNMPT4INCHFR",
+   "full_market_name": "3HE3AWRWIQDVXR5RSRXQKNMPT4INCHFR-OETH-ETH",
+   "market_name": "OETH-ETH",
+   "quote_symbol": "ETH",
+   "base_symbol": "OETH",
+   "quote_id": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "base_id": "TKTmSpLhY2CF8s93OSVJvp/0e9pxrIeGrUm4c1svOLQ=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.30000000000000004,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "3HE3AWRWIQDVXR5RSRXQKNMPT4INCHFR-OETH-ETH",
+   "type": "spot",
+   "base": "OETH",
+   "quote": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "market_url": "https://oswap.io/#/swap/3HE3AWRWIQDVXR5RSRXQKNMPT4INCHFR"
+  },
+  {
+   "address": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6",
+   "full_market_name": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-GBYTE-USDC",
+   "market_name": "GBYTE-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "GBYTE",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "base",
+   "lowest_price_24h": 4.081161616161616,
+   "highest_price_24h": 4.096676541097349,
+   "last_price": 4.081161616161616,
+   "quote_volume": 9.447,
+   "base_volume": 2.313514249,
+   "id": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-GBYTE-USDC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6"
+  },
+  {
+   "address": "22AL2GJFGYK7ISFSNUJIX2OSR56HB6Y7",
+   "full_market_name": "22AL2GJFGYK7ISFSNUJIX2OSR56HB6Y7-GBYTE-WBTC",
+   "market_name": "GBYTE-WBTC",
+   "quote_symbol": "WBTC",
+   "base_symbol": "GBYTE",
+   "quote_id": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "base_id": "base",
+   "lowest_price_24h": 7.668013468013468e-05,
+   "highest_price_24h": 7.691095676280328e-05,
+   "last_price": 7.668013468013468e-05,
+   "quote_volume": 0.00273036,
+   "base_volume": 35.53834083,
+   "id": "22AL2GJFGYK7ISFSNUJIX2OSR56HB6Y7-GBYTE-WBTC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "market_url": "https://oswap.io/#/swap/22AL2GJFGYK7ISFSNUJIX2OSR56HB6Y7"
+  },
+  {
+   "address": "YDLB64237VRAYNOO4IPWQKM2CW3PYT3V",
+   "full_market_name": "YDLB64237VRAYNOO4IPWQKM2CW3PYT3V-GBYTE-ETH",
+   "market_name": "GBYTE-ETH",
+   "quote_symbol": "ETH",
+   "base_symbol": "GBYTE",
+   "quote_id": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.0028143010095324646,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "YDLB64237VRAYNOO4IPWQKM2CW3PYT3V-GBYTE-ETH",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "market_url": "https://oswap.io/#/swap/YDLB64237VRAYNOO4IPWQKM2CW3PYT3V"
+  },
+  {
+   "address": "UR6IFUPLU4S7GGODTEUCF7PIPSNSW2PN",
+   "full_market_name": "UR6IFUPLU4S7GGODTEUCF7PIPSNSW2PN-OUSD-USDC",
+   "market_name": "OUSD-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "OUSD",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "0IwAk71D5xFP0vTzwamKBwzad3I1ZUjZ1gdeB5OnfOg=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.9016393442622951,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "UR6IFUPLU4S7GGODTEUCF7PIPSNSW2PN-OUSD-USDC",
+   "type": "spot",
+   "base": "OUSD",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/UR6IFUPLU4S7GGODTEUCF7PIPSNSW2PN"
+  },
+  {
+   "address": "KBQO4XLXGLKANN6ODC3FS7JBCINW62RU",
+   "full_market_name": "KBQO4XLXGLKANN6ODC3FS7JBCINW62RU-OBIT-WBTC",
+   "market_name": "OBIT-WBTC",
+   "quote_symbol": "WBTC",
+   "base_symbol": "OBIT",
+   "quote_id": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "base_id": "/hYmnT8qDvPhKVQCbMLibB47qMu1DnKf0BKzYWe836c=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.7948717948717948,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "KBQO4XLXGLKANN6ODC3FS7JBCINW62RU-OBIT-WBTC",
+   "type": "spot",
+   "base": "OBIT",
+   "quote": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "market_url": "https://oswap.io/#/swap/KBQO4XLXGLKANN6ODC3FS7JBCINW62RU"
+  },
+  {
+   "address": "VNTX5S6BVUOXZXCCK2LCWCH7S3SWEAVW",
+   "full_market_name": "VNTX5S6BVUOXZXCCK2LCWCH7S3SWEAVW-OETH-ETH",
+   "market_name": "OETH-ETH",
+   "quote_symbol": "ETH",
+   "base_symbol": "OETH",
+   "quote_id": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "base_id": "TKTmSpLhY2CF8s93OSVJvp/0e9pxrIeGrUm4c1svOLQ=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.30000000000000004,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "VNTX5S6BVUOXZXCCK2LCWCH7S3SWEAVW-OETH-ETH",
+   "type": "spot",
+   "base": "OETH",
+   "quote": "RF/ysZ/ZY4leyc3huUq1yFc0xTS0GdeFQu8RmXas4ys=",
+   "market_url": "https://oswap.io/#/swap/VNTX5S6BVUOXZXCCK2LCWCH7S3SWEAVW"
+  },
+  {
+   "address": "D2VAD7WK7AULCANFYNKRK2RUIE3B2Z55",
+   "full_market_name": "D2VAD7WK7AULCANFYNKRK2RUIE3B2Z55-OGB-GBYTE",
+   "market_name": "OGB-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "OGB",
+   "quote_id": "base",
+   "base_id": "g0Bg28oellWIiPU3ocpIfzSfjtCW1plU1Ja9EG7Aspg=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "D2VAD7WK7AULCANFYNKRK2RUIE3B2Z55-OGB-GBYTE",
+   "type": "spot",
+   "base": "OGB",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/D2VAD7WK7AULCANFYNKRK2RUIE3B2Z55"
+  },
+  {
+   "address": "U36E2Z2ROBJTH6SBM5M2FU6NWGQARQSN",
+   "full_market_name": "U36E2Z2ROBJTH6SBM5M2FU6NWGQARQSN-TONY-GBYTE",
+   "market_name": "TONY-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "TONY",
+   "quote_id": "base",
+   "base_id": "fAmGezsOuWr6TEkUmKA6zYDZUUzeE0j95pvPgIcgTkM=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.0010211998331195046,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "U36E2Z2ROBJTH6SBM5M2FU6NWGQARQSN-TONY-GBYTE",
+   "type": "spot",
+   "base": "TONY",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/U36E2Z2ROBJTH6SBM5M2FU6NWGQARQSN"
+  },
+  {
+   "address": "HIBZ6ZU72VKT4V2CHRZ3AFMIUA63JUBS",
+   "full_market_name": "HIBZ6ZU72VKT4V2CHRZ3AFMIUA63JUBS-GBYTE-BUSD",
+   "market_name": "GBYTE-BUSD",
+   "quote_symbol": "BUSD",
+   "base_symbol": "GBYTE",
+   "quote_id": "Rqd8mi8+pOnlieU13G7RFFBJnY71D2/opd3ssaEcMZU=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 4.3999999999999995,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "HIBZ6ZU72VKT4V2CHRZ3AFMIUA63JUBS-GBYTE-BUSD",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "Rqd8mi8+pOnlieU13G7RFFBJnY71D2/opd3ssaEcMZU=",
+   "market_url": "https://oswap.io/#/swap/HIBZ6ZU72VKT4V2CHRZ3AFMIUA63JUBS"
+  },
+  {
+   "address": "4LOTPDSM6DHLNGU3HEAZBQ7SUTZFQCIB",
+   "full_market_name": "4LOTPDSM6DHLNGU3HEAZBQ7SUTZFQCIB-GBYTE-BNB",
+   "market_name": "GBYTE-BNB",
+   "quote_symbol": "BNB",
+   "base_symbol": "GBYTE",
+   "quote_id": "AHVV8Um6AwHY9/nsX/YMZkWSBptWdn4g9aYVhNLcUWs=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.0083,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "4LOTPDSM6DHLNGU3HEAZBQ7SUTZFQCIB-GBYTE-BNB",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "AHVV8Um6AwHY9/nsX/YMZkWSBptWdn4g9aYVhNLcUWs=",
+   "market_url": "https://oswap.io/#/swap/4LOTPDSM6DHLNGU3HEAZBQ7SUTZFQCIB"
+  },
+  {
+   "address": "2IJZXQOSZUHX7BCC6JHYLITKQR74HSHS",
+   "full_market_name": "2IJZXQOSZUHX7BCC6JHYLITKQR74HSHS-GBYTE-MATIC",
+   "market_name": "GBYTE-MATIC",
+   "quote_symbol": "MATIC",
+   "base_symbol": "GBYTE",
+   "quote_id": "zN8X/+o3iXuhmfwNMVcI+pKRJmzLvFbrJ3yvjCHbRBE=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 42.5,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "2IJZXQOSZUHX7BCC6JHYLITKQR74HSHS-GBYTE-MATIC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "zN8X/+o3iXuhmfwNMVcI+pKRJmzLvFbrJ3yvjCHbRBE=",
+   "market_url": "https://oswap.io/#/swap/2IJZXQOSZUHX7BCC6JHYLITKQR74HSHS"
+  },
+  {
+   "address": "OPMKXA55ZW662CZHBC2TURX5R7V5AYPK",
+   "full_market_name": "OPMKXA55ZW662CZHBC2TURX5R7V5AYPK-BUSD-USDC",
+   "market_name": "BUSD-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "BUSD",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "Rqd8mi8+pOnlieU13G7RFFBJnY71D2/opd3ssaEcMZU=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.9924242424242424,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "OPMKXA55ZW662CZHBC2TURX5R7V5AYPK-BUSD-USDC",
+   "type": "spot",
+   "base": "BUSD",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/OPMKXA55ZW662CZHBC2TURX5R7V5AYPK"
+  },
+  {
+   "address": "YJ3FVKBJRMZWGJNHYW5E2RRDAFWB6ZC2",
+   "full_market_name": "YJ3FVKBJRMZWGJNHYW5E2RRDAFWB6ZC2-GBYTE-OSWAP",
+   "market_name": "GBYTE-OSWAP",
+   "quote_symbol": "OSWAP",
+   "base_symbol": "GBYTE",
+   "quote_id": "KxyAj3Yk9OFy+cweRFl8yjwYEmeg6scHoRXJsExun98=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.006610820255509785,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "YJ3FVKBJRMZWGJNHYW5E2RRDAFWB6ZC2-GBYTE-OSWAP",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "KxyAj3Yk9OFy+cweRFl8yjwYEmeg6scHoRXJsExun98=",
+   "market_url": "https://oswap.io/#/swap/YJ3FVKBJRMZWGJNHYW5E2RRDAFWB6ZC2"
+  },
+  {
+   "address": "QT4M3USC24Q2MAJLMQBKZT3BADCU25IF",
+   "full_market_name": "QT4M3USC24Q2MAJLMQBKZT3BADCU25IF-OSWAP-USDC",
+   "market_name": "OSWAP-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "OSWAP",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "KxyAj3Yk9OFy+cweRFl8yjwYEmeg6scHoRXJsExun98=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 715.106091390517,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "QT4M3USC24Q2MAJLMQBKZT3BADCU25IF-OSWAP-USDC",
+   "type": "spot",
+   "base": "OSWAP",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/QT4M3USC24Q2MAJLMQBKZT3BADCU25IF"
+  },
+  {
+   "address": "JB5VVFVVMU5EQC2LALAWNXCMF7X4FMEK",
+   "full_market_name": "JB5VVFVVMU5EQC2LALAWNXCMF7X4FMEK-GBYTE-WBTC100L",
+   "market_name": "GBYTE-WBTC100L",
+   "quote_symbol": "WBTC100L",
+   "base_symbol": "GBYTE",
+   "quote_id": "bw/c669nhPcgKS8oUMTfCUGmojoJRZEAVcFQ/D8Dm6Q=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "JB5VVFVVMU5EQC2LALAWNXCMF7X4FMEK-GBYTE-WBTC100L",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "bw/c669nhPcgKS8oUMTfCUGmojoJRZEAVcFQ/D8Dm6Q=",
+   "market_url": "https://oswap.io/#/swap/JB5VVFVVMU5EQC2LALAWNXCMF7X4FMEK"
+  },
+  {
+   "address": "VPKGWJQMNBOA6W62FHLRTYQGQRCJOT3R",
+   "full_market_name": "VPKGWJQMNBOA6W62FHLRTYQGQRCJOT3R-GBYTE-USDC",
+   "market_name": "GBYTE-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "GBYTE",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 4.096676541097349,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "VPKGWJQMNBOA6W62FHLRTYQGQRCJOT3R-GBYTE-USDC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/VPKGWJQMNBOA6W62FHLRTYQGQRCJOT3R"
+  },
+  {
+   "address": "IMPKGLKOHPBAQHXW6CEVRXMBYHKM6MD6",
+   "full_market_name": "IMPKGLKOHPBAQHXW6CEVRXMBYHKM6MD6-TONY-USDC",
+   "market_name": "TONY-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "TONY",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "fAmGezsOuWr6TEkUmKA6zYDZUUzeE0j95pvPgIcgTkM=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.004314477701721203,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "IMPKGLKOHPBAQHXW6CEVRXMBYHKM6MD6-TONY-USDC",
+   "type": "spot",
+   "base": "TONY",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/IMPKGLKOHPBAQHXW6CEVRXMBYHKM6MD6"
+  },
+  {
+   "address": "AS3WVDPU2HKARPVULMV2YCUDYLL2PIYC",
+   "full_market_name": "AS3WVDPU2HKARPVULMV2YCUDYLL2PIYC-OUSD-GBYTE",
+   "market_name": "OUSD-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "OUSD",
+   "quote_id": "base",
+   "base_id": "0IwAk71D5xFP0vTzwamKBwzad3I1ZUjZ1gdeB5OnfOg=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "AS3WVDPU2HKARPVULMV2YCUDYLL2PIYC-OUSD-GBYTE",
+   "type": "spot",
+   "base": "OUSD",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/AS3WVDPU2HKARPVULMV2YCUDYLL2PIYC"
+  },
+  {
+   "address": "P2RJVIDEGW2NOXVIO5NTU5Q5FCSUWSDY",
+   "full_market_name": "P2RJVIDEGW2NOXVIO5NTU5Q5FCSUWSDY-LINE-GBYTE",
+   "market_name": "LINE-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "LINE",
+   "quote_id": "base",
+   "base_id": "kNWO9R4/oiZ7m+3k4RgBxR2Lrdb/rtfIYB2XKVytCc0=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.9694713804713805,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "P2RJVIDEGW2NOXVIO5NTU5Q5FCSUWSDY-LINE-GBYTE",
+   "type": "spot",
+   "base": "LINE",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/P2RJVIDEGW2NOXVIO5NTU5Q5FCSUWSDY"
+  },
+  {
+   "address": "AKZH5XW4AUY7OMW7A42SHD2ERKXZT5M4",
+   "full_market_name": "AKZH5XW4AUY7OMW7A42SHD2ERKXZT5M4-LINE-USDC",
+   "market_name": "LINE-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "LINE",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "kNWO9R4/oiZ7m+3k4RgBxR2Lrdb/rtfIYB2XKVytCc0=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 5.10836111004687,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "AKZH5XW4AUY7OMW7A42SHD2ERKXZT5M4-LINE-USDC",
+   "type": "spot",
+   "base": "LINE",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/AKZH5XW4AUY7OMW7A42SHD2ERKXZT5M4"
+  },
+  {
+   "address": "PBT75C6DM4NWZP6LB5ODUQM3ANXPWFV4",
+   "full_market_name": "PBT75C6DM4NWZP6LB5ODUQM3ANXPWFV4-GBYTE-KUSDT",
+   "market_name": "GBYTE-KUSDT",
+   "quote_symbol": "KUSDT",
+   "base_symbol": "GBYTE",
+   "quote_id": "yuEojU0XlavWIdTSWlDWRXvBYaS2nLr/H6xaRDMTT5g=",
+   "base_id": "base",
+   "lowest_price_24h": 4.456336238787395,
+   "highest_price_24h": 4.456336238787395,
+   "last_price": 4.456336238787395,
+   "quote_volume": 0.077,
+   "base_volume": 0.017278768,
+   "id": "PBT75C6DM4NWZP6LB5ODUQM3ANXPWFV4-GBYTE-KUSDT",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "yuEojU0XlavWIdTSWlDWRXvBYaS2nLr/H6xaRDMTT5g=",
+   "market_url": "https://oswap.io/#/swap/PBT75C6DM4NWZP6LB5ODUQM3ANXPWFV4"
+  },
+  {
+   "address": "BLXLAMCBC5XDR66WD5ESTJJ5DU4444ID",
+   "full_market_name": "BLXLAMCBC5XDR66WD5ESTJJ5DU4444ID-GBYTE-KUSDC",
+   "market_name": "GBYTE-KUSDC",
+   "quote_symbol": "KUSDC",
+   "base_symbol": "GBYTE",
+   "quote_id": "KMt8I2XieRnFOEn3xmDcKM6kkgS7RD7KkoWHVoL770I=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 819.2384934229788,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "BLXLAMCBC5XDR66WD5ESTJJ5DU4444ID-GBYTE-KUSDC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "KMt8I2XieRnFOEn3xmDcKM6kkgS7RD7KkoWHVoL770I=",
+   "market_url": "https://oswap.io/#/swap/BLXLAMCBC5XDR66WD5ESTJJ5DU4444ID"
+  },
+  {
+   "address": "MOLQNTUGJ2PJYIQVJJLZ2RAOA5RNPAXR",
+   "full_market_name": "MOLQNTUGJ2PJYIQVJJLZ2RAOA5RNPAXR-GBYTE-KAVA",
+   "market_name": "GBYTE-KAVA",
+   "quote_symbol": "KAVA",
+   "base_symbol": "GBYTE",
+   "quote_id": "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 102.77924515722044,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "MOLQNTUGJ2PJYIQVJJLZ2RAOA5RNPAXR-GBYTE-KAVA",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "qJoRaemF/fTzn+f618vpvEl14oJ1GmqNnpGod9WH0Fk=",
+   "market_url": "https://oswap.io/#/swap/MOLQNTUGJ2PJYIQVJJLZ2RAOA5RNPAXR"
+  },
+  {
+   "address": "EULZHG65MNU5TW6YPEWDB47IL4YSMERU",
+   "full_market_name": "EULZHG65MNU5TW6YPEWDB47IL4YSMERU-KUSDC-USDC",
+   "market_name": "KUSDC-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "KUSDC",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "KMt8I2XieRnFOEn3xmDcKM6kkgS7RD7KkoWHVoL770I=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.08181818181818182,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "EULZHG65MNU5TW6YPEWDB47IL4YSMERU-KUSDC-USDC",
+   "type": "spot",
+   "base": "KUSDC",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/EULZHG65MNU5TW6YPEWDB47IL4YSMERU"
+  },
+  {
+   "address": "A4HCTTVFCGKLZUFMZWF4JBVZHBW6432K",
+   "full_market_name": "A4HCTTVFCGKLZUFMZWF4JBVZHBW6432K-KUSDT-USDC",
+   "market_name": "KUSDT-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "KUSDT",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "yuEojU0XlavWIdTSWlDWRXvBYaS2nLr/H6xaRDMTT5g=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.9166666666666666,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "A4HCTTVFCGKLZUFMZWF4JBVZHBW6432K-KUSDT-USDC",
+   "type": "spot",
+   "base": "KUSDT",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/A4HCTTVFCGKLZUFMZWF4JBVZHBW6432K"
+  },
+  {
+   "address": "ABXLXWWIN6WXWUSZTEDMSPIVEQRKUCL5",
+   "full_market_name": "ABXLXWWIN6WXWUSZTEDMSPIVEQRKUCL5-GBYTE-O",
+   "market_name": "GBYTE-O",
+   "quote_symbol": "O",
+   "base_symbol": "GBYTE",
+   "quote_id": "AJPgbGGCu3/ugLW9QT5gMiI2XswjqXAKPtqYc8oK+HA=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 77545.90775898763,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "ABXLXWWIN6WXWUSZTEDMSPIVEQRKUCL5-GBYTE-O",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "AJPgbGGCu3/ugLW9QT5gMiI2XswjqXAKPtqYc8oK+HA=",
+   "market_url": "https://oswap.io/#/swap/ABXLXWWIN6WXWUSZTEDMSPIVEQRKUCL5"
+  },
+  {
+   "address": "KQB2BWDUI5JDKHDXHLEW66DWH5RC3OU5",
+   "full_market_name": "KQB2BWDUI5JDKHDXHLEW66DWH5RC3OU5-X-GBYTE",
+   "market_name": "X-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "X",
+   "quote_id": "base",
+   "base_id": "GAIp62TkqTEiQFo6gjp7o78ui8OsGeKKf1khCpUNmkg=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "KQB2BWDUI5JDKHDXHLEW66DWH5RC3OU5-X-GBYTE",
+   "type": "spot",
+   "base": "X",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/KQB2BWDUI5JDKHDXHLEW66DWH5RC3OU5"
+  },
+  {
+   "address": "PNRBOQQVVNFJC2O64LWXB2O2CCFR7SMF",
+   "full_market_name": "PNRBOQQVVNFJC2O64LWXB2O2CCFR7SMF-GBYTE-BIT",
+   "market_name": "GBYTE-BIT",
+   "quote_symbol": "BIT",
+   "base_symbol": "GBYTE",
+   "quote_id": "LZ1kBjAxyDOzFF6iJIELatbe47FmwgFUp9SSnb7UdyE=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "PNRBOQQVVNFJC2O64LWXB2O2CCFR7SMF-GBYTE-BIT",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "LZ1kBjAxyDOzFF6iJIELatbe47FmwgFUp9SSnb7UdyE=",
+   "market_url": "https://oswap.io/#/swap/PNRBOQQVVNFJC2O64LWXB2O2CCFR7SMF"
+  },
+  {
+   "address": "R5AEC7GPQO57BWN2XGYH74LD6KIANNEH",
+   "full_market_name": "R5AEC7GPQO57BWN2XGYH74LD6KIANNEH-GBYTE-LOVE",
+   "market_name": "GBYTE-LOVE",
+   "quote_symbol": "LOVE",
+   "base_symbol": "GBYTE",
+   "quote_id": "3XF+1slNoFxIVPvRupR5uf9AXluOm92nobzKyCCSE3c=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "R5AEC7GPQO57BWN2XGYH74LD6KIANNEH-GBYTE-LOVE",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "3XF+1slNoFxIVPvRupR5uf9AXluOm92nobzKyCCSE3c=",
+   "market_url": "https://oswap.io/#/swap/R5AEC7GPQO57BWN2XGYH74LD6KIANNEH"
+  },
+  {
+   "address": "6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV",
+   "full_market_name": "6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV-CITY-GBYTE",
+   "market_name": "CITY-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "CITY",
+   "quote_id": "base",
+   "base_id": "HoKGB+QQ8+jZ4hZHqvZwNYcsrbP0Njztxn6t4BQro4M=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.010762199246316852,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV-CITY-GBYTE",
+   "type": "spot",
+   "base": "CITY",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/6SLFEQMX4AJQYOEH5EUY6MFD5C6L6DKV"
+  },
+  {
+   "address": "6G5FTTZVQDAA6NT5MB6RSNOQ5NGEQR3B",
+   "full_market_name": "6G5FTTZVQDAA6NT5MB6RSNOQ5NGEQR3B-GBYTE-BUDDO",
+   "market_name": "GBYTE-BUDDO",
+   "quote_symbol": "BUDDO",
+   "base_symbol": "GBYTE",
+   "quote_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 227047927344646.44,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "6G5FTTZVQDAA6NT5MB6RSNOQ5NGEQR3B-GBYTE-BUDDO",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "market_url": "https://oswap.io/#/swap/6G5FTTZVQDAA6NT5MB6RSNOQ5NGEQR3B"
+  },
+  {
+   "address": "OWEXH375E4AC2RAMQALK5DJ2AXDHKUFR",
+   "full_market_name": "OWEXH375E4AC2RAMQALK5DJ2AXDHKUFR-BUDDO-BUDDO\u00d72",
+   "market_name": "BUDDO-BUDDO\u00d72",
+   "quote_symbol": "BUDDO\u00d72",
+   "base_symbol": "BUDDO",
+   "quote_id": "CrSAU7bQ1rNcE4dvlhgBF2O2ZU2dbYtThQ910FkF8FY=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "OWEXH375E4AC2RAMQALK5DJ2AXDHKUFR-BUDDO-BUDDO\u00d72",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "CrSAU7bQ1rNcE4dvlhgBF2O2ZU2dbYtThQ910FkF8FY=",
+   "market_url": "https://oswap.io/#/swap/OWEXH375E4AC2RAMQALK5DJ2AXDHKUFR"
+  },
+  {
+   "address": "FC7RXFN3AKBSUOKBZQI7KN6MDSVCJZKO",
+   "full_market_name": "FC7RXFN3AKBSUOKBZQI7KN6MDSVCJZKO-BUDDO-BUDDO\u00d75",
+   "market_name": "BUDDO-BUDDO\u00d75",
+   "quote_symbol": "BUDDO\u00d75",
+   "base_symbol": "BUDDO",
+   "quote_id": "UJi0H5M29EpJJ9wuQ4rPoMgXfVctW8CmlcJAXFNHQHs=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "FC7RXFN3AKBSUOKBZQI7KN6MDSVCJZKO-BUDDO-BUDDO\u00d75",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "UJi0H5M29EpJJ9wuQ4rPoMgXfVctW8CmlcJAXFNHQHs=",
+   "market_url": "https://oswap.io/#/swap/FC7RXFN3AKBSUOKBZQI7KN6MDSVCJZKO"
+  },
+  {
+   "address": "2RTVYZMQB6IUYPR2UWNVJ36DJHBCOWU4",
+   "full_market_name": "2RTVYZMQB6IUYPR2UWNVJ36DJHBCOWU4-BUDDO-BUDDO\u00d710",
+   "market_name": "BUDDO-BUDDO\u00d710",
+   "quote_symbol": "BUDDO\u00d710",
+   "base_symbol": "BUDDO",
+   "quote_id": "t6q/16CkxzI8kZO3+EJy4wjUG2wnIJj19KA/EyrHILk=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "2RTVYZMQB6IUYPR2UWNVJ36DJHBCOWU4-BUDDO-BUDDO\u00d710",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "t6q/16CkxzI8kZO3+EJy4wjUG2wnIJj19KA/EyrHILk=",
+   "market_url": "https://oswap.io/#/swap/2RTVYZMQB6IUYPR2UWNVJ36DJHBCOWU4"
+  },
+  {
+   "address": "U3SYIDUV43L6PQQHLTHSEJ4X3MVLRTPO",
+   "full_market_name": "U3SYIDUV43L6PQQHLTHSEJ4X3MVLRTPO-BUDDO-BUDDO\u00d720",
+   "market_name": "BUDDO-BUDDO\u00d720",
+   "quote_symbol": "BUDDO\u00d720",
+   "base_symbol": "BUDDO",
+   "quote_id": "1v2HJJrlTXHeHjJ8PnZ7GQl5JguvPUCFvmeuQIoguGY=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "U3SYIDUV43L6PQQHLTHSEJ4X3MVLRTPO-BUDDO-BUDDO\u00d720",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "1v2HJJrlTXHeHjJ8PnZ7GQl5JguvPUCFvmeuQIoguGY=",
+   "market_url": "https://oswap.io/#/swap/U3SYIDUV43L6PQQHLTHSEJ4X3MVLRTPO"
+  },
+  {
+   "address": "CE2CPC2IZS3WRBKPCO4HKTS32IB3TWFL",
+   "full_market_name": "CE2CPC2IZS3WRBKPCO4HKTS32IB3TWFL-BUDDO-BUDDO\u00d750",
+   "market_name": "BUDDO-BUDDO\u00d750",
+   "quote_symbol": "BUDDO\u00d750",
+   "base_symbol": "BUDDO",
+   "quote_id": "oA/A7iAFWdtEX4y0FJwshzWOA3citlZTpoyNvbn1b7s=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "CE2CPC2IZS3WRBKPCO4HKTS32IB3TWFL-BUDDO-BUDDO\u00d750",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "oA/A7iAFWdtEX4y0FJwshzWOA3citlZTpoyNvbn1b7s=",
+   "market_url": "https://oswap.io/#/swap/CE2CPC2IZS3WRBKPCO4HKTS32IB3TWFL"
+  },
+  {
+   "address": "WTMHTONXLY7M74HSWAER2WGAKRSXBHHI",
+   "full_market_name": "WTMHTONXLY7M74HSWAER2WGAKRSXBHHI-BUDDO-BUDDO\u00d7100",
+   "market_name": "BUDDO-BUDDO\u00d7100",
+   "quote_symbol": "BUDDO\u00d7100",
+   "base_symbol": "BUDDO",
+   "quote_id": "Pk6hUQNphGiNmMhRd6mwBU+LjtpJ1my4ZCVpbmdGG44=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "WTMHTONXLY7M74HSWAER2WGAKRSXBHHI-BUDDO-BUDDO\u00d7100",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "Pk6hUQNphGiNmMhRd6mwBU+LjtpJ1my4ZCVpbmdGG44=",
+   "market_url": "https://oswap.io/#/swap/WTMHTONXLY7M74HSWAER2WGAKRSXBHHI"
+  },
+  {
+   "address": "VBCEKU5SS4OCWKGCITR3WZ5J5AWJEZH7",
+   "full_market_name": "VBCEKU5SS4OCWKGCITR3WZ5J5AWJEZH7-BUDDO-BUDDO\u00d7200",
+   "market_name": "BUDDO-BUDDO\u00d7200",
+   "quote_symbol": "BUDDO\u00d7200",
+   "base_symbol": "BUDDO",
+   "quote_id": "q6FlGcxSamkLDe2qo+zCHga3bFnWWTM32E74nl1hQHo=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "VBCEKU5SS4OCWKGCITR3WZ5J5AWJEZH7-BUDDO-BUDDO\u00d7200",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "q6FlGcxSamkLDe2qo+zCHga3bFnWWTM32E74nl1hQHo=",
+   "market_url": "https://oswap.io/#/swap/VBCEKU5SS4OCWKGCITR3WZ5J5AWJEZH7"
+  },
+  {
+   "address": "KDAL2OGIJRHH7QOJNRAIPWPH3LTAD3Z7",
+   "full_market_name": "KDAL2OGIJRHH7QOJNRAIPWPH3LTAD3Z7-BUDDO-BUDDO\u00d7500",
+   "market_name": "BUDDO-BUDDO\u00d7500",
+   "quote_symbol": "BUDDO\u00d7500",
+   "base_symbol": "BUDDO",
+   "quote_id": "pJ21aMKPXRUUk17lG/m4WegoFm0NUPGwFe6S/B9SBj0=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "KDAL2OGIJRHH7QOJNRAIPWPH3LTAD3Z7-BUDDO-BUDDO\u00d7500",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "pJ21aMKPXRUUk17lG/m4WegoFm0NUPGwFe6S/B9SBj0=",
+   "market_url": "https://oswap.io/#/swap/KDAL2OGIJRHH7QOJNRAIPWPH3LTAD3Z7"
+  },
+  {
+   "address": "MKV6NHUSJHMMCMR6IXPQCENPEPAYPNVT",
+   "full_market_name": "MKV6NHUSJHMMCMR6IXPQCENPEPAYPNVT-BUDDO-ELECTRIC",
+   "market_name": "BUDDO-ELECTRIC",
+   "quote_symbol": "ELECTRIC",
+   "base_symbol": "BUDDO",
+   "quote_id": "T6nYoTuEFYKNcwnxZVeF8P9GC7EO50cpEBkqkcjKjE0=",
+   "base_id": "3B/1ty+zBNLNEzIOD+TSeM3e+r/1UEEBXz7kb5+GwA4=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "MKV6NHUSJHMMCMR6IXPQCENPEPAYPNVT-BUDDO-ELECTRIC",
+   "type": "spot",
+   "base": "BUDDO",
+   "quote": "T6nYoTuEFYKNcwnxZVeF8P9GC7EO50cpEBkqkcjKjE0=",
+   "market_url": "https://oswap.io/#/swap/MKV6NHUSJHMMCMR6IXPQCENPEPAYPNVT"
+  },
+  {
+   "address": "EQ7BYYXZMAIUB7BOFVHJEVU2LLXVPCNI",
+   "full_market_name": "EQ7BYYXZMAIUB7BOFVHJEVU2LLXVPCNI-GBYTE-JUDAS",
+   "market_name": "GBYTE-JUDAS",
+   "quote_symbol": "JUDAS",
+   "base_symbol": "GBYTE",
+   "quote_id": "6llzwFRkeenH2LECsviW19hdRL0uxc+IHfjAooUO4O4=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 703.2343859111211,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "EQ7BYYXZMAIUB7BOFVHJEVU2LLXVPCNI-GBYTE-JUDAS",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "6llzwFRkeenH2LECsviW19hdRL0uxc+IHfjAooUO4O4=",
+   "market_url": "https://oswap.io/#/swap/EQ7BYYXZMAIUB7BOFVHJEVU2LLXVPCNI"
+  },
+  {
+   "address": "RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5",
+   "full_market_name": "RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5-FRD-GBYTE",
+   "market_name": "FRD-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "FRD",
+   "quote_id": "base",
+   "base_id": "URuZVWATxJhy1mmlCbgbXBrPBH6xzbhTUJ0bmpLTtcw=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 1.674964,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5-FRD-GBYTE",
+   "type": "spot",
+   "base": "FRD",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5"
+  },
+  {
+   "address": "EQTQWMYV3TLZKNFQU6W7IN4EXNHWNZ4X",
+   "full_market_name": "EQTQWMYV3TLZKNFQU6W7IN4EXNHWNZ4X-GBYTE-@",
+   "market_name": "GBYTE-@",
+   "quote_symbol": "@",
+   "base_symbol": "GBYTE",
+   "quote_id": "b68GqdLEN49NJaxkZ4ZGztmnwiwFqM3uxMv0Qj1Ynp4=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 49381379696.969696,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "EQTQWMYV3TLZKNFQU6W7IN4EXNHWNZ4X-GBYTE-@",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "b68GqdLEN49NJaxkZ4ZGztmnwiwFqM3uxMv0Qj1Ynp4=",
+   "market_url": "https://oswap.io/#/swap/EQTQWMYV3TLZKNFQU6W7IN4EXNHWNZ4X"
+  },
+  {
+   "address": "4TWV532FQNKZMQYAFPZA4C57X4JPZOY7",
+   "full_market_name": "4TWV532FQNKZMQYAFPZA4C57X4JPZOY7-GBYTE-BTC",
+   "market_name": "GBYTE-BTC",
+   "quote_symbol": "BTC",
+   "base_symbol": "GBYTE",
+   "quote_id": "OhfT2CTefd0L+LrWghqFBqHK7o2okXtlGhNj23HuAME=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "4TWV532FQNKZMQYAFPZA4C57X4JPZOY7-GBYTE-BTC",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "OhfT2CTefd0L+LrWghqFBqHK7o2okXtlGhNj23HuAME=",
+   "market_url": "https://oswap.io/#/swap/4TWV532FQNKZMQYAFPZA4C57X4JPZOY7"
+  },
+  {
+   "address": "C2EYTQIJ6H54UUSP2TUN4TZ5NUKAALT7",
+   "full_market_name": "C2EYTQIJ6H54UUSP2TUN4TZ5NUKAALT7-GBYTE-JUDAS",
+   "market_name": "GBYTE-JUDAS",
+   "quote_symbol": "JUDAS",
+   "base_symbol": "GBYTE",
+   "quote_id": "6llzwFRkeenH2LECsviW19hdRL0uxc+IHfjAooUO4O4=",
+   "base_id": "base",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 703.2343859111211,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "C2EYTQIJ6H54UUSP2TUN4TZ5NUKAALT7-GBYTE-JUDAS",
+   "type": "spot",
+   "base": "GBYTE",
+   "quote": "6llzwFRkeenH2LECsviW19hdRL0uxc+IHfjAooUO4O4=",
+   "market_url": "https://oswap.io/#/swap/C2EYTQIJ6H54UUSP2TUN4TZ5NUKAALT7"
+  },
+  {
+   "address": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W",
+   "full_market_name": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-CITY_NEW-GBYTE",
+   "market_name": "CITY_NEW-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "CITY_NEW",
+   "quote_id": "base",
+   "base_id": "QSm+pB6VFLRcLUc1up/IlybWPUqzV6BYhG7HltgawUE=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 0.0016281593414421095,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-CITY_NEW-GBYTE",
+   "type": "spot",
+   "base": "CITY_NEW",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W"
+  },
+  {
+   "address": "A6JV2S4I3X3INF5P73BHOXGIZQWC5GLZ",
+   "full_market_name": "A6JV2S4I3X3INF5P73BHOXGIZQWC5GLZ-FRD_NEW-GBYTE",
+   "market_name": "FRD_NEW-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "FRD_NEW",
+   "quote_id": "base",
+   "base_id": "7YzgCUqE3zOBCMFgqMaaMNZsEjT3Bf1ITUScAm8UPZY=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "A6JV2S4I3X3INF5P73BHOXGIZQWC5GLZ-FRD_NEW-GBYTE",
+   "type": "spot",
+   "base": "FRD_NEW",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/A6JV2S4I3X3INF5P73BHOXGIZQWC5GLZ"
+  },
+  {
+   "address": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ",
+   "full_market_name": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-OSWAP2-GBYTE",
+   "market_name": "OSWAP2-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "OSWAP2",
+   "quote_id": "base",
+   "base_id": "sjQqIb3eWczrFXcVqhqETeuxmss+G1SO/OSjxNRBPtc=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 170.68487305312567,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-OSWAP2-GBYTE",
+   "type": "spot",
+   "base": "OSWAP2",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/DO6357U26FMDSTGQRPHADNR7L6RFNUIJ"
+  },
+  {
+   "address": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU",
+   "full_market_name": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU-COOP-GBYTE",
+   "market_name": "COOP-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "COOP",
+   "quote_id": "base",
+   "base_id": "Lyj4q+q9RGwGJY/8242zB/mWvJkhMlHygKOs70GbolQ=",
+   "lowest_price_24h": 0,
+   "highest_price_24h": 0,
+   "last_price": 6.747031306225261,
+   "quote_volume": 0,
+   "base_volume": 0,
+   "id": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU-COOP-GBYTE",
+   "type": "spot",
+   "base": "COOP",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU"
+  },
+  {
+   "address": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G",
+   "full_market_name": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-O-GBYTE-USDC_2-GBYTE",
+   "market_name": "O-GBYTE-USDC_2-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-GBYTE-USDC_2",
+   "quote_id": "base",
+   "base_id": "swRiXPWyqNRFHrEetfBEnb55R3hUVhm5QH1L+RVj+B0=",
+   "lowest_price_24h": 3.374796644227327e-07,
+   "highest_price_24h": 3.374796644227327e-07,
+   "last_price": 3.374796644227327e-07,
+   "quote_volume": 0.373183663,
+   "base_volume": 1105795.9999999998,
+   "id": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-O-GBYTE-USDC_2-GBYTE",
+   "type": "spot",
+   "base": "O-GBYTE-USDC_2",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G"
+  },
+  {
+   "address": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G",
+   "full_market_name": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-O-GBYTE-USDC_2-USDC_2",
+   "market_name": "O-GBYTE-USDC_2-USDC_2",
+   "quote_symbol": "USDC_2",
+   "base_symbol": "O-GBYTE-USDC_2",
+   "quote_id": "qcR0LTnT8+z9iCmpKzyfSfcUrS+zi2677+fprTBs0As=",
+   "base_id": "swRiXPWyqNRFHrEetfBEnb55R3hUVhm5QH1L+RVj+B0=",
+   "lowest_price_24h": 1.3818619021537193e-06,
+   "highest_price_24h": 1.3818619021537193e-06,
+   "last_price": 1.3818619021537193e-06,
+   "quote_volume": 299.8516,
+   "base_volume": 216991002.8872366,
+   "id": "WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G-O-GBYTE-USDC_2-USDC_2",
+   "type": "spot",
+   "base": "O-GBYTE-USDC_2",
+   "quote": "qcR0LTnT8+z9iCmpKzyfSfcUrS+zi2677+fprTBs0As=",
+   "market_url": "https://oswap.io/#/swap/WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3G"
+  },
+  {
+   "address": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6",
+   "full_market_name": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-O-GBYTE-USDC-USDC",
+   "market_name": "O-GBYTE-USDC-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "O-GBYTE-USDC",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "4xntUEnN9EXQRKRAX7IIp7Av6RXFe1RzTgwytbCzR6U=",
+   "lowest_price_24h": 1.6122415262181841e-06,
+   "highest_price_24h": 1.6122415262181841e-06,
+   "last_price": 1.6122415262181841e-06,
+   "quote_volume": 1.737,
+   "base_volume": 1077382,
+   "id": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-O-GBYTE-USDC-USDC",
+   "type": "spot",
+   "base": "O-GBYTE-USDC",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6"
+  },
+  {
+   "address": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6",
+   "full_market_name": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-O-GBYTE-USDC-GBYTE",
+   "market_name": "O-GBYTE-USDC-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-GBYTE-USDC",
+   "quote_id": "base",
+   "base_id": "4xntUEnN9EXQRKRAX7IIp7Av6RXFe1RzTgwytbCzR6U=",
+   "lowest_price_24h": 3.983756442530674e-07,
+   "highest_price_24h": 3.983756442530674e-07,
+   "last_price": 3.983756442530674e-07,
+   "quote_volume": 1.907695472,
+   "base_volume": 4788685,
+   "id": "MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6-O-GBYTE-USDC-GBYTE",
+   "type": "spot",
+   "base": "O-GBYTE-USDC",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/MBTF5GG44S3ARJHIZH3DEAB4DGUCHCF6"
+  },
+  {
+   "address": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54",
+   "full_market_name": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-O2-GBYTE-WBTC-GBYTE",
+   "market_name": "O2-GBYTE-WBTC-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O2-GBYTE-WBTC",
+   "quote_id": "base",
+   "base_id": "d8nV6/5phQEhSoAQrXLXB6qXJEPXNszwMPNsH+WPvT4=",
+   "lowest_price_24h": 4.815632736473519e-06,
+   "highest_price_24h": 0.009454355695990974,
+   "last_price": 0.009454355695990974,
+   "quote_volume": 0.001214786,
+   "base_volume": 4.279514767335389,
+   "id": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-O2-GBYTE-WBTC-GBYTE",
+   "type": "spot",
+   "base": "O2-GBYTE-WBTC",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54"
+  },
+  {
+   "address": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54",
+   "full_market_name": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-O2-GBYTE-WBTC-WBTC",
+   "market_name": "O2-GBYTE-WBTC-WBTC",
+   "quote_symbol": "WBTC",
+   "base_symbol": "O2-GBYTE-WBTC",
+   "quote_id": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "base_id": "d8nV6/5phQEhSoAQrXLXB6qXJEPXNszwMPNsH+WPvT4=",
+   "lowest_price_24h": 3.206702167966462e-10,
+   "highest_price_24h": 6.295601132004441e-07,
+   "last_price": 6.295601132004441e-07,
+   "quote_volume": 6.5e-07,
+   "base_volume": 312.72048523266466,
+   "id": "WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54-O2-GBYTE-WBTC-WBTC",
+   "type": "spot",
+   "base": "O2-GBYTE-WBTC",
+   "quote": "vApNsebTEPb3QDNNfyLsDB/iI5st9koMpAqvADzTw5A=",
+   "market_url": "https://oswap.io/#/swap/WOBHOLPRVZURRHP7V6NGQBSVEQGA5C54"
+  },
+  {
+   "address": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT",
+   "full_market_name": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-O2-GBYTE-USDC-GBYTE",
+   "market_name": "O2-GBYTE-USDC-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O2-GBYTE-USDC",
+   "quote_id": "base",
+   "base_id": "cQZVAFFh0Aaj5kMMydWoTqcMDxpfzGzEZhhEaQSVbHA=",
+   "lowest_price_24h": 6.693100017124237e-07,
+   "highest_price_24h": 0.0036155609269457123,
+   "last_price": 0.0036155609269457123,
+   "quote_volume": 0.84109753,
+   "base_volume": 262.5086409090989,
+   "id": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-O2-GBYTE-USDC-GBYTE",
+   "type": "spot",
+   "base": "O2-GBYTE-USDC",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT"
+  },
+  {
+   "address": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT",
+   "full_market_name": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-O2-GBYTE-USDC-USDC",
+   "market_name": "O2-GBYTE-USDC-USDC",
+   "quote_symbol": "USDC",
+   "base_symbol": "O2-GBYTE-USDC",
+   "quote_id": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "base_id": "cQZVAFFh0Aaj5kMMydWoTqcMDxpfzGzEZhhEaQSVbHA=",
+   "lowest_price_24h": 3.4950556110295613e-06,
+   "highest_price_24h": 0.01888002042761991,
+   "last_price": 0.01888002042761991,
+   "quote_volume": 0.0458,
+   "base_volume": 288.49135909090114,
+   "id": "ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT-O2-GBYTE-USDC-USDC",
+   "type": "spot",
+   "base": "O2-GBYTE-USDC",
+   "quote": "S/oCESzEO8G2hvQuI6HsyPr0foLfKwzs+GU73nO9H40=",
+   "market_url": "https://oswap.io/#/swap/ELRBOANJWTDZC5JUPPZRJ7BP72ZGVLMT"
+  },
+  {
+   "address": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ",
+   "full_market_name": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-O-OSWAP2-GBYTE-OSWAP2",
+   "market_name": "O-OSWAP2-GBYTE-OSWAP2",
+   "quote_symbol": "OSWAP2",
+   "base_symbol": "O-OSWAP2-GBYTE",
+   "quote_id": "sjQqIb3eWczrFXcVqhqETeuxmss+G1SO/OSjxNRBPtc=",
+   "base_id": "XRr03wOjVkrSqaUCCsKauDq+9O069iVsTWWPFRXCcaM=",
+   "lowest_price_24h": 1.5453711553995816e-10,
+   "highest_price_24h": 1.5453711553995816e-10,
+   "last_price": 1.5453711553995816e-10,
+   "quote_volume": 1.3435e-05,
+   "base_volume": 86937.04391373966,
+   "id": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-O-OSWAP2-GBYTE-OSWAP2",
+   "type": "spot",
+   "base": "O-OSWAP2-GBYTE",
+   "quote": "sjQqIb3eWczrFXcVqhqETeuxmss+G1SO/OSjxNRBPtc=",
+   "market_url": "https://oswap.io/#/swap/DO6357U26FMDSTGQRPHADNR7L6RFNUIJ"
+  },
+  {
+   "address": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ",
+   "full_market_name": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-O-OSWAP2-GBYTE-GBYTE",
+   "market_name": "O-OSWAP2-GBYTE-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-OSWAP2-GBYTE",
+   "quote_id": "base",
+   "base_id": "XRr03wOjVkrSqaUCCsKauDq+9O069iVsTWWPFRXCcaM=",
+   "lowest_price_24h": 2.611265458045686e-08,
+   "highest_price_24h": 2.611265458045686e-08,
+   "last_price": 2.611265458045686e-08,
+   "quote_volume": 1e-05,
+   "base_volume": 382.95608626034385,
+   "id": "DO6357U26FMDSTGQRPHADNR7L6RFNUIJ-O-OSWAP2-GBYTE-GBYTE",
+   "type": "spot",
+   "base": "O-OSWAP2-GBYTE",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/DO6357U26FMDSTGQRPHADNR7L6RFNUIJ"
+  },
+  {
+   "address": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT",
+   "full_market_name": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-O-GBYTE-WBTC_2-GBYTE",
+   "market_name": "O-GBYTE-WBTC_2-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-GBYTE-WBTC_2",
+   "quote_id": "base",
+   "base_id": "TgGEpc402EO+PzwuZdmIVaOoWXs67lJxsLJ3Am5OrOY=",
+   "lowest_price_24h": 6.931680837909978e-07,
+   "highest_price_24h": 6.931680837909978e-07,
+   "last_price": 6.931680837909978e-07,
+   "quote_volume": 1e-05,
+   "base_volume": 14.426515348642587,
+   "id": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-O-GBYTE-WBTC_2-GBYTE",
+   "type": "spot",
+   "base": "O-GBYTE-WBTC_2",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT"
+  },
+  {
+   "address": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT",
+   "full_market_name": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-O-GBYTE-WBTC_2-WBTC_2",
+   "market_name": "O-GBYTE-WBTC_2-WBTC_2",
+   "quote_symbol": "WBTC_2",
+   "base_symbol": "O-GBYTE-WBTC_2",
+   "quote_id": "R/dw7iUdsa9eGscXyJhydNPX5pX+calbvYGrR6Co/Gg=",
+   "base_id": "TgGEpc402EO+PzwuZdmIVaOoWXs67lJxsLJ3Am5OrOY=",
+   "lowest_price_24h": 6.072109698176633e-11,
+   "highest_price_24h": 6.072109698176633e-11,
+   "last_price": 6.072109698176633e-11,
+   "quote_volume": 0.00011953,
+   "base_volume": 1968508.5734846513,
+   "id": "2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT-O-GBYTE-WBTC_2-WBTC_2",
+   "type": "spot",
+   "base": "O-GBYTE-WBTC_2",
+   "quote": "R/dw7iUdsa9eGscXyJhydNPX5pX+calbvYGrR6Co/Gg=",
+   "market_url": "https://oswap.io/#/swap/2G23M66MSI6ZZV3PR2WQJJLKCN4Z7UPT"
+  },
+  {
+   "address": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA",
+   "full_market_name": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-O-GBYTE-ETH_2-GBYTE",
+   "market_name": "O-GBYTE-ETH_2-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-GBYTE-ETH_2",
+   "quote_id": "base",
+   "base_id": "VznLI8jZrJvTf059lyqBJwqDyc0AzbGPYu2eMipCRbU=",
+   "lowest_price_24h": 1.229404361409043e-07,
+   "highest_price_24h": 1.229404361409043e-07,
+   "last_price": 1.229404361409043e-07,
+   "quote_volume": 1e-05,
+   "base_volume": 81.3402027347521,
+   "id": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-O-GBYTE-ETH_2-GBYTE",
+   "type": "spot",
+   "base": "O-GBYTE-ETH_2",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/AGGZ6CBX77BX2T353GEF765VBXF6ROWA"
+  },
+  {
+   "address": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA",
+   "full_market_name": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-O-GBYTE-ETH_2-ETH_2",
+   "market_name": "O-GBYTE-ETH_2-ETH_2",
+   "quote_symbol": "ETH_2",
+   "base_symbol": "O-GBYTE-ETH_2",
+   "quote_id": "Npz8nqET30sLtr2pnSGHc1xNHbxewdybFZzwO4g/GFk=",
+   "base_id": "VznLI8jZrJvTf059lyqBJwqDyc0AzbGPYu2eMipCRbU=",
+   "lowest_price_24h": 3.380872647879172e-10,
+   "highest_price_24h": 3.380872647879172e-10,
+   "last_price": 3.380872647879172e-10,
+   "quote_volume": 0.00012233,
+   "base_volume": 361829.6597972652,
+   "id": "AGGZ6CBX77BX2T353GEF765VBXF6ROWA-O-GBYTE-ETH_2-ETH_2",
+   "type": "spot",
+   "base": "O-GBYTE-ETH_2",
+   "quote": "Npz8nqET30sLtr2pnSGHc1xNHbxewdybFZzwO4g/GFk=",
+   "market_url": "https://oswap.io/#/swap/AGGZ6CBX77BX2T353GEF765VBXF6ROWA"
+  },
+  {
+   "address": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W",
+   "full_market_name": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-O-CITY-GBYTE-CITY_NEW",
+   "market_name": "O-CITY-GBYTE-CITY_NEW",
+   "quote_symbol": "CITY_NEW",
+   "base_symbol": "O-CITY-GBYTE",
+   "quote_id": "QSm+pB6VFLRcLUc1up/IlybWPUqzV6BYhG7HltgawUE=",
+   "base_id": "4DODgNTQgXMTINuKiI5cwFj1FGhcKLZPrSlAksffiBQ=",
+   "lowest_price_24h": 1.0022154021259116e-07,
+   "highest_price_24h": 1.0022154021259116e-07,
+   "last_price": 1.0022154021259116e-07,
+   "quote_volume": 0.006131905,
+   "base_volume": 61183.503935311,
+   "id": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-O-CITY-GBYTE-CITY_NEW",
+   "type": "spot",
+   "base": "O-CITY-GBYTE",
+   "quote": "QSm+pB6VFLRcLUc1up/IlybWPUqzV6BYhG7HltgawUE=",
+   "market_url": "https://oswap.io/#/swap/DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W"
+  },
+  {
+   "address": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W",
+   "full_market_name": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-O-CITY-GBYTE-GBYTE",
+   "market_name": "O-CITY-GBYTE-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-CITY-GBYTE",
+   "quote_id": "base",
+   "base_id": "4DODgNTQgXMTINuKiI5cwFj1FGhcKLZPrSlAksffiBQ=",
+   "lowest_price_24h": 1.6154487082919642e-10,
+   "highest_price_24h": 1.6154487082919642e-10,
+   "last_price": 1.6154487082919642e-10,
+   "quote_volume": 1.0001e-05,
+   "base_volume": 61908.496064689,
+   "id": "DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W-O-CITY-GBYTE-GBYTE",
+   "type": "spot",
+   "base": "O-CITY-GBYTE",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/DKJENTNBTN3Q4733UGL2PZX2ZDK2FZ7W"
+  },
+  {
+   "address": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU",
+   "full_market_name": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU-O-COOP-GBYTE-GBYTE",
+   "market_name": "O-COOP-GBYTE-GBYTE",
+   "quote_symbol": "GBYTE",
+   "base_symbol": "O-COOP-GBYTE",
+   "quote_id": "base",
+   "base_id": "ANBx3WfIU+Y3she/ATD25mml4L+TqJ+qfAnkXWhNwpw=",
+   "lowest_price_24h": 5.802037201062888e-09,
+   "highest_price_24h": 5.802037201062888e-09,
+   "last_price": 5.802037201062888e-09,
+   "quote_volume": 9.1707e-05,
+   "base_volume": 15806,
+   "id": "LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU-O-COOP-GBYTE-GBYTE",
+   "type": "spot",
+   "base": "O-COOP-GBYTE",
+   "quote": "base",
+   "market_url": "https://oswap.io/#/swap/LIQH6ULRJMNXXYZGAGSOWOCTKZMAF3PU"
+  }
+ ]
+}

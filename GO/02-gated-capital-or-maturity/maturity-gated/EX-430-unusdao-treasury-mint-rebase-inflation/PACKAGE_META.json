@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-430",
+  "protocol": "UnusDao",
+  "chain": "BSC",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 5.0005,
+  "max_profit_usd": 6.8886,
+  "min_capital_usd": 1.9,
+  "loops": 1,
+  "maturity_days": 151.84,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Maturity/time gate (why maturity_gated, not executable now): at fresh pin 142463071 backlog = 155 mints, immediate gross 0.417435415323632309 BUSD, gas $0.11393, entry $0.4016, exit $0.14784 => all-in net -$0.24593 (negative, <$5). Each 9,600 blocks (~1.203h at 0.451s/block) adds 0.02% supply mint if untouched; first all-in net >= $5 at N=3186 mints = block 171,551,789, projected 2027-05-31T20:34:11Z (151.84 days): fork gross 6.577168448707980067 BUSD, gas $1.00982, entry $0.4016, exit $0.1652 => net $5.00055. Block gate exact; date projection depends on block interval.",
+    "Capital/exit: min upfront $1.90 (0.001 ETH $1.6149 + Ethereum L1 gas $0.2838 via LiFi/Relay -> 0.003378 BNB; covers BSC gas through N~5000) <= $500; max fork-verified N=5500 (block 193,766,189, projected 2027-09-24T19:32:26Z, 267.80d) gross 9.180584159403349148 BUSD, gas 72,764,454=$1.69378, entry $0.4177, exit $0.18050, net $6.88860. Hard exit cap total BUSD reserves 13.4284 across both pools; block gas 80m; N=6000 test reverts near cap.",
+    "Competition/state persistence risk over 151.8 days: anyone can permissionlessly call Distributor.distribute() or Staking.rebase() clearing backlog; another attacker may copy/execute; outsiders can trade pairs changing UDO flash liquidity/BUSD reserves; owner EOA 0x5D09 (nonce 2001, ProxyAdmin/Treasury/Staking/Distributor/UDO/sUDO owner) can upgrade impl (0x55A6 missing excessReserves) or removeRecipient. Broadcast preflight aborts on backlog<MIN_BACKLOG=3186, impl change, rewardManager false, low liquidity; worst-case loss gas+bridge ~$1-2, no principal lock.",
+    "Gas-price sensitivity: at 0.05 gwei first $5 at N=3186/151.84d; at 0.1 gwei first $5 at N=4912/238.33d (2027-08-26T08:22Z); at 0.2 gwei max net within 80m gas ~$1.94 => no GO. Monitor live gas price/preflight; gas price at fresh pin 50,000,000 wei, base fee 0.",
+    "Dossier corrections: at dossier pin 142437000 actual mint calls were 153 (1 implicit inside stake->rebase +152 explicit loop; supply delta 159,169.961393672 proves 153), not '152 epochs'; at fresh pin 155 (recheck 156). Dossier single Biswap borrow repaid 10000/9975 (0.2506%) though Biswap swapFee()=2 means 0.2% ceil(q*1000/998); it ignored Pancake pair2 4,632 UDO/$0.5367 BUSD and optimal split; fresh gross 0.417435 vs dossier 0.386579. Dossier BNB 455.0957 vs live 464.7209.",
+    "Bridge/exit quotes live 2026-12-31 (LiFi/Relay): ETH->BNB 0.001 ETH->0.003378 BNB; USDT BSC->USDT ETH 6->5.869819 (fees $0.1303+gas), BUSD->USDT 6->5.993146; fallback LayerSwap/CEX UNVERIFIED for exact fixed fees; future quote drift/execution risk. If residual BNB not swept add ~$0.44 and maturity shifts ~2 days."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

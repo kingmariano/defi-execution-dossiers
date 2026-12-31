@@ -1,0 +1,9 @@
+# EX-187 UNVERIFIED / caveats
+
+- **Dossier-pin historical state re-read**: RPC archive calls at block 141129000 failed with `missing trie node` (bsc-dataseed) and publicnode requires an archive token (`Archive requests require a personal token`). The fresh pin 141282937 raw reads show the exact same pool balance `1,902,993,553,181,139 wei`, MPEPE staking 2,089,166,923.461242637 MPEPE, CAKE miner 0.020122503289 CAKE, reward proxy 90,648,551,713.758379567 MPEPE as the dossier's pinned-block log, so no discrepancy is observed; exact historical raw re-read is UNVERIFIED.
+- **Cross-chain route quote**: LiFi/Socket aggregator quote unavailable (HTTP 429/blocked); BSC<->Ethereum route described from standard Stargate/Axelar/cBridge/CEX options without live numeric fee quote. Fixed fees clearly exceed $0.40-$0.62 expected profit.
+- **30-day gas estimate**: 3,200,000 gas for 32 txs is an estimate (~$0.073 at 0.05 gwei, BNB $457.67); exact live gas depends on storage warm/cold and tx count. 7-day gas used 902,531 is from dossier/fork estimate.
+- **Exact hard-cap / optimal fraction**: scan over 0.5%-500% of pool deposit and 1-30 days found 50%/30d best at 1,520,183,104,881,411 wei gross; larger days/fractions were not exhaustively scanned but hard upper bound is the entire contract balance 1,902,993,553,181,139 wei (~$0.87), still <$5.
+- **BSC mempool / private order flow**: no free canonical private relay was tested; bloXroute/NodeReal private endpoints require API keys. Economically irrelevant (<$1 profit, NO-GO).
+- **Token miners quote bug**: verified balances dust (2.089B MPEPE ~$0.02; 0.0201 CAKE ~$0.029) from raw reads; exact drain saturating quote bug not executed because dust and not needed for primary path.
+- **MPEPE price**: fresh pin Mpepe/WBNB reserves read exact; USD valuation uses BNB $457.67 and pair reserves; thin market ($0.69 TVL) makes any MPEPE-denominated exit unreliable — not counted in profit.

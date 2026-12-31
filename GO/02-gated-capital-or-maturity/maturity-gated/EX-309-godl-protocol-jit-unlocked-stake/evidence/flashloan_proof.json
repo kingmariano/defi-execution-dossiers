@@ -1,0 +1,33 @@
+{
+  "finding": "Unlocked StakeV2 deposits (lock_duration=0) can capture a pro-rata slice of every Bury/BuryTokens/BuyGold distribution; deployed commit 25a627e removed MIN_STAKE_HOLD.",
+  "hypotheses": {
+    "atomic_flashloan_of_required_asset": {
+      "status": "impossible",
+      "detail": "All distribution instructions are signer-gated to Config.bury_authority (BURYidVvq6XSnn8xomnZjctA4ubdp9REE6t13S5J4Qyp): bury.rs checks config.bury_authority == signer, bury_tokens.rs same, pre_bury.rs same, pre_buy_gold.rs same, buy_gold.rs same. Only these call sites call treasury.distribute_buyback / gold_vault.distribute_swap (grep program/src). An attacker cannot manufacture a distribution inside their own atomic transaction, and a Solana transaction cannot atomically include another signer's distribution transaction. Therefore any same-tx flashloan of GODL would deposit -> no distribution -> withdraw (zero reward) and could not repay fee; flashloan impossible. Even if a GODL lending market existed, it does not solve the operator-trigger ordering requirement.",
+      "providers_checked": "Solana has no EVM Aave/Balancer; common Solana flash lenders (Solend, Marginfi, Kamino, Jupiter) lend SOL/stables/major LSTs; no evidence of GODL reserve market. Lending-list exhaustiveness is UNVERIFIED but non-blocking because operator-only trigger already makes atomic capture impossible."
+    },
+    "acquisition_only_flashloan": {
+      "status": "impossible_atomically",
+      "detail": "Would borrow GODL/USDC/SOL only to acquire stake and exit same tx; no distribution can occur between deposit and withdraw within attacker tx, so no reward accrual and no repayment source; must hold across at least one operator-triggered distribution block (multi-second to multi-minute gap)."
+    },
+    "lp_receipt_pt_token_flashloan": {
+      "status": "not_applicable",
+      "detail": "StakeV2 position is an internal program account (PDA), not a transferable LP/receipt/PT token; no secondary market for staked positions; no token to flashloan."
+    },
+    "flashloan_plus_collateralized_loop": {
+      "status": "not_applicable",
+      "detail": "No lending/collateral market accepts GODL or StakeV2 as collateral; loop would add interest/liquidation risk without solving the operator timing gate."
+    },
+    "cross_chain_non_atomic_substitute": {
+      "status": "required_and_used",
+      "detail": "Own capital bridged from Ethereum treasury via deBridge DLN USDC to Solana (~0.21-0.24% fee, live quotes), swap USDC->GODL via Jupiter, deposit unlocked, hold across many operator distributions, then claim/withdraw and bridge USDC back to Ethereum ETH. Minimum plan $100.61 all-in; recommended $300.97; both under $500."
+    }
+  },
+  "final_determination": {
+    "type": "impossible_atomically_but_unnecessary_non_atomically",
+    "flashloan_feasible": false,
+    "flashloan_provider": "",
+    "flashloan_fee_usd": 0,
+    "reason": "operator-only distribution trigger prevents same-tx capture; own capital $300.97 << $500 budget is used instead."
+  }
+}

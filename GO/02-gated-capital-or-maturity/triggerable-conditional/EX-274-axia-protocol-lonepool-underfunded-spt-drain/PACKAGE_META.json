@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-274",
+  "protocol": "Axia Protocol (LonePool unfunded SPT dividend drain)",
+  "chain": "Polygon",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/triggerable-conditional",
+  "subcategory": "triggerable_conditional",
+  "expected_profit_now_usd": 13.51,
+  "max_profit_usd": 13.52,
+  "min_capital_usd": 18.97,
+  "loops": 1,
+  "maturity_days": 0.9093,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Timing gate at pin: nextDayTime=1,798,673,098 (2026-12-30T23:24:58Z, 21h49m22s = 0.9093 day after pin 99926000); MIN_DIVIDENDS_DUR=64800s; stake now matures by emission; category triggerable_conditional not maturity_gated (<24h)",
+    "Residual pool already 74.5% drained after dossier pin: 0xa954a54c... took 136,709.963279 AXIA dividend at block 99905832 (stake tx 0xabec6e... at 99862620, emission 99863177), leaving LonePool 46,736.472587 AXIA vs totalFrozen 202,843.231468 AXIA; dossier $12.34 profit and 183k pool state are stale",
+    "Dossier timing claim wrong: 'stake at or before nextDayTime-18h' is false; dividendsOf checks now-staketime>=64800 at claim time, so staking at pin 21.82h before emission is valid",
+    "Active competitor: 0xa954a54c7920fe9bf8a66e67fba5a24518257453 holds 667,193.366527 AXIA; if it restakes before emission our net falls to ~$5.16 gross net (with trigger) or ~$3.38 (if it also triggers); if it claims first our Unstake reverts and ~$19 principal can lock",
+    "Old stakers outstanding claim overhang ~188,984 AXIA from 2026-12-29 emission exceeds remaining pool balance 46,736.47 AXIA; dormant since 2022 but could claim first",
+    "Trigger bot 0x1224bb2615... triggered both recent emissions at exact block timestamp=nextDayTime (blocks 99863177, 99920775); if it triggers first we lose 6,884.6755 AXIA (~$1.83), net still ~$11.82",
+    "Oversize stake X > 66,645.476771 AXIA makes UnstakeTokens revert because TakeDividends transfer exceeds pre-existing pool balance (fork-proven test_PackageSim_OversizeReverts); package uses 0.999 safety X=66,578.831295"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/triggerable-conditional/REPORT.md"
+}

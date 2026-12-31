@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-361",
+  "protocol": "Common Wealth (WLTH)",
+  "chain": "Base (8453)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.01,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Holder-only authorization: StakingForDiscount.unstake and InvestmentFund.withdraw both use msg.sender and StakingForDiscount.calculateDiscountForPastInvestmentValue uses account's own s_stakes/previousStakes + NFT.getPastInvestmentValue(account, payoutBlock). Fresh address getAvailableFundsDetails=0, getPastInvestmentValue(...,70000000)=0, unstake reverts, withdraw reverts (fork pin 77062031). Third-party attacker realizable value $0.",
+    "No permissionless acquisition of qualifying position: buying/transferring tSPAX InvestmentNFT #559 to attacker gives current getInvestmentValue 256 USDC but past value at payout blocks=0 and availableFundsDetails=0 (fork test); historical checkpoint and userNextPayout/stake are per-account and not transferred. New stake starts now, requires current investment, min 6 months, cannot create past entitlement. Staking/withdraw revert for fresh wallet.",
+    "Reference qualifying holder 0xA6e5Fde4e6D81FbDa6184cC56E9E031825231d85 is an EIP-7702 smart account (code 0xef0100...690077...139 = Alchemy SemiModularAccount7702); direct execute from attacker reverts (fork test); no permissionless initialization/takeover. Without that account's key/authorization the +199.160941 USDC (avail 1,262.376219 -> 1,461.537160) is unreachable by an unprivileged attacker.",
+    "One-time holder claim only, not loopable/stream: fund balance 140,030.123129 USDC (dossier pin 141,217.693656, -1,187.570527 drift); carryCollected[4..7]=true, 281 investors each; userNextPayout(holder)=6, global next unlock=8. After withdraw s_userNextPayout advances; no repeat unless future owner provideProfit (privileged, not now).",
+    "UNVERIFIED: whether the operator/user personally controls a qualifying existing investor account is off-chain; if yes, holder path is fork-proven and yields 199.160941 USDC extra one-time; fast-bridge quotes Relay 429/LiFi 403 unavailable (immaterial to $0 attacker value). What would flip verdict: operator controls a qualifying investor key/account, or evidence of a public/unsecured qualifying account (none found), or privileged admin state change exposing entitlement."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

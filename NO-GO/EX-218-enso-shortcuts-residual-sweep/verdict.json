@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-218",
+  "protocol": "Enso (EnsoRouter V2/V1 + shared EnsoShortcuts/EnsoShortcutRouter Weiroll executor)",
+  "chain": "Sei 1329 / Monad 143 / Gnosis 100 / Optimism 10 (primary Sei); BSC 56/Ethereum 1 dust excluded",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 250636443,
+  "state_checked_at": "2026-12-24T20:12:00Z",
+  "min_capital_usd": 0.000637,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (capital is dust): required token principal = 0; gas-only $0.000637 (Sei 0.006717 SEI $0.000203 + Monad 0.008058 MON $0.000070 + Gnosis $0.000001 + Optimism 0.000000296 ETH-equiv $0.000364). Live lenders available if ever needed: Optimism Aave V3 aUSDC 0x38d6...22e5 1,730,295.55 USDC (5 bps), Balancer V2 Vault 5,168.39 USDC + 17.688 WETH; Gnosis Balancer 1,630.09 USDC + 5.438 WETH; Base Aave aUSDC 24,161,045.95 USDC / Balancer 52,071.99 USDC + 21.317 WETH",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.52711,
+  "max_profit_usd": 0.52711,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH treasury -> target: Relay live quotes 0.01 ETH -> Optimism 0.009981982660646173 ETH (impact -$0.027692/-0.18%, ~2s); Gnosis 15.245974088034503422 xDAI (-$0.145834/-0.95%, ~4s); Monad 1736.551893220405708781 MON (-$0.227697/-1.48%, ~1s); BSC 0.033425500216899927 BNB (-$0.108228/-0.70%, ~1s); Base 0.00997984124052434 ETH (-$0.031021/-0.20%, ~1s) via Relay contract 0x4cd00e387622c35bddb9b4c962c136462338bc31. Sei: Stargate v2 LayerZero or CCTP v2 native USDC 0xe15fC38F6D8c56aF07bbCBe3BAf5708A2Bf42392 + DEX swap to SEI (exact quote UNVERIFIED; LI.FI/Relay/Squid rate-limited/unsupported for 1329); fallback Binance SEI/USDT live $0.03013. Funding 0.01 ETH ~$15.38 per chain > profit.",
+  "bridge_route_chain_to_eth": "Target -> Ethereum treasury: swap swept token on target DEX to WETH/USDC then bridge/CEX. Live exact Relay quote DONE: Optimism 0.000022839332049383 wstETH -> 0.000008662977008434 ETH, -$0.030526 (-69.59%), ~5s, 2 steps (approve + deposit 0x5567954cd026cebfe486062cb75848e0f1c12e58). Other dust legs Relay returned 400 below minimum or 429 (UNVERIFIED exact); fallback canonical bridge/CEX or retain on target. Sei: unwrap/swap WSEI->native USDC on DragonSwap pool 0xcca2352200a63eb0Aaba2D40BA69b1d321174f285 ($4.16M liquidity, 0.30% fee), then Circle CCTP v2 USDC->Ethereum (~5s) or Stargate/Axelar; legacy USDC.n 0x3894 is depegged/IBC-disabled (do not use). Ethereum L1 mint/claim gas ~$0.10 exceeds most dust legs. Even zero bridge cost net is $0.5271 (<$5).",
+  "private_mempool": "Sei/Monad: no documented Flashbots Protect/MEV Blocker; Sei ~400ms blocks/single-block finality, Monad direct validator RPC; use private/own-node RPC, pre-simulate locally, submit one atomic routeSingle tx, do not publicize calldata. Optimism: OP Stack centralized sequencer has no public pending-tx mempool and no documented Flashbots Protect endpoint; submit via private RPC/own node forwarding to sequencer. Gnosis: public mempool; use own node/private RPC or MEV Blocker if supported (Flashbots Protect not available). BSC: private tx/validator route if ever used (excluded gas-negative). Copycat sees public residual; a searcher can copy sweep and win dust; worst-case loss gas only $0.0006.",
+  "siblings": [
+    "Sei 1329 V2 shortcuts 0xE532C864B7eD73B5188B8410AD2Acd4a7ed7BA26: live 9.915753549928844757 WSEI ~$0.299345 gross, net $0.298244; fork-tested at block 250636443; PRIMARY.",
+    "Monad 143 V2 shortcuts 0x0d14f7c957bd15f5Bec423F9b1B51E122D90Fc76: live 18.564609245723592659 WMON ~$0.161304 gross, net $0.160750; trace-proven at 133678149.",
+    "Gnosis 100 V2 shortcuts 0x4Fe93ebC4Ce6Ae4f81601cC7Ce7139023919E003: live 0.000009913033460713 WETH ~$0.015247 gross, net $0.015200; trace-proven at 49958819.",
+    "Optimism 10 V2 shortcuts 0x4Fe93ebC4Ce6Ae4f81601cC7Ce7139023919E003: live 0.000002232785579304 weETH ~$0.003810 gross, net $0.003681; balance grew vs dossier; trace-proven at 161272069.",
+    "Optimism 10 V1 shortcuts 0x7d585B0e27BBb3D981b7757115EC11F47c476994: live 0.000022839332049383 wstETH + 0.090926762846400328 OP ~$0.049629 gross, net $0.049235; legacy V1 routeSingle live; trace-proven.",
+    "BSC 56 V2 shortcuts 0x4Fe93ebC4Ce6Ae4f81601cC7Ce7139023919E003: live 0.000000030773193561 BTCB ~$0.001488 gross vs $0.001576 gas => net -$0.000093, excluded; trace at 141281265.",
+    "Ethereum 1 V2 router 0xF75584eF6673aD213a685a1B58Cc0330B8eA22Cf holds 19.93 USDC (19,930,000 raw) not sweepable (no rescue selector; allowance router->shortcuts = 0, current-head read; archive read blocked 403); V2 shortcuts holds 0.00000104 DAI gas-negative.",
+    "Other 26-chain Enso residual dust (dossier scan): only sub-cent gas-negative balances; not individually re-swept (UNVERIFIED); total <$0.01.",
+    "Duplicate check: pocs/INDEX.csv and all 223 dossiers/prior EX-01..EX-83 reports contain no other Enso residual-sweep finding; no overlap with EX-219."
+  ],
+  "blockers": [
+    "Profit gate: optimized live gross across all productive chains is $0.529334, net in-chain after fresh gas ($0.000637) and 0.30% exit fee ($0.001588) is $0.527110, far below the $5 GO minimum. Even dossier gross $0.531522 was <$5.",
+    "Repatriation gate: ETH treasury realization adds fixed bridge/DEX costs; live Optimism wstETH quote loses 69.59% ($0.043758 -> $0.01333 ETH); exact quotes for other dust legs are below minimum/rate-limited; Ethereum L1 claim gas ~$0.10 exceeds most legs; funding 0.01 ETH ~$15.38 per chain. Net to ETH <= $0.5271.",
+    "One-shot mutable residual: balances are public stranded dust; any caller can sweep first; after sweep balance=0; loopable=false, loops=0, max=expected=$0.527110. No principal/lock/role.",
+    "Excluded dust: BSC BTCB net -$0.000093 after gas; Ethereum DAI $0.000001 after ~$0.104 L1 gas; Ethereum router USDC 19.93 has no sweep/rescue path (allowance 0 and no approve/rescue selector).",
+    "Sei bridge fee/time exact quote UNVERIFIED due quote-API limits/unsupported chain 1329; documented Stargate/CCTP v2 route; fallback CEX."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code upgrade/pause or router-shortcuts executor link changed; Weiroll command malformed/reverts",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks chain id, router shortcuts()/executor(), code hashes/sizes and fork test; exact 32-byte command + trace-tested; abort on mismatch; revert loses gas only"
+    },
+    {
+      "risk": "Market: token price/exit liquidity, legacy USDC.n depeg ($0.0926), no deep exit for some dust",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Trade only via deep native pools (Sei native USDC pool $4.16M, WMON $489k, OP pools $32k-$388k, BTCB $14M); value capped <$0.53; ignore illiquid dust; 0.30% fee assumed"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, wrong chain/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh chain-id/balance checks, dry-run default, private RPC; key read from env only in Forge; abort on failure; worst loss gas $0.0006 or funding cost"
+    },
+    {
+      "risk": "MEV/front-running: copycat sweeps public residual after seeing tx",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use private/own-node RPC (no public mempool on Optimism; private on Sei/Monad/Gnosis); single atomic tx; prompt inclusion; do not publicize calldata; worst case gas only"
+    },
+    {
+      "risk": "Bridge/repatriation: bridge failure/delay/minimum, 7-day canonical fallback, L1 mint gas ~$0.10, Sei route quote UNVERIFIED",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Live Relay quotes for OP/Gnosis/Monad/BSC/Base; fallback canonical bridges/CEX; retain on target; do not bridge if fee >= leg value; total <<$5 regardless"
+    },
+    {
+      "risk": "Regulatory/legal: token classification, sanctions, CEX KYC/off-ramp",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain self-custody; no KYC contract path; user confirms jurisdiction; tiny notional; not legal advice"
+    },
+    {
+      "risk": "Counterparty/token behavior: fee-on-transfer/rebase/blacklist/paused token; third party drains residual first; worst-case loss including bridge funding",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Standard tokens verified in traces; sweep current full balance; no approvals; funding 0.01 ETH per chain ($15-$62 total) kept separate if attempted; do not bridge new funds for dust; worst loss gas $0.0006 or up to $61.5 if separately bridging 4 chains and bridge fails/locks"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX218Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX218LiveState.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_quotes_relay.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/bsc_supplement.json",
+    "evidence/calculations.json",
+    "evidence/exit_pairs_enso.json",
+    "evidence/flashloan_providers_live.json",
+    "evidence/fork_test_fresh.log",
+    "evidence/geckoterminal_wsei_price.json",
+    "evidence/live_state_fresh.json",
+    "evidence/negative_controls.json",
+    "evidence/prices_defillama.json",
+    "evidence/router_stuck_check.json",
+    "evidence/simulations_fresh.json",
+    "evidence/traces/bsc_v2_btcb.log",
+    "evidence/traces/eth_v2_dai.log",
+    "evidence/traces/gnosis_v2.log",
+    "evidence/traces/monad_v2.log",
+    "evidence/traces/optimism_v1_op.log",
+    "evidence/traces/optimism_v1_wsteth.log",
+    "evidence/traces/optimism_v2_weeth.log",
+    "evidence/traces/sei_v2.log",
+    "verdict.json"
+  ]
+}

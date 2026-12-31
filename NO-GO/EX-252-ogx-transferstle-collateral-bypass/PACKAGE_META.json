@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-252",
+  "protocol": "OGX (Organix)",
+  "chain": "EOS mainnet",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 10.91,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Admin-only stale oracle gate: live core.ogx.currrundrate at head 538558395 has latest timestamp 1722129992 (2024-07-28), OGX 1705494099 (2024-01-17), OUSD 1606288382 (2020-11-25), age 76,467,647 s vs rate_stale_period 604800 s; local exact-WASM with those timestamps reverts issurmsynths 'A synth or OGX rate is stale'; setrate/uptratelist require core.ogx@active threshold-1 key EOS5Fv... + eosio.code accounts and no permissionless trigger exists.",
+    "Dossier net_usd 42.03 is wrong: it equals the entire USDT reserve of Defiswap 637 (42.0324 USDT / 128,155 OUSD); 1,000 OUSD yields only 0.3245 USDT or ~24.9 EOS (~$1.32) via OGX/EOS; OUSD spot ~$0.000328 USDT.",
+    "Conditional loop is net negative: each collateral-reuse hop needs a fresh EOS account costing 1.018 EOS (~$0.0537) RAM (live RAM 0.00033979 EOS/byte x 2,996 B) while 16.7814 OUSD exits for 0.4404 EOS (~$0.0232; 0.3% AMM fee assumption) -> -$0.0305/hop before CPU/NET; 100k OGX buy/sell round-trip loses 1.205 EOS ($0.0636) vs a single issuance exit ~$0.0258.",
+    "Protocol OGX (~62.8M in synth/reward/pools/admin/switch accounts) cannot be moved: transferstle requires auth(from) and no unprivileged path exists.",
+    "No atomic flashloan lender on EOS for OGX/OUSD/EOS and no permissionless oracle refresh; live expected net now $0.00."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

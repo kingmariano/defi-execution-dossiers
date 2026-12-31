@@ -1,0 +1,24 @@
+{
+ "chain_id": 137,
+ "vault": "0x8BA54959441124C315843057cA415DA0C815E161",
+ "verdict": "NO-GO",
+ "note": "Unsigned tx templates at pinned block 99624300. Replace placeholder sender 0x...dEaD with your own EOA and fetch nonce/gas/fees from RPC. Deposit and withdraw MUST be in separate blocks (strict timestamp lock); withdraw calldata shares must equal your getUserShares(sender) after deposit. Never store keys here.",
+ "txs": [
+  {
+   "step": "deposit",
+   "to": "0x8BA54959441124C315843057cA415DA0C815E161",
+   "value_wei": "102808966677844410",
+   "data": "0xf9609f08000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000000000000000",
+   "gas_estimate": "150000",
+   "note": "deposit(address _user,address _provider); msg.sender must be EOA equal to _user (lossyWrapper=0)."
+  },
+  {
+   "step": "withdraw_next_block",
+   "to": "0x8BA54959441124C315843057cA415DA0C815E161",
+   "value_wei": "0",
+   "data": "0xf3fef3a3000000000000000000000000000000000000000000000000000000000000dead00000000000000000000000000000000000000000000a942228c8f424520ab87",
+   "gas_estimate": "140000",
+   "note": "withdraw(address _user,uint256 _shares); actual _shares must be read from getUserShares(your_address) after deposit (placeholder value shown only)."
+  }
+ ]
+}

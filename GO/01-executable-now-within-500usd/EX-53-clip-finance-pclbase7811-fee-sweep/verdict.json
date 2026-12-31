@@ -1,0 +1,209 @@
+{
+  "ex_id": "EX-53",
+  "protocol": "Clip Finance \u2014 PCLBase 0x7811 (Pancake USDC/USDT)",
+  "chain": "Linea mainnet (chain id 59144)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 32957423,
+  "state_checked_at": "2026-12-22T01:02:21Z",
+  "min_capital_usd": 492.7748,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 Linea Pool 0xc47b8C00b0f69a36fa203Ffeac0334874574a8Ac \u2014 borrow 55 USDC + 2,455 USDT alongside own 12 USDC + 481 USDT; FLASHLOAN_PREMIUM_TOTAL=5 bps = $1.255; aToken liquidity at pin 298,673.824311 USDC / 85,293.312035 USDT; fork-proven EX53Flash test_FlashLoan profit 13,048,598 units after repay; optional (B0/B1=0 disables; no-flash gross 10,482,550).",
+  "flashloan_fee_usd": 1.255,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 11.344443,
+  "max_profit_usd": 11.344443,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH mainnet -> Uniswap V3 0.05% WETH/USDC 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 and WETH/USDT 0x11b815efB8f581194ae79006d24E0d814B7697F6 (exactOutput 12 USDC + 481 USDT = 0.3320395 ETH incl. Across input fees \u2248 $491.30) -> Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 to Linea SpokePool 0x7E63A5f1a8F0B4d0934B2f2327DAED3F6bb2ee75 (USDC fee 0.015535, 1s, min 0.500133 USDC; USDT fee 0.061098, 2s, min 0.500353 USDT). Gas ETH: Relay native ETH 0.000...0 -> Linea ETH (0.001 ETH -> 0.00098062 ETH, fee ~$0.029, 1s; 0.003 ETH -> 0.00295983 ETH, fee $0.059, 1s). Fallbacks: Linea native CCTP V2 USDC (TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d, free standard 13-19 min, manual claim), Relay ETH->USDT Linea (~$0.60, 1s), Linea native bridge ETH fee-free ~20 min.",
+  "bridge_route_chain_to_eth": "Helper returns 14,194,229 USDC units + 491,854,369 USDT units -> Across Linea SpokePool 0x7E63A5f1a8F0B4d0934B2f2327DAED3F6bb2ee75 to Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (USDC fee ~0.017828, 7s; USDT fee ~0.085911, 8s; min ~0.5003) -> received 14,176,401 USDC + 491,768,458 USDT -> Uniswap V3 0.05% USDC/USDT->WETH on mainnet = 0.34034668 ETH ($503.59), unwrap to ETH. Fallbacks: CCTP V2 Linea->Ethereum standard for USDC (free, 2-12h, average 13-19min attestation), hold stables on Ethereum, Linea DEX swap to WETH then Relay/Across. Net after all swap/bridge/gas/Relay fees: $11.34 at 0.1 gwei, $8.03 at 0.5 gwei, $6.37 at 0.7 gwei; break-even $5 net ~0.866 gwei.",
+  "private_mempool": "Linea has no Flashbots Protect/MEV Blocker/public pending pool; sequencer runs a private FCFS mempool (fixed min gas, no priority auction, single operator). eth_sendBundle exists only as a permissioned private beta via Infura nodes (not public rpc.linea.build; not tested). Submit atomic helper tx via BROADCAST_RPC_URL (own or private Infura/Alchemy/QuickNode/BlockPi Linea endpoint); run.sh --broadcast defaults legacy GAS_PRICE=0.1gwei (observed Linea txs accepted at 0.036-0.05 gwei) and aborts >0.8 gwei. Helper makes depositPair->withdrawPair->withdrawAll atomic; copycat can only front-run with its own atomic tx, then our minProfit reverts losing gas only. Never use separate EOA txs (fork-proven 0.1 USDC thief sweeps 1,955,213 atomic USDT residual).",
+  "siblings": [
+    {
+      "target": "PCLBase 0x7811 primary",
+      "chain": "Linea",
+      "address": "0x7811D7B33747F854cf918b9b64Ee4531944467C0",
+      "tvl_or_balance": "hypervisor TVL ~$290; pending 1,834,202,522,751,340,136; PCL USDT 363 atomic",
+      "estimated_extractable_usd": 13.048598,
+      "status": "LIVE vulnerable; gross 13.048598 with Aave flashloan (10.48255 no-flash); net $11.34 at 0.1gwei; 7 fork tests pass",
+      "evidence": "broadcast fork tests + evidence/fork_tests.log"
+    },
+    {
+      "target": "PCLBase 0xb9741079",
+      "chain": "Linea",
+      "address": "0xb9741079a300Cb3B8f324CdDB847c0d1d273a05E",
+      "tvl_or_balance": "totalSupply1 10,220,819,153",
+      "estimated_extractable_usd": 0,
+      "status": "negative -20,008 atomic at 100 USDC",
+      "evidence": "EX53Siblings test_LineaAll"
+    },
+    {
+      "target": "PCLBase 0x94858183",
+      "chain": "Linea",
+      "address": "0x94858183646c0622D424F06f506D0faef6c915CD",
+      "tvl_or_balance": "totalSupply1 4.21e15",
+      "estimated_extractable_usd": 0,
+      "status": "deposit reverts 0x6a1ef57c at 100 USDC",
+      "evidence": "EX53Siblings"
+    },
+    {
+      "target": "PCLBase 0x0e987172",
+      "chain": "Linea",
+      "address": "0x0e9871726415c845b7Bf0D46124654e4Fbc25D6A",
+      "tvl_or_balance": "totalSupply1 155,552,642",
+      "estimated_extractable_usd": 0,
+      "status": "negative -11,159 atomic at 100 USDC",
+      "evidence": "EX53Siblings"
+    },
+    {
+      "target": "PCLBase 0xE7cF8C56",
+      "chain": "Linea",
+      "address": "0xE7cF8C560A01c476Cdd1d6dEA985cb9fa61B2A5B",
+      "tvl_or_balance": "totalSupply1 413.2e15",
+      "estimated_extractable_usd": 0,
+      "status": "negative -19,242 atomic at 100 USDC; dossier dust +$0.000557 at 10 USDC",
+      "evidence": "EX53Siblings"
+    },
+    {
+      "target": "PCLBase 0xb1d30C19",
+      "chain": "Linea",
+      "address": "0xb1d30C1901211704c85BE6A5f83edCCEbB15e91a",
+      "tvl_or_balance": "totalSupply1 60.12e15",
+      "estimated_extractable_usd": 0.041741,
+      "status": "tiny +41,741 atomic at 100 USDC; 300 reverts; marginal after gas",
+      "evidence": "EX53Siblings"
+    },
+    {
+      "target": "Base PCLBase 0xab9D",
+      "chain": "Base",
+      "address": "0xab9DFc658b4FEABe8D1096e8D4e0DdeC881aF352",
+      "tvl_or_balance": "idle 0; pending 6.560764781992666360e18; totalSupply1 166,639,739",
+      "estimated_extractable_usd": 0,
+      "status": "deposit reverts custom selector 0x66db931a (PriceManipulation) at Base block 73559000",
+      "evidence": "EX53Siblings test_Base"
+    },
+    {
+      "target": "BSC PCLBase 0x0B8c",
+      "chain": "BSC",
+      "address": "0x0B8c2385d1BD624e9a2d2e0751dDc38D5dACd423",
+      "tvl_or_balance": "idle 0; pending 5.1535476801343035e16; totalSupply1 1.631e21",
+      "estimated_extractable_usd": 0,
+      "status": "deposit yields 0 shares/no profit at BSC block 140743100",
+      "evidence": "EX53Siblings test_BSC"
+    },
+    {
+      "target": "Other Linea PCL farms (0x3c98/0x9571/0x93AD/0x6AC3)",
+      "chain": "Linea",
+      "address": "per evidence/siblings.json",
+      "tvl_or_balance": "small WBTC/other vaults",
+      "estimated_extractable_usd": 0,
+      "status": "deposit+withdraw failed/reverted at 100 USDC",
+      "evidence": "EX53Siblings test_LineaAll"
+    },
+    {
+      "target": "Duplicate/overlap check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no other EX dossier targets Clip Finance/PCLBase 0x7811; only EX-53",
+      "evidence": "grep extractables/ pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: proxy/impl upgrade, pause, hidden guard, or unverified source behavior",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight exact PCL/HYP/pool codehashes, EIP-1967 impls and exact state; fork 7/7 at pin; atomic helper reverts on any failure; abort if state changes. Residual low; bytecode is ground truth since source unverified."
+    },
+    {
+      "risk": "Market: USDC/USDT depeg or exit slippage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Stablecoins ~$1.000; deep Uniswap V3/Across pools; exit quotes embedded; abort/re-quote; 1% depeg on $493 \u2248 $5. Residual low."
+    },
+    {
+      "risk": "Execution: Linea gas spike, RPC failure, nonce/ordering, gas-price rejection",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Default legacy gas 0.1 gwei (observed 0.036-0.05 accepted), abort >0.8 gwei (break-even $5 ~0.866); own/private RPC; dry-run; preflight head freshness; fallback resubmit same nonce. Residual M at sustained high gas."
+    },
+    {
+      "risk": "MEV/front-running: copycat atomic tx or sequencer visibility/censorship",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Single atomic helper tx; Linea private FCFS mempool; own/private low-latency RPC or optional Infura eth_sendBundle; minProfit floor 12 units; no public pending pool. Copycat only makes our tx revert (gas loss)."
+    },
+    {
+      "risk": "Bridge: Across relayer/bridge failure, CCTP delay, wrapped-asset or fallback issue",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Across primary (~1-8s, fees ~$0.16 total) with CCTP V2 USDC free fallback, Relay/Linea DEX/CEX USDT fallback, official native bridge ETH; keep assets on Linea if stuck; small size."
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/AML, unauthorized sweep characterization, tax",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless public DeFi, no KYC/allowlist path; small size; counsel/jurisdiction check; responsible disclosure option. Residual outside technical scope."
+    },
+    {
+      "risk": "Counterparty/admin: Clip admin fee withdrawal/upgrade or Aave governance premium/upgrade",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight target codehash/state and Aave Pool proxy/impl/premium==5/aToken liquidity; no-flash fallback B0=B1=0 gross 10.48; atomic execution; abort if changed."
+    },
+    {
+      "risk": "Token/exit liquidity: thin PCL/hypervisor underlying (~$290) or exit DEX/bridge failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Exit only ~$503 via deep stablecoin pools; fallback CCTP/CEX/DEX; no dependence on PCL pool withdrawal beyond atomic sweep; re-quote."
+    },
+    {
+      "risk": "Key handling/operational: private key leak, wrong chain, wrong recipient",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Env-only PRIVATE_KEY, never in files; dry-run default; chain-id/codehash/state/balance/signer-mismatch gates; hardware wallet preferred. Worst-case key compromise loses ~$493 principal."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX53ClipSweep.s.sol",
+    "broadcast/src/EX53ClipSweepHelper.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX53Fork.t.sol",
+    "broadcast/tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_32957423.json",
+    "evidence/bridge_quotes.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/dry_run.log",
+    "evidence/fork_tests.log",
+    "evidence/fork_tests_src/EX53Final.t.sol",
+    "evidence/fork_tests_src/EX53Flash.t.sol",
+    "evidence/fork_tests_src/EX53Large.t.sol",
+    "evidence/fork_tests_src/EX53Live.t.sol",
+    "evidence/fork_tests_src/EX53Live2.t.sol",
+    "evidence/fork_tests_src/EX53Opt2.t.sol",
+    "evidence/fork_tests_src/EX53Opt3.t.sol",
+    "evidence/fork_tests_src/EX53Siblings.t.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/liveness.json",
+    "evidence/negative_controls.json",
+    "evidence/optimization.json",
+    "evidence/rpc_reads.json",
+    "evidence/siblings.json",
+    "evidence/state_snapshot.json",
+    "verdict.json"
+  ]
+}

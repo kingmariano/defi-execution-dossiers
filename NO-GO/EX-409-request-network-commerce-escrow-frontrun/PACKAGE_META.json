@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-409",
+  "protocol": "Request Network",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.63,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "No live victim/value: wrapper USDC 0, native 0, nonce 1; predicted TokenStore 0x9199... code empty/0 USDC; eth_getLogs from dossier pin 76908532 to fresh pin 77079925 in 4 chunks returned 0 logs; dossier Blockscout logs/txs empty; extractable value now $0",
+    "Gate requires victim-signed Permit2 authorization (PermitTransferFrom over PaymentInfo hash excluding merchant/operator); no on-chain or pending signed payload exists and it cannot be manufactured permissionlessly; wrong/no signature controls revert",
+    "Dossier's 100 USDC example is a synthetic vm.deal payer; live fresh-pin fork 7/7 PASS proves conditional path only: if a victim signs and payload is observed first, attacker substitutes merchant=operator=attacker and nets amount - ~$0.004 gas; one-shot front-run race",
+    "What would flip: a live victim signs and exposes a wrapper Permit2 authorization for a non-dust amount (>~$5 net after gas/exit) before the legitimate tx or another attacker lands, or wrapper/TokenStore accrues USDC/stranded payment state; then triggerable_conditional one-shot with zero principal, no flashloan"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,136 @@
+{
+ "ex_id": "EX-272",
+ "protocol": "Gnosis DAO (legacy Safe RealityModuleERC20 -> Disbursement vesting)",
+ "chain": "Ethereum mainnet",
+ "verdict": "GO",
+ "category": "capital_gated",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 26740042,
+ "state_checked_at": "2026-12-30T02:08:59Z",
+ "min_capital_usd": 7237.14,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none feasible - 100 GNO bond is locked in RealityETH oracle for >=48h finalize + 48h cooldown (4-day non-atomic lock), cannot repay atomic flashloan. Live checks at pin 26740042: Aave V3 Ethereum does not list GNO (getReserveTokensAddresses=0x0,0x0,0x0); Balancer V2 Vault holds 18.8193 GNO (<100 bond; flash fee 0); Morpho Blue holds 0 GNO; Uniswap V3 1% pool 0xa464...7aee holds 763.7278 GNO (1% fee) but bond lock 4d prevents atomic repayment; Uni V2 15.73 GNO, Sushi 0.021 GNO, Uni V3 0.3% 1.865 GNO. Acquisition-only flashloan impossible for same lock; LP/receipt/PT N/A; collateralized loop needs >100 GNO collateral >$500 budget.",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 4476.13,
+ "max_profit_usd": 92679.83,
+ "maturity_days": 4.000011574,
+ "maturity_date": "2027-01-03T02:08:59Z (earliest T0+96h+1s from pin state T0=2026-12-30T02:08:59Z; execution window (2027-01-03T02:08:59Z, 2027-01-08T02:08:59Z] = finalize T0+48h + answerExpiration 604800s; add actual answer offset if started later)",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum mainnet target: no bridge needed; ETH is native gas/treasury chain. Acquire 100 GNO bond on Ethereum via Uniswap V3 1% GNO/WETH pool 0xa46466aD5507bE77Ff5aBDc27DF9dFeDA9bD7aee quoteExactOutputSingle(WETH->GNO,100e18)=4.706052509249772376 WETH (~$7,237 at ETH $1,537.806721; spot 100 GNO $6,503.26). Fallbacks: KyberSwap/LiFi/OKX aggregator (observed LiFi 4.7060525 ETH -> 107.5388 GNO), CoW/CEX GNO purchase (CEX unverified). Gas in native ETH (~$0.15 at 0.0855 gwei, ~$34 at 20 gwei).",
+ "bridge_route_chain_to_eth": "Already on Ethereum. GNO->ETH exit: (1) conservative direct AMM: Uni V2 pair 0x3e8468f66d30Fc99F745481d4B383f89861702C6 (0.669745 WETH), Sushi 0x41328fdBA556c8C969418ccCcB077B7B8D932aA5 (0.000924 WETH), Uni V3 0.3% 0xf56D08221B5942C428Acc5De8f78489A97fC5599 (0.015340 WETH), Uni V3 1% 0xa46466aD5507bE77Ff5aBDc27DF9dFeDA9bD7aee (6.930744 WETH), Uni V3 0.05% (0.0000131 WETH), GNO/USDC 0.162942 USDC = 7.61676 WETH upper bound (~$11,713 gross; net $4,476 after bond+gas). (2) live KyberSwap aggregator route quote at pin: 1,950,506.587842 GNO -> 64.936025250726118953 ETH ($99,916.98 gross; net $92,680) via Uni V3/V4, Curve, limit-order, Titan/Goliath/Metric prop-AMM legs (may be stale/non-atomic). (3) CEX/OTC unverified: 44 tracked venues total 24h volume ~$0.73M, cannot absorb 1.96M GNO (~$126.8M spot) at mark; spot value is not cash.",
+ "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (primary) or MEV Blocker https://rpc.mevblocker.io via submit.sh (PRIVATE_RPC_URL env; default Flashbots) running forge script script/ProposeAndAnswer.s.sol:ProposeAndAnswer --rpc-url \"$PRIVATE_RPC_URL\" --broadcast --slow -vvvv; never public mempool. Step 2 payout is fixed to attacker in txHashes so copycat cannot redirect it, but defenders can counter-bond NO >=200 GNO during 48h or Safe 3/5 can disable module/mark invalid; private inclusion hides Step1 only until mined, then 48h public window.",
+ "siblings": [
+  "Legacy Safe 0x0DA0C3e52C977Ed3cBc641fF02DD271c3ED55aFe + enabled RealityModuleERC20 0x0d70332CEB7F3C94b061cda48327891E3449A9E1 -> Disbursement 0xeC83f750adfe0e52A8b0DbA6eeB6be5Ba0beE535 (3,852,258.908482 GNO; calcMaxWithdraw 1,950,575.035342 GNO): LIVE at block 26740042, code hashes identical to dossier, module enabled, fresh fork 4/4 PASS; est extractable $4,476 conservative direct-AMM net / $92,680 aggregator-quote net / $126.85M spot mark (not cash)",
+  "Disbursement clone 0x604e4557e9020841f4e8eb98148de3d3cdea350c holds 360,411 GNO with receiver separate Safe 0xAfC2F2D803479A2AF3A72022D54cc0901a0ec0d6 (no module; $0 via this path; live GNO balance verified)",
+  "Disbursement clone 0x2b52cc3781a4428ba54f570828d5292b41deee43 holds 275 GNO with EOA receiver ($0 via this path; balance from dossier lineage, not re-read live UNVERIFIED current)",
+  "DutchAuction 0x1d0dcc8d8bcafa8e8502beaeef6cbd49d3affcdc holds 121.110533333333333558 GNO; code hash cbee905e...; no unprivileged drain found ($0)",
+  "DAO Main Safe 0x458cD345B4C05e8DF39d0A07220feb4Ec19F5e6f holds 421,403.248380897079254518 GNO, threshold 3/6, 0 modules ($0 requires 3/6 signatures; live balance verified)",
+  "Other 16 NOCA + 2 DefiLlama Safes: only 0x0DA0 has an enabled module per dossier sweep; not all re-swept live (UNVERIFIED current module lists); no other module target found",
+  "Gnosis Chain GNO token proxy 0x9C58BAcC331c9aa871AFD802DB6379a98e80CEdb (supply 1,440,709.86 GNO; treasury Safe 829,409.66 GNO) has no L1 Safe receiver/module path ($0 from this exploit)",
+  "Duplicate/overlap check: all 416 pocs/INDEX.csv rows and all execution-campaign/reports searched for gnosis-dao/RealityModule/Disbursement/0x0DA0C3e5/0xeC83f750: only EX-272; no overlap with EX-51/EX-400/EX-401 or EX-150/EX-371; no other Gnosis DAO module drain sibling"
+ ],
+ "blockers": [
+  "CAPITAL GATE: minimum all-in capital ~$7,237 (100 GNO bond exact Uni V3 1% acquisition 4.706052509249772376 WETH = $7,236.999 at ETH $1,537.806721 + $0.145 gas at pin; up to ~$7,271 at 20 gwei) exceeds $500 budget by ~$6,737; bond locked >=96h and returned only if YES wins.",
+  "TIMING GATE: earliest execution T0+96h+1s (questionTimeout 172800s finalize + questionCooldown 172800s) and latest finalize+answerExpiration 604800s = T0+216h; 4.0000-day maturity cannot be shortened (arbitrator 0x5b7d... lacks requestArbitration; owner-only setters; no secondary market).",
+  "COUNTER-BOND / MONITORING GATE: any permissionless higher answer (e.g. 200 GNO NO) becomes best answer and wins after 48h; Nov 2026 incident on this module went 100 YES -> 200 Invalid -> 400 NO with attacker losing 100 GNO. Default abort if counter-answered; worst-case loss ~$7,237 bond + gas.",
+  "EXIT LIQUIDITY: 1.96M GNO spot mark $126.85M is not realizable cash; direct on-chain GNO/WETH pools hold only ~7.617 WETH total ($11.7k gross; $4,476 net after bond+gas); KyberSwap aggregator quote 64.936 ETH ($99,917 gross; $92,680 net) includes RFQ/prop-AMM/limit-order legs that may be stale; CEX/OTC unverified (24h venue volume ~$0.73M).",
+  "Confidence MEDIUM: code/live state/fork path proven, but 48h defender counter-bond race, Safe 3/5 ability to disable/invalidate, and thin/aggregator exit leave material operational and exit uncertainty; re-run preflight and fresh exit quote before any broadcast."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: module disabled/marked invalid, implementation/oracle/params changed, guard added",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight codehashes, module enabled, owner/avatar/target/oracle/arbitrator/minimumBond/timeouts, receiver/token; fresh fork tests 4/4 at pin; abort on mismatch"
+  },
+  {
+   "risk": "Oracle/counter-bond race: defender answers NO >=200 GNO within 48h (Nov 2026 precedent)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Private Step1 via Flashbots Protect; monitor answer events; default abort if counter-answer appears; risk only 100 GNO bond (~$7,237); do not escalate blindly"
+  },
+  {
+   "risk": "Timing/cooldown/expiration: execute before finalize+cooldown or after finalize+answerExpiration reverts",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Script enforces finalizeTs+172800 < now <= finalizeTs+604800; execute at earliest T0+96h+1s; plan.json pins proposal/amount"
+  },
+  {
+   "risk": "Market/exit liquidity: GNO spot mark unattainable, direct pools only 7.617 WETH, aggregator/RFQ route stale, CEX/OTC unverified",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use conservative direct-AMM net $4,476 for valuation; fresh Kyber/LiFi quote before sale; split/chunk or OTC; do not count $126.85M mark as cash"
+  },
+  {
+   "risk": "Execution: gas spike, RPC failure, nonce/order, private relay issue, Step1 partial state",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Flashbots Protect/MEV Blocker; preflight simulation; 1.1M gas buffer ($0.15 at pin / $34 at 20 gwei); plan.json + resumable steps"
+  },
+  {
+   "risk": "MEV/front-run/copycat: public observer alerts defenders or races after inclusion; broadcast censorship",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Private Step1 via Flashbots Protect/MEV Blocker; Step2 payout fixed to attacker in txHashes; monitor during 48h; execute immediately at window open"
+  },
+  {
+   "risk": "Counterparty/admin: Safe 3/5 disables module, changes params, marks proposal invalid; GIP-157 migration",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight module enabled/params; monitor Safe nonce/GIP-157; execute fast; no way to prevent owner action"
+  },
+  {
+   "risk": "Regulatory/legal: attempting to drain DAO treasury, jurisdiction/sanctions",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Read-only default; user legal review before any broadcast; no sanctioned addresses; document as authorized vulnerability test only"
+  },
+  {
+   "risk": "Token behavior: GNO standard ERC20 fixed supply 10M, no fee/rebasing/pause",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Verify GNO codehash/totalSupply/balance at preflight; live fork transfers succeed"
+  },
+  {
+   "risk": "Bridge/cross-chain: none needed on Ethereum mainnet; ETH gas only",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge; pay gas in native ETH; re-check gas price before broadcast"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/ClaimBond.s.sol",
+  "broadcast/script/ExecuteProposal.s.sol",
+  "broadcast/script/ProposeAndAnswer.s.sol",
+  "broadcast/src/Common.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/GnosisRealityFresh.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/block_header.json",
+  "evidence/calculations.json",
+  "evidence/code_hashes.json",
+  "evidence/collect_eth_evidence.py",
+  "evidence/dry_run.log",
+  "evidence/fork_result.log",
+  "evidence/gas_at_pin.json",
+  "evidence/kyberswap_quotes.json",
+  "evidence/live_state_decoded.json",
+  "evidence/live_state_raw.json",
+  "evidence/prices.json",
+  "evidence/quoter_quotes.json",
+  "evidence/source/Disbursement.sol",
+  "evidence/source/RealityETH_ERC20_v3_0.sol",
+  "evidence/source/RealityETH_v3_0.sol",
+  "evidence/source/RealityModule.sol",
+  "evidence/source/RealityModuleERC20.sol",
+  "evidence/source/SafeProxy.sol",
+  "verdict.json"
+ ]
+}

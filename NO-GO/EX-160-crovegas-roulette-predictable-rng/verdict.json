@@ -1,0 +1,156 @@
+{
+  "ex_id": "EX-160",
+  "protocol": "CroVegas (legacy Roulette)",
+  "chain": "Cronos",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 113839789,
+  "state_checked_at": "2026-12-24T20:45:39Z",
+  "min_capital_usd": 0.12,
+  "flashloan_feasible": false,
+  "flashloan_provider": "No verified lender for required asset on Cronos: canonical Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2, Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb, Uniswap V3 factory 0x1F98431c8aD98523631AE4a59f267346ea31F984 have no code at pin; Balancer V2 address 0xBA12222222228d8Ba445958a75a0704d566BF2C8 has non-canonical 1,456-byte code and 0 WCRO/0 KITTY; VVS KITTY/WCRO pair 0xdc1ff76d4737b2F54bbF42656FB998650b7A2b00 has 18,480.66 WCRO/366.96M KITTY but no standard flash callback. Flashloan unnecessary: own capital 3.01 CRO + 0.769 CRO gas = $0.1237.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.48,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Symbiosis live quote at 2026-12-24T20:52Z: 0.002 ETH on Ethereum ($3.0848) -> 0.079023205843842300071 CRO ($2.579); Kyber ETH->USDC, Symbiosis USDC->USDC.e, OpenOcean USDC.e->CRO on Cronos; 0.25 USDC cross-chain fee + ~$0.50 swaps/price impact, price impact 0.22%, estimatedTime 24 s (typical 1-5 min); Cronos contracts code-verified at pin 113839789: metaRouter 0xcE8f24A58D85eD5c5A6824f7be1F8d4711A0eb4C, gateway 0xAdB2d3b711Bb8d8Ea92ff70292c466140432c278, portal 0xE75C7E85FE6ADd07077467064aD15847E6ba9877, bridge 0x5523985926Aa12BA58DC5Ad00DDca99678D7227E. Fallback Crypto.com centralized Bridge/CEX (KYC/min UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Reverse Symbiosis quote for 15.17 CRO (~$0.50) returned HTTP 400 'Amount is too low to cover fees'; fixed 0.25 USDC fee plus swaps exceeds profit, so on-chain realizable ETH value is $0. Official Cronos Bridge is IBC Cronos POS<->Cronos EVM only (not Ethereum). Fallback Crypto.com/CEX requires KYC and minimum withdrawal (UNVERIFIED, likely > profit).",
+  "private_mempool": "Cronos EVM has a public mempool; no documented Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan/sequencer-private relay for Cronos. Mitigation: submit via trusted/own RPC node, single atomic attack() tx, W computed on-chain and includes address(this) so copycat calldata differs, no public announce. Copycat can race same block and consume Roulette bankroll; worst loss ~$0.12 fees+gas.",
+  "siblings": [
+    {
+      "target": "CroVegas legacy Roulette (primary)",
+      "chain": "Cronos",
+      "address": "0x6d52893E273FdF990F891D732Ade3Cc197C58399",
+      "tvl_or_balance": "388,533.449968403074119881 KITTY + 0.679188797682279060 CRO",
+      "estimated_extractable_usd": 0.48,
+      "status": "live exploitable now; gross 15.541209 CRO = $0.5085, net after gas 14.7722 CRO = $0.4833, realizable ETH $0; single use",
+      "evidence": "cro_live_reads_pinned.json; cro_fork_poc_pin113839789.log"
+    },
+    {
+      "target": "Roulette variants 0x24157be2 / 0x9b569cb3",
+      "chain": "Cronos",
+      "address": "0x24157be2e4b5da91142c7ed6f1348e702a7ecd84,0x9b569cb3178f74981403fc7a2443b08af2e76aae",
+      "tvl_or_balance": "0 CRO, ~0.0074 KITTY / 0",
+      "estimated_extractable_usd": 0,
+      "status": "empty",
+      "evidence": "cro_siblings_live.json"
+    },
+    {
+      "target": "CoinFlip v2",
+      "chain": "Cronos",
+      "address": "0xbd28f3e1bfb443edae31fd4fdf394be2809d59b1",
+      "tvl_or_balance": "15,979.77 KITTY, 0 CRO",
+      "estimated_extractable_usd": 0.2,
+      "status": "secondary weak-RNG 51% tail noted; tiny value and no ETH exit",
+      "evidence": "cro_siblings_live.json; dossier secondary observation"
+    },
+    {
+      "target": "MultiTokenLottery v2",
+      "chain": "Cronos",
+      "address": "0xba5b3aa6ed9f5dce991f53a07d446ff1b5b8e589",
+      "tvl_or_balance": "100 CRO + 2,013,219.27 KITTY",
+      "estimated_extractable_usd": 0,
+      "status": "draw/whitelist owner-gated; not permissionless",
+      "evidence": "cro_siblings_live.json"
+    },
+    {
+      "target": "Legacy MultiTokenLottery v1 / CoinFlip v1 / v0",
+      "chain": "Cronos",
+      "address": "0x8bc8bb912b602d45779215ed6df969af8a17df36,0x3c7f9498bb7bf9cfb64cf31694d950e8ee0ce8a3,0x74a9d46b6f19242dc8db557cfa3a12d8f583aac4",
+      "tvl_or_balance": "110 KITTY / 0 / 0",
+      "estimated_extractable_usd": 0,
+      "status": "legacy/empty; no permissionless payout",
+      "evidence": "cro_siblings_live.json"
+    }
+  ],
+  "blockers": [
+    "Live exploit passes at pinned block 113839789 (W=2) and grosses 15.541209120789085529 CRO = $0.5085 at CRO $0.03272; deploy+attack gas 2,030,479 x 378.75 gwei = 0.7690 CRO leaves net before exit 14.7722 CRO = $0.4833, below $5 GO floor by $4.52.",
+    "Exit blocked economically: reverse Symbiosis quote for 15.17 CRO (~$0.50) returns HTTP 400 'Amount is too low to cover fees'; 0.25 USDC fixed cross-chain fee + swaps exceed profit, so realizable ETH value is $0. Official Cronos Bridge only connects Cronos POS<->EVM IBC; CEX fallback KYC/minimum unverified and likely > profit.",
+    "Single-use, not loopable: after one attack Roulette KITTY bankroll falls to ~38,533 KITTY; max coverable bet ~1,100 KITTY < minBetToken 2,000 KITTY, so no second 36x cycle; maxBetToken caps main bet at 10,000 KITTY.",
+    "Capital is not the constraint: all-in minimum capital is 3.779 CRO = $0.1237 (0.025% of $500); no verified flashloan lender on Cronos anyway and flashloan unnecessary.",
+    "What would flip: >10.3x rise in KITTY/CRO value (net >= $5) with bankroll unchanged, or a larger same-code Roulette sibling holding >360k KITTY at 36x exact payout without admin gating; none found live."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code/state change, creator removes KITTY whitelist or lowers maxBetToken, bets.length non-zero",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Pinned codehash and live preflight in run.sh; abort on mismatch; single atomic tx"
+    },
+    {
+      "risk": "Market: KITTY/WCRO thin-liquidity price move or pair reserve change",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Pinned reserves, 1 CRO trade 0.1% of pool, atomic sell, capital at risk only $0.12"
+    },
+    {
+      "risk": "Execution: Cronos gas price spike (375 gwei base / 378.75 gwei gasPrice at pin; gas ~0.77 CRO)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live gas check in run.sh; abort if gas > expected profit; NO-GO"
+    },
+    {
+      "risk": "MEV/front-run: public Cronos mempool copycat/race consumes Roulette bankroll",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Trusted/own RPC, atomic single tx, W includes address(this), no public announce, minimal capital"
+    },
+    {
+      "risk": "Bridge/exit: Symbiosis rejects 15.17 CRO as below fees; CEX minimum/KYC",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified HTTP 400 on CRO->ETH; do not bridge; economic NO-GO already"
+    },
+    {
+      "risk": "Regulatory/legal: bridge/exploit/gambling classification, sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only audit; permissionless public contracts; legal review before any real execution"
+    },
+    {
+      "risk": "Counterparty: creator EOA can change rules or withdraw ERC20",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "onlyCreator checks; atomic tx has no deposits left on contract; live creator/maxBet verification"
+    },
+    {
+      "risk": "Token behavior: KITTY ERC-20 transfer/approve semantics or decimals changed",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Verified decimals 18, symbol KITTY, balanceOf/allowance standard at pin"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/attack_calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX160Exploit.s.sol",
+    "broadcast/src/CroVegasExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX160ForkTest.t.sol",
+    "broadcast/unsigned_deploy_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/cro_bridge_and_exit.json",
+    "evidence/cro_calculations.json",
+    "evidence/cro_code_and_provider_reads.json",
+    "evidence/cro_fork_poc_pin113839789.log",
+    "evidence/cro_gas_price_raw.json",
+    "evidence/cro_live_reads_pinned.json",
+    "evidence/cro_pin_block_raw.json",
+    "evidence/cro_siblings_live.json",
+    "evidence/cro_state_summary.json",
+    "evidence/prices.json",
+    "evidence/roulette_source_excerpt.txt",
+    "evidence/symbiosis_eth_to_cro_quote.json",
+    "verdict.json"
+  ]
+}

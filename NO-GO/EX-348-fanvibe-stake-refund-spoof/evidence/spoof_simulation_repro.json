@@ -1,0 +1,29 @@
+{
+  "source_refs": [
+    "src/engine/referee.ts:1065-1077 reportStakeTx (fetch tx only; no tx.to or receipt.status check)",
+    "src/engine/referee.ts:1089-1142 processStakeTx (decode calldata; unknown fixture -> refundRejectedStake)",
+    "src/engine/referee.ts:1177-1214 refundRejectedStake (sends tx.value OKB from referee wallet to tx.from)",
+    "src/server.ts:2554-2588 POST /stake/report (unauthenticated, calls engine.reportStakeTx)"
+  ],
+  "tx": {
+    "from": "0x000000000000000000000000000000000000a77a",
+    "to": "0x000000000000000000000000000000000000a77a",
+    "value_wei": "646976577595878",
+    "input": "0x6e6f742d612d7265616c2d6669787475726500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "decoded": {
+    "kind": "match",
+    "fixtureId": "not-a-real-fixture",
+    "outcome": "home"
+  },
+  "fixture_found": false,
+  "rejected_stake_refund_triggered": true,
+  "attacker_self_transfer_keeps_principal": "0",
+  "referee_refund_wei": "646976577595878",
+  "gas_estimate_wei": "22024000000000",
+  "attacker_net_wei": "624952577595878",
+  "attacker_net_okb": 0.000624952577595878,
+  "referee_wallet_at_pin": "0x789e6fcb4f3061b918991f670b9906c9c8e0723a",
+  "referee_balance_at_pin_wei": "646976577595878",
+  "note": "Simulation only. Backend host xcup-fanvibe-production.up.railway.app currently returns 404 Application not found; exploit is conditional on backend liveness."
+}

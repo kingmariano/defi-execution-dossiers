@@ -1,0 +1,123 @@
+{
+ "ex_id": "EX-326",
+ "protocol": "Rising Undead",
+ "chain": "Kava EVM (chainId 2222)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 24178357,
+ "state_checked_at": "2026-12-30T02:39:46Z",
+ "min_capital_usd": 1.0,
+ "flashloan_feasible": false,
+ "flashloan_provider": "DEX pair flash swaps only (Elk 0x6cBf... + Surfswap 0xAEeA... + 0x6dAc... nested for 5,846.77 anyUSDT; anyUSDC pools sufficient); no verified Aave V3/Balancer/Morpho/Euler on Kava EVM; borrow feasible but 0.30% fee leaves $0.022 net exit and acquisition costs $77.63 — economically infeasible",
+ "flashloan_fee_usd": 0.03393,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.98,
+ "max_profit_usd": 0.056167,
+ "maturity_days": 31,
+ "maturity_date": "2027-01-30",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "ETH/USDC -> Stargate or Squid Router -> Kava EVM (USDT/wETH/axlUSDC) -> swap to KAVA/WKAVA; fallback Binance CEX KAVA withdrawal to Kava EVM; axlUSDC 0xEB466342C4d449BC9f53A865D5Cb90586f405215 verified; modeled $1.00 fee, time ~5-20 min; live quote and Axelar pause status UNVERIFIED (Kava posted Axelar pause advisory 2026-11-14)",
+ "bridge_route_chain_to_eth": "Extracted legacy Multichain anyUSDT/anyUSDC cannot be redeemed 1:1; only DEX exit to WKAVA (Elk 0x6cBf15088EfF0C9039f57ab134aFC9A244AfB7A3, Surfswap 0xAEeAF2936B831e16a9159eD68eC6ac207da612bd, Equilibre/Surfswap anyUSDC pools) = 2.097738 WKAVA = $0.05617; unwrap WKAVA->KAVA then Stargate/Squid/Axelar/CEX to ETH (fee >$1); net repatriated USD negative after costs",
+ "private_mempool": "No verified Flashbots-style private relay/endpoint on Kava EVM (chain 2222); use own/direct node; exploit is 31-day seed + 4s harvest and non-competitive because extracted exit is only ~$0.056 vs gas/bridge cost",
+ "siblings": [
+  "Rising Undead MasterChef 0xc732471083342a842a728221878327c8DeE8aEDB is a single deployment (owner EOA 0x63bC7ecD... created only this contract; codehash 0x0db547d3...), 29.000000 anyUSDT + 0.900800 anyUSDC, realizable exit $0.05617",
+  "Same Kava MasterChef source family but distinct contracts: Verified Credits EX-297, Weld Finance EX-298, CatsApes EX-304 (not duplicates; each separate address/report)",
+  "Exit pools: anyUSDT/WKAVA Elk 0x6cBf15088EfF0C9039f57ab134aFC9A244AfB7A3 (3,073.88/157.62 WKAVA), Surfswap 0xAEeAF2936B831e16a9159eD68eC6ac207da612bd (3,382.53/173.60), 0x6dAc... (163.67/8.43); anyUSDC/WKAVA Surfswap 0x6bBE... (3,090.72/2,135.19) + Equilibre 0x5C27... (1,242.25/858.48) etc; total exit only $0.056",
+  "No duplicate: pocs/INDEX.csv and all reports have only EX-326 for Rising Undead; no factory/other chain deployment found"
+ ],
+ "blockers": [
+  "Live realizable exit is only $0.05617 (2.097738 WKAVA) for 29.000000 anyUSDT + 0.900800 anyUSDC; both are depegged legacy Multichain assets with dead 1:1 redemption and thin Kava pools (~$9.50 anyUSDT liquidity, ~$51-126 anyUSDC pools)",
+  "Acquiring the required 5,846.774193 anyUSDT + 181.612903 anyUSDC costs $77.63 (2,765.49 WKAVA + 133.70 WKAVA) and drains ~88% of anyUSDT pools; even pair flash swaps (0.30% fee = 17.5403 anyUSDT + 0.5448 anyUSDC) net only $0.02224 after fees, far below $5",
+  "All-in from ETH is negative (~-$0.98 with modeled $1 bridge + gas vs $0.0222 flash-net exit; own-token route loses ~-$78.57), requires 31-day seed wait, and contract has no repeatable stream (balances unchanged over 25,446 blocks; protocol dead since 2026-09-30)",
+  "What would flip: a live 1:1 redemption/bridge or verified buyer paying >$5 net for anyUSDT/anyUSDC after $77.63 acquisition and bridge costs, or >$5 exit liquidity"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: owner/admin action or other users altering pool balances during 31-day seed lock",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks codehash/balances/owner; no pause found; act promptly or fork-verify before harvest"
+  },
+  {
+   "risk": "Market/liquidity: anyUSDT/anyUSDC depegged Multichain assets with only ~$0.056 total DEX exit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Counted live DEX exit only (2.0977 WKAVA = $0.05617); did not count $29.90 face value; decisive NO-GO"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce failure or 31-day timestamp boundary mishandling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Exact +2s boundary margins; fresh-pin fork PASS; preflight state checks; gas dust $0.00013"
+  },
+  {
+   "risk": "MEV/front-running: public Kava mempool copycat front-runs harvest",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No Kava private relay verified; value $0.056 below copycat cost; own/direct node; no incentive"
+  },
+  {
+   "risk": "Bridge/funding: Stargate/Squid/Axelar delay or pause; CEX restrictions",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fallback Stargate/Squid/Binance; modeled $1 funding; live quote UNVERIFIED but verdict insensitive (even $0 fee <$5)"
+  },
+  {
+   "risk": "Regulatory/legal: depegged bridged assets, sanctions/CEX KYC",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Self-custody, lawful jurisdiction; no reliance on dead Multichain redemption"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA controls onlyOwner functions; legacy Multichain tokens",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash/owner; token metadata checked; value dust limits loss"
+  },
+  {
+   "risk": "Token behavior: legacy anyUSDT/anyUSDC are not redeemable 1:1 and have thin pools",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Valued at live pool exit only; acquisition cost $77.63 > exit $0.056; NO-GO"
+  },
+  {
+   "risk": "Valuation/oracle: dossier used nominal $29.90 / $0.0635 marks instead of realizable exit",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live reserve quotes give $0.05617 gross / $0.02224 flash-net; corrected all numbers"
+  },
+  {
+   "risk": "Worst-case loss: own-token route loses ~$78.57; flash route net -$0.98 including bridge/gas",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Do not broadcast (NO-GO); fork-only reproduction; no principal at risk if not executed"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/RisingUndeadExploit.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/RisingUndead.freshpin.t.sol",
+  "evidence/bridge_route_notes.json",
+  "evidence/broadcast_abort_no_key.log",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/dexscreener_anyUSDC_kava.json",
+  "evidence/dexscreener_anyUSDT_kava.json",
+  "evidence/dossier_reconciliation.json",
+  "evidence/exit_liquidity.json",
+  "evidence/flashloan_analysis.json",
+  "evidence/fork_fresh_pin.log",
+  "evidence/live_code_hashes.txt",
+  "evidence/live_state_pin.json",
+  "verdict.json"
+ ]
+}

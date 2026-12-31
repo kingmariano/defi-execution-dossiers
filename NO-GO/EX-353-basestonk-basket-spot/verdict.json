@@ -1,0 +1,166 @@
+{
+  "ex_id": "EX-353",
+  "protocol": "BaseStonk",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77058887,
+  "state_checked_at": "2026-12-30T04:50:00Z",
+  "min_capital_usd": 0.04,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Morpho Blue 0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb (Base), WETH, 2,000 WETH, 0 fee (live balance 93,931.305713865969714167 WETH; fork-proven)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.2324,
+  "max_profit_usd": 0.2884,
+  "maturity_days": 0,
+  "maturity_date": "none (atomic single-tx Morpho flashloan; no lock)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Base canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 / OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e; ETH is native Base gas; WETH 0x4200...0006 wrap/unwrap 1:1; ~1-3 min L1 gas; fallback Across V3 SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 or CEX; exploit needs gas only (~$0.04) because Morpho flashloan supplies WETH",
+  "bridge_route_chain_to_eth": "Base->Ethereum Across V3 SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 WETH: quote at exact profit 195,090,901,688,071 wei = AMOUNT_TOO_LOW (min ~0.0004 WETH); at 0.0004 WETH fee 10,716,167,685,105 wei ($0.016534, ~6s fill) with ~0.000213 WETH temporary top-up; fallback canonical L2StandardBridge 0x4200...0010 (7-day + L1 gas) or CEX withdrawal (min >$5); all-in net ~$0.232",
+  "private_mempool": "Base OP Stack sequencer has no public mempool; submit direct via Base sequencer RPC/own node or bloXroute Protect Base private tx if available; Flashbots Protect is Ethereum-mainnet only; exploit is single atomic Morpho flashloan tx, owner-gated helper, min-payout checks, atomic revert",
+  "siblings": [
+    {
+      "target": "COBIECAP HolderRewards",
+      "chain": "Base",
+      "address": "0x187f8815627a2290b353cfd8014af95d5df0ee7d",
+      "tvl_liquidity": "2 slots x 20.545307 USDC = 41.090614 USDC fillable",
+      "estimated_extractable_usd": 0.0,
+      "status": "BLOCKED: fillBasket reverts EmptyRoute at pin (pairQuoteIssuer=0, payoutQuoteIssuer=0); slot1 token 0 bytes code, slot2 TSLAc code 0xef"
+    },
+    {
+      "target": "JEWELS HolderRewards",
+      "chain": "Base",
+      "address": "0xadcef8544d1edd8310360a1b1bd1f9940197a7eb",
+      "tvl_liquidity": "2.092156 USDC fillable",
+      "estimated_extractable_usd": 0.0,
+      "status": "BLOCKED: fillBasket reverts EmptyRoute at pin"
+    },
+    {
+      "target": "PAYD HolderRewards",
+      "chain": "Base",
+      "address": "0x8906d6d2846f6d9b81710ef6f6c943db0c03c06d",
+      "tvl_liquidity": "6303.969009032032038770 BSTONK",
+      "estimated_extractable_usd": 1.558,
+      "status": "live fillable, hops=2; requires PAYD input (no free drain; call reverts allowance); <$5; exploitability unverified"
+    },
+    {
+      "target": "FOMOO HolderRewards (target)",
+      "chain": "Base",
+      "address": "0xE7aF87fcc2bd6f6a41eA2Db7E66778C10e6287aA",
+      "tvl_liquidity": "0.000195090901688071 WETH = $0.300997",
+      "estimated_extractable_usd": 0.301,
+      "status": "fork-proven live exploit; all-in net $0.2324 <$5"
+    },
+    {
+      "target": "JESSE HolderRewards",
+      "chain": "Base",
+      "address": "0x9857af84e9e64d65a4e600635e4d49e67bbc0726",
+      "tvl_liquidity": "0.287957 USDC fillable",
+      "estimated_extractable_usd": 0.288,
+      "status": "small; no manipulation route verified; <$5"
+    },
+    {
+      "target": "MSM HolderRewards",
+      "chain": "Base",
+      "address": "0xe3f8bab47874c13aaff91c97936a9be8ad8c878c",
+      "tvl_liquidity": "6901.592388 BYEMONEY",
+      "estimated_extractable_usd": 0.0002,
+      "status": "BYEMONEY DEX price $3.434e-8 (Uniswap ~$3.05k liq); dust"
+    },
+    {
+      "target": "All other basket-enabled Base rewards (90 total; 959 rewards scanned)",
+      "chain": "Base",
+      "address": "see evidence/siblings_summary.json",
+      "tvl_liquidity": "mostly BSTONK/stock tokens/WETH dust; 87 non-basket rewards reverts basketSize",
+      "estimated_extractable_usd": 0.25,
+      "status": "each <$0.04; aggregate BSTONK ~$1.8 gross before gas/routes; no verified >=$5 target"
+    }
+  ],
+  "blockers": [
+    "Target max gross extractable is only 195,090,901,688,071 wei WETH = $0.300997 at live Chainlink ETH/USD $1542.85486348; optimal MIGGLES cost $0.012551 => net before gas $0.288446; max-fee gas $0.03949 and Across fee $0.016534 => all-in net $0.2324, ~21x below $5 threshold (ceiling $0.301 even at zero costs).",
+    "Single-use slot: fillableFor(0) equals entire contract WETH balance 195090901688071; once filled, balance becomes 0; no loop, epoch, stream or time accrual; loops=0.",
+    "Repatriation uneconomic at this size: Across API at exact profit amount returns AMOUNT_TOO_LOW (min ~0.0004 WETH); canonical bridge needs 7 days + L1 gas; CEX min withdrawal >$5.",
+    "Sibling scan of 959 Base rewards (90 basket-enabled) finds largest fills blocked (COBIECAP $41.09 / JEWELS $2.09 EmptyRoute) and PAYD $1.558 BSTONK <$5; no verified >=$5 target."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: slot already filled, ConvertPricing route refreshed, or fillBasket reverts",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-read fillableFor(0)>0 and pair reserves at pin before tx; owner-gated atomic helper with payout>=fillable and post-skim WETH>2000 ether checks; revert loses gas only"
+    },
+    {
+      "risk": "Market: MIGGLES/WETH price or reserves drift; thin liquidity on sibling tokens",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Optimize exact-out MIGGLES buy on-chain; fork test fresh pin; profit capped at $0.30; no oracle marks counted"
+    },
+    {
+      "risk": "Execution: gas spike, RPC/nonce failure, helper deploy succeeds but attack reverts",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Forge dry-run at pin estimates 2,378,119 gas / max-fee $0.0395; atomic attack; max-fee cap; preflight checks; helper holds no funds"
+    },
+    {
+      "risk": "MEV/copycat: searcher copies fillBasket bundle or sequencer ordering",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Base sequencer no public mempool; direct/private endpoint; single atomic owner-gated tx; value $0.30 below typical searcher threshold; atomic revert"
+    },
+    {
+      "risk": "Bridge: profit below Across min 0.0004 WETH, fee eats profit, canonical 7-day delay",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Measured live Across quote/fee and canonical bridge checks; top-up temporarily if needed; net computed $0.232; NO-GO regardless"
+    },
+    {
+      "risk": "Regulatory/legal: tokenized stocks/securities labels on sibling tokens; no KYC needed for WETH/MIGGLES target path",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Target exploit only touches WETH/MIGGLES; read-only/local package; no funds moved"
+    },
+    {
+      "risk": "Counterparty/admin: libraries immutable; retired V6 rewards not upgradeable; anyone can refresh route",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehash verified; re-read convertHopCount/reserves immediately before broadcast; atomic tx reverts if route/path changed"
+    },
+    {
+      "risk": "Token behavior: MIGGLES standard ERC20; fee-on-transfer or blocklist could break transferFrom",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork test executes real MIGGLES approve/transferFrom and WETH pair swap/skim; arrived check in fillBasket; abort on revert"
+    },
+    {
+      "risk": "Capital misuse: sending 2000 WETH donation to pair in a separate tx exposes full donation to skim/front-run",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Package uses atomic zero-fee Morpho flashloan only; README warns never pre-send donation outside atomic tx; worst-case recommended path loss is gas ~$0.04"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/BaseStonkExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_routes_raw.json",
+    "evidence/broadcast_dryrun_summary.txt",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/fork_poc_run.log",
+    "evidence/live_state_raw.json",
+    "evidence/poc_test_source.sol",
+    "evidence/siblings_scan_raw.json",
+    "evidence/siblings_summary.json",
+    "evidence/tokens_enumerated_959.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-238",
+  "protocol": "SushiSwap Aggregator (RouteProcessor12)",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142278764,
+  "state_checked_at": "2026-12-30T01:20:40Z",
+  "min_capital_usd": 0.0108,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none required (zero principal; gas only 0.0000236274 BNB \u2248 $0.01077). Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979A7e0cB WBNB aToken 0x9B00a09492a626678E5A3009982191586C444Df9 holds 124,924.075229197952093129 WBNB, flashloan premium 5 bps; gap-sized borrow fee 243,870,320,305 wei (0.000000243870320305 WBNB \u2248 $0.000111) but borrowing adds fee with no added sweep capacity; unnecessary",
+  "flashloan_fee_usd": 0.000111,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.2082,
+  "max_profit_usd": 0.2082,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->BSC via Relay (relay.link, deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31 on Ethereum; prior live sample 0.15 ETH -> 0.499103776 BNB, ~0.69%, ~1s, ~0.10 ETH practical minimum) or deBridge DLN DlnSource 0xeF4fB24aD0916217251F553c0596F8Edc630EB66 (flat 0.001 ETH + ~4 bps, ~minutes); delivers native BNB gas token. Fallback Stargate BSC pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 or CEX Binance ETH->BNB. Fresh quotes UNVERIFIED (Relay API HTTP 429 on 2026-12-30); fixed cost >$1 > $0.22229 gross.",
+  "bridge_route_chain_to_eth": "BSC->Ethereum: WBNB received can be unwrapped to BNB (or swapped BNB->USDT on Pancake V2 pair 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE, 0.25% fee), then Relay (deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31 on BSC) or deBridge DLN (prior flat 0.005 BNB + ~4 bps, ~minutes) to ETH. Fallback Stargate BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 or CEX BNB deposit/ETH withdrawal. Round-trip fixed fees $1-$4 exceed $0.22229 gross; net repatriated to ETH treasury negative/$0; fresh quote UNVERIFIED (Relay 429).",
+  "private_mempool": "BSC has no canonical Flashbots Protect default; use bloXroute BSC Protect/BDN, 48Club validator private RPC, NodeReal private mempool or own BSC node via PRIVATE_RPC_URL. Exact command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_NET_0_21_USD PRIVATE_KEY=<env> PRIVATE_RPC_URL=<env> ./run.sh --broadcast (env only; no keys in files). Public mempool copycat can race the public sweep; atomic tx bounds loss to gas ~$0.011.",
+  "siblings": [
+    "BSC RP13 0x82595Fc9B72C0A3e5E0D4d83759cB3E56191BeFb: WBNB balance 2314551891224508 vs reserve 2314551891224507 => gap 1 wei (dust)",
+    "BSC RP12/RP13 native BNB: reserve equals balance (gap 0); native sweep reverts transferAboveReserve: out of balance (negative control)",
+    "BSC RP12/RP13 full 466-token scan at block 142278764: only RP12 WBNB gap >1 wei; all other tokens <=1 wei",
+    "Ethereum RP12/RP13: prior full scan gaps stETH 13568042784974 wei, stLINK 3461360941793/1473061008756, STRCx 3176519003770, A7A5 2360017 wei (~$0.07 aggregate); fresh spot check stETH 16662402096049 wei, stLINK 1973060568763 wei; full fresh scan UNVERIFIED (RPC 429)",
+    "Base/Arbitrum/Optimism/Polygon/Avalanche RP12/RP13: native gaps 0 (reserve==balance); major-token spot checks <=1 wei; full token-list scan UNVERIFIED",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-238 for SushiSwap Aggregator/RouteProcessor12; EX-337 is Sushi Furo different contract; no prior EX-01..EX-223 overlap"
+  ],
+  "blockers": [
+    "Live capped value < $5: RP12 WBNB excess is 487,740,640,610,310 wei = 0.00048774061061031 WBNB; gross $0.22229 at live Pancake V2 $455.7487/BNB; net on BSC $0.20823 after gas+swap ($0.21152 keep BNB); max_profit_usd 0.20823.",
+    "One-shot fixed gap: after sweep RP12 balance equals reserve (gap 0); no loop/time-accrual (loops=0); RP13 WBNB gap 1 wei; all other 466 BSC tokens <=1 wei; native gaps 0 (reverts proven); siblings dust/reserve-synced.",
+    "ETH treasury funding/repatriation uneconomic: round-trip bridge fixed fees ~$1-$4 exceed $0.22229 gross; net to ETH treasury $0/negative; fresh bridge quote UNVERIFIED (Relay API 429; prior live samples cited).",
+    "Flashloan cannot help: zero input principal; fixed sweep gap; any WBNB flashloan adds fee/repayment with no added sweep; Aave V3 BSC liquidity (124,924 WBNB, 5 bps) does not change value.",
+    "Dossier vulnerability is correct but its ~$0.215 net confirms dust; gross difference only from BNB price $464.29->$455.75. What would flip: live RP12/RP13 token balance gap >= ~$5.10 gross on a bridgeable chain with funded gas; re-derive fresh."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: RP12 callback/transferAboveReserve behavior or upgrade/fix to add canonical-pool guard/sweep",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight live codehash 0xfd8f9960...58e977 and balance/reserve/gap; fork simulation; abort on any codehash/gap change"
+    },
+    {
+      "risk": "Smart contract: requesting more than balance-reserve reverts and reserve remains protected",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Request exact gap 487740640610310 wei; negative controls tested (over-gap and native revert transferAboveReserve: out of balance)"
+    },
+    {
+      "risk": "Market: BNB price move or Pancake exit slippage/fee reduces already-dust USD value",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Pancake V2 WBNB/USDT depth 6.19M USDT / 13,579 WBNB; dust size negligible impact; unwrap/swap net computed (~$0.2082)"
+    },
+    {
+      "risk": "Execution: gas spike, revert, nonce/RPC failure or key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run fork at pin; private/low-latency RPC; gas-only loss ~$0.0108; env-only keys; run.sh abort gates"
+    },
+    {
+      "risk": "MEV/front-running: public mempool copycat sweeps the same public gap before inclusion",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Use BLoXroute BSC Protect/BDN, 48Club validator route, NodeReal private mempool or own node; single atomic tx; no principal at risk beyond gas"
+    },
+    {
+      "risk": "Bridge/cross-chain: ETH<->BSC fixed fees, delay or bridge failure exceeds $0.222 gross",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for this dust; if testing use Relay/deBridge with Stargate/CEX fallback; treasury net is $0/negative"
+    },
+    {
+      "risk": "Regulatory/legal: jurisdiction/sanctions/KYC/tax on sweep proceeds",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, lawful venue; no KYC/allowlist on path; keep records for tax"
+    },
+    {
+      "risk": "Counterparty/admin: Sushi owner rescue or RP12 deprecation could remove stale gap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No admin cooperation needed for execution; monitor codehash/balance/reserve; re-preflight immediately before any tx"
+    },
+    {
+      "risk": "Token behavior: WBNB wrap/unwrap/fee-on-transfer or non-standard return",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live WBNB balanceOf/withdraw fork-tested; standard ERC20; confirm reserve slot via vm.load"
+    },
+    {
+      "risk": "Worst-case loss: gas wasted on reverted/front-run attempt or bridge fixed fee",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not broadcast/bridge; on-chain worst case ~$0.011 gas per attempt; no principal locked"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/src/FakePool.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork_poc_fresh.log",
+    "evidence/live_state_bsc_pin.json",
+    "evidence/market_liquidity_bsc.json",
+    "evidence/negative_controls.json",
+    "evidence/siblings.json",
+    "evidence/unverified.md"
+  ]
+}

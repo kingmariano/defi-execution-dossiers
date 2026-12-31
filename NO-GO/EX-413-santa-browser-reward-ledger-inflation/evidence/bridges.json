@@ -1,0 +1,26 @@
+{
+  "pinned_ledger_version": "8707924571",
+  "eth_to_aptos": {
+    "primary_route": "LayerZero/Aptos Bridge (legacy Stargate Aptos Bridge Ethereum contract 0x50002CdFe7CCb0C41F519c6Eb0653158d11cd907, LayerZero V1 endpoint 0x66A71Dcef29A0fFBDBE3c6a460a3B5BC225Cd675, Aptos chain id 108) -> Aptos; or LayerZero V2 Aptos EndpointV2 0xe60045e20fc2c99e869c1c34a65b9291c020cd12a0d37a00a53ac1348af4f43c (EID 30108) via OFT/OApp",
+    "alternate_routes": [
+      "Wormhole Token Bridge (Aptos core bridge 0x5bc11445584a763c1fa7ed39081f1b920954da14e04b32440cba863d03e19625)",
+      "Celer cBridge (supports Aptos USDC/USDT/WETH/USDT etc; web UI)",
+      "Circle CCTP USDC via Wormhole cross-chain core (Aptos USDC)",
+      "CEX withdrawal to Aptos (Binance/Coinbase/OKX)"
+    ],
+    "asset_and_gas": "Bridge USDC/ETH/USDT then swap to APT on Liquidswap/PancakeSwap Aptos/Thala for gas; native APT is gas token",
+    "fee_time_min": "~$0.10-$1 fee (estimate, UNVERIFIED live quote); LayerZero/Stargate seconds-minutes, Wormhole minutes, CCTP ~15s-19min; all exceed max on-chain protocol value $0.105"
+  },
+  "aptos_to_eth": {
+    "primary_route": "Bridge USDC/APT via LayerZero/Aptos Bridge or Wormhole/CCTP back to Ethereum; swap to ETH",
+    "fallback": "CEX deposit on Aptos, sell, withdraw ETH",
+    "fee_time_min": "Fixed fees/minimums (typically >$0.10-1 and bridge gas) exceed the entire on-chain protocol treasury ($0.105); UNVERIFIED live quote",
+    "live_quote_status": "UNVERIFIED: LI.FI /chains returns only EVM chains (no Aptos) at 2026-12-30; no live Aptos bridge quote API queried"
+  },
+  "aptos_gas_price_live": {
+    "gas_estimate": 100,
+    "prioritized_gas_estimate": 150,
+    "source": "fullnode /v1/estimate_gas_price"
+  },
+  "private_mempool": "Aptos has no public pending-transaction mempool/MEV relay (leader-based BFT mempool); submit directly via own fullnode/validator or official REST; no Flashbots-style private endpoint; replication/leader ordering is protocol-defined."
+}

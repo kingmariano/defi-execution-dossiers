@@ -1,0 +1,45 @@
+EX72 preflight: chain_id=100 block=49912183 PM_MAIN codehash OK
+EX72 preflight: PM_MAIN=0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04 marketIndex=354 token=0x8469e67116BAE54B40ce128B05bb9fF0e536C247 tokenManager=0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04 paused=false
+EX72 preflight: PM token balance=10659413592566277940616458 units; token seed claimTokens=1000e18 per fresh address
+EX72 preflight: gas_price_wei=14; current realizable USD=0 (FantasyERC20 non-transferable, no DEX/CEX exit)
+EX72 preflight: VERDICT NO-GO; broadcast requires EX72_ACK_ZERO_EXIT=YES_I_UNDERSTAND_NO_CASH_EXIT
+EX72 DRY-RUN: PRIVATE_KEY unset -> read-only preflight-only forge script (no signing)
+No files changed, compilation skipped
+Traces:
+  [2002820] → new Ex72Polka@0x9f7cF1d1F558E57ef88a59ac3D47214eF25B6A06
+    └─ ← [Return] 9893 bytes of code
+
+  [60174] Ex72Polka::run()
+    ├─ [0] VM::envOr("EX72_TOKEN", 0x8469e67116BAE54B40ce128B05bb9fF0e536C247) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [2427] 0x8469e67116BAE54B40ce128B05bb9fF0e536C247::tokenManager() [staticcall]
+    │   └─ ← [Return] 0x000000000000000000000000503c9f98398dc3433aba819bf3ec0b97e02b8d04
+    ├─ [2339] 0x8469e67116BAE54B40ce128B05bb9fF0e536C247::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2605] 0x8469e67116BAE54B40ce128B05bb9fF0e536C247::balanceOf(0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04) [staticcall]
+    │   └─ ← [Return] 10659413592566277940616458 [1.065e25]
+    ├─ [2450] 0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04::marketIndex() [staticcall]
+    │   └─ ← [Return] 354
+    ├─ [0] console::log("EX72 chainid", 100) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX72 block", 49912184 [4.991e7]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX72 PM_MAIN", 0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX72 target token", 0x8469e67116BAE54B40ce128B05bb9fF0e536C247) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX72 PM marketIndex", 354) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX72 PM target token balance", 10659413592566277940616458 [1.065e25]) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Revert] Usage of `address(this)` detected in script contract. Script contracts are ephemeral and their addresses should not be relied upon.
+
+
+
+== Logs ==
+  EX72 chainid 100
+  EX72 block 49912184
+  EX72 PM_MAIN 0x503c9f98398dc3433ABa819BF3eC0b97e02B8D04
+  EX72 target token 0x8469e67116BAE54B40ce128B05bb9fF0e536C247
+  EX72 PM marketIndex 354
+  EX72 PM target token balance 10659413592566277940616458

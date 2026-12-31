@@ -1,0 +1,153 @@
+{
+ "ex_id": "EX-136",
+ "protocol": "Metavisor",
+ "chain": "Polygon",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": "Polygon 99628950",
+ "state_checked_at": "2026-12-24T22:26:00Z",
+ "min_capital_usd": 0.16,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (0% fee; 805,000 WPOL + 400 USDC fork-tested, profit 0.773030 USDC gross); Aave V3 5 bps rejected economically (~$22.9 fee at D=800k)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.6534,
+ "max_profit_usd": 0.6534,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay v2 native ETH(Ethereum) 0.0001 ETH -> native POL(Polygon) 2.167380243997989178 POL (min 2.062262302164086703, impact $0.0321, ~1 s); fallback CEX/alternate bridge; leftover 1.6586966033182486 POL returns via Relay -> 0.000043829494410067 ETH (min 0.000041677466234532, impact $0.0267, ~4.5 s) or kept as gas.",
+ "bridge_route_chain_to_eth": "Polygon USDC.e 0.773030 -> Relay v2 native ETH(Ethereum) 0.000475819847136588 ETH (min 0.000455454757679142, fee+impact $0.028416, ~4 s); fallback Relay to Ethereum USDC 0.731572 USDC (min 0.700261, impact $0.041493, ~4 s) then unwrap/swap, or keep USDC on Polygon.",
+ "private_mempool": "Polygon PoS has no permissionless Flashbots-style relay; use a protected/private RPC (bloXroute Polygon protected endpoint, dRPC protected, or own node) as RPC_URL with broadcast/submit.sh and CONFIRM_BROADCAST. attack() is atomic inside Balancer flash loan and onlyOwner; copycat cannot interleave; NO-GO economically so do not broadcast for profit.",
+ "siblings": [
+  "Polygon vault 0x0c01151D4c9A35bd1A0B6De554fB6d04dc5984db: idle 51.739092 USDC, bound $1.2669 gross, optimized net $0.6534, NO-GO (included in EX-136)",
+  "Ethereum vault 0x4B3E90c7F731eB854BFE5921eC0BaA3029838CDF: idle 0.029434 WETH ($46.06), bound $1.1278 gross; deep USDC/WETH pool (~$340 manipulation cost), no profit",
+  "Ethereum vault 0x5A1a8C55150789eEdb30a13907CA3ca289c710b9: idle0=0 USDC, idle1=0 USDT; no idle token1 reserve, no target",
+  "Ethereum vault 0xb2436068BE569Fa4d19b266bD11B463F438Ed3A2: totalSupply 0, idle 0, no position",
+  "BSC vault 0x58E669af588DD6491B6917DA31cb7638C34DC4E3: idle 61.999857 BUSD, bound $1.518 gross (<$5 before manipulation); deep stable pool, no profit",
+  "BSC vault 0x37A5Ee90273d539673847c65b5e9c9eda07f7232: totalSupply 0, idle 0",
+  "Optimism vault 0x7Af8f30C46ba0c2de21EAD0e209a1922C5dF80d3: idle 6.249169 USDC, bound $0.1525 gross; deep OP/USDC pool, no profit",
+  "Arbitrum vault 0xA246546850375DBDA81D682eC20Bd37BBB5F7411: totalSupply 19,417, idle 0.00001 WETH, bound ~$3e-7; dust",
+  "All 8 vaults across 5 chains share immutable impl/helper; registry getAllVaults matched; no overlap in pocs/INDEX.csv or EX-01..EX-83"
+ ],
+ "blockers": [
+  "Economics / $5 threshold: fresh fork at Polygon block 99628950 optimized Balancer V2 zero-fee flash (805,000 WPOL + 400 USDC, D=800,000 WPOL) yields 0.773030 USDC gross ($0.77280). USDC.e->ETH exit yields $0.74480 (fee+impact $0.02842); funding input $0.15653 - leftover POL->ETH $0.06861 + origin gas $0.00351 nets $0.09143 (includes $0.02917 Polygon gas); all-in net = $0.6534, below the $5 GO bar by 7.6x.",
+  "Absolute mathematical ceiling: idle token1 Y=51.739092 USDC; threshold allows price ratio k<1.0251; max single/repeated-pass profit before manipulation cost is Y*(k-1)/k = $1.26685 (<$5), so no size, flash lender, own capital, or loop can reach $5.",
+  "Loopability: not loopable; single optimized pass withdraws 51.679128 of 51.739092 idle USDC (99.88%), leaving ~$0.06; second pass <=$0.0015; total across passes capped by $1.267 gross.",
+  "Fee lenders worse: Aave V3 5 bps premium costs ~$0.511 at D=10k and ~$22.95 at D=800k, exceeding gross; Uniswap V3 0.05% flash fee same; Balancer V2 0% is best feasible.",
+  "Gas arithmetic in dossier was 1000x too low (1,042,463*275 gwei = 0.286677 POL/$0.0162, not 0.000286677 POL/$0.0000162); fresh gas 1,843,056*276 gwei = 0.508684 POL ($0.02917). Even corrected, still sub-threshold; verdict would require >$200+ idle USDC at this band/cost."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault/helper/pool codehash changed or implementation upgraded",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash checks in broadcast/run.sh; clone points to immutable vaultMaster; abort on mismatch."
+  },
+  {
+   "risk": "Smart contract: validateTwap reverts after manipulation (pool/TWAP drift)",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Attack atomic; target computed from live sqrt0 with factor 1.012380 (ratio ~1.0249<=1.025); revert leaves no partial state."
+  },
+  {
+   "risk": "Smart contract: computeShares logic differs or idle reserve swept",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh live reads of vaultSpec, idle USDC and codehash; exact source fork-tested at block 99628950; preflight abort."
+  },
+  {
+   "risk": "Market: WPOL/USDC price or pool depth changes manipulation cost/profit",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fresh fork sweep at pin; profit margin only $0.77 so drift can flip negative; NO-GO; live dry-run preflight."
+  },
+  {
+   "risk": "Market: vault idle USDC reduced by withdrawals before execution",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Y is top of formula; preflight requires vault idle USDC >= 50e6 raw; expected net already <$5."
+  },
+  {
+   "risk": "Execution: gas spike (276 gwei), RPC failure, nonce/order conflict, deploy+attack multi-tx",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Protected RPC; 400 gwei max fee; 1.4M/0.9M gas limits; atomic attack; if deploy succeeds but attack reverts abandon contract (gas only)."
+  },
+  {
+   "risk": "MEV/front-run: copycat sees exploit/deploy and copies or denies",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Protected Polygon RPC; attack() onlyOwner; atomic flash tx; copycat cannot steal flash principal; loss bounded to gas/funding ~$0.09."
+  },
+  {
+   "risk": "Bridge: Relay solver delay/quote expiry/rate limit; USDC.e bridged asset",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Captured min outputs; fallback Relay USDC->ETH USDC 0.731572 or keep USDC.e on Polygon; funding bounded to 0.0001 ETH."
+  },
+  {
+   "risk": "Bridge: USDC.e depeg or bridge contract failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Canonical PoS bridged USDC with deep liquidity; alternative native USDC swap/Curve; no long lock (~4 s)."
+  },
+  {
+   "risk": "Regulatory/legal: token classification, sanctions, KYC on CEX fallback",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Self-custody DEX/Relay only; no CEX required; lawful jurisdiction."
+  },
+  {
+   "risk": "Counterparty/admin: registry owner EOA 0xb133..., feeReceiver, parameter/oracle change",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Exploit is unprivileged; preflight spec/codehash; no owner dependency."
+  },
+  {
+   "risk": "Token behavior: WPOL/USDC standard; no fee-on-transfer/rebase",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live balance reads and fork transfers confirm exact deltas; balance-delta accounting in vault."
+  },
+  {
+   "risk": "Flashloan/liquidity: Balancer WPOL balance insufficient or fee changes",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live Balancer 869,208.88 WPOL / 399,523.48 USDC; preflight thresholds 805k/400; fee 0 fork-proven; Aave 5 bps economically rejected."
+  },
+  {
+   "risk": "Worst-case loss if attempted: gas 0.5087 POL ($0.0292) + funding 0.0001 ETH ($0.1565 mostly recovered as POL; round-trip fees ~$0.059) + origin gas ~$0.0035 + slippage/bridge revert ~= $0.09-0.16; flash principal atomic/never at risk; upside only $0.65 net",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "NO-GO; do not broadcast; if reproducing on fork use 0.0001 ETH cap and protected RPC."
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/src/MetavisorAttacker.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx_attack.json",
+  "broadcast/unsigned_tx_deploy.json",
+  "evidence/attacker_contract_fork.log",
+  "evidence/bridge_quotes_relay.json",
+  "evidence/calculations_ex136.json",
+  "evidence/compile_equivalence.json",
+  "evidence/fork_sweep_fresh.log",
+  "evidence/lenders_ex136.json",
+  "evidence/live_state_ex136.json",
+  "evidence/market_listing_check.json",
+  "evidence/prices_defillama.json",
+  "evidence/relay_leftover_pol_quote.json",
+  "evidence/siblings_fresh.json",
+  "evidence/verified_source_snippets.json",
+  "verdict.json"
+ ]
+}

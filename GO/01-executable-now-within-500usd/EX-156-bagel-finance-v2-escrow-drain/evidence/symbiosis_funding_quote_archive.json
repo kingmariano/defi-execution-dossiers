@@ -1,0 +1,49 @@
+{
+ "source_endpoint": "POST https://api.symbiosis.finance/crosschain/v2/quote",
+ "captured_at": "2026-12-24T21:30Z",
+ "route": "ETH (Ethereum chainId 1) -> GRAM (TON chainId 85918) via provider changelly (semi-centralized partner-swap)",
+ "quote_0.05_ETH": {
+  "tokenAmountIn": {
+   "chainId": 1,
+   "address": "",
+   "decimals": 18,
+   "amount": "50000000000000000",
+   "priceUsd": 1544.43
+  },
+  "tokenAmountOut": {
+   "chainId": 85918,
+   "address": "",
+   "decimals": 9,
+   "amount": "103757980620",
+   "priceUsd": 0.73043
+  },
+  "fee": {
+   "symbol": "GRAM",
+   "amount": "475562500",
+   "decimals": 9,
+   "priceUsd": 0.73043,
+   "description": "Changelly network fee"
+  },
+  "input_usd": 77.2215,
+  "output_usd": 75.7968,
+  "all_in_spread_cost_usd": 1.4247,
+  "estimatedTime_seconds_note": "not provided in response; Changelly minutes"
+ },
+ "small_amount_probe_errors": [
+  {
+   "amount_eth": "0.005",
+   "error": [
+    "Amount is below the minimum",
+    "Swaps to and from TON through the Symbiosis bridge are temporarily unavailable"
+   ]
+  },
+  {
+   "amount_eth": "0.01",
+   "error": [
+    "Amount is below the minimum",
+    "Swaps to and from TON through the Symbiosis bridge are temporarily unavailable"
+   ]
+  }
+ ],
+ "note": "Symbiosis direct bridge to/from TON is unavailable; only Changelly semi-centralized partner-swap route with minimum >0.01 ETH and <=0.05 ETH works. A 0.05 ETH funding roundtrip costs ~$1.42 inbound spread plus ~$1.24 outbound 1Click spread on the ~103.76 TON output, total >$2.6, which exceeds most of the $5.6 gross profit. Hence CEX funding (OKX/Binance) is required for >$5 net."
+}

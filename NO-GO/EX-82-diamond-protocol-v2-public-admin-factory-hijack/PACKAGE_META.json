@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-82",
+  "protocol": "Diamond Protocol V2 (UniBot V2)",
+  "chain": "Arbitrum One (chain id 42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.04,
+  "max_profit_usd": 0.04,
+  "min_capital_usd": 0.52,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 (decisive): gross $0.074806 (0.719485966638750346 ARB = $0.073809 at $0.10258577 + MIRTH ~$0.000997); measured gas 437,878 units at 20,016,000 wei = $0.01295; ETH->ARB funding fee $0.02231; net on Arbitrum $0.039540 << $5; no loop (victim balance ->0, only 1 approved nonzero ARB account among 620 event accounts/19 approved, pool 0x65fe cash 0).",
+    "Exit/repatriation uneconomic: Uniswap V3 fee500 quote 0.719486 ARB -> 74,015 micro-USDC ($0.074015); Across USDC Arbitrum->Ethereum minDeposit 500,120 micro-USDC (0.500132 USDC) exceeds dust; no direct ARB Across route; canonical 7-day withdrawal gas > value; CEX minimums uneconomic; net to ETH treasury <= $0/negative.",
+    "Dossier net ~$0.06 was optimistic: measured fork gas 437,878 vs dossier ~300k estimate; omitted ETH->ARB funding fee and exit/bridge costs; exact on-chain net $0.039540.",
+    "Public Hardhat admin key means anyone can race same nonce (16004); admin address 0xf39F... has 0 ETH at pin and needs funding from user's own Arbitrum wallet first; residual ETH at public-key address can be swept (worst-case loss up to ~$2.96 Relay funding).",
+    "Value cap/siblings: only victim approved ARB 0.719486 is extractable; 7 other vault ARB holders (~3,594 ARB total) are not approved to factory 0x247b; B3E2 519.729143 USDC.e is approved but factory not white for USDC.e (fork reverts Invalid factory); MIRTH/66 UniV3 NFTs negligible/zero liquidity.",
+    "What flips: an approved account depositing >=~49 ARB (~$5 equiv) or any white-listed token/approved balance >=$5 while admin remains public and approval/white persists (e.g., white-listing USDC.e would expose B3E2 519.729 USDC.e ~$520) -> GO executable_within_budget; protocol fixes admin/admin changed -> bug removed."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

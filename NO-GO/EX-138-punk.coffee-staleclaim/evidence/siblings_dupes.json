@@ -1,0 +1,40 @@
+{
+  "overlap_check": {
+    "pocs_index": "Only EX-138 mentions Punk.Coffee (pocs/INDEX.csv line 139); no other EX dossier overlaps. No prior execution-campaign report for Punk.Coffee found.",
+    "dossier_claims_reconciled": "Dossier said a fresh address was required because hasUserClaimed is keyed by address. Live fork shows current implementation claimWinnings() does not enforce hasUserClaimed and the stale holder 0x8eA7 can also call claimWinnings() directly (still requires that holder's own signature/action). The fresh-address transfer route also works. Neither route is permissionless for an attacker."
+  },
+  "siblings": [
+    {
+      "target": "Market 41 outcome 1",
+      "chain": "BSC",
+      "address": "0xbF47883c111f42E5709651aFA1c027503Ec0B237",
+      "liquidity_or_cap": "market USDT balance 18.247816901408450705 USDT; stale holder 0x8eA73656A890F600d1116028B29CfA9ba2AC169f holds 5e18 winning shares with hasUserClaimed=true; duplicate payout 5.575880281690140845 USDT",
+      "estimated_extractable": "0 permissionless (requires stale holder transfer/claim signature); conditional gross 5.57588 USDT on this market",
+      "status": "LIVE, fork-proven at block 141283298; fresh reads at 141283748"
+    },
+    {
+      "target": "Market 845 aborted",
+      "chain": "BSC",
+      "address": "0x4465D78a8098474D185348d029876dd5925c5A8B",
+      "liquidity_or_cap": "USDT balance 2000e18 (2000 USDT), totalSharesByOutcome(1)=2000e18, aborted",
+      "estimated_extractable": "0 via legacy stale-share bug: code absent at upgrade block 71685205 (0x) and present at 80,000,000 (332-byte BeaconProxy), so created after upgrade -> no pre-upgrade stale shares.",
+      "status": "LIVE but NOT legacy-vulnerable"
+    },
+    {
+      "target": "Other pre-upgrade markets from Factory",
+      "chain": "BSC",
+      "address": "factory 0xF7262C7eb1737f7701130C0151C0697Ad7c7A94D",
+      "liquidity_or_cap": "marketCount=885; dossier reports 296 resolved and 11 aborted pre-upgrade; individual cash balances vary",
+      "estimated_extractable": "each requires a pre-upgrade claimer to transfer/reclaim stale shares; no permissionless aggregate path. Total UNVERIFIED.",
+      "status": "same implementation family; holder-gated"
+    },
+    {
+      "target": "Legacy impl vs current impl",
+      "chain": "BSC",
+      "address": "Beacon 0x0d5D1685c82E933fF0cB50454B2E10b32e40a157; legacy 0xc33CF3279620564a01dEFE195E27916707C67216; current 0x5164352870eAb3076e92afCcce7F3526a2a14A5e",
+      "liquidity_or_cap": "upgrade at block 71685205",
+      "estimated_extractable": "current impl burns shares on claim; legacy did not burn -> root cause is pre-upgrade claimed shares retained",
+      "status": "confirmed via archive reads: beacon implementation at 71685204 = 0xc33C; latest = 0x5164"
+    }
+  ]
+}

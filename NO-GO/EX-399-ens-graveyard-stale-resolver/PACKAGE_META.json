@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-399",
+  "protocol": "ENS (Graveyard / ENSv1 resolver stale after ENSv2)",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.38,
+  "loops": 0,
+  "maturity_days": 8630.94,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Zero direct extraction: Graveyard 0xDa021A2C1C2F99574D861Ef8c6fA745851BEB7F6 holds 0 ETH, 0 USDC, 0 WETH, 0 DAI at fresh pin 26740779; ENS Registry/ETHRegistry contracts hold no user/protocol funds directionlessly payable to attacker; expected net now $0 and max $0.",
+    "Value is victim-dependent and not observable: only a third-party legacy ENSv1-resolving payer can send value to stale resolver for a name that lapses in ENSv2 and is re-registered by a victim; victim re-registration+legacy payment cannot be forced and no live victim payment pool exists; dossier's 1 ETH is synthetic vm.deal LegacyPayer test, not realizable.",
+    "Timing: vitalik.eth ENSv2 reservation expires 2544318709 = 2050-08-17T03:11:49Z (23.6 years from pin, 8,630.94 days), not 2028-05-05 as dossier mislabels; cannot shorten reservation or force victim re-registration. Canonical ENSv2 resolution unaffected; only legacy ENSv1 consumers affected.",
+    "Dossier headline positive profit wrong: gas at pin is ~$0.041 (352,799 gas * 0.0737 gwei; ~$0.38 at evidence gas 0.68 gwei), but no revenue; verdict NO-GO. What flips: observable quantifiable legacy ENSv1 payment >= $5 for a lapsed/re-registerable name actually paid, or Graveyard/ENS holding extractable funds; neither exists at pin."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

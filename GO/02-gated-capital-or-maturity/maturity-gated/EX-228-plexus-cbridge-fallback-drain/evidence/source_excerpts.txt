@@ -1,0 +1,35 @@
+Plexus EX-228 source/bytecode excerpts (re-derived from verified facets; no source file modified)
+
+1) CBridgeFacet.swapAndBridgeToCbridge (dossier bug, currently blocked by cBridge config):
+   bDesc.amount = LibPlexusUtil._fee(bDesc.srcToken, LibPlexusUtil._tokenDepositAndSwap(_swap));
+   _cBridgeStart(bDesc) -> IERC20(bDesc.srcToken).safeApprove(CBRIDGE, amount); CBRIDGE.send(...)
+   LibPlexusUtil._swapStart fallback:
+     dstAmount = dstTokenBalance > initDstTokenBalance ? dstTokenBalance - initDstTokenBalance : dstTokenBalance;
+   Live blocker: cBridge Bridge.minSend(USDT)=max_uint256, maxSend(USDT)=1 on BSC and Arbitrum
+   (and USDT/USDC.e on Polygon); fresh Arb call reverts "amount too small"; cBridge API marks tokens transfer_disabled.
+
+2) HopFacet.swapAndBridgeToHop (live exploitable path):
+   hDesc.amount = LibPlexusUtil._fee(hDesc.srcToken, LibPlexusUtil._tokenDepositAndSwap(_swap));
+   _hopStart(hDesc) -> IERC20(hDesc.srcToken).safeApprove(HYPHEN? no, Hop bridge) and
+   IHop(bridge).swapAndSend(dstChainId, recipient, amount, bonderFee, slippage, deadline, dstAmountOutMin, dstDeadline)
+   L2_AmmWrapper.swapAndSend swaps canonical -> hToken then L2_Bridge.send(chainId, recipient, amount, bonderFee, amountOutMin, deadline).
+   Deployed single-hop LibPlexusUtil fallback returns full diamond token balance when no swap delta.
+   Fork proofs at fresh pins: Arb USDT 5,924,101 -> pending 5,947,809; Polygon USDT 2,242,288 -> 2,243,236;
+   Polygon USDC.e 3,609,353 -> 3,611,315.
+
+3) Stargate totalWeight()=0 at fresh pins on BSC 0x9aA8..., Arb 0xB6Cf..., Polygon 0x29e3...
+   Pool.sendCredits computes c.idealBalance = totalLiquidity.mul(cp.weight).div(totalWeight) -> SafeMath: division by zero.
+
+4) Hyphen LiquidityPool deposit caps from TokenManager.getDepositConfig (BSC/Arb/Polygon USDT min = 10 tokens;
+   BSC BUSD max=0; Polygon USDC.e min=10). Source top-up to 12 USDT succeeds on BSC, but destination executor
+   payouts have no recent AssetSent events and getCurrentLiquidity underflows on Arb/Polygon/Ethereum USDT,
+   so a deposit would be trapped.
+
+5) MultichainFacet current selectors 0x2c737346 / 0xa7611be0 map to
+   bridgeToMultichain((address,uint256,address,uint64,uint64,address,address)) and
+   swapAndBridgeToMultichain(SwapData,(address,uint256,address,uint64,uint64,address,address)).
+   Allowed routers verified in namespace storage: Arb 0x650Af55D...=1, Polygon 0x4f3Aff3A...=1, BSC 0xABd380...=1.
+   BSC call reverts AnyswapV3ERC20: FORBIDDEN; Arb/Polygon source eth_call succeeds, but Multichain relay API is
+   offline and routers have negligible/no recent activity -> dead/trap, excluded.
+
+6) PlexusCaller/LibPlexusUtil checked; diamond fee = 0 in observed Hop traces (full token balance passed to bridge).

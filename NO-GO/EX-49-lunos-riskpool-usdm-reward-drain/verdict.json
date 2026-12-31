@@ -1,0 +1,159 @@
+{
+  "ex_id": "EX-49",
+  "protocol": "Lunos (UnoRe) RiskPoolUSDM",
+  "chain": "Ethereum mainnet (chain ID 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682350,
+  "state_checked_at": "2026-12-22T00:28:23Z",
+  "min_capital_usd": 0.0885,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0307,
+  "max_profit_usd": 0.0307,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None: target is Ethereum mainnet (treasury chain) and native ETH on mainnet is gas; no bridge, min, fee or time required.",
+  "bridge_route_chain_to_eth": "No cross-chain bridge. On-chain exit: USDM -> Curve USDM/sDAI 0x425BfB93370F14fF525aDb6EaEAcfE1f4e3b5802 exchange(1->0) -> sDAI redeem to DAI -> Uniswap V3 DAI/WETH 0.05% 0x60594a405d53811d3BC4766596EFD80fd545A270 via SwapRouter02 -> unwrap WETH to ETH; final 0.000080147738488365 ETH ($0.119166), total exit gas $0.08848 -> net $0.03069; fallback Curve USDM/crvUSD 0x30cE6E5A75586F0E83bCAc77C9135E980e6bc7A8.",
+  "private_mempool": "Flashbots Protect REDACTED (default BROADCAST_RPC_URL; alt MEV Blocker https://rpc.mevblocker.io). Do not submit to public mempool: function has no access control and calldata is trivially copyable/replaceable. Script: ./run.sh --broadcast with CONFIRM_BROADCAST=YES_I_UNDERSTAND.",
+  "siblings": [
+    {
+      "target": "RiskPoolUSDM RP0",
+      "chain": "Ethereum",
+      "address": "0xe777FF5F62a552F41200c1b61B8811cE7d64Bfc5",
+      "tvl_or_balance": "102316375136041299 USDM wei (0.102316 USDM)",
+      "estimated_extractable_usd": 0.09497,
+      "status": "live vulnerable dust; standalone in-kind net of drain gas $0.09497; combined full-exit net $0.03069",
+      "evidence": "pinned balance + selector 0x42a19304 + fork drain"
+    },
+    {
+      "target": "RiskPoolUSDM RP1",
+      "chain": "Ethereum",
+      "address": "0xf132F417CE26e2192B6B6295E6c88395e8bF81Af",
+      "tvl_or_balance": "16793843278779573 USDM wei (0.016794 USDM)",
+      "estimated_extractable_usd": 0.00949,
+      "status": "live vulnerable dust; standalone in-kind net of drain gas $0.00949; prior exploit took 0.384306 USDM at block 26258384",
+      "evidence": "pinned balance + selector + fork drain + prior tx 0x066eac..."
+    },
+    {
+      "target": "Main Ethereum RiskPools (ETH/USDT/USDC/UNO/SSRP)",
+      "chain": "Ethereum",
+      "address": "0x929F/0x442e/0xF37c/0x8978/0x076E",
+      "tvl_or_balance": "2.009 ETH; 13,053.97 USDT; 13,932.79 USDC; UNO",
+      "estimated_extractable_usd": 0,
+      "status": "no unprivileged path; 0x42a19304 absent on 0xF37c",
+      "evidence": "selectors.txt + dossier review"
+    },
+    {
+      "target": "Lunos BSC/Rollux pools",
+      "chain": "BSC/Rollux",
+      "address": "per addresses/lunos.json",
+      "tvl_or_balance": "USDC/UNO/WSYS/USDT",
+      "estimated_extractable_usd": 0,
+      "status": "no USDM RiskPoolUSDM / no 0x42a19304",
+      "evidence": "wave_11 results/lunos.json lineage"
+    },
+    {
+      "target": "Lunos Kava deployment",
+      "chain": "Kava",
+      "address": "none",
+      "tvl_or_balance": "0",
+      "estimated_extractable_usd": 0,
+      "status": "no live code",
+      "evidence": "wave_11 results/lunos.json lineage"
+    },
+    {
+      "target": "Other EX dossiers overlap",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-49 references Lunos/RiskPoolUSDM",
+      "evidence": "grep extractables/pocs"
+    }
+  ],
+  "blockers": [
+    "Decisive: net extractable value is dust ~$0.0307 after full USDM->ETH exit ($0.10446 in-kind after drain gas), far below the $5 campaign NO-GO threshold.",
+    "One-shot/unloopable: after drain pools retain 10,000,001 / 10,000,000 wei; no repeatable loop and no assumption of future USDM deposits.",
+    "Source compiler equivalence UNVERIFIED: RiskPoolUSDM is unverified on Etherscan and no implementation source is local; behavior verified via runtime selector 0x42a19304, arbitrary-caller eth_call, fork transfers, and error strings.",
+    "Exit gas dominates: conservative 893,948 gas across 7 txs = $0.08848 at pinned base fee; high gas (>~0.5 gwei) makes full exit net-negative though drain-only in-kind remains positive.",
+    "No other drainable USDM RiskPoolUSDM siblings found on Ethereum/BSC/Rollux/Kava."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified RiskPoolUSDM bytecode hidden branch or guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Fork-proven arbitrary-caller eth_call and real USDM transfer at pinned block; independent negative controls (over-MIN/over-balance revert; main pool selector absent); codehash preflight."
+    },
+    {
+      "risk": "Market: USDM depeg or exit liquidity/slippage",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "USDM $0.999526 DefiLlama; Curve USDM/sDAI pool $41k TVL; get_dy quote and fork swap executed (0.119110 USDM -> 0.00008015 ETH)."
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/ordering",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight base-fee/gas warning; dry-run default; chain-id and codehash checks; separate per-pool txs; abort if gas uneconomic; loss limited to gas."
+    },
+    {
+      "risk": "MEV/front-running: public-mempool copycat replaces calldata and takes USDM",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io private submission; recheck balances immediately before broadcast."
+    },
+    {
+      "risk": "Bridge: cross-chain failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No bridge needed; target and treasury are both Ethereum mainnet."
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized protocol access/drain characterization",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dust value (<$0.12) and public bug already exploited on-chain; no KYC on DEX route; legal risk still dominates any material value; do not broadcast for material gain."
+    },
+    {
+      "risk": "Counterparty: Lunos admin/SSRP intervention",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No proxy/admin pause observed on RiskPoolUSDM; pools hold only USDM; codehash fixed; no privileged action needed."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX49Drain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/IRiskPoolUSDM.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_26682350.json",
+    "evidence/bytecode_rp0.txt",
+    "evidence/bytecode_rp1.txt",
+    "evidence/code_hashes.txt",
+    "evidence/defillama_usdm_price.json",
+    "evidence/economics_calc.json",
+    "evidence/fork_test.log",
+    "evidence/fork_test_source.sol",
+    "evidence/funding_exit_routes.md",
+    "evidence/liveness.json",
+    "evidence/price_sources.json",
+    "evidence/prior_exploit_tx.json",
+    "evidence/rpc_reads.json",
+    "evidence/selectors.txt",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,203 @@
+{
+ "protocol": "Verified Credits",
+ "chain": "Kava EVM (chain id 2222)",
+ "pinned_block": 24178723,
+ "block_hash": "0x556d35129ab4bd3eab267b68824fa8f25691e9c9614cb618380df9a7455be131",
+ "block_timestamp": 1798600471,
+ "block_iso": "2026-12-30T03:14:31Z",
+ "contract": "0x0a3b0C346cEE826aa0eBEf78c1eBcB9BE07aD2eb",
+ "codehash": "0xd02d5109fe411f4e6c273eb2ba53f1efb66c734af1bf55e7a16874558a0ff710",
+ "owner": "0x245809F99bf7786d0908c8710bD75A33CF25e69e",
+ "parameters": {
+  "poolLength": 4,
+  "harvestInterval_seconds": 2678400,
+  "harvestInterval_days": 31,
+  "interestRate": 8,
+  "depositFeeBP": 0,
+  "tokenPerBlock": 0,
+  "startBlock": 4760555,
+  "totalAllocPoint": 400
+ },
+ "live_balances_units": {
+  "pool2_USDC_contract": 948670924,
+  "pool3_USDT_contract": 1100000,
+  "native_KAVA_wei": 2000000000000
+ },
+ "claims_at_pin_units": {
+  "pool2_principal": 1001000000,
+  "pool2_pending_07b8": 271110000,
+  "pool2_pending_2b185": 234990,
+  "pool2_pending_total": 271344990,
+  "pool2_total_claims": 1272344990,
+  "pool2_deficit_vs_balance": 323674066
+ },
+ "formula": {
+  "perDayInterest_floor_8_1000_div_365": 21,
+  "reward_formula": "floor(passedDays * 21 * user.amount / 1000 / 100) = floor(passedDays * 21 * amount / 100000)",
+  "per31d_rate": 0.00651,
+  "per_day_rate": 0.00021,
+  "drain_amount_D_for_full_31d_drain_units": 145725180491,
+  "drain_amount_D_for_full_31d_drain_USDC": 145725.180491
+ },
+ "exploit_discovery": {
+  "technique": "deposit(2,0) on fresh address sets nextHarvestUntil=t0+31d and lastInterestPaidTimestamp=t0 with amount=0. At t>=t0+31d, deposit(2,D): canHarvest=true, pending=0 so timestamps NOT reset; amount becomes D. Same-tx withdraw(2,D): pending=floor(days*21*D/100000) paid from contract's pre-existing M balance; principal D returned. No principal lock; D recyclable across many pre-seeded addresses.",
+  "dossier_missed": "Dossier assumed D=145,725 USDC must be deposited and locked for 31 days; in fact a zero-amount seed deposit at T0 enables an atomic harvest with borrowable/recyclable D at T31, and multiple seeded addresses allow draining the full 948.670924 M balance with a small D.",
+  "fork_proofs": {
+   "test_SeedZeroThenAtomicHarvest_DMAX": "PASS gain=948670924 units farm_bal_after=0 (one seeded address, D=145,725.180491 M; fork at Kava latest)",
+   "test_SeedZeroThenAtomicHarvest_500x2": "PASS two seeded addresses with D=500 M each -> total gain 6,510,000 units = 6.51 M",
+   "test_Pool3UsdtSeedAtomic": "PASS pool3 USDT atomic seed drain gain=1,100,000 units",
+   "manager_full_flow": "PASS seed 91 clones gas 15,631,549; harvest+bridge gas 14,319,690; farm M left 1 unit; lastD=1,608,387,550 units; lastMBal=2,557,058,473 units; lastBridgeAmount=60.829100 USDT; lastStargateFee=111.991315916841979038 KAVA (fork block at run ~24179000)"
+  }
+ },
+ "exit_liquidity_and_fees": {
+  "M_price_note": "Multichain USDC (0xfA9343...) is depegged; on Kava its only real exit is WKAVA/USDt pools; nominal $1 is NOT realizable.",
+  "WKAVA_M_pools": [
+   {
+    "name": "Surfswap",
+    "address": "0x6bBEbe57397D530fb95C69bd58Ac0932d9bD39eB",
+    "WKAVA_reserve": 2135.193422029646,
+    "M_reserve": 3090.717603,
+    "fee_bps": 50
+   },
+   {
+    "name": "Equilibre",
+    "address": "0x5C27a0D0e6d045b5113D728081268642060f7499",
+    "WKAVA_reserve": 858.4775255621516,
+    "M_reserve": 1242.251033,
+    "fee_bps": 40
+   },
+   {
+    "name": "Elk",
+    "address": "0x3E22f5b51f9b8a62084eA2D407EA9Ca1E45d0F7f",
+    "WKAVA_reserve": 173.10498848289598,
+    "M_reserve": 250.355971,
+    "fee_bps": 30
+   }
+  ],
+  "optimal_M_to_WKAVA_split_fractions": [
+   0.6742,
+   0.2712,
+   0.0546
+  ],
+  "M_948p67_to_WKAVA_exact": {
+   "fork_output_WKAVA": 540.9841707525973,
+   "usd_spot_at_KAVA_0p0268134": 14.5056
+  },
+  "USDt_WKAVA_pairs": [
+   {
+    "name": "Equilibre USDt/WKAVA",
+    "address": "0xBe87F2e81aa16238445651fAbf62Ae097498C200",
+    "USDt_reserve": 154.358112,
+    "WKAVA_reserve": 5755.456625095993,
+    "fee_bps": 40
+   },
+   {
+    "name": "Kinetix V3 0.05% USDt/WKAVA",
+    "address": "0x91098391cD135A95f775752F8cBf59286729a948",
+    "fee_bps": 500,
+    "token0": "0x919C1c267BC06a7039e03fcc2eF738525769109c",
+    "token1": "0xc86c7C0eFbd6A49B35E8714C5f59D99De09A225b"
+   }
+  ],
+  "swap_split_acquisition_USDT_to_WKAVA": {
+   "V3_percent": 80,
+   "Equilibre_percent": 20
+  },
+  "swap_split_exit_WKAVA_to_USDT": {
+   "V3_percent": 75,
+   "Equilibre_percent": 25
+  },
+  "USDT_WKAVA_spot_rate": 0.0268134284,
+  "multiUSDT_note": "pool3 1.1 multiUSDT real exit value ~$0.0015 (dust; ignored in net)"
+ },
+ "bridge_and_funding": {
+  "ETH_to_Kava": {
+   "route": "Stargate V2 USDT pool Ethereum 0x933597a323Eb81cAe705C5bC29985172fd5A3973 -> Kava eid 30177 pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b",
+   "quote_50_USDT": {
+    "amountSent_units": 50000000,
+    "amountReceived_units": 49969999,
+    "pool_fee_units": 30001,
+    "nativeFee_wei": 163740630313076,
+    "nativeFee_ETH": 0.000163740630313076,
+    "nativeFee_usd_at_ETH_1540p0139": 0.2521628426488789
+   },
+   "estimated_time_minutes": "1-5",
+   "fallback": "Axelar Satellite (axlUSDC, bridge reopened 2026-12-08 per Kava announcement; UNVERIFIED end-to-end >$5 fee), CEX Kraken KAVA, Kava IBC->Osmosis->Noble"
+  },
+  "Kava_to_ETH": {
+   "route": "Stargate V2 Kava USDT pool 0x41A5b0470D96656Fb3e8f68A218b39AdBca3420b -> Ethereum eid 30101 pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973",
+   "manager_fork_quote_for_60p8291_USDT": {
+    "nativeFee_KAVA": 111.99131591684198,
+    "pool_fee_units": 36498,
+    "amountReceived_units": 60792602
+   },
+   "live_pin_quote_for_60p8291_USDT": {
+    "nativeFee_KAVA": 112.8451738868355
+   },
+   "live_pin_quote_for_36p082479_USDT": {
+    "nativeFee_KAVA": 111.79719701835475
+   },
+   "pool_max_per_article": "~32,300 USDT",
+   "estimated_time_minutes": "1-5",
+   "fallback": "Axelar axlUSDC (needs WKAVA->USDt->axlUSDC route, thin Kava pools), IBC->Osmosis->Noble CCTP, CEX"
+  },
+  "gas": {
+   "Kava_gas_price_gwei": 1,
+   "manager_deploy_gas_est": 2899236,
+   "seed_91_gas": 15631549,
+   "harvest_gas": 14319690,
+   "Kava_gas_cost_KAVA": 0.0329,
+   "ETH_gas_price_wei": 49528291,
+   "ETH_gas_est_500k_usd": 0.03813712768242447
+  }
+ },
+ "capital": {
+  "monitored_usdt_bridged": 50.0,
+  "initial_eth_usdt_sent_for_50_usdt": 50.030019012007585,
+  "inbound_bridge_and_gas_cost_usd": 0.3253189823388888,
+  "seed_users": 91,
+  "D_acquired_units": 1608387550,
+  "D_acquired_M": 1608.38755,
+  "note": "principal 50 USDT is returned inside the 60.8291 USDT bridge amount; minimum capital ~$50.4 all-in, far below $500; lower-D routes (~40 USDT, ~103 seeds) save ~$0.08 and remain under budget"
+ },
+ "economics_at_maturity": {
+  "farm_M_after_units": 1,
+  "drained_M_units": 948670923,
+  "drained_M_nominal": 948.670923,
+  "manager_USDT_before_bridge": 60.8291,
+  "gross_profit_kava_USDT": 10.8291,
+  "outbound_pool_fee_usdt": 0.036498,
+  "ethereum_usdt_received": 60.792602,
+  "initial_ethereum_outlay_usd": 50.355338,
+  "net_profit_all_in_usd": 10.467283,
+  "net_profit_rounded_usd": 10.47,
+  "KAVA_fee_reserved_WKAVA": 115.0,
+  "KAVA_fee_paid_KAVA": 111.99131591684198,
+  "leftover_KAVA_on_kava_not_repatriated": "~3.01 KAVA (~$0.08), retained on Kava for gas/not counted",
+  "raw_net_error_check": "final 60.792602 - initial USDT 50.030019 - native fee 0.252163 - ETH gas 0.038137 - ETH->USDT swap fee 0.005 = 10.467283"
+ },
+ "time_gate": {
+  "seed_T0_planned": "2026-12-30T04:00:00Z",
+  "earliest_harvest": "2027-01-30T04:00:00Z",
+  "maturity_days": 31,
+  "calendar": "T0 seed -> wait 2,678,400s -> T31 harvest+bridge same tx -> T+minutes Ethereum USDT"
+ },
+ "flashloan_hypotheses": {
+  "atomic_required_asset": "No verified lender on Kava: canonical Aave V3 0x794a..., Balancer V2 Vault 0xBA12..., Morpho Blue 0xBBBB..., Aave V2, Euler V2, UniV3 factory have 0 bytecode on Kava (evidence/lender_checks.json).",
+  "dex_flash_swap": "Equilibre and Surfswap V2 pairs do not invoke a callback (fork probe CbProbe/CbProbe2, evidence/fork_flash_callback_probe.log); no flash borrow of multiUSDC/WKAVA.",
+  "acquisition_only": "n/a because D must be present at T31, not T0; capital $50 under budget buys D via USDT->WKAVA->M on fork.",
+  "LP_receipt_PT": "none; MasterChef stakes raw multiUSDC, no LP/receipt token.",
+  "collateralized_loop": "no verified Kava lending market for multiUSDC; not needed at $50 capital.",
+  "non_atomic_substitute": "own capital 50 USDT bridged in; T0 deposit(2,0) seeds cost gas only; funds idle/recoverable if abort.",
+  "determination": "unnecessary: capital $50.36 all-in < $500; atomic flashloan impossible/unavailable but not needed"
+ },
+ "sensitivity": {
+  "KAVA_price": "profit scales with KAVA price because reward is paid in WKAVA; at $0.0134 (half) net ~$5.1; below ~$0.0134 net <$5",
+  "Stargate_fee": "fixed 115 KAVA reserve; if fee exceeds ~115 KAVA tx reverts rather than losing capital",
+  "exit_slippage": "10% worse WKAVA->USDT output reduces net to ~$7.0; 30% worse ~$4.2 <$5"
+ },
+ "dossier_reconciliation": {
+  "dossier_claim": "D=145,725.180491 USDC must be locked 31 days; profit $948.670924",
+  "live_and_improved": "seed(0)+atomic D at T31 removes principal lock; dossier missed 0-amount seed; nominal $948.67 is NOT realizable: multiUSDC depegged, real exit ~$15.2 WKAVA value -> net all-in $10.47. Live balances unchanged 948670924/1100000; pending increased 271,110,000 vs 270,690,000 due elapsed days."
+ }
+}

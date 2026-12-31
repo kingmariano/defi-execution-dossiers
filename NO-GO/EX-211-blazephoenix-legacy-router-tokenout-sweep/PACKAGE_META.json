@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-211",
+  "protocol": "BlazePhoenix",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.063753,
+  "max_profit_usd": 0.113387,
+  "min_capital_usd": 0.024674,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO economics: fresh gross WETH profit 75,749,516,707,846 wei = $0.11615; Base max net after 300k gas ($0.00276)+L1 fee = $0.113387; all-in from ETH treasury after live Relay round-trip fees $0.049594 = $0.063753, both 44-79x below the $5 GO floor.",
+    "Single-shot fixed Router WETH balance 76,749,516,707,846 wei (codehash 0x5d52... unchanged at 74512823/74760000); no loop, no recurring reward, no way to increase extraction beyond fixed balance.",
+    "Bridge economics: funding 0.0001 ETH + repatriating Base ETH costs $0.020378+$0.029216=$0.049594 fixed; on-Base profit is only dust; official bridge fallback has 7-day challenge and CEX fees exceed gross.",
+    "Dossier says EXTRACTABLE HIGH ~$0.113; bug is confirmed live/fork-proven, but economics are dust well under $5 threshold; dossier gas 418,394 overstates measured swapExactIn 180,269 and ETH price $1548.73 vs live $1533.35.",
+    "What would flip: Router receives >~$5 of additional WETH/valuable tokens or token prices/liquidity materially rise; re-run live state and fork test before reconsidering."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,34 @@
+{
+  "fetched_at": "2026-12-30T02:30:00Z",
+  "treasury_chain": "Ethereum mainnet",
+  "target_chain": "Solana mainnet",
+  "eth_to_sol": {
+    "primary": "Ethereum USDC -> Solana USDC via deBridge DLN (srcChainId=1, dstChainId=7565164) then Jupiter USDC->GODL; acquire SOL for rent/fees via ~$1-2 USDC->SOL Jupiter swap",
+    "live_quotes": {
+      "usdc_eth_to_sol_200": "200.000000 USDC -> 199.513091 USDC (0.243% fee)",
+      "usdc_eth_to_sol_250": "250.000000 -> 249.475917 USDC",
+      "usdc_eth_to_sol_500": "500.000000 -> 499.275957 USDC",
+      "eth_native_0.2": "0.2 ETH ($308.08) -> 306.192785 USDC (~0.61% all-in incl pre-swap)"
+    },
+    "fees": "0.21-0.24% deBridge DLN protocol/operating cost on USDC route; ETH->USDC on Ethereum Uniswap V3 0.05% + ~0.05% slippage + ~$0.01-0.10 L1 gas at 0.048 gwei / ETH $1541; Jupiter swap fee embedded in quote (200 USDC -> 460.301 GODL, price impact 1.4065%)",
+    "time": "~seconds-1 min deBridge + ~15s swap",
+    "minimum": "deBridge supports $1+; Jupiter minimum ~$0.01; Binance not needed",
+    "failure_modes": "deBridge contract/downtime, quote drift, SOL gas spike, slippage; fallback native ETH bridge, Wormhole Portal USDC, Mayan/LiFi/Jumper, or Binance CEX USDC withdrawal (KYC)",
+    "fallbacks": "deBridge native ETH->Solana USDC; Wormhole USDC Eth->Sol; Mayan; Binance/OKX USDC withdrawal to Solana; buy GODL directly with SOL after native bridge"
+  },
+  "sol_to_eth": {
+    "primary": "Sell XAUT0+principal GODL via Jupiter to USDC, then deBridge DLN Solana USDC -> Ethereum native ETH",
+    "live_quotes": {
+      "bid_250": "250.000000 USDC -> 0.160784843713781172 ETH (~$247.78 at ETH $1541.19; ~0.89% incl quote/fee)",
+      "bid_100": "100 -> 0.0644440454 ETH ($99.24)",
+      "bid_500": "500 -> 0.3232117532 ETH ($497.71)",
+      "actual_exit_C300": "315.31 USDC -> 0.203524 ETH ($313.67)"
+    },
+    "fees": "Jupiter route fees/impact embedded in quote (C300 exit total 315.31 USDC from ~735.4 GODL + 0.00202 XAUT0; principal roundtrip spread 12.18 USDC + rewards realized); deBridge ~0.5-0.9%; Solana tx fees ~0.00005 SOL",
+    "time": "~1-10 min (deBridge fulfillment + Solana finality)",
+    "minimum": "no practical minimum; >=$5 USDC works",
+    "failure_modes": "deBridge outage/quote degradation, Solana congestion, USDC depeg, XAUT0 liquidity (deep in test: 0.001 XAUT0 -> $3.5376); fallback CEX USDC withdrawal, Wormhole, Mayan, hold USDC",
+    "fallbacks": "CEX Solana USDC->Ethereum USDT/ETH withdrawal (KYC; fee ~$0.30-0.60 + network), Wormhole Portal, Mayan"
+  },
+  "net_repatriated_usd_recommended_plan": 12.55
+}

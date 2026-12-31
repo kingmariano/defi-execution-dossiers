@@ -1,0 +1,40 @@
+{
+  "note": "Mandatory flashloan hypothesis tests for EX-177. Raw reads in lender_liquidity.json and live_state_all_chains.json.",
+  "required_asset": "Native gas token of the target chain (xDAI on Gnosis, CRO, BNB, ETH, FTM, AVAX) plus a tiny protocol fee; exploit requires two transactions in different blocks (prime at block b, strike at block b+k>=1).",
+  "atomic_flashloan_of_required_asset": {
+    "feasible": false,
+    "why": "Atomic flashloan cannot span blocks. The price formula after prime is P(k)=1e18+1-k*1e15 where k=block.number-primeBlock; same-block k=0 gives P=1e18+1 > contract balance B on every chain, so sellNft pays only one P and attacker loses the protocol fee. Fresh fork negative control on Gnosis same block: PnL = -30,100,000,000,000,001 wei (-0.0301 xDAI), 0 reentries. Even for the Gnosis optimized path k=991 blocks must elapse (~83 min at 5 s blocks).",
+    "gnosis_lenders_at_pin": {
+      "aave_v3_pool": "0xb50201558B00496A145fE76f7424749556E326D8 (code 1933 B)",
+      "aave_v3_aToken_WXDAI": "0xd0Dd6cEF72143E22cCED4867eb0d5F2328715533",
+      "aave_v3_WXDAI_liquidity_wei": 242063124384774414936455,
+      "aave_v3_flashloan_premium_bps": 5,
+      "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8 (code 24512 B)",
+      "balancer_v2_WXDAI_balance_wei": 157589964308705011846941,
+      "balancer_flashloan_fee_bps": 0,
+      "conclusion": "Huge atomic WXDAI liquidity exists (242,063.12 WXDAI Aave at 0.05% = ~121 xDAI fee on full size; Balancer 157,589.96 WXDAI at 0%), but no atomic path exists due to mandatory multi-block wait; flashloan fee would also exceed the entire ~$1 gross profit."
+    },
+    "other_chains": "BSC/Cronos/Fantom/Arbitrum/Base/Avalanche etc. also require k>=1 blocks (BSC/Arbitrum k=999; Avalanche k=990; Gnosis/Fantom k=1..991). Atomic impossible everywhere; no need to fork a lender for a transaction that cannot be atomic."
+  },
+  "acquisition_only_flashloan": {
+    "feasible": false,
+    "why": "Attacker needs native gas token (not an ERC-20 position) and must hold it across blocks between prime and strike; a flashloan cannot persist across blocks. Non-atomic funding is just holding dust native (min capital $1.03 Gnosis for k=1; $0.0094 for k=991 optimistic but still needs funded xDAI on-chain)."
+  },
+  "lp_receipt_pt_token_flashloan": {
+    "applicable": false,
+    "why": "Exploit uses a self-deployed FakeNFT and native balance of DumpEX; no LP, receipt, or PT token is required or produced."
+  },
+  "flashloan_plus_collateralized_loop": {
+    "applicable": false,
+    "why": "No lending market/collateral loop helps; exploit profit is native dust <$1 per chain and cannot service flashloan fees/collateral."
+  },
+  "cross_chain_non_atomic_substitute": {
+    "feasible_feasibility": true,
+    "description": "Best funding is non-atomic: bridge/CEX native gas token to target chain (Gnosis xDAI via xDai bridge/OmniBridge; BSC BNB via CEX/Stargate; etc.), deploy once, prime, wait k blocks, strike in one tx, then sweep; bridge fixed costs exceed profit so economically NO-GO."
+  },
+  "final": {
+    "flashloan_feasible": false,
+    "flashloan_provider": "none (atomic impossible: multi-block wait; Gnosis lenders read: Aave V3 242,063 WXDAI @0.05%, Balancer 157,590 WXDAI @0%; capital is dust, flashloan fee > profit)",
+    "flashloan_fee_usd": 0
+  }
+}

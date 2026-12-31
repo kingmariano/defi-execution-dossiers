@@ -1,0 +1,9 @@
+{
+  "pinned_block": 26739869,
+  "registry": "0xaD2184FB5DBcfC05d8f056542fB25b04fa32A95D",
+  "overrideAllowed_FNDNFT721": false,
+  "fork_attacker_setRoyaltyLookupAddress_existing_success": false,
+  "existing_collections_cannot_be_hijacked": "RoyaltyRegistry.overrideAllowed requires msg.sender to be owner() (registry owner), collection admin (IAdminControl.isAdmin), collection owner/pass-through owner, AccessControl DEFAULT_ADMIN_ROLE, Nifty valid sender, Foundation Treasury admin, Digitalax admin, Art Blocks admin. An arbitrary attacker fails all checks.",
+  "victim_action_required": "Victim must own a token of an attacker-controlled collection and call NFTMarket.setBuyPrice (after approving the market), which escrows the NFT. Attacker cannot force any holder to list.",
+  "own_collection_loop": "Attacker deploying a malicious collection and listing/buying own token produces attacker ETH delta 0 minus gas (fork test seller_delta=0, attacker_delta=0, attacker owns NFT) \u2014 circular, no profit. Profit requires a victim-owned token of value from a collection whose royalty recipients attacker controls."
+}

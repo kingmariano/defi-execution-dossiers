@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-120",
+  "protocol": "Rivera Money (RiveraAutoCompoundingVaultV2Public / RiveraConcNoStaking)",
+  "chain": "Telos EVM (chain id 40)",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 66.33,
+  "max_profit_usd": 67.0,
+  "min_capital_usd": 426.67,
+  "loops": 1,
+  "maturity_days": 10.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "10-day TelosEscrow lock: STLOS redemption locks 42,221.076277540226192262 TLOS until T0+864,000s (2027-01-03T20:02:14Z from pinned state); cannot shorten/bypass economically (STLOS/WTLOS pool holds only 4,532.58 STLOS vs 34,785.88 STLOS minted; no STLOS secondary/lending market).",
+    "Full atomic flashloan of required 50k-60k WTLOS is impossible: Oku pool flash fee 0.3% requires 60,180 WTLOS repayment but only 28,877.13 WTLOS is liquid after share redeem (42,221.08 TLOS locked 10 days); partial Oku flashloan (20k WTLOS, 60 fee) fork-proven feasible but unnecessary since all-in own capital $426.67 <= $500.",
+    "Reverse bridge quote Telos USDC.e->Ethereum ETH UNVERIFIED (LiFi API HTTP 429 rate limit); conservative $1.9568 estimate used; even $5 exit cost leaves >$60 net.",
+    "Copycat/front-run risk H with no verified private relay on Telos: atomic single-tx attack and direct own/BP RPC mitigation only; competitor draining vault first causes our attack to revert (loss gas+bridge ~$2-4).",
+    "Counterparty/admin risk on TelosEscrow owner 0x8525ad7d4d52fc58589d6c880377b9d1667ad328 and strategy owner/manager 0x961ef0b3.../0x5467... during 10-day lock; codehash pinned but owner may pause/change parameters; worst-case loss ~$426.67 principal."
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

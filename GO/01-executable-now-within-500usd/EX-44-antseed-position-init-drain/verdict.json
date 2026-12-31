@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-44",
+  "protocol": "Antseed",
+  "chain": "Base",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73545247,
+  "state_checked_at": "2026-12-22T00:30:25Z",
+  "min_capital_usd": 10.53,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (capital is dust: 10 USDC recycled every iteration; flashloan adds fee and cannot span batches)",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 51,
+  "expected_profit_now_usd": 7.1,
+  "max_profit_usd": 7.1,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Base bridge OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e ETH deposit ~10 min (L1 gas ~$0.01); Across Ethereum USDC->Base USDC 10->9.996445 USDC fee 0.003555 USDC (0.036%), fill ~1s, min 0.500152 USDC; gas token ETH on Base",
+  "bridge_route_chain_to_eth": "Across Base USDC->Ethereum USDC 7.7->7.687262 USDC fee 0.012738 USDC (0.165%), fill ~7s, min 0.500145 USDC (at 7.647343 -> ~7.63461 USDC); fallback CCTP v2 TokenMessengerV2 0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d (~15 min standard) or canonical 7-day bridge; then Uniswap V3 0.05% USDC/WETH mainnet 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+  "private_mempool": "Base has no public pending-tx mempool (sequencer private queue); submit via Blink/Merkle private Base RPC https://base.merkle.io (chainId 8453 verified live 2026-12-22) or bloXroute Base private submission (auth); fallback own node/sequencer direct",
+  "siblings": [
+    "AntseedPositionInit 0xB68AD13b681319fcEB6b0A640c2fd96C0138CBc8 (only instance, no factory; 51 ANTS pot; target)",
+    "AntseedSellerPools 0x8Bf4d39AA13F3CB03F87D9500767fBc4D0940652 (4,884,749.09 ANTS; no unprivileged drain path)",
+    "legacy SellerRewardsPool 0xa065c0de80dbd3d824f7b584e231b76b9fefb261 (36,599,480.19 ANTS; caller-scoped, no path found)",
+    "legacy EmissionsEscrow 0x4d0fc3c0bbb5233af6c4ce33223e5330c34db9ab (16,729,161.87 ANTS; no path found)",
+    "SellerPoolsRewards 0x83cc5b9aa0c8cb8683f35462c385a5baaa755ee5 (133,326.23 ANTS; no path found)",
+    "legacy DiemStakingProxy 0x1f228613116e2d08014dfdcc198377c8dedf18c9 (8,297.00 USDC + 138,477.86 ANTS; no path found in timebox)"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract/state change (PositionInit/Staking code, slashing, pot)",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Live code hashes match verified sources; preflight checks pot 51/remaining 51/epoch 36/initEnd 126/slashing 0; fork PASS"
+    },
+    {
+      "risk": "Race/copycat drains pot before or during execution",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Pot untouched >185k blocks; private base.merkle.io submission; preflight remainingInits==51; fast 3 batches; worst-case loss gas ~$0.51"
+    },
+    {
+      "risk": "Market (ANTS price drop or exit liquidity loss)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live pool ~$2.86M; fork swap 25.5 ANTS->7.647343 USDC; MIN_USDC_OUT 7.5 USDC; Recover.s.sol for ANTS"
+    },
+    {
+      "risk": "Execution (gas spike, batch revert, RPC failure)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "3 batches of 17 (~25M gas limit <40M block); dry-run default; atomic batches; Recover.s.sol; gas headroom ~15x"
+    },
+    {
+      "risk": "MEV/front-running/ordering",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Base no public mempool; base.merkle.io private endpoint; owner-only helper; rapid batches"
+    },
+    {
+      "risk": "Bridge/repatriation (Across/CCTP/canonical)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across 0.165% ~7s; CCTP v2 TokenMessengerV2 / canonical fallback; amount only ~$7.6; can leave USDC on Base"
+    },
+    {
+      "risk": "Regulatory/legal or securities classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless public faucet on Base; no privacy/mixer exposure; $7.10 notional"
+    },
+    {
+      "risk": "Counterparty/admin (Staking owner sets slashing or registry)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight checks slashing==0 and live bindings; any change aborts before broadcast; PositionInit unowned"
+    },
+    {
+      "risk": "Accounting false positive",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "End-to-end 51-loop fork PASS with exact pot/liquid/burn/USDC recycle and live exit swap"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/script/Recover.s.sol",
+    "broadcast/src/AntseedDrainer.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_test.log",
+    "evidence/calculations.md",
+    "evidence/fork_test_AntseedLive.t.sol",
+    "evidence/fork_test_full.log",
+    "evidence/fork_test_smoke.log",
+    "evidence/pinned_block_73545247.json",
+    "evidence/raw_rpc_live.json",
+    "evidence/sibling_balances_pinned.json",
+    "evidence/verified_sources/AntseedPositionInit.sol",
+    "evidence/verified_sources/AntseedSellerPools.sol",
+    "evidence/verified_sources/AntseedSellerRegistry.sol",
+    "evidence/verified_sources/AntseedStaking.sol",
+    "verdict.json"
+  ]
+}

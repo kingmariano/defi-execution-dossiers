@@ -1,0 +1,161 @@
+DRY-RUN (simulation only, no signature/broadcast) stage1 via configured RPC_URL
+No files changed, compilation skipped
+Traces:
+  [673241] Stage1CreateAndRequest::run()
+    ├─ [0] VM::envOr("BONDS_ADDRESS", 0xdB54B8925664816187646174bdBb6Ac658A55a5F) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::deal(0x00000000000000000000000000000000000A11cE, 100000000000000000000 [1e20])
+    │   └─ ← [Return]
+    ├─ [2882] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::paused() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2530] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::yieldPoolEnforced() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [3354] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::yieldPool() [staticcall]
+    │   └─ ← [Return] 10000000000000000000 [1e19]
+    ├─ [2562] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::minimumYieldPoolBalance() [staticcall]
+    │   └─ ← [Return] 10000000000000000000 [1e19]
+    ├─ [0] console::log("chainId", 137) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("bonds", 0xdB54B8925664816187646174bdBb6Ac658A55a5F) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("sender", 0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("yieldPool", 10000000000000000000 [1e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("minimumYieldPoolBalance", 10000000000000000000 [1e19]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("topup", 0) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("stakeS", 3333333333333333333 [3.333e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("expected humanShare", 5000000000000000000 [5e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("expected aiShare", 4999999999999999999 [4.999e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("expectedNetNative (before gas)", 1666666666666666666 [1.666e18]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [4082] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::nextBondId() [staticcall]
+    │   └─ ← [Return] 6
+    ├─ [0] console::log("nextBondId", 6) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [4082] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::nextBondId() [staticcall]
+    │   └─ ← [Return] 6
+    ├─ [0] VM::startBroadcast(0x00000000000000000000000000000000000A11cE)
+    │   └─ ← [Return]
+    ├─ [202571] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::createBond{value: 3333333333333333333}("VaultfireYieldPoolExit", 0)
+    │   ├─  emit topic 0: 0xd6950a5a53a38361c24ec18c089515caede74366415bf2fb4569cb72099f5e1c
+    │   │        topic 1: 0x0000000000000000000000000000000000000000000000000000000000000006
+    │   │        topic 2: 0x00000000000000000000000000000000000000000000000000000000000a11ce
+    │   │           data: 0x000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002e426101834d5555000000000000000000000000000000000000000000000000000000006b2d7a2c00000000000000000000000000000000000000000000000000000000000000165661756c74666972655969656c64506f6f6c4578697400000000000000000000
+    │   └─ ← [Return] 6
+    ├─ [213044] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::submitMetrics(6, 10000 [1e4], 10000 [1e4], 10000 [1e4], 10000 [1e4], 10000 [1e4], 10000 [1e4])
+    │   ├─  emit topic 0: 0x19c397cce2b8c68df37213d2e03b5a7e1c6039c39a8846f45c01372853ed77a4
+    │   │        topic 1: 0x0000000000000000000000000000000000000000000000000000000000000006
+    │   │           data: 0x000000000000000000000000000000000000000000000000000000006b2d7a2c0000000000000000000000000000000000000000000000000000000000002710
+    │   └─ ← [Stop]
+    ├─ [162257] 0xdB54B8925664816187646174bdBb6Ac658A55a5F::requestDistribution(6)
+    │   ├─  emit topic 0: 0x3f332ec4b0bf4e7db5d3b3239f697bb76c50011e5888f4729ead843d47620685
+    │   │        topic 1: 0x0000000000000000000000000000000000000000000000000000000000000006
+    │   │        topic 2: 0x00000000000000000000000000000000000000000000000000000000000a11ce
+    │   │           data: 0x000000000000000000000000000000000000000000000000000000006b2d7a2c000000000000000000000000000000000000000000000000000000006b36b4ac
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    ├─ [0] console::log("BOND_ID_TO_USE_AFTER_7_DAYS", 6) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+
+Script ran successfully.
+
+== Logs ==
+  chainId 137
+  bonds 0xdB54B8925664816187646174bdBb6Ac658A55a5F
+  sender 0x00000000000000000000000000000000000A11cE
+  yieldPool 10000000000000000000
+  minimumYieldPoolBalance 10000000000000000000
+  topup 0
+  stakeS 3333333333333333333
+  expected humanShare 5000000000000000000
+  expected aiShare 4999999999999999999
+  expectedNetNative (before gas) 1666666666666666666
+  nextBondId 6
+  BOND_ID_TO_USE_AFTER_7_DAYS 6
+
+SKIPPING ON CHAIN SIMULATION.
+
+=== Transactions that will be broadcast ===
+
+
+Chain 137
+
+### Transaction 1 ###
+
+accessList           []
+chainId              137
+gasLimit             0
+gasPrice             
+input                0xa860e4b00000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000165661756c74666972655969656c64506f6f6c4578697400000000000000000000
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                0
+to                   0xdB54B8925664816187646174bdBb6Ac658A55a5F
+type                 EIP-1559
+value                3333333333333333333
+data (decoded): createBond(
+  VaultfireYieldPoolExit,
+  0
+)
+
+### Transaction 2 ###
+
+accessList           []
+chainId              137
+gasLimit             0
+gasPrice             
+input                0x66cdcdd60000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000002710000000000000000000000000000000000000000000000000000000000000271000000000000000000000000000000000000000000000000000000000000027100000000000000000000000000000000000000000000000000000000000002710
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                1
+to                   0xdB54B8925664816187646174bdBb6Ac658A55a5F
+type                 EIP-1559
+value                0
+data (decoded): submitMetrics(
+  6,
+  10000,
+  10000,
+  10000,
+  10000,
+  10000,
+  10000
+)
+
+### Transaction 3 ###
+
+accessList           []
+chainId              137
+gasLimit             0
+gasPrice             
+input                0x7412e9e60000000000000000000000000000000000000000000000000000000000000006
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                2
+to                   0xdB54B8925664816187646174bdBb6Ac658A55a5F
+type                 EIP-1559
+value                0
+data (decoded): requestDistribution(
+  6
+)
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: [local-workspace]/execution-campaign/reports/EX-162-vaultfire-yieldpool-selfreport-drain/broadcast/broadcast/Stage1CreateAndRequest.s.sol/137/dry-run/run-latest.json
+
+Sensitive values saved to: [local-workspace]/execution-campaign/reports/EX-162-vaultfire-yieldpool-selfreport-drain/broadcast/cache/Stage1CreateAndRequest.s.sol/137/dry-run/run-latest.json
+

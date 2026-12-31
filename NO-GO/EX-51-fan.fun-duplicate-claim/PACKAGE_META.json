@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-51",
+  "protocol": "fan.fun (Keys)",
+  "chain": "HyperEVM / Hyperliquid L1 (chain id 999)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.9832086772264726,
+  "max_profit_usd": 0.9832086772264726,
+  "min_capital_usd": 0.17,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 floor: optimized top live creator net ~$0.611 (N=150, claim gas 2,735,571 at 0.1 gwei), total across all positive live creators ~$0.983; dossier's own live tx net $1.18 already <$5; even ignoring 3M gas limit theoretical sum ~$4.42 <$5.",
+    "HyperEVM block gasLimit is 3,000,000 at pin and 10 recent sampled blocks (vs 30,000,000 at historical live tx block 54504488); N=180 duplicates reverts in fork; max copies ~150-160, blocking the dossier's 1,700-entry pattern.",
+    "Repatriation uneconomic: HyperSwap V3 swap fee 0.30%, then HyperEVM->HyperCore via CoreDepositWallet and CCTP (~0.20 USDC forwarding) or legacy Bridge2 (min 5 USDC) plus L1 gas exceeds ~$0.6-1.0 profit; exact live bridge quotes UNVERIFIED.",
+    "No private mempool on HyperEVM: plaintext validator/sequencer ordering; copycat can replace whole tx; atomic executor mitigates sandwiching only.",
+    "Not loopable: after first claim top creator balance 182->84 (fd113e 1->0), next day only 1 key decays (~$0.006 subscriber fee) vs fresh key cost 0.00227 HYPE (~$0.146) -> repeat negative; binding constraint is one-shot accumulated decay + 3M gas cap + sub-$5 economics.",
+    "Dossier block numbers are off by factor 10 formatting (RPC 54,504,487/54,504,488 vs printed 5,450,487/5,450,488; tx hash confirms on-chain block 0x33fac28); dossier creator 0x6159 now has no pending decay until ~1797949486 (2026-12-22T14:24:46Z)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

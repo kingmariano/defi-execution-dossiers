@@ -1,0 +1,10 @@
+EX-398 negative controls (all executed on fresh mainnet/Gnosis fork pin 50049288)
+1. PermissionRegistry setETHPermissionUsed(guild, WXDAI, selector 0xa9059cbb, 0): REVERTS / returns false (non-zero selector without per-recipient permission is denied). Test PASS requires !deniedNonZero.
+2. PermissionRegistry setETHPermissionUsed(guild, WXDAI, selector 0x00000000, 0): succeeds (selector-zero skips per-recipient check). Test PASS.
+3. Positive control WXDAI transfer permission from guild to arbitrary recipient: ethPermissions[guild][WXDAI][0xa9059cbb] = (0,0,0,0); getERC20Limit(guild,WXDAI)=0. So guild's 0.05 WXDAI is NOT reachable via bytes4(0) native path.
+4. Guild codehash at pin equals 0xa6fb0147... / runtime sha256 fd86767b...; not paused/upgraded (no pause function; activeProposals 4/10).
+5. Without attacker lock, attacker votingPower=0 < creationThreshold 3.55e15 and executionThreshold 35.5e15; proposal cannot pass.
+6. With attacker lock 71,000,000,000,000,000 wei (below 50% of new total 142e15/2=71e15), threshold condition fails; min lock is totalLocked+1 = 71,000,000,000,000,001 wei.
+7. Balancer flashloan receiver returning nothing reverts BAL#515; with same-tx transfer repayment amount 46,155,665,326,619,848 WXDAI fee 0 PASS.
+8. Native xDAI drain capped by guild native balance 2,049,985,300,000,000,000 wei; after endProposal guild native=0 and second execution impossible (proposal state Executed; activeProposals decremented).
+9. WXDAI guild balance 50,000,000,000,000,000 wei remains untouched after drain (no transfer permission).

@@ -1,0 +1,21 @@
+# EX-399 calculations (fresh pin 26740779, 2026-12-30T04:37:11Z; later recheck 26741193, 06:00:59Z)
+
+- Prices: ETH $1571.02952695 (DefiLlama 2026-12-30T05:43:46Z).
+- Direct protocol extraction: Graveyard native **0 wei**; USDC/WETH/DAI balances **0**. ENS Registry/Registrar contracts hold no user/protocol funds directionlessly payable to attacker. Direct TVL extraction = **$0**.
+- Bug path (fork-proven at pin 26740779):
+  - v1 owner vitalik.eth = 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045; v1 resolver = 0x231b0Ee14048e9dCcD1d247744d114a4EB5E8E63.
+  - BaseRegistrar nameExpires = `2538961909` (2050-06-16T03:11:49Z); controllers(Graveyard)=true.
+  - ETHRegistry status = `1` RESERVED; expiry = `2544318709` (**2050-08-17T03:11:49Z**, not 2028-05-05 as dossier states); findOwner=0; getResolver=0x394D8E... ENSV1Resolver.
+  - Attacker sets resolver to AttackerResolver and owner to Graveyard; `Graveyard.clear([dns])` returns early on `owner==address(this)` without calling `setResolver(node,0)`; resolver persists.
+  - After warp `2544318709 + 365 days = 2575854709` (2051-08-17), real ETHRegistrar commit/register (USDC price base 8,000,021 + premium 99,999,952,316,285 raw) registers name to VICTIM with ENSv2 resolver; UniversalResolver.resolve returns VICTIM; legacy ENSv1 resolver returns ATTACKER; synthetic LegacyPayer (funded via vm.deal 1 ETH) pays ATTACKER.
+- **Realizable value now: $0**. The 1 ETH PoC payment is synthetic (`vm.deal` to a test LegacyPayer); there is no observable live victim payment pool, no protocol TVL, and victim re-registration + legacy ENSv1 payment cannot be forced. Do not count it as cash. Max profit = **$0**.
+- Timing: vitalik.eth ENSv2 reservation expires 2050-08-17 = **8,630.94 days (23.6 years)** from pin; attacker cannot shorten or force victim. Can target another name with nearer expiry, but still requires a victim to re-register and pay via ENSv1; no permissionless trigger.
+- Gas measured (fork test at pin):
+  - Deploy AttackerResolver 162,067; setResolver 34,150; setOwner 29,657; clear 34,925; gasleft sum = 260,799.
+  - Add intrinsic 21,000/tx + ~calldata: 4 tx (new resolver) total ≈ 352,799 gas; 3 tx (existing resolver) ≈ 166,732 gas.
+  - At pin base fee 73,704,479 wei (0.0737 gwei): 352,799 × 73,704,479 = 26,002,866,486,721 wei = 0.00002601 ETH = **$0.0409**.
+  - At evidence gas price 684,791,467 wei (0.6848 gwei): 0.0002415 ETH = **$0.3796**.
+  - Minimum capital $0.38 current / $0.04 at pin (plus optional ENSv1 name acquisition if attacker does not already hold one) << $500.
+- Flashloan: no borrowable protocol asset/profit token; required capital is gas dust. Mainnet lender checks at pin: Aave V3 Pool 0x87870B... premium 5 bps, WETH aToken 0x4d5F47... holds 405,063.3388 WETH; Balancer V2 Vault 0xBA1222... holds 1,214.7585 WETH at 0 fee (plus 70,678.0184 DAI / 243,511.5400 USDC). Borrowing WETH/DAI/USDC cannot manufacture a victim, span the 23.6-year reservation lapse, or be repaid from Graveyard extraction (none). Flashloan unnecessary/impossible atomically; fee if used would be pure loss.
+- Bridge: Ethereum mainnet is the treasury chain; no bridge needed for ETH gas in/out. No profit asset to repatriate. Net to ETH treasury **$0**.
+- Verdict: NO-GO (no_go): protocol funds $0, realizable value $0 < $5, victim/time gate not forceable (23.6y for vitalik.eth), canonical ENSv2 unaffected.

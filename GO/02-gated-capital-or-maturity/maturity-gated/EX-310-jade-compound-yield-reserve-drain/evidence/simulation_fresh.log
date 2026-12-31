@@ -1,0 +1,35 @@
+Solana finalized slot: 487612640
+Victim stake lamports: 1107298800 (reserve = lamports - rent 1,948,800)
+Stakes with reserve >0: 35
+Total compound_fee_reserve (lamports): 1267675000
+
+=== toggle_attacker ===
+err: {'InstructionError': [1, 'InvalidAccountData']} unitsConsumed: 2403
+logs: ['Program log: Account data is invalid: program/src/toggle_compound.rs:20:10', 'Program Bk5DGR9UcaBoYDNm5SZPCLGxoa6JhDayxivoAa36cgiJ failed: invalid account data for instruction']
+  CFgvti31DyU3x5vncr5VxcRmwoZkLhkDrLeSbjJoDh3F: pre=6218679 post=None delta=None
+  6WjQujRh93UJMXfNp3wSAQZMwiBXSQjaodUNFmbh1Btp: pre=1107298800 post=None delta=None
+
+=== toggle_victim_auth ===
+err: None unitsConsumed: 2817
+logs: ['Program log: Drained compound reserve of 1.10535 SOL']
+  6WjQujRh93UJMXfNp3wSAQZMwiBXSQjaodUNFmbh1Btp: pre=1107298800 post=1948800 delta=-1105350000
+
+=== compound_victim_single ===
+err: None unitsConsumed: 11645
+logs: ['Program log: Compounding 0 JADE']
+  CFgvti31DyU3x5vncr5VxcRmwoZkLhkDrLeSbjJoDh3F: pre=6218679 post=6238679 delta=20000
+  6WjQujRh93UJMXfNp3wSAQZMwiBXSQjaodUNFmbh1Btp: pre=1107298800 post=1107273800 delta=-25000
+
+=== compound_victim_twice_same_tx ===
+err: {'InstructionError': [2, 'InvalidAccountData']} unitsConsumed: 15574
+logs: ['Program log: Compounding 0 JADE', 'Program log: Account data is invalid: program/src/compound_yield.rs:22:10', 'Program Bk5DGR9UcaBoYDNm5SZPCLGxoa6JhDayxivoAa36cgiJ failed: invalid account data for instruction']
+  CFgvti31DyU3x5vncr5VxcRmwoZkLhkDrLeSbjJoDh3F: pre=6218679 post=None delta=None
+  6WjQujRh93UJMXfNp3wSAQZMwiBXSQjaodUNFmbh1Btp: pre=1107298800 post=None delta=None
+
+=== compound_11_distinct_stakes ===
+err: None unitsConsumed: 138595
+logs: ['Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE', 'Program log: Compounding 0 JADE']
+  CFgvti31DyU3x5vncr5VxcRmwoZkLhkDrLeSbjJoDh3F: pre=6218679 post=6488679 delta=270000
+  6WjQujRh93UJMXfNp3wSAQZMwiBXSQjaodUNFmbh1Btp: pre=1107298800 post=1107273800 delta=-25000
+  9jMx5WhumuChNAXDSDvHMAdMj6U8H2TYo9VGwNQbpovk: pre=49873800 post=49848800 delta=-25000
+  Gh4aKJm7WwnSJKuLm2VJMQHjFzHxCxFCF2SxxT8iNPWh: pre=11873800 post=11848800 delta=-25000

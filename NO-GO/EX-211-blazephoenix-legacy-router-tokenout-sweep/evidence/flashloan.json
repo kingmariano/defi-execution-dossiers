@@ -1,0 +1,77 @@
+{
+ "hypotheses": [
+  {
+   "case": "1_atomic_flashloan_required_asset",
+   "required_asset": "WETH (1e12 wei = 0.000001 WETH = $0.001533 at $1533.35)",
+   "provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5, reserve WETH, aToken 0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7",
+   "liquidity_read": {
+    "aWETH_WETH_balance_wei": 18773621425789540962169,
+    "aWETH_WETH_balance_WETH": 18773.62142578954
+   },
+   "fee_bps": 5,
+   "amount_wei": 1000000000000,
+   "premium_wei": 500000000,
+   "repayment_wei": 1000000500000,
+   "net_after_fee_wei": 75749516207846,
+   "net_after_fee_usd": 0.11615052067730065,
+   "fork_proof": "test_aave_flashloan_feasible_exact_repay PASS at block 74760000; premium 500000000 wei; receiver ends with 75,749,516,207,846 wei WETH; router WETH 0",
+   "result": "feasible (fork-proven) but unnecessary because working capital is $0.00153 << $500"
+  },
+  {
+   "case": "2_acquisition_only_flashloan",
+   "result": "feasible same as (1) / unnecessary",
+   "reason": "Borrow exactly 1e12 WETH, swap it through legacy router to sweep 76,749,516,707,846 wei WETH, repay 1,000,000,500,000 wei in same tx; fork-proven net 75,749,516,207,846 wei."
+  },
+  {
+   "case": "3_LP_receipt_PT_flashloan",
+   "result": "not applicable",
+   "reason": "Input is canonical WETH; no LP/receipt/PT token needed. Canonical WETH flashloan is strictly simpler and cheaper."
+  },
+  {
+   "case": "4_flashloan_plus_collateralized_loop",
+   "result": "not applicable / unnecessary",
+   "reason": "Single-shot drain empties router; leverage/loop cannot increase extracted router balance and capital is dust under budget."
+  },
+  {
+   "case": "5_cross_chain_or_non_atomic",
+   "result": "not applicable",
+   "reason": "Exploit is atomic single-tx; no multi-block lock/gate; cross-chain route is only ETH-treasury funding/repatriation."
+  },
+  {
+   "case": "6_final_determination",
+   "result": "unnecessary (capital is dust/under budget; feasible lender proven)",
+   "provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 (aWETH 0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7)",
+   "fee_usd": 7.666750000000001e-07,
+   "note": "Aave fee 5 bps on 1e12 wei = 500,000,000 wei = $0.000000767; exact net after fee $0.11614975 vs unlevered $0.11615052."
+  }
+ ],
+ "AaveV3Pool": {
+  "address": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "WETH_balance_raw": "0x00000000000000000000000000000000000000000000000000009c1f7cdf9d83",
+  "aWETH_address": "0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7",
+  "aWETH_WETH_balance_raw": "0x0000000000000000000000000000000000000000000003f9b855a3d8a80f0f79",
+  "aWETH_WETH_balance_wei": 18773621425789540962169,
+  "flashloan_premium_bps": 5,
+  "FLASHLOAN_PREMIUM_TOTAL_raw": "0x0000000000000000000000000000000000000000000000000000000000000005",
+  "fee_on_1e12_wei": 500000000
+ },
+ "BalancerV2Vault": {
+  "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "WETH_balance_raw": "0x00000000000000000000000000000000000000000000000126bd82821f8fed9f",
+  "WETH_balance_wei": 21238274913136012703,
+  "flash_fee_note": "Balancer V2 protocol fee is read from fees collector; not needed because capital is dust; vault holds WETH"
+ },
+ "UniswapV3WETHUSDC500": {
+  "address": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+  "WETH_balance_raw": "0x000000000000000000000000000000000000000000000086ee9168667c3126ee",
+  "WETH_balance_wei": 2489054341919109359342,
+  "swap_fee_bps": 5
+ },
+ "UniswapV2WETHUSDC": {
+  "address": "0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C",
+  "WETH_balance_raw": "0x000000000000000000000000000000000000000000000012e68f56ade3258380",
+  "WETH_balance_wei": 348654986182005195648,
+  "swap_fee_bps": 30
+ },
+ "MUSE_NATO_lender_note": "MUSE/NATO are not Aave V3 Base reserves; required capital for EX-210 is 0, so no atomic loan is needed. MUSE pool has zero active liquidity at pin."
+}

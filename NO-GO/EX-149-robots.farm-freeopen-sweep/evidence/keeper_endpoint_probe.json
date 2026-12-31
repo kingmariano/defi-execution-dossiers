@@ -1,0 +1,21 @@
+{
+  "probe_time": "2026-12-24T20:34Z",
+  "endpoints": [
+    {
+      "url": "https://robots.farm/commit",
+      "method": "POST",
+      "body": "{}",
+      "http_status": 200,
+      "response_shape": "batchId,h,sig present (valid keeper commit); values not stored here to avoid clutter",
+      "note": "Permissionless commit endpoint reachable; anyone can obtain signed commitDigest for a fresh batchId."
+    },
+    {
+      "url": "https://robots.farm/reveal",
+      "method": "POST",
+      "body": "{\"batchId\":\"494840627907292\"} (historical already revealed batch)",
+      "http_status": 409,
+      "response": "{\"error\":\"batch already revealed\"}",
+      "note": "Endpoint exists and checks chain/pending state; return for a live pending batch not tested because pendingCount(FreeOpen)=0 at probe/pin."
+    }
+  ]
+}

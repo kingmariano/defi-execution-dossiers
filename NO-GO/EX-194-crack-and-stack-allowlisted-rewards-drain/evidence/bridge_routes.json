@@ -1,0 +1,34 @@
+{
+ "treasury_chain": "Ethereum mainnet (chain 1)",
+ "eth_to_target_chain": {
+  "route": "Taiko official canonical bridge (L1 Bridge 0xd60247c6848B7Ca29eDdF63AA924E53dB6Ddd8EC / L1 ERC20Vault 0x996282cA11E5DEb6B5D122CC3B9A1FcAAD4415Ab / L1 SignalService 0x9e0a24964e5397B566c1ed39258e21aB5E35C77C). Send ETH via Bridge.sendMessage{value: amount+fee} (message gasLimit >=800k note from postmortem; or bridge UI). L1 bridge holds 822.613149913115815689 ETH at pin.",
+  "asset": "native ETH on L1 -> native ETH on Taiko L2 (gas token). L2 Bridge 0x1670000000000000000000000000000000000001; L2 WETH 0xA51894664a773981c6C112C43ce576f315d5b1B6.",
+  "fee": "L1 tx gas (~150k gas * pinned 0.10061 gwei = 0.00001509 ETH = $0.0232; actual varies) + optional relayer processing fee in wei (fee=0 self-relay; small fee for automatic relayer) + L2 processing gas (tiny).",
+  "time": "L1->L2 relatively fast after L1 inclusion + L2 anchor (minutes; docs).",
+  "minimum": "No protocol minimum verified; need at least gas for exploit ~0.000001893 ETH; bridge sends any ETH amount but fixed L1 gas dominates (~$0.023).",
+  "failure_modes": [
+   "L1 tx gas spike",
+   "relayer fee too low/manual processMessage needed",
+   "daily withdrawal/quota limits were imposed after June 2026 incident (L1->L2 deposits unaffected historically)",
+   "bridge pause/admin"
+  ],
+  "fallback": "CEX: buy/withdraw TAIKO or ETH on Taiko via Bybit/Upbit/Bitget (TAIKO listed; deposit/withdraw availability and fees UNVERIFIED); or user already holds Taiko ETH; LayerZero/Across routes UNVERIFIED."
+ },
+ "target_chain_to_eth": {
+  "route": "ETH profit is only ~0.00000065015769679 ETH dust (plus ~10 TAIKO if sold). L2->L1 via Taiko official Bridge 0x1670...0001 (sendMessage with ETH) then L1 processMessage with Merkle proof; docs: proving-window target 4h, measured typical 8-33 min with relayer (990k gas L1 claim if self-claim ~$0.10 at 0.1 gwei; relayer claims usually). ERC20Vault supports solver fast withdrawals for ERC20; TAIKO is bridged ERC20 at 0xA9d...; withdraw TAIKO via ERC20Vault 0x1670...0002 -> L1 TaikoToken 0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800 then sell on CEX/DEX (L1 TAIKO liquidity unverified).",
+  "asset": "ETH dust direct; TAIKO via ERC20Vault/bridged token; or sell TAIKO on Taiko Ritsu pool for WETH then bridge ETH.",
+  "fee": "L2 send gas tiny (~0.0000019 ETH?); L1 claim gas ~700k-990k gas at L1 base fee ~0.1 gwei = ~0.00007-0.0001 ETH ($0.10-$0.15) if self-claim; relayer fee; CEX withdrawal/sell fees if CEX.",
+  "time": "Typical 8-33 minutes with relayer; official target proving window 4h; manual claim may take longer (up to prover/proposal finality).",
+  "minimum": "Bridge likely no min; practical minimum economically destroyed by L1 claim gas ~$0.10 >> gross $0.45.",
+  "failure_modes": [
+   "proving delay",
+   "daily withdrawal quota",
+   "bridge paused",
+   "relayer backlog",
+   "CEX TAIKO deposit maintenance/min fee >10 TAIKO"
+  ],
+  "fallback": "Keep ETH/TAIKO on Taiko (no need to repatriate for $0.45; but then not treasury ETH), or sell TAIKO on Taiko DEX for WETH; CEX deposit if network supported & min <=10 TAIKO (UNVERIFIED)."
+ },
+ "gas_token_acquisition": "Taiko native gas token is ETH; send ~0.00001 ETH from Ethereum via official bridge (L1 gas ~$0.023 + relayer fee) or withdraw ETH to Taiko from a CEX supporting Taiko network (UNVERIFIED availability). If user already has Taiko ETH, exploit gas is only 0.000001893 ETH (~$0.0029).",
+ "net_repatriated_value": "Gross rewards $0.4565 -> sell 10 TAIKO to Ritsu WETH ~$0.4426 + ETH dust $0.001 = $0.4436; minus exploit gas $0.0029 = $0.4407 on Taiko before funding/repatriation. Funding L1 bridge gas ~$0.023 + L2->L1 claim ~$0.10 makes net from ETH treasury ~$0.318 minus CEX minimums; still << $5. Decisive: gross $0.4565 < $5 even with zero costs."
+}

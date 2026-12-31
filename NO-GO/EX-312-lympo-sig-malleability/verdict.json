@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-312",
+  "protocol": "Lympo",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99925600,
+  "state_checked_at": "2026-12-30T01:25:36Z",
+  "min_capital_usd": 1.54,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary (gas-only 0.0559 POL ~ $0.003; 0 principal; gas cannot be flashloaned); Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD holds 0 SPORT; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 0 SPORT; Uniswap V3 has no SPORT pool; QuickSwap SPORT/WPOL pair flash borrow cannot change caller-bound msg.sender",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Relay live 0.001 ETH Ethereum->Polygon -> 27.905991765335651134 POL (impact -$0.036062, 2.33% fixed-cost dominated, ~seconds); 0.01 ETH -> 284.881228078513929926 POL (-$0.075252); fallback LI.FI/Jumper, Polygon PoS bridge, CEX; gas token POL acquired in same route",
+  "bridge_route_chain_to_eth": "Relay live 100 POL Polygon->Ethereum -> 0.00347285477048713 ETH (impact -$0.029347, ~seconds; 30 POL -> 0.001032037928201866 ETH, 300 POL -> 0.010459256251027686 ETH); fallback Polygon PoS bridge (7-day exit), swap POL->USDC->Relay/CEX",
+  "private_mempool": "Polygon PoS public Bor/validator mempool; no canonical permissionless Flashbots Protect/MEV-Blocker; use Polygon Private Mempool (paid endpoint from dashboard), bloXroute polygon_private_tx (api.blxrbdn.com, auth env), or own Bor node RPC; copycats cannot pass verify() because digest binds msg.sender (live/fork proven)",
+  "siblings": [
+    "Same claim bytecode cluster 0x2d217d329311ab165416e23c9394589597f4722731913d48e663ed89fdccda0e count 1 in Lympo Polygon deployments; code at 0xD3d45c8cD27eBD7c7A6dFf85D49b448593EafE9a absent (0x) on Ethereum/BSC/Base",
+    "NftStakingV2 pools 0x696b6337e60fc3aab2883ce868fcb5fc4c97a884 (84,005.87 SPORT), 0x657a480fe7a4b93ae3b5c9254b51b6a64c7afafe (48,034.57), 0xe7f98fe2274dd375aaa8281bd175f31866d0d5d3 (46,941.90) are verified-source owner/role-gated, not same bug (dossier-pinned balances not freshly re-audited)",
+    "Legacy NftStaking pools 0x04beefe8ca84b896f6b5785183c914a871f3db60 (227,540.49 SPORT), 0xdda4c593806600dce80004d9b34d723a2385f462 (272,029.27), TokenVesting 25.84M, SportDistribution 15.54M: owner/beneficiary gated, no unprivileged path found; fresh state UNVERIFIED",
+    "Overlap: pocs/INDEX.csv lists only EX-312 for Lympo; no EX-01..EX-223 report targets Lympo; none of EX-400/401 or EX-371/EX-150 overlap"
+  ],
+  "blockers": [
+    "Caller-bound signature gate: signed preimage includes msg.sender; fresh block 99,925,600 eth_call verify(top voucher, 0x611909...)=true but verify(attacker 0x...bEEF)=false; fork claim from attacker reverts 'invalid signature'; cannot forge backend verifyAddress 0x57765e6916408c2AC49ff84a8fb53d8c48738091 ECDSA signature",
+    "No permissionless claimant: all 386 unique historical claimants at fresh pin scanned (eth_getCode) = 378 EOAs + 8 23-byte EIP-7702 delegation accounts (5 MetaMask EIP7702StatelessDeleGator signature-gated, 2 receive-only Forwarder, 1 fixed-recipient sweeper to 0x000b300b0eb3d6cd66b53aa6fa557a6cd8c6ce99); none exposes unauthenticated call to claim; exploit requires private key/control of one of 386 past claimants (privileged/victim role we lack)",
+    "Bug itself confirmed but bounded: fork at fresh pin replays top 7,890 SPORT voucher 27x via trailing bytes to drain 213,030 SPORT (claim balance 213,548.461256456 -> 518.461256456; 28th reverts); 68 SPORT malleated high-s twin pays only original caller; drain only works for the bound claimant",
+    "Hypothetical exit only if claimant key controlled: 213,030 SPORT sold across only 3 QuickSwap V2 pools (TVL $273.8/$99.7/$38.9; 24h volume $1.3/$1.5/$0.13) yields 81.7009 WPOL + 53,342.34 TOWER + 57,595.44 REVV = $12.3832 gross, ~$12.2 net after $0.003 gas and ~$0.03-0.15 bridge; unprivileged attacker realizable value $0",
+    "No loop/maturity/manufacturable gate: single depleting drain of 27 vouchers; no time accrual, no permissionless trigger, flashloan unnecessary (gas $0.003, 0 SPORT principal) and no SPORT lender liquidity; not economically loopable",
+    "Dossier framing error: calls it EXTRACTABLE/conditional with net_usd=0 but does not quantify that the gate is a private key of one of 386 claimants (and that hypothetical exit is ~$12.4 gross); gate cannot be manufactured permissionlessly"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (claim code fixed/upgraded, verifyAddress rotated, revert)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehash 0x2d217d...0e checked at fresh pin; contract not a proxy; preflight checks codehash/verifyAddress/usedSig/balance; fork tests pass at fresh pin; residual: Owner 0x57765e... can change verifyAddress; no upgrade/pause path"
+    },
+    {
+      "risk": "Market (SPORT exit slippage/liquidity; price collapse; ~$412 total pool TVL)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Only 3 QuickSwap V2 pools, 24h volume ~$2.9; constant-product slippage computed ($12.3832 gross for 213,030 SPORT); split or market-make if ever accessible; residual: High; exit value thin and volatile"
+    },
+    {
+      "risk": "Execution (RPC failure, nonce, gas spike, revert)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Reliable RPC, preflight, ~2.0M gas loop with headroom, atomic revert leaves state unchanged; residual: Low; gas-only loss ~$0.003"
+    },
+    {
+      "risk": "MEV/front-running (copycat claim / sandwich on exit)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Caller-bound digest blocks copycat verify(); private submission via Polygon Private Mempool/bloXroute/own Bor node; min-out on exit swaps; residual: Low for claim; exit swap slippage remains"
+    },
+    {
+      "risk": "Bridge (Relay/Polygon PoS bridge failure, quote drift, minimum)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Relay quotes (0.001/0.01 ETH in; 30/100/300 POL out); fallbacks LI.FI, Polygon PoS bridge, CEX; only gas POL needed on-chain; residual: Low; fixed bridge fees dominate dust amounts"
+    },
+    {
+      "risk": "Regulatory/legal (illiquid gaming token, no KYC/allowlist)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Ordinary claim/swap, no mixer/sanctions; SPORT not sold as security; keep records; residual: Low-medium"
+    },
+    {
+      "risk": "Counterparty/admin (deployer EOA owns contracts and backend verifyAddress; can change signer/withdraw)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Single owner/verifyAddress 0x57765e... is trust boundary; current claim balance static; no pause; do not rely on future vouchers; residual: Material for future state; not fixable"
+    },
+    {
+      "risk": "Key/victim dependence (requires private key of historical claimant; not permissionless)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot be mitigated: 386 EOAs/7702 accounts, no public path; only authorized claimant or backend signer action unlocks value; residual: Decisive NO-GO"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/LympoReplay.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/LympoFreshFork.t.sol",
+    "evidence/bridge/relay_eth_to_polygon.json",
+    "evidence/bridge/relay_eth_to_polygon_100usdc.json",
+    "evidence/bridge/relay_eth_to_polygon_small.json",
+    "evidence/bridge/relay_polygon_to_eth_100pol.json",
+    "evidence/bridge/relay_polygon_to_eth_300pol.json",
+    "evidence/bridge/relay_polygon_to_eth_30pol.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/claimant_code_scan.json",
+    "evidence/dex_pool_lookup.json",
+    "evidence/dexscreener_sport.json",
+    "evidence/flashloan_checks.json",
+    "evidence/fork_lympo_fresh.log",
+    "evidence/geckoterminal_pools.json",
+    "evidence/geckoterminal_sport.json",
+    "evidence/pol_price.json",
+    "evidence/raw_rpc_polygon_pin.json",
+    "evidence/revv_price.json",
+    "evidence/sport_pool_reserves.json",
+    "evidence/state_summary.json",
+    "evidence/tower_price.json",
+    "verdict.json"
+  ]
+}

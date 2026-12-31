@@ -1,0 +1,124 @@
+{
+  "ex_id": "EX-225",
+  "protocol": "Pennysia",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26740056,
+  "state_checked_at": "2026-12-30T02:11:47Z",
+  "min_capital_usd": 0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed / cannot bypass state gate - swapEnabled=false; even if enabled exploit requires no principal (victim tokens pulled via allowance; gas only ~$0.17 at 2.18M gas), no lender or flashloan",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "None - Ethereum mainnet (chain id 1) is the treasury chain; ETH is native gas and profit asset; no cross-chain funding or bridge required.",
+  "bridge_route_chain_to_eth": "None - exploit and potential profit are already on Ethereum mainnet treasury chain; canonical USDC/wstETH/ETH; no bridge or swap needed.",
+  "private_mempool": "Ethereum mainnet private routes: Flashbots Protect REDACTED (eth_sendRawTransaction/eth_sendPrivateTransaction), MEV Blocker https://rpc.mevblocker.io, bloXroute/Merkle/Titan builders. No transaction should be broadcast now: swapEnabled=false so executeSwap reverts SwapDisabled(); if owner ever re-enables, use Flashbots Protect for the atomic tx.",
+  "siblings": [
+    "PennysiaSettlement 0x3Aad97E5a91b8e43b7Dc830aCEb004307678795E: single protocol contract; owner Safe; current state disabled; no siblings found",
+    "Deployer 0xda70ec0779ab1904b7eb6c32f308b1a1c163fcb8: 6 txs, 1 contract creation at block 25766741; no factory/clones/other chains",
+    "Historical exploit tx 0x2716c50e...732d block 26399314 drained 5,006.133489 USDC + 0.05 wstETH + 101,000 YUNO; already realized and non-repeatable",
+    "Duplicate/overlap check: only EX-225 targets Pennysia in 416-row pocs/INDEX.csv and no EX-01..EX-223 report targets Pennysia"
+  ],
+  "blockers": [
+    "swapEnabled()=false at fresh Ethereum block 26740056 (and dossier pin 26724718); executeSwap reverts SwapDisabled() 0x0a4f9ef2 before route parsing; setSwapEnabled is onlyOwner",
+    "sodaxOpenEnabled()=false; executeSodaxAttempt gated by owner flag; cancelAndRecoverSodax reverts NotAuthorizer() 0x9e5c42e8 for non-operator",
+    "Owner 0xF2DBC9404e7e4dA11c3BaAAb876a77526e648E91 is a Safe v1.4.1 proxy with threshold 3/3, three code-less EOA owners, empty module list, guard=0; no permissionless re-enable path",
+    "No live funded+approved victim: funded USDC/wstETH holders (0xf2ff 106.401437 USDC, 0x56ebc 689.475978 USDC + 0.0173677 wstETH, 0x5a6ab 19 raw USDC) all have allowance 0; max-allowance holder 0x022a...0707 has 0 USDC balance; YUNO max-allowance victim 0x40a8...9497 has 0 balance; Settlement token balances 0",
+    "Dossier YUNO address 0x04b4f5286e0f93e965292b922b9cd1677512f122 has no code; correct YUNO token is 0x4b4f5286e0f93e965292b922b9cd1677512f1222 (YUNo.finance, 18 decimals) and its victim balance is 0",
+    "What would flip verdict: owner 3/3 Safe calls setSwapEnabled(true) AND a holder with balance grants/re-grants allowance to Settlement (or new buggy deployment with approved users); neither is permissionless or expected"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: state gate swapEnabled=false blocks path",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified flag false at fresh and dossier pins; executeSwap reverts 0x0a4f9ef2; do not broadcast; abort if flag changes unexpectedly and re-audit"
+    },
+    {
+      "risk": "Smart contract: hidden alternate entry point or rescue path",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Read full verified source; onlySelf on sync/sodax; only operator on cancel; rescueTokens sends only to feeRecipient; Settlement balances 0; revert probes verified"
+    },
+    {
+      "risk": "Market: USDC/wstETH/YUNO price or liquidity",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No current extraction; no token exposure or capital at risk"
+    },
+    {
+      "risk": "Execution: gas/RPC/revert/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default; preflight chain/code/owner/flag; env-only key; reverting tx costs only ~$0.17 gas"
+    },
+    {
+      "risk": "MEV/front-running/copycat on future enabled path",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No live tx to copy now; if enabled use Flashbots Protect/MEV Blocker atomic tx"
+    },
+    {
+      "risk": "Bridge/cross-chain failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "None needed; Ethereum mainnet is treasury chain"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/allowlist/KYC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No live extraction; ordinary mainnet assets; no mixer"
+    },
+    {
+      "risk": "Counterparty/admin: Safe owner re-enables or upgrades",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "3/3 EOA Safe, modules empty, guard 0 cannot be forced; monitor only, do not rely on owner action"
+    },
+    {
+      "risk": "Counterparty/victim: requires new funded allowance",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No funded approved holder exists; treat victim allowance as unforceable external action"
+    },
+    {
+      "risk": "Token behavior: fake token/rebase/blacklist edge cases",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Historical exploit implemented fake-token balanceOf deception; current path disabled so no live exposure"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/PennysiaSettlementDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/approval_logs_settlement.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/deployer_txlist.json",
+    "evidence/guard_simulations.json",
+    "evidence/historical_exploit_receipt.json",
+    "evidence/historical_exploit_tx.json",
+    "evidence/historical_trace_summary.json",
+    "evidence/raw_rpc_ethereum_fresh.json",
+    "evidence/safe_checks.json",
+    "evidence/settlement_logs.json",
+    "evidence/source_settlement_etherscan.json",
+    "verdict.json"
+  ]
+}

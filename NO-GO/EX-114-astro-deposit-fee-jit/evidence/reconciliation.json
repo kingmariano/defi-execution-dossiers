@@ -1,0 +1,62 @@
+{
+ "dossier_pin": {
+  "block": 144923656,
+  "hash": "0x23114d65016aed8b9c3736923dcf267765a27713f378286a53344265ab672c47",
+  "timestamp": 1798034850
+ },
+ "fresh_pin": {
+  "block": 145880000,
+  "hash": "0x10cab1f4aac13efda3f6336ef1751b999d3ed4d8764a67068ee40be8ff98f236",
+  "timestamp": 1798141695,
+  "delta_blocks": 956344,
+  "delta_seconds": 107056
+ },
+ "differences": [
+  {
+   "claim": "USDG asset address 0x5fc5360D0400a0Fd4f2f552ADD042D716F1d168",
+   "live": "asset()=0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "difference": "dossier printed 39-hex invalid address (missing character/mis-typed); corrected live address used for all checks"
+  },
+  {
+   "claim": "AC operator 0x36D7... described as game settlement authority; no vault.operator noted",
+   "live": "vault.operator()=0xcb7a672a12a476ea72736bbdbee07d9d321783c9; AC isOperator(0xcb7a...)=false; AC isOperator(0x36D7...)=true",
+   "difference": "vault.operator is a distinct non-AC-operator address; neither is attacker, owner checks unaffected"
+  },
+  {
+   "claim": "vault/game dormant ~62 days; last tx 2026-10-22",
+   "live": "game round 4497 state COMMITTED createdAt 1792680923; now 1798141695 => 63.24 days; vault/game logs from dossier pin to fresh pin = 0; totalAssets/totalSupply identical",
+   "difference": "dormancy increased ~1.24d and no new victim/activity; bug state unchanged"
+  },
+  {
+   "claim": "flash loan is not needed and may not be usable on Robinhood Chain",
+   "live": "Morpho Blue 0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010 has code, 0-fee flashLoan selector, 63,714,271.42 USDG idle; fork-tested 60,000,000 USDG borrow/repay exact",
+   "difference": "atomic USDG flashloan IS feasible and free; however it still cannot fund exploit because shares must be held across a later victim deposit tx"
+  },
+  {
+   "claim": "attacker A=10k-1M USDG; headline profit +90.07 (A=10k,B=10k) to +1811.71 (A=1M,B=100k)",
+   "live": "under $500 wallet budget max A~498 USDG; fork at pin A=490,B=10k => +4.341182 USDG; A=490,B=1M => +5.192619; A=498,B=1M => +5.318380 gross; after bridge/gas max net ~$2.96; expected now $0",
+   "difference": "dossier profits assume 20x-2000x over budget and ignore bridge costs; under budget conditional net <$5 at every tested victim size"
+  },
+  {
+   "claim": "victim deposit >~$450 makes round trip profitable",
+   "live": "A=490/B=1000 profit +0.371949 USDG; control A=490 alone -4.702003 USDG; A=490/B=10000 +4.341182",
+   "difference": "directionally confirmed for B=1000; maximum under budget still <$5 net after costs"
+  },
+  {
+   "claim": "legacy newest vault 0x74D2 holds 2.7266 USDG matching player balances; others 0",
+   "live": "confirmed at fresh pin: totalAssets=0,totalSupply=0,totalPlayerBalances=2,726,600 raw, USDG balance=2,726,600; other three legacy vaults 0",
+   "difference": "none"
+  },
+  {
+   "claim": "code sizes/hashes of current 4 contracts match pin/latest",
+   "live": "code hashes at fresh pin match dossier listed hashes (vault 0x62b19e..., game 0x65d381..., PF 0xc53d11..., AC 0xde56a3...)",
+   "difference": "none; bytecode unchanged"
+  },
+  {
+   "claim": "maxDepositAmount=1,000,000e6; feeConfig=(200,0,5000,false); highWaterMark=1,010,542,000,000; reservedExposure=23,842,236; totalPlayerBalances=16,532,200; vault balance=459,431,858",
+   "live": "identical at fresh pin 145880000",
+   "difference": "none"
+  }
+ ],
+ "sibling_check": "addresses/astro.json (20 contracts/5 generations; only current vault has NAV 442.9; all 4 legacy vaults totalAssets=0; no other Astro EVM chains). addresses/astros.json is unrelated Sui protocol. pocs/INDEX.csv contains only EX-114 Astro; prior EX-01..EX-83 reports no Astro overlap."
+}

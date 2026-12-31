@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-427",
+  "protocol": "O2 DAO",
+  "chain": "Avalanche",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 104491246,
+  "state_checked_at": "2026-12-31T00:22:36Z",
+  "min_capital_usd": 0.14,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Impossible for atomic path: Aave V3 Avalanche WAVAX liquidity 10,154,324.18 at 5 bps and Balancer Vault 1,548.52 WAVAX at 0 bps, but wMEMO/OTWO have zero lender balances/pools; bond payout locked 432000s so no same-tx repayment. On-chain capital is dust (~0.0005 AVAX wMEMO + ~0.0234 AVAX gas = $0.14), but ETH->AVAX bridge ~$0.436 exceeds gross $0.515.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.35,
+  "max_profit_usd": 0.38,
+  "maturity_days": 5.0,
+  "maturity_date": "2027-01-05T00:22:37Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Avalanche C-Chain native AVAX via LI.FI LayerSwap: 0.01 ETH -> 2.80631514 AVAX ($16.0241), fees $0.098 + L1 gas $0.338 = $0.436 loss (quote live 2026-12-31); fallback Stargate/LayerZero AVAX pool or CEX ETH->AVAX. Gas token AVAX acquired in same route.",
+  "bridge_route_chain_to_eth": "Avalanche->Ethereum: LI.FI native AVAX->ETH quote returned HTTP 404 on 2026-12-31 (UNVERIFIED for 0.01/0.1 AVAX); fallback swap AVAX->USDC on Trader Joe WAVAX/USDC pair 0xf4003f4efbe8691b60249e6afbd307abe7758adb then bridge USDC via Across/Stargate/LI.FI to Ethereum, or CEX AVAX->ETH. No profit exists to repatriate (NO-GO; funding leg alone > gross).",
+  "private_mempool": "No documented Flashbots Protect/MEV Blocker bundle relay on Avalanche C-Chain; use own/validator or private RPC via PRIVATE_RPC_URL and submit single atomic deposit tx. Copycat can front-run and drain 851,710 excess first; NO-GO so academic.",
+  "siblings": [
+    "Bond 0x350c5aEe79679E239f670ca1A5E695C78329979b: active 4x mis-scaled wMEMO bond, excess cap 851,710 raw OTWO -> max payout 851,708 ($0.515 gross)",
+    "gOHM bond 0x1f309b4834F02dEFAF52BE3b74D086324899De8e: 1x payout, TreasuryV2.isRewardManager=false, $0",
+    "LP bond 0x35e6506d19eeae0c1564ea3fba7749c53f34aa21: 1x payout, isRewardManager=false, $0",
+    "old wMEMO bond 0x0B789992b27A5D11F861bA541Bb6844DF08839c7: TreasuryV1, role false, dead",
+    "DistributorV2 0x740C516AEbF23D3A4A3D743275F9EBf25585f92F: reward 99,004,330 raw > excess 851,710, distribute()/rebase() revert",
+    "Other chains: OTWO/bond bytecode absent on Optimism/Base/BSC checks; Ethereum/Polygon RPC 403/401 UNVERIFIED; no overlap with pocs/INDEX.csv other rows or EX-01..EX-416"
+  ],
+  "blockers": [
+    "Decisive: hard cap TreasuryV2.excessReserves=851,710 raw OTWO -> max clean payout 851,708 raw OTWO (payoutFor(212928)=851,712 reverts over cap); fresh fork gross 0.091467683600326582 AVAX = $0.5149, net after 25 gwei gas $0.3529 (at 20.35 gwei $0.3830), below $5 threshold; break-even gas 79.47 gwei",
+    "Decisive: ETH->AVAX funding via LI.FI/LayerSwap costs $0.436 on 0.01 ETH (fees $0.098 + L1 gas $0.338), exceeding entire gross $0.515 and net $0.353; AVAX->ETH direct quote 404 UNVERIFIED; all-in from ETH treasury negative",
+    "5-day vesting lock (432,000s) and single-use excess drain; not loopable; no other bond/Distributor can replenish excess; atomic flashloan impossible (zero wMEMO/OTWO lender liquidity + 5-day lock)",
+    "What flips verdict: excessReserves rises to >=~17M raw OTWO (~$5/price*4) while 0x350c remains 4x mis-scaled, or a new sibling bond with same mis-scale and >$5 cap, plus gas <=79 gwei and cheap ETH<->AVAX route"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: another actor drains 851,710 excess first or owner changes bond/reward-manager config",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight and atomic deposit; monitor excess/isRewardManager; NO-GO removes need to race"
+    },
+    {
+      "risk": "Market: absolute cap 851,710 raw OTWO (~$0.515 gross) and gOHM/WAVAX reserve drift (fresh gross 0.09147 vs dossier 0.09226 AVAX)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; math remains <$5 even at zero gas"
+    },
+    {
+      "risk": "Execution: gas above break-even 79.47 gwei or RPC/calldata overhead",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Gas 1,151,022 total; at pinned 20.35 gwei net $0.383, 25 gwei $0.353; abort above 79 gwei"
+    },
+    {
+      "risk": "Bridge: ETH->AVAX cost $0.436 > gross $0.515; AVAX->ETH route quote UNVERIFIED (404)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; even zero bridge leaves $0.35<$5; CEX/USDC fallback exists but fixed costs dominate"
+    },
+    {
+      "risk": "MEV/front-running: no Flashbots/MEV Blocker on Avalanche; copycat can snipe excess",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Own/private RPC PRIVATE_RPC_URL and single atomic tx; NO-GO"
+    },
+    {
+      "risk": "Counterparty/admin: deployer EOA owns bond and TreasuryV2, can change terms/roles",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified roles/code at pin; path has no privileged dependency; NO-GO"
+    },
+    {
+      "risk": "Token behavior: OTWO 9-dec/wMEMO 18-dec standard transfers; no blacklist/fee found",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested full route and swaps; verified source"
+    },
+    {
+      "risk": "Regulatory/legal: reserve-currency token; no KYC needed at this size",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No execution; self-custody; tiny value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/O2Ops.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_o2.log",
+    "evidence/dossier_pin_vs_fresh.json",
+    "evidence/economics_o2.json",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork/O2Fresh.t.sol",
+    "evidence/fork/fork_test.log",
+    "evidence/fork/foundry.toml",
+    "evidence/pin_block.json",
+    "evidence/raw_reads_o2.json",
+    "evidence/siblings_extra.json",
+    "evidence/siblings_overlap.json",
+    "evidence/source/O2Bond_wMEMO.sol",
+    "evidence/source/O2DistributorV2.sol",
+    "evidence/source/O2Staking.sol",
+    "evidence/source/O2Token.sol",
+    "evidence/source/O2TreasuryV2.sol",
+    "verdict.json"
+  ]
+}

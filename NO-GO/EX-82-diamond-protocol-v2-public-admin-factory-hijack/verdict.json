@@ -1,0 +1,167 @@
+{
+ "ex_id": "EX-82",
+ "protocol": "Diamond Protocol V2 (UniBot V2)",
+ "chain": "Arbitrum One (chain id 42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 535525500,
+ "state_checked_at": "2026-12-22T01:28:21Z",
+ "min_capital_usd": 0.52,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary: gas-only dust extraction with no principal requirement; all-in min ~$0.52 (Across min deposit + gas) fits $500; no flashloan fee",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.04,
+ "max_profit_usd": 0.04,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Arbitrum gas funding: Relay intent native ETH->ETH live quote 0.002 ETH ($2.9564) -> 0.001984906969351099 ETH ($2.9341), fee $0.022311 (~0.75%), ~1s, minOut 0.001929925 ETH, route contract 0x4cd00e387622c35bddb9b4c962c136462338bc31; Across ETH minDeposit ~0.000338 ETH (~$0.50); fallback canonical Arbitrum bridge (~10 min) or Binance CEX. Fund public admin 0xf39F... with ~0.00002 ETH for gas.",
+ "bridge_route_chain_to_eth": "Exit/repatriation uneconomic: 0.719486 ARB -> Uniswap V3 fee500 quote 74,015 micro-USDC ($0.074015); Across USDC Arbitrum->Ethereum minDeposit 0.500132 USDC (quote 1 USDC fee 13.158bp/7s) exceeds profit; no direct ARB route on Across; canonical 7-day withdrawal gas exceeds dust; CEX minimums uneconomic; net to ETH treasury negative/<=$0.",
+ "private_mempool": "Arbitrum One has no public mempool (centralized FIFO sequencer); submit via direct sequencer https://arb1-sequencer.arbitrum.io/rpc (or bloXroute Protect if subscribed) with PRIVATE_RPC_URL and CONFIRM_BROADCAST=YES; upgrade+drain atomic; public Hardhat admin key means anyone can race admin nonce 16004; value dust ~$0.04.",
+ "siblings": [
+  {
+   "target": "Diamond factory proxy (target)",
+   "chain": "Arbitrum One",
+   "address": "0x247B33BADbB44633522C00772384038816675B3c",
+   "tvl_or_liquidity": "victim vault ARB 0.719485966638750346 ($0.073809) + MIRTH 2.098e9 (~$0.001); 66 UniV3 NFTs zero liquidity/owed",
+   "estimated_extractable_usd": 0.04,
+   "status": "live public admin 0xf39F...; NO-GO profit <$5 and exit negative; net $0.0395 on Arbitrum",
+   "evidence": "evidence/arb_live_rpc_reads.json; evidence/calculations.json"
+  },
+  {
+   "target": "Other 13 Arbitrum Diamond V2 factories",
+   "chain": "Arbitrum One",
+   "address": "0x1a431f93...; 0xe791a24c...; 0xdfaa8642...; 0xcad7daf7...; 0xbb0af456...; 0x495d7c77...; 0xcbd73fb7...; 0x177b7d39...; 0xd54079ef...; 0xfd0b26da...; 0xf9d526b8...; 0x65366b22...; 0x881aec38...",
+   "tvl_or_liquidity": "all totalPositions()=0; admins 0x24bd918b... EOA; no factory token balances",
+   "estimated_extractable_usd": 0.0,
+   "status": "no public admin; not extractable via this path",
+   "evidence": "evidence/siblings_factories.json"
+  },
+  {
+   "target": "BSC Diamond V2 factories (4) / vault",
+   "chain": "BSC",
+   "address": "0x61De30d8...; 0x72973B75...; 0x5B8c33f7...; 0x3C3FCa70...; vault 0xD576bE0d...",
+   "tvl_or_liquidity": "vault 1,160.243731 USDT + 0.245813 WBNB + 4.347707 CAKE; all totalPositions()=0",
+   "estimated_extractable_usd": 0.0,
+   "status": "admins 0x30e0b0a0... Timelock / 0x24bd...; safe admin, no public upgrade path",
+   "evidence": "evidence/siblings_factories.json"
+  },
+  {
+   "target": "BalanceVaultV3 other approved/white exposure and zombie pool 0x65fe",
+   "chain": "Arbitrum One",
+   "address": "vault 0x8610D60f...; B3E2 0xB3E2...; pool 0x65fe5785...",
+   "tvl_or_liquidity": "vault 4,507.755967 USDC.e + 0.311258 WETH + 0.732369 GMX + 3,594.345028 ARB; B3E2 approved 519.729143 USDC.e but factory not white USDC.e; pool cash 0, bad debt 333.440886 USDC.e",
+   "estimated_extractable_usd": 0.0,
+   "status": "USDC.e drain reverts Invalid factory; existing harvest reverts (cash 0); other 7 nonzero ARB vault accounts not approved to factory",
+   "evidence": "evidence/arb_live_rpc_reads.json; evidence/arb_vault_event_accounts_scan.json"
+  },
+  {
+   "target": "Legacy Diamond V2 vaults/merkle/V1 & duplicate EX",
+   "chain": "Arbitrum One",
+   "address": "0xd576...; 0x2bb5...; 0x7cc0...; V1 0xcd8d2e.../0x4c51ff...",
+   "tvl_or_liquidity": "4.05 USDC / 1.98 USDC / 20.498844 unclaimed USDC; V1 out of scope",
+   "estimated_extractable_usd": 0.0,
+   "status": "no unprivileged drain found; grep found no duplicate EX dossier/report",
+   "evidence": "addresses/diamond-protocol-v2.json; extractables/README.md; pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Profit < $5 (decisive): gross $0.074806 (0.719485966638750346 ARB = $0.073809 at $0.10258577 + MIRTH ~$0.000997); measured gas 437,878 units at 20,016,000 wei = $0.01295; ETH->ARB funding fee $0.02231; net on Arbitrum $0.039540 << $5; no loop (victim balance ->0, only 1 approved nonzero ARB account among 620 event accounts/19 approved, pool 0x65fe cash 0).",
+  "Exit/repatriation uneconomic: Uniswap V3 fee500 quote 0.719486 ARB -> 74,015 micro-USDC ($0.074015); Across USDC Arbitrum->Ethereum minDeposit 500,120 micro-USDC (0.500132 USDC) exceeds dust; no direct ARB Across route; canonical 7-day withdrawal gas > value; CEX minimums uneconomic; net to ETH treasury <= $0/negative.",
+  "Dossier net ~$0.06 was optimistic: measured fork gas 437,878 vs dossier ~300k estimate; omitted ETH->ARB funding fee and exit/bridge costs; exact on-chain net $0.039540.",
+  "Public Hardhat admin key means anyone can race same nonce (16004); admin address 0xf39F... has 0 ETH at pin and needs funding from user's own Arbitrum wallet first; residual ETH at public-key address can be swept (worst-case loss up to ~$2.96 Relay funding).",
+  "Value cap/siblings: only victim approved ARB 0.719486 is extractable; 7 other vault ARB holders (~3,594 ARB total) are not approved to factory 0x247b; B3E2 519.729143 USDC.e is approved but factory not white for USDC.e (fork reverts Invalid factory); MIRTH/66 UniV3 NFTs negligible/zero liquidity.",
+  "What flips: an approved account depositing >=~49 ARB (~$5 equiv) or any white-listed token/approved balance >=$5 while admin remains public and approval/white persists (e.g., white-listing USDC.e would expose B3E2 519.729 USDC.e ~$520) -> GO executable_within_budget; protocol fixes admin/admin changed -> bug removed."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault emergency, factory white status removal, proxy admin change/upgrade, hidden guard, reentrancy",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight admin slot/impl/approval/whiteFactories/isEmergency; exact code hashes; atomic upgrade+drain; fork tests; owner Safe 0x24bd EOA could fix/act"
+  },
+  {
+   "risk": "Market: ARB price ~$0.10 makes victim balance dust; MIRTH illiquid; exit swap impact",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Only count ARB; verified Uniswap quote and bridge minimum; no principal at risk; dust accepted as NO-GO"
+  },
+  {
+   "risk": "Execution: gas/L1 data spikes, wrong chain, nonce conflict on public admin key, RPC failure, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "run.sh chain 42161 check, admin-slot/balance preflight, dry-run default, CONFIRM_BROADCAST gate; fund admin minimally; no keys in files"
+  },
+  {
+   "risk": "MEV/front-running/copycat: public Hardhat key usable by anyone; competing same-nonce upgrade tx; sequencer FIFO ordering",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Direct sequencer submission, predeploy impl, atomic upgrade+drain; low dust value reduces incentive; no way to hide public-key admin identity"
+  },
+  {
+   "risk": "Bridge: Relay solver/quote failure, Across USDC minDeposit 0.500132 > profit, canonical 7-day cost, CEX minimums",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Keep dust on Arbitrum; do not bridge uneconomically; if accumulating, wait for >=0.5 USDC and use Across or CEX; current exit negative"
+  },
+  {
+   "risk": "Regulatory/legal: exploiting publicly-known test key/misconfigured admin, sanctions/KYC/AML, disclosure norms",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized security research; coordinate protocol disclosure; operate only in permitted jurisdiction; no KYC on Arbitrum; do not broadcast recklessly"
+  },
+  {
+   "risk": "Counterparty/admin: Diamond Safe/0x24bd removes factory from white list, drains/changes victim, fixes proxy admin before execution",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Re-preflight immediately; atomic tx; if fixed, bug closed; monitor state"
+  },
+  {
+   "risk": "Token behavior: MIRTH illiquid/nonstandard (transfer not tested); ARB/USDC.e standard no fee; 66 UniV3 NFTs zero liquidity/owed",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Drain only ARB; omit MIRTH from path; fork exact balance delta; negligible residual value"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/src/DiamondDrainImpl.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/BroadcastContractFork.t.sol",
+  "evidence/DiamondLive.t.sol",
+  "evidence/arb_approved_accounts_balances.json",
+  "evidence/arb_code_hashes.json",
+  "evidence/arb_exit_and_mirth_onchain.json",
+  "evidence/arb_live_rpc_reads.json",
+  "evidence/arb_pinned_block_header.json",
+  "evidence/arb_vault_event_accounts_scan.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_build.log",
+  "evidence/broadcast_contract_fork.log",
+  "evidence/calculations.json",
+  "evidence/fork_commands.md",
+  "evidence/fork_test_output.log",
+  "evidence/historical_exploit_block_header.json",
+  "evidence/historical_exploit_decoded.json",
+  "evidence/historical_exploit_receipt.json",
+  "evidence/historical_exploit_tx.json",
+  "evidence/malicious_impl_onchain_analysis.md",
+  "evidence/mirth_markets_geckoterminal.json",
+  "evidence/prices_liquidity.json",
+  "evidence/run_sh_guard_abort.log",
+  "evidence/siblings_factories.json",
+  "evidence/source_BalanceVaultV3.sol",
+  "evidence/source_LendingPoolV3.sol",
+  "evidence/unverified_blockers.md",
+  "verdict.json"
+ ]
+}

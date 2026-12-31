@@ -1,0 +1,28 @@
+{
+ "source": "live eth_call at BSC (Aave V3 BSC Pool / aToken / Balancer V2 Vault) during 2026-12-30 verification",
+ "hypothesis": "atomic flashloan of WBNB (not needed: zero principal; gas only 0.0000236274 BNB)",
+ "lenders": [
+  {
+   "provider": "Aave V3 BSC Pool",
+   "pool": "0x6807dc923806fE8Fd134338EABCA509979A7e0cB",
+   "asset": "WBNB 0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+   "aToken": "0x9B00a09492a626678E5A3009982191586C444Df9",
+   "aToken_underlying_balance_wei": 124924075229197952093129,
+   "aToken_underlying_balance_exact": "124924075229197952093129",
+   "flashloan_premium_total": 5,
+   "fee_bps": 5,
+   "fee_for_gap_sized_borrow_wei": 243870320305,
+   "repayment_gap_plus_fee_wei": 487984510930615,
+   "net_effect": "borrow adds fee with no added sweep; unnecessary"
+  },
+  {
+   "provider": "Balancer V2 Vault",
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "asset": "WBNB",
+   "vault_WBNB_balance_wei": 435286748097377,
+   "fee_bps": 0,
+   "note": "0% fee but tiny WBNB balance; not needed"
+  }
+ ],
+ "final_determination": "unnecessary: capital is gas dust $0.01077; no principal; max sweep fixed at gap 0.00048774061061031 WBNB ($0.22229 gross / $0.20823 net) < $5"
+}

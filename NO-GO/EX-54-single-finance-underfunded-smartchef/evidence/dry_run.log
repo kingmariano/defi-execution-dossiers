@@ -1,0 +1,61 @@
+== EX-54 Single Finance preflight (read-only) ==
+chain_id=25 head_block=113365073 head_ts=1797904083 age_s=2
+  codehash_ok POOL 0xc3c0E4CD5aA51090bd73cC07E6ecC48Aca6d8c68 0x185f1acc365d2b0f10db71e16f12c0b571c1ae57080710659dbb70466f006f2c
+  codehash_ok SINGLE 0x0804702a4E749d39A35FDe73d1DF0B1f1D6b8347 0x6324e2fdb2a97a57782028a9db1f2e5367368dcb74222ccaa56c7bc40ddfcfd1
+  codehash_ok USDC_B 0xc21223249CA28397B4B6541dfFaEcC539BfF0c59 0x9fb5af1ac7b354e43094f0a361b6e27174341ecf12ff6d2b0c867c98a1c4bbed
+  codehash_ok USDC_N 0x3D7F2C478aAfdB65542BCB44bCeeC05849999d2D 0x7d3eac57622f934a85c63ee022dad16332aa38cc0cfa4533a2b0e15d8023b4ae
+  codehash_ok PAIR 0x0fBAB8A90CAC61b481530AAd3a64fE17B322C25d 0xa78ae8af1edafe56d33fe0958fa6a5537dd78d28227a44082feccb45a4fe3810
+  codehash_ok ROUTER 0x145863Eb42Cf62847A6Ca784e6416C1682b1b2Ae 0xacd1b2b35634bd376bef6f6e60f9ee9f44f4034ba98a5317a6559899d9271eb6
+  codehash_ok V3ROUTER 0x88d6757C6303f94B11Bfd23087383e871B938780 0x70032e2fddf8e1430d99ed72e77b475a2794c5030edff2792fcc447e894854e0
+stakedToken=0x0804702a4e749d39a35fde73d1df0b1f1d6b8347 rewardToken=0x0804702a4e749d39a35fde73d1df0b1f1d6b8347
+pool_SINGLE_balance=25817185389679556822926061 totalStaked=25817185389679556822926061 bonusEndBlock=118192000 rewardPerBlock=239463000000000000 acc=100631245509 lastRewardBlock=113294203
+pair_reserves SINGLE=101610290508716345008850500 USDC=2183464049
+blocks_to_bonusEnd=4826927 (~2413463s at 0.5s/block; est maturity date 2027-01-15..19; exact gate block 118192000)
+  WARNING: VERDICT NO-GO — 24.5-day lock; break-even needs +48.4% SINGLE price / zero arbitrage;
+  fork-proven price-normalising arb produces -151 USDC loss on 500 USDC spend.
+[dry-run] Fork tests at Cronos block 113361692
+Compiling 22 files with Solc 0.8.20
+Solc 0.8.20 finished in 4.79s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EX54Fork.t.sol:76:5:
+   |
+76 |     function test_LiveState() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/EX54Fork.t.sol:EX54ForkTest
+[PASS] test_EarlyWithdrawLocked() (gas: 494573)
+[PASS] test_FullPath490() (gas: 1338838)
+Logs:
+  bought: 18586586069312249480453061
+  pending: 484164576489404501488895
+  final_native: 497835211
+  profit: 7835211
+
+[PASS] test_LiveState() (gas: 27600)
+[PASS] test_NegArbRestoresPrice() (gas: 1804499)
+Logs:
+  profit_after_arb: -151315930
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.30s (51.80ms CPU time)
+
+Ran 1 test suite in 1.31s (1.30s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+[dry-run] Broadcaster script simulation PHASE=ENTER (DRY_RUN=1, in-memory tokens)
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  EX54 enter SINGLE_bought 18586586069312249480453061
+  EX54 enter pooled_amount 18586586069312249480453061
+[dry-run] Broadcaster script FULL lifecycle simulation PHASE=EXIT (enters, rolls to bonusEnd, exits)
+No files changed, compilation skipped
+Script ran successfully.
+
+== Logs ==
+  EX54 enter SINGLE_bought 18586586069312249480453061
+  EX54 enter pooled_amount 18586586069312249480453061
+  EX54 exit SINGLE_received 19070750645801653981941956
+  EX54 exit USDC_B_out 498224221
+  EX54 exit USDC_N_out 497835211
+DRY-RUN COMPLETE. No transaction broadcast. (Verdict NO-GO: do not broadcast without accepting risk.)

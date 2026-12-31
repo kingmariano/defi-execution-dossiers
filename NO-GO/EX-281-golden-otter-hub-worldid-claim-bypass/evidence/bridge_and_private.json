@@ -1,0 +1,25 @@
+{
+ "source": "web docs fetched 2026-12-30 (docs.world.org/world-chain, docs.world.org/world-chain/providers/bridges, across.to blog) + live code probes at Ethereum latest and World Chain pin 39629520",
+ "eth_to_worldchain": {
+  "route": "Ethereum L1StandardBridgeProxy 0x470458C91978D2d929704489Ad730DC3E3001113 (code 2472B, hash 0xc7b4...056f), OptimismPortalProxy 0xd5ec14a83B7d95BE1E2Ac12523e2dEE12Cbeea6C (code 2059B), L1CrossDomainMessenger 0xf931a81D18B1766d15695ffc7c1920a62b7e710a (799B); L2StandardBridge 0x4200000000000000000000000000000000000010; Alchemy/Superbridge interface",
+  "asset": "ETH (gas token)",
+  "fee": "L1 deposit gas (~150k gas at 0.0854 gwei \u2248 $0.02) + L2 gas; no protocol bridge fee for canonical ETH deposit; Across alternative fee quote not live-tested",
+  "time": "~2s L2 fill after L1 inclusion; canonical L1 deposit ~1-2 min",
+  "minimum": "OP StandardBridge practical min dust; CEX/bridge fixed fees >> $1.85e-6 claim value",
+  "failure_modes": "centralized sequencer (Alchemy), 3-of-8 multisig upgrade (no exit window), permissioned dispute game, L1 gas spike",
+  "fallback": "Across / Superbridge / Alchemy bridge; CEX"
+ },
+ "worldchain_to_eth": {
+  "route": "swap BOTR->WLD on Uniswap V2 pair 0x22181... (112 WLD/$53.7), swap WLD->USDC on WLD/USDC $178k pool, bridge USDC via Across/CCTP or canonical withdrawal; or swap WLD->ETH via WETH/WLD $115k pool and bridge ETH",
+  "fee": "DEX 0.3%+slippage; Across/CCTP fixed fee; canonical withdrawal ~7-day challenge + L1 prove/finalize gas",
+  "time": "Across seconds-minutes; canonical ~7 days",
+  "minimum": "fixed bridge/CEX fees (>$0.01) exceed one claim's $1.85e-6; not economic",
+  "fallback": "CEX deposit if available"
+ },
+ "private_mempool": {
+  "route": "World Chain OP Stack single Alchemy sequencer + World Chain Builder/PBH lane (verified World ID priority); no Flashbots/MEV relay; submit directly to sequencer RPC (Alchemy endpoint/own node)",
+  "command": "cast send --private-key $PRIVATE_KEY --rpc-url $RPC_URL 0xE970563e587fD975E38260df145EedA0fFa3341B 0x752d7b7c<encoded args> (single atomic tx)",
+  "copycat": "value 1 BOTR=$1.85e-6 below gas; no front-run profit; PBH unavailable without World ID proof"
+ },
+ "gas_token": "ETH (chainId 480); WLD is ordinary ERC20 not gas token"
+}

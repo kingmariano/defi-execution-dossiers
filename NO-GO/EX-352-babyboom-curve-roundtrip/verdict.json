@@ -1,0 +1,137 @@
+{
+  "ex_id": "EX-352",
+  "protocol": "BabyBoom",
+  "chain": "BounceBit",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": false,
+  "pinned_block": 20697260,
+  "state_checked_at": "2026-12-30T04:50:00Z",
+  "min_capital_usd": 0.009,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (chain permanently halted; no lender bytecode at canonical addresses; capital if live x=2.7946 BB=$0.0089 dust, no flashloan needed)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.001346,
+  "maturity_days": 0,
+  "maturity_date": "none (chain permanently halted at snapshot block 20697260; no execution path)",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "none: BounceBit Chain permanently halted/sunset 2026-08-20; mainnet deposits/withdrawals suspended; no ETH->BounceBit route (BB reissued as BEP-20 0xe0620aBeA429A66Ba69d9a0cdE9aB93dc15bB9c4 on BNB Chain with no BabyBoom contracts)",
+  "bridge_route_chain_to_eth": "none: BounceBit mainnet bridge and exchange deposit support discontinued; snapshot state frozen at block 20697260; no BounceBit->ETH route; net repatriated value $0",
+  "private_mempool": "none: BounceBit Chain produces no blocks (halted at snapshot block 20697260); no sequencer/mempool/public or private relay exists; historical single-sequencer EVM mitigation was one atomic contract tx",
+  "siblings": [
+    {
+      "target": "BabyBoom legacy pairs (18, beacon 0x8E46 -> impl 0xAe5E)",
+      "chain": "BounceBit",
+      "address": "0x0EE6088C003c73cC072888aCdB9892B84a28664b (top) + 17 others",
+      "tvl_liquidity": "0.441470798743363703 BB total; 5 nonzero pairs",
+      "estimated_extractable_usd": 0.001427,
+      "status": "vulnerable in snapshot bytecode, but chain permanently halted; no live execution; dust <$5"
+    },
+    {
+      "target": "BabyBoom shutdown pairs (340, beacon 0x84e6 -> impl 0xd5f2)",
+      "chain": "BounceBit",
+      "address": "358 factory pairs enumerated; 340 on new beacon",
+      "tvl_liquidity": "0.039441795471400005 BB total",
+      "estimated_extractable_usd": 0.0,
+      "status": "not extractable: swap reverts Forbidden; sweep 0xfcb509e0 only to fixed EOA 0x7081BBD9a65a60D3D89F8fbC7679235A120Ab99c"
+    },
+    {
+      "target": "BEP-20 BB reissue / BSC replay",
+      "chain": "BNB Chain",
+      "address": "0xe0620aBeA429A66Ba69d9a0cdE9aB93dc15bB9c4",
+      "tvl_liquidity": "reissued BB supply; no BabyBoom contracts",
+      "estimated_extractable_usd": 0.0,
+      "status": "no BabyBoom factory/beacon/pair code on BSC (0 bytes at 0x0dB9..., 0x8E46..., 0x0EE6...)"
+    }
+  ],
+  "blockers": [
+    "BounceBit Chain is permanently halted/sunset: latest public block is snapshot block 20697260 (hash 0x7090edc20d9393163919549f1391c792a11eea50a21097db477d2cdbcffe163b, timestamp 2026-08-19T21:02:35Z, 0 txs); no blocks produced since 2026-08-20 shutdown and official announcement says no restart; no transaction can be included.",
+    "Max extractable even if chain were live is 0.441470798743363703 BB across 18 legacy pairs = $0.001427 gross / $0.001346 net after gas at live explorer price $0.0032313/BB, ~3,500x below the $5 threshold (requires BB >= $11.33/BB or ~3,500x larger balances).",
+    "No ETH<->BounceBit bridge/repatriation route: mainnet deposits/withdrawals suspended 2026-08-20, exchange support terminated, BB reissued on BNB Chain; realizable value now is $0.",
+    "No flashloan needed even hypothetically (capital 2.7981 BB = $0.00905 < $500), no loop/time-accruing stream; one-time dust drain only."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy pair impl 0xAe5E behind beacon 0x8E46 owner-upgradeable; shutdown impl 0xd5f2 swaps revert; bytecode/state verified at snapshot",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Hash and storage asserted in local exact-runtime test; abort if pair balance/codehash changed; only old beacon path counted"
+    },
+    {
+      "risk": "Market: BB price collapse or no market for test tokens; value is 0.4415 BB native only",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Valued at live explorer $0.0032313/BB; test tokens ignored; still $0.0014 gross << $5"
+    },
+    {
+      "risk": "Execution: chain permanently halted, no sequencer, impossible to broadcast or include tx; bridge closed",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verified frozen height 20697260 and official sunset; run.sh stays local; submit.sh aborts; no broadcast attempted"
+    },
+    {
+      "risk": "MEV/front-running: copycats or sequencer ordering on a hypothetical restarted chain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Single atomic buy+approve+sell contract tx with preflight balance check; no mempool on halted chain"
+    },
+    {
+      "risk": "Bridge: BounceBit mainnet deposits/withdrawals suspended; BB reissued as BNB Chain BEP-20 without BabyBoom contracts",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No funds or bridge calls; net repatriation $0 documented; no fallback route exists"
+    },
+    {
+      "risk": "Regulatory/legal: exchange delistings/suspensions after chain exploit; abandoned chain",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Read-only/simulated audit package only; no funds moved or token custody"
+    },
+    {
+      "risk": "Counterparty/admin: beacon owner 0xCDf40a... can upgrade; team Safe/EOA hold 11k+ BB not targeted",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Only 18 legacy pair balances counted; admin/team funds excluded; state frozen so no upgrade possible further"
+    },
+    {
+      "risk": "Token behavior: factory tokens are test tokens (TestToken2..18/EVNT) with no external DEX exit; only native BB is value",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not value or try to sell tokens; exploit exits native BB only; profit <$5 regardless"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Attack.s.sol",
+    "broadcast/src/BabyBoomExploit.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/BabyBoomSnapshot.t.sol",
+    "broadcast/test/pair_new.hex",
+    "broadcast/test/pair_old.hex",
+    "broadcast/test/token.hex",
+    "broadcast/unsigned_tx.json",
+    "evidence/all_pairs_balances.json",
+    "evidence/all_pairs_length_raw.json",
+    "evidence/beacons_and_totals.json",
+    "evidence/block_header_raw.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/chain_halt_evidence.md",
+    "evidence/chain_id_raw.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/explorer_stats.json",
+    "evidence/extra_checks.json",
+    "evidence/gas_price_raw.json",
+    "evidence/live_state_raw.json",
+    "evidence/local_poc_run.log",
+    "evidence/poc_test_source.sol",
+    "verdict.json"
+  ]
+}

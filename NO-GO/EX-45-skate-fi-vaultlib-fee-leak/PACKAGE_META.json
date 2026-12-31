@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-45",
+  "protocol": "Skate Fi / Range Protocol",
+  "chain": "Mantle",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.076372,
+  "max_profit_usd": 0.083882,
+  "min_capital_usd": 38.47,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit cap at live state $0.098915 gross (f->1; theoretical net after gas $0.083882; $500-budget optimum m=12 net $0.076372) is below the $5 NO-GO threshold",
+    "All-in net from ETH treasury is negative: one-way ETH->Mantle funding 0.03 ETH costs $0.2999 fees+gas (0.35 ETH costs $1.3272+$0.0664) vs max $0.0989 leak; LayerSwap return $0.0412+gas > profit; canonical return L1 prove/finalize gas > profit",
+    "One-shot per vault: first mint/burn collects all getCurrentFees (to zero); second cycle yields 0/negative; no loop; total across all priced siblings ~$0.3972 < $5",
+    "Old managerBalance (~$218.3) is NOT extractable (controls prove); V-RMV-VUL-004 equality unreachable because vault balances > manager balances; do not overstate",
+    "Dossier impl runtime claim 11,182 B is wrong (live 14,276 B); state unchanged since dossier pin 104868643"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,141 @@
+{
+  "ex_id": "EX-310",
+  "protocol": "Jade",
+  "chain": "Solana",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 487625274,
+  "state_checked_at": "2026-12-30T02:19:51Z",
+  "min_capital_usd": 0.79,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 250,
+  "expected_profit_now_usd": 5.01,
+  "max_profit_usd": 60.48,
+  "maturity_days": 249.0,
+  "maturity_date": "2027-09-05T02:24:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN ethereum(1)->solana(7565164) native ETH->native SOL: 0.0003 ETH request costs srcAmount 0.000514331651694135 ETH (~$0.79 at ETH $1544) -> 0.007703939 SOL; ~1s; gas token native SOL included; fallback Wormhole Portal/Mayan/Relay/LiFi (fresh LiFi 429 UNVERIFIED) or CEX.",
+  "bridge_route_chain_to_eth": "deBridge DLN solana(7565164)->ethereum(1) native SOL->native ETH: linear quote ~0.037912 ETH per requested SOL with ~0.00635 SOL opex (0.12 SOL request -> src 0.126354586 SOL -> 0.004551272 ETH ~$7.03; ~seconds); fallback Wormhole Portal (5-20m wrapped wSOL->ETH unwrap), Mayan, Relay/LiFi, CEX SOL/USD.",
+  "private_mempool": "Solana has no EVM-style private mempool/Flashbots; submit via own/stake-weighted RPC/direct TPU, optionally Jito Block Engine bundle https://mainnet.block-engine.jito.wtf/api/v1/bundles (sendBundle) with tip; copycats can take a stake's daily 25,000-lamport fee; batch 11 stakes/tx and execute at eligibility boundary.",
+  "siblings": [
+    {
+      "target": "Jade funded stakes family",
+      "chain": "Solana",
+      "address": "Bk5DGR9UcaBoYDNm5SZPCLGxoa6JhDayxivoAa36cgiJ",
+      "tvl": "1.267675 SOL (35 funded stakes; 153 total)",
+      "est_extractable_usd": 60.48,
+      "status": "live; top stake 1.10535 SOL reserve; daily stream",
+      "evidence": "evidence/live_state_pin.json"
+    },
+    {
+      "target": "Jade dead dev program",
+      "chain": "Solana",
+      "address": "Co7jJDMMDHh7wrNR6F9xqJL8wwNvsg282oYNzcopehdA",
+      "tvl": "0",
+      "est_extractable_usd": 0,
+      "status": "dead, ProgramData missing, 0 accounts",
+      "evidence": "evidence/program_meta.json"
+    },
+    {
+      "target": "No other-chain deployment",
+      "chain": "multi",
+      "address": "",
+      "tvl": "0",
+      "est_extractable_usd": 0,
+      "status": "Jade is Solana-only; pocs/INDEX only EX-310; no prior EX report",
+      "evidence": "pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Maturity-gated: on-chain 86,400s cooldown per stake (ELF r4+=0x15180 / ORE ONE_DAY guard); first >=$5 cumulative net after bridge at cycle 250 (249.0 days) -> 2027-09-05T02:24:00Z; dossier's per-second/12.3h claim is wrong",
+    "Owner/upgrade risk: single-EOA upgrade authority 6KrfLwFwtxNLctkhNYZPJjC7ibHY1BFbpvCrimrVpaYJ and authority-only toggle_compound(0) can withdraw reserves/upgrade during 249-day wait; only ~$0.79 float at risk",
+    "Competition: copycat bots already called compound_yield on 2026-12-24/26; daily fee can be stolen; UNVERIFIED fallback bridge quotes (LiFi 429) and Jito priority-fee live quote"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract upgrade/fix by single-EOA program authority stops stream",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Re-check ELF SHA-256 before each cycle and abort on change; only ~$0.79 funding float exposed"
+    },
+    {
+      "risk": "Authority-only toggle_compound(0) withdraws a stake reserve before maturity",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Scan all funded stakes each run; 35-stake diversification; stop if reserves disappear"
+    },
+    {
+      "risk": "Market SOL/USD falls, shifting the $5 USD maturity later",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Track daily USD curve; stream pays native SOL; exit early or hold SOL"
+    },
+    {
+      "risk": "Execution failure/congestion/priority fee on Solana",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use own/Jito RPC, simulate first, 1.4M CU, 4 batches of <=11; retry next cycle"
+    },
+    {
+      "risk": "MEV/copycat steals daily 25,000-lamport fee per stake",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Jito bundle/private RPC, submit at exact 86,401s boundary, batch all active stakes"
+    },
+    {
+      "risk": "Bridge failure/delay or wrapped-asset risk on deBridge",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use 0.0005 ETH entry, fallback Wormhole Portal/Mayan/Relay/CEX; exit only at maturity"
+    },
+    {
+      "risk": "Regulatory/legal/tax treatment of SOL income and protocol activity",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody native SOL; no token sale; maintain records; jurisdiction review"
+    },
+    {
+      "risk": "Counterparty/settler/stake authorities control reserves and can withdraw",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No principal locked; only claim permissionlessly; monitor reserves each cycle"
+    },
+    {
+      "risk": "Token behavior: native SOL payout has no freeze/hook; JADE involved only as fixed mint account",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Native SOL only; script checks exact mint/program addresses"
+    },
+    {
+      "risk": "Worst-case loss: bridge float + failed tx fees (~$1-2); no principal lock",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fund only 0.0003 ETH (~$0.79) and stop at any cycle; residual SOL repatriated"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/compound_yield_drain.py",
+    "broadcast/cycle_plan.json",
+    "broadcast/run.sh",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/disassembly_guard.txt",
+    "evidence/economics_calculations.json",
+    "evidence/gpa_raw.json",
+    "evidence/historical_txs.json",
+    "evidence/live_state_pin.json",
+    "evidence/prices.json",
+    "evidence/program_meta.json",
+    "evidence/simulation_fresh.json",
+    "evidence/simulation_fresh.log",
+    "evidence/upstream_ore_guard.txt",
+    "verdict.json"
+  ]
+}

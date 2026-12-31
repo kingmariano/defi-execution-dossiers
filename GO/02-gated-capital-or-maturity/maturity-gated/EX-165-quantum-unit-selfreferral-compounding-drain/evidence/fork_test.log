@@ -1,0 +1,98 @@
+Compiling 20 files with Solc 0.8.25
+Solc 0.8.25 finished in 6.90s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/FreshQuantum.t.sol:233:13:
+    |
+233 |             uint256 sum = _maxWithdrawSum(acc, contractBal, qu.withdrawFee());
+    |             ^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/FreshQuantum.t.sol:240:9:
+    |
+240 |         uint256 sum = _maxWithdrawSum(accAt, contractBal, qu.withdrawFee());
+    |         ^^^^^^^^^^^
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/FreshQuantum.t.sol:234:13:
+    |
+234 |             uint256 payout = sum - (sum * qu.withdrawFee() / 1e18);
+    |             ^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+   --> test/FreshQuantum.t.sol:241:9:
+    |
+241 |         uint256 payout = sum - (sum * qu.withdrawFee() / 1e18);
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 7 tests for test/FreshQuantum.t.sol:FreshQuantumTest
+[PASS] test_200day_drain_min_deposit() (gas: 422164)
+Logs:
+  contract_after_deposit: 58045194336038784
+  accounting_after_200d: 73890535323399014
+  withdraw_sum: 64494660373376426
+  withdraw_payout: 58045194336038784
+  profit_wei: 48545194336038784
+  contract_left_wei: 0
+  qu_minted: 3224733018668821
+
+[PASS] test_30day_min_deposit_partial() (gas: 381464)
+Logs:
+  accounting_after_30d: 13498587372449163
+  withdraw_sum: 13498587372449163
+  profit_wei: 2648728635204247
+  contract_left_wei: 45896465700834537
+
+[PASS] test_31day_0p15_bnb_fast_drain() (gas: 402522)
+Logs:
+  accounting_after_31d: 204513756108948152
+  withdraw_sum: 204494660373376426
+  profit_wei: 41545194336038784
+  contract_left_wei: 0
+  payout: 184045194336038784
+
+[PASS] test_60day_0p1_bnb_variant() (gas: 389079)
+Logs:
+  accounting_after_60d: 182211861051643998
+  withdraw_sum: 154494660373376426
+  profit_wei: 44045194336038784
+  contract_left_wei: 0
+
+[PASS] test_exact_min_periods_full_drain_min_deposit() (gas: 2770781)
+Logs:
+  required_acc_approx: 64494660373376427
+  min_periods: 5368314
+  min_seconds: 16104942
+  min_days_x10000: 1863997
+  start_timestamp: 1798142197
+  maturity_timestamp: 1814247139
+  acc_at_min_periods: 64494676527006275
+  acc_at_prev_period: 64494654133029147
+  withdraw_sum_at_min: 64494660373376426
+  payout_at_min: 58045194336038784
+  profit_at_min_periods: 48545194336038784
+
+[PASS] test_fresh_state() (gas: 299180)
+Logs:
+  fresh_timestamp: 1798142197
+  proxy_balance_wei: 49045194336038784
+  totalInvested: 3241808032773376320
+  totalWithdrawn: 3187313372399999895
+  totalUsers: 5
+  qu_totalSupply: 10159365668619999994
+  qu_owner_balance: 7075899585939999999
+  qu_pair_balance: 3000000000000000000
+  pair_usdt_reserve: 96000000000000000000
+  pair_qu_reserve: 3000000000000000000
+  pair_last_swap_ts: 1697920834
+
+[PASS] test_immediate_roundtrip_loss_negative_control() (gas: 301668)
+Logs:
+  immediate_accounting: 10000000000000000
+  immediate_loss_wei: 500000000000000
+  immediate_loss_pct_bps_of_deposit: 500
+  same_tx_max_repayable_wei: 9500000000000000
+  same_tx_shortfall_wei: 500000000000000
+
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 442.90ms (1.28s CPU time)
+
+Ran 1 test suite in 445.35ms (442.90ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)

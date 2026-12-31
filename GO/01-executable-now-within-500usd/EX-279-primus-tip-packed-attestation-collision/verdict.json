@@ -1,0 +1,142 @@
+{
+  "ex_id": "EX-279",
+  "protocol": "Primus",
+  "chain": "Base",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77039566,
+  "state_checked_at": "2026-12-30T02:38:08Z",
+  "min_capital_usd": 1.54,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 12.34,
+  "max_profit_usd": 12.34,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum->Base native ETH via Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x09aea4b2242abC8bb4BB78D537A67a245A7bC64C; live 0.001 ETH quote fee 0.000001970008794885 ETH (~$0.003), ~2s fill; fallback Base canonical L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 depositETH (~2-5 min, L1 gas); ETH is Base gas token.",
+  "bridge_route_chain_to_eth": "Base->Ethereum native ETH via Across SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bC64C -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live 0.01 ETH quote totalRelayFee 0.000016512240796895 ETH (~0.165%, ~$0.025), ~6s fill; fallback Base canonical L2StandardBridge 0x4200000000000000000000000000000000000010 withdraw (7-day challenge) or swap/CEX.",
+  "private_mempool": "Base OP Stack has no public P2P mempool; no Flashbots Protect/MEV Blocker support on Base. Submit via official Base sequencer RPC https://mainnet.base.org or trusted RPC; optional keyless third-party Blink Base endpoint https://base.merkle.io; single atomic claimByMultiSource tx ordered by priority fee; keep attestation/signature off public channels.",
+  "siblings": [
+    "Base PrimusTip 0xa2e0700a269Be3158c81E4739518b324d4398588: primary target, 0.014883 ETH balance, GO net $12.34",
+    "Monad PrimusTip 0xa2e0700a269Be3158c81E4739518b324d4398588 (impl 0x3760ab...): 4.4901 MON ($0.040), claimFee 3 MON/record, <=0.013 net, dominated/not separate PoC",
+    "Monad PrimusRedEnvelope 0x50bd377EB8D4236Bb587AB3FB1eeafd888AEeC58: 101.1386 MON ($0.90), claimFee 3 MON/record, path not fork-proven, <$5",
+    "BSC old PrimusTip 0x1fb86db904caf7c12100ea64024e5dfd7505e484: 0.007384 BNB ($3.37), claimFee 0.00015 BNB/record, <$5, not separate PoC",
+    "BSC old PrimusRedEnvelope 0x083693c148e30b3a231d325366e76b38293fca10: 0.000301 BNB ($0.14), negligible",
+    "Polygon verifier 0x151cb5eD5D10A42B607bB172B27BDF6F884b9707 and Taiko/Linea/Arbitrum/Scroll/opBNB/XLayer/Ink/HashKey verifiers/Task/Node: no vulnerable Tip/RedEnvelope custody found"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: owner EOA 0xeF473... upgrades PrimusTip or verifier / adds guard",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute promptly; script preflights deployed code and verifyAttestation; code hashes unchanged at pin and dossier pin"
+    },
+    {
+      "risk": "Smart contract: _checkClaim JSON parser rejects crafted condition/additionParams",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Compact JSON with exact colon spacing; fork-tested against deployed impl; prepare script validates JSON; historical claim proves custom additionParams passthrough"
+    },
+    {
+      "risk": "Off-chain attestor dependency: fresh attestation signed by 0x5Ed317 with custom additionParams not obtainable; live Base Task Node attestors are 5 different addresses",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Use exact google-account idSource URL/parsePath; additionParams verbatim per SDK/docs; recent Dec-28 claim signed by 0x5Ed317 with custom launch_page; fallback if service unavailable is NO-GO"
+    },
+    {
+      "risk": "Market: ETH price decline / no valuable token exits",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Only count native ETH; ignore ERC20 tips (total liquid <$0.19 and below per-record fees); ETH still >$5 at <$740"
+    },
+    {
+      "risk": "Execution: Base gas spike / L1 data fee / RPC failure / wrong chain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Gas ~$0.02 at 0.006 gwei; generous gas limit; official Base RPC; check chainId 8453; preflight aborts on failure"
+    },
+    {
+      "risk": "MEV/front-running/copycat of signed claim calldata",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Base no public mempool; submit single atomic claimByMultiSource via official/trusted RPC with competitive priority fee; do not share signature; worst-case loss gas ~$0.02"
+    },
+    {
+      "risk": "Bridge: Across relayer delay/failure; canonical 7-day withdrawal",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quote 2-6s fill; fallback Base canonical L1StandardBridge/L2StandardBridge; amount tiny $1.54"
+    },
+    {
+      "risk": "Regulatory/legal: claiming third-party escrowed tips / identity data",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Permissionless on-chain claim of public tip records; assess jurisdiction/ToS before broadcasting; no fabricated off-chain identity in this path"
+    },
+    {
+      "risk": "Counterparty: feeRecipient Safe/owner governance",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fee fixed 0.00005 ETH; feeRecipient unchanged at pin; atomic claim cannot be intercepted by owner mid-tx"
+    },
+    {
+      "risk": "Tipper withdrawal race on 30-day withdrawDelay",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Top 0.007 ETH id becomes withdrawable 2026-12-31T00:00:03Z (~21.9h after pin); execute immediately; top-only still nets ~$10.62"
+    },
+    {
+      "risk": "Token behavior: ERC-20 tip tokens (some fake/reverting/illiquid)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chosen 7 targets hold only native ETH records (no ERC20/NFT); ignore token-only ids; 20 remaining tokens have <$0.19 liquid value or no pool and per-record fees exceed value"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/attestation.template.json",
+    "broadcast/attestation_to_env.py",
+    "broadcast/build_unsigned_tx.py",
+    "broadcast/foundry.toml",
+    "broadcast/prepare_addition_params.py",
+    "broadcast/run.sh",
+    "broadcast/src/Claim.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_quotes.json",
+    "evidence/dexscreener_tokens.json",
+    "evidence/docs_excerpts.json",
+    "evidence/economics.json",
+    "evidence/events_replay_summary.json",
+    "evidence/fork/PrimusFork.t.sol",
+    "evidence/fork/PrimusMulti.t.sol",
+    "evidence/fork/claim_multi_task_gas_test.log",
+    "evidence/fork/claim_tests.log",
+    "evidence/fork/claim_top2_test.log",
+    "evidence/fork/fork_measurements.json",
+    "evidence/fork/multi_test.log",
+    "evidence/historical_attestation.json",
+    "evidence/live_state_pin.json",
+    "evidence/negative_controls.json",
+    "evidence/overlap_check.json",
+    "evidence/per_id_summary.json",
+    "evidence/remaining_records.json",
+    "evidence/siblings.json",
+    "evidence/src/JsonParser.sol",
+    "evidence/src/PrimusTip.sol",
+    "evidence/src/PrimusZKTLS.sol",
+    "evidence/src/StringUtils.sol",
+    "evidence/token_meta.json",
+    "evidence/token_valuation.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

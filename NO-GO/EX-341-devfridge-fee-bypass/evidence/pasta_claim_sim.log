@@ -1,0 +1,70 @@
+{
+  "mode": "dry-run",
+  "preflight": {
+    "slot": 487677943,
+    "epoch": 1128,
+    "program": "9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6",
+    "programdata": "EaQ6fQFEabtVYMYvbnToKVpUxaZHbQvaTDyewLKALPzo",
+    "program_hash": {
+      "ok": true,
+      "elf_len": 381504,
+      "elf_sha256_raw": "a07cf0c3da70c0df9d36cc0ea63057f38f8abf59d9adc83ed6c82ada80fdd36e",
+      "elf_sha256_trimmed": "c061dcad27c23f341c4c784d37c2e41f7533e0f2edf1d8ddbed7f1994b0e4e5a",
+      "expected_trimmed": "c061dcad27c23f341c4c784d37c2e41f7533e0f2edf1d8ddbed7f1994b0e4e5a",
+      "upgrade_slot": 465269564,
+      "upgrade_authority_opt": 1
+    },
+    "pasta_tradability": {
+      "pasta_to_sol": {
+        "status": 400,
+        "body": "{\"error\":\"The token 39kMeX4HVRW9qbbiHSPbRQ9xeXUF18GrNP6gL61Ppump is not tradable\",\"errorCode\":\"TOKEN_NOT_TRADABLE\"}"
+      },
+      "sol_to_pasta": {
+        "status": 400,
+        "body": "{\"error\":\"The token 39kMeX4HVRW9qbbiHSPbRQ9xeXUF18GrNP6gL61Ppump is not tradable\",\"errorCode\":\"TOKEN_NOT_TRADABLE\"}"
+      },
+      "dexscreener_pairs": 0,
+      "tradable": false
+    },
+    "economics": {
+      "gross_external_extraction_usd": 0.0,
+      "note": "Actor locks own tokens and recovers own principal (98% + 2% fee via own LP); no external value transfer. Costs: >=1 PASTA burned (unpriced/non-tradable), pool setup/rent, AMM fee, tx fees. Net <= 0."
+    }
+  },
+  "verdict": "NO-GO",
+  "blockers": [
+    "No external value transfer: attacker is depositor of own lock and recovers at most own principal; gross profit $0",
+    "PASTA is not tradable (Jupiter TOKEN_NOT_TRADABLE) and has 0 DexScreener pairs; 1 PASTA burned cannot be acquired/valued",
+    "Victim locks cannot be claimed: depositor signer + lock depositor constraint verified by exact-ELF LiteSVM test"
+  ],
+  "derived": {
+    "lock": "12XZMcdqxuAhki5tixqw83LJPT7ufceMMm1SnNMfUb95",
+    "vault": "HP8iCgoXA2JWgaareUreH1Cn4KyS5BrP4C5L9BkPF7pu",
+    "burn_pda": "6PQhfXQNnqrau7EKjFxrH6xwX3uv97RMsx62LmKBmT9m",
+    "fee_ata": "B695YZAxGf49UQv7SBtmFa6u6QKG3EA7kA7zNFhqu9cF",
+    "pasta_ata": "B695YZAxGf49UQv7SBtmFa6u6QKG3EA7kA7zNFhqu9cF",
+    "depositor_ata": "3KEehfJsDNWraQ8jh1B9xTQJpPxHS14cWCfyp7eUEFWZ"
+  },
+  "simulation": {
+    "err": null,
+    "unitsConsumed": 38825,
+    "logs_tail": [
+      "Program 9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6 invoke [1]",
+      "Program log: Instruction: Claim",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+      "Program log: Instruction: TransferChecked",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 2977 of 172981 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+      "Program log: Instruction: Burn",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 2397 of 167997 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
+      "Program log: Instruction: CloseAccount",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1597 of 163623 compute units",
+      "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+      "Program 9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6 consumed 38825 of 200000 compute units",
+      "Program 9RY54dNPYTzDyh3TfFqDdt2b2KMM56KW1tw9erRTGQo6 success"
+    ]
+  }
+}

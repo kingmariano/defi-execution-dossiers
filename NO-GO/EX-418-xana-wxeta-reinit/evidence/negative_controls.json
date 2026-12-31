@@ -1,0 +1,42 @@
+{
+ "pinned_block": 26746693,
+ "fresh_fork_log": "evidence/forge_fresh_fork.log",
+ "tests": [
+  {
+   "name": "test_pinned_state",
+   "result": "PASS",
+   "checks": "fork block 26746693; diamond/facet code size+hash; facetAddress(0xfe4b84df)=facet; owner; totalSupply=maxSupply; authorized(dummy)=false; pair reserves (35432, 282845800487836574098610623557445); pair actual WXETA 37286211329561673435415000; pair USDT 35432"
+  },
+  {
+   "name": "test_exploit_reinitialize_mint_and_drain_usdt",
+   "result": "PASS",
+   "gas": 392130,
+   "outcome": "initialize(type max) succeeds from unprivileged 0xA11CE; mint 1e30 WXETA; sync; transfer; swap -> 35,430 raw USDT to attacker; 2 raw remains"
+  },
+  {
+   "name": "test_drainer_constructor_atomic",
+   "result": "PASS",
+   "gas": 321501,
+   "outcome": "deploy XetaDrainer constructor (1 tx) drains 35,430 raw USDT to deployer"
+  },
+  {
+   "name": "test_negative_mint_without_init_reverts",
+   "result": "PASS",
+   "outcome": "unprivileged mint before initialize reverts 'WXETA: not authorized'"
+  },
+  {
+   "name": "test_negative_bsc_sibling_selector_removed",
+   "result": "PASS",
+   "outcome": "BSC diamond facetAddress(0xfe4b84df)=0; initialize reverts 'DiamondBase: no facet found for function signature'"
+  }
+ ],
+ "live_eth_calls": {
+  "initialize_from_dummy_eth_call": "0x (success at pin)",
+  "mint_from_dummy_eth_call": "revert 'WXETA: not authorized'",
+  "bridge_initialize_from_dummy_eth_call": "revert 'already initialized'"
+ },
+ "other_negative_controls": {
+  "exit_venues_scan": "exit_venues_onchain.json: only Uniswap V2 USDT pair; no Uniswap V2/Sushi/Shiba or Uniswap V3 (any of 5 quote assets x 4 fee tiers) pool; DexScreener pairs=null; GeckoTerminal returns only the same pair",
+  "bytecode": "Etherscan verified source WXETA facet confirms initialize lacks s.initialized=true; deployed runtime 3,904 B keccak 0x430aec...f31f3 unchanged pin->latest"
+ }
+}

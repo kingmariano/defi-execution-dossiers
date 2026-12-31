@@ -1,0 +1,9 @@
+# EX-148 UNVERIFIED / caveats
+- **Cronos private mempool / MEV-protected RPC**: no Flashbots Protect, MEV Blocker, bloXroute or equivalent private submission endpoint for Cronos EVM verified in this session. Public RPC mempool exposes deposit/withdraw sequence; present as UNVERIFIED operational blocker. Mitigation: small size / direct node / accept copycat and harvest-race risk.
+- **Aave V3 / Balancer / Morpho / Euler on Cronos**: not present in dossier evidence and not verified deployed for Cronos; no invented lender. The concrete on-chain flash source verified is the ProcyonPair WCRO/USDC `0x9c6b...` (39.087 WCRO reserve, UniswapV2-style `procyonCall`, 0.30% fee); flashloan is blocked by `notContract` and unnecessary at $0.26 dust.
+- **Dossier 1,000-run fuzz**: not re-run; fresh fork tests at pin 113833000 verified 8 WCRO and optimized 500 WCRO paths plus old-vault sibling and notContract controls.
+- **Dossier codehash label `33d000f5`/`484a6566`**: our keccak256 runtime hashes are `0x9c3516e1...69144f` (new vault) / recomputed old via live code; dossier's short hashes appear to be a different/truncated labeling. Source code path/behaviour matches.
+- **Cronos public RPC `evm.cronos.org`**: temporarily rate-limited during batch reads; archive state at pin read via `cronos.drpc.org`; old pin state read via `evm.cronos.org`. Both chain id 25. Live header/hash and code hashes saved raw.
+- **Bridge quotes** from LiFi via r.jina.ai because direct API returned 429; not executed. Fallback Cronos↔Ethereum routes (Crypto.com bridge/app, other aggregators) not live-tested.
+- **CRO/USD** used on-chain WCRO/USDC pair 0.03252624; DefiLlama snapshot 0.03261 (+0.26% difference).
+- **Old-vault sibling** fork test at fresh pin used 0.01 WCRO capital; exact net after separate-tx overhead would be ~$0.002–0.012 (gas-sensitive), still <$5.

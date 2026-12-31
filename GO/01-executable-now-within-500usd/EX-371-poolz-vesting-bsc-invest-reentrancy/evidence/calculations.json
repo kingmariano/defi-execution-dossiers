@@ -1,0 +1,95 @@
+{
+  "ex_id": "EX-371",
+  "chain": "BSC chain id 56",
+  "pinned_block": 142302978,
+  "pinned_block_hash": "0xe9f9353d52a3cae37ae58afa3c9abb7b32ceca45dbae71c47bf65729efc42ba4",
+  "pinned_timestamp": 1798604538,
+  "prices": {
+    "ETH_USD": "1568.7061",
+    "BNB_USD": "455.44760914",
+    "USDT_USD": "0.99924944"
+  },
+  "target": {
+    "vault_id": 35,
+    "vault": "0x78b6300127110c2F9A0eeD81CF3c8a6a8Bed7Cd6",
+    "token": "0xdf5c227aB75D309D46fB9Df0F7Fa043e4534d2aB",
+    "symbol": "GBCK",
+    "vault_balance_raw": "6298370170665638209542",
+    "vault_balance": "6298.370170665638209542"
+  },
+  "exploit": {
+    "helper_token": "QAN 0xF19f61BC9A2348A2fbc21209DDDbBCE2B98779a4",
+    "helper_vault_id": 49,
+    "helper_required_raw": "12596740341331276419084",
+    "helper_bnb_wei": 9729233301572,
+    "seed_usdt_raw": "1000000000000000",
+    "seed_bnb_wei": 2204097051973,
+    "seed_gbck_raw": "187508515396766034",
+    "fork_test_total_gas": 4185597,
+    "conservative_gas_units": 4600000,
+    "gas_price_wei": "50000000",
+    "gross_usdt_out_raw": "14745952923374939575",
+    "gross_usdt_out": "14.745952923374939575",
+    "fork_test_result": "PASS: GBCK vault 6298.370170665638209542 -> 1 wei; attacker withdraw minted + repaired to 1 wei; Kyber limit-order exit produced 14.745952923374939575 USDT; negative control PASS"
+  },
+  "bsc_costs_bnb": {
+    "helper_plus_seed_bnb": "0.000011933330353545",
+    "gas_bnb": "0.00023",
+    "bridge_bsc_gas_bnb": "0.000010286",
+    "total_bnb": "0.000252219330353545",
+    "total_bnb_usd": "0.11487269098841390117340130"
+  },
+  "bridge": {
+    "eth_to_bsc": {
+      "route": "LiFi GasZip native ETH->BNB",
+      "from_eth": "0.0005",
+      "to_bnb": "0.001697999193881769",
+      "l1_gas_eth": "0.000035673744348657",
+      "fixed_fee_usd": "0.0020",
+      "eta_seconds": 3
+    },
+    "bsc_to_eth": {
+      "route": "LiFi Near (1Click/Near Intents) USDT->native ETH",
+      "from_usdt": "14.745952923374939575",
+      "to_eth": "0.009280043874239949",
+      "fees_usd": "0.1095",
+      "bsc_gas_usd": "0.0047",
+      "eta_note": "LiFi quote; time not returned (Near intents seconds-minutes)"
+    }
+  },
+  "net_arithmetic": {
+    "final_eth_from_bridge_usd": "14.5576614337878408599889",
+    "leftover_bnb": "0.001445779863528224",
+    "leftover_bnb_usd_after_2pct_haircut": "0.6453074425429514035961600128",
+    "initial_eth_plus_l1_gas_usd": "0.8403146703695787627077",
+    "expected_net_now_usd": "14.36265420596121350087736001",
+    "expected_net_now_usd_rounded": 14.36
+  },
+  "optional_siblings_estimates": {
+    "note": "Not fork-tested; separate one-shot sequences. GBCK is the only primary fork-proven target.",
+    "VON_vault29": {
+      "vault": "0x775998A45DF645DcA1a302231798E887BB4D9429",
+      "exit_usdt": "0.330715748139543462",
+      "helper_bnb_usd": "0.1819",
+      "gas_usd_approx": "0.105",
+      "net_usd_est": 0.04,
+      "dossier_net_at_0.05gwei": "0.065"
+    },
+    "FPS_vault10": {
+      "vault": "0x0eefd5f9b821d7c50694d8822a3149ccec9abf6b",
+      "exit_usdt": "0.8834133188784208",
+      "helper_bnb_usd": "0.0000067",
+      "gas_usd_approx": "0.105",
+      "net_usd_est": 0.78
+    }
+  },
+  "max_profit_usd": 15.2,
+  "min_capital": {
+    "eth_from_treasury_usd_rounded": 0.84,
+    "if_bnb_on_bsc_usd_rounded": 0.12,
+    "detail": "0.0005 ETH funding bridge + 0.00003567 ETH L1 gas = 0.00053567 ETH = $0.8403; BSC-only spend 0.0002522 BNB = $0.1149"
+  },
+  "loopable": false,
+  "loops": 0,
+  "max_sibling_analysis": "Only GBCK vault 35 clears $5 (live quote 14.746 USDT); QAN/CDX exits 19.9/19.3 USDT have helper costs 264/53.5 USD (negative); all others exit < $0.89."
+}

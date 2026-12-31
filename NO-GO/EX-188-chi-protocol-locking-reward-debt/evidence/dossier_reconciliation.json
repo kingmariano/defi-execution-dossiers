@@ -1,0 +1,71 @@
+{
+ "dossier_claim_vs_live": [
+  {
+   "item": "pin block",
+   "dossier": "26697005 (ts 1798076327, baseFee 0.063146577 gwei)",
+   "live": "fresh pin 26702442 (hash 0xeaf432..., ts 1798142003, baseFee 0.100610014 gwei)",
+   "difference": "state unchanged in balances/reward data; gas base fee 1.59x higher; pin block advanced 5,437 blocks"
+  },
+  {
+   "item": "SM CHI balance",
+   "dossier": "658488986109544001879107 at 26697005",
+   "live": "658488986109544001879107 at 26702442",
+   "difference": "unchanged"
+  },
+  {
+   "item": "rewardPerStakedToken LP_USC",
+   "dossier": "268819476789783162499927",
+   "live": "268819476789783162499927",
+   "difference": "unchanged; pending 0 (config ended 1743346620)"
+  },
+  {
+   "item": "LP reserves/totalSupply",
+   "dossier": "2316.582188263441756286 USC / 0.040380358416862917 WETH; TS 8.742549313531445818",
+   "live": "same exact at 26702442",
+   "difference": "unchanged"
+  },
+  {
+   "item": "Exploit net before gas",
+   "dossier": "+0.002284485586776225 ETH using V=2.4374603e18 (99.5% Vmax)",
+   "live": "+0.002295587249366413 ETH using V=Vmax=2.4495583e18; CHI sale 0.002348728954622431 WETH",
+   "difference": "+$0.018 higher from claiming full Vmax (658,488.986 vs 655,236.807 CHI); same sale proceeds per CHI"
+  },
+  {
+   "item": "Gas / net after gas",
+   "dossier": "7,959,134 gas; basefee 0.063146577 gwei -> $0.77; net +$2.72 after gas",
+   "live": "atomic ChiAttacker broadcast path fresh fork 8,105,665 gas (direct-sequence test 7,903,795); base fee 0.100610014 gwei (+10 wei priority) -> 0.000815511 ETH = $1.2528; net +$2.2737 after gas ($3.5266 before gas)",
+   "difference": "dossier understated fresh gas cost because base fee rose from 0.063 to 0.1006 gwei; both < $5; even gross $3.61 < $5"
+  },
+  {
+   "item": "Locking wait",
+   "dossier": "warp to 1798150802 (~20h41m after pin, epoch 747)",
+   "live": "pin ts 1798142003 -> next epoch boundary 1798150802 = 2h26m39s (0.1018 days) because pin is late in epoch 746",
+   "difference": "shorter wait at fresh pin; lock then resets per daily boundary (<=24h); still non-atomic across blocks"
+  },
+  {
+   "item": "Max theoretical over-credit",
+   "dossier": "Vmax=2.44955832059922654 stLP capped by SM CHI; PoC used 99.5%",
+   "live": "V=Vmax=2,449,558,320,599,226,540 wei; claim 658,488.986109544001658960 CHI leaving 220,147 wei dust",
+   "difference": "full Vmax claim works; no larger claim possible (capped by 658,488.986 CHI balance)"
+  },
+  {
+   "item": "LP_CHI_ETH sibling pool",
+   "dossier": "mentions LockingManager 0x371a holds stCHI_ETH_LP but says principal withdrawals user-scoped",
+   "live": "LP_CHI_ETH staking pool has R=2.3045e28 (85.7x LP_USC) but StakingManager has NO lockingManager configured for LP_CHI (only SetLockingManager event ever is LP_USC->0x06Ad at block 21365180). Fork negative control: locking stLP_CHI in 0x371a yields SM effective balance 0 and claim 0. Not exploitable via this bug.",
+   "difference": "important sibling ruled out; prevents false assumption of larger cheap path"
+  },
+  {
+   "item": "Other exit pools",
+   "dossier": "sold CHI into CHI/WETH V2 pair; immediate liquidity",
+   "live": "V2 pair only real exit: reserves 25,437,950 CHI / 0.093355 WETH; Uniswap V3 1% pool 0xdCb... has liquidity=0, 13 wei WETH and 2.6e-5 CHI dust (unusable); CoinGecko no CEX tickers; DefiLlama price $2.905e-5 not realizable",
+   "difference": "confirmed realizable value limited to V2 sale $3.61 gross"
+  },
+  {
+   "item": "Capital",
+   "dossier": "0.0257 ETH working capital (~$39.2)",
+   "live": "0.025841850639620465 ETH (~$39.70) + gas 0.000815511 ETH ($1.2528) = all-in 0.026657362 ETH $40.95; fits $500",
+   "difference": "full Vmax path requires slightly more capital; still under budget"
+  }
+ ],
+ "verdict_impact": "Dossier itself reported net +$2.72 after gas (<$5) and conditional gate; fresh state confirms net ~$2.30, max gross $3.61, so NO-GO under $5 threshold regardless of role/lock. Additional dossier correction: LP_CHI_ETH high-R pool is NOT wired to StakingManager (not exploitable)."
+}

@@ -1,0 +1,62 @@
+{
+ "pinned_block": 26746693,
+ "required_capital": {
+  "asset": "none (zero token principal)",
+  "token_principal_usd": 0.0,
+  "gas_only_usd": 0.362816,
+  "note": "attack mints WXETA for free; only ETH gas is required and cannot be flashloaned atomically"
+ },
+ "hypotheses": [
+  {
+   "id": "H1_atomic_flashloan_of_required_asset",
+   "verdict": "NOT APPLICABLE / UNNECESSARY",
+   "reason": "Required attack asset is 0 (free mint of WXETA); the only cost is ETH gas. Gas is charged upfront from the sender's ETH balance and cannot be flashloaned/repaid atomically. A flashloan of USDT cannot increase the pair's 0.035432 USDT exit cap.",
+   "providers_checked": {
+    "aave_v3_ethereum": {
+     "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+     "getConfiguration_WXETA": 0,
+     "getConfiguration_USDT": "nonzero (listed)",
+     "flashloan_premium_bps": 5,
+     "result": "no WXETA reserve; USDT flashloan irrelevant to $0.035 exit cap"
+    },
+    "balancer_v2_vault": {
+     "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+     "WXETA_balance_raw": 0,
+     "USDT_balance_raw": 75434309441,
+     "result": "zero WXETA balance, no WXETA flashloan"
+    },
+    "morpho_blue_ethereum": {
+     "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+     "WXETA_balance_raw": 0,
+     "USDT_balance_raw": 40412072898327,
+     "result": "zero WXETA balance, no WXETA flashloan"
+    },
+    "pair_LP_token": {
+     "pair": "0x36f650cE22C00308c0DE01915a7d86e8EB2ACFCf",
+     "result": "LP token cannot be redeemed for more than the same $0.0354 USDT reserve; no lender for LP token; irrelevant"
+    }
+   }
+  },
+  {
+   "id": "H2_acquisition_only_flashloan",
+   "verdict": "NOT APPLICABLE",
+   "reason": "No token or position needs to be acquired; initialize/mint are free and the attack is a single atomic contract deployment. Borrowing ETH/WETH to pay gas is impossible (gas upfront; repayment leaves deficit)."
+  },
+  {
+   "id": "H3_LP_receipt_PT_token_flashloan",
+   "verdict": "NOT APPLICABLE",
+   "reason": "No receipt/PT token is needed or stakeable; WXETA is minted directly by the vulnerable facet. Pair LP token ownership gives no extra claim beyond the 0.035432 USDT reserve."
+  },
+  {
+   "id": "H4_flashloan_plus_collateralized_loop",
+   "verdict": "NOT APPLICABLE",
+   "reason": "WXETA has no Aave reserve (getConfiguration(WXETA)=0), zero Balancer/Morpho inventory, and no oracle/market; unbounded mint would collapse any collateral value. No collateralized loop exists."
+  },
+  {
+   "id": "H5_cross_chain_non_atomic_substitute",
+   "verdict": "ATOMIC ALREADY; cross-chain not feasible",
+   "reason": "Ethereum exploit is atomic in one constructor tx. BSC WXetaDiamond 0x05c2... has identical bytecode (codehash 0x885c...) but selector 0xfe4b84df is not mapped (facetAddress=0; initialize reverts 'DiamondBase: no facet found'); BSC pair holds only 0.076517 BUSD (reserve token1 raw 76517291542469853). Ethereum XanaBridgeDiamond is initialized (re-call reverts 'already initialized'), holds 0 WXETA, release onlyAuthorized; last functional deposit/release Dec 2024 (Etherscan txlist saved), so no bridge relayer redemption route."
+  }
+ ],
+ "final_determination": "unnecessary (zero token principal; gas-only ~$0.36 attack / ~$0.52 with exit) and impossible to flashloan gas atomically; max on-chain gross is the $0.0354 pair USDT reserve, far below the $5 GO floor and below live gas cost."
+}

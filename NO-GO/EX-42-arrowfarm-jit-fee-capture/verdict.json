@@ -1,0 +1,174 @@
+{
+  "ex_id": "EX-42",
+  "protocol": "Arrowfarm (spcx-usdg ArrowVaultConcLiq / StrategyPassiveManagerUniswap)",
+  "chain": "Robinhood Chain (chain ID 4663)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 143741906,
+  "state_checked_at": "2026-12-22T01:09:28Z",
+  "min_capital_usd": 350.25,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not feasible: 1h non-atomic lockedProfit unlock after unscheduled keeper harvest",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 54.26,
+  "maturity_days": 0.0417,
+  "maturity_date": "Conditional: T+1h after next unscheduled keeper harvest (no fixed date; lastHarvest 2026-12-03T23:34:59Z, stale 18.07d at pin)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Robinhood (chain 4663) via Relay: gas 0.01 ETH -> 0.009979762436672441 ETH (fill ~1s, impact -$0.029929, L1 gas 0.0000051 ETH); principal 350 USDG (Ethereum 0xe343...491D) -> 349.907243 USDG on Robinhood (fill ~1s, impact -$0.114095, L1 gas 0.0000126 ETH, relayer fee 0.092757 USDG). Fallback canonical Arbitrum bridge (Delayed Inbox) deposit ~10 min; LayerZero OFT/Stargate/CCIP per Robinhood docs.",
+  "bridge_route_chain_to_eth": "Robinhood USDG -> Ethereum ETH via Relay: 54.589477 USDG quote -> 0.036798017800546175 ETH (fill ~4s, total impact -$0.152238/-0.28%, origin gas 0.00000226 ETH, relayer fee 0.079807 USDG); scaled 54.5209 USDG net after execution gas ~$54.26. Fallback canonical Arbitrum/Robinhood withdrawal ~7-day challenge + L1 claim gas; or hold USDG on Robinhood.",
+  "private_mempool": "Robinhood Chain is an Arbitrum Orbit L2 with sequencer feed/RPC and no public pending-tx mempool; submit directly to sequencer https://rpc.mainnet.chain.robinhood.com (or own node/private provider), optional Priority Gas Auction tip; no Flashbots/MEV Blocker private bundle endpoint documented. No attacker-triggerable harvest; competing JIT deposits dilute; single tx per stage with MIN_SPCX_OUT/MIN_USDG_OUT slippage floors.",
+  "siblings": [
+    {
+      "target": "spcx-usdg (primary)",
+      "chain": "Robinhood Chain",
+      "address": "0x71B146Ab3824683e0e928d114CCe9CF95BF6CD5f",
+      "tvl_or_balance": "0.095433205030488574 SPCX + 2048.319414 USDG (~$2,063); pending fees 1.424516335 SPCX ($218.41) + 188.586344 USDG = $407.00 at pin 143741906",
+      "estimated_extractable_usd": 54.26,
+      "status": "live; keeper-only harvest (rebalancer); 1h unlock; conditional +$54.52 gross / $54.26 net; expected now $0; fork-proven",
+      "evidence": "fork_poc_and_controls.log + live_state_pin.json + calculations.json"
+    },
+    {
+      "target": "arrowfarm-usdg",
+      "chain": "Robinhood Chain",
+      "address": "0x03063fCB6DaC22F0D8468F55E4c9EC41669661a0",
+      "tvl_or_balance": "3113.43 ARROWFARM + 13,314.76 USDG; pending 11.85036 ARROWFARM + 25.439359 USDG",
+      "estimated_extractable_usd": 5.0,
+      "status": "small/approx (<$5; ARROWFARM unpriced/illiquid); lastHarvest 1796336669; keeper-only harvest",
+      "evidence": "siblings_pin_143741906.json"
+    },
+    {
+      "target": "weth-usdg",
+      "chain": "Robinhood Chain",
+      "address": "0xAD63337A24C388c06c6bE12FfE5a206260dEE7a6",
+      "tvl_or_balance": "0.049152 WETH (~$73); pending 0.00122392 WETH ($1.82) + 2.694799 USDG = $4.51",
+      "estimated_extractable_usd": 1.0,
+      "status": "tiny; lastHarvest 1790561097; keeper-only harvest",
+      "evidence": "siblings_pin_143741906.json"
+    },
+    {
+      "target": "mcd-usdg",
+      "chain": "Robinhood Chain",
+      "address": "0x669E2E00630Fe5618812363fB0c7cbC547818B36",
+      "tvl_or_balance": "0.083219 MCD + 79.640719 USDG; pending 0.008581 MCD + 2.416891 USDG",
+      "estimated_extractable_usd": 0.1,
+      "status": "dust/unpriced MCD; lastHarvest=0; keeper-only",
+      "evidence": "siblings_pin_143741906.json"
+    },
+    {
+      "target": "tsla-usdg",
+      "chain": "Robinhood Chain",
+      "address": "0x11f5d344B64CC31351Cdb92fbEE1395DFC8d20B9",
+      "tvl_or_balance": "0.259083 TSLA + 68.330078 USDG; pending 0.00419686 TSLA + 1.587676 USDG",
+      "estimated_extractable_usd": 0.1,
+      "status": "dust/unpriced TSLA; lastHarvest 1794317758; keeper-only",
+      "evidence": "siblings_pin_143741906.json"
+    },
+    {
+      "target": "ramses-usdg-pltr",
+      "chain": "Robinhood Chain",
+      "address": "0x7A6499D9da0AB86e17B16Daa0C4Cc75D1cD32C79",
+      "tvl_or_balance": "1.650887 USDG + 0.029997 PLTR; pending 1.650887 USDG + ~0.00884 PLTR (dust TVL)",
+      "estimated_extractable_usd": 2.0,
+      "status": "approx $1-3 conditional; lastHarvest=0; keeper-only; smaller than primary",
+      "evidence": "siblings_pin_143741906.json"
+    },
+    {
+      "target": "Other 30 vault/strategy pairs",
+      "chain": "Robinhood Chain",
+      "address": "see siblings_pin_143741906.json",
+      "tvl_or_balance": "mostly dust/zero pending fees; usdgSteakhouse ERC4626 not this bug",
+      "estimated_extractable_usd": 0,
+      "status": "no comparable value; all strategy harvest restricted to keeper",
+      "evidence": "siblings_pin_143741906.json"
+    }
+  ],
+  "blockers": [
+    "Decisive privileged gate: strategy.harvest(uint256) is restricted to StrategyFactory.rebalancers (keeper 0xa7B4877C8cD7B90382EE56796d9a588D3c998cb9; random caller reverts NotAuthorized 0xea8e4eb5); lastHarvest 1796340899 = 2026-12-03T23:34:59Z stale 18.07 days at pin. No permissionless trigger found; vault deposit leaves lastHarvest/lockedProfit unchanged. Attacker cannot manufacture keeper harvest.",
+    "Expected profit now = $0: entering and exiting before harvest loses $1.029535 + gas (fork control) and holds ~$350 principal exposed to SPCX/USDG price/IL; conditional max +$54.5209 gross / $54.41 after RH gas / $54.26 net repatriated only if keeper harvests, then 1h lockedProfit unlock (DURATION=1h) wait.",
+    "Not flashloanable: 1h linear unlock is non-atomic after an unscheduled privileged harvest; requires own ~$350.25 capital (fits $500) and indefinite wait.",
+    "Competing JIT depositors can dilute share before keeper harvest; no public mempool/private endpoint to observe or race keeper; no secondary market for shares found.",
+    "UNVERIFIED: newer strategy/vault implementation source inaccessible/unverified (behavior fork-proven at pin 143741906); public RPC pruned exact pin after capture (saved header/state/fork log; reproduce with archive RPC); Relay quotes not executed."
+  ],
+  "risks": [
+    {
+      "risk": "Keeper/privileged gate: harvest restricted to rebalancer, 18.07d stale, no permissionless trigger",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None available; exit early to limit loss (~$1.03 + gas); monitor keeper lastHarvest; do not enter without observed harvest trigger"
+    },
+    {
+      "risk": "Market: SPCX/USDG price/IL during indefinite keeper wait (~$350 notional)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Small size; can withdraw early before harvest at -$1.03; hedge if possible; conditional profit only $54 vs $350 exposure"
+    },
+    {
+      "risk": "Smart contract: unverified newer strategy/vault source or hidden accounting bug",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight vault/strategy/impl codehash checks; fresh fork proof at pin; only documented preview/deposit/withdraw used"
+    },
+    {
+      "risk": "Smart contract: calm/TWAP band (maxTickDeviation=10, 120s) or oracle manipulation",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "350 USDG moves tick 1 and stays isCalm; larger buys >~$3.5k fail; fork-tested"
+    },
+    {
+      "risk": "MEV/front-running/dilution: competing JIT depositors before keeper harvest; sequencer sees tx",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No public mempool/private bundle endpoint on Orbit L2; direct sequencer; single tx per stage + slippage floors; dilution unavoidable"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce/key handling; wrong chain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Chain-id 4663 check, codehash/state preflight, dry-run, env-only key; gas ~$0.11"
+    },
+    {
+      "risk": "Bridge: Relay USDG/ETH route failure, rate limit, fee change; canonical 7-day + L1 claim",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live Relay quotes; fallback canonical Arbitrum bridge or hold USDG on Robinhood; small absolute fees"
+    },
+    {
+      "risk": "Regulatory/legal: tokenized stock SPCX/USDG transfer restrictions, securities/AML",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless self-custody, no KYC path, small size; no legal opinion; not needed for NO-GO"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/ArrowfarmJit.s.sol",
+    "broadcast/src/TickMath.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/ArrowfarmForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/deployed_code_hashes.json",
+    "evidence/fork_poc_and_controls.log",
+    "evidence/live_state_pin.json",
+    "evidence/pinned_block_robinhood_143741906.json",
+    "evidence/pool_state_latest_snapshot.json",
+    "evidence/prices_defillama.json",
+    "evidence/relay_eth_to_robinhood_0.01eth.json",
+    "evidence/relay_usdg_eth_to_robinhood_350.json",
+    "evidence/relay_usdg_robinhood_to_eth_54.59.json",
+    "evidence/siblings_pin_143741906.json",
+    "verdict.json"
+  ]
+}

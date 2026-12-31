@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-159",
+  "protocol": "Nexter / Bhavish (BhavishBalancerVault share-mint denominator desync)",
+  "chain": "Polygon PoS (137)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.1761,
+  "max_profit_usd": 0.1825,
+  "min_capital_usd": 0.03385,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economic threshold: optimized max net 3,258,496,826,690,254,143 wei POL = $0.182545 gross / $0.176138 net after gas+swap at live POL $0.056021175, far below $5.",
+    "One-shot cap: stale totalDeposit D=3.258822708961150279 POL caps extraction; at Xmax=floor(D^2/(A-2D))=102,808,966,677,844,410 wei, D_new=21 wei, second loop divides by 21 wei / cannot withdraw; no repeatable loop.",
+    "Atomic flashloan impossible: lossyWrapper=0 rejects contract callers (fork test_contract_caller_blocked PASS) and lockPeriod=0 strict userLastDepositTime+0<block.timestamp requires next block (same-block withdraw revert PASS); acquisition-only/collateralized loop uneconomic vs $0.18 gross.",
+    "ETH treasury repatriation fixed costs exceed profit: Across 3 USDC fee 0.027525 USDC (min quote), Binance USDC Polygon min 5 USDC/fee 0.12 USDC, ETH Ethereum withdraw min 0.001 ETH ($1.54), POL Polygon min 0.44 POL; must retain on Polygon/accumulate.",
+    "No larger sibling: 58 Bhavish vaults scanned at 99624300; only target has A>D (ratio 33.697845); all others A<=D; Mantle address is not a vault."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

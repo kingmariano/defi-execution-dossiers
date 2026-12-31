@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "claim": "Future rebalance trigger timing / pot amount",
+      "status": "UNVERIFIED",
+      "blocker": "VMAG.rebalance is onlyAgent (agent 0x3a25fDAf..., last rebalance 1791477585 = 2026-10-08T16:39:45Z, dormant ~74d); non-agent call reverts NotAgent (fork test). No permissionless trigger; future pot depends on off-chain agent/maker fills."
+    },
+    {
+      "claim": "Realized constituent acquisition cost/slippage for 3 net VMAG (~$214.85)",
+      "status": "UNVERIFIED",
+      "blocker": "7 stock tokens trade in Uniswap V3/V4/Ramses pools but exact quotes/route for $214.85 size not fork-quoted; adds swap fees/slippage above fee-only break-even (~$1.45); conservative all-in guard $3."
+    },
+    {
+      "claim": "Flashloan feasibility of 7 constituent tokens on Robinhood Chain",
+      "status": "UNVERIFIED",
+      "blocker": "Hypothetical Uniswap V3/V4 flash pools exist for stocks but exact pool depth/fee not fork-proven; unnecessary because capital ~$214.85 < $500 and returned same tx; any flash fee ~0.05%-2% raises break-even."
+    },
+    {
+      "claim": "Trench fixed distributor cannot be double-counted",
+      "status": "SOURCE_VERIFIED_NOT_FORKED",
+      "blocker": "Trench source reads balanceOfAt(snapBlock)/min(prevSnapBlock) checkpoints; live Trench vault nav $10.0001 and curve quote $0.099; not attacked on fork (source-level fix clear)."
+    },
+    {
+      "claim": "Dossier guardian/feeRecipient/agent role addresses",
+      "status": "DISCREPANCY",
+      "blocker": "Dossier did not state VMAG guardian/feeRecipient/agent; live VMAG guardian=0xc93B74B4..., feeRecipient=0x659d5A6a..., curator=0x0dde4839..., agent=0x3a25fDAf...; Safe 0xc7aB... is distributor admin, not VMAG guardian; does not affect permissionless finding."
+    }
+  ]
+}

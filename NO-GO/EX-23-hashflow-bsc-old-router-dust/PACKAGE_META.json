@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-23",
+  "protocol": "Hashflow",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.455,
+  "max_profit_usd": 0.085,
+  "min_capital_usd": 1.02,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5: on-chain gross $0.100274, net after gas $0.0854 measured / $0.0837 conservative (one-shot, not loopable).",
+    "All-in from ETH treasury is negative (~-$0.455): deBridge round-trip fees ~$0.489 (ETH->BSC 1 USDC -> 0.717391; BSC->ETH 1 USDC -> 0.793850) exceed the entire $0.100 gross.",
+    "Direct BSC->ETH deBridge quote for 0.1 USDT/BUSD is rejected: amount too small to cover taker operating costs; needs swap+accumulation above profit.",
+    "Additional BSC approvals to old router in blocks 40,034,773..140,741,150 are UNVERIFIED because public RPCs/Etherscan free tier/NodeReal/DRPC cannot enumerate archive global logs; only the 3 listed live approvals are verified."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

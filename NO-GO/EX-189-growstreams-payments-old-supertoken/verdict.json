@@ -1,0 +1,115 @@
+{
+ "ex_id": "EX-189",
+ "protocol": "GrowStreams Payments",
+ "chain": "Vara",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 38793810,
+ "state_checked_at": "2026-12-24T22:42:50Z",
+ "min_capital_usd": 0.00075652,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 unnecessary (capital dust 2.2847 VARA=$0.00076; no Aave/Balancer/Morpho/Uniswap-style flash lender on Vara; DefiLlama Vara protocols only RivrDEX/Vara Bridge/GrowStreams)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.02474,
+ "max_profit_usd": 0.02474,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum ETH -> Vara via official Vara Network Bridge (bridge.vara.network, BEEFY light client; ETH-side gas + transport fee) or CEX VARA withdrawal (Crypto.com min 2.1/fee 1.05 VARA; Gate min 31.15/fee ~149 VARA; MEXC min 100/fee 30 VARA deposit disabled). VARA is native gas token; exact ETH->VARA UI fee/min UNVERIFIED but any fixed cost > $0.025 gross.",
+ "bridge_route_chain_to_eth": "Vara VARA -> Ethereum via official bridge VARA->WVARA quoted expected fee 2250 VARA (~$0.745, ~20 min), >30x 75 VARA gross; CEX fallback Gate/MEXC/Crypto.com withdraw fees/min exceed $0.025 position; net to ETH treasury <=$0. Not economically repatriable.",
+ "private_mempool": "none on Vara (Substrate public transaction pool; no Flashbots-style private relay identified). Submit immediate two-message sequence via normal/own RPC; value $0.025 makes front-run risk negligible; worst-case gas ~0.285 VARA ($0.000094).",
+ "siblings": [
+  "Target old gVARA SuperToken 0x71de1ef1...f4a72: 76 free /1 frozen =75 VARA spendable; live code_id 0xd275fb3d... unchanged; net $0.02474",
+  "Pure gVARA 0x4b672cb2...0eacb (same old code, non-native wrapper): 31 free/1 frozen, total_supply 0; UnwrapNative reverts NotNativeWrapper; $0 proven",
+  "GROW wrapper 0x4a9718de...bf347: free 1/frozen 1, total_supply 0, non-native; $0",
+  "Buffer-aware gVARA 0x1edcac51...91af7: 109 free/1 frozen, total_supply 108, newer code 0xdcd9b3... with 2 controllers; not legacy unbounded flow bug; $0 via this path",
+  "Old StreamCore 0xfbd656...3cfe4: 1 free/1 frozen ED, $0 spendable; v3 StreamCore maps wVARA to newer gVARA 0x0431... not vulnerable old token",
+  "Duplicate check: only EX-189 covers GrowStreams/Vara across 223 dossiers; no overlap with EX-190 (opBNB)"
+ ],
+ "blockers": [
+  "Below $5 GO threshold: max net extraction 74.715 VARA = $0.02474 at fresh VARA $0.00033112 (fresh block 38793810), ~200x below $5; one-shot capped by 75 VARA spendable.",
+  "Repatriation/funding uneconomic: official VARA->Ethereum bridge fee 2250 VARA >30x gross; CEX and ETH->Vara fixed costs also exceed gross, so ETH-treasury realizable value <=$0.",
+  "Non-loopable: after one UnwrapNative(75 VARA) program retains only 1 VARA frozen existential deposit; no refill or repeat path.",
+  "What would flip: >200x VARA price or near-zero-cost repatriation plus a program holding >$5 extractable legacy gVARA (none live); admin EOA can pause."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: admin pauses/upgrades old SuperToken or code_id changes before tx",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks code_ids, IsPaused=00, GetSuperToken(wVARA)=0x71de and flow controller=01; abort on change; residual: Admin EOA 0x8681... can pause or alter state before execution"
+  },
+  {
+   "risk": "Smart contract: hidden guard or different execution reply",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Fresh gear_calculateReplyForHandle simulation of CreateStream/UpdateFlow/UnwrapNative plus negative controls at pinned block; residual: Real extrinsic encoding could differ if wrong route/gas"
+  },
+  {
+   "risk": "Market/price: VARA price falls further below $5 threshold",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Fresh DefiLlama/CoinGecko price $0.00033112; net $0.0247 is ~200x below $5 so price cannot realistically flip verdict; residual: Even 10x price rise leaves <$0.25"
+  },
+  {
+   "risk": "Execution: gas/RPC failure or timing between the two Vara messages",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Preflight, submit second message next block after >=1s accrual; fee only 0.2847 VARA; abort if spendable <75 VARA; residual: Wasted gas ~0.285 VARA ($0.000094)"
+  },
+  {
+   "risk": "MEV/first-mover: another actor drains 75 VARA before receiver unwraps",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Submit B UnwrapNative in immediate next block; tiny value; no private relay on Vara; residual: Loss limited to gas; competitor takes 75 VARA"
+  },
+  {
+   "risk": "Bridge: ETH->Vara funding and Vara->Ethereum repatriation fixed fees",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not bridge for $0.0247; official bridge quote 2250 VARA >30x gross; use existing VARA or CEX fallback only if already funded; residual: Repatriation to ETH treasury is negative; verdict NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdictional restrictions on permissionless on-chain interaction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No custody, no off-chain component, tiny native transfer; comply with local law; residual: Normal jurisdictional compliance applies"
+  },
+  {
+   "risk": "Counterparty/admin: admin EOA control of program/pause/controller",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Re-check IsPaused, controller and code_ids immediately before sending; abort if changed; residual: Centralized admin can stop exploit at any time"
+  },
+  {
+   "risk": "Token behavior: wrong receiver/ActorId or failed native unwrap",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight GetMeta is_native_wrapper=true, zero-balance control fails, verified receiver ActorId; residual: Wrong key/address loses 75 VARA (~$0.025)"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/exploit.py",
+  "broadcast/payloads.json",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "evidence/UNVERIFIED.md",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/dry_run_ex189.log",
+  "evidence/fee_payment_info.json",
+  "evidence/fresh_prices.json",
+  "evidence/fresh_state.json",
+  "evidence/negative_controls.md",
+  "evidence/prices.json",
+  "evidence/probe.py",
+  "evidence/vara_protocols.json",
+  "verdict.json"
+ ]
+}

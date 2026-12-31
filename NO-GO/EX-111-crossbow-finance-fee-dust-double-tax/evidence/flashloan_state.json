@@ -1,0 +1,59 @@
+{
+ "chain_id": 4663,
+ "pin": 145903774,
+ "hypotheses": {
+  "atomic_flashloan_of_required_asset": "impossible to create extraction: bug only undercharges r*F=r^2*P (4% of already-realised strategy profit P); live 52 vaults have no open profit. Morpho Blue flashloan exists, zero fee, live balances read below; borrowing capital cannot manufacture positive strategy profit atomically.",
+  "acquisition_only_flashloan": "not applicable: there is no token acquisition needed for a fee undercharge; capital is vault strategy capital, and profit P must come from market/strategy over time (non-atomic).",
+  "lp_receipt_pt_token_flashloan": "not applicable: each vault is a non-fungible per-owner clone; no ERC20 vault share token, no lending market, and no PT/receipt token involved.",
+  "flashloan_plus_collateralized_loop": "no live profitable vault or vault-share market; borrowing against capital cannot create profit P, only interest/fees.",
+  "cross_chain_non_atomic_substitute": "none: profit requires holding a strategy position until it becomes profitable; non-atomic and market-dependent."
+ },
+ "morpho_blue": {
+  "address": "0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010",
+  "code_size": 15582,
+  "code_keccak": "0x753b54fdb48c87c9c1ba1dcc3a330faac1a401a3bd23b43104b7b92409ecb424",
+  "flashLoan_selector_present": true,
+  "flashLoan_signature": "flashLoan(address token, uint256 assets, bytes data) callback onMorphoFlashLoan(uint256 assets, bytes data); fee = 0 (repay exact assets)",
+  "fork_test": "evidence/fork_fresh_pin.log test_morpho_flashloan_1000_usdg_zero_fee PASS: 1,000 USDG borrowed/repaid exact; 100,000,000 USDG reverts (above live balance)",
+  "token_balances": {
+   "USDG": {
+    "raw": "64523416950255",
+    "human": 64523416.950255
+   },
+   "cbBTC": {
+    "raw": "0",
+    "human": 0.0
+   },
+   "WETH": {
+    "raw": "238327179338768723314",
+    "human": 238.32717933876873
+   },
+   "TSLA": {
+    "raw": "30434599058030476026",
+    "human": 30.434599058030475
+   },
+   "XBOW": {
+    "raw": "0",
+    "human": 0.0
+   }
+  }
+ },
+ "aave_eth_pool": {
+  "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+  "code_size": 0,
+  "flashLoan_selector_present": false,
+  "note": "not the Robinhood Morpho deployment; no usable flashloan at this address"
+ },
+ "balancer_vault": {
+  "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "code_size": 2109,
+  "flashLoan_selector_present": false,
+  "note": "not the Robinhood Morpho deployment; no usable flashloan at this address"
+ },
+ "morpho_canonical": {
+  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+  "code_size": 0,
+  "flashLoan_selector_present": false,
+  "note": "not the Robinhood Morpho deployment; no usable flashloan at this address"
+ }
+}

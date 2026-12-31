@@ -1,0 +1,35 @@
+== EX-225 PennysiaSettlement arbitrary-call (NO-GO; dry-run default) ==
+Preflight OK: chain=1 Settlement=0x3Aad97E5a91b8e43b7Dc830aCEb004307678795E size=18818 owner=0xF2DBC9404e7e4dA11c3BaAAb876a77526e648E91 threshold=3 swapEnabled=false sodaxOpenEnabled=false
+VERDICT NO-GO: executeSwap reverts SwapDisabled; no permissionless re-enable path; no approved+funded victim.
+DRY-RUN mode (default). No transaction will be sent.
+To simulate armed path (will refuse while disabled): CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX225_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Compiling 1 files with Solc 0.8.36
+Solc 0.8.36 finished in 909.80ms
+Compiler run successful!
+Traces:
+  [29857] PennysiaSettlementDemo::run()
+    ├─ [2373] 0x3Aad97E5a91b8e43b7Dc830aCEb004307678795E::owner() [staticcall]
+    │   └─ ← [Return] 0xF2DBC9404e7e4dA11c3BaAAb876a77526e648E91
+    ├─ [2356] 0x3Aad97E5a91b8e43b7Dc830aCEb004307678795E::swapEnabled() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [2407] 0x3Aad97E5a91b8e43b7Dc830aCEb004307678795E::sodaxOpenEnabled() [staticcall]
+    │   └─ ← [Return] false
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("EX-225 preflight: chain 1, Settlement 18818B, owner Safe 0xF2DB..., swapEnabled=false, sodaxOpenEnabled=false") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("NO-GO: executeSwap reverts SwapDisabled; owner is 3/3 Safe with no modules; no permissionless trigger.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("DRY_RUN: no transaction sent. This deployed path is disabled; VERDICT NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  EX-225 preflight: chain 1, Settlement 18818B, owner Safe 0xF2DB..., swapEnabled=false, sodaxOpenEnabled=false
+  NO-GO: executeSwap reverts SwapDisabled; owner is 3/3 Safe with no modules; no permissionless trigger.
+  DRY_RUN: no transaction sent. This deployed path is disabled; VERDICT NO-GO.

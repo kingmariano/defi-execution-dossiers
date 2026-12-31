@@ -1,0 +1,25 @@
+== EX-251 dry-run: read-only preflight (no key, no signing, no broadcast)
+vault: 0x6585Dbf25CD7A5952B1017F1C5A9081593E34D59 bytes=17995 sha256=0x04e20ad9e96e85a1f2c454b0b1204209f68fd4b50ef7a00f1d80506a3ca25b0a keccak=0x47e74288bd70866120489e36e4d7346f77c3af19cd862600192c6f4d57d31fa6
+oracle: 0x890428f554D69e9a3693a957c576205F35A1553B bytes=20463 sha256=0x08b75c169b156edf6249d9bd59bdc78de5aea0c5567eaec5c463df0614908fb6 keccak=0x0e1efc97487bf7c724d264de1f58fc2de93ae5de5825898eab815ca505702c70
+mathlib: 0xb935ADd053e6239B11CB3EdE728419a9E7233893 bytes=12533 sha256=0xc1ff523e5eff892d28e83d1b751beceb90791d600cc56294902e2c5673516636 keccak=0x7b00a6810bbbe3405244e99a0ca4cf22fe20917a366af0e7e3cbbc6e60633858
+block=99928795 hash=0xd879141db5f1f377854f934ba6c0ec754968cb2894f989747b50b872dcfbfcd1 timestamp=1798598728 gasPrice=275000000000 wei
+vault USDC raw=47810 ($0.047810) totalSupply=1000000000000000000
+gross ceiling at this balance=$0.047810 (GO threshold $5; exploit is NO-GO)
+PREFLIGHT OK (state matches pinned code; NO-GO economic finding)
+== EX-251 dry-run: fresh fork proof at pin 99926232 (constructor N=18, 10-call curve, negative controls)
+Compiling 21 files with Solc 0.8.24
+Solc 0.8.24 finished in 1.57s
+Compiler run successful!
+
+Ran 3 tests for test/MoretPoC.t.sol:MoretFreshTest
+[PASS] test_fresh_constructor_drain_18() (gas: 834227)
+Logs:
+  attacker_gain_raw 44924
+  vault_left_raw 2886
+
+[PASS] test_fresh_full_curve() (gas: 1296429)
+[PASS] test_negative_control_other_holders() (gas: 1032369)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 81.17ms (45.67ms CPU time)
+
+Ran 1 test suite in 84.41ms (81.17ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+== dry-run complete. NO-GO: gross ceiling ~$0.0478 USDC, max prepared net ~$0.033 before bridge, expected net now after funding/repatriation $0. Do not broadcast for profit.

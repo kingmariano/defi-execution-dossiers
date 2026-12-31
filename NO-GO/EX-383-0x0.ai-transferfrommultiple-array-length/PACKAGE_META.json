@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-383",
+  "protocol": "0x0.ai (Arcane / RelayerManager / Treasury)",
+  "chain": "Ethereum/BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 113.84,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Ethereum Treasury drained: fresh pin 26741009 Treasury ETH=0, USDT=0, USDC=0, WETH=0, 0x0=0; across 92 tokens ever transferred (15 Etherscan pages) only 12 spam airdrop tokens remain with nominal $0.0006913 total and <$0.001 realizable DEX exit (only UNDG has any pair, $171 liquidity, balance worth $0.00069). Expected profit now $0.",
+    "BSC Treasury holds 0.303101701766392237 BNB + 15.181099558740659721 USDT + 9.390448237949343945 USDC + 0.00027963511836844 WBNB (~$163.95) but is unreachable: Arcane's configured 0x0 token 0x5a3e6A77ba2f983eC0d371ea3B475F8Bc0811AD5 has zero code on BSC (at deployment ~55,257,759, 100M, 140M and pin 142304835); registerRelayer reverts in balanceOf with 'call to non-contract address 0x5a3e...AD5' (live trace).",
+    "All non-relayer calls to transferFromMultiple revert 0x0ebd3782 at RelayerManager 0x6d1d9c41 gate (verified from random and Arcane owner); no permissionless relayer path on BSC and attacker cannot control any existing relayer. Deploying code at 0x5a3e is infeasible (nonce 0, no CREATE2 preimage; deployer EOA has no code and nonce 8).",
+    "Dossier errors: BSC transferFeePercentage() is 90 bps (0.9%, slot7=0x5a), not 0/no getter; BSC residual is ~$163.95 not ~$30. Ethereum historical exploit (10.033970280266745490 ETH drain net 9.943664547744344781 ETH) and 0x0 owner-renounced/5%-tax claims verified correct.",
+    "What would flip verdict: Ethereum Treasury receives >~$20 net after ~$113 relayer-registration asset round-trip/tax and gas and attacker can acquire >=1e14 raw 0x0; or BSC 0x0 token is deployed at 0x5a3e (or owner updates token pointer) and attacker acquires 1e23 raw, then assess $163.95+ vs gas/bridge.",
+    "UNVERIFIED: complete BSC Treasury token inventory beyond 4 checked balances (irrelevant to locked verdict); Arcane/RM source unverified (behavior proven by fork replay/traces); 76 historical drains count not exhaustively re-counted (4 receipts verified); fallback bridge/CEX fees."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

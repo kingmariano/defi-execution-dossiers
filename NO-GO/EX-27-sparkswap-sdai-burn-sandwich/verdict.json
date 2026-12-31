@@ -1,0 +1,114 @@
+{
+  "ex_id": "EX-27",
+  "protocol": "Sparkswap",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 28367912,
+  "state_checked_at": "2026-12-22T00:55:00Z",
+  "min_capital_usd": 85,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none identified for SPARK; free-inventory max $3.25 gross <$5 so any fee only worsens",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.57,
+  "max_profit_usd": 3.11,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Official PulseChain Bridge (OmniBridge+AMB): Ethereum token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D -> PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef; 0% inbound (published; live fee call UNVERIFIED), min 0.018 token, ~14-19 min; PLS gas via PLS mediator 0xe20E337DB2a00b1C37139c873B92a0AAd3F468bF -> 0x0e18d0d556b652794EF12Bf68B2dC857EF5f3996 (min 0.018 ETH) or swap bridged DAI/USDC for WPLS/PLS; LiFi/Relay omit chain 369, no fallback verified",
+  "bridge_route_chain_to_eth": "SPARK -> WPLS on SparkSwap pair 0x33208439e1B28B1d6fCfbB6334e9950027Ee3B52 (0.5%) -> DAI/USDC on PulseX pair 0xE56043671df55dE5CDf8459710433C10324DE0aE; bridge DAI/USDC via PulseChain token mediator 0x4fD0aaa7506f3d9cB8274bdB946Ec42A1b8751Ef -> Ethereum token mediator 0x1715a3E4A142d8b698131108995174F37aEBA10D; 0.30% outbound (published; UNVERIFIED live), min 0.018, ~12-16 min + Ethereum claim tx; profit <$5 before bridge",
+  "private_mempool": "No Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan or documented sequencer private endpoint found for PulseChain 369; submit 2 approvals + 3 same-EOA nonce-ordered txs together via direct RPC/validator with tight min-outs/deadline; copycat/grief risk uneconomic (<$5)",
+  "siblings": [
+    "0x99af selector 0x13ef2625 sDAI/DAI pair 0xf32B9398a7277609772F328Fc2005D7DA5420E77: forced ~96.45 DAI into ~$102.7k DAI/USDC pool; max sandwich <=0 (best -0.83 USDC); live unguarded, not profitable",
+    "0x99af selector 0x4615cbbd bSpark/WPLS pair 0x8B951EB284ec0D80e94bf19874740B59E7392275: forced 2,583,352.90 WPLS; max $1.77 using all outside-pair bSpark supply free (unattainable); full-cycle negative; no bSpark DEX pairs; live unguarded, not executable",
+    "0x99af selector 0xdef1b4aa(address): requires holder SPARK allowance to 0x99af; no standing-allowance victim identified; UNVERIFIED",
+    "Other SDAI minters/burners 0xbb3941 paused, 0x17d131 paused, 0xdB131a active with 44 selectors none matching public triggers",
+    "SPARK other DEX pools on PulseX ~$0.5-$52 liquidity each; SparkSwap SPARK/WPLS is only meaningful pool ($3.5k total)",
+    "No duplicate/overlap with other EX dossiers or prior reports; no other PulseChain EX"
+  ],
+  "blockers": [
+    "Profit below $5 at every size: dossier-size gross 14,923.673504 SPARK = $0.60 ($0.57 exit-net); free-inventory theoretical max 80,717.575431 SPARK = $3.25 gross/$3.11 net at 36,065,269.43 SPARK (~$1,418 capital)",
+    "On-market SPARK acquisition full cycle is loss-making: -332,179.24 WPLS (~-$1.59) at 2.02M SPARK; -82,162.16 WPLS (~-$0.39) at 500k SPARK",
+    "Dossier mis-valued sDAI at $1: live sDAI/DAI pool gives 0.022291231 DAI/sDAI, so its 26.7008 'DAI' is 26.7008 sDAI = 0.5952 DAI (~45x smaller)",
+    "Trigger is one-shot: 0xe1423962 permanently drains pair 9095 to 1 wei sDAI/407 wei SPARK; no loop; bridge/claim costs consume the tiny remaining edge"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: 0x99af trigger reverts if sDAI minter/burner roles removed, router whitelist changes, or pair already drained",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "preflight code hash, roles, reserves; dry-run before broadcast"
+    },
+    {
+      "risk": "Market: SPARK/DAI thin liquidity (~$3.57k SPARK/WPLS), dossier price error, exit slippage/fee",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "re-derive live price and cap size; NO-GO below $5"
+    },
+    {
+      "risk": "Execution: 3 sequential EOA txs can split across blocks; nonce/RPC/gas failure; partial fill leaves WPLS/SPARK",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "send same-EOA nonce-ordered txs together via direct RPC, nonzero min-outs, unwind WPLS"
+    },
+    {
+      "risk": "MEV/front-running/copycat: public trigger and thin pool; searcher observes front-sell or consumes trigger",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "direct validator/RPC, tight deadline/min-out; copycat edge <$5"
+    },
+    {
+      "risk": "Bridge: OmniBridge upgradeable 5-of-8 validators/admin, relay delay during PulseChain gas spikes, 0.30% outbound, Ethereum claim gas",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "bridge small gas/capital only, verify fee in UI, retry/hold on PulseChain"
+    },
+    {
+      "risk": "Regulatory/legal: PulseChain jurisdiction, bridged tokens, securities/sanctions/KYC exposure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "own clean wallet, no mixer, legal review, keep size tiny"
+    },
+    {
+      "risk": "Counterparty: SparkSwap owner 0x7c84 can pause SPARK/remove minter-burner roles; bridge admins/validators; fixed treasury",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "preflight live roles/pause; accept admin risk"
+    },
+    {
+      "risk": "Token behavior: sDAI/SPARK standard ERC20, 18 decimals, no fee-on-transfer/blacklist found",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "verify balances/decimals/allowances in preflight"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/Ex27Sandwich.s.sol",
+    "broadcast/README.md",
+    "broadcast/addresses.json",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/calculations.py",
+    "evidence/calculations.txt",
+    "evidence/code_hashes.txt",
+    "evidence/cross_chain_routes.md",
+    "evidence/fork_tests/Ex27Live.t.sol",
+    "evidence/fork_tests/live_dossier_fullcycle.log",
+    "evidence/fork_tests/max_profit.log",
+    "evidence/pinned_block.json",
+    "evidence/rpc_reads.json",
+    "evidence/siblings.json",
+    "evidence/source_refs.md",
+    "evidence/traces/trigger_13ef2625.txt",
+    "evidence/traces/trigger_4615cbbd.txt",
+    "evidence/traces/trigger_e1423962.txt",
+    "verdict.json"
+  ]
+}

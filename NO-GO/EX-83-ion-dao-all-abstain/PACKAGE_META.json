@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-83",
+  "protocol": "ION DAO (ION governance contract + ION staking contract)",
+  "chain": "Osmosis (osmosis-1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 668.97,
+  "min_capital_usd": 2651.06,
+  "loops": 0,
+  "maturity_days": 7.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Token acquisition impossible on DEX/bridge: total uion reserves across all 2,096 GAMM + 1,315 CL Osmosis pools = 734,386,434 raw = 734.386434 ION < required 738,614,282 raw = 738.614282 ION (minimum stake ceil(3*1,722,266,657/7)=738,114,282 + 500,000 deposit); shortfall 4.227848 ION at 100% of all pool reserves; no ION CEX/other-chain market; OTC supply UNVERIFIED",
+    "Capital gate: nominal all-in floor $2,651.06 (principal+deposit 738.614282 ION at live DefiLlama $3.567802896=$2,635.23 + ETH gas $0.00188 + 0.1% Binance trade $2.635 + OSMO withdrawal $0.0129 + nominal 0.5% swap $13.176) vs $500 budget => shortfall $2,151.06; actual DEX acquisition cost unbounded/impossible",
+    "Realizable exit cap: dumping 1,931.931671 ION treasury into all pools returns at most $668.97 gross (vs nominal $6,892.75 paper at DefiLlama, 10.3x lower); modeled net if acquired OTC at spot and all 2,670.545953 ION dumped = -$1,966.26 before fees / -$1,982.08 incl nominal fees; even if held free, incremental realizable gain after losing own ION exit liquidity ~$1-2",
+    "Maturity/lock: 7-day voting period (604,800 s) hard gate; earliest execute 2026-12-29T01:38:18Z at pin; 14-day unstaking_duration is bypassable to immediate via proposal stake UpdateConfig(duration=null) (verified), but 7-day vote remains >24h; failing proposal leaves 14-day unstake claim",
+    "Voting/governance gate: proposal is public for 7 days; abstain-only defeated by any single No vote of 1 uion; even VOTE_OPTION=yes loses to No coalition >738.1M uion or >=30% Veto; existing ~1,925 stakers could organize",
+    "No atomic flashloan possible (7-day vote/snapshot non-atomic; no ION lending/flash venue on Osmosis); expected net now $0 because no executable acquisition path"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

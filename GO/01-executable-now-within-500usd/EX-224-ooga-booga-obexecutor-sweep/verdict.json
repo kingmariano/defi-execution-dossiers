@@ -1,0 +1,127 @@
+{
+  "ex_id": "EX-224",
+  "protocol": "Ooga Booga",
+  "chain": "Berachain",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 30789254,
+  "state_checked_at": "2026-12-30T01:13:44Z",
+  "min_capital_usd": 2.82,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not needed - capital dust $2.82 << $500 budget; LayerZero fee 39.855 BERA paid upfront and cross-chain delivery is async so no same-tx flashloan repayment; no lender required",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 40.51,
+  "max_profit_usd": 41.08,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "LiFi Relay depository quote (live): 0.0018 ETH Ethereum -> 41.432744783862980292 BERA (min 41.225581059943665390), fees $0.0069 LiFi fixed + $0.0001 relayer gas + $0.0255 relayer service + $0.0117 source gas, ETA not returned by LiFi (relay normally seconds-minutes; UNVERIFIED exact); fallback LiFi GasZip 0.002 ETH -> 46.307538934929160000 BERA (min 46.076001240254514200, $0.0077 fee + $0.0110 gas) or CEX; BERA is native gas token on Berachain 80094.",
+  "bridge_route_chain_to_eth": "Profit rswETH: LayerZero v2 OFT send (endpoint 0x6F475642...DD5B, EID 30101 peer adapter 0x1486D39646cdee84619bd05997319545A8575079 with 61.634711 rswETH inventory) quoted fee 39.854997307021697913 BERA at pin for 0.025967 rswETH after sharedDecimals=6 dust removal, then Curve rswETH/ETH pool 0xeE04382c4cA6c450213923fE0f0daB19b0ff3939 exchange(1,0,25967000000000000) -> 0.028084434332492368 WETH -> unwrap to native ETH on Ethereum treasury. Fallback direct Bera sale ~$0.97 or BERA->ETH via GasZip/LiFi (1 BERA -> 0.000040935235479859 ETH, ~4.6% cost) for leftover BERA; Ethereum is treasury chain.",
+  "private_mempool": "Berachain mainnet has no documented public Flashbots/MEV-Blocker/builder private relay; CometBFT mempool is nop and geth execution mempool is public devp2p. Submit via own node or trusted/private RPC over direct eth_sendRawTransaction after preflight; copycat risk H because executePath(abi.encodePacked(token)) reveals the target token; mitigate with trusted RPC/direct validator submission, priority fee, immediate batched sweeps, abort if balances changed. Ethereum exit leg can use Flashbots Protect REDACTED or MEV Blocker https://rpc.mevblocker.io.",
+  "siblings": [
+    "Berachain 24 OBExecutors: same executePath bug; all 24 code hashes unchanged vs dossier; current main balances rswETH/pumpBTC x2/MIM/EUL/LBTC plus PENDLE/AIBERA/gBERA dust and 106 one-wei rows",
+    "HyperEVM 999 executor 0x474BbbE5108930472e7D4b9F6A2ce5f81FeF6456: code size 23292 with selector 0x3e9a2161 at block 55245411, native 0, top-19 HyperEVM token balances all 0; estimated extractable $0 observed",
+    "Monad 143: OBRouter 0x5fbd1b5aa82d09359c05428647871fe9add3f411 only (7248 B, 3.529979 MON native); no OBExecutor deployment found; $0",
+    "Botanix 3637: dossier dead chain/unreachable, TVL $0; not re-tested (UNVERIFIED)",
+    "Duplicate/overlap check: only EX-224 matches Ooga/OBExecutor in 416-row pocs/INDEX.csv; no EX-01..EX-223 report targets Ooga Booga"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: OBExecutor code upgraded/fixed/reverts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verified all 24 executor runtime code sizes/hashes and selector at pin; fork tests PASS; run.sh aborts on code size change"
+    },
+    {
+      "risk": "Smart contract: rswETH OFT source unverified / peer mismatch / paused",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Peer 30101 matches Ethereum adapter 0x1486...5079 holding 61.634711 rswETH inventory; quoteOFT/quoteSend live; fork send PASS; preflight verifies code size, peer, sharedDecimals and quote"
+    },
+    {
+      "risk": "Market: Curve rswETH/ETH slippage or price move on Ethereum exit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Pool ~$5.5k vs $43 trade; get_dy 0.028084 WETH and 0.1% minOut; fork verified exact output"
+    },
+    {
+      "risk": "Market: BERA price or LayerZero native fee volatility",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh quoteSend in script; fee ~$2.63 vs $43 gross; fund 0.0018 ETH buffer"
+    },
+    {
+      "risk": "Execution: gas/RPC revert/nonce/key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, env-only PRIVATE_KEY, preflight, abort conditions, sender BERA balance requirement"
+    },
+    {
+      "risk": "Bridge/execution: source rswETH burned but LayerZero destination delivery delayed or fails",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Standard LayerZero v2 OFT with live adapter inventory; monitor GUID/packet; worst-case loss swept rswETH value $43.24 + $2.63 fee, no extra treasury principal"
+    },
+    {
+      "risk": "MEV/front-running: public Berachain mempool copycat sweeps executor first",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "No documented public private relay on Berachain; use own node/trusted private RPC, priority fee, immediate submission, preflight balance check and abort if swept"
+    },
+    {
+      "risk": "Bridge/funding: LiFi relay depository failure or delay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fallback GasZip 0.002 ETH quote, CEX, or another DEX/bridge route; only ~0.0018 ETH at risk"
+    },
+    {
+      "risk": "Regulatory/legal: token swap/KYT or sanctions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Ordinary DEX swaps of non-sanctioned tokens; no mixer/allowlist; standard KYT review"
+    },
+    {
+      "risk": "Counterparty/admin: Ooga deployer sweeps executor or rswETH owner pauses/upgrades",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute promptly while balances persist; no admin cooperation required by exploit; accept owner/protocol trust"
+    },
+    {
+      "risk": "Token behavior: OFT sharedDecimals=6 dust removal/transfer restrictions",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "quoteOFT returns exact amountSentLD/receivedLD 25967000000000000; dust $0.0016 retained; transfer verified on fork"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/OogaSweepBridge.s.sol",
+    "broadcast/script/SwapRswEthCurve.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes_lifi.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/eth_exit_dryrun.log",
+    "evidence/executor_codehash_comparison.json",
+    "evidence/exit_liquidity_berachain_kyber.json",
+    "evidence/exit_liquidity_ethereum_kyber.json",
+    "evidence/fork_Ex224Fork.t.sol",
+    "evidence/fork_bera.log",
+    "evidence/fork_eth.log",
+    "evidence/pinned_exit_and_bridge_reads.json",
+    "evidence/raw_rpc_berachain_fresh.json",
+    "evidence/siblings.json",
+    "evidence/token_scan_multicall.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+ "fork_block": 506226021,
+ "negative_controls": [
+  {
+   "name": "no_manipulation_deposit_redeem",
+   "input": "60,000 WTLOS capital; deposit 10,000 WTLOS into vault; redeem shares immediately",
+   "output_after_wtlos": "59999.999999999999999999",
+   "profit_wtlos": "-0.000000000000000001",
+   "pass": true,
+   "evidence": "evidence/fork_validation.log"
+  },
+  {
+   "name": "push_only_no_deposit",
+   "input": "60,000 WTLOS capital; mint 45k STLOS, push tick -60000, restore 2225, redeem STLOS, withdraw escrow",
+   "output_after_wtlos": "59852.627712952831138672",
+   "profit_wtlos": "-147.372287047168861328",
+   "pass": true,
+   "evidence": "evidence/fork_validation.log"
+  },
+  {
+   "name": "full_atomic_flashloan_60k",
+   "input": "loan 60,000 WTLOS, fee 180 WTLOS, attack leaves 28,877.13 WTLOS liquid",
+   "shortfall_wtlos": "31302.865012356508504126",
+   "pass": true,
+   "note": "cannot repay same tx",
+   "evidence": "evidence/flashloan_analysis.json"
+  },
+  {
+   "name": "dossier_150k_vs_optimized_depth",
+   "input": "dossier config tick -3000 D=11k capital 150k -> 2,219.15 WTLOS profit; optimized tick -60000/D=10k capital 60k -> 11,098.21 WTLOS profit",
+   "result": "dossier under-optimized depth and capital",
+   "evidence": "evidence/depth_optimization.log"
+  }
+ ]
+}

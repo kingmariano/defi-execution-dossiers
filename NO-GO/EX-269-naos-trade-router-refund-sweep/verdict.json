@@ -1,0 +1,115 @@
+{
+  "ex_id": "EX-269",
+  "protocol": "Naos Trade",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77020876,
+  "state_checked_at": "2026-12-30T01:35:50Z",
+  "min_capital_usd": 0.5,
+  "flashloan_feasible": false,
+  "flashloan_provider": "None needed: required principal is 1 wei ETH ($1.5e-15) + max gas 0.000002296812 ETH ($0.00354); live Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 52169.721876 USDC + 21.007192282495730593 WETH on Base at 77020876; Morpho Blue holds 180852373.096276 USDC + 93941.951460017387830464 WETH; Aave V3 Pool proxy 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 exists. Native ETH cannot be flashloaned and a flashloan cannot pay gas; fee 0",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.13,
+  "max_profit_usd": 0.15,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across SpokePool native ETH: Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; live 0.01 ETH quote fee 0.000002864 ETH (~$0.00442), 0.0005 ETH quote fee 0.000001919 ETH, minDeposit 0.000323788 ETH, 2s fill. Fallback Relay (captured quote), official Base bridge 0x3154Cf16ccdb4C6d922629664174b904D80F2C35 (L1 gas + 7-day withdrawal), CEX. Gas token native ETH.",
+  "bridge_route_chain_to_eth": "Across Base SpokePool -> Ethereum SpokePool native ETH; live 0.04 ETH quote fee 0.06911% ($0.0426), 0.0005 ETH quote fee 1.9078% ($0.0147), minDeposit 0.000323788 ETH, ~6s fill. 0.0001 ETH profit alone returns AMOUNT_TOO_LOW (and 0.16 USDC below USDC min), so must bundle with ~0.0005 ETH float or keep on Base; fallback official bridge/CEX. Modeled roundtrip fee $0.017668.",
+  "private_mempool": "Base is an OP-Stack L2 with a single Coinbase sequencer and no public P2P mempool; Flashbots Protect is Ethereum-mainnet-only. Submit directly to Base sequencer/own RPC (https://mainnet.base.org) via RPC_URL=<node> CONFIRM_BROADCAST=YES PRIVATE_KEY=<env> bash submit.sh; single atomic call value=1 wei. Copycat can take 0.0001 ETH first; at risk only gas ~$0.0035.",
+  "siblings": [
+    "Base active router 0xaA1ABCaa41c51F38f91A5cfF69a35c00EA0FE531: 0.0001 ETH ($0.154201), drained in fork at 77020876, one-shot",
+    "Base old-gen 0x21e99B325d53FE3d574ac948B9CB1519DA03E518: 0.050023713 ETH ($77.14); fork negative control call 0x0f27c5c1 succeeds, balance unchanged (not refundable)",
+    "Base old-gen 0x1d733ed8E8aEDCD99074ef785bf6d4c2d893Da06: 0.027482917 ETH ($42.38); fork negative control balance unchanged",
+    "Base old-gen 0x8D0D118070B728e104294471fBe93C2e3affd694: 0.003133759 ETH ($4.83); fork negative control balance unchanged",
+    "Ethereum latest router 0xA5619f0bBb5277BAbbFdEdC6B1Ee2Cd002FcB5A2: 0 ETH at block 26740104 (code 21259 B, keccak bf76fe9e...); other 27 Ethereum routers all 0 ETH; other 34 Base routers 0 ETH",
+    "Avalanche old-gen 0xa3a50041beb7ce541fe11c6f0a438b522302e500: 1.110162933076325120 AVAX at 104418864 (same old-gen 0xfcf3 family, dossier reports no refund; UNVERIFIED not re-forked); ABS 0xa3a500... 297 gwei dust; Robinhood dust router 1e13 wei; all excluded",
+    "No duplicate in 416-row pocs/INDEX.csv or EX-01..EX-223 reports; not EX-51/EX-400/401 (Keys) or EX-371/EX-150."
+  ],
+  "blockers": [
+    "Gross value 0.0001 ETH = $0.154201 at pinned ETH $1542.014; all-in net now $0.132990 after max-fee gas $0.003543 and Across roundtrip $0.017668 (marginal $0.150659 if Base gas prefunded) \u2014 far below $5 threshold",
+    "One-shot static native balance; drain sets router balance to 0; no permissionless repeatable/time-accruing stream or loop; reaching $5 requires >= ~0.00324 ETH (~32.4x current)",
+    "38 Base routers scanned at pin: only 0xaa1abc 0.0001 ETH drainable; old-gen routers holding 0.050024/0.027483/0.003134 ETH fork-proven non-refundable; 28 Ethereum routers all zero; profit alone below Across minDeposit/AMOUNT_TOO_LOW",
+    "What flips verdict: router balance >= ~0.0035 ETH (~35x current) or another new-gen router with >= ~$5 live balance"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: router replaced/upgraded or balance swept before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh verifies runtime keccak b3e86907...fb6a9 and balance>0; abort if changed/zero; fresh fork test PASS"
+    },
+    {
+      "risk": "Smart contract: call reverts (empty balance or swap failure)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh fork and dry-run PASS; revert costs only gas ~$0.0035"
+    },
+    {
+      "risk": "Market: ETH price moves before exit",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Immediate exit; value changes <$0.001 per $10 ETH; far below $5"
+    },
+    {
+      "risk": "Execution: gas/RPC/nonce failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Max-fee gas $0.00354; trusted Base RPC; retry; single atomic call"
+    },
+    {
+      "risk": "MEV/front-run: copycat sweeps 0.0001 ETH first",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Sequencer has no public mempool; private/own RPC and immediate submission; no principal at risk beyond gas ~$0.0035"
+    },
+    {
+      "risk": "Bridge: profit alone below Across minimum/AMOUNT_TOO_LOW, relayer delay or fee",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Bundle with 0.0005 ETH funding float (modeled) or hold ETH on Base; fallback official bridge/CEX; adverse cost included in net"
+    },
+    {
+      "risk": "Counterparty/admin: Naos owner/operator rescues router balance",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute immediately; preflight balance check; owner sweep would cause gas-only loss"
+    },
+    {
+      "risk": "Regulatory/legal: sweeping another protocol's stranded ETH, ToS/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless self-custody, no KYC/allowlist; assess legal/ethical risk before broadcast"
+    },
+    {
+      "risk": "Token behavior: WETH/USDC swap path dust or wrap issue",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Native ETH output; 1-wei input avoids token dust; canonical WETH/USDC; negligible"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/NaosSweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/NaosFork.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_test.log",
+    "evidence/fresh_state.json",
+    "evidence/lender_liquidity.json",
+    "evidence/rpc_raw_base_eth.json",
+    "evidence/sibling_scan.json",
+    "verdict.json"
+  ]
+}

@@ -1,0 +1,6 @@
+# EX-421 UNVERIFIED items (do not change verdict)
+
+1. **Rainbow Bridge exact live deposit/withdrawal quote, minimum amount and current bridge-contract address** — `https://bridge.aurora.dev` did not resolve; Aurora docs (`bridge_quote_probe.json`) give no fee + 10-20 min deposit / 2-tx 12-16h withdrawal but no live API quote or minimum. Blocker: no keyless public quote API for Aurora; LI.FI does not support Aurora (verified in `bridge_quote_probe.json`). Impact: none on verdict — even zero bridge cost leaves max gross $0.06996 < $5, and live Ethereum L1 gas 0.628 gwei makes a 100k-gas deposit call alone $0.101 > gross.
+2. **Aurora private mempool / MEV-relay absence** — no private relay documented for Aurora; not exhaustively enumerated. Assumption: public submission via Aurora RPC. Impact: race risk on tiny prize; cannot turn NO-GO into GO.
+3. **Exact number of Aurora validators/sequencer ordering latency** — not queried; copycat timing bounded qualitatively (> block time). Impact: none on $0.07 cap.
+4. **Full bytecode-hash sibling search across all Aurora contracts** — Blockscout does not expose codehash search via used endpoints. Dossier lineage enumerates all 28 deployer creations; no other factory. Impact: low; any copied vulnerable redeem would need a standing USDC allowance from a funded EOA, not observed.

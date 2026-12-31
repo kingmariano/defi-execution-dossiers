@@ -1,0 +1,24 @@
+{
+  "network": "Robinhood Chain mainnet",
+  "chain_id": 4663,
+  "status": "UNSIGNED / TEMPLATE ONLY - NO LIVE PROFITABLE VAULT (NO-GO)",
+  "note": "No transaction was signed or broadcast. At fresh pin 145903774 the default vault 0xb3a641... is underwater (contributed 2517.396 > withdrawn 1509.173 + position value ~686.14) so newProfit=0 and the fee-undercharge bug yields $0. Owner-only withdrawInKind cannot be called by anyone except the vault owner.",
+  "transactions": [
+    {
+      "stage": "withdrawInKind",
+      "from": "0x9a7246bf2E1D6C4ad00F4aE254019Be96d7AD5CD (vault owner)",
+      "to": "0xb3a6416e1d673547c8eBBeA4803B39078632cdf1",
+      "value": "0",
+      "data": "0xbbc733c06459de9d88e0f61db32db104d5d4fe50191a2ba2496039de381496dcab73606f0000000000000000000000009a7246bf2e1d6c4ad00f4ae254019be96d7ad5cd",
+      "explanation": "withdrawInKind(POS_USDG_CBBTC, owner). Only useful if the vault has positive unrealised profit P and enough loose dust >= fee; live b3a is underwater -> newProfit=0 -> no fee and no bug delta."
+    },
+    {
+      "stage": "pullDust",
+      "from": "0x9a7246bf2E1D6C4ad00F4aE254019Be96d7AD5CD (vault owner)",
+      "to": "0xb3a6416e1d673547c8eBBeA4803B39078632cdf1",
+      "value": "0",
+      "data": "pullTokens(0, cbBTC, dustAmount, owner)",
+      "explanation": "Later outbound transfer that would realize 20% of omitted fee leg if a prior profitable in-kind exit had occurred. Not reachable live (profit=0)."
+    }
+  ]
+}

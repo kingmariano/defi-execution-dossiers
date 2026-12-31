@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-291",
+  "protocol": "POWERCITY Core Protocol",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.12,
+  "min_capital_usd": 11.61,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Pending claimable rewards only $17.31 at pin (PLSX 2,551,795.94=$8.19, PXDC 2.5817=$2.83, HEX 3,042.36=$3.50, HEXDC 2.5961=$2.79; held as LQTYStaking gains, collector spot balances zero) vs exact break-even $298.16; 90% flash borrow yields $0.638 rewards minus $11.602 fee = -$10.964 net; optimal borrow is 0; net >=$5 requires pending $439.57",
+    "Dossier claim pending=0 at pin 28419668 false: missed LQTYStaking staked gains; pending was already $13.54 at 28419668 and $17.31 at 28435298; conclusion no-profit holds only because pending < break-even, not because pending=0",
+    "Fee accrual is event-driven via LQTYStaking increaseF_ETH/increaseF_LUSD, not time-linear: fork roll/warp 1/7/30/90/180 days changes pending by 0; no exact maturity date; last distribution block 28348758 (2026-12-19 17:15Z), last qualifying >=$298.16 event 2026-11-16 (43.3 days before pin); last 30d 6 collects $4.63-$108.59 all unprofitable; recent window 3/49 distribution blocks qualified",
+    "Trigger cannot be manufactured profitably: self-depositing rewards returns attacker ~4% (max share) while forfeiting ~96%; permissionless collect() is copycat-raceable and public mempool; wrapper collector/distributor sources unverified (bytecode stable + fork traced)",
+    "Current flash fee working capital $11.61 (fee WATT $11.602 + gas $0.0067), bridge onboarding ~$11.7 all-in; what flips verdict: live pending >= $439.57 (or WATT fee/pair depth drops >=3x lowering threshold) so one atomic attack nets >=$5"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,33 @@
+{
+  "pin_block": 26702791,
+  "tests": [
+    {
+      "name": "unprivileged verifyRollup eth_call",
+      "result": "reverts 'You are not a prover' (0x08c379a0 Error(string)); raw proof in gate_revert_proof.json"
+    },
+    {
+      "name": "addProver from attacker",
+      "result": "reverts OwnableUnauthorizedAccount(0x...bEEF) 0x118cdaa7; onlyOwner Safe 2/4"
+    },
+    {
+      "name": "addZkVerifier from attacker",
+      "result": "reverts OwnableUnauthorizedAccount(0x...bEEF)"
+    },
+    {
+      "name": "substituteBurn from attacker",
+      "result": "reverts 'RollupV1: You are not a burn substitutor'"
+    },
+    {
+      "name": "getZkVerifier(old key 0x122d2ac7...) on current bridge",
+      "result": "reverts 'RollupV1: ZK verifier does not exist'"
+    },
+    {
+      "name": "historical exploit reproduction",
+      "result": "public tx 0xf43a... paid 1,828,589.378132 USDC; tx 0xda88... paid 90,202.820016 USDC to 0xAa4985...; total 1,918,792.198148 USDC direct (1,918,793.198148 including 1 USDC burn); both sent by prover EOA 0x5343..."
+    },
+    {
+      "name": "no new settlement/upgrade logs",
+      "result": "Eth port 26030000..26702791: 636 logs; 435 Burned, 90 MintAdded, 14 RollupVerified, 97 unknown 0x948ecd82; after exploit block 26046439 only 16 Burned + 2 MintAdded; zero RollupVerified/Verifier*/Prover*/Upgraded after; last proxy log 26058633"
+    }
+  ]
+}

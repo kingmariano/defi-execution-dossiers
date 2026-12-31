@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-222",
+  "protocol": "HelmSwap",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.03,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Own-swap fee discount only, not profit: no third-party funds/victim; live code only deducts fee from caller's own input and sends to fixed treasury; caller retains less value than start in any closed cycle",
+    "Live fork round-trip at Base block 74761656 (100,000 USDC -> WETH -> USDC via Uniswap V3 0.05% pool) returns 99,840.531638 USDC with feeBps=3 = -$159.47 absolute (fee=25 returns 99,402.778927 = -$597.22); relative saving +$437.75 is not cash profit",
+    "Structural: one swap multiplies value by protocol*(venue fee/impact) factors <1; two-leg cycle compounds loss; no size yields positive absolute net. Dossier '+22 bps/$22 at 100k' and 'break-even $0.92' are relative-fee baselines, not absolute PnL",
+    "Base residual value is zero: router/executor ETH=0 and all 14 config Base-deployed majors + 14 common tokens balanceOf=0 on all four generations; leftoverIn sweep captures nothing",
+    "Flashloan cannot help: Aave/Uniswap/Balancer USDC liquidity verified but 5 bps lender fee on 100k adds -$50 to -$159.47 net; capital dust $0.03 << $500 so unnecessary"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

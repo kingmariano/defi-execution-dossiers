@@ -1,0 +1,123 @@
+{
+  "ex_id": "EX-05",
+  "protocol": "XION Finance (XION chain-level x/abstractaccount + cosmos-sdk x/auth unordered-tx replay)",
+  "chain": "XION (xion-mainnet-1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 27291157,
+  "state_checked_at": "2026-12-22T00:59:36Z",
+  "min_capital_usd": 0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDC -> Noble CCTP -> IBC usd-coin to xion-mainnet-1 -> XION DEX swap to uxion; or Ethereum USDC/WETH -> Axelar -> IBC axlUSDC/axlWETH; fee ~$1-5 + gas, 2-15 min, min ~$10-20; fallback CEX/Osmosis IBC; live quote UNVERIFIED (429). No profit to bridge.",
+  "bridge_route_chain_to_eth": "uxion -> XION DEX -> IBC usd-coin/axlUSDC -> Noble/Axelar -> Ethereum USDC -> ETH; or CEX; fee ~$1-5, 2-20 min, min ~$10; fallback Osmosis IBC; net $0 profit.",
+  "private_mempool": "None: CometBFT/Cosmos SDK public P2P mempool, no private RPC/builder. Mitigation: own sentry node/direct validator submit, timing; replay bytes are public and victim pays fee.",
+  "siblings": [
+    "XION mainnet xion-mainnet-1 chain-level x/abstractaccount + cosmos-sdk v0.55.2-rc1-xion.1: ~$20.66M supply TVL, live vulnerable code, $0 extractable now (exact-ns gate)",
+    "XION v35/testnet fix PR #746 / cosmos-sdk v0.55.2-xion.2: fixed, no value",
+    "No duplicate EX dossier or prior report overlaps XION"
+  ],
+  "blockers": [
+    "Exact nanosecond gate: replay requires prior execution then block.Time.UnixNano() == timeout_timestamp.UnixNano(); CometBFT v0.40 block time is validator median precommit timestamp and block.Time > LastBlockTime; unprivileged actor cannot manufacture equality",
+    "No identified signed unordered victim tx with predictable/future matching timeout; random collision ~1e-9 per block (~3.6e-7 over 10 min max TTL), effectively 0 for nanos=0 timeouts",
+    "No private mempool or timestamp influence exists for ordinary users; only privileged validator/consensus participation could try",
+    "Live node still v34.0.0-sec / v0.55.2-rc1-xion.1 at height 27292438 (2026-12-22T00:59:36Z) with upgrade_plan null; fix not deployed"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract/consensus: exact-equality unordered replay path exists on live v34.0.0-sec but is not triggerable by unprivileged actor",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; monitor upgrade_plan; scripts abort on fixed build"
+    },
+    {
+      "risk": "Smart contract: natural nanosecond block-time collision or validator median timestamp influence",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No permissionless mitigation; observed ns precision; median-time rule"
+    },
+    {
+      "risk": "Market/victim: no signed unordered victim tx with matching predictable timeout exists in evidence",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Need actual victim orderflow; none found; expected profit $0"
+    },
+    {
+      "risk": "Execution: wrong chain/build, expired timeout, public RPC 403/rate limit, node catching up",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "run.sh preflight chain-id/build/plan/timeout, dry-run default, CONFIRM_BROADCAST gate, own node option"
+    },
+    {
+      "risk": "MEV/copycat: identical public TxRaw bytes can be copied/replayed by any observer",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "No proprietary edge; own sentry node/timing; victim pays fee; moot without trigger"
+    },
+    {
+      "risk": "Bridge/exit: CCTP/IBC/Axelar delay or pause, thin XION DEX, fee/minimum exceeds dust",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fallbacks CEX/Osmosis IBC; no profit to repatriate ($0 net)"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized transaction replay/interference, sanctions/KYC, exploitable conduct",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; read-only analysis; NO-GO"
+    },
+    {
+      "risk": "Counterparty/admin: validator set and governance can upgrade to v35 or alter block timestamp policy; .sec commit not public",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor current_plan/version; version guard; annotate equivalence via public v34.0.0 tag"
+    },
+    {
+      "risk": "Worst-case loss: $0 principal; operational/legal exposure plus <$0.01 relayer gas if attempted; bridge fees $1-5 if attempted",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Do not broadcast; dry-run only; no funds at risk"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/replay_unordered_tx.py",
+    "broadcast/run.sh",
+    "broadcast/sign_unordered_tx.py",
+    "evidence/calculations_and_verification.md",
+    "evidence/observed_block_times.json",
+    "evidence/poc/TestUnorderedTxRejectedAtExactTimeout.go",
+    "evidence/poc/dossier_poc_test_v34.log",
+    "evidence/raw/block_pinned_27291157_rpc.json",
+    "evidence/raw/current_plan_live.json",
+    "evidence/raw/github_tag_ref_v34.0.0.json",
+    "evidence/raw/latest_block_rest.json",
+    "evidence/raw/node_info_live.json",
+    "evidence/raw/rpc_status_live.json",
+    "evidence/raw/staking_pinned_27291157.json",
+    "evidence/raw/supply_pinned_27291157.json",
+    "evidence/source/cosmos-sdk_bank_tx.proto",
+    "evidence/source/cosmos-sdk_signing.proto",
+    "evidence/source/cosmos-sdk_tx.proto",
+    "evidence/source/cosmos-sdk_v0.55.2-xion.1_x_auth_ante_sigverify.go",
+    "evidence/source/cosmos-sdk_v0.55.2-xion.1_x_auth_keeper_keeper.go",
+    "evidence/source/cosmos-sdk_v0.55.2-xion.1_x_auth_module.go",
+    "evidence/source/fix746_commit_github.json",
+    "evidence/source/v34.0.0_app_app.go",
+    "evidence/source/v34.0.0_go.mod",
+    "evidence/source/v34.0.0_x_abstractaccount_ante.go",
+    "evidence/source_sha256.txt",
+    "verdict.json"
+  ]
+}

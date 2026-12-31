@@ -1,0 +1,122 @@
+{
+  "ex_id": "EX-308",
+  "protocol": "GhostMarket",
+  "chain": "Neo N3",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 16135635,
+  "state_checked_at": "2026-12-30T01:45:53Z",
+  "min_capital_usd": 5.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 6.52,
+  "max_profit_usd": 6.52,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Binance deposit (free; L1 gas ~$0.02) -> ETH/USDT 0.1% -> buy GAS/USDT (live ticker 0.839/ask 0.840; min notional 5 USDT, lot 0.1) -> withdraw GAS on NEO3 (fee 0.05 GAS, min 0.1 GAS, 5 conf) to N3 address. Fallback OKX GAS-N3 (fee 0.071, min 2) / HTX (min 0.1) or non-custodial Neo X native bridge + Chainlink CCIP (live quote UNVERIFIED).",
+  "bridge_route_chain_to_eth": "N3: drain GM -> Flamingo Router GM->FLM (pair 0xf23221a92c29beffbea6e46c681c8380d9794579, 0.3% fee) -> FLM->GAS (pair 0x171d791c0301c332cfe95c6371ee32965e34b606) gives 8.70063627 GAS via live getAmountsOut. Deposit GAS to Binance NEO3 (free) -> sell GAS/USDT at bid 0.837 (top bid 1250 GAS; 0.1% taker) -> withdraw USDT Ethereum ERC20 (fee 0.60 USDT, min 5) -> Uniswap V3 USDT->ETH (0.05% + ~$0.02 L1 gas). Fallback Arbitrum USDT withdrawal (~0.30 USDT) + swap/bridge, OKX/HTX, or Neo X/CCIP (UNVERIFIED live quote). Net $6.52 after all costs.",
+  "private_mempool": "Neo N3 has no private mempool/Flashbots-style relay. Mitigation: offline sign, submit sendrawtransaction directly to own/trusted N3 RPC node immediately before next ~15s block, keep signed hex private; package defaults to dry-run and requires CONFIRM_BROADCAST=YES. Copycat front-run loses only gas/funding (~$0.06); no principal locked.",
+  "siblings": [
+    "GhostMarket Incentives 0x77ea91034026654ba85ab0042dcc43b91ac6e442 (Neo N3): 1,504.27956327 GM; live HALT+Transfer at block 16135635; est. $7.28 gross / $6.52 net",
+    "GFUND 0xb91888ba149f267ad91817822bf2adaa0e3aa697 (Neo N3): 7,426,163.22 GM + FLM; withdraw reverts on BANK claim insufficiency; 0 extractable via public path",
+    "BANK 0xb938375178f780e6f38937a7b5d35fc3bbcf9e7c (Neo N3): 33,625.43 GM; claimMintingRewards gated to GFUND calling script; 0",
+    "Exchange 0xcc638d55d99fc81295daccbaf722b84f179fb9c4 (Neo N3): 53.55 GM + 10,269.96 FLM + 10.62 GAS; bid/offer witness checks; 0",
+    "EVM ERC20Incentive family (Ethereum/BSC/Polygon/Avalanche/Base/Neo X; legacy Polygon 0x8bd85e91... 9,764 old GM, Ethereum 0x3417e77e... 20,000 old GM): claim() pays only availableIncentives[msg.sender], owner-only allocation; no public sweep; 0",
+    "ExchangeWrapperCore legacy EVM wrappers: latent transferChange sweep requires stranded balance; dossier balance checks found 0 ETH/no valuable tokens; 0 currently",
+    "Duplicates: pocs/INDEX.csv only EX-308 for GhostMarket; no prior EX-01..EX-223 GhostMarket report; no overlap with EX-51/EX-400/EX-401 or EX-371/EX-150"
+  ],
+  "blockers": [
+    "Non-blocking externality: CEX off-ramp depends on Binance/OKX KYC and availability; fee values from public trackers (live authenticated quote UNVERIFIED); net stays >=$5 unless fixed off-ramp costs rise >~$2.2",
+    "Non-blocking externality: Neo N3 has no private mempool; public submit exposes recipient to copycat front-run (worst-case loss ~$0.06 gas/funding, no principal)",
+    "One-shot drain: balance 150,427,956,327 GM is consumed on first success; no repeat/new incentive deposits since block 6,328,211 (loops=0)"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Incentives/GM upgraded or paused before execution, NEF mismatch or hidden guard",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks update counters 5/4, NEF checksums, isPaused=false, safe=false, simulation HALT+Transfer; abort on mismatch; execute quickly"
+    },
+    {
+      "risk": "Smart contract: VM/simulation differs from signed mainnet tx or GM transfer returns false",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Exact HALT+Transfer simulation; negative controls direct GM.transfer and wrong from fail; deployed NEF matches dossier script sha; tx atomic/reverts or funds remain recoverable"
+    },
+    {
+      "risk": "Market: FLM/GAS reserves/price move before swaps; slippage on 2-hop exit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Recompute Router.getAmountsOut on-chain at execution; 1% amountOutMin; pairs hold ~4.7k GAS/6.99M FLM and 55k GM/488k FLM vs $7 trade; abort/revert if >1% move"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong network/fee, key handling, CEX deposit/withdraw outage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Env-only key/RPC, CONFIRM_BROADCAST gate, preflight simulation, exact fee calculations, retries/fallback RPC; CEX fallback OKX/HTX; no keys in files"
+    },
+    {
+      "risk": "MEV/front-run: copycat observes public N3 tx and replaces recipient; no private relay",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Offline sign and submit directly to own/trusted node just before block; minimal pre-funding; worst-case loss limited to gas/funding ~$0.06"
+    },
+    {
+      "risk": "Bridge/CEX: Binance KYC/sanctions/withdrawal freeze, fee change, USDT ERC20 network issue",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Small $5-11 amounts, self-custody destination; fallback Arbitrum USDT/OKX/HTX or non-custodial Neo X/CCIP; verify fees at execution"
+    },
+    {
+      "risk": "Regulatory/legal: characterization/AML review of drain proceeds at CEX",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only research; user self-signs; small amount; use self-custody/legal review before CEX off-ramp"
+    },
+    {
+      "risk": "Counterparty/admin: GhostMarket owners can pause/update Incentives; exchange counterparty risk",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks paused/update counters; no admin role required by attacker; quick execution; CEX fallback"
+    },
+    {
+      "risk": "Token behavior: NEP-17 GM/FLM/GAS transfer semantics, pair fee/K-invariant or fund-fee skim",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Simulation exact Transfer; pair balanceOf==reserves; Flamingo pair source verified 0.3% fee; amountOutMin bound; live Router quote matches math"
+    },
+    {
+      "risk": "Worst-case loss: failed/front-run tx spends only gas/funding (~$0.06); no locked principal",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run first; separate drain/swap tx; retain GM/FLM/GAS on failure; retry; do not pre-fund excess GAS"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/drain.js",
+    "broadcast/package.json",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/code_verification.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/dry_run_drain.log",
+    "evidence/flashloan_proof.json",
+    "evidence/live_prices_gas.json",
+    "evidence/neo_fresh_state.json",
+    "evidence/router_quote.json",
+    "evidence/siblings.json",
+    "evidence/siblings_balances.json",
+    "verdict.json"
+  ]
+}

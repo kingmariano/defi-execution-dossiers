@@ -1,0 +1,168 @@
+{
+  "ex_id": "EX-89",
+  "protocol": "Cozy V2",
+  "chain": "Optimism",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 161275521,
+  "state_checked_at": "2026-12-24T22:03:39Z",
+  "min_capital_usd": 0,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD USDC.e available 781,044.93 (5 bps; fork-tested borrow 1,000 USDC.e premium 0.5 repaid) / Balancer Vault 4,703.76 (0 fee) / Uni V3 0.05% pool 35,695.73; none can be repaid atomically because all Sets PAUSED block CPT purchase and UMA liveness is 432,000s (5d) with 500 USDC.e bond/proposal",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "NEAR Intents 1Click exact quote: 0.01 ETH -> 0.009987719864427788 OP ETH (minAmountOut 0.00988784266578351, ETA ~50s, withdrawFee 0.000000262522 ETH, USD in $15.6614/out $15.6422); fallback Superbridge/CEX OP deposit.",
+  "bridge_route_chain_to_eth": "USDC.e -> WETH/ETH on Optimism Uniswap V3 (0.05% pool 0x85149247691df622eaF1a8Bd0CaFd40BC45154a9 has 35,695.73 USDC.e; 0.30% pool 48,610.05) then 1Click exact quote 0.01 OP ETH -> 0.009953017123905788 ETH (minAmountOut 0.00985348695266673, ETA ~44s, withdrawFee 0.000035 ETH); fallback Superbridge or CEX.",
+  "private_mempool": "Optimism OP Stack FCFS sequencer, no public mempool and no Flashbots/MEV Blocker relay; submit direct to sequencer RPC (RPC_URL) or own node; Router path is atomic single tx; at pin no victim/copycat opportunity.",
+  "siblings": [
+    {
+      "target": "Cozy Set main 0x17705474203F7ff7ba8a940c433AB43D1F58E249",
+      "chain": "Optimism",
+      "address": "0x17705474203F7ff7ba8a940c433AB43D1F58E249",
+      "status": "PAUSED_4,168.126922_USDCe_7_markets_9_pending_owner_redemptions"
+    },
+    {
+      "target": "Cozy Set 0x426713c9E9522Bd840b8506BC14a3fE761A5fBd8",
+      "chain": "Optimism",
+      "address": "0x426713c9E9522Bd840b8506BC14a3fE761A5fBd8",
+      "status": "PAUSED_1,150.675622_USDCe_1_triggered_market"
+    },
+    {
+      "target": "Cozy Set 0x09947441e3F379Ed98cDEdE84c6E38D77Bb73c84",
+      "chain": "Optimism",
+      "address": "0x09947441e3F379Ed98cDEdE84c6E38D77Bb73c84",
+      "status": "PAUSED_50.000000_USDCe_2_active_markets"
+    },
+    {
+      "target": "Cozy Set 0xCd1889f7DeB404D489678fB9C243B41Ca1321d40",
+      "chain": "Optimism",
+      "address": "0xCd1889f7DeB404D489678fB9C243B41Ca1321d40",
+      "status": "PAUSED_0.502501_USDCe_1_active_market"
+    },
+    {
+      "target": "Cozy Set 0xbbf3a80c2ec900d877c13302f4407df08AeFfd28",
+      "chain": "Optimism",
+      "address": "0xbbf3a80c2ec900d877c13302f4407df08AeFfd28",
+      "status": "PAUSED_24.897443_stataOptUSDC_30_active_markets"
+    },
+    {
+      "target": "CozyRouter 0x562460D8cFB40Ada3eA91d8Cf98eAF25D53d53D8 + 3 old router generations",
+      "chain": "Optimism",
+      "address": "0x562460D8cFB40Ada3eA91d8Cf98eAF25D53d53D8",
+      "status": "LIVE_BUG_no_connector_receiver_pending_redemption_connector_USDCe_0"
+    },
+    {
+      "target": "4 UMATrigger instances 0xacd1/0xb634/0xeaad/0xeb66",
+      "chain": "Optimism",
+      "address": "0xacd105feea362d5c27caaba0b45f53d91b92de27",
+      "status": "LIVE_BUG_bond_500_USDCe_window_432000s_Sets_paused"
+    }
+  ],
+  "blockers": [
+    "All 12 Cozy Sets are PAUSED at pin 161275521 (setState()==1); deposit(uint256,address) and purchase(uint16,uint256,address) revert on every Set with selector 0xbaf3f0f7 = InvalidState() (live eth_call + fresh fork test 3/3), so CPT protection cannot be acquired and the UMA fake-YES path cannot start.",
+    "Full pending-redemption scan all 12 Sets ids 0..399 via real getter redemptions(uint256) selector 0xbeb65893 finds 9 pending only on main Set (ids 11,18,43,56,59,63,70,81,87), every one receiver==owner EOA, 0 with receiver==connector; connector USDC.e balance 0; fresh fork test completeRedeem(11) pays owner 0.058375 USDC.e and attacker 0; Router aggregate(completeWithdraw+unwrap) pays attacker 0.",
+    "Both gates require privileged/victim action that cannot be manufactured permissionlessly: Set owner must unpause (owner-only) for UMA path, or a victim must queue a Router redemption with receiver==connector; neither exists at pin.",
+    "Even if a Set were unpaused, UMA path is non-atomic with 432,000 s (5-day) liveness and 500 USDC.e bond per proposal (+ ~$67 premium on main Set $4,168.13 => ~$566.69 peak capital > $500 budget), so it would be capital_gated/maturity_gated, not executable within budget now."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Cozy Set source unverified on explorers; runtime-behavior assumptions",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Runtime hashes unchanged vs dossier/historical blocks; fresh fork test 3/3 PASS at pin; retained historical positive fork logs; no proxy upgrade of Set impl"
+    },
+    {
+      "risk": "Market: CPT premium/utilization, Set reserve, stataOptUSDC value, USDC.e depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live reserves/bond/window pinned; no trade at pin; exit via deep OP Uniswap V3 USDC.e/WETH pools (35.7k/48.6k USDC.e)"
+    },
+    {
+      "risk": "Execution: public OP RPC rate limits (429), tx revert, gas spikes",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use dedicated/paid OP RPC; preflight eth_call; gas ~$0.00048 per 300k tx; execute script aborts while paused"
+    },
+    {
+      "risk": "MEV/front-run/copycat: Router victim redemption race or UMA proposal dispute",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "OP FCFS sequencer direct submission; atomic Router tx; no victim now; UMA proposer monitors 5-day dispute window and bond risk"
+    },
+    {
+      "risk": "Gate/owner: Set owner never unpauses or re-pauses during 5-day UMA window",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Cannot manufacture; monitor setState/owner txs; gate is decisive blocker at pin (NO-GO)"
+    },
+    {
+      "risk": "Bridge: 1Click quote expiry/solver delay; OP withdrawal delay",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Small gas-only transfer now; re-quote; fallback Superbridge or CEX"
+    },
+    {
+      "risk": "Regulatory/legal: exploit characterization, KYC on CEX fallback",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless on-chain bug; non-custodial 1Click primary; CEX only with KYC"
+    },
+    {
+      "risk": "Counterparty/admin: owner admin keys unpause then front-run/censor our action",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "If unpaused, atomic buy+propose; monitor sequencer; no privileged access"
+    },
+    {
+      "risk": "Token behavior: stataOptUSDC static aToken exchange/redemption if draining stata Set",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify static wrapper rate/redemption at execution time; nominal residual small ($24.90)"
+    },
+    {
+      "risk": "Worst-case loss: $0 now; if attempting after unpause, premium ~$67 + UMA bond $500/proposal (up to $1,067 for 2 markets) + gas at risk",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not attempt at pin; if gate flips, size against $500 budget and accept bond/premium lock and dispute risk"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/CozyExploit.s.sol",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/CozyFreshPin.t.sol",
+    "evidence/block_pin.json",
+    "evidence/bridge_quotes_1click.json",
+    "evidence/clone_codehashes_pin.json",
+    "evidence/codehashes_pin.json",
+    "evidence/defillama_prices.json",
+    "evidence/economic_summary.json",
+    "evidence/factory_logs_161272612_161275521.json",
+    "evidence/flashloan_providers_pin.json",
+    "evidence/forge_fresh_pin.log",
+    "evidence/forge_router_historical.log",
+    "evidence/forge_script_preflight.log",
+    "evidence/forge_uma_historical.log",
+    "evidence/fresh_state_summary.json",
+    "evidence/historical_txs_receipts.json",
+    "evidence/op_gas_and_l1_fee.json",
+    "evidence/pending_redemptions_pin.json",
+    "evidence/purchase_deposit_reverts_pin.json",
+    "evidence/sets_state_pin.json",
+    "evidence/siblings_and_overlap.json",
+    "evidence/uma_trigger_fields_pin.json"
+  ]
+}

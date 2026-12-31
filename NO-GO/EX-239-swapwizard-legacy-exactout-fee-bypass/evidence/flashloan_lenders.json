@@ -1,0 +1,49 @@
+{
+ "source": "live eth_call at BSC/Polygon (Aave V3 Pools / aTokens / Balancer V2 Vault) during 2026-12-30 verification",
+ "hypothesis": "atomic flashloan of tokenIn (WBNB/WPOL) to execute exactOut bypass and repay from exit proceeds",
+ "lenders_bsc": [
+  {
+   "provider": "Aave V3 BSC Pool",
+   "pool": "0x6807dc923806fE8Fd134338EABCA509979A7e0cB",
+   "asset": "WBNB",
+   "aToken": "0x9B00a09492a626678E5A3009982191586C444Df9",
+   "aToken_underlying_balance_exact": "124924075229197952093129",
+   "flashloan_premium_total": 5,
+   "fee_bps": 5,
+   "borrow_for_1000_USDT_wei": 2192072635595706486,
+   "fee_wei": 1096036317797853,
+   "total_owed_wei": 2193168671913504339,
+   "reverse_exit": "sell 1000 USDT back to WBNB on DEX loses pool fee/spread, yields < borrowed principal; cannot repay"
+  },
+  {
+   "provider": "Balancer V2 Vault",
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "asset": "WBNB",
+   "vault_WBNB_balance_wei": 435286748097377,
+   "fee_bps": 0
+  }
+ ],
+ "lenders_polygon": [
+  {
+   "provider": "Aave V3 Polygon Pool",
+   "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+   "asset": "WPOL 0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+   "aToken": "0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97",
+   "aToken_underlying_balance_exact": "28369289705529222031941296",
+   "flashloan_premium_total": 5,
+   "fee_bps": 5,
+   "borrow_for_1000_USDC_wei": 18766221139587693687429,
+   "fee_wei": 93831105697938468437,
+   "total_owed_wei": 18860052245285632155866,
+   "reverse_exit": "sell 1000 USDC back to WPOL on DEX loses pool fee/spread, yields < borrowed principal; cannot repay"
+  },
+  {
+   "provider": "Balancer V2 Vault",
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "asset": "WPOL",
+   "vault_WPOL_balance_wei": 877599506632527158700283,
+   "fee_bps": 0
+  }
+ ],
+ "final_determination": "impossible to profit / not value extraction: bypass only waives 10 bps of own swap input; max $0.50 fee saving at $500 budget (<$5); $5 saving requires $5,000 notional (> budget) and still $0 net profit; flashloan round-trip cannot repay principal+fee after AMM fees/spread"
+}

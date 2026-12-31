@@ -1,0 +1,96 @@
+{
+ "pinned_block": 26740814,
+ "pinned_block_hash": "0xca6001333b264df21bf053f26a61fc0c2ab8d045c3a181408a9d5d9e004f9215",
+ "pinned_timestamp": 1798605851,
+ "pinned_time_utc": "2026-12-30T04:44:11Z",
+ "dossier_pin_block": 26725085,
+ "gas": {
+  "gas_units_est": 2256932,
+  "fork_test_gas": 2235932,
+  "extra_tx_base": 21000,
+  "gas_price_wei": 58357531,
+  "base_fee_wei": 58894251,
+  "gas_eth": 0.000131708979154892,
+  "eth_usd": 1539.05,
+  "gas_usd": 0.20270670436833654,
+  "breakeven_gwei": 0.24406431164860337
+ },
+ "eth_usd_source": "Chainlink ETH/USD aggregator 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419 answer 153905000000 at block 26740814; WETH Oracle getPrice 153905000000",
+ "margin_pool_values_usd": {
+  "USDC": 0.847765,
+  "WETH": 2.834345261e-09,
+  "APE": 6.539785157440998e-09,
+  "WBTC": 214.7540523911149,
+  "wstETH": 29.192959993391877,
+  "SAMB1": 50.52000000000051,
+  "SAMB2": 2.522700000000388
+ },
+ "latent_total_nominal_usd": 296.9897123845077,
+ "usdc_drain": {
+  "stored_before": 847764,
+  "stored_live_pin": 847765,
+  "actual_live_pin": 847865,
+  "max_payout_units": 847766,
+  "max_net_units": 847765,
+  "gross_usd": 0.847765,
+  "gas_usd": 0.20270670436833654,
+  "net_usd": 0.6450582956316635
+ },
+ "flashloan": {
+  "provider": "Aave V3 Pool 0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2",
+  "asset": "USDC 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  "premium_bps": 5,
+  "premium_pct": 0.0005,
+  "pool_USDC_liquidity": 221.507772,
+  "required_margin": 1e-06,
+  "repayment_with_fee": 1.00005e-06,
+  "fee_on_required": 5e-10,
+  "determination": "unnecessary: principal 1 micro-USDC ($0.000001) + gas $0.203 cannot be flashloaned as ETH; Aave fee 5e-11 USDC; flashloan adds contract complexity/gas for no capital benefit"
+ },
+ "min_capital": {
+  "usdc_margin": 1e-06,
+  "eth_gas": 0.20270670436833654,
+  "all_in": 0.20270770436833654
+ },
+ "loopable": false,
+ "loops": 0,
+ "maturity_days": 0.13598379629629628,
+ "next_expiry": {
+  "timestamp": 1798617600,
+  "utc": "2026-12-30T08:00:00Z",
+  "seconds_from_pin": 11749,
+  "dispute_blocks": 1
+ },
+ "competitor": {
+  "address": "0xfa4E1215C3a2D87c7B7A4846917edB724a634E2e",
+  "pricer": "0xefbb9eaa2661dde11438a4c7ddf3977cb8dd3901",
+  "underlying": "0xae78736Cd615f374D3085123A210448E74Fc6393 (rETH)",
+  "otoken": "0x462C21260a1e68A333fc10164C35c8B6Dd381E4b",
+  "expiry": 1798617600,
+  "setup_blocks": "26740087-26740094",
+  "deposit": "1 micro-USDC; 1e8 oTokens minted",
+  "impact": "already holds 1 USDC of stored balance; will redeem at expiry unless front-run"
+ },
+ "gating_checks": {
+  "WBTC_stored_sats": 232316,
+  "wstETH_stored_wei": 7351799290237699,
+  "SAMB1_stored_wei": 2000000000000019839160,
+  "SAMB2_stored_wei": 300000000000046140334,
+  "WBTC_pricer": "0xFC988789fC586B8f1d5E03825a9F3614309FB0B7 (ManualPricer, bot 0x482b8cBaAfe5b9145Dc2F7841837d6D1DB0bfC7f EOA)",
+  "wstETH_pricer": "0x00E81211cE0Fa2A46A2838d6B4861b5Bdb5cc87F (ManualPricer, same bot)",
+  "SAMB_pricers": "0xa1b7E5D06ad511a84c014cD503101f50186559Bb / 0x32bCcc996b090604CAEC52E231DA3aF8E55DcecD (ManualPricer, bot 0x7fE58844D077ABfAa29Fcba41AC8e03C4896114c 2/4 Safe)",
+  "whitelisted_pricers": [
+   "ChainlinkPricer 0x4A355AEcB08A381281cfFb801799faAF025a7EfB (only WETH aggregator 0x5f4e...8419 set; getPrice(WBTC) reverts)",
+   "UniswapPricer 0x3e7DFF38E9d216607e9B5A3c7c35e3E431276e75 (no WBTC pool; getPrice(WBTC) reverts)"
+  ],
+  "replacement_attempts": "setAssetPricer(WBTC, ChainlinkPricer/UniswapPricer/other ManualPricer) all revert; ManualPricer.setExpiryPriceInOracle attacker revert; fork test confirms"
+ },
+ "source_facts": [
+  "Oracle.setAssetPricer permissionless only when assetPricer[_asset]==0 and stablePrice==0; existing pricer branch requires new pricer whitelisted and getPrice>0",
+  "Whitelist.whitelistProduct permissionless given whitelisted collateral and positive underlying/strike price",
+  "OtokenFactory.createOtoken permissionless for whitelisted product, expiry>now aligned 08:00 UTC",
+  "Controller._redeem requires isDisputePeriodOver(underlying/strike/collateral, expiry) hence WBTC/wstETH/SAMB collateral payout blocked without collateral expiry price",
+  "MarginPool.transferToUser uses SafeMath-sub assetBalance[_asset] so max payout capped at stored balance 847,765 (+1 deposit)"
+ ],
+ "conclusion": "NO-GO: max gross 0.847765 USDC < $5; net ~$0.6446 at live gas; latent $297 nominal gated; competitor active for same residual; non-loopable"
+}

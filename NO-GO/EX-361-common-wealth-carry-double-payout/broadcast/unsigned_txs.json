@@ -1,0 +1,26 @@
+{
+ "generated_at_utc": "2026-12-30T05:28:31Z",
+ "note": "EX-361 NO-GO. Unsigned tx templates only. Both functions use msg.sender; only an existing investor account with ended stake + unclaimed historical payout entitlement (reference holder 0xA6e5...) can call. Fresh attacker addresses revert/no entitlement. Keys only from env; never sign/broadcast automatically.",
+ "chainId": 8453,
+ "pinned_block": 77062031,
+ "txs": [
+  {
+   "step": 1,
+   "description": "StakingForDiscount.unstake(tSPAX fund) \u2014 converts ended stake to PreviousStake, increases past discount 633->1995 bps; requires msg.sender to own ended stake",
+   "from": "0xQUALIFYING_HOLDER_PLACEHOLDER",
+   "to": "0x5E71a0c7022D02639dFfAA386a0044c51b3B339b",
+   "value": "0",
+   "gasLimit": 250000,
+   "data": "0xf2888dbb000000000000000000000000dddf2d5bd302ebdf72ca29800cd55b4d27787069"
+  },
+  {
+   "step": 2,
+   "description": "InvestmentFund.withdraw() \u2014 pays recomputed entitlement 1,461.537160 USDC (extra 199.160941 USDC) to msg.sender; requires msg.sender to be same qualifying holder (userNextPayout=6, carryCollected6/7 true)",
+   "from": "0xQUALIFYING_HOLDER_PLACEHOLDER",
+   "to": "0xdddf2D5BD302eBdf72CA29800Cd55B4d27787069",
+   "value": "0",
+   "gasLimit": 300000,
+   "data": "0x3ccfd60b"
+  }
+ ]
+}

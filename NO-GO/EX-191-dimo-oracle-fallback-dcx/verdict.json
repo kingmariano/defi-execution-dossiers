@@ -1,0 +1,155 @@
+{
+ "ex_id": "EX-191",
+ "protocol": "DIMO",
+ "chain": "Polygon",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99624301,
+ "state_checked_at": "2026-12-24T19:53:04Z",
+ "min_capital_usd": 218.83,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (zero fee, 300,000 WMATIC final pump/mint/reverse tx; fork-tested at block 99624301); full attack non-atomic because 125 tick-moving rotation swaps need 125 distinct blocks. Aave V3 Polygon aWMATIC 28,307,492.51 WMATIC liquidity, 5 bps=150 WMATIC higher fee also fork-tested",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -218.83,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Polygon: primary CEX (ETH ERC20 deposit ~minutes, sell to POL/USDC, withdraw POL Polygon, account-dependent fee UNVERIFIED); on-chain fallback Polygon PoS RootChainManagerProxy 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77 (verified 2949 bytes ETH) + ChildChainManagerProxy 0xA6FA4fB5f76172d178d61B04b0ecd319C5d1C0aa (verified 2949 bytes Polygon); legacy ERC20Predicate 0x40ec5B33f54e0E8A33D975bc9230c2DEF113faDa had zero code at pin and must not be used; gas token POL (WMATIC 0x0d50...1270) bought/swapped on Polygon; ~$1-5 fixed bridge/CEX cost",
+ "bridge_route_chain_to_eth": "NONE for profit asset: DCX 0x7186F9aC35d24c9a4cf1E58a797c04DF1b334322 is non-transferable (transfer onlyRole TRANSFERER_ROLE, approve/transferFrom revert InvalidOperation, burn onlyRole BURNER_ROLE, no redeem/withdraw, no DEX pair/market/bids), so realizable value $0 and no asset can be bridged/repatriated; residual WMATIC/DIMO can be swapped to USDC via Uniswap V3 0xB6e5...FcB and bridged/CEXed, but attack is a net ~$218.83 loss",
+ "private_mempool": "Polygon PoS has a public mempool; no verified Flashbots/MEV-Blocker private relay for Polygon. Use direct/own node or trusted private RPC for the 125 tiny rotation swaps (low value individually) and submit the final pump/mint/reverse transaction atomically via Balancer flashloan; copycat cannot profitably partial-steal an atomic net-negative tx (worst case gas/revert). bloXroute Protect Polygon endpoint UNVERIFIED. Never store key-bearing URLs in files.",
+ "siblings": [
+  {
+   "target": "DIMO DimoCredit + TwapV3 DIMO/WMATIC pool",
+   "chain": "Polygon",
+   "address": "DCX 0x7186F9aC35d24c9a4cf1E58a797c04DF1b334322; pool 0x41e64a5Bc929fA8E6a9C8d7E3b81A13b21Ff3045; TwapV3 0x9F69397e4DA560A5189d8cEC1f2c0B6354d48c01",
+   "liquidity_or_cap": "pool 163,868.81 WMATIC + 822,089.39 DIMO (~$17.7k)",
+   "estimated_extractable": "$0 realizable (DCX non-transferable/no exit); face 1M DCX=$1,000 at contract accounting rate but not cash",
+   "status": "LIVE, fork-proven at fresh block 99624301",
+   "evidence": "evidence/live_state_raw.json; evidence/fork_fresh_rotation_mint.log"
+  },
+  {
+   "target": "Other NormalizedPriceProvider consumers",
+   "chain": "Polygon",
+   "address": "provider 0x5d6CF6603f74Dea0037A18456Db4b8093e3FE22c",
+   "liquidity_or_cap": "single oracle source TwapV3",
+   "estimated_extractable": "$0",
+   "status": "No other consumer path found",
+   "evidence": "evidence/live_state_raw.json"
+  },
+  {
+   "target": "DIMO token/staking/vesting contracts on Polygon/Ethereum/Base",
+   "chain": "Polygon/Ethereum/Base",
+   "address": "Staking proxy 0xB4538A8D6AFab2849Ef78D08D49Dc1cc5AC2eD83; 6 legacy vestings; legacy Stake 0xaa32...",
+   "liquidity_or_cap": "14.47M DIMO staked + ~4.39M vesting + 300k legacy",
+   "estimated_extractable": "$0 via this bug (role/beneficiary gated, no DCX path)",
+   "status": "Checked unrelated value holders",
+   "evidence": "dossier lineage; live state checked no DIMO/WMATIC pool path on Ethereum/Base"
+  },
+  {
+   "target": "Duplicate check EX-191",
+   "chain": "All",
+   "address": "pocs/INDEX.csv row EX-191 only",
+   "liquidity_or_cap": "n/a",
+   "estimated_extractable": "$0 duplicate/overlap",
+   "status": "No other DIMO EX-01..EX-83 report or sibling dossier",
+   "evidence": "pocs/INDEX.csv grep"
+  }
+ ],
+ "blockers": [
+  "NO-GO economics/no-exit: DCX is non-transferable (transfer onlyRole TRANSFERER_ROLE, approve/transferFrom revert InvalidOperation, burn onlyRole BURNER_ROLE, no redeem) and has no DEX pair, bid, or observable market; realizable value $0",
+  "Executing 1,000,000 DCX at block 99624301 costs 3,900.297783 WMATIC = $218.48 + ~$0.35 gas = $218.83 net (verified fresh fork); net result is -$218.83 with $0 realizable, max_profit $0",
+  "Dossier face-value gains ($781 at 1M DCX from $1,000 accounting face, $9,746 at 10M) rely on an unverified off-chain buyer/partner paying $0.001/DCX; DIMO's own $0.0001 reference makes 1M DCX worth only $100 < $218.83 cost and still has no observable buyer",
+  "Bug itself is live and fork-proven at block 99624301: 125 tick-moving writes (minimum 125 distinct blocks; same-block negative control writes <=1) make observe([1800,0]) revert OLD and TwapV3 fall back to spot; NO-GO is economic, not a false positive",
+  "What would flip: an observable liquid buyer or on-chain redemption/sink paying >=$0.00022/DCX net of transfer/exit costs; none exists now. Balancer flashloan (0% fee) makes min capital $218.83 <= $500 but cannot create an exit"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: TwapV3/pool fixed, pool cardinality changed, or observe fallback removed before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Re-check codehashes, observationCardinality=125/125, observe(1800) behavior on fresh fork immediately before any tx; abort if changed"
+  },
+  {
+   "risk": "Smart contract: observation ring refills before finalize (fallback window ~25.9 min) or a rotation swap fails to move tick/write",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Verify observationIndex advances per distinct block; finalize within window; abort/re-rotate on failure"
+  },
+  {
+   "risk": "Smart contract: DimoCredit proxy upgraded or receiver/rate/provider changed",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Read ERC1967 implementation slot/impl codehash, receiver, dimoCreditRate, provider before execution; mint path currently public/unprivileged"
+  },
+  {
+   "risk": "Market: DIMO/WMATIC pool state/liquidity changes raising pump roundtrip loss above $219 or DIMO price moves",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Re-simulate full flashloan tx on fresh fork; cap own loss budget; monitor pool balances"
+  },
+  {
+   "risk": "Execution: Polygon gas spike, RPC failure, partial rotation waste",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Gas cap (~$1), reliable archive RPC, direct/private endpoint, idempotent rotation, abort/sweep helper on failure"
+  },
+  {
+   "risk": "MEV/front-running: copycat causes final atomic tx revert or races rotation",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Atomic Balancer flashloan tx; no positive edge to steal; private endpoint; worst case gas/rotation spend only"
+  },
+  {
+   "risk": "Bridge/funding: ETH->Polygon CEX/bridge delay or fee; legacy ERC20Predicate has zero code at pin",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Use verified RootChainManager/ChildChainManagerProxy or CEX; verify current predicate; fund only ~$225; legacy Against/Polygon Across deployments re-check"
+  },
+  {
+   "risk": "Regulatory/legal: DCX credits or off-chain credit sales may be regulated/restricted and lack observable buyers",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Treat DCX as $0; no sale or securities activity attempted; no KYC on DEX funding"
+  },
+  {
+   "risk": "Counterparty/admin: DimoCredit/TwapV3 admin upgrades or changes price source/receiver",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Monitor implementation/roles; time-box attack <30 min; abort on state change"
+  },
+  {
+   "risk": "Token behavior: DCX is non-transferable with no redemption or market - decisive fatal blocker",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "No mitigation exists; realizable value $0 -> NO-GO; only flip is a verified paying buyer/redemption at >=$0.00022/DCX net"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/BroadcastDimo.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/fork_aave_balancer_flashloan.log",
+  "evidence/fork_fresh_rotation_mint.log",
+  "evidence/fork_full_rotation_balancer_flashloan.log",
+  "evidence/fork_tests/FlashDimo.t.sol",
+  "evidence/fork_tests/FreshDimo.t.sol",
+  "evidence/fork_tests/FullFlashDimo.t.sol",
+  "evidence/liquidity_market_logs.json",
+  "evidence/live_state_raw.json",
+  "evidence/source_review.md",
+  "verdict.json"
+ ]
+}

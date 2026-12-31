@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-295",
+  "protocol": "Syn DAO",
+  "chain": "Arc",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.3027,
+  "min_capital_usd": 1.05,
+  "loops": 0,
+  "maturity_days": 2.004,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard gross cap: Treasury usdcBalance=330000 micro-USDC (0.33 USDC) and actual USDC balance=330000 at Arc block 39005436; all other balances unreachable/empty (0.33 native USDC trapped, 0.11 EURC dead pointer, 10 Crowdfund escrows 0).",
+    "All-in net <=0.303 USDC: gross 0.33 - Arc gas 0.02732 (1,366,097 gas @20 gwei) = 0.3027 before bridge (~0.25 after ~0.05 CCTP/gas estimate); shortfall to $5 = $4.70; not repeatable (release consumes balance and sets executedReleases/proposalReleased).",
+    "2.004-day lock: voting 120s + executionDelay 172800s; executable 2027-01-01T02:10:16Z if started 2026-12-30T02:08:16Z; owner EOA can pause during wait; faucet is off-chain keyed service.",
+    "What would flip verdict: Treasury reachable usdcBalance >= ~$5.30 (still below 50 USDC human-review threshold, or reviewer route available) via new deposits; same path would then be maturity_gated ~2 days."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

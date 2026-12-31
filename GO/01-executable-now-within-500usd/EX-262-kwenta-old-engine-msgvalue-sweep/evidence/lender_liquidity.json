@@ -1,0 +1,31 @@
+{
+ "asset": "WETH 0x4200000000000000000000000000000000000006",
+ "morpho_blue": {
+  "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+  "flashLoan_fn": "flashLoan(address token,uint256 assets,bytes data)",
+  "fee_bps": 0,
+  "weth_balance_wei": "93941945575568342112199 [9.394e22]",
+  "fork_proof": "Morpho zero-fee 0.01 WETH flashLoan -> unwrap -> oldImpl multicall -> wrap -> repay 0.01 WETH -> 0.01 WETH profit; gas 146,340 internal (evidence/flashloan_fork.log)"
+ },
+ "balancer_v2_vault": {
+  "address": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+  "flashLoan_fn": "flashLoan(IFlashLoanRecipient recipient,address[] tokens,uint256[] amounts,bytes data)",
+  "fee_bps": 0,
+  "weth_balance_wei": "21007192282495730593 [2.1e19]"
+ },
+ "aave_v3_pool": {
+  "address": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+  "flashLoanSimple_fn": "flashLoanSimple(address receiver,address asset,uint256 amount,bytes params,uint16 referralCode)",
+  "fee_bps": 5,
+  "aToken": "0xD4a0e0b9149BCee3C920d2E00b5dE09138fd8bb7",
+  "aToken_symbol": "\"aBasWETH\"",
+  "aToken_weth_balance_wei": "21462658668367400753269 [2.146e22]"
+ },
+ "uniswap_v3_weth_usdc_pool": {
+  "address": "0xd0b53D9277642d899DF5C87A3966A349A798F224",
+  "flash_fn": "flash(address recipient,uint256 amount0,uint256 amount1,bytes data)",
+  "fee_bps": 5,
+  "weth_balance_wei": "2466740471542268364820 [2.466e21]"
+ },
+ "verdict": "atomic flashloan of 0.01 WETH/ETH is feasible (Morpho zero fee, fork-proven) but unnecessary: own capital for k=2 is 0.01 ETH (~$15.50 all-in) or k=51/101 ~$0.52 all-in, far under $500 budget; flashloan adds contract complexity and gas. No flashloan needed."
+}

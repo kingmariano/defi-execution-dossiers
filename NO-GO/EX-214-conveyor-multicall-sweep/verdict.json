@@ -1,0 +1,124 @@
+{
+  "ex_id": "EX-214",
+  "protocol": "Conveyor",
+  "chain": "Polygon/Optimism",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "99624344 (Polygon); 161271636 (Optimism); 536381115 (Arbitrum); 26702655 (Ethereum); 141276066 (BSC); 74758374 (Base)",
+  "state_checked_at": "2026-12-24T21:09:00Z",
+  "min_capital_usd": 1.55,
+  "flashloan_feasible": false,
+  "flashloan_provider": "not needed \u2014 sweep needs zero token principal; gas dust ~$0.00695; Balancer V2 Vault Polygon 0xBA12222222228d8Ba445958a75a0704d566BF2C8 live balances 870,233.28 WPOL / 398,714.63 USDC.e / 264.46 WETH / 0.064 wstETH with 0% flash fee (verified) but cannot pay transaction gas upfront or increase fixed $0.0096 sweep; Aave V3 Polygon premium 5 bps; Optimism Balancer fee 0",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->POL Polygon: Relay native ETH->POL live 0.001 ETH ($1.5428) -> 26.756320873 POL ($1.5014; fee loss $0.034675, ~1s; L1 deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31); Across WETH 1->137 min 0.001 ETH fee $0.004370 (WETH not POL gas); Across USDC 1->137 min 1 USDC fee $0.005049; ETH->Optimism: Across WETH 1->10 min 0.001 ETH fee $0.000375 then unwrap, or USDC min 1 fee $0.000303; CEX/native-bridge fallbacks UNVERIFIED. Min capital ~$1.55.",
+  "bridge_route_chain_to_eth": "Polygon->ETH: Relay native requires >0.6475 POL (~$0.0365) so impossible for 0.171 WPOL ($0.00966); Across USDC min 1 USDC fee $0.027217 (~6s); Across WETH min 0.001 ETH fee $0.029794. Optimism->ETH: Across USDC min 1 USDC fee $0.024247 (~8s); WETH min 0.001 ETH fee $0.030314. All minimums/fees exceed gross value; realizable value to ETH $0.",
+  "private_mempool": "No Flashbots Protect/MEV Blocker on Polygon or Optimism; no canonical private mempool. Mitigation: private/protected RPC (PRIVATE_RPC_URL env) or own/direct node, single atomic tx. Copycat seeing public mempool can copy unauthenticated executeMulticall calldata with own recipient and outbid; value dust; provider protected-tx support UNVERIFIED.",
+  "siblings": [
+    "Polygon 137 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: 8 tokens, main2 gross $0.009614, all8 $0.010152; sweep-only net +$0.007444, after QuickSwap exit swaps +$0.002702; bridge negative; primary NO-GO",
+    "Optimism 10 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: 6 tokens liquid gross $0.001770 (miMATIC $0 exit, Uniswap V3 pools liquidity 0), sweep gas $0.000527, net +$0.001242; bridge min $0.024+; NO-GO",
+    "Arbitrum 42161 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: WETH/USDC/USDC.e/wstETH/LINK gross $0.004407, sweep gas $0.004248 => +$0.000159 sweep-only; negative after exit swaps/bridge; dust",
+    "Ethereum 1 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: cbBTC 1 sat ($0.000485) + USDC 1 raw; wstETH/LINK now 0 at block 26702655; gas $0.0392 => negative",
+    "BSC 56 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: 6 major tokens queried 0; full enumeration UNVERIFIED; gas $0.003147",
+    "Base 8453 0x2c11a5A75048d0d1E1598aeC4B67A11F1e851293: 5 major tokens queried 0; gas $0.001271",
+    "Docs multicall 0xD1F3836fc649aDe12389E8075B5e3a9dD1E15ba8 zero balances (checked chains); prior router 0xd1ee47bf77faf93e7201d989a2e52ca6b36ce913 holds 0.0028046573 POL owner-only, not sweepable",
+    "Duplicate/overlap: pocs/INDEX.csv 223 rows only EX-214 Conveyor; legacy SandboxLimitOrderBook separate/expired; no other EX dossier overlap"
+  ],
+  "blockers": [
+    "Profit < $5 and dust-only: live Polygon main2 gross $0.009614 + Optimism liquid $0.001770; combined sweep-only net after gas +$0.008686; after Polygon exit swaps +$0.003944; fixed, one-shot, not loopable",
+    "Repatriation uneconomic: Across Polygon->Ethereum USDC min 1 USDC fee $0.02722 / WETH min 0.001 ETH fee $0.02979; Optimism->Ethereum USDC $0.02425 / WETH $0.03031; Relay POL->ETH requires >0.6475 POL (~$0.0365); all exceed proceeds; realizable to ETH $0",
+    "Minimum funding from ETH treasury via Relay 0.001 ETH ($1.5428) loses $0.0347 before sweep; all-in net negative despite fitting $500 budget",
+    "Flashloan cannot help: sweep requires no principal; gas cannot be flashloaned upfront; Balancer 0-fee WPOL flashloan exists but unnecessary/adds gas and cannot change fixed balances"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: router/multicall code upgraded or guard added; wrong target address",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks chain id, router/multicall code, CONVEYOR_MULTICALL()==0x2c11\u2026; abort on mismatch; fork-tested bytecode"
+    },
+    {
+      "risk": "Smart contract/exit: token transfer reverts, DEX pair missing/slippage, or miMATIC zero-liquidity",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Sweep filters balance>0; live QuickSwap quotes; treat zero-liquidity miMATIC as $0; dry-run before any tx"
+    },
+    {
+      "risk": "MEV/front-running: public mempool copycat copies unauthenticated calldata with own recipient",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "No Flashbots on Polygon/OP; submit via private/protected RPC or own node; single atomic tx; dust limits incentive"
+    },
+    {
+      "risk": "Bridge/funding: Relay/Across minimum not met, fee exceeds value, solver/bridge failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live quotes and minimums captured; do not broadcast; fallback CEX/native bridge UNVERIFIED; keep funds on chain if needed"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/ordering, insufficient gas token",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight chain/gas/balance; private RPC; dry-run simulation; abort if gas > gross; gas-only loss bounded"
+    },
+    {
+      "risk": "Market/valuation: token price moves or exit liquidity zero; oracle mark overstates value",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Value only live DEX-quoted liquid tokens; miMATIC marked $0; realizable value computed net of gas and bridge"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/terms if used for gas funding; token classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody/Relay/DEX only; lawful jurisdiction; no CEX required; no victim funds"
+    },
+    {
+      "risk": "Counterparty/admin: router owner controls stuck native 0.71 POL; docs wrong multicall address",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Exclude owner-only router native; always use live CONVEYOR_MULTICALL() storage; no admin in sweep path"
+    },
+    {
+      "risk": "Worst-case loss: gas on failed/landed sweep + exit swaps + Relay fee if abandoned",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run first; expected loss if attempting full path ~$0.025+ after exit/bridge plus $0.035 funding fee; do not broadcast for profit"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/ConveyorFreshFork.t.sol.txt",
+    "evidence/across_bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/flashloan_providers_optimism.json",
+    "evidence/flashloan_providers_polygon_extra.json",
+    "evidence/flashloan_providers_probe.json",
+    "evidence/fork_fresh_pin_tests.log",
+    "evidence/live_state_arbitrum.json",
+    "evidence/live_state_base.json",
+    "evidence/live_state_bsc.json",
+    "evidence/live_state_ethereum_latest.json",
+    "evidence/live_state_optimism.json",
+    "evidence/live_state_polygon.json",
+    "evidence/polygon_token_exit_quotes.json",
+    "evidence/prices.json",
+    "evidence/relay_quotes.json",
+    "verdict.json"
+  ]
+}

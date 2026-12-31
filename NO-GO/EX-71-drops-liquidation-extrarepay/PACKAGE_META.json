@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-71",
+  "protocol": "Drops (NFTLiquidationG1 / ComptrollerG3LiquidationMain extraRepayAmount)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.7775,
+  "max_profit_usd": 0.7775,
+  "min_capital_usd": 0.2213,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live expected net now is $0.7775 = 1 USDT gross ($0.9988) borrowed against seized cETH minus gas $0.2213 (2,405,097 gas at pinned basefee 62,185,528 wei); below $5 threshold",
+    "D1-ETH getCash()=8 wei at block 26682631 vs seized cETH claim 149,626,622,228,254,040 wei (0.149626622228254040 ETH = $221.36); redeem reverts error 14 TOKEN_INSUFFICIENT_CASH without debt, error 3 with 1 USDT debt",
+    "Self-supply trigger is circular: fork negative control with 0.2 ETH self-deposit ends at -321,495,291 wei before gas; no permissionless profitable trigger",
+    "D1-USDT cash caps only liquid route at 1,000,000 units (1 USDT); all other Pool1 markets have 0 cash except 1 wei dust; pools 2-5 have no shortfall borrower with ETH collateral",
+    "Paper value $221.36 requires a third-party D1-ETH repayment/new supplier inflow >= claim; timing/occurrence UNVERIFIED and not attacker-manufacturable"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

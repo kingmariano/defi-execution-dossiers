@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-87",
+  "protocol": "DeHive",
+  "chain": "Ethereum (chain id 1)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.99,
+  "max_profit_usd": 1.68,
+  "min_capital_usd": 0.69,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard $5 ceiling: live StakingDHV pending across all 100 positive users = 498.594593116986325880 DHV at pin 26702400; fork exit via sole Uniswap V2 pair gives 0.001098224123992837 ETH = $1.678896 gross at $1528.736789/ETH; pin gas 4.05M units at 0.11167 gwei = $0.6914 -> net $0.9875 (latest 0.1564 gwei: $0.7104). Even zero gas max $1.68 < $5.",
+    "StakingPools apparent 25,595.54 DHV pending is unreachable: whale 0x93d9... pending 24,219.4339 DHV > contract DHV balance 0.999999999999914081 DHV -> depositFor reverts; only 4,226 wei dust from 3 tiny users is claimable (fork-tested).",
+    "Ongoing accrual cannot be harvested profitably: 61.6438 DHV/day ($0.209/day) total, while a 100-victim sweep costs ~$0.64-0.92 gas per pass; reaching $5 net needs ~28.6 days of complete inaction by 161 stakers plus active live sweeper 0x409f5c5628d8c11523d2c79367ad8c1c5faebd62; no permissionless way to manufacture accumulation.",
+    "What would flip: pending >= ~1,500 DHV at same DHV price (~$5.1 gross) with low gas and no competitor; or a path claiming staked principal/LP (not present: user.amount unchanged, only rewards paid)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

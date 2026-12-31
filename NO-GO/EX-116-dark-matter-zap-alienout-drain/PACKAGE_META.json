@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-116",
+  "protocol": "Dark Matter (Zap alienOut unprivileged drain)",
+  "chain": "fantom",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.03732,
+  "max_profit_usd": 0.04781,
+  "min_capital_usd": 0.08512,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics below $5 floor: max in-chain net at live quotes is $0.04781 (native 1.9973576 FTM + DMD best 0.5903498 FTM via USDC+WETH exit 0.0108188 FTM = 2.598526 FTM * $0.018409578, minus $0.000030 gas); 105x below $5.",
+    "Dossier overstates value 2.55x: claimed $0.122043 vs live gross $0.047838. DMD live exit 0.59035 FTM ($0.01087) not $0.03357 (mark $0.00001593 vs live DMD/WFTM reserves 3,696/13,198,293 giving 0.000280 WFTM/DMD); Fantom WETH/WFTM pool 239,856 WFTM/727.28 WETH values 0.00003287 WETH at only 0.01082 WFTM ($0.000199) not $0.049.",
+    "Treasury funding/repatriation uneconomic: one Ethereum L1 200k-gas tx at pinned 0.278 gwei costs $0.0851 > gross $0.0478, so expected net from ETH treasury is <= -$0.0373 (worse with repatriation ~<= -$0.12); LI.FI excludes Fantom 250; Squid/Axelar quote UNVERIFIED; CEX min 7.15-7.43 FTM ($0.132-$0.137) > gross; Binance disabled Fantom FTM withdrawals; Portal/Wormhole L1 gas > gross.",
+    "One-shot no loop: Zap custody 1.997 FTM + 2,107.45 DMD + 0.00003287 WETH drains once; no protocol inflow/function to refill; loops=0.",
+    "Flashloan not relevant: zero token principal (alienOut amount=0), only gas 0.001622 FTM ($0.000030); canonical Aave V3/Uniswap V3 absent, Balancer canonical lacks usable interface; native gas cannot be flashloaned to pay its own tx.",
+    "Bug itself real/live (not false positive): codehash 0x718e9230...32d44 and owner 0x1173... unchanged at 124503754; fresh fork PoC and atomic ZapDrainer test PASS."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,207 @@
+{
+  "ex_id": "EX-02",
+  "protocol": "Reti Pooling",
+  "chain": "Algorand",
+  "verdict": "GO",
+  "category": "maturity_gated",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 68104762,
+  "state_checked_at": "2026-12-22T00:23:00Z",
+  "min_capital_usd": 241.76,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (Algorand has no atomic flashloan lender for ALGO; epoch boundary wait of hours-days makes same-group repayment impossible; own capital 2,500 ALGO fits budget so flashloan unnecessary)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 6.82,
+  "max_profit_usd": 7.66,
+  "maturity_days": 12.08,
+  "maturity_date": "2027-01-03T02:12:00Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Algorand: primary CEX route: send native ETH on Ethereum L1 (~$0.01 gas) to CEX, sell ETH->ALGO (0.1%-0.6% fee; ~$0.24 at 0.1% on $242), withdraw native ALGO to Algorand address (~0.001 ALGO fee, minutes; KYC). Fallback: Allbridge Core USDC Ethereum->Algorand (service fee typically 0.1% + relayer, minutes; exact quote UNVERIFIED because core-rest-api.allbridge.io returned HTTP 500 on 2026-12-22) then swap USDC->ALGO on Pact USDC/ALGO pool (fee 30-36 bps, ~$100k TVL; app 3662410374) or Tinyman v2. Native ALGO is gas; keep ~0.2 ALGO extra for min balance/tx fees.",
+  "bridge_route_chain_to_eth": "Algorand -> ETH: after withdraw (~2,590 ALGO) primary CEX route: send ALGO (~0.001 ALGO) to CEX, sell ALGO->ETH/USD (0.1%-0.6%; ~$0.26 best tier), withdraw ETH to Ethereum L1 (~$0.45-$1.50 fixed withdrawal fee; minutes-hours). Fallback: swap ALGO->USDC on Pact/Tinyman (0.30-0.36% fee) -> bridge USDC Algorand->Ethereum via Allbridge (quote UNVERIFIED/API down; ~0.1% + relayer) -> swap USDC->WETH on Uniswap V3 0.05% (gas ~$0.5). Assumed round-trip cost $1.50; at 0.6% retail CEX each way + ~$1 fixed net drops to ~$4.4 (<$5).",
+  "private_mempool": "Algorand non-EVM: no private mempool, Flashbots-style relay, or sequencer private endpoint; transactions gossip publicly before ~2.95s rounds. Mitigation: run own algod node (set ALGOD_URL), prepare signed transaction group offline via dry-run, submit immediately and early in epoch, split across 3 target pools, monitor stakers box; copycat staking first dilutes reward pro-rata.",
+  "siblings": [
+    {
+      "target": "Validator 130 pool 1 residual reward",
+      "chain": "Algorand",
+      "address": "app 3070282511; pool E7SRMQHCEIGCSYFSPACDJZAGRN3AAYTMP4GUBHJJJC5BHSALWOSX3MDTOE",
+      "liquidity_or_cap": "37.458664 ALGO surplus; minEntry 500 ALGO; epoch 209,353 rounds; 1% commission",
+      "estimated_extractable": "37.084078 ALGO gross ($3.58); part of $6.82 net 3-pool basket",
+      "status": "LIVE, accessible, empty pool 1, gating 0, sunset 0, rtok 0",
+      "evidence": "evidence/live_pool_scan.json; evidence/block_and_registry.json"
+    },
+    {
+      "target": "Validator 151 pool 1 residual reward",
+      "chain": "Algorand",
+      "address": "app 3103283379; pool TLRYOZHMT4MKYYSQWLG7NNDOTHQLTLSXTKRJJEUHFLGXOZF2MZFEJSGWBE",
+      "liquidity_or_cap": "46.913135 ALGO surplus; minEntry 1,000 ALGO; epoch 209,353; 5% commission",
+      "estimated_extractable": "44.567479 ALGO gross ($4.30); part of $6.82 net basket",
+      "status": "LIVE, accessible, empty pool 1, gating 0, sunset 0, rtok 0",
+      "evidence": "evidence/live_pool_scan.json; evidence/block_and_registry.json"
+    },
+    {
+      "target": "Validator 189 pool 1 residual reward",
+      "chain": "Algorand",
+      "address": "app 3359579899; pool BMZ4A4KIYU4LRCPIJWMQGOZ2M7S7Y5ILD272WXF2EEPMQG5FNTYGRWJCUM",
+      "liquidity_or_cap": "8.714015 ALGO surplus; minEntry 1,000 ALGO; epoch 89,723; 4% commission",
+      "estimated_extractable": "8.365455 ALGO gross ($0.81); part of $6.82 net basket",
+      "status": "LIVE, accessible, empty pool 1, gating 0, sunset 0, rtok 0",
+      "evidence": "evidence/live_pool_scan.json; evidence/block_and_registry.json"
+    },
+    {
+      "target": "Validator 17 pool 1 residual reward (optional)",
+      "chain": "Algorand",
+      "address": "app 2715280153; pool NN765CHHDURWYGPXUN2EEQS5HJVCO7DQG2ZHIVLHKJP5NOLCGRIQVAC3KA",
+      "liquidity_or_cap": "9.834480 ALGO surplus; minEntry 1,000 ALGO; epoch 7,777; 7% commission; rewardTokenId 2601475944 WOOF",
+      "estimated_extractable": "+~$0.83 net after fees/0.1 ALGO ASA opt-in; total max $7.66 (token path UNVERIFIED)",
+      "status": "LIVE accessible but requires ASA opt-in; excluded from default package",
+      "evidence": "evidence/live_pool_scan.json; evidence/calculations.md; evidence/unverified.md"
+    },
+    {
+      "target": "Validator 10 pool 1 residual reward",
+      "chain": "Algorand",
+      "address": "app 2714944186; pool KWZQQANX5BKPJ5VIZTBVTNEESZNNWNOQL4CQXBSX5VVDK6NZ5AR452XPFU",
+      "liquidity_or_cap": "9.425304 ALGO surplus; minEntry 33,333 ALGO (~$3,218); 3.3333% commission; rtok ASA Stats 393537671",
+      "estimated_extractable": "9.111130 ALGO ($0.879 gross) but over $500 budget",
+      "status": "LIVE, capital-gated outside budget",
+      "evidence": "evidence/live_pool_scan.json; evidence/block_and_registry.json"
+    },
+    {
+      "target": "Validator 172 pool 6 (large unreachable surplus sibling)",
+      "chain": "Algorand",
+      "address": "app 3234062102",
+      "liquidity_or_cap": "41,470.812249 ALGO surplus; minEntry 5,000 ALGO; 0% commission; 7 pools",
+      "estimated_extractable": "would be ~$4,003 gross; NOT extractable via addStake",
+      "status": "UNREACHABLE: findPoolForStaker selects pool 1 first (926,749 ALGO staked, room); pools 2-7 cannot be reached",
+      "evidence": "evidence/live_pool_scan.json; evidence/calculations.md"
+    },
+    {
+      "target": "Validator 45 pool 4 (large unreachable surplus sibling)",
+      "chain": "Algorand",
+      "address": "app 2750465690",
+      "liquidity_or_cap": "4,859.395960 ALGO surplus; minEntry 100 ALGO; 10% commission (net 4,373.456)",
+      "estimated_extractable": "would be ~$422 gross; NOT extractable via addStake",
+      "status": "UNREACHABLE: pool 1 selected first and full 200/200 stakers; new staker reverts at pool 1",
+      "evidence": "evidence/live_pool_scan.json; evidence/calculations.md"
+    },
+    {
+      "target": "Validator 223 pools 2-6",
+      "chain": "Algorand",
+      "address": "apps 3644970041/3644970793/3644971003/3644971442/3644971841",
+      "liquidity_or_cap": "3.98-5.64 ALGO each; minEntry 100 ALGO; 10% commission",
+      "estimated_extractable": "would be ~$0.35-$0.49 each; NOT extractable",
+      "status": "UNREACHABLE: pool 1 has 10 stakers and room, selected first",
+      "evidence": "evidence/live_pool_scan.json; evidence/calculations.md"
+    },
+    {
+      "target": "Expired-sunset empty pools (202, 200, 62, 120, 57, 80, 210, 26, 203, ...)",
+      "chain": "Algorand",
+      "address": "apps 3398014452, 3388527395, 2753975484, 3007245902, 2751690427, 2822521345, 3498180491, 2718025136, 3399263761, ...",
+      "liquidity_or_cap": "5.6-79.1 ALGO surplus each",
+      "estimated_extractable": "0",
+      "status": "INACCESSIBLE: sunsettingOn timestamps in past; addStake reverts ('past sunsetting time'); validator 80 also gating type 1",
+      "evidence": "evidence/live_pool_scan.json; evidence/calculations.md"
+    },
+    {
+      "target": "Abandoned duplicate registry",
+      "chain": "Algorand",
+      "address": "app 2714515461",
+      "liquidity_or_cap": "identical code, init=false, 0 boxes, 0 value",
+      "estimated_extractable": "0",
+      "status": "unusable; Reti is Algorand-only (no cross-chain deployments); no overlap with EX-01 or other EX dossiers",
+      "evidence": "evidence/block_and_registry.json; pocs/INDEX.csv; extractables/ grep"
+    }
+  ],
+  "blockers": [
+    "Epoch gate: full capture for 130/151 requires waiting to B2 round 68,458,431 (~12.08 days; maturity 2027-01-03T02:12Z); first boundary pays only 68.7% (189 pays 94.0% at ~2.89d). No permissionless shortcut; category maturity_gated.",
+    "Capital fits $500: all-in min ~$241.76 (2,500 ALGO principal + 0.0741 MBR + ~1.1 ALGO fees/min balance + ~$0.30 funding) vs $500; shortfall $0.",
+    "Profit is thin: expected net ~$6.82 after opp cost, tx fees and ~$1.50 cross-chain round trip; at 0.6% retail CEX fee each way net ~$4.4 (<$5). Best-tier CEX or low-fee route required; exact CEX fee tier UNVERIFIED.",
+    "Allbridge Core non-custodial USDC quote UNVERIFIED (API returned HTTP 500 on 2026-12-22); CEX is primary route with CEX fallback.",
+    "Principal is ALGO-denominated for ~12 days; unhedged ALGO price move can exceed $9 profit; hedge/short or accept.",
+    "Validator owner/manager can removeStake(attacker,0) refunding principal and denying reward (no principal theft); percentToValidator has no setter.",
+    "Optional target 17 has WOOF reward token ASA 2601475944 requiring opt-in; token path/value UNVERIFIED; excluded from default package (max with 17 ~$7.66)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: validator owner/manager removes staker before payout, refunding principal but denying bonus",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Use low-activity validators, monitor; principal recovered; no commission-rate setter exists"
+    },
+    {
+      "risk": "Smart contract: state changes (pool filled, gating/sunset changed) or bug fixed before execution",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Re-run status/preflight code hashes, empty/staked check, gating and sunset immediately before each step"
+    },
+    {
+      "risk": "Market: ALGO price moves during ~12-day lock; principal ALGO exposure exceeds profit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Hedge/short ~2,500 ALGO on CEX futures or borrow/convert; or accept residual price risk"
+    },
+    {
+      "risk": "Market/DEX: ALGO/USDC swap fee/slippage and CEX spread reduce thin profit",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Pact/Tinyman pools ~$100k TVL (30-36 bps) or best-tier CEX; split if needed; report gives fee sensitivity"
+    },
+    {
+      "risk": "Execution: resource/box packing, opcode budget, fee, round timing, key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run simulation, preflight WAIT checks, 100k microAlgo app-call fee budget, own node, local signing from env"
+    },
+    {
+      "risk": "MEV/front-running: copycat stakes same empty pool first on public gossip; no private mempool on Algorand",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Own algod node, prepare offline, submit immediately/early, split across 3 pools, withdraw if EV turns negative"
+    },
+    {
+      "risk": "Bridge: Allbridge API down (HTTP 500) / bridge pause / wrapped-asset mismatch on fallback route",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "CEX primary; CEX fallback if bridge unavailable; test small; exact quote UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: CEX KYC/sanctions/withdrawal freeze, tax reporting on ALGO/ETH trade",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use compliant CEX/jurisdiction; keep CEX exposure minimal; on-chain fallback only if available"
+    },
+    {
+      "risk": "Counterparty: CEX custody during funding/repatriation, validator owner, cross-chain relayer",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Limit CEX exposure to minutes-hours; multiple validators; own node"
+    },
+    {
+      "risk": "Bridging fee/retail CEX tier: net drops below $5 threshold",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use best-tier CEX or low-fee route; include optional target 17 only if ASA workflow verified; if fees >$3.5 net<$5"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/reti_stake.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/block_and_registry.json",
+    "evidence/broadcast_stake_dryrun.log",
+    "evidence/broadcast_status_dryrun.log",
+    "evidence/calculations.md",
+    "evidence/live_pool_scan.json",
+    "evidence/local_devnet_poc.log",
+    "evidence/local_devnet_reproduction.md",
+    "evidence/markets_and_routes.json",
+    "evidence/negative_control_below_min_stake.log",
+    "evidence/negative_control_epoch_same_epoch.log",
+    "evidence/unverified.md",
+    "verdict.json"
+  ]
+}

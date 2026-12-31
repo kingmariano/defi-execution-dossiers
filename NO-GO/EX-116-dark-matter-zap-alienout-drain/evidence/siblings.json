@@ -1,0 +1,54 @@
+{
+ "duplicate_check": {
+  "pocs_index_scan": "EX-116 only match for Dark Matter/DMD/0x0027... in pocs/INDEX.csv (223 EX rows); no other EX dossier or prior execution-campaign report overlaps Dark Matter",
+  "protocol_chains": "DefiLlama protocol dark-matter lists only Fantom; addresses/dark-matter.json 67 deployments all Fantom; no cross-chain deployment family"
+ },
+ "sibling_table": [
+  {
+   "target": "Zap 0x0027... alienOut",
+   "chain": "Fantom",
+   "address": "0x0027Ade05fB997453b8CaFcaEA207F2380ce78d3",
+   "liquidity": "1.9974 FTM + 2,107.45 DMD + 0.00003287 WETH; realizable exit ~$0.0478",
+   "estimated_extractable": "$0.0478 in-chain",
+   "status": "LIVE, fork-proven at 124503754",
+   "evidence": "live_state.json; fork_poc_fresh.log; fork_drainer_test.log"
+  },
+  {
+   "target": "MasterChef 0x7c36...",
+   "chain": "Fantom",
+   "address": "0x7c36c64811219cf9b797c5d9b264d9e7cdade7a4",
+   "liquidity": "5,097,045.55 DMD + 0.033579 WETH; audited MasterChef, pool52 DM",
+   "estimated_extractable": "0",
+   "status": "no unprivileged extraction path found in dossier lineage/fuzz; not re-exploited",
+   "evidence": "live_state.json sibling_balances"
+  },
+  {
+   "target": "DMD lotteries 0x6862/0xf1c2/0x07c7",
+   "chain": "Fantom",
+   "address": "0x6862...,0xf1c2...,0x07c7...",
+   "liquidity": "0.4/6.4/0.2 FTM + 3,928/2,984/354 DMD; exits owner/alien gated; fulfillRandomness public but drawing owner-only",
+   "estimated_extractable": "0 (fairness bug only)",
+   "status": "LIVE balances, no unprivileged payout path",
+   "evidence": "live_state.json sibling_balances; dossier lineage"
+  },
+  {
+   "target": "Gnosis Safe 0x0631",
+   "chain": "Fantom",
+   "address": "0x06310109f32a9545b25e02f9d7fa19fa3ff82428",
+   "liquidity": "0.25358 FTM + 312,998 DMD",
+   "estimated_extractable": "0",
+   "status": "2/5 initialized nonce 112",
+   "evidence": "live_state.json"
+  },
+  {
+   "target": "Legacy staking 0xaae8",
+   "chain": "Fantom",
+   "address": "0xaae8c712e9a3487e7b89d604181f2d29c4c48735",
+   "liquidity": "48 DMD (paused, owner renounced)",
+   "estimated_extractable": "0",
+   "status": "paused",
+   "evidence": "live_state.json"
+  }
+ ],
+ "note": "All value-holding Fantom lineage contracts included; no sibling with larger unprivileged drain."
+}

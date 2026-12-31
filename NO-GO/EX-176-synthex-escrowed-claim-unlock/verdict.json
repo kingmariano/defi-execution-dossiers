@@ -1,0 +1,117 @@
+{
+ "ex_id": "EX-176",
+ "protocol": "SynthEx (EscrowedSYX)",
+ "chain": "Arbitrum One (chain id 42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 536383473,
+ "state_checked_at": "2026-12-24T20:05:44Z",
+ "min_capital_usd": 0.5,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none (unnecessary: 0 principal; Balancer Vault SYX balance 0, Aave V3 SYX reserve inactive)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": -0.0044,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "ETH (native gas on Arbitrum): canonical Ethereum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f / Arbitrum Bridge 0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a (L1 gas ~$0.1-0.5, ~10 min) or Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 / CEX withdrawal to Arbitrum (minutes, fixed ~$0.5-5); LiFi live quote UNVERIFIED (HTTP 429). ETH is both funding and gas token.",
+ "bridge_route_chain_to_eth": "No exit for SYX: zero DEX pools (Uni V3/V2, Sushi V2, Camelot V2), Dexscreener pairs=null, GeckoTerminal 404, 100% supply held by EscrowedSYX -> no swap/bridge path; on-chain ETH exit would be canonical Arbitrum withdrawal (~7 days) or fast bridge/CEX (fixed >$0.5), but claim yields no sellable asset; net repatriable value $0.",
+ "private_mempool": "Arbitrum One has a private sequencer mempool (no public pending-tx gossip; ordered at sequencer, visible when sequenced). No canonical Flashbots/MEV Blocker Arbitrum relay confirmed; use a provider MEV-protected Arbitrum RPC (Alchemy/QuickNode/Chainstack; account-specific URL via env PRIVATE_RPC_URL): PRIVATE_RPC_URL=$PRIVATE_RPC_URL PRIVATE_KEY=$PRIVATE_KEY CONFIRM_BROADCAST=YES ./run.sh --broadcast. Single atomic claim; copycat can copy calldata to take SYX (value $0); worst-case loss gas ~$0.004-0.01.",
+ "siblings": [
+  "Victim request 0xfc2b6bc93d57f826632c4b23b260873b3a01c12dae7b2fd93b1f5e7de03d05f4 (victim 0x25d5c669c18C13CD09ee4576E1B5D2f35fE5d2c7) on EscrowedSYX 0xd4b3e086ad2132aCFd51b692ee3c58DA84218888, Arbitrum: 10,000 SYX matured; only UnlockRequested log in history (block 133,695,431); fork-proven at block 536383473; realizable $0 (no market).",
+  "Other unlock requests on EscrowedSYX: none exist (full log scan returned 1 event); no repeat/loop.",
+  "SYX DEX liquidity: Uniswap V3 factory getPool(SYX,WETH) fees 100/500/3000/10000 = 0x0; Uniswap V2 0xf1D7cc... getPair = 0x0; SushiSwap V2 0xc35D... = 0x0; Camelot V2 0x6EcCab... = 0x0; Dexscreener pairs=null; GeckoTerminal 404.",
+  "Secondary claimReward esSYX over-allocation (dossier scope): esSYX non-transferable except AUTHORIZED_SENDER, no market -> $0 realizable; not counted.",
+  "No other SynthEx deployments found in campaign creations (deployer 0xc98f... Arbitrum only); no duplicate EX dossier (pocs/INDEX.csv only EX-176; no prior EX-01..83 SynthEx report)."
+ ],
+ "blockers": [
+  "No realizable exit: SYX has zero DEX pairs on Uniswap V3 (100/500/3000/10000), Uniswap V2, SushiSwap V2 and Camelot V2; Dexscreener pairs=null; GeckoTerminal 404; EscrowedSYX holds 10,000,000 SYX = 100% of total supply. Realizable USD value is $0.",
+  "Net after gas is negative ~-$0.0044 (gross $0 minus ~142k gas * 20,056,000 wei/gas = 2.855e12 wei = 0.000002855 ETH at ETH $1,530.66); L1 data fee small/UNVERIFIED.",
+  "Profit $0 < $5 GO floor; not loopable (exactly one matured request; after claim claimed=10,000e18 and unlocked=0; no other request).",
+  "Flashloan unnecessary/impossible: required principal 0; Balancer V2 Vault SYX balance 0; Aave V3 SYX reserve inactive (getReserveData all zero); no SYX market to convert borrowed SYX for repayment.",
+  "Would flip verdict: verifiable liquid SYX market/OTC bid, token bridge/listing, or protocol redemption yielding >$5 net for 10,000 SYX after all costs."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: EscrowedSYX upgraded/paused/fixed before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight proxy/impl code lengths+hashes, EIP-1967 slot, paused(), request state; fork-reproduce immediately before any broadcast"
+  },
+  {
+   "risk": "Smart contract: wrong requestId/already claimed/state changed; wrong token behavior",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Script checks getRequestId(victim,0)==REQ, amount=10,000e18, claimed=0, mature, unlocked>0, escrow SYX>=claimable, totalSupply=10,000,000e18; fork transfer exact"
+  },
+  {
+   "risk": "Market: no SYX exit/DEX liquidity (decisive blocker); theoretical OTC value unobservable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified zero pools on 4 DEX factories + Dexscreener/GeckoTerminal + 100% supply escrowed; count $0; do not execute economically; re-check only if listing appears"
+  },
+  {
+   "risk": "Execution: RPC failure, nonce/ordering, key handling",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run default, preflight chain id 42161/code hashes/state, env-only key (never logged), --slow, single atomic tx"
+  },
+  {
+   "risk": "MEV/front-running: copycat takes the same requestId from public mempool/provider flow",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Arbitrum private sequencer mempool + MEV-protected PRIVATE_RPC_URL; single atomic tx; copycat value $0; worst-case loss gas"
+  },
+  {
+   "risk": "Bridge/funding: ETH->Arbitrum deposit delay/fee or wrong chain/asset",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Canonical Delayed Inbox/Bridge or Across/CEX; verify chain id 42161; fund only gas (~$0.50 all-in); fallback another bridge/CEX"
+  },
+  {
+   "risk": "Regulatory/legal: claiming another user's token request may be unlawful; SYX could be a security",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Do not execute as value is $0; legal review; if ever claimed, consider returning/gifting to victim"
+  },
+  {
+   "risk": "Counterparty/admin: L1/L2 admin Safe upgrade rights or future pause",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight EIP-1967 impl slot/code hash/paused state; no admin bypass used; monitor through execution window"
+  },
+  {
+   "risk": "Timing/maturity: request could be immature or expire logic changed",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Check block.timestamp >= requestTime+lockPeriod and unlocked()>0 in script; maturity passed since 2024-03-21"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/ClaimUnlocked.s.sol",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/remappings.txt",
+  "broadcast/run.sh",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_script_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/forge_fresh_fork.log",
+  "evidence/fork_test.sol",
+  "evidence/lender_liquidity_arbitrum.json",
+  "evidence/lender_summary.json",
+  "evidence/live_state_arbitrum.json",
+  "evidence/market_queries.json",
+  "evidence/source_verified.md",
+  "evidence/unverified.md",
+  "verdict.json"
+ ]
+}

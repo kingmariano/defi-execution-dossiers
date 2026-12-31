@@ -1,0 +1,132 @@
+{
+  "ex_id": "EX-265",
+  "protocol": "Mach",
+  "chain": "Arbitrum/Optimism/Base/Polygon (+Avalanche/Celo)",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "base:77061197,optimism:161501917,arbitrum:537916435,polygon:99927600,avalanche:104417540,celo:86696181",
+  "state_checked_at": "2026-12-30T05:39:05Z",
+  "min_capital_usd": 13.62,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary \u2014 working capital $12.72 / all-in min $13.62 << $500; live Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds USDC/USDT on all 4 chains at 0 bps fee but 0 USDM; Aave V3 FLASHLOAN_PREMIUM_TOTAL=5 bps; own capital used, no flashloan",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 18.5131,
+  "max_profit_usd": 18.5131,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum USDC -> Base/Optimism/Arbitrum/Polygon via Across SpokePool: Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 fee 0.017958 USDC; Optimism 0x6f26Bf09B1C792e3228e5467807a900A503c0281 fee 0.017394; Arbitrum 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A fee 0.017538; Polygon 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 fee 0.017425; min deposit 0.500142 USDC, fills seconds-minutes. Native gas: Base/OP/Arb ETH, Polygon POL. Fallbacks: canonical rollup/Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35, Polygon PoS bridge, CEX.",
+  "bridge_route_chain_to_eth": "Sell tokens to native USDC on chain (Base Curve USDM 0x63eb7846642630456707c3efbb50a03c79b89d81 and USDbC crvUSD 0xf6c5f01c7f3148891ad0e19df78743d31e390d1f; Arb/Polygon Curve crvUSD pools 0xec090cf6.../0x864490cf...; Uniswap V3 stable pools for USDT->USDC), then Across USDC -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (fees 0.017958 Base + 0.017394 OP + 0.017538 Arb + 0.017425 Polygon, fills sec-min), then Uniswap V3 mainnet USDC->ETH (0.05%, L1 gas ~$0.02). Fallback canonical OP/Arb rollup bridge (7d) or keep USDC/CEX.",
+  "private_mempool": "Use single atomic MachBatch.sweep() tx per chain. Base: bloXroute Base Protect RPC https://base-rpc.blxrbdn.com per docs (fallback official sequencer https://mainnet.base.org; no public P2P mempool). Optimism/Arbitrum: no public mempool; sequencer queue private; submit via https://mainnet.optimism.io / https://arb1.arbitrum.io/rpc or private RPC with priority fee. Polygon: public mempool, no keyless Flashbots; bloXroute BDN polygon_private_tx at https://api.blxrbdn.com (authenticated paid) or trusted RPC priority fee.",
+  "siblings": [
+    "Base legacy 0xB6A80EfAAB1d5CC7fC337b9924ef218547F6E9B8: 5 orders gross $6.830561 exit, net $6.7799 + residual $0.5495; primary GO",
+    "Optimism legacy 0x724c01BCB2cF888a6397AB6965E2d62472Ac8C74: 2 orders gross $1.198062, net $1.1778 + residual $0.0238; GO",
+    "Arbitrum legacy 0xA9C5B8D8A0aabB85A2A6b4fd1d16890228553649: 13 orders gross $2.632337, net $2.2987 + residual $3.1919; GO",
+    "Polygon legacy 0x16bD9824C888b9b1c946F6AbA4BE0879B6C23fD4: 4 orders gross $1.509520, net $1.4476 + residual $3.4115; GO",
+    "Avalanche legacy 0x2233D245A741d8eBe949909C1F24cB0e4d7AdD16: 2 groups $0.008775 + FRAX 0.0025 residual; below $0.500142 Across min; excluded",
+    "Celo legacy 0x8c52E3b69709aaB91DF874Af3E64c0c0f1C370F1: 1 group $0.067984 USDC + $0.00066 residual; below bridge min; excluded",
+    "Scroll legacy 0x5C17b38e0FdC06156A714b9dbEced71946d4Fa9b: zero OrderPlaced logs 0..37391022; none",
+    "BSC legacy 0xF2c5B1086748CD877ddD458d21647E12b40d6a9d (codehash 0x3a5c3151...): UNVERIFIED order log scan (no archive getLogs RPC; DAI 0.0001 residual); excluded from P&L",
+    "V1/V2/Tron/Solana Mach contracts: no live extractable order path (V1 expired, V2 auth enforced, Solana closed, Tron dormant)"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy contract paused/upgraded/replaced or victim revokes allowance/settles order before sweep",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight code size/hash, getOrders unsettled, balance and allowance immediately before broadcast; MachBatch.sweep is all-or-nothing; remove stale instructions and re-simulate"
+    },
+    {
+      "risk": "Market: stablecoin depeg (USDM/USDbC/USDT/crvUSD) or DEX slippage/liquidity",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Curve/Uniswap quotes; conservative 2% haircut on residual path; abort if USDM or crvUSD <$0.90; sell in clips"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong chain, nonce/ordering, gas spike",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Chain ID/code checks; dry-run; conservative gas units and gas-price abort >$3; official/alternate RPCs"
+    },
+    {
+      "risk": "MEV/front-running: copycat replicates proposeMatch before atomic sweep",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Single atomic MachBatch.sweep per chain; Base bloXroute Protect RPC / private RPCs / priority fees; no pre-funding days ahead; worst case gas only on revert"
+    },
+    {
+      "risk": "Bridge: Across relayer delay/failure or canonical 7-day withdrawal",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live Across quotes fees ~$0.0175 per chain fills seconds-min; fallback canonical bridges/CEX; total value $18.5"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting third-party standing allowances",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Permissionless on-chain function of deployed contract, no KYC; assess jurisdiction and exchange ToS before broadcasting"
+    },
+    {
+      "risk": "Counterparty: token admin pauses USDM or blocklists fresh attacker; legacy admin roles",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "USDM paused()=0 checked Base/Poly pins; use fresh attacker not blocklisted; legacy has no pause; if paused exclude USDM legs (still >$10 from USDC/USDT/crvUSD)"
+    },
+    {
+      "risk": "Token behavior: USDM rebase/share rounding plus/minus 1 wei; USDT approve returns",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork tests pass for USDM/USDbC/USDT with standard approve; rounding tolerance 2 wei; batch tested on 4 chains"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/ArbitrumSweep.s.sol",
+    "broadcast/src/BaseSweep.s.sol",
+    "broadcast/src/MachBatch.sol",
+    "broadcast/src/OptimismSweep.s.sol",
+    "broadcast/src/PolygonSweep.s.sol",
+    "broadcast/src/SelfDrain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_arbitrum.json",
+    "broadcast/tx_base.json",
+    "broadcast/tx_optimism.json",
+    "broadcast/tx_polygon.json",
+    "evidence/bridge_and_exit_raw.json",
+    "evidence/bsc_unverified.json",
+    "evidence/contract_balances.json",
+    "evidence/economics.json",
+    "evidence/exit_quotes.json",
+    "evidence/flashloan_lenders.json",
+    "evidence/fork_batch_arbitrum.log",
+    "evidence/fork_batch_base_optimism_polygon.log",
+    "evidence/fork_selfmatch.log",
+    "evidence/fork_tests.log",
+    "evidence/instructions.json",
+    "evidence/live_state_arbitrum.json",
+    "evidence/live_state_avalanche.json",
+    "evidence/live_state_base.json",
+    "evidence/live_state_celo.json",
+    "evidence/live_state_optimism.json",
+    "evidence/live_state_polygon.json",
+    "evidence/order_logs_arbitrum.json",
+    "evidence/order_logs_avalanche.json",
+    "evidence/order_logs_base.json",
+    "evidence/order_logs_celo.json",
+    "evidence/order_logs_optimism.json",
+    "evidence/order_logs_polygon.json",
+    "evidence/overlap_check.json",
+    "evidence/scroll_no_order_logs.json",
+    "evidence/siblings.json",
+    "evidence/token_security_usdm.json",
+    "verdict.json"
+  ]
+}

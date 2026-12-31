@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-346",
+  "protocol": "ErgoPad (ErgoScript stakeState/stakePool/emission)",
+  "chain": "Ergo mainnet",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.633,
+  "max_profit_usd": 0.841,
+  "min_capital_usd": 10.01,
+  "loops": 0,
+  "maturity_days": 56,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Max extractable protocol value is only 18,086,070 base ERGOPAD (180,860.70 ERGOPAD): immediate unstake (25% penalty) gives 13,565,303 base (135,653.03 ERGOPAD) selling into deep pool for 4.176991 ERG = $0.6368 gross / $0.633 net after 0.025 ERG fees+rent; 8-week 0-penalty gives 180,870.70 ERGOPAD -> 5.541047 ERG = $0.8447 gross / $0.841 net (maturity 2027-02-24). Both < $5 floor.",
+    "Exit liquidity caps realized ERG at ~5.54: deep pool 272.728188165 ERG / 869,539,897 base ERGOPAD (0.3% fee); shallow pool 0.1549 ERG adds <=0.000014 ERG; reaching $5 requires ~5.9x deeper ERG reserve or ~5.9x ERG price.",
+    "Bridge/repatriation economics: Rosen Bridge min fee greater of $10 or 0.5% (+network fees), practical min ~64.16 ERG (~$9.78) > entire $0.84 gross; CEX minimum/fees also exceed output; ETH treasury all-in min capital $10.01 vs $0.0039 on-chain dust. Net repatriable = $0.",
+    "One-shot, non-loopable, protocol dead: drains all remaining emission (pool 18,084,994 + emission 1,076) in one sequence with no future inflow; 56-day wait only removes 25% penalty (+$0.208), still <$1; partial S1 execution corrupts state total to 1000 and leaves emission to next cranker.",
+    "Dossier errors: stale deep pool box id (3dcccfdb... vs live 075dd21b...); economics conflates 8-week 180,870.70 ERGOPAD (~5.6 ERG/$0.85) with immediate 135,653.03 ERGOPAD (4.177 ERG/$0.637); PoC synthetic helper token IDs 0x..01/0x..02 cannot exist as UTXOs so real path requires 2 extra mint txs (7 txs total, validated in signer selftest). What would flip verdict: >=5.9x exit depth/price plus bridge/CEX cost <$1, or a much larger emission/liquidity balance."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

@@ -1,0 +1,136 @@
+{
+  "ex_id": "EX-47",
+  "protocol": "Flock Manager",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 143743370,
+  "state_checked_at": "2026-12-22T01:12:18Z",
+  "min_capital_usd": 4916.63,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none (tx.origin guard blocks contract/flashloan callers; own EOA capital only)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.01,
+  "max_profit_usd": 1.48,
+  "maturity_days": 0,
+  "maturity_date": "none (no lock; UP periodFinish 2026-12-24T02:13:20Z; GIGA endTime 2026-12-29T00:03:28Z)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Canonical Arbitrum bridge portal.arbitrum.io/bridge (Ethereum->Robinhood chainId 4663), deposit ~10 min, cost L1+L2 gas, no protocol min; native ETH gas token; fallback Relay/Across/LiFi seconds or Stargate/LayerZero/CCIP for tokens; wrap WETH 0x0bd7...; acquire UP/RVH/USDG/evaUSDC via factory 0xfa5429... pools (30 bps) and mint LP",
+  "bridge_route_chain_to_eth": "Canonical Arbitrum withdrawal Robinhood->Ethereum (7-day challenge, L1 claim gas ~$0.02-0.1 at measured 0.058 gwei; fallback Relay/Across/LiFi seconds-minutes); swap LP->WETH->ETH before bridging",
+  "private_mempool": "Robinhood Chain private sequencer mempool (no public pending visibility); PGA ordering by EIP-1559 maxPriorityFeePerGas tip per 100ms block; submit directly to sequencer RPC with tip; Fast Feed post-execution only (WETH tickets min 0.0007/round); no Flashbots/MEV Blocker",
+  "siblings": [
+    {
+      "target": "WETH/UP FlockManagerVault",
+      "chain": "Robinhood",
+      "address": "0x46a22e09662b952f952B4896281C6f1d28349c8D",
+      "tvl_liquidity": "B=808.00 LP; TVL $18,475; pool TVL $198,102",
+      "estimated_extractable_usd": 1.63,
+      "status": "live vulnerable; same code; fork-tested; keeper median 49m"
+    },
+    {
+      "target": "WETH/RVH FlockManagerVault",
+      "chain": "Robinhood",
+      "address": "0xe599c891839804292ed2776ccb7a6335f91bc459",
+      "tvl_liquidity": "B=1,907.74 LP; TVL $6,909; pool TVL $6,985",
+      "estimated_extractable_usd": 0.039,
+      "status": "live vulnerable; same code; fork-tested; keeper 45.8h"
+    },
+    {
+      "target": "UP/USDG FlockManagerVault",
+      "chain": "Robinhood",
+      "address": "0x3ba2e57660ef84c8431b374d3684d2510f897ac0",
+      "tvl_liquidity": "B=1.1939e-8 LP units; TVL $5,851; pool TVL $96,121",
+      "estimated_extractable_usd": 0.039,
+      "status": "live vulnerable; same code; fork-tested; keeper 2.36h"
+    },
+    {
+      "target": "Giga evaUSDC/RVH GigaFlockVault",
+      "chain": "Robinhood",
+      "address": "0x8f3EA5D1333971F38026E04747D985748385F645",
+      "tvl_liquidity": "B=0.052271 LP; TVL $4,917; pool TVL $4,928",
+      "estimated_extractable_usd": 1.356,
+      "status": "live vulnerable; same code; fork-tested; keeper 1.29h; GIGA rate 7166.5/day vs dossier 20779/day"
+    },
+    {
+      "target": "v0 FlockManagerVaults",
+      "chain": "Robinhood",
+      "address": "0xd911df76267184f67bf2b15acf7a7bda452704c1 / 0x68e58125a777b28d5de89a39f85d7b608e86c5d0",
+      "tvl_liquidity": "dust (totalSupply 2001 wei; totalBalance 2002 wei)",
+      "estimated_extractable_usd": 0,
+      "status": "not viable"
+    }
+  ],
+  "blockers": [
+    "Live pending across all 4 vaults at block 143743370 is only $1.7193 total (3.2358 UP + 0.4437 UP + 0.4483 UP + 990.99 GIGA); infinite-capital 95% ceiling is $1.633 gross / ~$1.48 after gas (<$5).",
+    "At $500 budget fork-measured gross profit is $0.1611; measured 3-tx gas 5,039,052 = $0.1496 at 0.020022 gwei / $1482.41 ETH; leaves $0.0115 before >$1.5 LP acquisition round-trip (30 bps pools; GIGA $4.9k TVL impact), so executable net is negative.",
+    "Dossier 1-day profits ($14.61/$13.78, $28.38 combined) require X=B capital ($18.5k/$4.9k; all-four $36,152) and 24h unharvested accrual; live keepers reinvest at median 49m (UP/WETH), 2.36h (UP/USDG), 1.29h (GIGA), resetting pending; GIGA live daily rate is 7166.5 vs dossier 20,779 (~2.9x lower).",
+    "tx.origin guard in reinvest() makes atomic flashloans impossible (contract callers revert NOT_ALLOWED); non-atomic own capital only; X=B all-four immediate capture only $0.834.",
+    "Dossier vault code hashes (0x5de89069.../0x47217668...) do not match live keccak (0x64b0af8e.../0x39170a5a...) despite identical sizes 24,228/22,991 and unchanged bytecode at dossier pin/latest."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract owner can change fees/bounty/slippage or disable TWAP guard (single owner EOA); reinvest reverts on TWAP/slippage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Read live params immediately before tx; WITHDRAW_FEE currently 0 and max 100 bps; bytecode immutable; simulate before send"
+    },
+    {
+      "risk": "Market: LP/UP/GIGA price moves during 3-tx window; GIGA pool only $4.9k TVL; LP acquisition/burn fees/slippage exceed profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Pre-hold LP if trading; avoid thin GIGA pool; limit window to seconds; skip if pending too small; at $500 cost >$1.5 vs $0.16 gross"
+    },
+    {
+      "risk": "Execution/keeper race: keepers call reinvest every ~49m/1.29h/2.36h and reset pending; nonce/RPC/TWAP failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Send 3 EOA txs back-to-back with PGA tip; monitor pending; abort if harvested; withdraw shares if reinvest fails"
+    },
+    {
+      "risk": "MEV/copycat: after deposit block, copycat/bounty bot could call reinvest or deposit larger X",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Robinhood private sequencer mempool (no public pending visibility); priority tip; tiny pending barely attracts searchers"
+    },
+    {
+      "risk": "Bridge/cross-chain: canonical withdrawal 7-day challenge or fast-bridge fees exceed $0.16 profit; L1 gas/retryable failure",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Do not bridge small profit; keep on Robinhood; canonical retryable manually redeemable 7 days; test fast quote before sizing"
+    },
+    {
+      "risk": "Regulatory/legal: permissionless DeFi LP/reward accounting; token/security classification",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No KYC/off-chain action in path; report not legal advice"
+    },
+    {
+      "risk": "Counterparty/sequencer: single owner EOA, external keepers, Robinhood sequencer/bridge liveness",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor chain liveness/isAlive; principal recoverable any time; no lock"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/Reinvest.s.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_mempool_siblings.json",
+    "evidence/external_prices.json",
+    "evidence/fork_live_500_and_negative_controls.log",
+    "evidence/fork_test_FlockLive.t.sol",
+    "evidence/keeper_reinvest_cadence.json",
+    "evidence/live_math.json",
+    "evidence/pinned_header_and_codehash.json",
+    "evidence/raw_rpc_reads_pinned.json"
+  ]
+}

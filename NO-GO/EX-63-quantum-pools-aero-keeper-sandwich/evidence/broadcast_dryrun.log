@@ -1,0 +1,26 @@
+EX-63 preflight
+  chain_id=8453 latest_block=73563656 pinned_check_block=73555606
+  vault=0xeBdfa133432bC0321ed1073Fe776F4701956E0e7 codehash=0x03851f6b526438d055ca62fbddfb4b772d3af40800fec14fe795635b5d038a9c paused=false active_positions=1
+  position_8476370_tick=-60386 range=[-60900,-59900) strategy_width=1000 delay=18000 outOfRangeSince=0
+  gate: keeper action 2 eth_call REVERTS: Error: execution reverted: NotTracking
+  NO-GO: live position is in range; no permissionless keeper action; re-check before any future attempt.
+  mode=DRY_RUN (no broadcast). Running pinned live-state fork test...
+Compiling 2 files with Solc 0.8.28
+Solc 0.8.28 finished in 572.10ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EX63LiveState.t.sol:48:5:
+   |
+48 |     function test_live_state_pinned() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 4 tests for test/EX63LiveState.t.sol:EX63LiveTest
+[PASS] test_attacker_action2_reverts_NotKeeper() (gas: 39772)
+[PASS] test_keeper_action1_reverts_NotOutOfRange() (gas: 179299)
+[PASS] test_keeper_action2_reverts_NotTracking() (gas: 179475)
+[PASS] test_live_state_pinned() (gas: 105036)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 41.68ms (71.02ms CPU time)
+
+Ran 1 test suite in 42.91ms (41.68ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+DRY-RUN complete. No transaction broadcast; broadcast aborts while gate is ineligible.

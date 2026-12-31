@@ -1,0 +1,190 @@
+EX-427 verdict is NO-GO (max gross ~$0.52; net <$5; bridge from ETH treasury negative).
+ACTION=DEPOSIT chain=43114
+DRY-RUN (no --broadcast). Simulating on local fork state; no transactions will be signed or sent.
+No files changed, compilation skipped
+Traces:
+  [529885] O2Ops::run()
+    ├─ [0] VM::envUint("PRIVATE_KEY") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] 0xB05Ff92785897FBbe9b2682865c63058837d4982
+    ├─ [0] VM::envOr("ACTION", "DEPOSIT") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SIM_WARP_TS", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SIM_FUND", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::deal(0xB05Ff92785897FBbe9b2682865c63058837d4982, 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [0] VM::startBroadcast(<pk>)
+    │   └─ ← [Return]
+    ├─ [2648] 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba::isRewardManager(0x350c5aEe79679E239f670ca1A5E695C78329979b) [staticcall]
+    │   └─ ← [Return] true
+    ├─ [12547] 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba::excessReserves() [staticcall]
+    │   ├─ [2389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   └─ ← [Return] 851710 [8.517e5]
+    ├─ [18904] 0x350c5aEe79679E239f670ca1A5E695C78329979b::payoutFor(212927 [2.129e5]) [staticcall]
+    │   ├─ [2389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   └─ ← [Return] 851708 [8.517e5]
+    ├─ [18258] 0x350c5aEe79679E239f670ca1A5E695C78329979b::bondPrice() [staticcall]
+    │   ├─ [2389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   └─ ← [Return] 2500
+    ├─ [8827] 0x60aE616a2155Ee3d9A68541Ba4544862310933d4::getAmountsIn(212927000000000 [2.129e14], [0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7, 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b]) [staticcall]
+    │   ├─ [2517] 0x395ffa43b62f277B1C9b678027AEeA753068f8b2::getReserves() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000035bb405881a4d5400000000000000000000000000000000000000000000000007bc12ca153a90a9000000000000000000000000000000000000000000000000000000006b2ab325
+    │   └─ ← [Return] [492323571558795 [4.923e14], 212927000000000 [2.129e14]]
+    ├─ [142155] 0x60aE616a2155Ee3d9A68541Ba4544862310933d4::swapExactAVAXForTokens{value: 492323571558795}(212927000000000 [2.129e14], [0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7, 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b], 0xB05Ff92785897FBbe9b2682865c63058837d4982, 1798676556 [1.798e9])
+    │   ├─ [2517] 0x395ffa43b62f277B1C9b678027AEeA753068f8b2::getReserves() [staticcall]
+    │   │   └─ ← [Return] 0x000000000000000000000000000000000000000000000000035bb405881a4d5400000000000000000000000000000000000000000000000007bc12ca153a90a9000000000000000000000000000000000000000000000000000000006b2ab325
+    │   ├─ [23878] 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7::deposit{value: 492323571558795}()
+    │   │   ├─ emit Deposit(user: 0x60aE616a2155Ee3d9A68541Ba4544862310933d4, amount: 492323571558795 [4.923e14])
+    │   │   └─ ← [Stop]
+    │   ├─ [8016] 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7::transfer(0x395ffa43b62f277B1C9b678027AEeA753068f8b2, 492323571558795 [4.923e14])
+    │   │   ├─ emit Transfer(from: 0x60aE616a2155Ee3d9A68541Ba4544862310933d4, to: 0x395ffa43b62f277B1C9b678027AEeA753068f8b2, amount: 492323571558795 [4.923e14])
+    │   │   └─ ← [Return] true
+    │   ├─ [65101] 0x395ffa43b62f277B1C9b678027AEeA753068f8b2::swap(212927000000000 [2.129e14], 0, 0xB05Ff92785897FBbe9b2682865c63058837d4982, 0x)
+    │   │   ├─ [29970] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::transfer(0xB05Ff92785897FBbe9b2682865c63058837d4982, 212927000000000 [2.129e14])
+    │   │   │   ├─ emit Transfer(from: 0x395ffa43b62f277B1C9b678027AEeA753068f8b2, to: 0xB05Ff92785897FBbe9b2682865c63058837d4982, amount: 212927000000000 [2.129e14])
+    │   │   │   └─ ← [Return] true
+    │   │   ├─ [444] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::balanceOf(0x395ffa43b62f277B1C9b678027AEeA753068f8b2) [staticcall]
+    │   │   │   └─ ← [Return] 241772013845714772 [2.417e17]
+    │   │   ├─ [491] 0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7::balanceOf(0x395ffa43b62f277B1C9b678027AEeA753068f8b2) [staticcall]
+    │   │   │   └─ ← [Return] 557833436607511092 [5.578e17]
+    │   │   ├─ emit Sync(: 241772013845714772 [2.417e17], : 557833436607511092 [5.578e17])
+    │   │   ├─ emit Swap(param0: 0x60aE616a2155Ee3d9A68541Ba4544862310933d4, param1: 0, param2: 492323571558795 [4.923e14], param3: 212927000000000 [2.129e14], param4: 0, param5: 0xB05Ff92785897FBbe9b2682865c63058837d4982)
+    │   │   └─ ← [Stop]
+    │   └─ ← [Return] [492323571558795 [4.923e14], 212927000000000 [2.129e14]]
+    ├─ [2444] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::balanceOf(0xB05Ff92785897FBbe9b2682865c63058837d4982) [staticcall]
+    │   └─ ← [Return] 212927000000000 [2.129e14]
+    ├─ [46108] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::approve(0x350c5aEe79679E239f670ca1A5E695C78329979b, 212927000000000 [2.129e14])
+    │   ├─ emit Approval(owner: 0xB05Ff92785897FBbe9b2682865c63058837d4982, spender: 0x350c5aEe79679E239f670ca1A5E695C78329979b, amount: 212927000000000 [2.129e14])
+    │   └─ ← [Return] true
+    ├─ [18258] 0x350c5aEe79679E239f670ca1A5E695C78329979b::bondPrice() [staticcall]
+    │   ├─ [2389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   └─ ← [Return] 2500
+    ├─ [209196] 0x350c5aEe79679E239f670ca1A5E695C78329979b::deposit(212927000000000 [2.129e14], 2500, 0xB05Ff92785897FBbe9b2682865c63058837d4982)
+    │   ├─ [2389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   ├─ [14221] 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba::valueOf(0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b, 212927000000000 [2.129e14]) [staticcall]
+    │   │   ├─ [2358] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::decimals() [staticcall]
+    │   │   │   └─ ← [Return] 18
+    │   │   ├─ [2403] 0xAA2439DBAd718c9329a5893A51a708C015F76346::decimals() [staticcall]
+    │   │   │   └─ ← [Return] 9
+    │   │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000033fbf
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   ├─ [20187] 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b::transferFrom(0xB05Ff92785897FBbe9b2682865c63058837d4982, 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba, 212927000000000 [2.129e14])
+    │   │   ├─ emit Transfer(from: 0xB05Ff92785897FBbe9b2682865c63058837d4982, to: 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba, amount: 212927000000000 [2.129e14])
+    │   │   ├─ emit Approval(owner: 0xB05Ff92785897FBbe9b2682865c63058837d4982, spender: 0x350c5aEe79679E239f670ca1A5E695C78329979b, amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [23490] 0x10C12B7322Ac2c5a26bD9929ABc6e6b7997570ba::mintRewards(0x350c5aEe79679E239f670ca1A5E695C78329979b, 851708 [8.517e5])
+    │   │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   │   └─ ← [Return] 66002886987 [6.6e10]
+    │   │   ├─ [12748] 0xAA2439DBAd718c9329a5893A51a708C015F76346::mint(0x350c5aEe79679E239f670ca1A5E695C78329979b, 851708 [8.517e5])
+    │   │   │   ├─ emit Transfer(from: 0xAA2439DBAd718c9329a5893A51a708C015F76346, to: 0x350c5aEe79679E239f670ca1A5E695C78329979b, amount: 851708 [8.517e5])
+    │   │   │   └─ ← [Stop]
+    │   │   ├─ emit RewardsMinted(param0: 0x350c5aEe79679E239f670ca1A5E695C78329979b, param1: 0x350c5aEe79679E239f670ca1A5E695C78329979b, param2: 851708 [8.517e5])
+    │   │   └─ ← [Stop]
+    │   ├─  emit topic 0: 0x1fec6dc81f140574bf43f6b1e420ae1dd47928b9d57db8cbd7b8611063b85ae5
+    │   │        topic 1: 0x00000000000000000000000000000000000000000000000000000000000cfefc
+    │   │        topic 2: 0x000000000000000000000000000000000000000000000000000000006b3c37cc
+    │   │        topic 3: 0x00000000000000000000000000000000000000000000000000000000000009c4
+    │   │           data: 0x0000000000000000000000000000000000000000000000000000c1a7ee32b600
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66003738695 [6.6e10]
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66003738695 [6.6e10]
+    │   ├─ [389] 0xAA2439DBAd718c9329a5893A51a708C015F76346::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 66003738695 [6.6e10]
+    │   ├─ emit BondPriceChanged(param0: 2500, param1: 2500, param2: 3225)
+    │   └─ ← [Return] 851708 [8.517e5]
+    ├─ emit O2Step(action: "DEPOSIT", attacker: 0xB05Ff92785897FBbe9b2682865c63058837d4982, amount: 212927000000000 [2.129e14], payout: 851708 [8.517e5], timestamp: 1798676556 [1.798e9])
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+
+Script ran successfully.
+
+SKIPPING ON CHAIN SIMULATION.
+
+=== Transactions that will be broadcast ===
+
+
+Chain 43114
+
+### Transaction 1 ###
+
+accessList           []
+chainId              43114
+gasLimit             0
+gasPrice             
+input                0xa2a1623d0000000000000000000000000000000000000000000000000000c1a7ee32b6000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000b05ff92785897fbbe9b2682865c63058837d4982000000000000000000000000000000000000000000000000000000006b35a04c0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000b31f66aa3c1e785363f0875a1b74e27b85fd66c70000000000000000000000000da67235dd5787d67955420c84ca1cecd4e5bb3b
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                0
+to                   0x60aE616a2155Ee3d9A68541Ba4544862310933d4
+type                 EIP-1559
+value                492323571558795
+data (decoded): swapExactAVAXForTokens(
+  212927000000000,
+  [0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7, 0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b],
+  0xB05Ff92785897FBbe9b2682865c63058837d4982,
+  1798676556
+)
+
+### Transaction 2 ###
+
+accessList           []
+chainId              43114
+gasLimit             0
+gasPrice             
+input                0x095ea7b3000000000000000000000000350c5aee79679e239f670ca1a5e695c78329979b0000000000000000000000000000000000000000000000000000c1a7ee32b600
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                1
+to                   0x0da67235dD5787D67955420C84ca1cEcd4E5Bb3b
+type                 EIP-1559
+value                0
+data (decoded): approve(
+  0x350c5aEe79679E239f670ca1A5E695C78329979b,
+  212927000000000
+)
+
+### Transaction 3 ###
+
+accessList           []
+chainId              43114
+gasLimit             0
+gasPrice             
+input                0x8dbdbe6d0000000000000000000000000000000000000000000000000000c1a7ee32b60000000000000000000000000000000000000000000000000000000000000009c4000000000000000000000000b05ff92785897fbbe9b2682865c63058837d4982
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                2
+to                   0x350c5aEe79679E239f670ca1A5E695C78329979b
+type                 EIP-1559
+value                0
+data (decoded): deposit(
+  212927000000000,
+  2500,
+  0xB05Ff92785897FBbe9b2682865c63058837d4982
+)
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: [local-workspace]/execution-campaign/reports/EX-427-o2-dao-wmemo-bond-payout/broadcast/broadcast/O2Ops.s.sol/43114/dry-run/run-latest.json
+
+Sensitive values saved to: /tmp/w4g6/o2_bcast_cache/O2Ops.s.sol/43114/dry-run/run-latest.json
+

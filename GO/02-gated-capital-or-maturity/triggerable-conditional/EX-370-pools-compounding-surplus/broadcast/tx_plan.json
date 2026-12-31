@@ -1,0 +1,14 @@
+{
+  "ex_id": "EX-370",
+  "chain_id": 4663,
+  "chain": "Robinhood Chain",
+  "gate": "Time/fee-accrual gate: projected first >=$5.5 net after bridge window 2026-12-30T11:29Z (conservative 24h fee rate, $0.85 bridge/gas buffer); run check_profit.py to confirm live before broadcast. Current net at pin is -$41.20.",
+  "steps": [
+    {"step": 1, "action": "Run check_profit.py; require net_usd_after_bridge_buffer >= MIN_PROFIT_USD (default 5.5). Abort if not."},
+    {"step": 2, "action": "Deploy PoolsAttacker(505052, minProfitWei, owner) from PRIVATE_KEY EOA on chain 4663; require owner balance >= CAPITAL_WEI + 0.001 ETH gas."},
+    {"step": 3, "action": "Call PoolsAttacker.attack{value: CAPITAL_WEI}(): FeeSplitter(legacyB).collectFees([505052]) -> CompoundingClaimRecipient(legacyB).claim(505052,0,0) -> onClaimed wraps all ETH to WETH, sends WETH+HOOKR to PositionManager, calls splitter.increaseLiquidity(505052,1e20,max,max). PositionManager returns leftover ETH+HOOKR to attacker."},
+    {"step": 4, "action": "Attacker sells all leftover HOOKR -> native ETH via Uniswap v4 PoolManager.unlock swap (currency1->currency0) on pool 0x590dcb...005fdf; takes native ETH. Attacker asserts endValue >= startValue + MIN_PROFIT_WEI and sends all ETH to owner EOA."},
+    {"step": 5, "action": "Repatriate profit + returned working capital Robinhood->Ethereum via Across native ETH (0.04 ETH quote fee 0.000073 ETH ~$0.11, ~6s; fallback canonical Outbox 7-day challenge)."}
+  ],
+  "preflight_abort": ["wrong chain id", "position 505052 owner != legacyB splitter", "minLiquidityIncrease != 1e20", "amounts(505052)==0", "check_profit net after bridge < MIN_PROFIT_USD", "on-chain realized profit < MIN_PROFIT_WEI (reverts atomically, gas-only loss)", "owner insufficient ETH for capital+gas", "competitor keeper already claimed token 505052 (amounts reset -> preflight abort)"]
+}

@@ -1,0 +1,108 @@
+{
+  "ex_id": "EX-152",
+  "protocol": "PulseGun Farm",
+  "chain": "PulseChain (chain id 369)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 28391397,
+  "state_checked_at": "2026-12-24T19:56:25Z",
+  "min_capital_usd": 27.7,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 atomic flashloan impossible: reward accrues only on next block (same-block deposit+withdraw pays 0); PulseX V2 pair flash-swap fork-tested (borrow 3,000,000 wei WPLS -> repay 3,009,028) but cannot span a block; Aave V3 Pool has 0 bridged WPLS/PEPE/DAI/WETH and Balancer Vault has 93.278 WPLS but 0 PEPE; capital is dust (~$0.003 on-chain), flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> official PulseChain bridge (OmniBridge mediator, bridge.pulsechain.com) locks ETH and mints WETH-from-Ethereum 0x02DcdD04e3F455D838cd1249292C58f3B79e3C3C after 65 ETH blocks (~13 min) + 5/8 signatures; live fee manager shows 0% inbound; docs min 0.018 ETH (~$27.69, on-chain min UNVERIFIED); swap tiny WETH->WPLS on PulseX pair 0x42AbdfDB63f3282033C766E72Cc4810738571609 (162.096 WETH/48.47B WPLS, 0.3% fee) then unwrap for PLS gas; fallback CEX/alternate bridge; failure: bridge pause/admin, gas spike, fixed min/fee.",
+  "bridge_route_chain_to_eth": "WPLS -> swap on PulseX WETH/WPLS pair 0x42AbdfDB63f3282033C766E72Cc4810738571609 (0.3%) -> WETH-from-Ethereum -> official PulseChain bridge back to Ethereum with live 0.30% fee (HOME_TO_FOREIGN_FEE=3e15/1e18) and docs min 0.018 WETH (~$27.69) / 50,000 WPLS for PLS route; ~11-16 min + Ethereum claim gas; profit ~2,078 WPLS below stand-alone minimum, must bundle with 0.018 ETH funding; all-in net ~-$0.099; fallback hold WETH/USDC on PulseChain; failure: min/fee exceeds profit, admin pause, claim gas.",
+  "private_mempool": "No verified private relay/builder on PulseChain chain 369 (no documented Flashbots Protect/MEV Blocker/bloXroute/Merkle/Titan endpoint); submit via trusted direct RPC/validator in RPC_URL through broadcast/submit.sh with explicit confirmations; two-phase deposit/withdraw not atomic; copycat dust dilution bounded by max <$0.018 exit liquidity.",
+  "siblings": [
+    "Legacy MasterChef v1 0x8de298857e6461b9d6a680239a31e237cc2df87f: GunPerBlock 1e18, poolLength 4, all token/LP balances 0 \u2014 empty, $0.",
+    "Legacy MasterChef v2 0xe80799d3c5d4778557f37e66eb3d536296e2baf5: GunPerBlock 1e18, totalAllocPoint 23500, pair0 2,937 WPLS/179.58 Test (MC holds all 720.04 LP), pair1 0.1553 DAI/6458.29 Test, 11,795.9 Test, 192 WPLS; per-block pool0 max 0.3404 Test (~5.5 WPLS ~$0.00003) < gas \u2014 not viable.",
+    "Other Gun pairs: official 0x9f498D94947ff4cF93F01c7f86C2f35f04683E6F 3,277.42 WPLS ($0.01685); PulseX 0xcdBC24Ea4bC1fcf04b50510C38d294d1e5cC8424 37.53 WPLS ($0.000193); pair4 0xe767e8C738a49d9156d863993507Dc08F5508575 0.001597 DAI ($0.00160); total exit ~$0.01864.",
+    "Duplicate/overlap check: pocs/INDEX.csv has only EX-152 for PulseGun Farm; other PulseChain dossiers EX-27 Sparkswap and EX-85 Atrofarm are unrelated; no overlap with prior EX-01..EX-83 reports."
+  ],
+  "blockers": [
+    "Exit-liquidity cap: official Gun/WPLS pair holds 3,277.419227867111609486 WPLS = $0.016846 at fresh WPLS=$0.00000514003 (PulseX WPLS/DAI); all Gun pairs total ~$0.01864; even zero gas cannot reach the $5 GO floor.",
+    "Fresh fork max net after local gas at block 28391397: optimal 2,933,642 wei WPLS stake buys 3,809,569 wei PEPE -> 110,422,289,855,060,270,686,019,105,736 wei Gun -> 2,078.226926 WPLS gross ($0.010682) / 1,505.298078 WPLS net after 976,520 gas at base fee 586,704,673,463,498 ($0.007737); dust 1e6 wei route nets $0.006032. Dossier closed-form ~2,078 gross confirmed, but dossier omitted $5 floor and all-in bridge costs.",
+    "ETH-treasury all-in economics: PulseChain bridge docs min 0.018 ETH (~$27.69, exact on-chain min UNVERIFIED), live 0.30% return fee on 0.018 ETH = $0.08308, Ethereum gas ~$0.02379, Pulse gas ~$0.00295 => all-in net about -$0.099; realizable expected net now is $0.",
+    "Non-atomic/flashloan: reward only accrues on next block (same-block deposit+withdraw yields 0 Gun, fork negative control); PulseX V2 pair flash-swap works for WPLS (borrow 3,000,000 -> repay 3,009,028 wei, fork PASS) but cannot repay across block; Aave V3 Pool holds 0 bridged WPLS/PEPE/DAI/WETH, Balancer Vault 93.278 WPLS but 0 PEPE; own capital is dust ~$0.003 (fits $500).",
+    "Admin/state risk: single EOA owner/dev/marketing 0x861d683aD80144C8c2353F3A9154f07adD0EbE4b (code 0, nonce 354) can change GunPerBlock/tax/pools without timelock; public GunToken.pullTokens can brick official sells (no attacker gain)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: MasterChef emission/pool state or GunToken tax/marketing swap changes or reverts; public pullTokens can brick official sells",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash/GunPerBlock/pool6 alloc/owner; abort on change; check marketingBalance/GunToken balance before phase 2"
+    },
+    {
+      "risk": "Market: official pair has only 3,277 WPLS; sell-tax marketing drain and price impact cap output; WPLS/DAI price changes",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use dust optimum and fresh reserves; abort if reserves fall; do not count unbridged/oracle value"
+    },
+    {
+      "risk": "Execution: gas spike above break-even 2.128e15 wei/gas or RPC/nonce failure across two-block phase",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight MAX_BASE_FEE_WEI guard; two-phase retry/withdraw; low-value dust; verify receipt and one new block"
+    },
+    {
+      "risk": "MEV/front-running: copycat dust deposit dilutes next-block reward; no private relay on PulseChain; Gun sell sandwich",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dust amounts; abort on unexpected stake; production slippage bound; direct trusted RPC; accept bounded loss"
+    },
+    {
+      "risk": "Bridge: PulseChain bridge admin/upgrade, validator delay, 0.018 ETH minimum, 0.3% return fee, WETH wrapper and Ethereum claim failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read live fees; keep min funding; fallback CEX/alternate bridge; all-in net is negative so do not execute"
+    },
+    {
+      "risk": "Regulatory/legal: memecoin/PLS jurisdiction, tax/securities/sanctions or address restrictions; no contract KYC",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Not relied on for GO; tiny size; maintain records; no off-chain promise"
+    },
+    {
+      "risk": "Counterparty/admin: single owner EOA can change emission/tax/ownership; bridge admin keys can pause/upgrade",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Monitor owner nonce/code and bridge state; no admin action assumed; minimal exposure"
+    },
+    {
+      "risk": "Token behavior: GunToken 5% sell tax + auto-swap of marketingBalance can revert after pullTokens; PEPE proxy/token semantics",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-test transfer/swap; read marketingBalance and contract balance; abort if auto-swap reverts"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/PulseGunFarmAttack.s.sol",
+    "broadcast/test/PulseGunForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/bridge_routes.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/fork_test.log",
+    "evidence/lenders.json",
+    "evidence/live_state.json",
+    "evidence/prices.json",
+    "evidence/siblings.json"
+  ]
+}

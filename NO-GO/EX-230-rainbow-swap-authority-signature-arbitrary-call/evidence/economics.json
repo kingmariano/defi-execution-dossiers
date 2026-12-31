@@ -1,0 +1,34 @@
+{
+ "prices": {
+  "TON_usd": 0.674204853,
+  "USDT_usd": 0.99897
+ },
+ "pinned_state": "masterchain seqno 115083759, gen_utime 1798596156 (2026-12-30T02:02:36Z)",
+ "attack_capital": {
+  "setup_est_ton": 1.5,
+  "setup_est_usd": 1.0113072795,
+  "setup_breakdown_est": "0.3 TON contract/wallet deploy+messages + 0.5 TON minimal DEX pool liquidity + 0.1 TON inbound notification + 0.6 TON buffer; exact DEX pool creation fee not live-quoted (UNVERIFIED); dossier says fractions of a TON",
+  "inbound_forward_value_est_ton": 0.1,
+  "inbound_forward_value_usd": 0.0674204853
+ },
+ "at_rest_recoverable_now_usd": 0.0,
+ "conditional_per_event": {
+  "max_observed_usdot_output": 12.1,
+  "max_observed_usd": 12.087537,
+  "net_if_success_after_setup_usd": 11.076229720499999,
+  "frequency": "R1 20 events over ~3.44M sec (~40 days); last R1 activity 3.88 days before pin; R2 4 events over ~7.34M sec (~85 days); no deterministic schedule"
+ },
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.0,
+ "min_capital_usd": 1.01,
+ "flashloan": {
+  "feasible": false,
+  "reason": "TON is asynchronous actor model: no atomic flashloan primitive (no Aave/Balancer-style same-tx flashloan on TON); EVAA-style lending is non-atomic collateralized. Flashloan not needed anyway: attack needs only dust TON gas/setup (~1.5 TON = $1.01), and profit asset is victim jettons, not borrowed capital.",
+  "provider": ""
+ },
+ "loopable": false,
+ "loops": 0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "verdict_reason": "No at-rest jetton value in sampled active Rainbow wallets (R1 16 wallets/R2 4 wallets all balance 0); native TON balances 0.00456/0.00406 TON not spendable via mode-64 arbitrary call; exploit path is real (fresh harness exit 0; live API signatures verify) but requires a victim multi-hop swap holding jettons in flight and winning ordering; no permissionless trigger or repeatable stream; max observed per-event 12.1 USDT, expected now $0."
+}

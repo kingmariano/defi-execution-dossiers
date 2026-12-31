@@ -1,0 +1,34 @@
+{
+  "dossier_vs_live": [
+    {
+      "item": "pinned block",
+      "dossier": "99,807,853 (2026-12-28) / exploit block 99,378,015",
+      "live": "99,928,318 (2026-12-30T02:33:33Z, hash 0xf994dc03...)",
+      "difference": "fresh pin +120,465 blocks"
+    },
+    {
+      "item": "diamond/facet codehash",
+      "dossier": "4152B 0xb051... / 7808B 0xb0ef...; selector f5d29362 -> 0x3bdd...",
+      "live": "identical code sizes/hashes; selector still mapped to 0x3bdd...; owner 0x01E6... unchanged",
+      "difference": "none - bug path still live"
+    },
+    {
+      "item": "historical exploit",
+      "dossier": "tx 0x12c3... at block 99,378,015; 129 transfers from 114 victims across 16 tokens; ~$181",
+      "live": "receipt status 0x1, gasUsed 5,062,267, effectiveGasPrice 280 gwei, 382 logs, 129 Transfer logs to attacker, 114 unique victims, 16 tokens; fresh fork replay PASS at 99,378,014",
+      "difference": "confirmed (live ETH/POL price valuation differs; actual extraction already happened 2026-12-20)"
+    },
+    {
+      "item": "remaining extractable value",
+      "dossier": "not quantified; says further sweeps of remaining approvals are permissionless",
+      "live": "all 1548 direct token Approval pairs scanned live at pin: 1547 have either balance 0 or allowance 0; sole pair owner 0x3f80... has 89,000 BLCK balance and 100,000 BLCK allowance, but BLCK.transferFrom reverts because stor10[owner]=0 (whitelist); no approvals after exploit block",
+      "difference": "dossier overstates live residual: zero usable remaining allowance; hypothetical BLCK exit max ~18.4065 WMATIC (~$0.998) < $5"
+    },
+    {
+      "item": "Executor sibling",
+      "dossier": "permissionless Executor 0x26b5810f with no allowlist; no common-token balances",
+      "live": "Executor allowances across Polygon/Arbitrum/Ethereum all 0 at pins (24 pairs); Executor token/native balances 0; 8/7 nonzero user balances have allowance 0",
+      "difference": "no extractable value via Executor currently"
+    }
+  ]
+}

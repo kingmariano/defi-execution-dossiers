@@ -1,0 +1,63 @@
+{
+  "package": "EX-239-swapwizard-legacy-exactout-fee-bypass",
+  "verdict": "NO-GO",
+  "warning": "UNSIGNED TEMPLATE ONLY. No key, nonce, signature or gas fields. No tx signed/broadcast. This bypass only waives the 10 bps protocol fee on the caller's own exact-output swap; no victim/protocol funds move and net economic profit is $0. At the $500 budget the maximum fee saving is ~$0.50 (<$5). Reaching $5 fee saving needs >=$5,000 notional (> $500 budget) and still yields $0 net profit. Use broadcast/run.sh --dry-run for canonical fork simulation.",
+  "chains": {
+    "bsc": {
+      "chainId": 56,
+      "pinnedBlock": 142278764,
+      "pinnedBlockHash": "0xe3843b8bc8c98da240fababc7e06133f4ceb6fcaabbb1eb95b3c8b1f7de0881d",
+      "oldCore": "0x22E51c8090086502227a66D2A2E1335D7A5B1aEC",
+      "newCore": "0xf877372F3FA2a8D150F72C389347c5A76B7d2aE9",
+      "tokenIn": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "tokenOut": "0x55d398326f99059fF775485246999027B3197955",
+      "amountOut": "1000000000000000000000",
+      "feeExemptAffiliate": "0x1EF0573871C5E074C7b17cB562A40576987A867F",
+      "secondFeeExemptAffiliate": "0x4bcb390b3306D31b8a7820b65d130c94e6e09a91",
+      "liveQuoteAmountInWei": "2192072635595706486",
+      "liveHonestSpentWei": "2192072635595706486",
+      "liveBypassSpentWei": "2189880562960110779",
+      "liveFeeSavedWei": "2192072635595707",
+      "liveFeeSavedUsd": 0.9990342469
+    },
+    "polygon": {
+      "chainId": 137,
+      "pinnedBlock": 99925746,
+      "pinnedBlockHash": "0xfa76a150cda2b8681913c20ef0f38ea652e154f0f935baacf77352e8d9586a06",
+      "oldCore": "0xc1409502815C4274e2e4F0c5EE3a32d0ce76f2c9",
+      "newCore": "0xCfd2d5F8A01A30cfc63A8F9Bf71f48e11a88Ebc3",
+      "tokenIn": "0x0d500B1d8E8eF31E21C99d1Db9A6444d3ADf1270",
+      "tokenOut": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "amountOut": "1000000000",
+      "feeExemptAffiliate": "0x1EF0573871C5E074C7b17cB562A40576987A867F",
+      "liveQuoteAmountInWei": "18766221139587693687429",
+      "liveHonestSpentWei": "18766221139587693687429",
+      "liveBypassSpentWei": "18747454918448105993741",
+      "liveFeeSavedWei": "18766221139587693688",
+      "liveFeeSavedUsd": 1.0145169848
+    }
+  },
+  "transactions": [
+    {
+      "step": "1_quote_and_build_execData",
+      "note": "Call oldCore.quoteExactOut(tokenIn,tokenOut,amountOut,dexIdx=0,affiliate=address(0)) off-chain to get (quotedIn, routeData); set rate=quotedIn*1e18/amountOut; execData=abi.encode(uint256 rate, bytes routeData). Not a transaction."
+    },
+    {
+      "step": "2_approve",
+      "to": "<OLD_CORE>",
+      "function": "tokenIn.approve(oldCore, MAX_UINT256)",
+      "selector": "0x095ea7b3",
+      "value": "0",
+      "note": "Standard EOA ERC-20 approval; tokenIn = WBNB (BSC) or WPOL (Polygon)."
+    },
+    {
+      "step": "3_swapExactOut_bypass",
+      "to": "<OLD_CORE>",
+      "function": "swapExactOut(address,address,uint256,uint256,uint256,uint256,bytes,address)",
+      "selector": "0x<computed at runtime from script>",
+      "args": ["<TOKEN_IN>", "<TOKEN_OUT>", "<AMOUNT_OUT>", "50", "<DEADLINE>", "0", "<EXEC_DATA>", "<FEE_EXEMPT_AFFILIATE>"],
+      "value": "0",
+      "note": "Use broadcast/script/Exec239.s.sol for exact selector/calldata; no signature/key here. Beneficiary is caller; this is a normal swap with a 10 bps protocol-fee discount, not extraction."
+    }
+  ]
+}

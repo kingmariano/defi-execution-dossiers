@@ -1,0 +1,59 @@
+{
+ "treasury_chain": "ethereum",
+ "target_chain": "ethereum",
+ "chain_id": 1,
+ "cross_chain_bridge_required": false,
+ "eth_to_chain": {
+  "route": "none \u2014 target is Ethereum mainnet (treasury chain); fund with native ETH from treasury",
+  "asset": "ETH",
+  "fee_usd": 0,
+  "time": "instant",
+  "min_amount": "any",
+  "fallback": "if capital is on another chain, bridge to Ethereum via native rollup bridge / Across / Stargate (not priced into net because treasury is Ethereum)"
+ },
+ "chain_to_eth": {
+  "route": "none \u2014 proceeds are WETH on Ethereum; unwrap WETH->ETH at 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 withdraw()",
+  "asset": "WETH -> ETH",
+  "fee": "gas only (~21k-50k gas)",
+  "time": "instant",
+  "min_amount": "any",
+  "fallback": "sell wNXM/WETH on Uniswap V2/V3; CEX withdrawal unverified"
+ },
+ "gas_token_acquisition": {
+  "route": "native ETH is both treasury and gas token; no swap/bridge required",
+  "priced_in": true
+ },
+ "exit_liquidity_checks": {
+  "uni_v2_wNXM_WETH_pair": "0x23bFf8ca20AAc06EFDf23cEe3B8ae296A30Dfd27",
+  "uni_v2_reserves": {
+   "wNXM_wei": 2074631229515093661598,
+   "WETH_wei": 63137088001051026361,
+   "implied_usd_per_wNXM": 45.12408469064609
+  },
+  "uni_v3_0_3_pool": "0xC02D0fA00C0bEC48186026c71da2E54Ebf680139",
+  "uni_v3_0_3_liquidity": 558257610511928665455,
+  "uni_v3_0_3_balances": {
+   "wNXM_wei": 105716360141026344109,
+   "WETH_wei": 258921554017371325235
+  },
+  "uni_v3_0_3_implied_usd_per_wNXM": 45.1628135767785,
+  "uni_v3_0_05_pool": "0x05D1dB99aea741C53Dd776cDECbc9A6842863A8f",
+  "uni_v3_0_05_liquidity": 0,
+  "note": "CoinGecko/DefiLlama quote $47.78 is ~5.8% above on-chain DEX exit ~$45.15; not relied on for exit; CEX liquidity/withdrawal UNVERIFIED",
+  "uni_v3_1pct_pool": "0x058D79a4C6eb5B11d0248993fFA1faa168DDd3C0",
+  "uni_v3_1pct_liquidity": 412700255063419,
+  "balances": {
+   "wNXM_wei": 15167669610078214595,
+   "WETH_wei": 71383220444051955
+  },
+  "sushiswap_v2_pair": "0xFcff3b04C499A57778ae2CF05584ab24278A7FCb",
+  "reserves": {
+   "wNXM_wei": 1832105515014381400,
+   "WETH_wei": 55328020725334811
+  },
+  "coingecko_wnxm_usd": 47.78484809003251
+ },
+ "net_repatriated_value_after_all_costs_usd": 3.4242768842120634,
+ "profit_asset": "WETH -> native ETH on Ethereum; no bridge drag",
+ "best_external_route": "Uniswap V3 wNXM/WETH 0.3% pool 0xC02D... buy/sell + target stNXM pool + redeem/finalize; all-in net $3.43 (0.002309 WETH), capital $1186.19"
+}

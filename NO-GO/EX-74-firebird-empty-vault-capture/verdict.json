@@ -1,0 +1,140 @@
+{
+ "ex_id": "EX-74",
+ "protocol": "Firebird (Firebird Vault V1 / StrategyPolycatLp)",
+ "chain": "Polygon",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99465144,
+ "state_checked_at": "2026-12-22T01:34:00Z",
+ "min_capital_usd": 7.43,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 principal dust ($0.001); same-block guard keccak256(tx.origin,block.number) forces withdraw into next block so atomic flashloan impossible; Aave/Balancer/Uni/Morpho/Euler not usable across blocks",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 1.79702,
+ "max_profit_usd": 1.9057104608,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH treasury -> Polygon: live Relay quote 0.005 ETH -> 132.568525242253498901 POL ($7.351592), fee total $0.055332 (0.000033729768087834 ETH relayer + 0.000003670817755462 ETH gas), ~2s; capital $7.43 mostly retained as POL; alternative Across WETH 0.005 ETH -> 0.004996701004790108 WETH fee 0.000003298995209892 WETH ($0.004903), 2s, min 0.000338203463203463 ETH (~$0.50); fallback canonical Polygon PoS bridge (buy POL ERC20 on Ethereum, ~5-30min, L1 gas ~$0.01-0.02, quote not fetched) or CEX KYC (min unverified). DAI/USDT0 dust principal $0.001 acquired on Polygon DEX; if already on Polygon all-in capital ~$0.026.",
+ "bridge_route_chain_to_eth": "Polygon -> ETH: exploit gives 0.953346826605652818 DAI + 0.953086 USDT0 ($1.905710 gross); swap to ~1.9 USDC on Polygon (~0.05% + ~$0.0023 gas), Across USDC 1.9 -> 1.886255 USDC on Ethereum, fee 0.013745 USDC (0.723%), ~7s; Across USDT0 1.9 -> 1.888823, fee 0.011177 (0.588%), ~8s; Across DAI route not enabled; swap to ETH on Ethereum (~0.05% + $0.012801 gas at 71,769,029 wei, block 26682756). Net after exit costs $1.852354; after live Relay funding fee $0.055332 net $1.797022. Fallback canonical bridge/CEX unverified; net <$5 so no GO.",
+ "private_mempool": "Polygon PoS has a public Bor/validator mempool; no canonical Flashbots Protect/MEV Blocker private bundle auction. Use own Bor node/trusted private RPC set as RPC_URL and submit promptly; never put key-bearing RPC URLs in files. Two-block deposit then withdraw (REENTR MINT-BURN) exposes 1-wei deposit to copycat front-run on public mempool; private/own-node orderflow reduces but does not eliminate risk.",
+ "siblings": [
+  "Firebird Vault CAT-LP DAI/USDT0 primary 0x1d96B742F93CB0038ECb7Aa9643807CF2657Ce7e Polygon: live totalSupply=0, balance 952,142,695,782 CAT-LP; fork PASS at 99465144/99453000; gross $1.90571, net $1.79702; NO-GO <$5 one-shot",
+  "KyberDMM WPOL-DAI zero-supply vault 0x9b14f4407e5e732d6482f628be841c6063337729 Polygon: balance 30,526,355,423,813 LP dust ~$0.0000149; KyberDMM router removal needed; not >$5",
+  "KyberDMM WPOL-KNC zero-supply vault 0x0ce197afd399dfd3ff395f1473a37b8a7415541b Polygon: balance 336,816,266,820,088 LP dust ~$0.0000771; dust",
+  "KyberDMM USDC-DAI zero-supply vault 0x9915373f183f5dd1258b40c6dc0ed6f48f79cf9f Polygon: balance 19,652,833 LP dust ~$0.0000405; dust",
+  "KyberDMM USDC-WETH zero-supply vault 0x81ccc4d21cac7567bf7a05bbb1661b2a6d4a071e Polygon: balance 7,669,170 LP dust ~$0.0008401; dust",
+  "Other 99 Firebird Polygon vaults: 104-vault fresh scan at block 99465144; all other vaults totalSupply>0; no comparable zero-supply active-liquidity target",
+  "Firebird ReserveFund proxy 0x5d53C9f5017198333c625840306d7544516618e4 Polygon: live 16,374.628206 USDC.e + 7,385,138.410992556 HOPE at pin; restricted fixed public sinks/no unprivileged withdrawal found",
+  "Other Firebird chains (KCC/Ethereum/Arbitrum/Optimism/Base/BSC): no value-bearing vault found in dossier/recon; KCC 10 pairs, Base router 0.03 ETH stuck dust; not re-scanned this pass (UNVERIFIED chain states)"
+ ],
+ "blockers": [
+  "Profit below $5 threshold: live gross max $1.905710 (0.953346826605652818 DAI + 0.953086 USDT0 at live prices DAI $1.0001566, USDT0 $0.9990854) < $5; fixed vault balance 952,142,695,782 CAT-LP means no size optimization can raise it.",
+  "All-in expected net now $1.797022 from ETH treasury after measured Polygon gas $0.022617 (1.482635M gas at 275 gwei/POL $0.05547) + exit costs $0.030740 + live Relay funding fee $0.055332; if already gas-funded on Polygon net ~$1.852; still < $5.",
+  "One-shot / not loopable: deposit 1 wei mints 1 wei share then withdraw captures all LP; vault supply returns to 0 with balance 0; second depositor after supply=1 mints 0 shares (negative control PASS); loops=0.",
+  "Same-block guard keccak256(tx.origin,block.number) != _minterBlock forces deposit and withdraw into different blocks; atomic flashloan impossible; attacker capital is dust so flashloan unnecessary.",
+  "Fresh scan of all 104 Firebird Polygon vaults at 99465144 finds only 4 other zero-supply nonzero-balance vaults, all KyberDMM dust <$0.001 combined; no larger sibling; ReserveFund restricted; other chains no comparable value.",
+  "Dossier errors: cited MasterChef 0x0895196562C7868C5Be92459FaE7f877ED450452 has 0 bytes code at pins/head (actual strategy farmPool()=0x4ce9Ae2f5983e19AebF5b8Bae4460f2B9EcE811a poolId 17 userInfo matches); token 0xc2132D05D31c914a87C6611C10748AEb04B58e8F live symbol/name is USDT0 not USDT; dossier gas assumption 100 gwei/POL $0.50 stale vs live 275 gwei/POL $0.055; all corrected.",
+  "LiFi quotes returned HTTP 429 (rate limited); live Relay/Across quotes used; canonical bridge/CEX fallback and exact DEX dust swap quote UNVERIFIED; other-chain sibling states not re-scanned this pass (UNVERIFIED)."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault no longer empty/state changed or hidden pause/fee guard before tx",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Deposit/Withdraw scripts require chainId 137, token==CATLP, totalSupply==0, balance>0, deposit/withdraw not paused, fees 0, pair tokens/reserves>0; fork-tested at 99465144 and 99453000"
+  },
+  {
+   "risk": "First-depositor race / public mempool copycat on Polygon (no private bundle auction)",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Own/trusted Bor node/private RPC, submit promptly; low $1.9 value but copycat is net positive; abort if totalSupply!=0"
+  },
+  {
+   "risk": "Same-block withdraw reverts REENTR MINT-BURN (requires next block)",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "run.sh/README require wait >=1 block; negative control confirms revert; withdraw script checks shares/supply and can be retried next block"
+  },
+  {
+   "risk": "Contract caller blocked by checkContract (EOA only)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Scripts use EOA PRIVATE_KEY; fork negative control confirms contract not support revert"
+  },
+  {
+   "risk": "Execution: wrong chain/gas spike/RPC or key handling failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "chain-id 137 check, dry-run preflight, CONFIRM_BROADCAST=YES_EX74 gate, env-only PRIVATE_KEY, no keys in files; worst-case loss dust+gas ~$0.025"
+  },
+  {
+   "risk": "Market: DAI/USDT0 depeg or pair reserve/price move",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Direct pro-rata pair.burn (no swap slippage); live prices ~$1; even +50% cannot reach $5 since notional fixed <$3; dust exposure"
+  },
+  {
+   "risk": "MEV/sandwich on deposit/withdraw/exit swap",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Low value; own/private RPC; direct burn no AMM swap; exit dust swap across USDC; total profit still <$5"
+  },
+  {
+   "risk": "Bridge/repatriation: bridge fee/delay/contract or CEX KYC/minimum; exit costs consume ~5% of gross",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live Relay/Across quotes; fallback canonical/CEX; net $1.797 still <$5; do not bridge for NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: stablecoin freeze/KYC/sanctions if CEX or bridge used",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "On-chain permissionless PoC, no CEX/bridge action taken; standard stablecoins; user chooses jurisdiction"
+  },
+  {
+   "risk": "Counterparty/governance rescue or strategy migration removes stranded LP before tx",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Live reads confirm strategy still staked and fees open; act promptly if ever GO; governance/strategist privileged EOAs could rescue/migrate"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "If deposit/withdraw aborts lose ~$0.025 (dust principal+gas); if funding from ETH via Relay add $0.055 fee (most of $7.43 returns as POL) and optional exit $0.031; bounded capital; do not bridge for NO-GO"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Deposit.s.sol",
+  "broadcast/script/Withdraw.s.sol",
+  "broadcast/src/FirebirdInterfaces.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/ForkProof.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/broadcast_gate_without_confirm.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/code_hashes.json",
+  "evidence/exit_liquidity_and_bridges.json",
+  "evidence/fork_latest.log",
+  "evidence/fork_pinned_99453000.log",
+  "evidence/negative_controls.json",
+  "evidence/pinned_state.json",
+  "evidence/preflight_dryrun_deposit.log",
+  "evidence/preflight_dryrun_withdraw.log",
+  "evidence/raw_rpc_reads.json",
+  "evidence/siblings_live.json",
+  "evidence/unverified_blockers.md",
+  "evidence/verified_source_excerpts.md",
+  "verdict.json"
+ ]
+}

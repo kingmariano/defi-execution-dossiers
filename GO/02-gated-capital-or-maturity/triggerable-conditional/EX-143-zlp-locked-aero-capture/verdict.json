@@ -1,0 +1,136 @@
+{
+  "ex_id": "EX-143",
+  "protocol": "ZLP",
+  "chain": "Base",
+  "verdict": "GO",
+  "category": "triggerable_conditional",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 74775352,
+  "state_checked_at": "2026-12-24T20:50:46Z",
+  "min_capital_usd": 498.19,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none used: atomic flashloan impossible (4h unlock + 6h profit vest; immediate roundtrip 500 -> 475.000126 = -5%); Aave V3 Base Pool 0xA238Dd80C259a72e81d7e4664a9801593F98d1c5 USDC liquidity 24,103,796.11 USDC verified but cannot span blocks",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 15.16,
+  "max_profit_usd": 15.67,
+  "maturity_days": 0.46,
+  "maturity_date": "2026-12-25T07:00Z (est. ~10.5h after pin: ~4h unlock + 6h vest + tx/bridge time)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH Ethereum -> Base via Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 (live quote ~0.0000296 ETH / $0.046 fee, ~2s), then Uniswap V3 Base WETH/USDC 0.01% pool 0xb4CB800910B228ED3d0834cF79D697127BBB00e5 to ~498 USDC (~$0.05 fee); fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 or CEX",
+  "bridge_route_chain_to_eth": "USDC Base -> Ethereum via Across SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 (fee ~0.0735 USDC on 510.4, ~7s), then Ethereum Uniswap V3 USDC/WETH 0.01% swap (~$0.051) + unwrap, L1 gas ~$0.026; fallback canonical Base L2StandardBridge 0x4200000000000000000000000000000000000010 (7-day challenge) or CEX",
+  "private_mempool": "Base OP Stack single sequencer; no public mempool and no verified Flashbots/MEV-Blocker private RPC for Base; submit direct to sequencer/RPC; 3 phases separated by hours so no atomic bundle; monitor AERO and deposit promptly to mitigate copycat dilution",
+  "siblings": [
+    {
+      "target": "ZLP v5 USDC MetaVault (primary)",
+      "chain": "Base",
+      "address": "0xA6145ff995FCaf6112D053255Bf8B3F278750FEC",
+      "tvl_or_liquidity": "TVL $42.60; 50.994 AERO uncounted",
+      "estimated_extractable_usd": 15.16,
+      "status": "LIVE fork-proven under budget; max net ~15.67"
+    },
+    {
+      "target": "ZLP feeRecipient",
+      "chain": "Base",
+      "address": "0xae2bfd764167c3be8c7c85a0cab1683d06126ec2",
+      "tvl_or_liquidity": "14.769 AERO",
+      "estimated_extractable_usd": 0,
+      "status": "protocol fee wallet, not user shares"
+    },
+    {
+      "target": "Other ZLP MetaVaults",
+      "chain": "Base",
+      "address": "0xdd767c01af81e8c7ebb0b54694a0b7828af65563, 0x772253108aaef02e40fbc5fb099ae327f2c896de, 0x473fac20a5dbab6eb0fa79d676f936709c73d9ec, 0x36662a82b9eb4217bd5e10e1899822b59df4da75",
+      "tvl_or_liquidity": "AERO balances 0.0108, 0.0078, 0.0009, 0.041 AERO",
+      "estimated_extractable_usd": 0.02,
+      "status": "dust only, not viable"
+    },
+    {
+      "target": "ZLP v4/v6 core vaults/fee addresses",
+      "chain": "Base",
+      "address": "77 deployment addresses scanned",
+      "tvl_or_liquidity": "max non-mode AERO 0.755 AERO; mostly <0.05 AERO",
+      "estimated_extractable_usd": 0,
+      "status": "no second material uncounted MetaVault"
+    }
+  ],
+  "blockers": [
+    "Requires ~10.5-11h unlock+vest (not atomic; under 24h so not maturity_gated)",
+    "Copycat deposit before compoundAero can dilute captured AERO pro-rata",
+    "v5 USDC MetaVault source unverified; behavior proven against deployed bytecode at two pins",
+    "AERO price drop or stale Chainlink feed can reduce/delay profit"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: unverified v5 source, hidden guard/upgrade, compound/withdraw revert",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Fork-executed deployed bytecode at two pins; code hash unchanged; phase dry-runs and minOut/minAero guards"
+    },
+    {
+      "risk": "Market: AERO price falls or oracle feed changes added value during lock",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Captured value 16.87 USDC on 50.994 AERO; 50% AERO drop still covers costs; dry-run preflight"
+    },
+    {
+      "risk": "Execution: Chainlink stale feed, tx failure, Base gas spike",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Phase dry-runs, abort guards, wait for fresh feeds, retry phases; gas ~$0.07 at pin"
+    },
+    {
+      "risk": "MEV/copycat: competing deposit before compoundAero dilutes captured AERO",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Direct sequencer submission, deposit promptly, monitor AERO/cumulative; once deposited any compound benefits shares pro-rata"
+    },
+    {
+      "risk": "Bridge: Across fee/latency/contract risk; fallback canonical 7-day withdrawal",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live Across quotes with $1.81 budget headroom; fallback canonical bridge/CEX"
+    },
+    {
+      "risk": "Regulatory/legal: token/vault classification, jurisdiction, sanctions/KYC",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless DeFi path, no KYC in contract; assess jurisdiction before use"
+    },
+    {
+      "risk": "Counterparty/admin: vault owner/hidden admin, Chainlink/keeper/Aave dependencies",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "No role required in path; code hash unchanged over 26.96h; isLocked false; monitor preflight"
+    },
+    {
+      "risk": "Token behavior: USDC blacklist/upgrade, AERO nonstandard transfer",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Standard USDC/AERO live; fork execution; own EOA receiver"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Exploit143.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun_compound.log",
+    "evidence/broadcast_dryrun_deposit.log",
+    "evidence/broadcast_dryrun_withdraw_preflight_abort.log",
+    "evidence/economics.json",
+    "evidence/fork_zlp_dossier_pin_repro.log",
+    "evidence/fork_zlp_live.log",
+    "evidence/fork_zlp_live_extra.log",
+    "evidence/fork_zlp_negative.log",
+    "evidence/raw_state_reads.json",
+    "evidence/sibling_scan.json",
+    "verdict.json"
+  ]
+}

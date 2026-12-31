@@ -1,0 +1,124 @@
+{
+ "pin_block": 161275521,
+ "pin_hash": "0xda8f7d98a3c269730e414937f5414ca7ec0521fc065ad9b2280f09704eb5cfe6",
+ "pin_timestamp": 1798149819,
+ "pin_timestamp_iso": "2026-12-24T22:03:39+00:00",
+ "state": {
+  "sets_total": 12,
+  "sets_paused": 12,
+  "sets_active": 0,
+  "markets_total": 58,
+  "markets_active": 52,
+  "markets_triggered": 6,
+  "usdce_residual_raw": 5369305045,
+  "usdce_residual": 5369.305045,
+  "stata_residual_raw": 24897443,
+  "stata_residual": 24.897443,
+  "residual_usd_nominal": 5392.946189375046,
+  "usdc_usd_price": 0.9997671020641608,
+  "pending_redemptions_total": 9,
+  "pending_redemptions_with_connector_receiver": 0,
+  "pending_ids_main_set": [
+   11,
+   18,
+   43,
+   56,
+   59,
+   63,
+   70,
+   81,
+   87
+  ],
+  "set_pause_revert_selector": "0xbaf3f0f7 = InvalidState() (dossier mislabeled as SetPaused)"
+ },
+ "flashloan_hypotheses": {
+  "1_atomic_flashloan_required_asset": {
+   "asset": "USDC.e 0x7F5c764cBc14f9669B88837ca1490cCa17c31607",
+   "providers": {
+    "aave_v3_pool": {
+     "address": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+     "flashloan_premium_bps": 5,
+     "usdce_atoken": "0x625e7708f30ca75bfd92586e17077590c60eb4cd",
+     "available_usdce": 781044.927196,
+     "fee_for_5369_usd": 2.6847,
+     "fork_test": "borrow 1000 USDC.e, premium 0.5 USDC, repaid same tx PASS"
+    },
+    "balancer_v2_vault": {
+     "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+     "usdce_balance": 4703.760713,
+     "flash_fee_pct_1e18": 0,
+     "fees_collector": "0xce88686553686da562ce7cea497ce749da109f9f",
+     "fee_for_5369_usd": 0
+    },
+    "uniswap_v3_005_pool": {
+     "address": "0x85149247691df622eaf1a8bd0cafd40bc45154a9",
+     "usdce_balance": 35695.729912,
+     "fee_pct": 0.05,
+     "fee_for_5369_usd": 2.6847
+    }
+   },
+   "conclusion": "Liquidity/fee paths exist for USDC.e (Aave $781,044.93 available, 5 bps; Balancer $4,703.76, 0%; Uni V3 0.05% pool $35,695.73). Fork-tested Aave flashLoanSimple works atomically. But cannot repay from exploit atomically: all Sets PAUSED (purchase/deposit revert InvalidState 0xbaf3f0f7), CPT cannot be bought; even if unpaused, UMA YES proposal needs 500 USDC bond + 432,000s (5-day) dispute window before claim, no atomic repayment/sale path."
+  },
+  "2_acquisition_only_flashloan": {
+   "conclusion": "Infeasible atomic: borrow USDC.e to buy CPT + post UMA bond, hold 5 days for liveness, then claim; no same-tx repayment or CPT market; at pin CPT purchase reverts InvalidState 0xbaf3f0f7. Best non-atomic is own capital >$500 (capital-gated) if gate opens."
+  },
+  "3_lp_receipt_pt_flashloan": {
+   "conclusion": "Not applicable: CPT tokens have no LP/flashloan market; stataOptUSDC 0x41b75372... is the Set asset (24.897443 units) not a claim token and does not unlock paused purchase; no PT token."
+  },
+  "4_flashloan_plus_collateralized_loop": {
+   "conclusion": "No lending market accepts CPT as collateral; at pin purchase paused -> no loop. Peak own capital if unpaused: ~$67 premium on main Set $4,168.13 + $500 bond per proposal (2 historical markets = $1,000 bonds) > $500 budget."
+  },
+  "5_cross_chain_non_atomic": {
+   "bridge_eth_to_op": {
+    "quote": "0.01 ETH -> 0.009987719864427788 OP ETH",
+    "minAmountOut": "9887842665783510",
+    "usd_in": "15.661400000000",
+    "usd_out": "15.642167588475",
+    "eta_s": 50,
+    "withdrawFee": "262522000000"
+   },
+   "bridge_op_to_eth": {
+    "quote": "0.01 OP ETH -> 0.009953017123905788 ETH",
+    "minAmountOut": "9853486952666730",
+    "usd_in": "15.661400000000",
+    "usd_out": "15.587818238434",
+    "eta_s": 44,
+    "withdrawFee": "35000000000000"
+   },
+   "conclusion": "Non-atomic funding from ETH treasury possible but gate (owner unpause / victim redemption) unresolved; UMA path requires 5-day lock and >$500 peak capital."
+  },
+  "final": "impossible_at_pin_due_paused_sets_and_no_victim; flashloan not the binding blocker. If any Set unpauses, UMA path is capital_gated: live bond 500 USDC/proposal + ~$67 premium on $4,168 main Set reserve > $500 budget; wait 432,000s (5 days)."
+ },
+ "router_path": {
+  "required_asset": "none (gas only)",
+  "flashloan": "unnecessary (capital dust: gas ~$0.0004758436260633244)",
+  "theoretical_max": "value of any future victim connector-receiver pending redemption (0 at pin; connector USDC.e balance 0 units)",
+  "current_executable_profit_usd": 0
+ },
+ "theoretical_if_unpaused": {
+  "main_set_usdce_reserve": 4168.126922,
+  "premium_est_pct": 0.016,
+  "premium_est_usd": 66.69,
+  "uma_bond_per_proposal_usd": 500.0,
+  "uma_bonds_for_2_markets_usd": 1000.0,
+  "peak_capital_usd_one_market": 4734.82,
+  "wait_seconds": 432000,
+  "wait_days": 5.0,
+  "max_residual_all_sets_usd": 5392.95,
+  "current_realizable_usd": 0
+ },
+ "op_gas_and_l1_fee": {
+  "fetched_at": "2026-12-24T22:34:04.461122+00:00",
+  "candidate_tx_data_bytes": 388,
+  "l1_fee_wei": 1522590515,
+  "gas_price_wei": 1009759,
+  "gas_estimate": 300000,
+  "l2_exec_fee_wei": 302927700000,
+  "total_fee_wei": 304450290515,
+  "total_fee_eth": 3.04450290515e-07,
+  "total_fee_usd_approx": 0.0004758436260633244
+ },
+ "current_realizable_net_usd": 0.0,
+ "max_realizable_net_usd_now": 0.0,
+ "min_capital_usd_now": 0.0
+}

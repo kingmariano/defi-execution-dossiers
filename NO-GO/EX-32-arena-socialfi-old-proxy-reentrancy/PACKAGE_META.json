@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-32",
+  "protocol": "Arena SocialFi (StarsArena legacy proxy)",
+  "chain": "Avalanche C-Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 4.1,
+  "max_profit_usd": 4.15,
+  "min_capital_usd": 1.14,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5: absolute victim balance ceiling 0.81 AVAX = $4.62267 at $5.707 even with zero fees/gas; measured optimized on-chain net 0.760706155952824776 AVAX = $4.34135 after gas; all-in ETH round-trip net ~$4.07-$4.15; AVAX would need >$6.1728 to reach $5 gross.",
+    "One-shot no loop: victim drained to 173,149,993,200 wei; siblings not vulnerable (0x1b59/0x1fe1 no weight setter; 0xa481 buy owner-gated Ownable; helpers owner-only; active 0xC605 fixed constants+nonReentrant).",
+    "Threshold flip requires AVAX >$6.1728 or a new vulnerable sibling with >=~$0.38 additional extractable value; neither exists at pin 103755248 (AVAX $5.707).",
+    "Public Avalanche C-Chain mempool has no canonical private relay; any broadcast can be copied/front-run by a searcher (single-tx runner removes deploy->call gap only)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

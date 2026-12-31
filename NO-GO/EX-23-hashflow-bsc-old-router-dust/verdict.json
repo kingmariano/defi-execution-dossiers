@@ -1,0 +1,138 @@
+{
+  "ex_id": "EX-23",
+  "protocol": "Hashflow",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 140739112,
+  "state_checked_at": "2026-12-22T00:45:15Z",
+  "min_capital_usd": 1.02,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.455,
+  "max_profit_usd": 0.085,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "deBridge DLN Ethereum->BSC USDC: 1.000000 USDC in -> 0.717391 BSC USDC (~$0.283 fee, 3s); swap small slice to BNB for gas on PancakeSwap; fallback CEX BNB withdrawal or Stargate/cBridge; ETH gas ~$0.02.",
+  "bridge_route_chain_to_eth": "Swap BUSD/USDT to USDC on PancakeSwap, then deBridge DLN BSC->Ethereum: 1.000000 USDC in -> 0.793850 USDC out (~$0.206 fee, 12s); direct 0.1 USDT/BUSD quote rejected (too small for taker operating costs); round-trip bridge ~$0.489 exceeds $0.100 gross; fallback CEX/other bridge.",
+  "private_mempool": "bloXroute BSC Protect/private transactions or 48Club BSC validator private endpoint via PRIVATE_RPC_URL; broadcast/submit.sh runs forge script --rpc-url $PRIVATE_RPC_URL --broadcast; public mempool is copycat-front-runnable by substituting helper recipient.",
+  "siblings": [
+    {
+      "chain": "BSC",
+      "address": "0x375E05F6e12028e933ce598Ad1BEd7f1194aB071",
+      "estimated_extractable": "$0.100 gross / $0.085 on-chain net",
+      "status": "live fork-drained"
+    },
+    {
+      "chain": "Ethereum",
+      "address": "0x79cdFd7Bc46D577b95ed92bcdc8abAba1844Af0c",
+      "estimated_extractable": "UNVERIFIED",
+      "status": "same codehash; residual approvals not enumerated"
+    },
+    {
+      "chain": "Arbitrum",
+      "address": "0x36c543B8bb76b330ecB66A13c1C1377f889f1919",
+      "estimated_extractable": "UNVERIFIED",
+      "status": "same codehash; residual approvals not enumerated"
+    },
+    {
+      "chain": "Avalanche",
+      "address": "0x43B4bf8758CAE65E6b8242D2669E0E5E20Ff693A",
+      "estimated_extractable": "UNVERIFIED",
+      "status": "same codehash; residual approvals not enumerated"
+    },
+    {
+      "chain": "Polygon",
+      "address": "0xACfaAa9Da11e66a8Cc8AF8E3D844673968FFf63f",
+      "estimated_extractable": "UNVERIFIED",
+      "status": "same codehash; residual approvals not enumerated"
+    }
+  ],
+  "blockers": [
+    "Profit < $5: on-chain gross $0.100274, net after gas $0.0854 measured / $0.0837 conservative (one-shot, not loopable).",
+    "All-in from ETH treasury is negative (~-$0.455): deBridge round-trip fees ~$0.489 (ETH->BSC 1 USDC -> 0.717391; BSC->ETH 1 USDC -> 0.793850) exceed the entire $0.100 gross.",
+    "Direct BSC->ETH deBridge quote for 0.1 USDT/BUSD is rejected: amount too small to cover taker operating costs; needs swap+accumulation above profit.",
+    "Additional BSC approvals to old router in blocks 40,034,773..140,741,150 are UNVERIFIED because public RPCs/Etherscan free tier/NodeReal/DRPC cannot enumerate archive global logs; only the 3 listed live approvals are verified."
+  ],
+  "risks": [
+    {
+      "risk": "Bridge/repatriation cost and minimum size exceed profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute from ETH treasury; only relevant if already funded on BSC; verdict NO-GO"
+    },
+    {
+      "risk": "Victim revokes or moves balance before inclusion",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight allowance/balance checks in submit.sh; private submission; immediate execution"
+    },
+    {
+      "risk": "Gas price spike above break-even",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "submit.sh aborts above 0.25 gwei; measured break-even ~0.3 gwei"
+    },
+    {
+      "risk": "MEV copycat substitutes recipient in public mempool",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "bloXroute BSC Protect or 48Club private endpoint via PRIVATE_RPC_URL"
+    },
+    {
+      "risk": "Router/helper smart-contract failure",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Codehash check, fresh fork test, negative control, script assertions"
+    },
+    {
+      "risk": "BUSD/USDT depeg or liquidity",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only $0.10 exposure; tokens are canonical BSC assets"
+    },
+    {
+      "risk": "Execution/RPC/nonce/key handling",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Dry-run default, chain-id check, env-only keys, no secrets in files"
+    },
+    {
+      "risk": "Regulatory/sanctions on approval drain",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless on-chain call, no KYC, tiny dust; legal review if scaling"
+    },
+    {
+      "risk": "Deprecated router unavailable in future",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Immutable deployed codehash verified live at pin"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Drain.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/BscDrainFork.t.sol",
+    "evidence/NegativeControl.t.sol",
+    "evidence/bridge_quotes.json",
+    "evidence/bsc_live_reads.json",
+    "evidence/economics.json",
+    "evidence/fresh_bsc_drain.log",
+    "evidence/fresh_bsc_negative.log",
+    "evidence/siblings.json",
+    "evidence/submit_dryrun.log",
+    "verdict.json"
+  ]
+}

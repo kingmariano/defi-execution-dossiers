@@ -1,0 +1,94 @@
+DRY-RUN simulation only (no transaction broadcast). Sender: 0x000000000000000000000000000000000000a11c
+Compiling 33 files with Solc 0.8.25
+Solc 0.8.25 finished in 3.06s
+Compiler run successful!
+Warning: EIP-3855 is not supported in one or more of the RPCs used.
+Unsupported Chain IDs: 999.
+Contracts deployed with a Solidity version equal or higher than 0.8.20 might not work properly.
+For more information, please see https://eips.ethereum.org/EIPS/eip-3855
+Traces:
+  [84844] SweepScript::run()
+    ├─ [2457] 0x5555555555555555555555555555555555555555::balanceOf(0x909e24e764869839e0cA8328925562a6B8C742FC) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("SIM_SENDER", 0x000000000000000000000000000000000000a11c) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::startBroadcast(0x000000000000000000000000000000000000a11c)
+    │   └─ ← [Return]
+    ├─ [55225] 0x909e24e764869839e0cA8328925562a6B8C742FC::curveSwapCallback(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000, 0x5555555555555555555555555555555555555555, 1000000000000000000 [1e18], 0)
+    │   ├─ [29701] 0x5555555555555555555555555555555555555555::transfer(0x000000000000000000000000000000000000a11c, 1000000000000000000 [1e18])
+    │   │   ├─ emit Transfer(from: 0x909e24e764869839e0cA8328925562a6B8C742FC, to: 0x000000000000000000000000000000000000a11c, amount: 1000000000000000000 [1e18])
+    │   │   └─ ← [Return] true
+    │   └─ ← [Stop]
+    ├─ [0] VM::stopBroadcast()
+    │   └─ ← [Return]
+    ├─ [2457] 0x5555555555555555555555555555555555555555::balanceOf(0x909e24e764869839e0cA8328925562a6B8C742FC) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2457] 0x5555555555555555555555555555555555555555::balanceOf(0x000000000000000000000000000000000000a11c) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("recipient", 0x000000000000000000000000000000000000a11c) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("whype_swept", 1000000000000000000 [1e18]) [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  recipient 0x000000000000000000000000000000000000a11c
+  whype_swept 1000000000000000000
+
+## Setting up 1 EVM.
+==========================
+Simulated On-chain Traces:
+
+  [33209] 0x909e24e764869839e0cA8328925562a6B8C742FC::curveSwapCallback(0x0000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000, 0x5555555555555555555555555555555555555555, 1000000000000000000 [1e18], 0)
+    ├─ [29701] 0x5555555555555555555555555555555555555555::transfer(0x000000000000000000000000000000000000a11c, 1000000000000000000 [1e18])
+    │   ├─ emit Transfer(from: 0x909e24e764869839e0cA8328925562a6B8C742FC, to: 0x000000000000000000000000000000000000a11c, amount: 1000000000000000000 [1e18])
+    │   └─ ← [Return] true
+    └─ ← [Stop]
+
+
+==========================
+
+Chain 999
+
+Estimated max fee per gas: 0.926873301 gwei
+Estimated base fee per gas: 0.388408714 gwei
+Estimated max priority fee per gas: 0.150055873 gwei
+
+Estimated total gas used for script: 73746
+
+Estimated amount required: 0.000068353198455546 HYPE
+
+==========================
+
+=== Transactions that will be broadcast ===
+
+
+Chain 999
+
+### Transaction 1 ###
+
+accessList           []
+chainId              999
+gasLimit             73746
+gasPrice             
+input                0xe413f48d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055555555555555555555555555555555555555550000000000000000000000000000000000000000000000000de0b6b3a76400000000000000000000000000000000000000000000000000000000000000000000
+maxFeePerBlobGas     
+maxFeePerGas         
+maxPriorityFeePerGas 
+nonce                0
+to                   0x909e24e764869839e0cA8328925562a6B8C742FC
+type                 EIP-1559
+value                0
+
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: /tmp/bcast209/broadcast/Sweep.s.sol/999/dry-run/run-latest.json
+
+Sensitive values saved to: /tmp/bcast209/cache/Sweep.s.sol/999/dry-run/run-latest.json
+

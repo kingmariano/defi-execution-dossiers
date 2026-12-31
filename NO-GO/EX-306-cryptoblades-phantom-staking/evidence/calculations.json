@@ -1,0 +1,93 @@
+{
+  "prices": {
+    "eth_usd": 1546.1003816,
+    "avax_usd": 5.51126232,
+    "usdte_usd": 0.9992886115155569,
+    "source": "DefiLlama coins API",
+    "timestamp_utc": "2026-12-30T04:04:27Z"
+  },
+  "gas": {
+    "avax_base_fee_wei": 20344670542,
+    "fork_test_gas_units": 10644979,
+    "gas_cost_avax": 0.2165685906815086,
+    "gas_cost_usd": 1.1935663135185015,
+    "note": "Upper-bound gas from full fresh-pin fork test (stake+4 mint cycles+360d claim/order/forge+limit-1 check). Production path gas is same order; even 3M gas is $0.34."
+  },
+  "documented_setup_path": {
+    "required_skill": 8.497704519576622,
+    "acquire_skill_usdte": 1.701472,
+    "acquire_skill_usd": 1.7002615924125977,
+    "gas_usd": 1.1935663135185015,
+    "all_in_min_capital_usd": 2.893827905931099,
+    "residual_stake_skill": 0.18,
+    "residual_value_usd_at_spot": 0.03513014754517585,
+    "residual_unlock": "stake timestamp + minimumStakeTime 604800s (7 days)",
+    "weapons_minted_from_4_cycles": 40,
+    "weapon_exit_value_usd": 0,
+    "net_now_usd": -2.858697758385923,
+    "expected_profit_now_usd": 0,
+    "max_realizable_profit_usd": 0
+  },
+  "time_accrual_stream": {
+    "phantom_stake_skill": 8.497704519576622,
+    "shards_per_day": 0.8497704519576622,
+    "days_to_300_shards": 353.036516283749,
+    "maturity_date_utc": "2027-12-18T02:29:35Z",
+    "event10_end_utc": "2076-11-19T04:21:09Z",
+    "per_address_limit": "orderSpecialWeaponWithShards requires userOrderOptionForEvent[msg.sender][eventId]==0; Limit 1 per address per event. After forge, same address can never order another event#10 weapon (fresh-pin test second_order_success=0, revert 'Limit 1'). Dossier claim of indefinite repeat per address is FALSE.",
+    "scaled_variant": {
+      "stake_300_skill": {
+        "cost_usd": 248.8500878870172,
+        "shards_per_day": 30,
+        "days_to_300_shards": 10,
+        "cycles_estimate": 144,
+        "gas_estimate_usd": "~$25-40 at 20.34 gwei and ~2M gas/cycle (2 tx/cycle)",
+        "weapon_count_estimate": 1440,
+        "special_weapon_count": 1,
+        "exit_value_usd": 0,
+        "note": "Still 1 special weapon per address due Limit 1; no weapon exit. Multi-address split would require 8.4977 SKILL per address and 353 days each."
+      }
+    },
+    "cumulative_curve_usd": [
+      {
+        "horizon_days": 0,
+        "cost_usd": -2.8938,
+        "realized_exit_usd": 0,
+        "cumulative_net_usd": -2.8938
+      },
+      {
+        "horizon_days": 7,
+        "cost_usd": -2.8938,
+        "residual_skill_usd": 0.0351,
+        "realized_exit_usd": 0,
+        "cumulative_net_usd": -2.8587
+      },
+      {
+        "horizon_days": 353.04,
+        "cost_usd": -2.8938,
+        "residual_skill_usd": 0.0351,
+        "special_weapon_minted": 1,
+        "realized_exit_usd": 0,
+        "cumulative_net_usd": -2.8587,
+        "note": "Special weapon minted at day 353 if exit existed; no bids/sales, realizable $0. Break-even requires external buyer paying >$2.86 for the 41 weapons; zero observable buyers."
+      },
+      {
+        "horizon_days": 706,
+        "note": "Same address cannot mint second special weapon (Limit 1); extra shards worthless. New addresses each require fresh 8.5 SKILL + 353d and have no exit."
+      }
+    ],
+    "break_even_condition": "Only if a buyer pays >$2.86 total for 40 random weapons + 1 event#10 4-star weapon; on-chain market has 0 sales in >2 years and no bids, so verified realizable value is $0."
+  },
+  "sensitivity_weapon_price": [
+    {
+      "scenario": "on-chain verified (no bids, 0 sales >2y)",
+      "weapon_value_usd": 0,
+      "net_usd": -2.86
+    },
+    {
+      "scenario": "all 10 current asks filled at ~avg 3.039 SKILL each (not bids; max 10 asks)",
+      "hypothetical_10_weapons_value_usd": 5.931139842078097,
+      "note": "$5.93 gross only if buyers appear; attacker holds 41 weapons and there are only 10 asks; still no buyers and SKILL exit pair only $76.69."
+    }
+  ]
+}

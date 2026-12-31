@@ -1,0 +1,37 @@
+{
+ "negative_controls": [
+  {
+   "test": "Fresh fork pinned state and full exploit at Polygon block 99933180",
+   "result": "PASS: initial balance 1.2 POL, state 4 FAILURE, attester deposit 0.051 POL, final balance 2.2 POL, net profit 1.2 POL before gas; total call gas measured 956,726. See fresh_fork.log."
+  },
+  {
+   "test": "Mainnet Ethereum counterpart immutable params and no debug setters",
+   "result": "All five selectors c61318bb/b0f12370/b9f08d9b/52a4fa6e/2c08e91b revert; state 3 SUCCESS; ethClaimed true; balance 0; codehash 0x9793...29d8 unchanged from dossier; 3605 bytes."
+  },
+  {
+   "test": "Mainnet Timelock executor open to zero?",
+   "result": "false; executor not open. Mainnet not vulnerable."
+  },
+  {
+   "test": "FEM tokens acquirable/sellable on Polygon?",
+   "result": "QuickSwap V2 WPOL/FEM=0, WETH/FEM=0; Sushi V2=0; Uniswap V3 fee tiers 100/500/3000/10000 all 0. Realizable FEM value $0. Existing holders delegates=0, getVotes=0 at pin."
+  },
+  {
+   "test": "Atomic flashloan repayment",
+   "result": "Impossible: proposal snapshot/voting (19636 blocks ~8.18h) + timelock minDelay 172800s (~48h) spans multiple blocks/days; deposit 0.051 POL locked in FemErecter until claimETH; no same-block repayment. Non-atomic capital is dust 0.392 POL ($0.021)."
+  },
+  {
+   "test": "Cross-chain all-in with live Relay quotes",
+   "result": "ETH->Polygon 0.001 ETH = 27.933 POL, impact -$0.033953; Polygon->ETH 1 POL = 0.000017005 ETH, impact -$0.027687 (-51.32%). Gross 1.2 POL=$0.0645; gas $0.0184; roundtrip bridge fees >=$0.0616 -> all-in net ~ -$0.0155."
+  },
+  {
+   "test": "Governance opposition risk (not in dossier)",
+   "result": "Existing FEM holders (1.0 and 0.2 FEM) currently delegates=0/getVotes=0, so no snapshot votes. If they delegate in time and vote Against, attacker 0.051 For loses (OZ Governor needs For > Against). Mitigation: deposit 1.21 POL instead of 0.051 -> 1.21 FEM For > 1.2 existing, quorum 0.0964; deposit returned in payout; capital still dust ($0.083 on-chain)."
+  }
+ ],
+ "dossier_errors": [
+  "Dossier estimated Polygon block time 2s/block -> 10.9h voting; measured fresh blocks 99932800..99933180 give 1.5s/block, so votingPeriod 19,636 blocks = 29,454s = 8.18h; total lock 29,454+172,800+1.5 = 202,255.5s = 2.341 days, not 2.45 days.",
+  "Dossier net \"$0.047176 USD\" ignored cross-chain bridge funding/repatriation; live Relay roundtrip fee >= $0.0616 makes all-in net negative. Pre-bridge net after gas is $0.0461.",
+  "Dossier did not note holders have zero delegated votes and could delegate + vote Against; minimal 0.051 POL deposit only beats 4% quorum (0.05004 FEM), not a 1.0 FEM Against vote; depositing 1.21 POL neutralizes. Economically irrelevant to NO-GO but affects guarantee."
+ ]
+}

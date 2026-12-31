@@ -1,0 +1,42 @@
+{
+ "pocs_index_overlap": "pocs/INDEX.csv row 428 is EX-427 itself (O2 DAO, conditional). Grep of all 435 rows and all EX-01..EX-416 REPORT.md for 0x350c5aee, 0x10c12b73, 0xaa2439db, O2 DAO returned no other dossier/report. No duplicate GO to reconcile.",
+ "same_protocol_siblings_avalanche": [
+  {
+   "target": "OTWOwMEMOBondDepositoryAdjustedPayout 0x350c5aEe79679E239f670ca1A5E695C78329979b",
+   "chain": "Avalanche",
+   "status": "ACTIVE exploit; isRewardManager=true; payoutFor(212927)=851708; excess 851710 raw OTWO caps at 851708",
+   "estimated_extractable": "0.000851708 OTWO gross ~$0.52 (max)",
+   "evidence": "evidence/raw_reads_o2.json; evidence/fork/fork_test.log"
+  },
+  {
+   "target": "gOHM adjusted-payout bond 0x1f309b4834F02dEFAF52BE3b74D086324899De8e",
+   "chain": "Avalanche",
+   "status": "NOT exploitable: TreasuryV2.isRewardManager=false; payoutFor(212927)=212927 (1x); dossier deposit test left excess unchanged",
+   "estimated_extractable": "$0",
+   "evidence": "evidence/raw_reads_o2.json"
+  },
+  {
+   "target": "LP adjusted-payout bond 0x35e6506d19eeae0c1564ea3fba7749c53f34aa21",
+   "chain": "Avalanche",
+   "status": "NOT exploitable: TreasuryV2.isRewardManager=false; payoutFor(212927)=212927 (1x)",
+   "estimated_extractable": "$0",
+   "evidence": "evidence/raw_reads_o2.json"
+  },
+  {
+   "target": "old wMEMO bond 0x0B789992b27A5D11F861bA541Bb6844DF08839c7",
+   "chain": "Avalanche",
+   "status": "DEAD: treasury=TreasuryV1 0xcfdd8843...; isRewardManager(old bond)=false on both V1/V2; OTWO vault=TreasuryV2 so V1.mintRewards reverts",
+   "estimated_extractable": "$0",
+   "evidence": "evidence/raw_reads_o2.json; evidence/fork/fork_test.log"
+  },
+  {
+   "target": "DistributorV2 0x740C516AEbF23D3A4A3D743275F9EBf25585f92F",
+   "chain": "Avalanche",
+   "status": "isRewardManager=true but distribute() reverts because next reward 99,004,330 raw > excess 851,710; rebase() reverts",
+   "estimated_extractable": "$0",
+   "evidence": "evidence/fork/fork_test.log negative controls"
+  }
+ ],
+ "other_chains": "Deployer 0x8248a1d1022cffb54293681658a1542ddb7d97c6 created all 27 O2 contracts on Avalanche only (dossier recon); OTWO/bond bytecode absent on Optimism/Base/BSC checks in evidence/siblings_extra.json; Ethereum/Polygon public RPC checks returned 403/401 (UNVERIFIED, but no known deployment).",
+ "duplicate_overlap": "No prior EX report targets O2 DAO or these addresses; EX-427 is unique."
+}

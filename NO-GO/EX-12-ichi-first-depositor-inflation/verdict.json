@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-12",
+  "protocol": "ICHI (legacy ICHIVault 0.7.6)",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682321,
+  "state_checked_at": "2026-12-22T00:22:35Z",
+  "min_capital_usd": 20.05,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 donation/deposit must remain in vault across a separate victim deposit tx; atomic flashloan repayment impossible (Aave/Balancer/Uni V3 fees not usable)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "none \u2014 target is Ethereum mainnet (ETH treasury chain); native ETH, 0 bridge fee, instant, no minimum, gas token ETH native",
+  "bridge_route_chain_to_eth": "none \u2014 proceeds AUSD/USDT on Ethereum; swap to WETH/ETH via Uniswap V3 AUSD/USDT pool 0xe56f322182834d4b9Bc7E39d4e0f2863c19D07C6 or stable route (fee ~0.05%, instant); no bridge",
+  "private_mempool": "Flashbots Protect REDACTED (alt MEV Blocker https://rpc.mevblocker.io; bundle via eth_sendBundle to https://relay.flashbots.net); seed/donation must be private to avoid first-depositor/sandwich, but private mempool does not create a victim",
+  "siblings": [
+    "Ethereum dossier vault 0x2e39d3dAbF280E51a5FB20983Ae68884E5ebAE2a AUSD/USDT: live totalSupply=10,012,507,202 at block 26682321, ~$10,003.88 active V3 positions; extractable now $0 (first deposit block 20630546 on 2024-08-29; live sequence gives victim 4,927,931 shares, attacker loses ~20.82 AUSD)",
+    "Ethereum zero-supply fee-only vaults (4): 0x4dfa8455658f4d6d2eeb91cbefb0ee94056bb3dc ~$0.02, 0x77f121590ca10bc3b781cd63e253c5ff6ff1c563 ~$14.40, 0x9bfe5cd9c421f9fd0dea92ef84406eab2f19f51e ~$53.69, 0x460d84b04f53d8e4021a514b08180d775714323d ~$0.89; all tokensOwed fees only, position liquidity 0, unprivileged withdraw returns only new deposit (fork-proven) -> $0 extractable",
+    "Ethereum 118 legacy vaults scanned at block 26682321: 9 zero-supply, 4 fee-only as above, 0 zero-supply with active liquidity; factory 0x5a40DFaF8C1115196A1CDF529F97122030F26112 has 105 vaults (last block 23,082,077)",
+    "Arbitrum 66 legacy vaults block 535514941: 0 zero-supply; Celo 111 block 85998978: 0 zero-supply; Linea 24 block 32957172: 1 zero-supply no assets; Mantle 15 block 104884716: 0 zero-supply; Polygon 95 block 99462815: 5 zero-supply, 2 fee-only (0xf3feb112b3d552186717314fc0b45ba41febfc7b ~$10.80, 0xd4e96e7768e27417bbafb2c4b83e0d56a97b1afa ~$0.27) with liquidity 0 -> $0 extractable",
+    "Base 59 legacy factory vaults enumerated (3 factories 0xfBf38920..., 0x24430E83..., 0xaBe5B5AC...): state scan UNVERIFIED due RPC HTTP 429 and Etherscan V2 free API plan restriction; BSC 1 vault enumerated (0x131c03ca...): state UNVERIFIED due public RPC block/log limit and API plan; long-tail chains (Blast/Fantom/Flare/Fuse/Hedera/Kava/Mode/opBNB/Polygon zkEVM/Nibiru/RSK/Scroll/Sonic/Taiko/Zircuit/Hemi/zkSync Era/Evmos/EON/Skale Europa) UNVERIFIED due missing chain support/RPC",
+    "Newer Algebra Integral 0.8.20 families (16 factories per adapter config) have MIN_SHARES=1000 per dossier source verification; not affected by this first-depositor bug (not re-fetched this pass)"
+  ],
+  "blockers": [
+    "Live dossier vault 0x2e39d3dAbF280E51a5FB20983Ae68884E5ebAE2a (AUSD/USDT) totalSupply=10,012,507,202 at block 26682321, ~$10,003.88 active Uniswap V3 positions; first deposit occurred at block 20630546 (tx 0xf190580929a39304bf4429606dcf03ea6a9807b2aafe63de14a1ea35d1f7709e, 2024-08-29), so zero/dust-supply first-depositor condition is absent",
+    "Live old sequence no longer zeros victim: attacker 1 AUSD deposit + 20 AUSD donation + victim 5 AUSD deposit -> victim 4,927,931 shares (not 0), attacker loses ~20.82 AUSD; to zero a 5 AUSD victim today would require donation >~50 billion AUSD-equivalent",
+    "Exploit requires a subsequent victim deposit (external orderflow) even on a genuinely zero/dust-supply legacy vault; victim action cannot be manufactured permissionlessly and will not occur on demand",
+    "No live zero-supply active-liquidity vault found: 118 Ethereum legacy vaults (9 zero-supply, 4 with assets = uncollectable tokensOwed fees only, position liquidity 0, fork-proven withdraw returns only new deposit) + 311 vaults scanned on Arbitrum/Celo/Linea/Mantle/Polygon (no zero-supply active-liquidity target); Base/BSC/long-tail states UNVERIFIED due RPC 429/API plan limits",
+    "Historical PoC +5 AUSD reproduced only at historical block 20630545 (attacker profit 5,000,000 raw AUSD); expected profit now $0; non-atomic and victim-gated; flashloan impossible across separate victim tx; no loopability"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: legacy 0.7.6 code lacks MIN_SHARES but live vault state changed / no armed vault",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight totalSupply/liquidity checks; package aborts if supply >1 raw; fork-tested code"
+    },
+    {
+      "risk": "Smart contract: token behavior (AUSD 6-dec/USDT non-standard) and owner-only rebalance/fee collection",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "One-sided token0 only, exact deployed code verification, small stablecoin size"
+    },
+    {
+      "risk": "Market: AUSD/USDT depeg or exit liquidity for stablecoin proceeds",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Post-sweep immediate stable swap; small size; no profit in live state"
+    },
+    {
+      "risk": "Execution: gas/RPC/revert, lost first-deposit race, nonce/key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Dry-run default, guarded run.sh, private mempool, chain-id checks, no keys stored"
+    },
+    {
+      "risk": "MEV/front-running: copycat first-depositor or victim sees inflated share price and aborts",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker/private bundle; cannot force victim demand; high residual race risk"
+    },
+    {
+      "risk": "Bridge: none on Ethereum base case; cross-chain siblings would need bridge and are partially UNVERIFIED",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Only Ethereum package; no bridge in base path; abstain on unverified sibling chains"
+    },
+    {
+      "risk": "Regulatory/legal: stablecoin/vault token jurisdiction, sanctions, AUSD/USDT freeze",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Public DEX/no KYC, tiny size, user confirms jurisdiction; not legal advice"
+    },
+    {
+      "risk": "Counterparty: external victim never acts; factory/owner 0xfF7B... and Uniswap V3 pool dependency",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None \u2014 victim is decisive blocker; preflight aborts live; donation can be recovered only if sole holder, else lost"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex12Ichi.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex12Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/ICHIVaultFactory_verified_source.sol",
+    "evidence/ICHIVault_verified_source.sol",
+    "evidence/arbitrum_legacy_vaults_state.json",
+    "evidence/block_20630545.json",
+    "evidence/block_26682321.json",
+    "evidence/broadcast_dryrun_preflight.log",
+    "evidence/broadcast_forksim.log",
+    "evidence/code_hashes.json",
+    "evidence/ethereum_all_legacy_vaults_state_26682321.json",
+    "evidence/ethereum_legacy_factory_vaults.json",
+    "evidence/fork_historical_poc_20630545.log",
+    "evidence/fork_live_negative_26682321.log",
+    "evidence/fork_zero_supply_fee_vaults_26682321.log",
+    "evidence/historical_state_20630545.json",
+    "evidence/live_state_26682321.json",
+    "evidence/multichain_legacy_vaults_state.json",
+    "evidence/sibling_scan.json",
+    "evidence/source_meta_factory.json",
+    "evidence/source_meta_vault.json",
+    "evidence/vault_first_deposit_logs.json",
+    "verdict.json"
+  ]
+}

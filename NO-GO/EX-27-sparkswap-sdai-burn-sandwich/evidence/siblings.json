@@ -1,0 +1,64 @@
+{
+  "protocol": "Sparkswap",
+  "chain": "PulseChain",
+  "chain_id": 369,
+  "pinned_block": 28367912,
+  "primary_target": {
+    "contract": "0x99Af6805aE3facA9aEc1987b4ba75868291D0Dcf",
+    "selector": "0xe1423962",
+    "pair": "0x9095D464A29Abd1B840C1C5205FB602ae5b011FF",
+    "pair_tokens": ["sDAI", "SPARK"],
+    "pair_reserves_at_pin": ["723.091429452209598196 sDAI", "404151.769779602760178365 SPARK"],
+    "pair_value_usd": "~32.3 (sDAI ~$0.02229, SPARK ~$0.0000403)",
+    "forced_sale": "404151.769779602760177958 SPARK -> 3,003,915.30 WPLS to treasury under sandwich (3,282,065.15 without)",
+    "max_free_inventory_profit": "80,717.5754308902 SPARK = $3.25 at DexScreener $0.00004028 ($3.11 net via SPARK/WPLS/WPLS-DAI exit); requires A=36,065,269.43 SPARK (~$1,418) inventory",
+    "realistic_dossier_size_profit": "14,923.673504 SPARK = $0.60 gross ($0.57 via exit); requires 2,020,758.85 SPARK (~$79.4)",
+    "status": "LIVE unguarded public trigger; NOT viable (<$5 even with free inventory; on-market acquisition full-cycle negative -332,179 WPLS ≈ -$1.59 at A=2.02M, -82,162 WPLS ≈ -$0.39 at A=500k)",
+    "evidence": "rpc_reads.json, traces/trigger_e1423962.txt, fork_tests/live_dossier_fullcycle.log, fork_tests/max_profit.log, calculations.txt"
+  },
+  "other_public_selectors_same_contract": [
+    {
+      "selector": "0x13ef2625",
+      "pair": "0xf32B9398a7277609772F328Fc2005D7DA5420E77",
+      "pair_tokens": ["sDAI", "DAI"],
+      "pair_reserves_at_pin": ["4327.008657505009358889 sDAI", "96.454349853077776522 DAI"],
+      "forced_sale": "96.454349853077776521 DAI -> 96.007615 USDC to treasury via pair 0x3225E3B0D3C6b97EC9848f7B40bb3030E5497709 (~102.7k DAI / 102.6k USDC)",
+      "max_sandwich_profit_usdc": -0.83,
+      "status": "LIVE unguarded; sandwich negative because 0.5% roundtrip fee exceeds ~0.094% price impact of $96 trade on $102.7k pool",
+      "evidence": "traces/trigger_13ef2625.txt, calculations.txt"
+    },
+    {
+      "selector": "0x4615cbbd",
+      "pair": "0x8B951EB284ec0D80e94bf19874740B59E7392275",
+      "pair_tokens": ["WPLS", "bSpark"],
+      "pair_reserves_at_pin": ["4913937.500335979297732047 WPLS", "899448484077228.523130667168217290 bSpark"],
+      "forced_sale": "2,583,352.898309186462866820 WPLS to treasury",
+      "bSpark_total_supply": "1000000016126630.837136601752681063",
+      "bSpark_outside_pair": "100551532049402.314005934584463773 (11.18% of pair reserve; all outside addresses combined)",
+      "max_profit_with_all_outside_inventory_free": "370,813.27 WPLS = $1.77 (USD at $4.773e-6)",
+      "theoretical_arbitrary_A_max": "1,687,069.95 WPLS = $8.05 but requires A=898,549,035,593,151 bSpark (>all outside supply; 89.8% of total supply)",
+      "status": "LIVE unguarded; no bSpark DEX liquidity (DexScreener returned no pairs for 0xFcff9ddd...); full-cycle acquire from same pool at all outside supply loses 10,383 WPLS; not executable",
+      "evidence": "traces/trigger_4615cbbd.txt, calculations.txt"
+    },
+    {
+      "selector": "0xdef1b4aa(address)",
+      "pair": null,
+      "status": "Requires arg0 to have approved 0x99af for SPARK transferFrom; no standing-allowance victim identified; holder-allowance scan UNVERIFIED",
+      "evidence": "c-decompiled.yul read-only wave artifact"
+    }
+  ],
+  "sibling_sdai_minters_burners": [
+    {"address": "0xbb3941485F8Fa9BB944cC6148E55E13C7cEaE344", "role": "minter+burner", "status": "paused=True at pin; no same public trigger verified"},
+    {"address": "0x17d1312f1479e07c642567876f2Ca065ea1D7EBD", "role": "burner", "status": "paused=True at pin"},
+    {"address": "0xdB131ae375581F53C7ab344ac5308B49a2864065", "role": "minter+burner", "status": "active, 44 selectors, none matching 0xe1423962/0x13ef2625/0x4615cbbd/0xdef1b4aa; not fully audited (UNVERIFIED)"},
+    {"address": "0x7c84F47216233b20e1c3e24C2Fb5EB75Ba401703", "role": "minter", "status": "owner EOA/deployer; privileged"}
+  ],
+  "other_spark_liquidity": [
+    {"pair": "0x1B044593a78E374bD0E558Aa6633D2ff13fD5Bb7", "dex": "pulsex", "liquidity_usd": 51.56, "status": "too thin for meaningful inventory"},
+    {"pair": "0x0778Fe109f3fC4E74B16C84185Fb1a4aec8Cd1f3", "dex": "pulsex", "liquidity_usd": 0.47, "status": "dust"},
+    {"pair": "0xEEA382dc6fb2367c07281d5A31e4ADEeC5De545e", "dex": "pulsex", "liquidity_usd": 44.53, "status": "dust"},
+    {"pair": "0x75c4B88fbb0Ea5D4444E34220F148633D723726f", "dex": "sparkswap", "quote": "DAI", "liquidity_usd": 4.06, "status": "dust"}
+  ],
+  "duplicates_overlap": "No other EX dossier targets Sparkswap or these contracts (grep of extractables/ found only EX-27). No prior-campaign report overlap found. Chain siblings in campaign: none other on PulseChain.",
+  "source_of_prices": "DexScreener token endpoint queried 2026-12-22 (SPARK $0.00004028, WPLS $0.000004787); on-chain sDAI/SPARK & sDAI/DAI & WPLS/DAI reserves in rpc_reads.json."
+}

@@ -1,0 +1,128 @@
+DoppiLiquidity 0x9CaA7f14aafC28Ab6e3e2b47362211c1862D30C6 verified source (Etherscan V2 BSC, v0.8.26, exact match; codehash 0x46377a8104bca29ae324bf3bba732c3c285ef3fcfff24761759aeb796a9590b7, 17711 bytes)
+DoppiLiquidityRouter 0xE3aA45a906e19Ca2cE501eb6932f45832d30fc81 verified source (codehash 0x120dba3670dd6cf5e2d4b1131bc0b9ae2fdf3043fda8846484106af6b8f1b0c8, 5568 bytes)
+
+=== DoppiLiquidity: assetRatio/totalAssetsInAssetA/getPrice ===
+    function assetRatio() external view returns (uint256 ratioA, uint256 ratioB) {
+        uint256 price = DALiquidityLib.getPriceWithFallback(config.chainLinkFeed, config.v3Pool, config.twapDuration, config.maxDelay);
+        if (price == 0) return (0, 0);
+        uint256 assetBInAValue = assetB.balanceOf(address(this)) * price / config.decimals;
+        uint256 assetAvalue = assetA.balanceOf(address(this));
+        uint256 total = assetBInAValue + assetAvalue;
+        ratioA = total > 0 ? assetAvalue * 1e27 / total : 0;
+        ratioB = total > 0 ? 1e27 - ratioA : 0;
+    }
+
+    function totalAssetsInAssetA() public view override returns (uint256) {
+        uint256 price = DALiquidityLib.getPriceWithFallback(config.chainLinkFeed, config.v3Pool, config.twapDuration, config.maxDelay);
+        if (price == 0) return 0;
+        return assetA.balanceOf(address(this)) + assetB.balanceOf(address(this)) * price / config.decimals;
+    }
+
+    function totalAssetsInAssetB() public view override returns (uint256) {
+        uint256 price = DALiquidityLib.getPriceWithFallback(config.chainLinkFeed, config.v3Pool, config.twapDuration, config.maxDelay);
+        if (price == 0) return 0;
+        return assetB.balanceOf(address(this)) + assetA.balanceOf(address(this)) * config.decimals / price;
+    }
+
+    function getPrice() external view returns (uint256) {
+        return DALiquidityLib.getPriceWithFallback(config.chainLinkFeed, config.v3Pool, config.twapDuration, config.maxDelay);
+    }
+
+    function getPriceDecimals() external view returns (uint8) {
+        return config.priceDecimals;
+
+=== DoppiLiquidity: emergencyRedeemShares ===
+    function emergencyRedeemShares(
+        address owner,
+        uint256 shares,
+        address receiver
+    ) external nonReentrant returns (uint256 amountA, uint256 amountB) {
+        require(msg.sender == doppiLiquidityRouter, "only router");
+        require(receiver != address(0), "zero receiver");
+        require(shares > 0, "zero shares");
+
+        uint256 totalShares = totalSupply();
+        require(totalShares > 0, "zero supply");
+
+        uint256 balA = assetA.balanceOf(address(this));
+        uint256 balB = assetB.balanceOf(address(this));
+        amountA = (balA * shares) / totalShares;
+        amountB = (balB * shares) / totalShares;
+
+        _burn(owner, shares);
+
+        if (amountA > 0) {
+            assetA.safeTransfer(receiver, amountA);
+        }
+        if (amountB > 0) {
+            assetB.safeTransfer(receiver, amountB);
+        }
+
+        emit EmergencyRedeemed(owner, receiver, shares, amountA, amountB);
+    }
+
+    function spendAllowance(address owner, address spender, uint256 amount) external onlyEntryPoints {
+        _spendAllowance(owner, spender, amount);
+    }
+
+    function getLowerUpperBound() public view returns (uint256 lower, uint256 upper) {
+        return _getLowerUpperBound();
+    }
+
+    function getBalances(address user) public view returns (uint256 assetABal, uint256 assetBBal) {
+        
+        (uint256 ratioA, uint256 ratioB) = this.assetRatio();  
+
+=== DoppiLiquidityRouter: deposit/redeem/_redeem ===
+    function deposit(address _asset, uint256 _amount) external nonReentrant whenNotPaused returns (uint256 shares) {
+        IERC20(_asset).safeTransferFrom(msg.sender, address(this), _amount);
+
+        if (_asset == assetA) {
+            IERC20(_asset).safeIncreaseAllowance(address(entryPointA), _amount);
+            shares = entryPointA.deposit(_amount, msg.sender);
+        } else if (_asset == assetB) {
+            IERC20(_asset).safeIncreaseAllowance(address(entryPointB), _amount);
+            shares = entryPointB.deposit(_amount, msg.sender);
+        } else {
+            revert("Invalid asset");
+        }
+        emit Deposited(msg.sender, _amount, _asset, shares);
+    }
+
+    function redeem(uint256 _shares) external nonReentrant whenNotPaused returns (uint256 assetsA, uint256 assetsB) {
+        
+        uint256 maxWithdrawable = _getWithdrawableAmount(msg.sender);
+        require(_shares <= maxWithdrawable, "exceeds available capacity");
+        (assetsA, assetsB) = _redeem(_shares);
+        emit Redeemed(msg.sender, _shares, assetsA, assetsB);
+    }
+
+    /// @notice Emergency withdraw function for users to redeem their shares without restrictions during emergency mode. Only callable when the contract is paused and in emergency mode.
+    /// @dev This function allows users to redeem their shares for the underlying assets without any checks on available capacity or liabilities. It must ensure DoppiCore has settled all positions before allowing withdrawals to prevent insolvency. The function should be protected against reentrancy and can only be called when the contract is paused and in emergency mode.
+    function emergencyWithdraw() external whenEmergency whenPaused nonReentrant {
+        
+        if (!_isCoreEmergency()) {
+            if (_getCurrentDeposits(true) != 0 || _getCurrentDeposits(false) != 0) {
+                revert CoreLiabilitiesOutstanding();
+...
+    function _redeem(uint256 _shares) internal returns (uint256 assetsA, uint256 assetsB) {
+
+        IERC20(address(doppiLP)).safeTransferFrom(msg.sender, address(this), _shares);
+        (uint256 ratioA, uint256 ratioB) = doppiLP.assetRatio();
+        uint256 totalRatio = ratioA + ratioB;
+        require(totalRatio > 0, "Pool empty or price unavailable");
+        uint256 firstHalf = _shares * ratioA / totalRatio;
+        uint256 secondHalf = _shares - firstHalf;        
+        assetsA = entryPointA.redeem(firstHalf, msg.sender, address(this));
+        assetsB = entryPointB.redeem(secondHalf, msg.sender, address(this));
+        doppiLP.cleanUpUnwind(assetsA, assetsB);
+    }
+}
+
+contract EntryPointAssetA is ERC7575 {
+    
+    address public immutable router;
+    
+    constructor(IERC20 _asset, IShares _share, address _router) ERC7575(_asset, _share) {
+        router = _router;
+    }

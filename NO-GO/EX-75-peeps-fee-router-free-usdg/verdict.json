@@ -1,0 +1,157 @@
+{
+  "ex_id": "EX-75",
+  "protocol": "Peeps",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 143752595,
+  "state_checked_at": "2026-12-22T01:32:21Z",
+  "min_capital_usd": 0.4858523810223649,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary - capital is dust ($0.4859 all-in < $500); only 0.00025 ETH creation fee + gas needed, no borrowable asset required; A913/WETH V3 pool liquidity=0 and V4 reserve $2.10 cannot lend",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": -0.4850098738043649,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Canonical Arbitrum Nitro Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() selector 0x439370b1, ~10 min, L1 gas only (live estimate 92,957 gas @ 59,245,550 wei = 0.000005507 ETH ~ $0.00815), bridge 0xDf8755334ce7A73cCF6b581C02eA649AE3E864b3; fallback Across ETH->Robinhood ETH live 0.001 ETH -> 0.000995327693 ETH fee 0.000004672307 ETH (~$0.00691, 0.467%), ~2s, minDeposit 0.000338272106 ETH, max 140.78 ETH; gas token on Robinhood is ETH",
+  "bridge_route_chain_to_eth": "No viable route for A913: Across rejects A913 (INVALID_PARAM Unsupported token); A913/WETH Uniswap V3 pool 0x65963a64d17909ef6b09e49bccb7bbbad3c5f5b5 has liquidity()=0 with 0.00007665 WETH; only V4 A913/canonical-USDG pool has ~$2.10 reserve at $0.000123/token; 0.5 A913 best-case value $0.000843 is below Across minDeposit 0.500120 USDG and mainnet swap gas. Canonical USDG6 route (not this asset): Across USDG6->Ethereum USDC 1 USDG->0.986051 USDC fee 0.013949 (1.395%), ~8s, minDeposit 0.500120 USDG; then mainnet Uniswap V3 USDC/WETH 0.05% 0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640; fallback canonical 7-day Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 or Relay/LiFi",
+  "private_mempool": "Robinhood Chain (Arbitrum Nitro) has a centralized sequencer with no public pending-tx mempool and no known Flashbots/MEV-Blocker/bloXroute private relay; submit via official sequencer RPC https://rpc.mainnet.chain.robinhood.com/ or trusted private RPC (PRIVATE_RPC_URL), FIFO ordering. Copycat: notifyFees is permissionless/first-call-wins but attacker must pay 0.00025 ETH creation fee to capture <$0.001 of A913, so rational copycat absent; negative value makes public submission low-risk but still use trusted RPC",
+  "siblings": [
+    {
+      "target": "PeepsProtocolFeeRouter free A913 (target)",
+      "chain": "Robinhood Chain",
+      "address": "0xd72999F9feC33cDC16BcA790ED5C66026Dc81B1D",
+      "tvl_liquidity_usd": 0.000843,
+      "estimated_extractable_usd": 0.0,
+      "status": "NO-GO: 0.5e18 A913 claimable works, best stale-V3 spot value $0.000843 vs $0.4859 all-in cost; token is illiquid 18-dec symbol clone not canonical USDG6",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json; evidence/fork_exploit_control.log"
+    },
+    {
+      "target": "FeeRouter free WETH and FS901",
+      "chain": "Robinhood Chain",
+      "address": "0xd72999F9feC33cDC16BcA790ED5C66026Dc81B1D",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "No free balance: WETH 5925150000000 wei and FS901 3208152428375050162131 wei are 100% reserved; canonical USDG6 balance 0; ETH balance 0",
+      "evidence": "evidence/raw_rpc_pinned_143752595.json"
+    },
+    {
+      "target": "PeepsV4DividendDistributor older generation",
+      "chain": "Robinhood Chain",
+      "address": "0xD6B9800F670EDc6EE709c31eF02924599B20048d",
+      "tvl_liquidity_usd": 0.5028,
+      "estimated_extractable_usd": 0.0,
+      "status": "No extraction: 11 configured tokens all pendingWeth=0/pendingMeme=0; 339900000000000 wei WETH equals sum withdrawableWeth of existing share accounts (339899999999994 wei); new shares carry negative MPS correction so cannot claim past dividends",
+      "evidence": "evidence/d6b9_dividend_distributor_check.json"
+    },
+    {
+      "target": "Peeps graduate V4 DividendDistributor",
+      "chain": "Robinhood Chain",
+      "address": "0xeE1A4d88FBE4126452dcd21243b868F140632A92",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "Zero WETH/A913/USDG6 balances at live state; no extraction",
+      "evidence": "live RPC check"
+    },
+    {
+      "target": "Peeps other chains/deployments",
+      "chain": "none",
+      "address": "n/a",
+      "tvl_liquidity_usd": 0.0,
+      "estimated_extractable_usd": 0.0,
+      "status": "DefiLlama lists Peeps only on Robinhood Chain; repo deploy scripts enforce chainid 4663; no cross-chain sibling",
+      "evidence": "DefiLlama protocols API; repo contracts/script"
+    }
+  ],
+  "blockers": [
+    "Dossier mispriced A913 by ~600x: 0xA913 is an 18-dec Global Dollar/USDG symbol clone with top-pool price $0.000123 (FDV $123,112; total pool reserve ~$5.06; V3 A913/WETH pool liquidity()=0; V4 A913/USDG6 pool ~$2.10 reserve), while canonical USDG is 6-dec 0x5fc5360D... at ~$1.00026 with $8.04M pool; fee router does not hold canonical USDG6 (balance=0).",
+    "Net now negative at current state: 0.5e18 A913 claimable (fork PASS at block 143752595 and 143000000) is worth at most $0.000843 at stale V3 spot $0.001685 (or $0.000062 at top-pool $0.000123) vs creation fee $0.369858 + core gas $0.098964 = $0.468822 (core net -$0.467979); all-in incl helper deploy $0.008883 + L1 funding gas $0.008148 = $0.485852 -> expected net now -$0.485010.",
+    "No repatriation path for profit asset: Across rejects A913 (Unsupported token on given origin chain); V3 pool zero liquidity; V4 reserve $2.10; 0.5 A913 below canonical Across minDeposit 0.500120 USDG even if swapped; proceeds stranded.",
+    "One-shot non-loopable: after notifyFees, reserved(A913)=3e18 and free=0; second notify is no-op (fork-proven); only free A913=3e18 exists (WETH/FS901 fully reserved; canonical USDG6=0; ETH=0).",
+    "Dossier codehash metadata mismatch: stated f16b79cd... does not equal cast keccak(eth_getCode)=0x905ae1... (same 8,563-byte runtime at blocks 143000000/143614000/143752595); source-bytecode compile equivalence UNVERIFIED although fork behavior matches recovered source.",
+    "Sibling D6B9 DividendDistributor verified non-positive: all 11 configured tokens pendingWeth=pendingMeme=0 and its 0.0003399 WETH equals existing holders' withdrawable WETH; no past-dividend theft via syncShare; 0xeE1A empty; no cross-chain Peeps.",
+    "Flip: A913 would need real $1 redemption or DEX depth for >=3-4 tokens, OR fee router free canonical USDG6/WETH value >= ~$2.9 (1/6 share >= ~$0.48), OR creation fee cut below 1/6 free value; none present now."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: notifyFees/claim revert, plan not Normal, helper SelfReferral/ownership mistake",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork-proven 7/7 tests at pinned block and old pin; preflight verifies factory/hub wiring, planFactory, creationFee, pauseCreates, free balance; MIN_CLAIM guard; helper owner-only"
+    },
+    {
+      "risk": "Metadata/code: dossier codehash mismatch or recovered-source compile divergence",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Runtime 8,563 B and cast keccak identical at 3 pins; fork behavior matches recovered source; codehash method discrepancy documented"
+    },
+    {
+      "risk": "Market: A913 is an illiquid 18-dec symbol clone, not $1 canonical USDG; no DEX depth or redemption",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Decisive NO-GO; verify canonical USDG6 0x5fc536... vs A913; do not broadcast; full economics recalculated at live pool/token data"
+    },
+    {
+      "risk": "Execution: wrong chain, RPC failure, gas spike, nonce/ordering, helper deploy cost",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Chain-id 4663 check, dry-run default, CONFIRM_BROADCAST env gate, preflight checks, 0.00035 ETH sender guard"
+    },
+    {
+      "risk": "MEV/front-running: permissionless notifyFees first-call-wins; copycat creates competing plan",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No public mempool on Robinhood (Nitro sequencer FIFO); trusted/private RPC; negative value makes rational copycat/front-run absent"
+    },
+    {
+      "risk": "Bridge/exit: Across unsupported A913; V3 pool liquidity=0; V4 pool reserve $2.10 and 95% fee; canonical fallback 7-day Outbox unusable for A913",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No mitigation; asset cannot be repatriated economically; remains NO-GO"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting a spoofed token at loss; no KYC/allowlist concerns but counterparty/token may be flagged as counterfeit",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Do not execute; no positive economics; document token as non-canonical clone"
+    },
+    {
+      "risk": "Counterparty/admin: fee-router owner can skimToPlatform free balance; scope owner can pause creates/change factories; platform takes 5/6",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight reads free balance/reserved/planFactory/pauseCreates live; no admin role needed; value at risk only dust fee/gas"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/PeepsClaimer.sol",
+    "broadcast/script/Exploit.s.sol",
+    "broadcast/test/ForkProof.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/PeepsBondingV3Factory.sol",
+    "evidence/PeepsFeeRouterBinderHub.sol",
+    "evidence/bridge_and_market_raw.json",
+    "evidence/calculations.json",
+    "evidence/code_hashes.json",
+    "evidence/d6b9_dividend_distributor_check.json",
+    "evidence/deployed_PeepsProtocolFeeRouter_0xd729.sol",
+    "evidence/eth_mainnet_funding.json",
+    "evidence/fork_exploit_control.log",
+    "evidence/fork_exploit_oldpin_143000000.log",
+    "evidence/pinned_block_143752595.json",
+    "evidence/raw_rpc_pinned_143752595.json",
+    "evidence/siblings_and_overlap.json",
+    "evidence/unverified.json"
+  ]
+}

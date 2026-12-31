@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-47",
+  "protocol": "Flock Manager",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.01,
+  "max_profit_usd": 1.48,
+  "min_capital_usd": 4916.63,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live pending across all 4 vaults at block 143743370 is only $1.7193 total (3.2358 UP + 0.4437 UP + 0.4483 UP + 990.99 GIGA); infinite-capital 95% ceiling is $1.633 gross / ~$1.48 after gas (<$5).",
+    "At $500 budget fork-measured gross profit is $0.1611; measured 3-tx gas 5,039,052 = $0.1496 at 0.020022 gwei / $1482.41 ETH; leaves $0.0115 before >$1.5 LP acquisition round-trip (30 bps pools; GIGA $4.9k TVL impact), so executable net is negative.",
+    "Dossier 1-day profits ($14.61/$13.78, $28.38 combined) require X=B capital ($18.5k/$4.9k; all-four $36,152) and 24h unharvested accrual; live keepers reinvest at median 49m (UP/WETH), 2.36h (UP/USDG), 1.29h (GIGA), resetting pending; GIGA live daily rate is 7166.5 vs dossier 20,779 (~2.9x lower).",
+    "tx.origin guard in reinvest() makes atomic flashloans impossible (contract callers revert NOT_ALLOWED); non-atomic own capital only; X=B all-four immediate capture only $0.834.",
+    "Dossier vault code hashes (0x5de89069.../0x47217668...) do not match live keccak (0x64b0af8e.../0x39170a5a...) despite identical sizes 24,228/22,991 and unchanged bytecode at dossier pin/latest."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

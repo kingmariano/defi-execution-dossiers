@@ -1,0 +1,143 @@
+{
+ "ex_id": "EX-106",
+ "protocol": "OnyxDAO (prelaunch OnyxVault2)",
+ "chain": "Arbitrum One (chain id 42161)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 536389525,
+ "state_checked_at": "2026-12-24T20:35:00Z",
+ "min_capital_usd": 0.7854,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - flashloan unnecessary: zero principal (harvest mints 4,258.227912 ONYX2 call fee using gas only); Aave V3 Arbitrum WETH aToken holds 14,859.56 WETH, 5 bps premium verified, no leverage benefit",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.012279,
+ "max_profit_usd": 0.012279,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Arbitrum gas funding: Relay quote 0.0005 ETH -> 0.000486171585 ETH (depository 0x4cd00e387622c35bddb9b4c962c136462338bc31, L1 gas 0.0000106148 ETH + relayer fee 0.0000138284 ETH, total cost ~$0.0376, 2.77%, timeEstimate=4.5, min accepted 0.00002 ETH at 67.7% cost); fallback canonical Arbitrum L1 Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f (deposit minutes; withdrawal 7-day challenge).",
+ "bridge_route_chain_to_eth": "Arbitrum->ETH exit uneconomic: Relay min accepted 0.00002 ETH outputs only 0.000000495 ETH after 0.000019505 ETH fee ($0.029982, 97.52%); our 0.000016789 ETH proceeds are below minimum; canonical 7-day withdrawal gas > value; realizable value to ETH treasury $0 (0.012279 is target-chain net only before funding/exit).",
+ "private_mempool": "Arbitrum One has no public mempool (centralized sequencer); for --broadcast use direct sequencer RPC https://arb1.sequencer.arbitrum.io/rpc or bloXroute Protect via PRIVATE_RPC_URL, never public RPC; copycat can replicate permissionless one-shot harvest; cleanup/rollback: no approvals/contracts.",
+ "siblings": [
+  {
+   "target": "Mainnet OnyxDAO family (ONYX/MasterChef/Vault/38 pools)",
+   "chain": "Arbitrum One",
+   "address": "ONYX 0xB7cD6C8C4600AeD9985d2c0Eb174e0BEe56E8854; MC 0xF9C83fF6cf1A9bf2584aa2D00A7297cA8F845CcE; Vault 0x94D2D545bBcb82c18D9B6CA4fd7e07863cEcf8B2",
+   "tvl_or_liquidity": "ONYX totalSupply=cap 1,570,000; onyxPerSecond=0; pendingTokens(0,Vault)=0",
+   "estimated_extractable_usd": 0,
+   "status": "at cap/emissions 0; no extraction; live raw in evidence/pinned_state.json",
+   "evidence": "evidence/pinned_state.json; evidence/fork_siblings_negative.log"
+  },
+  {
+   "target": "Prelaunch factory2 other staking pools (6)",
+   "chain": "Arbitrum One",
+   "address": "0xe6e92Dafa85D3754F16F2ec221B9C613f6d3eb67; 0xC9a882cbf36dC8FB179e63EE600dE04Ec635B611; 0x748F2e3A3bD7CA79d1175f067Fd4D42D9adcBA37; 0x991412860de32Ac865161b91581070d61AaEeF79; 0x641550691Dd580eC662bC2A5563fe4daaA8F67A2; 0xCdd8362702381024f3E28f0171Ca552E84b8A8b8",
+   "tvl_or_liquidity": "reward dust balances only; bonusEndTime 2023; no fresh pending",
+   "estimated_extractable_usd": 0,
+   "status": "no unprivileged pending; admin functions revert; reward balances unchanged (fuzz 20 runs)",
+   "evidence": "evidence/fork_siblings_negative.log"
+  },
+  {
+   "target": "Other OnyxDAO chains/deployments",
+   "chain": "multi-chain (recon scope)",
+   "address": "deployer 0xd8a8ca8883af165fc66ec75774a0b1c59326b0ad factory2 logs; mainnet family only",
+   "tvl_or_liquidity": "no other deployment in recon/deployer txlist or DefiLlama",
+   "estimated_extractable_usd": 0,
+   "status": "UNVERIFIED beyond recon/Arbitrum; no sibling found",
+   "evidence": "research/.../onyxdao/recon/deployer_d8a8_txlist.json; factory2_deploy_logs.json"
+  },
+  {
+   "target": "Duplicate EX / prior reports",
+   "chain": "n/a",
+   "address": "pocs/INDEX.csv; execution-campaign/reports/",
+   "tvl_or_liquidity": "grep OnyxDAO/ONYX2 addresses finds only EX-106",
+   "estimated_extractable_usd": 0,
+   "status": "no duplicate/overlap found",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Profit < $5: fresh target-chain net only $0.012279 (gross WETH 0.025824; 3-tx gas 439,668 x 20,010,000 wei = $0.013526 L2 + $0.000019 L1) vs $5 GO threshold; one-shot cap mint, second harvest pays 0.",
+  "Exit/repatriation uneconomic/realizable value $0: WETH proceeds 0.000016788986 < Relay min accepted 0.00002 ETH; Relay min quote outputs only 0.000000495 ETH (97.52% fee $0.029982); canonical 7-day withdrawal gas > value; sell-to-USDC leaves <$0.03 stranded on Arbitrum.",
+  "Funding from Ethereum costs ~$0.0376 (Relay 0.0005 ETH quote, 2.77%) > extraction $0.0258; all-in from ETH treasury negative (~-$0.025 before exit; -$0.77 including deposit+exit); pair WETH reserve only 0.00002949 WETH ($0.045) caps sale.",
+  "Operational: vault notContract requires code-free EOA (Hardhat 0xf39F... has 23-byte 7702 delegation on Arbitrum and reverts); pair reserves tiny/stale; copycat can steal permissionless one-shot harvest (~$0.0258) leaving gas loss ~$0.0135.",
+  "What flips: ONYX2/WETH pair WETH reserve/deep exit grows so 4,258 ONYX2 sale nets >=$5 after gas/funding/exit, or bridge min/fees fall enough to repatriate and pair value rises ~200x; no privileged/other cap-mint path found."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: vault paused/harvested already or harvest path reverts",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight checks paused=false and supply<cap; fork test passes; script aborts on mismatch"
+  },
+  {
+   "risk": "Smart contract: EOA has EIP-7702 code so notContract reverts",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use clean no-code EOA; check codesize=0 before broadcast"
+  },
+  {
+   "risk": "Market: tiny ApeSwap pair liquidity (0.00002949 WETH reserve); 4,258 ONYX2 sale is ~57% of WETH reserve",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Compute live constant-product out; pair reserves stale/active; max out $0.0258 already dust"
+  },
+  {
+   "risk": "MEV/front-run: copycat harvest steals one-shot 4,258 ONYX2 callFee",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Direct Arbitrum sequencer/private builder RPC; public RPC only preflight; max loss gas $0.0135 + funding fee"
+  },
+  {
+   "risk": "Execution: gas spike or tx revert after funding",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight gas, private RPC, dry-run first; worst-case loss ~$0.0135 on Arbitrum"
+  },
+  {
+   "risk": "Bridge: Relay downtime/quote drift; ETH<->Arbitrum min/fees make dust uneconomic",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Use canonical Arbitrum Inbox fallback or hold Arbitrum ETH; exit economically impossible at dust size -> NO-GO"
+  },
+  {
+   "risk": "Regulatory/legal: none specific; KYC/sanctions if CEX used",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No CEX required; non-custodial wallet/bridge only"
+  },
+  {
+   "risk": "Counterparty/admin: dev EOA owns MC2/vault admin/treasury; can pause vault or set fees",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Execute immediately; only $0.0258 at stake; admin cannot reverse minted cap/collected fee"
+  },
+  {
+   "risk": "Token behavior: ONYX2 standard capped ERC20; transfer/swap works on fork",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork proof confirms transfer and swap; preflight token order/reserves"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/bridge_routes.json",
+  "evidence/calculations.json",
+  "evidence/fork_harvest_pin_536389525.log",
+  "evidence/fork_second_harvest_negative.log",
+  "evidence/fork_siblings_negative.log",
+  "evidence/pinned_state.json",
+  "evidence/prices_live.json",
+  "verdict.json"
+ ]
+}

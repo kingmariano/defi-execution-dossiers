@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-233",
+  "protocol": "Scrooge DEX Aggregator",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 149466882,
+  "state_checked_at": "2026-12-30T02:15:00Z",
+  "min_capital_usd": 0.0814,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed — amountIn=0 and msg.value=0, required principal exactly 0 wei/tokens; _pull(msg.sender,0) requires no balance or approval; fresh exact-block eth_call succeeds 53/53 and fresh fork sweeps from zero-balance attacker; any flashloan adds positive fee with no benefit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0646,
+  "max_profit_usd": 0.1772,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Robinhood Chain (4663, Arbitrum Orbit): canonical Arbitrum bridge Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth (~10 min; L1 gas + L2 retryable cost); fast routes Relay/Across intents (seconds, fee/minimum), LayerZero/Stargate or Chainlink CCIP (minutes); fallback CEX withdrawal; ETH is the native gas token.",
+  "bridge_route_chain_to_eth": "Robinhood -> Ethereum: ArbSys precompile 0x0000000000000000000000000000000000000064 withdrawEth or L2 Gateway Router 0x1E324B9316138CA9a73F960213621AD1aaf01B89 -> 7-day challenge -> L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 claim (L1 gas order $0.50-$2); or Relay/Across seconds with fee/minimum; fallback CEX. Fixed fee/min/L1 claim exceeds $0.177 gross; ETH-treasury net ~= $0 (negative counting fees).",
+  "private_mempool": "Robinhood Chain Arbitrum Orbit sequencer; no verified Flashbots Protect/MEV Blocker/bloXroute private relay for 4663. Submit directly to sequencer/direct RPC via RPC_URL env; docs say optional priority fee can add earlier ordering (do not set by default). No public pending-tx mempool in Nitro; included ordering observable in sequencer feed; copycat can replay identical zero-input swap if it sees calldata before inclusion; bound loss $0.177 gross; no allowance exposed.",
+  "siblings": [
+    "Robinhood ScroogeRouter 0x7668b4F9E949E392DC3A1B562bf03086Fd35bb82: codehash 0xd72b21b3…14a0 unchanged; 53 balances unchanged; 53/53 sweep eth_call OK; fresh fork 3/3 PASS",
+    "Robinhood ScroogeMulti 0xCCfDFfA522F477Cd560EA79B9f07e10C0a3214a2 / Partner 0x405AE06D4204A94D341597B513116A43D10b0712 / MultiBuy 0x72F9EE853C144ad144d290bfddbb865D414C2882 / Schedules 0xCD594d87fddD72ec1C07e3A08A86c0a65402cAbd: 0 native and 0 of all 53 tokens each (fresh batch eth_call); latent same whole-balance bug",
+    "Robinhood legacy CandyRouters 0xC545BB42…, 0xE72d5c19…, 0x3ED61A96…, 0xb5f755F6…: 0 native and 0 of all 53 tokens each; latent bug",
+    "Elysium chain 99901 ScroogeRouter 0x42645831687C3F442ca692E09135650188A2D499: codehash 0x5b0064a5…0c0d identical at block 33353041, native balance 0; token inventory not re-enumerated fresh (dossier 0) UNVERIFIED",
+    "Duplicate check: pocs/INDEX.csv only EX-233 for Scrooge; no prior report in EX-01..EX-223; EX-220 Guave analogous router dust sweep different protocol (NO-GO)"
+  ],
+  "blockers": [
+    "Economics: live exit quotes for 36/53 tokens sum $0.177206 gross (17/53 no route HTTP 400, nominal API $0.187470 not cash); optimal 16-token/2-batch local sweep gross $0.146044 - gas $0.081428 = $0.064616; all-53 net -$0.107791; top token 0xA1e87F50… 11e18 quotes only 0.000002369861855338 ETH = $0.003661, net negative single; gross below $5 floor by 28x, optimal net by 77x.",
+    "Dossier overstated: nominal API marks $0.517839 and top-8 net $0.226657 ignored live exit-liquidity discount (top-8 live exit sum $0.097263, net $0.05655) and bridge/L1 fees; top token API liquidityUsd is $1.2158 live vs $5.39M in dossier evidence; 17 tokens have no route.",
+    "Non-repatriable: canonical Arbitrum 7-day withdrawal + L1 claim gas ($0.50-$2) or Relay/Across fixed fee/minimum exceeds $0.177 gross; CEX fixed fee exceeds gross; ETH-treasury realizable value ~= $0 (negative).",
+    "No loop/time accrual: fixed 53-token stranded pot, all balances unchanged from dossier pin; after sweep router balance=0; no epoch/yield/victim gate; principal required $0 so flashloan unnecessary.",
+    "UNVERIFIED leftovers: exact-block fork at 149466882 failed because RPC historical state pruned (exact-block eth_call 53/53 + latest-state fork 3/3 used); Elysium fresh token inventory not re-enumerated (native 0 verified); optional L1 data fee component bundled per docs."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner upgrades/fixes router or calls onlyOwner sweep() before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehash 0xd72b21b3…14a0, owner/pendingOwner, feeRecipient, ponsFactory, targets and balances immediately before tx; abort mismatch | Residual: owner can rescue dust anytime"
+    },
+    {
+      "risk": "Smart contract/token behavior: non-standard tokens revert or transfer wrong amount",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fresh eth_call succeeded 53/53 and fresh fork sweeps top tokens/Multi; skip any dry-run revert; recipient EOA | Residual: minor token weirdness, value tiny"
+    },
+    {
+      "risk": "Market/exit: API price marks far above real DEX liquidity; 17 tokens have no route",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live sell quotes for all 53: 36 quoted total $0.177206, 17 HTTP 400 no route counted $0; skip tokens whose quote<=gas; use optimized 16-token subset | Residual: decisive, realizable $0.177 vs $0.518 nominal"
+    },
+    {
+      "risk": "Execution: gas/L1 data fee spike, nonce/RPC failure, wrong chain",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh gasPrice/chain-id check; batch 8 tokens; dry-run cast call first; skip sub-gas tokens; gas all 53 $0.285 | Residual: failed tx gas loss <=$0.006-$0.041"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays zero-input swap calldata",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Direct sequencer/private RPC; optional priority fee only deliberately; atomic single tx; no approvals exposed; bound loss $0.177 gross | Residual: no verified private relay on chain 4663"
+    },
+    {
+      "risk": "Bridge/cross-chain: deposit/withdraw fee, 7-day challenge, minimum amount, bridge failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge $0.18; use canonical/Relay routes only if value >$5; fallback CEX; abort if fee/min>=gross | Residual: decisive, ETH-treasury net <=$0"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/CEX exit, copycat/airdrop token nature",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "DEX-only or no action; no CEX for dust; record-keeping | Residual: negligible for $0.18"
+    },
+    {
+      "risk": "Counterparty/admin: venue allowlist removal, feeRecipient change, Kyber route outage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight allowlist/feeRecipient and live quote venue; execute immediately after fresh reads | Residual: owner/venue can change"
+    },
+    {
+      "risk": "Latent native ETH exposure: future accidental/forced ETH into router sweepable",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Current router native balance 0 verified; monitor future ETH; seeded vm.deal branch is latent not live value | Residual: not current extractable"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/SweepScrooge.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridges_and_exit.md",
+    "evidence/broadcast_dryrun.log",
+    "evidence/dossier_reconciliation.md",
+    "evidence/economics_fresh.json",
+    "evidence/elysium_fresh.json",
+    "evidence/flashloan_analysis.md",
+    "evidence/fork_fresh.log",
+    "evidence/live_fresh_reads.json",
+    "evidence/pins.json",
+    "evidence/scrooge_exit_quotes.json",
+    "evidence/siblings_duplicates.md",
+    "verdict.json"
+  ]
+}

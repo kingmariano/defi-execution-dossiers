@@ -1,0 +1,53 @@
+{
+ "note": "Static read-only payload spec for EX-189; no keys. Dry-run reconstructs and simulates via gear_calculateReplyForHandle.",
+ "chain": "Vara Network (Substrate ss58 prefix 137)",
+ "programs": {
+  "old_stream_core": "0xfbd656f8082749bc4d8949718d539b5affd76f3004857f889d73fba61013cfe4",
+  "old_gvara_supertoken": "0x71de1ef1f4dec1a4fe862aa6c92747c8499bbf1af128625749027392709f4a72",
+  "wvara_token": "0xf5e9cb1d1e46b0cda6578dd1684b30f281a45dfaa390e4945b7bfc8ab3e27f3d",
+  "admin_inflated_account": "0x868111d85b4c429dbf5f2d54111c580cd9bc12a53ac377760d89bfe2813e7410"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "sender": "A env-derived",
+   "program": "old_stream_core",
+   "service": "StreamService",
+   "method": "CreateStream",
+   "args": {
+    "receiver": "B env-derived ActorId32",
+    "token": "wvara_token",
+    "flow_rate_planck_per_sec": "1000000000000000 (1e15 = 1000 VARA/s)",
+    "initial_deposit_planck": "3600000000000000000 (3.6e18 = 3600s * rate)"
+   },
+   "gas_limit": 50000000000,
+   "value": 0,
+   "expected_reply_hex": "0400000000000000"
+  },
+  {
+   "step": 2,
+   "sender": "B env-derived",
+   "wait": ">=1 second (next Vara block, ~6s block time) so net flow accrues >=1000 gVARA",
+   "program": "old_gvara_supertoken",
+   "service": "SuperTokenService",
+   "method": "UnwrapNative",
+   "args": {
+    "amount_planck": "75000000000000 (75 VARA)"
+   },
+   "gas_limit": 750000000000,
+   "value": 0,
+   "expected_reply_hex": "00"
+  }
+ ],
+ "economics": {
+  "gross_vara": 75,
+  "tx_fee_vara_estimate": 0.2847346403,
+  "net_vara_estimate": 74.7152653597,
+  "vara_usd_pin": 0.00033357057995811207,
+  "net_usd_estimate": 0.02492281,
+  "min_capital_two_fresh_accounts_vara": 2.2847346403,
+  "min_capital_usd": 0.00076212,
+  "bridge_fee_vara_quoted": 2250,
+  "verdict": "NO-GO (<$5, repatriation uneconomic)"
+ }
+}

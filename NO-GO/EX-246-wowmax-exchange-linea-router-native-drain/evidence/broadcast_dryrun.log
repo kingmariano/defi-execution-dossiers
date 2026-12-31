@@ -1,0 +1,35 @@
+== EX-246 WOWMAX Linea native-drain demo (NO-GO; dry-run default) ==
+Preflight OK: chain=59144 router=0x2532527F0c091F4aEbbE55847D16e3F4C6797F6C code=23105 balance=100000000000000 wei (0.000100000000000000 ETH) gasPrice=393384071 wei
+NOTE: EX-246 is NO-GO: total router exposure is ~0.0001 ETH (< $0.16, below $5 threshold).
+DRY-RUN mode (default). No transaction will be sent.
+To broadcast the demo after reading REPORT.md: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX246_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 363.03ms
+Compiler run successful!
+Traces:
+  [34829] WowmaxDrainDemo::run()
+    ├─ [2420] 0x2532527F0c091F4aEbbE55847D16e3F4C6797F6C::owner() [staticcall]
+    │   └─ ← [Return] 0xBD4a0F12293C54e4E8ad221271CF0d395dd60a71
+    ├─ [2383] 0x2532527F0c091F4aEbbE55847D16e3F4C6797F6C::treasury() [staticcall]
+    │   └─ ← [Return] 0xBD4a0F12293C54e4E8ad221271CF0d395dd60a71
+    ├─ [2404] 0x2532527F0c091F4aEbbE55847D16e3F4C6797F6C::WETH() [staticcall]
+    │   └─ ← [Return] 0xe5D7C2a44FfDDf6b295A15c148167daaAf5Cf34f
+    ├─ [0] console::log("DRY_RUN preflight OK: router native balance wei =", 100000000000000 [1e14]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("DRY_RUN: no tx sent. EX-246 is NO-GO: gross <= 0.0001 ETH (~$0.15) < $5; gas leaves ~$0.04.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX246_NO_GO and PRIVATE_KEY only to reproduce the tiny demo drain.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN preflight OK: router native balance wei = 100000000000000
+  DRY_RUN: no tx sent. EX-246 is NO-GO: gross <= 0.0001 ETH (~$0.15) < $5; gas leaves ~$0.04.
+  Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX246_NO_GO and PRIVATE_KEY only to reproduce the tiny demo drain.

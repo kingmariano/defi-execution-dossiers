@@ -1,0 +1,79 @@
+{
+ "package": "EX-11-Easedefi-stNXM",
+ "warning": "UNSIGNED TEMPLATE ONLY. No key/nonce/gas/signature. Canonical execution is run.sh (dry-run default). Never broadcast from a public mempool on mainnet.",
+ "chainId": 1,
+ "transactions": [
+  {
+   "step": "1_wrap_WETH",
+   "chainId": 1,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value": "800000000000000000",
+   "data": "0xd0e30db0",
+   "note": "WETH.deposit()"
+  },
+  {
+   "step": "2_approve_WETH_router",
+   "chainId": 1,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value": "0",
+   "data": "0x095ea7b3000000000000000000000000e592427a0aece92de3edee1f18e0157c058615640000000000000000000000000000000000000000000000000b1a2bc2ec500000",
+   "note": "WETH.approve(SwapRouter, amountIn)"
+  },
+  {
+   "step": "3_buy_wNXM_V3",
+   "chainId": 1,
+   "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+   "value": "0",
+   "data": "0x414bf389000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc20000000000000000000000000d438f3b5175bebc262bf23753c1e53d03432bde0000000000000000000000000000000000000000000000000000000000000bb8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f48657000000000000000000000000000000000000000000000000000b1a2bc2ec50000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+   "note": "example exactInputSingle(WETH->wNXM,fee3000,recipient=0x0 placeholder,deadline=4102444800,amountIn=0.8e18,minOut=1); replace recipient with sender before signing; canonical path is run.sh forge script"
+  },
+  {
+   "step": "4_approve_wNXM_router",
+   "chainId": 1,
+   "to": "0x0d438F3b5175Bebc262bF23753C1E53d03432bDE",
+   "value": "0",
+   "data": "0x095ea7b3000000000000000000000000e592427a0aece92de3edee1f18e0157c05861564ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "note": "approve max"
+  },
+  {
+   "step": "5_buy_stNXM_V3",
+   "chainId": 1,
+   "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+   "value": "0",
+   "data": null,
+   "note": "exactInputSingle(wNXM->stNXM,fee500,recipient=sender,amountIn=wNXM balance from step 3); dynamic calldata encoded by forge script"
+  },
+  {
+   "step": "6_redeem_request",
+   "chainId": 1,
+   "to": "0x5B423e07dFBA087D72840851F63A51CBe1967CdA",
+   "value": "0",
+   "data": null,
+   "note": "redeem(stNXM_balance,sender,sender); dynamic; starts 172800s withdrawDelay"
+  },
+  {
+   "step": "7_finalize_after_delay",
+   "chainId": 1,
+   "to": "0x5B423e07dFBA087D72840851F63A51CBe1967CdA",
+   "value": "0",
+   "data": "0x0b6660110000000000000000000000000000000000000000000000000000000000000000",
+   "note": "withdrawFinalize(sender) after requestTime+172800; replace address with sender; permissionless but pays sender; must be within 1 day after ready or shares are returned"
+  },
+  {
+   "step": "8_sell_wNXM_V3",
+   "chainId": 1,
+   "to": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+   "value": "0",
+   "data": null,
+   "note": "exactInputSingle(wNXM->WETH,fee3000,recipient=sender,amountIn=wNXM received); dynamic"
+  },
+  {
+   "step": "9_unwrap_WETH",
+   "chainId": 1,
+   "to": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "value": "0",
+   "data": null,
+   "note": "WETH.withdraw(WETH_balance); dynamic calldata withdraw(uint256)"
+  }
+ ]
+}

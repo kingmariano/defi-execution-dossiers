@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-324",
+  "protocol": "PumpBox",
+  "chain": "Base/Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 100.1,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Historical Base signature tokenId 36286 cannot execute on RH: RH PumpBoxNFT totalSupply 11204, max tokenId 11316, ownerOf(36286) reverts ERC721NonexistentToken (0x7e273289...8dbe); Base tokenId 36286 also burned; signature valid/signer same/expiry 2027-01-02T18:14:43Z but no paired token exists",
+    "Fresh oracle quote is behind authenticated PumpBox API: GET /api/box/buyback/estimate and POST /api/box/buyback/sign both return 401 missing authorization header; requires wallet-signed session; quote backend ownership-check behavior UNVERIFIED and not reproducible without signing",
+    "No profitable permissionless live acquisition path: RH active marketplace has only 14 orders priced $100-$8000; 9/14 Base counterpart tokens are burned and live counterparts have Base buyback upper bounds $1.791-$18.54, so best live gross margin is -$97.48 (token 1186 $100 cost vs $2.52 max quote); Base 6 active orders (tokenIds 3323/3804/4156/4157/4468/2407) all have ownerOf reverting on RH and none is listed on RH",
+    "Theoretical paired-mint path requires backend to sign a quote for an unowned Base tokenId (UNVERIFIED; normal flow expects owned token) plus sequential RH box minting; not a verified live path",
+    "Live buyback reserves corrected to 2,223.155052 USDC (Base) + 2,575.040002 USDG (RH) = 4,798.195054, not 5,822.815054 USDC; RH payment token symbol is USDG not USDC; fixed bridge/relay fees and 7-day canonical withdrawal further burden any small replay"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

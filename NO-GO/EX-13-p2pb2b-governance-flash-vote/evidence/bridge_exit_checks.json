@@ -1,0 +1,46 @@
+{
+ "eth_to_bsc_route": {
+  "recommended": "Stargate V2 (LayerZero) USDC pool: Ethereum USDC -> BSC USDC, then swap a small amount to BNB via PancakeSwap V2 Router 0x10ED43C718714eb63d5aA57B78B54704E256024E; or Binance CEX ETH->BNB withdrawal to BSC as fallback",
+  "asset": "USDC / native BNB",
+  "fee_estimate": "~$0.10-$1.00 protocol + L1/L2 gas (UNVERIFIED live quote)",
+  "time": "1-5 min bridge + 1-2 min swap/CEX 5-15 min",
+  "minimum": "~$1-5 (bridge dust limits)",
+  "gas_token_acquisition": "Bridge USDC then swap ~$0.50 to BNB on PancakeSwap V2; or withdraw BNB directly from CEX",
+  "failure_modes": [
+   "bridge contract/oracle pause",
+   "USDC depeg",
+   "slippage",
+   "CEX KYC/halt"
+  ],
+  "fallback": "Binance CEX deposit ETH -> withdraw BNB on BEP20 (KYC, withdrawal minimum ~0.005-0.01 BNB)"
+ },
+ "bsc_to_eth_route": {
+  "recommended": "Sell drained BNB (0.001 BNB) to USDC on PancakeSwap V2, bridge BSC USDC -> Ethereum USDC via Stargate V2 (LayerZero), optionally swap USDC->ETH on Uniswap V3",
+  "asset": "BNB/USDC -> USDC -> ETH",
+  "fee_estimate": "PancakeSwap 0.25% + bridge ~$0.10-$1.00 + Ethereum gas ~$0.02-$0.20; exceeds $0.44 gross drain in most cases",
+  "time": "5-20 min",
+  "minimum": "bridging ~$0.44 may be below bridge minimum/dust",
+  "failure_modes": [
+   "below minimum bridge amount",
+   "bridge pause",
+   "gas spikes",
+   "slippage on dust"
+  ],
+  "fallback": "Binance CEX deposit BNB on BEP20 -> withdraw ETH ERC20 (KYC, min withdrawal) or retain BNB on BSC"
+ },
+ "eth_native_path": {
+  "bridge": "none required (Ethereum treasury chain)",
+  "exit": "PACT -> USDT on PactSwap pair 0x78A84b... maximum ~$66.24 for 60M PACT; UniswapV2 pair adds ~$6.07; then USDT->ETH Uniswap V3/Curve fee ~$0.05-$0.3. Acquisition of 5.2M PACT has no on-chain source."
+ },
+ "p2pb2b_exchange_status": {
+  "url": "https://p2pb2b.com/",
+  "http": 200,
+  "bytes": 8614,
+  "content_marker": "Maintenance page with JS date Date.UTC(2023, 05, 30)",
+  "implication": "public site still serves June-2023 maintenance page; no observable live order-book/withdrawal route"
+ },
+ "source_files": [
+  "live_reads_raw.json",
+  "calculations.json"
+ ]
+}

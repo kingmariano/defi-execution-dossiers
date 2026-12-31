@@ -1,0 +1,30 @@
+PREFLIGHT chain=1 block=26740496 collector=0x28BF6006d87De7F44445905Aa4f5CB8C0D8cbA02 code_bytes=2650 owner=0x2Bfd1fc5e25a8F55C2E849492ad7966EA8A0dd9E
+PREFLIGHT token=0x1aad217b8f78dba5e6693460e8470f8b1a3977f3 actual=64647001613998567 tracked=63348929522183940 incoming=1298072091814627
+WARNING (NO-GO): Current liquid unaccounted value is ~$0.106 marks (STRCx $0.057 USDC exit quote,
+A7A5 $0.0116, QNT $0.0093, aEthWETH $0.0129, aEthUSDC $0.0098, KISHU $0.0025, eETH $0.0029);
+iDoge 92,095.9 has no Uniswap V2/V3 pair and no observable liquid exit (realizable $0). Gas at
+~0.064 gwei and ETH ~$1,544 is ~$0.0069 per sweep; only STRCx sweep+sell nets ~$0.038. The historic
+one-off exploit at block 26659371 ($2.30) is not a repeatable stream (no non-spam incoming fees since
+Dec 16). Do NOT broadcast; audit/dry-run only.
+DRY-RUN (no signing, no broadcast): fork test at pinned Ethereum block 26740262.
+Compiling 1 files with Solc 0.8.24
+Solc 0.8.24 finished in 553.91ms
+Compiler run successful!
+
+Ran 4 tests for test/Ex270Fork.t.sol:Ex270ForkTest
+[PASS] test_owner_withdraw_reverts_for_attacker() (gas: 30688)
+[PASS] test_pinned_state_and_code() (gas: 52984)
+Logs:
+  pin_STRCx_incoming_raw: 1298072091814627
+  pin_iDoge_incoming_raw: 92095911611314525965860
+
+[PASS] test_unprivileged_sweep_STRCx() (gas: 228303)
+Logs:
+  swept_STRCx_raw: 1298072091814627
+  sweep_gas_used: 106656
+
+[PASS] test_unprivileged_sweep_iDoge_and_zero_incoming_reverts() (gas: 130697)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 130.41ms (32.23ms CPU time)
+
+Ran 1 test suite in 134.15ms (130.41ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
+DRY-RUN complete: no transaction signed or broadcast.

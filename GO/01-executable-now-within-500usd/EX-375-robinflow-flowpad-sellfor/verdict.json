@@ -1,0 +1,110 @@
+{
+  "ex_id": "EX-375",
+  "protocol": "RobinFlow (FlowPad synthetic factory)",
+  "chain": "Robinhood Chain",
+  "verdict": "GO",
+  "category": "executable_within_budget",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 149575963,
+  "state_checked_at": "2026-12-30T05:25:02Z",
+  "min_capital_usd": 0.4025,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (zero principal; gas-only path; victim ERC-20 pulled via standing max uint256 allowance inside atomic sellFor call; no borrowed asset, flashloan would add fee and gas cannot be flashloaned)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 11.1,
+  "max_profit_usd": 11.1,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> Robinhood Chain via Relay depository 0x4cd00e387622c35bddb9b4c962c136462338bc31 (chain 1): 0.0002 ETH -> 0.000186308368637985 ETH on RH; relayer 0.0000136916 ETH ($0.0215) + source L1 gas quote 0.0000557749 ETH ($0.0878; maxFee 1.755 gwei/32,433 gas; live base 0.7945 gwei) = $0.1093; ~1 min. Fallback canonical Arbitrum bridge via Ethereum Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() 0x439370b1 (~10 min, retryable ticket, redeemable 7d). Gas token: RH native ETH via same deposit.",
+  "bridge_route_chain_to_eth": "Robinhood Chain native ETH -> Ethereum ETH via Relay depository 0x4cd00e387622c35bddb9b4c962c136462338bc31 (chain 4663): 0.0072 ETH -> 0.007136718773670432 ETH (fee 0.0000632812 ETH=$0.0996; timeEstimate 4; source gas included); send ~0.00737 RH ETH -> ~0.007307 ETH on Ethereum. Fallback: convert to USDG (WETH/USDG pool ~$545k, e.g. 0x702fa9B2Fe92dcA514857F99b904CC1c6e2F698A) -> Across USDG->USDC Ethereum route (Across ETH quote 0.0072 returned LOW_BRIDGE_LIQUIDITY at pin); canonical ArbSys 0x64 withdrawEth + 7-day challenge + Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 fallback only. Net now $11.096.",
+  "private_mempool": "Robinhood Chain sequencer mempool is private per docs (docs.robinhood.com/chain/priority-gas-auction): no public pending-tx visibility; ordering by Priority Gas Auction (EIP-1559 maxPriorityFeePerGas, 100 ms blocks, ties by arrival, 12 s queue timeout, no revert protection); no Flashbots/MEV Blocker for chain 4663. Submit directly to official sequencer https://rpc.mainnet.chain.robinhood.com or own/private RPC via RPC_URL with a small tip (0.05-0.1 gwei) and preflight simulation. Copycat could front-run remaining holders after tx1 lands; execute promptly/private RPC; worst case loss gas + recoverable funding ~$0.11-0.15 bounded by $0.4025 outlay.",
+  "siblings": [
+    "Robinhood Chain 4663 FlowPad synthetic factory 0x7807df63d4f31410aE420fD117b805d43CBe3262: live vulnerable, 21,728 B codehash 0x7404...4786, ETH 135,900,328,829,281,181 wei, 20 launch tokens, exactly 3 approved max-allowance holders -> 7,190,680,760,022,595 wei extractable; this package",
+    "Robinhood Chain FlowPad factory 0xb979e3ee3d959862d1b5d1f8766098e834426f06: distinct older bytecode 21,137 B hash 0x9357...969db, ETH balance 0, logs only setup/0 launches -> $0",
+    "Robinhood Chain FlowPadCurveRouter v4 0x458B9aD63f1B96A2CCc6a2f0c715cD326352Eac8 (+ 0x2B2C..,0xB5bB..,0x9ebD..): fixed pattern if(from != msg.sender) revert NotOwner(); ETH 0; not vulnerable",
+    "Robinhood Chain core RobinFlow V1/V2/V3/staking/airdrops/TCG 0x3068bF.., 0x5aa0A7.., 0xCc9126.., 0x8354db.., 0xaBbc0b.., 0xD96183..: no sellFor entry point; ETH balances 0/0/0.02/0/0/0.005; not siblings",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-375 for RobinFlow/FlowPad/0x7807; existing 322 reports no FlowPad/RobinFlow target; EX-109 robin.fun is different Base protocol; no other chain deployment in RobinFlow deployer nonce scan (33 creations, nonce 4722)"
+  ],
+  "blockers": [],
+  "risks": [
+    {
+      "risk": "Smart contract: factory code upgraded/changed or guard added before execution",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "run.sh and script verify chain 4663, code size 21,728, codehash 0x7404ff3be79ecaa6b64633fd4cee044c5346d851552a86b2d686ce69dbdc4786, factory balance and victim balances/allowances; abort on mismatch"
+    },
+    {
+      "risk": "Market: ETH/USD price moves between funding and repatriation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Exposure only minutes; $11.32 gross vs $0.219 total costs; even -20% ETH price >$8.8 net >$5; re-quote Relay before sending"
+    },
+    {
+      "risk": "Execution: gas/tip too low, RH 12 s queue drop, no revert protection, RPC failure",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight eth_call simulations; sufficient maxFee/tip (base 0.02 gwei); resend on queue timeout; small 330k gas budget; sequential nonces"
+    },
+    {
+      "risk": "MEV/copycat: competitor drains remaining approved holders with higher PGA tip after tx1 lands",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Private/own RPC direct to sequencer, precompute calldata, competitive tip, submit all 3 promptly; ETH from landed txs is irreversible; worst-case loss gas + recoverable funding ~$0.11-0.15"
+    },
+    {
+      "risk": "Bridge: Relay quote drift, relayer delay, pause or destination failure",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Relay quote; tiny amount; fallback Across USDG->USDC route or canonical 7d bridge; deposited RH ETH remains recoverable if exploit front-run"
+    },
+    {
+      "risk": "Regulatory/legal: exploiting standing approvals in permissionless contract",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "On-chain permissionless call, no KYC; self-custody; user confirms jurisdiction compliance"
+    },
+    {
+      "risk": "Counterparty/admin: factory owner/helper alters curve or pauses sales",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No owner pause/upgrade path observed in decompiled checks; preflight codehash/balance; atomic execute; attacker holds no position after tx"
+    },
+    {
+      "risk": "Token behavior: victim ERC-20 freeze/blacklist or curve sell revert on extreme full balance",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fresh fork proved all three transferFrom/curve sells at exact full balances at pin; preflight simulates each call and aborts on revert"
+    },
+    {
+      "risk": "Bridge/source gas: Ethereum gas spike makes source L1 fee exceed budget",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use 0.0002 ETH min deposit or 0.001 ETH buffer; live quote $0.0878 maxFee gas; abort if preflight quote rises above budget"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/SellForExecute.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes_robinhood.json",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dryrun_preflight.log",
+    "evidence/flashloan_analysis.json",
+    "evidence/fork_SellForFresh.t.sol",
+    "evidence/fork_fresh.log",
+    "evidence/holder_allowance_scan_149575963.json",
+    "evidence/raw_live_state_rh_149575963.json",
+    "evidence/read_rh_state.py",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

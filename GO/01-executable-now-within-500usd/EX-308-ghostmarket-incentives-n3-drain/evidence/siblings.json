@@ -1,0 +1,17 @@
+{
+  "duplicate_check": {
+    "pocs_index_csv": "grep -i ghostmarket pocs/INDEX.csv returned only EX-308",
+    "prior_reports_EX_01_223": "grep -ril ghostmarket over execution-campaign/reports returned no prior report",
+    "wave3_overlaps": "No overlap with EX-51/EX-400/EX-401 (Keys) or EX-371/EX-150; GhostMarket is unique to EX-308"
+  },
+  "siblings": [
+    {"target":"GhostMarket Incentives (N3)","chain":"Neo N3","address":"0x77ea91034026654ba85ab0042dcc43b91ac6e442","holding":"1,504.27956327 GM (150,427,956,327 raw)","estimated_extractable":"~$7.28 gross / ~$6.52 all-in net","status":"LIVE vulnerable; simulated HALT+Transfer at fresh pin"},
+    {"target":"GhostMarket GFUND (N3)","chain":"Neo N3","address":"0xb91888ba149f267ad91817822bf2adaa0e3aa697","holding":"7,426,163.22048266 GM, 347,267.51 FLM, 0.60622003 GAS","estimated_extractable":"0","status":"withdraw() calls BANK.claimMintingRewards and reverts on insufficient BANK GM; no public sweep"},
+    {"target":"GhostMarket BANK (N3)","chain":"Neo N3","address":"0xb938375178f780e6f38937a7b5d35fc3bbcf9e7c","holding":"33,625.42678678 GM","estimated_extractable":"0","status":"claimMintingRewards gated to calling script GFUND; no unprivileged payout"},
+    {"target":"GhostMarket Exchange (N3)","chain":"Neo N3","address":"0xcc638d55d99fc81295daccbaf722b84f179fb9c4","holding":"53.55 GM, 10,269.9571845 FLM, 10.62219585 GAS","estimated_extractable":"0","status":"bid/offer paths check witness/script; no unauth transfer/sweep found"},
+    {"target":"Flamingo LP Staking (N3)","chain":"Neo N3","address":"0xd1a9f78e1940f6322fef4df2340a963a9ec46f63","holding":"external Flamingo LP positions incl. FLM-GAS LP","estimated_extractable":"0","status":"audited external Flamingo Staking; not target-owned; no bug path"},
+    {"target":"GhostMarket ERC20Incentive family (EVM)","chain":"Ethereum/BSC/Polygon/Avalanche/Base/Neo X","address":"multiple (e.g. legacy Polygon 0x8bd85e91b20308449e4115faf544a4275b4b30f1 holds 9,764.183513 old GM; Ethereum 0x3417e77e81cf31bb210c2364883eb83e5077f0dd holds 20,000 old GM)","holding":"legacy old GM balances in reserve","estimated_extractable":"0","status":"verified source ERC20Incentive claim() pays only incentives[msg.sender].availableIncentives; allocation onlyOwner; no arbitrary transferFrom/sweep. Same defect is N3-only (N3 calling-script witness semantics)"},
+    {"target":"GhostMarket ExchangeWrapperCore (EVM legacy)","chain":"Ethereum/Polygon/BSC/Avalanche/Base","address":"multiple ExchangeWrapper proxies","holding":"live balances checked in dossier evidence: 0 ETH and no known valuable tokens","estimated_extractable":"0 currently","status":"latent transferChange/fee sweep only triggers excess msg.value/input tokens; wrappers hold no stranded balance; not currently extractable"}
+  ],
+  "caps": "Single GM balance in Incentives (1,504.27956327 GM) caps the exploit; once drained, no further token held. Future incentive deposits could be swept again with same call."
+}

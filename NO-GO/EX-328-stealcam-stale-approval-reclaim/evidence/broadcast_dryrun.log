@@ -1,0 +1,68 @@
+Preflight: chain=42161 code_bytes=7404 tokenId=19280 owner=0xb146a64D0650A195dBFf4aF35e0753A2400a4F83 previousStealPriceWei=109181765377272086 getApproved=0x0000000000000000000000000000000000000000
+DRY-RUN MODE: simulating; no transaction will be broadcast.
+Compiling 33 files with Solc 0.8.26
+Solc 0.8.26 finished in 6.92s
+Compiler run successful!
+Traces:
+  [62391] StealcamTrap::run()
+    ├─ [0] VM::envUint("PRIVATE_KEY") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::addr(<pk>) [staticcall]
+    │   └─ ← [Return] 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45
+    ├─ [0] VM::envOr("TOKEN_ID", 19280 [1.928e4]) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("ALT_ADDRESS", 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("DRY_RUN_ONLY", false) [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [2578] 0x2F60c9Cee6450a8090E17a79E3dd2615a1c419EB::ownerOf(19280 [1.928e4]) [staticcall]
+    │   └─ ← [Return] 0xb146a64D0650A195dBFf4aF35e0753A2400a4F83
+    ├─ [2482] 0x2F60c9Cee6450a8090E17a79E3dd2615a1c419EB::previousStealPrice(19280 [1.928e4]) [staticcall]
+    │   └─ ← [Return] 109181765377272086 [1.091e17]
+    ├─ [2545] 0x2F60c9Cee6450a8090E17a79E3dd2615a1c419EB::getApproved(19280 [1.928e4]) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000
+    ├─ [0] console::log("chain_id:", 42161 [4.216e4]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("stealcam:", 0x2F60c9Cee6450a8090E17a79E3dd2615a1c419EB) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("sender:", 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("tokenId:", 19280 [1.928e4]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("currentOwner:", 0xb146a64D0650A195dBFf4aF35e0753A2400a4F83) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("existingApproval:", 0x0000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("previousStealPriceWei:", 109181765377272086 [1.091e17]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("nextMinStealWei:", 121099941914999294 [1.21e17]) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("altAddress:", 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45) [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("PREFLIGHT_ABORT: sender is NOT the current token owner.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("EX-328 verdict NO-GO: attacker cannot set the trap without owning the token;") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("and even an owner needs a victim buyer calling steal() in a later tx.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("No transaction broadcast.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  chain_id: 42161
+  stealcam: 0x2F60c9Cee6450a8090E17a79E3dd2615a1c419EB
+  sender: 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45
+  tokenId: 19280
+  currentOwner: 0xb146a64D0650A195dBFf4aF35e0753A2400a4F83
+  existingApproval: 0x0000000000000000000000000000000000000000
+  previousStealPriceWei: 109181765377272086
+  nextMinStealWei: 121099941914999294
+  altAddress: 0xA780828bCE5bcBa072ea1F30176544C40A1fdb45
+  PREFLIGHT_ABORT: sender is NOT the current token owner.
+  EX-328 verdict NO-GO: attacker cannot set the trap without owning the token;
+  and even an owner needs a victim buyer calling steal() in a later tx.
+  No transaction broadcast.

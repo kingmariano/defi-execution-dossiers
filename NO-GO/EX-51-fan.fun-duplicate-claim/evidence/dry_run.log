@@ -1,0 +1,55 @@
+== EX-51 fan.fun preflight (read-only) ==
+chain_id=999 head_block=54542044 head_timestamp=1797905140 age_s=1
+Keys codehash OK (0xfc5cbb91f4ea6230f6701e67725990200adb54657c708ce5241a8b488c6d9a54)
+owner=0x25b652a90eE7DB85a021b25Cb4F663D7bC1Cdd0e
+fees: protocolFeePercent=200 decayProtocolFeePercent=1000 decaySubscriberFeePercent=1000 period=86400
+creator=0x3905F9b4022fD9cF379807645b5A3487b4F96566 unlocked=true totalSupply=183
+creator subscriberInfo: 182 1789398380 [1.789e9] 
+fd113e subscriberInfo: 1 1789453680 [1.789e9] 
+buy1: 2223333333333333 [2.223e15] 44466666666666 [4.446e13] 
+block gasLimit=3000000 (current HyperEVM limit is 3,000,000; DUPLICATE_COUNT must keep claim gas below it)
+NOTE: NO-GO. Expected current net is < 5 USD and exit/bridge costs exceed it; do not broadcast.
+[dry-run] Running fork verification at pinned block 54541115 (no broadcast)
+No files changed, compilation skipped
+
+Ran 7 tests for test/FanFunFork.t.sol:FanFunForkTest
+[PASS] test_atomic_executor_live_pin() (gas: 3066533)
+Logs:
+  atomicGasUsed: 2845449
+  atomicFeeReceived: 10204891304347800
+  atomicNetWei: 7937091304347801
+
+[PASS] test_exploit_duplicate_claim_live_pin() (gas: 2575352)
+Logs:
+  buyCostWei: 2267799999999999
+  claimGasUsed: 1933763
+  netWei: 7937091304347801
+
+[PASS] test_gas_curve_by_copies() (gas: 8609593)
+Logs:
+  copies: 10
+  claimGas: 490972
+  copies: 50
+  claimGas: 1132165
+  copies: 100
+  claimGas: 1933783
+  copies: 150
+  claimGas: 2735571
+
+[PASS] test_negative_control_180_copies_exceeds_block_gas_limit() (gas: 1056957172)
+Logs:
+  n180_reverted: 1
+
+[PASS] test_negative_control_no_pending_decay() (gas: 667126)
+Logs:
+  noDecayNetWei: -1193400000000000
+
+[PASS] test_negative_control_single_entry_loses() (gas: 878542)
+Logs:
+  singleEntryNetWei: -2046894117647058
+
+[PASS] test_pin_state() (gas: 295726)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 47.55ms (119.61ms CPU time)
+
+Ran 1 test suite in 53.86ms (47.55ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+DRY-RUN COMPLETE. EX-51 is NO-GO: do not broadcast without CONFIRM_NO_GO_OVERRIDE=YES.

@@ -1,0 +1,50 @@
+{
+ "pinned_bsc": {
+  "block": 142278764,
+  "hash": "0xe3843b8bc8c98da240fababc7e06133f4ceb6fcaabbb1eb95b3c8b1f7de0881d",
+  "timestamp_utc": "2026-12-30T01:20:40Z",
+  "gas_price_wei": 50000000
+ },
+ "pinned_polygon": {
+  "block": 99925746,
+  "hash": "0xfa76a150cda2b8681913c20ef0f38ea652e154f0f935baacf77352e8d9586a06",
+  "timestamp_utc": "2026-12-30T01:29:15Z",
+  "gas_price_wei": 275000000000,
+  "base_fee_per_gas": 250000000000
+ },
+ "bsc_fork": {
+  "amountOut_usdt": 1000000000000000000000,
+  "quotedIn_wei": 2192072635595706486,
+  "honestSpent_wei": 2192072635595706486,
+  "bypassSpent_wei": 2189880562960110779,
+  "feeSaved_wei": 2192072635595707,
+  "feeSaved_wbnb": "0.002192072635595707",
+  "feeSaved_usd": "0.99903424691294408960955574811812063421384625181086",
+  "bnb_price_usd": "455.74869677685265237513773585777391860886914638124"
+ },
+ "polygon_fork": {
+  "amountOut_usdc": 1000000000,
+  "quotedIn_wei": 18766221139587693687429,
+  "honestSpent_wei": 18766221139587693687429,
+  "bypassSpent_wei": 18747454918448105993741,
+  "feeSaved_wei": 18766221139587693688,
+  "feeSaved_wpol": "18.766221139587693688",
+  "feeSaved_usd": "1.0145169848323595856202202342957148443105818980496",
+  "wpol_price_usd": "0.054060803040001328469126287324136313023296755729136"
+ },
+ "fee_bps": 10,
+ "budget": {
+  "wallet_budget_usd": 500,
+  "max_fee_saving_at_budget_usd": "0.50 (10 bps * $500; the swap itself still costs AMM fee + spread + gas, so net profit <= $0)",
+  "notional_needed_for_5usd_fee_saving_usd": "5000.00",
+  "threshold_floor_usd": 5
+ },
+ "net_profit_usd": 0,
+ "min_capital_usd": 5000,
+ "reason_no_profit": "Fee exemption waives 10 bps of the caller's own swap input; no victim or protocol balance is transferred. Any round-trip swap loses AMM fees/spread and gas; flashloan cannot repay because reverse DEX leg returns less than principal. Dossier labeled fee saved as positive at normal size but at live pin $1.00 on $1000 notional; $500 budget max $0.50 < $5 and not profit.",
+ "flashloan": {
+  "bsc_provider": "Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979A7e0cB; WBNB aToken 0x9B00a09492a626678E5A3009982191586C444Df9 holding 124,924.075229197952093129 WBNB (live read); FLASHLOAN_PREMIUM_TOTAL=5 (0.05%); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 0.000435286748097377 WBNB (live)",
+  "polygon_provider": "Aave V3 Polygon Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD; WPOL aToken 0x6d80113e533a2C0fe82EaBD35f1875DcEA89Ea97 holding 28,369,289.705529222031941296 WPOL (live read); FLASHLOAN_PREMIUM_TOTAL=5 (0.05%); Balancer V2 Vault holds 877,599.506632527158700283 WPOL (live)",
+  "verdict": "Technically borrowable but economically impossible: borrow ~$1000 equivalent (BSC 2.19207 WBNB or Polygon 18,766.22 WPOL) + 5 bps fee (~$0.50); reverse swap to repay principal loses AMM pool fee/spread on two legs (Pancake V3 0.01%-0.25%, Uni V3 0.01%-0.30%) = at least ~$0.20-$5.00 plus price impact; bypass saves only $1.00 (10 bps), and the round-trip returns strictly less than borrowed principal. No external value inflow; cannot repay."
+ }
+}

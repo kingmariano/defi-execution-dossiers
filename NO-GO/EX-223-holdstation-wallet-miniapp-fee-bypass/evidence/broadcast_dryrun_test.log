@@ -1,0 +1,43 @@
+== EX-223 Holdstation Wallet miniapp zero-fee demo (NO-GO; dry-run default) ==
+Preflight OK: chain=480 proxy=0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0 size=806 impl=0x7f0D3344645e36B6bE213ABC658e5502C800c0A2 size=10002
+Held residual WLD=77871075336120266330 USDC.e=24368866 (owner-only; no unprivileged sweep path)
+NOTE: zero-fee call is an own-swap fee discount, not profit; NO-GO.
+DRY-RUN mode (default). No transaction will be sent.
+To broadcast the demo after reading REPORT.md: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX223_NO_GO PRIVATE_KEY=<env> bash submit.sh
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 318.80ms
+Compiler run successful!
+Traces:
+  [54267] HoldstationZeroFeeDemo::run()
+    ├─ [7277] 0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0::owner() [staticcall]
+    │   ├─ [2439] 0x7f0D3344645e36B6bE213ABC658e5502C800c0A2::owner() [delegatecall]
+    │   │   └─ ← [Return] 0xD77982DFA1Cb0fC3e22e2d353dbE0e9B4f1d60D9
+    │   └─ ← [Return] 0xD77982DFA1Cb0fC3e22e2d353dbE0e9B4f1d60D9
+    ├─ [7387] 0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0::feeReceiver() [staticcall]
+    │   ├─ [2549] 0x7f0D3344645e36B6bE213ABC658e5502C800c0A2::feeReceiver() [delegatecall]
+    │   │   └─ ← [Return] 0x23e84CFd390c73Db75F56EfdD5a83155dD9b4e23
+    │   └─ ← [Return] 0x23e84CFd390c73Db75F56EfdD5a83155dD9b4e23
+    ├─ [7122] 0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0::permit2() [staticcall]
+    │   ├─ [2284] 0x7f0D3344645e36B6bE213ABC658e5502C800c0A2::permit2() [delegatecall]
+    │   │   └─ ← [Return] 0x000000000022D473030F116dDEE9F6B43aC78BA3
+    │   └─ ← [Return] 0x000000000022D473030F116dDEE9F6B43aC78BA3
+    ├─ [7387] 0x43222f934eA5c593a060A6D46772FDbDC2E2cFF0::swapTargets(0x4200000000000000000000000000000000000006) [staticcall]
+    │   ├─ [2546] 0x7f0D3344645e36B6bE213ABC658e5502C800c0A2::swapTargets(0x4200000000000000000000000000000000000006) [delegatecall]
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return] true
+    ├─ [0] VM::envOr("CONFIRM_BROADCAST", "")
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PRIVATE_KEY", 0)
+    │   └─ ← [Return] <env var value>
+    ├─ [0] console::log("DRY_RUN: preflight OK (World Chain 480, proxy 806B, impl 10002B, owner/feeReceiver/Permit2 unchanged). VERDICT NO-GO.") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX223_NO_GO and PRIVATE_KEY only to broadcast demo.") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Stop]
+
+
+Script ran successfully.
+
+== Logs ==
+  DRY_RUN: preflight OK (World Chain 480, proxy 806B, impl 10002B, owner/feeReceiver/Permit2 unchanged). VERDICT NO-GO.
+  Set CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX223_NO_GO and PRIVATE_KEY only to broadcast demo.

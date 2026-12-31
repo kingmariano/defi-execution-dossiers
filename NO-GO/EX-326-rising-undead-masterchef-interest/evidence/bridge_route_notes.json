@@ -1,0 +1,21 @@
+{
+ "eth_to_kava_primary": {
+  "route": "Ethereum ETH/USDC -> Stargate or Squid Router to Kava EVM (USDT/wETH/axlUSDC) -> swap to KAVA/WKAVA on Kava DEX; or Binance CEX KAVA withdrawal to Kava EVM. Kava help center lists Axelar + Stargate as best bridge options; Stargate/Squid routes support USDT/wETH on Kava EVM. axlUSDC token live at 0xEB466342C4d449BC9f53A865D5Cb90586f405215 (verified symbol/decimals 6 on Kava).",
+  "fee_time_min": "Modeled $1.00 fixed funding fee/gas; time ~5-20 min (bridge finality). Live Stargate/Squid/Axelar quote UNVERIFIED (APIs require integrator/keys or UI). Kava pill: Axelar bridge pause advisory posted 2026-11-14; current status UNVERIFIED; fallback Stargate/Squid/CEX.",
+  "failure_modes": "bridge pause/relayer delay, slippage, wrong Kava EVM vs Cosmos address, insufficient KAVA gas; fallback CEX."
+ },
+ "eth_to_kava_fallback": {
+  "route": "Binance/CEX ETH -> KAVA spot -> withdraw KAVA to Kava EVM address (Kava mainnet/EVM compatible); or CEX -> USDT -> Stargate to Kava EVM -> swap to KAVA.",
+  "time": "minutes-hours",
+  "fee": "withdrawal fee/min UNVERIFIED"
+ },
+ "kava_to_eth": {
+  "route": "Extracted anyUSDT/anyUSDC -> sell into Kava DEX pools for WKAVA (Elk 0x6cBf.../Surfswap 0xAEeA... USDT/WKAVA; Surfswap 0x6bBE.../Equilibre 0x5C27... USDC/WKAVA) -> unwrap WKAVA to native KAVA -> bridge KAVA via Stargate/Squid or CEX back to ETH; or swap WKAVA to axlUSDC via Equilibre 0x7a08... and bridge axlUSDC via Axelar/Squid.",
+  "realizable_value": "Gross extracted tokens exit for 2.097738 WKAVA = $0.05617 at pin (0.3% DEX fee modeled; even 0% fee <$0.0565). anyUSDT/anyUSDC are legacy Multichain bridged assets depegged since 2023; no 1:1 redemption, Multichain bridge dead; only DEX exit counts as cash.",
+  "fee_time_min": "Fixed bridge/relayer/gas >$1 (modeled $1.00; even zero bridge fee exit $0.056 <$5 GO floor); time minutes.",
+  "failure_modes": "thin/depegged pools, bridge pause, slippage, token contract issues; any positive exit still <<$5."
+ },
+ "gas_token_acquisition": "KAVA is native gas on Kava EVM; acquire by bridging USDT/USDC and swapping on Equilibre/Elk, or CEX KAVA withdrawal; gas price live 1 gwei; Exploit needs ~1.0M gas \u22480.001 KAVA ($0.00003) per harvest tx plus dust seed acquisition.",
+ "total_modeled_bridge_funding_repatriation_usd": 1.0,
+ "note": "No secrets or key-bearing URLs."
+}

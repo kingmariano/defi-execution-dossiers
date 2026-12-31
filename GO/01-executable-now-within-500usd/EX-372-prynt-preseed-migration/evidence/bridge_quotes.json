@@ -1,0 +1,116 @@
+{
+ "captured_at": "2026-12-30T05:41:57.777552+00:00",
+ "eth_usd_chainlink": {
+  "source": "Ethereum Chainlink ETH/USD 0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419 latestRoundData at eth block 26740967",
+  "answer_usd": 1558.1952,
+  "updated_at": 1798607615
+ },
+ "funding_eth_to_robinhood": {
+  "primary_across": {
+   "endpoint": "https://app.across.to/api/suggested-fees",
+   "amount_in_wei": 400000000000000,
+   "raw": {
+    "estimatedFillTimeSec": 2,
+    "capitalFeePct": "69988333335000",
+    "capitalFeeTotal": "27995333334",
+    "relayGasFeePct": "11802787472925000",
+    "relayGasFeeTotal": "4721114989170",
+    "relayFeePct": "11872775806260000",
+    "relayFeeTotal": "4749110322504",
+    "lpFeePct": "0",
+    "timestamp": "1798609067",
+    "isAmountTooLow": false,
+    "quoteBlock": "26741080",
+    "exclusiveRelayer": "0x0000000000000000000000000000000000000000",
+    "exclusivityDeadline": 0,
+    "spokePoolAddress": "0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5",
+    "destinationSpokePoolAddress": "0xD29C85F15DF544bA632C9E25829fd29d767d7978",
+    "totalRelayFee": {
+     "pct": "11872775806260000",
+     "total": "4749110322504"
+    },
+    "relayerCapitalFee": {
+     "pct": "69988333335000",
+     "total": "27995333334"
+    },
+    "relayerGasFee": {
+     "pct": "11802787472925000",
+     "total": "4721114989170"
+    },
+    "lpFee": {
+     "pct": "0",
+     "total": "0"
+    },
+    "internalizedSwapFee": {
+     "pct": "0",
+     "total": "0"
+    },
+    "limits": {
+     "minDeposit": "318438885209150",
+     "maxDeposit": "115122875802709352229",
+     "maxDepositInstant": "115122875802709352229",
+     "maxDepositShortDelay": "115122875802709352229",
+     "recommendedDepositInstant": "115122875802709352229"
+    },
+    "fillDeadline": "1798616267",
+    "outputAmount": "395250889677496",
+    "inputToken": {
+     "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+     "symbol": "ETH",
+     "decimals": 18,
+     "chainId": 1
+    },
+    "outputToken": {
+     "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+     "symbol": "ETH",
+     "decimals": 18,
+     "chainId": 4663
+    },
+    "id": "75qjj-1798609317593-a77de9fed370"
+   }
+  },
+  "fallback_relay_quote_0_00035eth": {
+   "captured_at": "2026-12-30T05:16Z",
+   "amount_in_wei": 350000000000000,
+   "amount_out_wei": 336160199279050,
+   "min_out_wei": 321100222351349,
+   "time_estimate_sec": 1,
+   "relay_fee_wei": 13839800720950,
+   "gas_fee_wei": 27550477803600,
+   "source": "https://api.relay.link/quote/v2 (rate-limited after 6 calls; captured quote)"
+  },
+  "fallback_canonical": {
+   "contract": "Ethereum Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D",
+   "function": "depositEth(address)",
+   "time": "~10 minutes",
+   "note": "Arbitrum Nitro fast ETH deposit; L1 gas only; retryable ticket manual redeem within 7 days if L2 leg fails"
+  }
+ },
+ "repatriation_robinhood_to_eth": {
+  "primary_relay": {
+   "source": "https://api.relay.link/quote/v2 POST",
+   "captured_at": "2026-12-30T05:16Z",
+   "request_id": "0x1798607776bdc38861c7227090d63bffbbd029553ff458d06d28cc824ddc1adc",
+   "amount_in_wei": 7342616761591987,
+   "amount_out_wei": 7300504671387278,
+   "min_amount_out_wei": 7154494577959533,
+   "time_estimate_sec": 4,
+   "rate": 0.9942647026840635,
+   "total_impact_pct": -0.57,
+   "fee_eth": 4.2112090204709e-05
+  },
+  "across_failed": {
+   "endpoint": "https://app.across.to/api/suggested-fees originChainId=4663 destinationChainId=1 originToken WETH destToken WETH",
+   "observed": "HTTP 400 LOW_BRIDGE_LIQUIDITY for 0.0001-0.010 ETH on 2026-12-30; route listed but relayer liquidity unavailable at pin"
+  },
+  "fallback_canonical": {
+   "contract": "L2 ArbSys 0x0000000000000000000000000000000000000064 to L1 Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9",
+   "time": "~6.4 days challenge (confirmPeriodBlocks 45818) then L1 claim gas",
+   "note": "trustless fallback; not needed for GO IF"
+  },
+  "fallback_swap": {
+   "route": "ETH -> USDG/USDC on Robinhood Uniswap V2/V3 then Across USDG->USDC route listed for 4663->1 (available-routes)",
+   "note": "Across relayer liquidity for USDG->USDC available list; quote not obtained; extra swap fees"
+  }
+ }
+}

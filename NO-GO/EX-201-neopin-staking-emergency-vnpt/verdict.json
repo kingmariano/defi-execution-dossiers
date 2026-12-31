@@ -1,0 +1,162 @@
+{
+ "ex_id": "EX-201",
+ "protocol": "NEOPIN Staking",
+ "chain": "Kaia (chain id 8217)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 235936752,
+ "state_checked_at": "2026-12-24T20:05:51Z",
+ "min_capital_usd": 0.22,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none - atomic NPT flashloan impossible: emergencyWithdraw/leaveStaking revert 'withdraw locked' until block.number > depositBlock+172800 (2.0 days); no single-tx repayment path; non-atomic acquisition-only ~$0.215 for 100 NPT",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 2.0,
+ "maturity_date": "2026-12-26T20:05:51Z",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Kaia: CEX (OKX/Binance/Bybit/Gate/MEXC/Bitget/HTX KAIA spot; withdraw KAIA on Kaia network, OKX fee 0.0037 KAIA min 0.1 KAIA, KYC) or Kaia Bridge Aggregator/LI.FI Ethereum USDT->Stargate USDT Kaia (~$3.75 on $1k, ~3 min, provider minimums, fallback CEX); KAIA is gas token",
+ "bridge_route_chain_to_eth": "NPT->WKLAY on NEOPIN pair 0x645Be3e348758559d7be2975e2ef4307CE50456b -> unwrap KAIA -> CEX deposit/sell KAIA->USDT->ETH or Kaia Bridge Aggregator/LI.FI Kaia->Ethereum USDT (~$4.14 on $1k, ~10 min); fallback CEX; vNPT has no exit market so profit $0",
+ "private_mempool": "No private relay/Flashbots Protect/MEV Blocker on Kaia; submit via direct/own validator node or standard Kaia RPC. Two lock-gated caller-scoped txs (approve+enter, wait 172800 blocks, emergencyWithdraw); copycat cannot steal principal/vNPT",
+ "siblings": [
+  {
+   "target": "NEOPIN Staking pool0 (NPT)",
+   "chain": "Kaia 8217",
+   "address": "0x306ee01a6bA3b4a8e993fA2C1ADC7ea24462000c",
+   "tvl_or_liquidity": "900175.796338 NPT + 19976.665007 IPV staked; vNPT supply 900033.474844",
+   "estimated_extractable_usd": 0,
+   "status": "live bug, vNPT no exit; $0 realized",
+   "evidence": "evidence/live_state_kaia.json; evidence/fork_fresh_verify.log"
+  },
+  {
+   "target": "NEOPIN pool1 (IPV)",
+   "chain": "Kaia 8217",
+   "address": "0x306ee01a6bA3b4a8e993fA2C1ADC7ea24462000c",
+   "tvl_or_liquidity": "19976.665007 IPV staked",
+   "estimated_extractable_usd": 0,
+   "status": "deposit/withdraw path; probe shows no vNPT minted; no bug found",
+   "evidence": "evidence/fork_fresh_poc.log"
+  },
+  {
+   "target": "vNPT/reward-bar token",
+   "chain": "Kaia 8217",
+   "address": "0xA3935a0A6546719502AA28BC32C623AB69bbE7b6",
+   "tvl_or_liquidity": "holds 14594.715612 NPT (~$29.83) + 1970.333657 IPV; role-gated reward budget",
+   "estimated_extractable_usd": 0,
+   "status": "roles verified; reward-per-block=0; pendingReward sample=0; safeRewardTransfer role-gated; no unprivileged claim",
+   "evidence": "evidence/live_state_kaia.json"
+  },
+  {
+   "target": "NEOPIN DEX factory pairs",
+   "chain": "Kaia 8217",
+   "address": "0x1a1F14ec33BF8c2e66731f46D0A706e8025b43e9",
+   "tvl_or_liquidity": "31 pairs; 0 vNPT pairs; NPT/WKLAY pair 13329.67 WKLAY / 165964.36 NPT",
+   "estimated_extractable_usd": 0,
+   "status": "all 31 pairs scanned fresh; no vNPT exit",
+   "evidence": "evidence/live_state_kaia.json; evidence/fork_fresh_verify.log"
+  },
+  {
+   "target": "KlaySwap V3 pools vNPT/WKLAY",
+   "chain": "Kaia 8217",
+   "address": "0xA15Be7e90df29A4aeaD0C7Fc86f7a9fBe6502Ac9",
+   "tvl_or_liquidity": "0 pools at fee 100/500/3000/10000",
+   "estimated_extractable_usd": 0,
+   "status": "no vNPT pool",
+   "evidence": "evidence/fork_fresh_verify.log"
+  },
+  {
+   "target": "Reward vault / BonusChef siblings",
+   "chain": "Kaia 8217",
+   "address": "0xf93623657af14dd2766decdbd2e050fbf1d539fd / 0x6f051c4b20131aa721bc4c8a1397057e48d12718",
+   "tvl_or_liquidity": "265104.188194 NPT vault; 30-pool LP farm",
+   "estimated_extractable_usd": 0,
+   "status": "role-gated (rewarder/admin); not same bug",
+   "evidence": "evidence/live_state_kaia.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all 223 dossiers",
+   "address": "pocs/INDEX.csv",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "no duplicate EX for NEOPIN/vNPT",
+   "evidence": "pocs/INDEX.csv"
+  }
+ ],
+ "blockers": [
+  "Decisive: vNPT has zero observable exit. NEOPIN DEX factory 31 pairs -> 0 vNPT; KlaySwap V3 4 fee tiers -> 0 pools; DexScreener pairs null; no CEX/redemption/lending venue; leaveStaking requires userInfo.amount>=amount. Realizable profit now and max = $0.00 (below $5).",
+  "Atomic flashloan impossible: emergencyWithdraw(0) and leaveStaking revert 'withdraw locked' until block.number > depositBlock+172800 (172800 blocks = 2.0 days at verified 1.000 s/block; earliest maturity from pin 2026-12-26T20:05:51Z). Single EVM tx cannot advance the lock, so no atomic repayment path; non-atomic capital only.",
+  "Dossier timestamp error: dossier says block 235872800 timestamp 1798023433 (2026-12-23T10:57:13Z); live archive header at 235872800 is 1798078794 (2026-12-24T02:19:54Z), off by 55,361 s. State values unchanged; fresh pin 235936752 at 1798142751.",
+  "Reward-budget constraint: vNPT holds 14,594.715612 NPT (~$29.83) + 1,970.333657 IPV, but pool reward-per-block is 0, pendingReward sample=0, and transfer role is restricted to 0x306ee REWARDER_ROLE; no unprivileged way found to claim it.",
+  "Minimum local capital ~$0.22 (100 NPT = 8.060669639610408108 WKLAY = $0.214666 at KAIA $0.026631345 + ~$0.0006 gas); principal recoverable but net cycle is a loss (~$0.002) before fixed CEX/bridge fees; not capital-gated and fits $500.",
+  "What flips verdict: evidence of a real vNPT buyer/DEX/CEX/lending/redemption market or monetizable governance acceptance with >= $5 net exit liquidity after fees; or protocol upgrade/redeem path enabling conversion. Admin/owner EOA pause/fix/fix vNPT burn would remove the bug."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: paused/upgraded, vNPT burn fix, role/reward change, hidden guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Fresh pin codehash/owner/pool/paused checks; two-cycle fork proof; abort if codehash/state changes"
+  },
+  {
+   "risk": "Market/liquidity: no vNPT buyer/redemption; NPT price falls during 2-day lock; DEX slippage",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified 0 vNPT venues; discount vNPT to $0; small 100 NPT size; principal recoverable; abort if no pair liquidity"
+  },
+  {
+   "risk": "Execution/gas: wrong chain, RPC failure, nonce/tx revert, 27.5 gwei gas",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "run.sh chain-id 8217/preflight, dry-run default, CONFIRM_BROADCAST gate; gas ~$0.0006"
+  },
+  {
+   "risk": "MEV/front-running: copycat stakes own NPT or races emergencyWithdraw",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Caller-scoped accounting; 2-day lock; no private relay needed on Kaia; worst case gas loss"
+  },
+  {
+   "risk": "Bridge/CEX funding: $3.75-4.14 bridge fee, CEX KYC/withdrawal minimum 100-184 KAIA at some venues, wrapped USDT risk",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Use CEX/bridge only if needed; small principal; no profit to repatriate; abort uneconomic route"
+  },
+  {
+   "risk": "Regulatory/legal: unbacked governance/voting token minting; securities/governance/AML exposure",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Authorized research only; do not broadcast unsolicited; no KYC-free cash exit; disclose responsibly"
+  },
+  {
+   "risk": "Counterparty/admin: owner EOA 0x24bfC8... can pause/change lock/blacklist/fix",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Monitor owner/state; abort if changed; no admin key required for repro; accept EOA trust boundary"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX201Stake.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/NeopinFreshVerify.t.sol",
+  "evidence/block_time_kaia.json",
+  "evidence/bridge_routes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_poc.log",
+  "evidence/fork_fresh_verify.log",
+  "evidence/kaia_lending_dex_bridge_protocols.json",
+  "evidence/live_state_kaia.json",
+  "evidence/market_prices_and_venues.json",
+  "verdict.json"
+ ]
+}

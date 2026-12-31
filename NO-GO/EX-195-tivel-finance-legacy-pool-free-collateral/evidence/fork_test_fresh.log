@@ -1,0 +1,83 @@
+Compiling 20 files with Solc 0.8.20
+Solc 0.8.20 finished in 1.65s
+Compiler run successful!
+
+Compiling 20 files with zksolc and solc 0.8.20
+zksolc and solc 0.8.20 finished in 10.92s
+Compiler run successful with warnings:
+Warning
+You are using 'create'/'create2' in an assembly block, probably by providing bytecode and expecting an EVM-like behavior.
+EraVM does not use bytecode for contract deployment. Instead, it refers to contracts using their bytecode hashes.
+In order to deploy a contract, please use the `new` operator in Solidity instead of raw 'create'/'create2' in assembly.
+In Solidity v0.6 and older, it can be a false-positive warning if there is 'create(' or 'create2(' in comments within assembly.Learn more about CREATE/CREATE2 EraVM limitations at https: //docs.zksync.io/zksync-protocol/differences/evm-instructions#create-create2
+
+You may disable this warning with:
+    1. `suppressedWarnings = ["assemblycreate"]` in standard JSON.
+    2. `--suppress-warnings assemblycreate` in the CLI.    --> lib/forge-std/src/StdCheats.sol: 520:19
+     |
+ 520 |             addr := create(0, add(bytecode, 0x20), mload(bytecode))
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning
+You are using 'create'/'create2' in an assembly block, probably by providing bytecode and expecting an EVM-like behavior.
+EraVM does not use bytecode for contract deployment. Instead, it refers to contracts using their bytecode hashes.
+In order to deploy a contract, please use the `new` operator in Solidity instead of raw 'create'/'create2' in assembly.
+In Solidity v0.6 and older, it can be a false-positive warning if there is 'create(' or 'create2(' in comments within assembly.Learn more about CREATE/CREATE2 EraVM limitations at https: //docs.zksync.io/zksync-protocol/differences/evm-instructions#create-create2
+
+You may disable this warning with:
+    1. `suppressedWarnings = ["assemblycreate"]` in standard JSON.
+    2. `--suppress-warnings assemblycreate` in the CLI.    --> lib/forge-std/src/StdCheats.sol: 530:19
+     |
+ 530 |             addr := create(0, add(bytecode, 0x20), mload(bytecode))
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning
+You are using 'create'/'create2' in an assembly block, probably by providing bytecode and expecting an EVM-like behavior.
+EraVM does not use bytecode for contract deployment. Instead, it refers to contracts using their bytecode hashes.
+In order to deploy a contract, please use the `new` operator in Solidity instead of raw 'create'/'create2' in assembly.
+In Solidity v0.6 and older, it can be a false-positive warning if there is 'create(' or 'create2(' in comments within assembly.Learn more about CREATE/CREATE2 EraVM limitations at https: //docs.zksync.io/zksync-protocol/differences/evm-instructions#create-create2
+
+You may disable this warning with:
+    1. `suppressedWarnings = ["assemblycreate"]` in standard JSON.
+    2. `--suppress-warnings assemblycreate` in the CLI.    --> lib/forge-std/src/StdCheats.sol: 540:19
+     |
+ 540 |             addr := create(val, add(bytecode, 0x20), mload(bytecode))
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning
+You are using 'create'/'create2' in an assembly block, probably by providing bytecode and expecting an EVM-like behavior.
+EraVM does not use bytecode for contract deployment. Instead, it refers to contracts using their bytecode hashes.
+In order to deploy a contract, please use the `new` operator in Solidity instead of raw 'create'/'create2' in assembly.
+In Solidity v0.6 and older, it can be a false-positive warning if there is 'create(' or 'create2(' in comments within assembly.Learn more about CREATE/CREATE2 EraVM limitations at https: //docs.zksync.io/zksync-protocol/differences/evm-instructions#create-create2
+
+You may disable this warning with:
+    1. `suppressedWarnings = ["assemblycreate"]` in standard JSON.
+    2. `--suppress-warnings assemblycreate` in the CLI.    --> lib/forge-std/src/StdCheats.sol: 550:19
+     |
+ 550 |             addr := create(val, add(bytecode, 0x20), mload(bytecode))
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/TivelExploit.t.sol:TivelExploitTest
+[PASS] test_control_no_free_collateral_reverts() (gas: 993942189)
+[PASS] test_exploit_drain_free_collateral() (gas: 993909456)
+Logs:
+  positionKey 46329665573444997957431180978147700559470305310805580343660914150628112386966
+  poolBefore 1001897
+  poolAfter 86103
+  attacker USDC before 0
+  attacker USDC after 915794
+
+[PASS] test_pool_state() (gas: 993897082)
+Logs:
+  quoteReserve 1000000
+  quoteInDebt 0
+  accFee 913897
+  USDC pool bal 1001897
+  WETH pool bal 0
+  collatReserve USDC 0
+  baseReserve WETH 0
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 57.41s (133.96s CPU time)
+
+Ran 1 test suite in 57.45s (57.41s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

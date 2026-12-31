@@ -1,0 +1,126 @@
+{
+ "ex_id": "EX-296",
+ "protocol": "TokenFi",
+ "chain": "BSC",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 142294411,
+ "state_checked_at": "2026-12-30T03:18:03Z",
+ "min_capital_usd": 0.0102,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 no attacker principal needed for victim allowance pull; $50 setup fee unrecoverable; no live funded victim",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0,
+ "maturity_days": 0,
+ "maturity_date": "none",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Stargate V2 USDT Ethereum 0x933597a323Eb81cAe705C5bC29985172fd5A3973 -> BSC eid 30102 pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63; live 20 USDT quote 0.00033557 ETH (~$0.52) + 0.06% pool fee; fallback Binance CEX BEP20",
+ "bridge_route_chain_to_eth": "Stargate V2 BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 -> Ethereum eid 30101 pool 0x933597a323Eb81cAe705C5bC29985172fd5A3973; live 20 USDT quote 0.00363119 BNB (~$1.66) + 0.06% pool fee; fallback Binance CEX",
+ "private_mempool": "bloXroute BSC Protect / Merkle bsc.merkle.io / BlockRazor; never public mempool (copycat can replace referrer); not needed for NO-GO",
+ "siblings": [
+  {
+   "target": "TokenFi diamond/PaymentModuleFacet (primary)",
+   "chain": "BSC",
+   "address": "0xb8d8701589cE9cecbCEdc8DbDAdff30E987Ee0e8 / facet 0xeAcD0F384eFE97BddeB84B267cF44e6bAC6B955C",
+   "tvl_or_liquidity": "27 approved payers, min(balance,allowance)=0.03003418934882839 USDT + 6.387463398 TOKEN; diamond token balances 0",
+   "estimated_extractable_usd": 0,
+   "status": "live bug, dust/negative after gas; victim-gated",
+   "evidence": "evidence/live_state_pinned.json; evidence/calculations.json; evidence/fork_fresh_dust_probe.log"
+  },
+  {
+   "target": "All other 27 active approved historical wallets",
+   "chain": "BSC",
+   "address": "multiple",
+   "tvl_or_liquidity": "sum min(balance,allowance) 0.030034 USDT + 6.387463 TOKEN",
+   "estimated_extractable_usd": 0,
+   "status": "dust; separate tx gas $0.0102 each > gross",
+   "evidence": "evidence/live_state_pinned.json"
+  },
+  {
+   "target": "TokenFi other chains (ETH/Base/Arbitrum/opBNB/Linea)",
+   "chain": "multi",
+   "address": "not scanned",
+   "tvl_or_liquidity": "UNVERIFIED",
+   "estimated_extractable_usd": 0,
+   "status": "out of BSC scope; ETH active diamond has no PaymentModuleFacet per dossier",
+   "evidence": "dossier note; UNVERIFIED"
+  }
+ ],
+ "blockers": [
+  "Live extractable dust only: sum min(balance,allowance) over 27 approved historical payers = 0.03003418934882839 USDT + 6.387463398 TOKEN (~$0.006545); gross 20% referrer ceiling <= $0.0073 across all wallets.",
+  "Negative after gas: top victim 0xC29db73... call gross 0.0048 USDT vs eth_estimateGas 446,821 * 0.05 gwei = $0.01019 -> net -$0.0054 per call; 27 separate calls cost >= $0.27.",
+  "100% referrer route needs $50 TokenLauncher ERC-721 creation fee (live service1 price 50e18 USDT); current top victim balance $0.024277 -> net -$49.99; conditional +$4,949.98 whale case requires victim funding/approval not permissionless.",
+  "No permissionless trigger: victim allowance+balance cannot be manufactured; sending tokens to a victim and pulling them back returns own funds minus $50 fee (100%) or loses 80% (20% share); only a pending/real victim approval/funding would flip the verdict.",
+  "UNVERIFIED: approval-only wallets outside the 126 historical PaymentProcessed payers were not exhaustively enumerated (no free full-history Approval index); other-chain TokenFi allowances not scanned."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: facet upgraded/paused or processPayment check added; current facet codehash 0x5c32... paused false",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight facets() selector 0xba09164a, codehash, paused(), paymentId baseline; abort on any mismatch"
+  },
+  {
+   "risk": "Market/victim: victim balance/allowance remains dust or disappears",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Read live allowance and balance at execution block; abandon if min(balance,allowance) <= gas threshold"
+  },
+  {
+   "risk": "Execution: 446,821 gas per call costs $0.01019 > 0.0048 USDT top-victim gross",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Already net negative; do not broadcast; abort if gross <= gas"
+  },
+  {
+   "risk": "MEV/front-run: public mempool copycat replaces referrer/hijacks victim pull",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Use bloXroute BSC Protect/Merkle/BlockRazor private tx or bundle; never public mempool"
+  },
+  {
+   "risk": "Setup fee $50 unrecoverable before any funded victim appears",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Only create platform after observing a funded approval; otherwise use existing 20% platform; abort"
+  },
+  {
+   "risk": "Counterparty/victim action required; cannot manufacture trigger",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Monitor pending approvals and approved balances; treat as conditional; no GO without live funded victim"
+  },
+  {
+   "risk": "Token behavior/router: TOKEN ALTCOIN path uses Pancake V2 with 5% slippage tolerance and amountOutMinimum 0",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Prefer USDT USD path; verify router quote and requiredTokenAmount; dust anyway"
+  },
+  {
+   "risk": "Bridge/regulatory: ETH<->BSC fees ~$0.5-1.66 dwarf dust; CEX fallback KYC",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge for dust/no-go; document Stargate and Binance fallback"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Run.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/bridge_quotes.json",
+  "evidence/calculations.json",
+  "evidence/fork_fresh_dust_probe.log",
+  "evidence/live_state_pinned.json",
+  "evidence/sibling_overlap.json",
+  "verdict.json"
+ ]
+}

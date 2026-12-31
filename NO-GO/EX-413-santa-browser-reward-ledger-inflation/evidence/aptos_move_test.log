@@ -1,0 +1,47 @@
+INCLUDING DEPENDENCY AptosFramework
+INCLUDING DEPENDENCY AptosStdlib
+INCLUDING DEPENDENCY MoveStdlib
+BUILDING rewards_system
+warning: unused alias
+   ┌─ ./sources/reward_tracking.move:21:26
+   │
+21 │     use aptos_framework::coin;
+   │                          ^^^^ Unused 'use' of alias 'coin'. Consider removing it
+
+warning: invalid documentation comment
+    ┌─ ./sources/reward_tracking.move:139:5
+    │
+139 │     /// Event emitted when direct admin transfer occurs
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Documentation comment cannot be matched to a language item
+
+warning: Unused value of parameter `interaction_type`. Consider removing the parameter, or prefixing with an underscore (e.g., `_interaction_type`), or binding to `_`
+     ┌─ ./sources/event_store.move:2356:9
+     │
+2356 │         interaction_type: u8,  // Added interaction_type parameter
+     │         ^^^^^^^^^^^^^^^^
+
+warning: This assignment/binding to the left-hand-side variable `hash_value` is unused. Consider removing this assignment/binding, or prefixing the left-hand-side variable with an underscore (e.g., `_hash_value`), or renaming to `_`
+     ┌─ ./sources/reward_tracking.move:1214:31
+     │
+1214 │         let hash_value: u32 = 0;
+     │                               ^
+
+warning: Test will pass on an abort from *any* module.
+   ┌─ ./tests/exploit_tests.move:96:24
+   │
+96 │     #[expected_failure(abort_code = 327681)]
+   │                        ^^^^^^^^^^^^^^^^^^^
+   │                                     │
+   │                                     Replace value with constant from expected module or add `location=...` attribute.
+
+Running Move unit tests
+[ PASS    ] 0x42::santa_exploit_tests::test_attacker_module_sets_cash_and_points_directly
+[ PASS    ] 0x42::santa_exploit_tests::test_claim_rewards_requires_admin_permission
+[ PASS    ] 0x42::santa_exploit_tests::test_public_award_verification_bonus_repeatable
+[ PASS    ] 0x42::santa_exploit_tests::test_randomized_arbitrary_points_batch_always_credited
+[ PASS    ] 0x42::santa_exploit_tests::test_randomized_public_cash_setter_applies_any_value
+[ PASS    ] 0x42::santa_exploit_tests::test_user_signed_santa_points_mints_arbitrary_points
+Test result: OK. Total tests: 6; passed: 6; failed: 0
+{
+  "Result": "Success"
+}

@@ -1,0 +1,35 @@
+{
+  "1_atomic_flashloan_required_asset": {
+    "required_asset": "none (exploit principal = 0; ReverseVault.earn() is permissionless and callFee is paid in T2 by the vault)",
+    "tested": "T2 flash swap from T2/WONE pair 0x006d392B015D154F6580f68d659f803F0D22BcEE (T2 reserve 105.011713960651436257 T2, token0=T2)",
+    "result": "Unnecessary: attack needs only 645,790 gas = 0.064579 ONE = $0.0000418 at final-block ONE $0.00064727. Borrowing T2 adds a pair fee and swap risk with zero benefit; no other lender on Harmony identified. Also Harmony L1 permanently halted at block 93,624,315 so no tx can be mined.",
+    "verdict": "unnecessary (dust gas) pre-halt; broadcast impossible now"
+  },
+  "2_acquisition_only_flashloan": {
+    "tested": "borrow asset to acquire T2/vault shares",
+    "result": "Not applicable: earn() requires msg.sender == tx.origin and no code (EOA direct call); attacker owns 0 shares and needs 0 T2 upfront; callFee T2 is transferred by vault after harvest. No token acquisition needed.",
+    "verdict": "not applicable"
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+    "tested": "ReverseVault shares (totalShares 2312e18), any receipt/PT token",
+    "result": "Vault shares grant no extra claim here; callFee is paid to msg.sender on available() after harvest regardless of shares. No LP/receipt token is needed or helpful; no such token flashloan market on Harmony; chain halted.",
+    "verdict": "not applicable"
+  },
+  "4_flashloan_collateralized_loop": {
+    "tested": "collateralized loop / leveraged position",
+    "result": "No collateral/loop required; profit is a single 0.5% callFee of one-time backlog harvest (365,849.698 T2) and pair reserves cap exit at 98.0358 WONE + 1.3828 UST. After earn, masterchef backlog resets; repeated calls accrue only at rewardPerSecond over time (~1.5 T2/s split) and are economically dust; chain halted so no loop.",
+    "verdict": "not applicable"
+  },
+  "5_cross_chain_non_atomic_variant": {
+    "result": "None: Harmony shard 0 ceased block production at 93624315 (2026-09-10T14:41:43Z); ONE migrated to ERC-20 on Ethereum; contract positions cannot be migrated/executed. No alternate chain has ReverseVault/CoffinMakerV2 (Arbitrum sibling only RVRSToken/RewardClaim/RVRSBond; RewardClaim underfunded, RVRSBond holds 0.975758 USDC.e; no same bug).",
+    "verdict": "impossible (chain permanently halted)"
+  },
+  "final_determination": {
+    "type": "impossible_now (chain halted); unnecessary pre-halt (gas dust)",
+    "provider": "",
+    "fee_usd": 0,
+    "max_historical_gross_usd": 0.064326,
+    "max_historical_net_usd": 0.064284,
+    "realizable_now_usd": 0.0
+  }
+}

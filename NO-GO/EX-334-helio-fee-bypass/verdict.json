@@ -1,0 +1,111 @@
+{
+  "ex_id": "EX-334",
+  "protocol": "Helio",
+  "chain": "Solana",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 487659341,
+  "state_checked_at": "2026-12-30T04:22:39Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "No flashloan applicable/impossible: withdraw requires ed25519 signer == stored recipient (fresh glimpse non-recipient signer -> UnauthorizedSigner 6015); IDL withdraw has 13 fixed accounts and no lender/callback/collateral hooks; PaymentAccount is a P1-owned PDA with no transfer/recipient-change instruction and no receipt/PT/LP token. Withdraw needs zero caller principal; only recipient signature unlocks it, which no flashloan can forge.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Relay live quote 0.001 ETH Ethereum->Solana -> 0.025693384 SOL (loss $0.024618, ~1.60%), ~1 s; gas token SOL native; fallback Wormhole native ETH bridge + Jupiter swap to SOL or CEX SOL withdrawal",
+  "bridge_route_chain_to_eth": "Relay live quote 0.05 SOL Solana->Ethereum -> 0.001894008303606191 ETH (loss $0.032297, ~1.09%), ~4 s; no attacker profit to repatriate (net $0); fallback Wormhole/CEX; recipient's own USDC can stay in their ATA or bridge via CEX/Wormhole",
+  "private_mempool": "Solana has no EVM-style private mempool; tx forwarded via Gulf Stream/TPU to validators; mitigation own/private RPC or direct TPU, single atomic withdraw tx, program-constrained destination accounts and stored-recipient signature; copycat cannot redirect; attacker path blocked by signer check",
+  "siblings": [
+    "Helio P1 ENicYBBNZQ91toN7ggmTxnDGZW14uv9UkumN7XBGeYJ4: caller-supplied baseFee=0 saves fee only for stored recipient; ELF sha256 unchanged; 4,500 USDC stream EwHK... still unclaimed; attacker gets $0",
+    "Helio P2 3KPRuKWxV6PtneZXbokMBwdF4T9brCFx7FcmKJ2tPqqt: ELF sha256 6ce54c61... unchanged; hard-coded 35 bps, not affected by caller baseFee",
+    "Helio NFT escrow Gfz4VD7NmjyxeQexzLtwqpxUVkXHGQ61BTD6XUB5j55x: separate program, 139 escrow accounts, no excess SOL, not part of fee path",
+    "Helio EVM proxies 0xbCe4... / 0x644c...: non-custodial payment() routers holding zero balances, not part of finding",
+    "P1 other payment accounts (dossier 7,157 accounts, 57,832 USDC aggregate not re-summed): each requires its own stored recipient signature; no transfer/acquisition path",
+    "Duplicate/overlap check: pocs/INDEX.csv has only EX-334 for Helio; no prior EX report mentions Helio; no overlap"
+  ],
+  "blockers": [
+    "Stored-recipient signature gate: fresh simulation at slot 487659341 with non-recipient signer 9xQeWv... returns UnauthorizedSigner 6015 at withdraw.rs:15; stored recipient DyhwMPB6pi1br7XAoio5xJS56DPLXG5BfE8G8n3aw6w5 is an ordinary system-owned wallet (lamports 999,941,668, data_len 0), not attacker-controlled",
+    "Holder-only fee saving: baseFee=0 saves 15.75 USDC (0.35% of 4,500) only for the stored recipient on their own stream; attacker receives $0; 57,832 USDC P1 escrow and ~202.41 USDC intended fees belong to senders/recipients, not attacker",
+    "No acquisition/transfer path: PaymentAccount is a P1-owned PDA and decoded IDL has no transfer/recipient-change instruction; no receipt/PT/LP token; ed25519 signature cannot be forged by flashloan or any capital",
+    "No permissionless trigger or time-accruing stream: stream expired 2024-12-08; recipient-only withdrawal; requires recipient key/action which cannot be forced; not maturity_gated and not loopable",
+    "Dossier mischaracterization: dossier calls it unprivileged extraction, but caller must be stored recipient; 57,832-account aggregate claim not re-summed and immaterial to $0 attacker value"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: P1 upgraded to enforce fee floor or break path",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify live ELF sha256 702a610f... each run; abort on mismatch; current deployment verified at fresh slot"
+    },
+    {
+      "risk": "Smart contract: simulation/IDL mismatch or revert",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fresh dry-run simulateTransaction each run; abort on non-null error or missing fee-0 log"
+    },
+    {
+      "risk": "Market: SOL/USDC price or gas volatility",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Attacker path needs no capital; recipient path base fee ~5,000 lamports dust; no lock"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong signer, expired blockhash",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Retry/alternate RPC, own RPC, preflight program hash, single atomic tx"
+    },
+    {
+      "risk": "MEV/front-running: copycat or sandwich",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No Solana private mempool; single atomic tx, program-constrained accounts, stored-recipient signature prevents redirect"
+    },
+    {
+      "risk": "Bridge: Relay/Wormhole/CEX delay or fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No attacker profit to bridge (net $0); recipient can hold USDC or use fallback Wormhole/CEX; live Relay quotes documented"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/CEX/jurisdiction",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Non-custodial self-custody interaction; comply with local law; use CEX only if permitted"
+    },
+    {
+      "risk": "Counterparty/admin: upgrade authority 4tgC8... or Helio/MoonPay patches program",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Verify ELF hash each run; finding valid only for current ELF; no attacker funds at risk"
+    },
+    {
+      "risk": "Accounting false positive: counting recipient fee saving or 57,832 USDC escrow as attacker profit",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Verdict attacker value $0; fresh non-recipient simulation 6015; aggregate marked UNVERIFIED; flashloan/acquisition/loop hypotheses all negative"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/helio_withdraw.py",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/fresh_solana_proof.py",
+    "evidence/live_solana.json",
+    "evidence/overlap_check.json",
+    "verdict.json"
+  ]
+}

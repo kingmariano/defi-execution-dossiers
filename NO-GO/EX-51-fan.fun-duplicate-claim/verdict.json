@@ -1,0 +1,117 @@
+{
+  "ex_id": "EX-51",
+  "protocol": "fan.fun (Keys)",
+  "chain": "HyperEVM / Hyperliquid L1 (chain id 999)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 54541115,
+  "state_checked_at": "2026-12-22T01:50:27Z",
+  "min_capital_usd": 0.17,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed \u2014 working capital is dust (~$0.17 on-chain: 0.0022678 HYPE key + ~0.0002 HYPE gas); no flashloan",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.9832086772264726,
+  "max_profit_usd": 0.9832086772264726,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> buy USDC on Ethereum/Arbitrum (Uniswap/Across/CCTP, 0.05-0.2% + gas) -> Circle CCTP to HyperEVM USDC 0xb88339CB7199b77E23DB6E890353E22632Ba630f (domain 19) or legacy Arbitrum Bridge2 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7 (native Arbitrum USDC, min 5 USDC) to HyperCore -> CoreDepositWallet 0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24 deposit/depositFor to HyperEVM -> swap USDC->HYPE/WHYPE on HyperSwap V3 pool 0xe712D505572b3F84C1B4deB99E1BeAb9dd0E23c9 (fee 0.30%, ~$822k liquidity) for gas and ~0.00227 HYPE key cost. Fallback Stargate/deBridge or CEX HYPE/USDC (support UNVERIFIED).",
+  "bridge_route_chain_to_eth": "Profit is native HYPE (~0.009-0.012 HYPE per creator). Wrap WHYPE 0x5555555555555555555555555555555555555555, swap to USDC on HyperSwap V3 0xe712D505572b3F84C1B4deB99E1BeAb9dd0E23c9 (0.30% fee; 0.01 HYPE ~$0.64 gross); move USDC HyperEVM->HyperCore via Circle CoreDepositWallet.deposit/depositFor (plain transfer is stuck), then withdraw USDC via CCTP to Arbitrum/Ethereum (docs ~0.20 USDC forwarding fee) or legacy Bridge2 on Arbitrum 0x2Df1c51E09aECF9cacB7bc98cB1742757f163dF7 (min 5 USDC, ~3-4 min); fallback CEX. Net after bridge/swap is negative at <$1 profit; exact live fees/quotes UNVERIFIED (not executed).",
+  "private_mempool": "HyperEVM has no public P2P mempool / Flashbots Protect / MEV Blocker; txs are forwarded to Hyperliquid validators/sequencer in plaintext. Use own/trusted dedicated HyperEVM RPC (PRIVATE_RPC_URL) via submit.sh and atomic FanFunAtomic constructor tx: forge script script/FanFunExploit.s.sol:FanFunExploitScript --rpc-url \"$PRIVATE_RPC_URL\" --broadcast --skip-simulation -vvvv. Atomic buy+claim prevents internal sandwiching; copycat can still replace the whole tx before inclusion, so submit immediately and do not use public orderflow.",
+  "siblings": [
+    "fan.fun creator 0x3905F9b4022fD9cF379807645b5A3487b4F96566: top live pending-decay target, supply 183, 99 decayed keys, 84 remaining; buy 0.0022678 HYPE; N=150 claim gas 2,735,571; net ~$0.611",
+    "fan.fun creator 0xdc6b533bc1c8046e445b4d5bfc379caa3e2d0438: supply 87, 63 decayed, 24 remaining; estimated net ~$0.357 at N=150",
+    "fan.fun creator 0xd65e36f7feaf22eaa66a4c43b2b6bcf084d98206: supply 3438, 50 decayed, 3388 remaining; buy cost 0.0244 HYPE makes it negative under current 3M gas limit",
+    "34 creators with pending decay at pin; total positive outstanding net ~$0.983; theoretical unlimited-gas sum ~$4.42 < $5",
+    "fan.fun only HyperEVM deployment (DefiLlama TVL ~$27.5k); no cross-chain siblings; EX-56 fan.tech and EX-62 Alt Fun are distinct protocols/addresses (name/class only), no duplicate/overlap",
+    "Historical live bot claim tx 0xa8b6f478acf4a9f1f45c694aacde8b6270a0c493a209b29d49828da7a88849e7 at block 54504488 (calldata 1700 entries, 1695 copies of 0xc0D155..., net $1.18 at old HYPE $66.7) already consumed; all outcomes below $5"
+  ],
+  "blockers": [
+    "Profit below $5 floor: optimized top live creator net ~$0.611 (N=150, claim gas 2,735,571 at 0.1 gwei), total across all positive live creators ~$0.983; dossier's own live tx net $1.18 already <$5; even ignoring 3M gas limit theoretical sum ~$4.42 <$5.",
+    "HyperEVM block gasLimit is 3,000,000 at pin and 10 recent sampled blocks (vs 30,000,000 at historical live tx block 54504488); N=180 duplicates reverts in fork; max copies ~150-160, blocking the dossier's 1,700-entry pattern.",
+    "Repatriation uneconomic: HyperSwap V3 swap fee 0.30%, then HyperEVM->HyperCore via CoreDepositWallet and CCTP (~0.20 USDC forwarding) or legacy Bridge2 (min 5 USDC) plus L1 gas exceeds ~$0.6-1.0 profit; exact live bridge quotes UNVERIFIED.",
+    "No private mempool on HyperEVM: plaintext validator/sequencer ordering; copycat can replace whole tx; atomic executor mitigates sandwiching only.",
+    "Not loopable: after first claim top creator balance 182->84 (fd113e 1->0), next day only 1 key decays (~$0.006 subscriber fee) vs fresh key cost 0.00227 HYPE (~$0.146) -> repeat negative; binding constraint is one-shot accumulated decay + 3M gas cap + sub-$5 economics.",
+    "Dossier block numbers are off by factor 10 formatting (RPC 54,504,487/54,504,488 vs printed 5,450,487/5,450,488; tx hash confirms on-chain block 0x33fac28); dossier creator 0x6159 now has no pending decay until ~1797949486 (2026-12-22T14:24:46Z)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: code/owner/fee state change, decay consumed before inclusion, claim revert",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight codehash/owner/fees/creator/pending decay and MIN_PROFIT_WEI; script aborts on mismatch; fork-tested at pin"
+    },
+    {
+      "risk": "Market: HYPE price drop or HyperSwap slippage",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "HyperSwap V3 WHYPE/USDC pool ~$822k; 0.01 HYPE trade negligible slippage; price from live DefiLlama"
+    },
+    {
+      "risk": "Execution: gas/RPC failure, nonce/ordering, 3M block gas cap, key handling",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Guarded run.sh/submit.sh, chain-id/codehash preflight, copy count <=150, atomic executor, no keys in files"
+    },
+    {
+      "risk": "MEV/front-running: plaintext validator sees tx; copycat claims first; no private mempool",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Atomic buy+claim constructor, own/trusted RPC, immediate submission; sub-$1 value limits incentive but race real"
+    },
+    {
+      "risk": "Bridge/repatriation: HyperEVM->HyperCore/CCTP/Bridge2 fees/minimum exceed profit; plain USDC transfer stuck",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge at <$5; use CoreDepositWallet.deposit and CCTP/Bridge2 if ever accumulating; fallback hold HYPE; exact fees UNVERIFIED"
+    },
+    {
+      "risk": "Regulatory/legal: token sale/exploit jurisdiction/sanctions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only NO-GO package; no broadcast; user legal review before any override"
+    },
+    {
+      "risk": "Counterparty/admin: owner EOA can change fees/owner (no pause path used)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight owner/fee params exact; owner unchanged nonce1 EOA; stop if changed"
+    },
+    {
+      "risk": "Loop/decay: one-shot accumulated decay; daily decay below key cost; bot claims first",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "One-shot scan; no looping claimed; abort if pending decay zero or state changed"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/FanFunExploit.s.sol",
+    "broadcast/src/FanFunAtomic.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/FanFunFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/block_header.json",
+    "evidence/calculations.json",
+    "evidence/claim_tx_evidence.json",
+    "evidence/code_hash.json",
+    "evidence/dry_run.log",
+    "evidence/exit_liquidity.json",
+    "evidence/fork_verify.log",
+    "evidence/live_state.json",
+    "evidence/negative_controls.log",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "evidence/source/Keys.sol",
+    "evidence/source/KeysLibrary.sol",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

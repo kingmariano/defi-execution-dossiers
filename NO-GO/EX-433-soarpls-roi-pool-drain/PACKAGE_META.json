@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-433",
+  "protocol": "SoarPLS",
+  "chain": "PulseChain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.1155,
+  "max_profit_usd": 0.1335,
+  "min_capital_usd": 0.0932,
+  "loops": 0,
+  "maturity_days": 201,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard pool ceiling: contract balance at pinned block 28443022 is 35,195.57851171875 PLS = $0.1678 at live WPLS $4.7677e-6; even a zero-gas, zero-fee full drain is 30x below the $5 GO floor.",
+    "Optimized executed path (X=12,144.78 PLS, 30 withdrawals + 2 invests over 201 days) grosses 31,707.597 PLS = $0.1512, net after conservative 2x-basefee gas = 24,298.51 PLS = $0.1155 after PulseX 0.29% swap; math reproduced on fresh fork at block 28,443,022.",
+    "201-day capital lock + 5-day cooldown + 7-day cutoff; single 7-day cycle returns 12.6% of X vs 28% upfront fee (-15.4%); cumulative payout only crosses deposit at week 8 but net profit then is 97.16 PLS ($0.00046) < gas; no path reaches $5 at any date.",
+    "Single-key owner 0x1Ea19EEF3d343BdD41295Fa51cEde4afDEA91769 (nonce 8, 66,510.51 PLS) still holds getAll()/all setters and can drain the entire contract at any block during the 201 days; no logs since dossier pin.",
+    "No economic repatriation: bridge return 0.30% + fixed Ethereum claim gas ($0.04-0.08) and PulseX gas exceed $0.12 profit; all-in funding fixed costs exceed principal $0.058.",
+    "No profitable flashloan: Balancer V2 Vault WPLS balance 93.28 WPLS insufficient; PulseX flash swap cannot be repaid atomically (200-day accrual, 5-day cooldown); no receipt/LP/PT token or lending market; principal is dust $0.058 so flashloan unnecessary."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

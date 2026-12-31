@@ -1,0 +1,160 @@
+{
+  "ex_id": "EX-50",
+  "protocol": "BaseVol Genesis Vault (Under101 / gVAULT-under101)",
+  "chain": "Base mainnet (chain ID 8453)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 73544000,
+  "state_checked_at": "2026-12-22T00:26:15Z",
+  "min_capital_usd": 2.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Across v3 native ETH: Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; 0.01 ETH quote fee 0.000002863168 ETH (0.0286%), output 0.009997136832 ETH, fill 2s, min 0.000336693535 ETH. Fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6d922629664174b904d80F2C35 -> L2StandardBridge 0x4200000000000000000000000000000000000010 (~minutes, L1 gas).",
+  "bridge_route_chain_to_eth": "Across v3 USDC: Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; 1000 USDC quote fee 0.118495 USDC (0.01185%), output 999.881505 USDC, fill 7s, min 0.500134 USDC; then Uniswap V3 USDC->WETH/ETH. Fallback canonical withdrawal via L2StandardBridge/OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (~7-day challenge) or CEX.",
+  "private_mempool": "Base OP Stack L2 has no public mempool and no documented Flashbots Protect/MEV Blocker Base endpoint; default BROADCAST_RPC_URL is direct sequencer https://mainnet.base.org. Mitigation: direct sequencer/own node/private RPC, single atomic tx. Copycat impossible because requestRedeem requires owner/operator and controller is signed in calldata.",
+  "siblings": [
+    {
+      "target": "Under101 vault (primary)",
+      "chain": "Base",
+      "address": "0x82b394c5d4eaC1b9755Eb33bF70AD6D08B2d59f4",
+      "tvl_or_balance": "totalAssets 18,819.760401 USDC; share price 1.123299",
+      "estimated_extractable_usd": 0,
+      "status": "settlement frozen at epoch 359 (2026-06-26, 178.68d); onRoundSettled onlyKeeper and reverts even for keeper; holder-only fee 24.6598 on PoC holder, 740.8633 on owner Safe",
+      "evidence": "live fork 73544000 + rpc_reads.json + settlement_history.json"
+    },
+    {
+      "target": "Genesis vault",
+      "chain": "Base",
+      "address": "0xf1BE2622fd0f34d520Ab31019A4ad054a2c4B1e0",
+      "tvl_or_balance": "totalAssets 4,179.867010 USDC; price 0.803352",
+      "estimated_extractable_usd": 0,
+      "status": "last settled epoch 359; keeper settle reverts ClearingHouse withdrawal; same facets",
+      "evidence": "rpc_reads.json + settlement_history.json"
+    },
+    {
+      "target": "HighVol vault",
+      "chain": "Base",
+      "address": "0x052E7d7FBb4Cf3BE81a4fFC182BcC0FD802417Ae",
+      "tvl_or_balance": "totalAssets 5,233.835905 USDC; price 0.749570",
+      "estimated_extractable_usd": 0,
+      "status": "last settled epoch 360 (2026-06-27); keeper eth_call succeeds (CH claim 12.37 < 243.95) but keeper EOA inactive 179 epochs; onlyKeeper",
+      "evidence": "rpc_reads.json + settlement_history.json"
+    },
+    {
+      "target": "99Over vault",
+      "chain": "Base",
+      "address": "0xe34E510B1ef2e97911a646F120bD0dA2CA4ac0ff",
+      "tvl_or_balance": "totalAssets 8,152.629113 USDC; price 0.736764",
+      "estimated_extractable_usd": 0,
+      "status": "last settled epoch 359; keeper settle reverts ClearingHouse withdrawal; same facets",
+      "evidence": "rpc_reads.json + settlement_history.json"
+    },
+    {
+      "target": "Other EX dossiers overlap",
+      "chain": "n/a",
+      "address": "EX-01..EX-83",
+      "tvl_or_balance": "n/a",
+      "estimated_extractable_usd": 0,
+      "status": "no duplicate; only EX-50 references BaseVol/WAEP",
+      "evidence": "grep extractables/pocs"
+    }
+  ],
+  "blockers": [
+    "Decisive: Under101 settlement frozen at epoch 359 since 2026-06-26T08:01:13Z (178.68 days / 179 epochs); zero settlements epochs 361-538 across all 4 vaults.",
+    "onRoundSettled is onlyKeeper (sole keeper EOA 0x38B3Ed1018AEf0590D0fBf54a2fe3C2c78F99e5a) and reverts even for keeper on Under101/Genesis/99Over: StrategyLiquidityRequestFailed: Withdraw from ClearingHouse failed.",
+    "ClearingHouse USDC balance 243.948749 vs Under101 BVM claim 1,287.713378 (shortfall 1,043.764629; 4 BVM claims 2,475.882504); BVM 0xe912... absent from getOperators(); HighVol only vault whose keeper eth_call succeeds, still keeper-only.",
+    "Holder-only value: fee avoidance 24.6598 USDC on PoC holder 0x2Dd22 and 740.8633 USDC on owner Safe 0xfc48 (765.5231 known two); attacker cannot move holder shares, no permissionless DEX market (Uniswap V3/Aerodrome zero pools), and requestDeposit mint requires frozen settlement.",
+    "Calling requestRedeem now burns shares into an unprocessable request (live fork claimable=0); no cancel; worst-case full position loss 1,123.299 USDC (PoC holder) or 14,204.3166 USDC (owner Safe).",
+    "Full live holder enumeration / aggregate fee at risk UNVERIFIED due archive eth_getLogs blockers (publicnode token required; Etherscan free key no Base logs; Blockscout Cloudflare; Alchemy quota)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: frozen settlement / ClearingHouse withdrawal revert observed live",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight checks keeper onRoundSettled eth_call and codehash; default DRY_RUN=1; broadcast double-gated with ACKNOWLEDGE_NO_GO; do not broadcast."
+    },
+    {
+      "risk": "Smart contract: admin/owner upgrade or facet change",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Runtime codehash checks for vault and facets; verified live facets 0x34d0/0x31B2; owner/admin Safes 2/3; re-check preconditions before any future action."
+    },
+    {
+      "risk": "Market: NAV/share price moves or USDC depeg",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live price 1.123299; fee at risk computed from live price/WAEP; USDC Chainlink 0.999818; no DEX exit for shares."
+    },
+    {
+      "risk": "Execution: requestRedeem irreversibly burns shares into stuck epoch request",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "README/script/run.sh explicitly NO-GO; no broadcast; double confirmation gates; live fork proves claimable=0."
+    },
+    {
+      "risk": "MEV/front-running: sequencer ordering / copycat",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Base no public mempool; direct sequencer mainnet.base.org/own node; requestRedeem owner/operator gated; controller in signed calldata."
+    },
+    {
+      "risk": "Bridge: Across/canonical bridge delay or failure on repatriation",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Across 2-7s quotes saved; canonical 7-day challenge fallback; low value; no bridge needed until settlement restored."
+    },
+    {
+      "risk": "Regulatory/legal: fee avoidance/protocol revenue leakage dispute",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Only holder's own position benefits; not third-party theft; on-chain permissionless; legal/counterparty risk dominates."
+    },
+    {
+      "risk": "Counterparty: keeper EOA inactive and admin liquidity/role failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No attacker control; cannot manufacture trigger; only privileged admin/keeper repair unlocks; treat as NO-GO until verified fixed."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/calldata.txt",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/EX50RequestRedeem.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx.json",
+    "evidence/ClearingHouse.sol",
+    "evidence/GenesisStrategy.sol",
+    "evidence/SettlementFacet_0x31b2.sol",
+    "evidence/UNVERIFIED.md",
+    "evidence/VaultCoreFacet_0x34d0.sol",
+    "evidence/block_73544000.json",
+    "evidence/bridge_quotes.json",
+    "evidence/code_hashes.json",
+    "evidence/code_hashes.txt",
+    "evidence/economics_calc.json",
+    "evidence/facets.txt",
+    "evidence/funding_exit_routes.md",
+    "evidence/historical_pin47000000.log",
+    "evidence/live_fork_test.log",
+    "evidence/live_fork_test_source.sol",
+    "evidence/liveness.json",
+    "evidence/price_sources.json",
+    "evidence/rpc_reads.json",
+    "evidence/settlement_history.json",
+    "verdict.json"
+  ]
+}

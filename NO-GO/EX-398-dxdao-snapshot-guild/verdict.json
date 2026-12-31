@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-398",
+  "protocol": "DXDao DXD Guild (SnapshotERC20Guild)",
+  "chain": "Gnosis (chain id 100)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 50049288,
+  "state_checked_at": "2026-12-30T04:37:20Z",
+  "min_capital_usd": 7.86,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (capital is dust 0.0461556653 xDAI + ~0.0000036 xDAI gas; Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 holds 156,210.20 WXDAI at 0 fee and fork-tested PASS at pin 50049288; Aave V3 Gnosis Pool 0xb50201558B00496A145fE76f7424749556E326D8 premium 5 bps, WXDAI aToken 0xd0Dd6cEF72143E22cCED4867eb0d5F2328715533 holds 263,636.1121 WXDAI, borrowing 46,155,665,326,619,848 costs 23,077,832,633,310 wei=0.0000231 USD; atomic flashloan cannot span 300s proposal wait + 14,400s xDXD lock and cannot repay from locked xDXD).",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.8074,
+  "max_profit_usd": 2.0498,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury -> Gnosis: Relay API chain 1->100 native ETH->native xDAI quote 0.005 ETH -> 7.771869210221936207 xDAI (~3s, total impact -$0.088316 at quote; gas+relayer fee ~0.000111 ETH). Fallback xDai Bridge eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016 -> gno:0x7301CFA0e1756B71869E93d4e4Dca5c7d0eb0AA6 (USDS/DAI -> native xDAI, ~30 min, 4-of-7 validator multisig, 8-of-15 governance) or CEX xDAI withdrawal. Omnibridge 0x88ad09518695c6c3712AC10a214bE5109a655671 -> 0xf6A78083ca3e2a662D6dd1703c939c8aCE2e268d is ERC20 only and DAI via Omnibridge does not mint native xDAI.",
+  "bridge_route_chain_to_eth": "Gnosis -> ETH: Relay API chain 100->1 WXDAI->ETH quote 2.049756185934224726 WXDAI -> 0.00127852645299817 ETH (~4.5s, total impact -$0.056524); at ETH $1571.03 = $2.0086. Full cycle quote 0.005 ETH -> 9.821625 xDAI -> full-cycle output 0.006150473954951994 ETH ($9.66245) net $1.8074 vs $7.85515 input. Wrap native xDAI via WXDAI.deposit then Relay. Fallback xDai Bridge gno:0x7301CFA0e1756B71869E93d4e4Dca5c7d0eb0AA6 -> eth:0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016 (xDai->USDS/DAI, ~30 min) or CEX. Realizable all-in net ~$1.81 < $5.",
+  "private_mempool": "Gnosis Chain has no permissionless Flashbots Protect/builder private relay default; submit via direct validator/private-tx endpoint set as PRIVATE_RPC_URL (do not use broad public mempool). Command: CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX398 PRIVATE_KEY=\"$PRIVATE_KEY\" PRIVATE_RPC_URL=<direct Gnosis validator RPC> STEP=open ./submit.sh --send. Copycat: searcher could race majority lock/proposal in 300s window on thin 0.413 xDXD pair, but endProposal pays stored to[0]=attacker EOA and cannot redirect funds; worst-case loss gas + ~0.00023 xDAI round-trip (~$0.05), xDXD recoverable after 14,400s.",
+  "siblings": [
+    "Target Gnosis DXdao DXD Guild 0x99Fa013188d5f1dB6836Ee8805Ef37BE70ff10BE: 2.0499853 xDAI + 0.05 WXDAI (unreachable) + vault 0.071 xDXD; fork PASS at 50049288; est extractable $2.0498 gross / $1.8074 all-in ETH treasury.",
+    "Gnosis SnapshotRepERC20Guild family: 0x27738372381c69baee8efd832efa097295418b1b (1,450 WXDAI live), 0xfd40F8ab40f21f99810E0A060BDc49d082Ce23D5 (0.08 xDAI+49 WXDAI live), 0x3f842726188FcD932d43bcA291be28138228e6D9 (0.64 xDAI+0.7378 WXDAI live), 0xa379e0.../0xEef224.../0x0Fe782... empty; codehash 0xec75e00a... non-transferable SnapshotRep/Reputation token (VoiceGuild 1450 WXDAI not attacker-acquirable) -> $0.",
+    "Ethereum DXdao core/avatar 0x519b70055af55a007110b4ff99b0ea33071c720a, controller active scheme only Safe 0x4942fbdc53b295563d59af51e6ddedceba5e332f (6/14), DXD proxy admin Safe 6/14; legacy 0x27ab... holds 0.101 ETH and 0xe398... 0.305223 ETH (live pin 26740779) but release/redeem only recorded locker/beneficiary -> $0.",
+    "Arbitrum DXdao controller 0xdB0015Fd30309D0AcB7184DD7F9Db9C46ae85674 + 9 active WalletSchemes; obtain winning vote requires reputation-positive vote, boostedVoteRequiredPercentage=0 still winningVote initializes NO -> $0.",
+    "Other SnapshotERC20Guild same codehash sha256 fd86767b...: unique to 0x99Fa per 95-deployment map (addresses/dxdao.json); no other chain clone -> $0.",
+    "Duplicate check pocs/INDEX.csv (416): only EX-398 targets DXdao/Gnosis 0x99Fa...; no prior EX-01..EX-223 report on DXdao DXD Guild; no duplicate GO."
+  ],
+  "blockers": [
+    "One-shot gross extraction 2.0499853 xDAI = $2.049995 at pin 50049288; local max after min-lock acquisition/sellback $2.049766; all-in ETH-treasury net $1.8074 (after Relay funding+repatriation) \u2014 all far below $5 GO threshold even before cost.",
+    "Guild native balance fixed at 2,049,985,300,000,000,000 wei; after drain guild native=0, proposal Executed, no recurs/epoch/stream (loops=0, not loopable); WXDAI 0.05 unreachable due no permission/getERC20Limit=0.",
+    "Fresh fork at 50049288 proves live exploit (concrete gas 1,394,720; 1,000-run fuzz PASS; Balancer zero-fee flashloan PASS), but dossier headline $1.995 omitted token recovery, bridge costs, and used stale pair reserves at 50035452 (cost 0.0547 vs current 0.0462 for min lock); dossier also mislabeled pair reserve ratio as 0.0135% of total supply (actual 0.07869%) and code size as 42,890 bytes (actual 21,444 bytes).",
+    "Only 300s proposal window (permissionlessly triggered, non-atomic) + 14,400s xDXD lock; no loan/atomic variant can span; no path to >$5 at current state. Verdict flips only if guild native balance rises to >=~5 xDAI or bridge/exit costs fall enough for >$5 net."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: guild code upgrade/pause/guard or PermissionRegistry global permission revoked/changed",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight checks guild codehash 0xa6fb0147..., activeProposals 4<10, propagation max, global eth permission fromTime 1672347741 and valueAllowed 10000 xDAI, WXDAI getETHPermission=0/getERC20Limit=0; abort on mismatch."
+    },
+    {
+      "risk": "Proposal execution window missed (>endTime+3600) so proposal Failed",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "STEP=end promptly after proposalTime=300; preflight state; re-create proposal if Failed; xDXd (0.071 xDXD) remains locked but withdrawable after 14,400s."
+    },
+    {
+      "risk": "Market/exit: xDXD pair reserves shift or thin liquidity raises acquisition cost",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Script reads live pair reserves; abort if reserve<=lockAmount; amountIn computed live with +1e6 wei buffer; xDXD recoverable after 4h and sellback quote included; pair holds 0.413 xDXD."
+    },
+    {
+      "risk": "Execution: Gnosis gas/RPC failure/wrong step order/nonce",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Fork test at pin 50049288 passes; preflight chain=100, balance>=amountIn+0.001 xDAI; use private/direct validator RPC; sequential STEP=open/propose/vote/end; abort on mismatch."
+    },
+    {
+      "risk": "MEV/front-run: copycat races majority lock/proposal on 300s window",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Direct validator/private RPC; minimum lock totalLocked+1; endProposal permissionless but pays stored attacker EOA so third-party call harmless; worst case gas + ~0.00023 xDAI round-trip (~$0.05), xDXd recoverable after 4h."
+    },
+    {
+      "risk": "Bridge/repatriation: Relay route failure or canonical xDai Bridge 4-of-7 validator delay (~30 min)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live Relay quotes saved (ETH->xDAI native, xDAI->ETH 2.049756); fallback xDai Bridge/CEX; profit <$5 anyway so bridge failure leaves xDAI withdrawable locally; abort if quote worsens."
+    },
+    {
+      "risk": "Regulatory/legal: governance takeover/drain characterization, KYC if CEX fallback",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Self-custody, small value, lawful venue/jurisdiction; no CEX on primary path; not legal advice."
+    },
+    {
+      "risk": "Counterparty/admin: PermissionRegistry owner old EOA 0x7A33... could change permissions or authority",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight verifies global native permission active >= guild balance, fromTime<now, no WXDAI permission; abort if changed; no owner action required for exploit."
+    },
+    {
+      "risk": "Token behavior: xDXD transfer fee/blacklist/rounding, WXDAI wrap/unwrap",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live ERC20 balance/pair swap proven on fork; standard 18-dec xDXD/WXDAI; quote +1e6 wei buffer; live checks in preflight."
+    },
+    {
+      "risk": "Worst-case loss if copycat drains first or tx fails",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "No flashloan/leverage; cap at 0.04616 xDAI+gas or 0.005 ETH funding; principal retained/recoverable (xDAI or locked xDXD withdrawable after 4h); max realized loss ~$0.05 gas+slippage (or ~$0.30 incl bridge fees)."
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Dxdao.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex398Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/bridge_quotes.json",
+    "evidence/bytecode.json",
+    "evidence/calculations.json",
+    "evidence/calculations.md",
+    "evidence/dryrun.log",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_liquidity.json",
+    "evidence/fork_tests.log",
+    "evidence/live_state.json",
+    "evidence/negative_controls.txt",
+    "evidence/pins.json",
+    "evidence/raw_rpc_reads.json",
+    "evidence/siblings_scan.json",
+    "evidence/source_excerpts.txt",
+    "evidence/token_prices.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

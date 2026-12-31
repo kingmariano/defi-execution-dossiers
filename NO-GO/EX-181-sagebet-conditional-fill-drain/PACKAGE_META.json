@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-181",
+  "protocol": "SageBet",
+  "chain": "Arbitrum One",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.6363,
+  "max_profit_usd": 1.67,
+  "min_capital_usd": 0.6,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit below $5 GO floor: fork gross 1,823,602 raw USDC.e ($1.823602); all-in net from ETH treasury $1.63631 direct (gas $0.11006, swap $0.00019, Across $0.019698, funding $0.05735); optimized boundary gross $1.831528 -> best-case net ~$1.67",
+    "Hard active collateral ceiling $1.920899: 13 active USDC.e markets hold 1,920,899 raw total (M0-M3 1,920,883 + 16 dust); even drain all active collateral cannot reach $5",
+    "Inactive markets with USDC.e are owner-gated: 0xe8FB holds 14,793,106 raw ($14.793106) and 0xD0fB holds 1,846,155 raw ($1.846155), both isMarketActive=false; toggleMarketStatus onlyOwner Safe 0x35475f...; fork negative control E1 revert",
+    "Other 6 factories' markets are TestToken (no DEX value) or resolved USDC.e dust; no cross-chain sibling",
+    "Flip: owner Safe activates 0xe8FB ($14.79 collateral -> net >$5) or new active market receives >= ~$6.5 USDC.e; or GO threshold lowered below ~$1.7"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

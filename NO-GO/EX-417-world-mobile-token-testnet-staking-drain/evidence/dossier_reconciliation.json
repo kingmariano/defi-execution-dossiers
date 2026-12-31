@@ -1,0 +1,87 @@
+{
+ "dossier": "extractables/executable_now/EX-417-world-mobile-token-testnet-staking-drain.md",
+ "pins": {
+  "dossier_pin": 77332816,
+  "dossier_recheck_pin": 77348036,
+  "fresh_pin": 77432197,
+  "dossier_pin_header": "0x5089ec2725a044411002d0cc4ab493d8ae2e750a905a70f3c499d57539df581a ts 1798656938 (2026-12-30T18:55:38Z)",
+  "fresh_pin_header": "0xcab800e098d874f91d09e4ab3129aad31654a4b5e7364527a95e2bfff3c66536 ts 1798676815 (2026-12-31T00:26:55Z)"
+ },
+ "dossier_vs_live": [
+  {
+   "item": "testnet runtime code",
+   "dossier": "8651 B, codehash 0xff935934...0622",
+   "live": "8651 B, codehash 0xff935934b30ef2d2ef7b37f5642b681ad1026d8799bb5dfdf968e70b8a2d0622",
+   "match": true
+  },
+  {
+   "item": "testnet WMTX balance / excess",
+   "dossier": "5,492,368 raw (5.492368 WMTX)",
+   "live": "5,492,368 raw",
+   "match": true
+  },
+  {
+   "item": "totalStake / paused / stakingDeadline / owner",
+   "dossier": "0 / false / n/a / 0x28aE...bd7DF",
+   "live": "0 / false / 0 / 0x28ae2a5840f78d5776b25459d23ab4c1a5ebd7df",
+   "match": true
+  },
+  {
+   "item": "getCurrentTimePublic",
+   "dossier": "1,788,178,397",
+   "live": "1,788,178,397",
+   "match": true
+  },
+  {
+   "item": "WMTX token",
+   "dossier": "0x3e3196...E98D, 6 decimals",
+   "live": "WorldMobileToken WMTX, 6 decimals, codehash 0x97a923...0983",
+   "match": true
+  },
+  {
+   "item": "reward at A=10,784,247, completeMonths=99",
+   "dossier": "5,492,368",
+   "live": "5,492,368 (fresh fork)",
+   "match": true
+  },
+  {
+   "item": "drain leaves contract balance",
+   "dossier": "0",
+   "live": "0 (fresh fork)",
+   "match": true
+  },
+  {
+   "item": "gas measure",
+   "dossier": "454,693 gas (PoC)",
+   "live": "410,735 gas (fresh fork test approve+stake+addSomeDays+unstake; includes test overhead)",
+   "difference": "fresh fork measurement differs by 43,958 gas; same order of magnitude"
+  },
+  {
+   "item": "gas price / ETH price",
+   "dossier": "6,000,120 wei (~$0.0043 at ETH $1556.94)",
+   "live": "eth_gasPrice 7,501,060 wei; baseFee 6,577,551 wei at pin; ETH $1605.45",
+   "difference": "L2 base fee varies block-to-block; gas cost ~$0.0049 at fresh pin"
+  },
+  {
+   "item": "WMTX price",
+   "dossier": "$0.014896 / $0.014903",
+   "live": "DefiLlama $0.014988143807624324 (2026-12-31T00:23Z)",
+   "difference": "+0.57% price move"
+  },
+  {
+   "item": "net profit now",
+   "dossier": "+$0.0775 gross $0.0818 - gas $0.0043 (on Base only; bridge omitted)",
+   "live": "gross $0.08232; on-Base round-trip net +$0.07289; all-in from ETH L1 via Relay -$0.05381",
+   "difference": "dossier omitted L1<->Base bridge fees (~$0.079) and round-trip DEX fees/gas; gross cap <$5 unchanged, verdict still NO-GO"
+  },
+  {
+   "item": "claim 'fully permissionless live'",
+   "dossier": "true",
+   "live": "true (live initialize/stake/addSomeDays/unstake path confirmed); max extractable $0.0823 hard cap",
+   "match": true
+  }
+ ],
+ "dossier_errors": [
+  "Dossier presents net +$0.0775 as realizable profit without L1->Base funding and Base->L1 repatriation costs; including live Relay quotes the all-in ETH-treasury net is -$0.0538 (gross $0.0823 still far below $5 floor)."
+ ]
+}

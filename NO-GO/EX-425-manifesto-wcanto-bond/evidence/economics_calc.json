@@ -1,0 +1,74 @@
+{
+  "pinned_block": 21975909,
+  "pin_timestamp": 1786373424,
+  "pin_iso": "2026-08-10T14:50:24Z",
+  "usd_prices_at_pin": {
+    "NOTE_USD": 1.0009516934610905,
+    "NOTE_USD_source": "NOTE/USDC pair 0x74f29Af6525839f18ff6f03280005664D869F547 reserves 1149.267426704960457958 NOTE / 1150.361177 USDC",
+    "WCANTO_USD_from_NOTE_pool": 0.0012946321719233052,
+    "WCANTO_USD_from_USDC_pool": 0.0013041782864583807,
+    "MNF_NOTE": 4.775866900787857,
+    "MNF_USD": 4.780412062088375,
+    "CANTO_USD_DEX_implied": 0.0013041782864583807
+  },
+  "fork_proven_paths": {
+    "bond_single_pool_400_wcanto": {
+      "test": "test_bond_from_market_pair",
+      "wcanto_bought": 400000000000000000000,
+      "note_cost_to_buy_400_wcanto": 1073251267210254321,
+      "note_cost_note": 1.073251267210254321,
+      "deposit_amount": 200000000000000000000,
+      "payout_mnf_raw": 7359976448,
+      "payout_mnf": 7.359976448,
+      "note_sale_out_raw": 15270885015257069259,
+      "note_sale_out": 15.270885015257069259,
+      "net_note_after_cost": 14.197633748046814938,
+      "net_usd": 14.211144
+    },
+    "jit_rebase_flash_swap_5_mnf": {
+      "test": "test_jit_rebase_2",
+      "borrow_mnf_raw": 5000000000,
+      "repay_mnf_raw": 5015045135,
+      "flash_fee_mnf_raw": 15045135,
+      "flash_fee_mnf": 0.015045135,
+      "flash_fee_usd": 0.07193,
+      "profit_mnf_raw": 578929487,
+      "profit_note": 2.495765703821262558,
+      "profit_usd": 2.49814,
+      "atomic": true,
+      "test_gas": 802552
+    }
+  },
+  "dossier_error_correction": {
+    "dossier_cost_400_wcanto_note": 0.51785286876932208,
+    "live_pool_buy_400_wcanto_cost_note": 1.073251267210254321,
+    "why": "dossier used linear NOTE/WCANTO spot (400/775134296696749718849 * 1.003513798 NOTE = 0.51785 NOTE) ignoring AMM price impact; x*y=k swap cost is 1.07325 NOTE because 400 WCANTO is 51.6% of the 775.13 WCANTO reserve",
+    "corrected_net_single_pool_note": 14.197633748046814938,
+    "corrected_net_single_pool_usd": 14.211144
+  },
+  "optimized_max_at_frozen_state": {
+    "method": "Greedy marginal-cost allocation across all WCANTO pools with verified counterpart VALUE (NOTE/WCANTO, USDC/WCANTO, Matrix/WCANTO, cOHM/WCANTO, WAIT/WCANTO, cMoon/WCANTO); MNF sale into NOTE/MNF pool with 0.3% fee; JIT 0.578929487 MNF added.",
+    "total_wcanto_acquired": 1096.0,
+    "cost_note": 2.899277678073849,
+    "payout_mnf": 20.7452650422,
+    "note_sale_out": 21.2437049432476,
+    "net_note": 18.34442726517375,
+    "net_usd": 18.361881,
+    "allocation_wcanto": {"NOTE/WCANTO": 336.0, "USDC/WCANTO": 482.0, "Matrix/WCANTO": 278.0, "cOHM/WCANTO": 0.0, "WAIT/WCANTO": 0.0, "cMoon/WCANTO": 0.0},
+    "binding_cap": "NOTE/MNF pool NOTE reserve 27.064185816156962593 NOTE; sale optimized against it",
+    "min_capital_usd_basic": 0.67,
+    "min_capital_usd_optimized": 2.91,
+    "caveat": "All arithmetic is at frozen block 21975909; Canto produces no blocks, so live expected net now is $0. The paths are only executable if the chain resumes with state preserved and a bridge/gas route exists."
+  },
+  "bond_math": {
+    "deposit_pull_multiplier": 2,
+    "fee_terms_raw": 10000,
+    "fee_mints_equal_to_payout": true,
+    "payout_mnf_per_wcanto_pulled": 0.0183999412,
+    "vestingTerm_seconds": 259200,
+    "vestingTerm_days": 3,
+    "maxPayout_mnf": 205.529511382,
+    "excessReserves_mnf": 51469.768683673,
+    "maxPayout_not_binding": true
+  }
+}

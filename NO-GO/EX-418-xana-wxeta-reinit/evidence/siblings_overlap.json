@@ -1,0 +1,60 @@
+{
+ "siblings": [
+  {
+   "target": "WXetaDiamond + WXETA facet (this finding)",
+   "chain": "Ethereum",
+   "address": "0xf9670d8720b8b2150c380452328a53D243A3cbf2 / 0x3802a712d24eabcfd825fc4dd508abc01e75753e",
+   "tvl_or_liquidity": "35,432 raw USDT ($0.0354) in official pair; no other DEX venue",
+   "estimated_extractable_usd": 0.035395,
+   "status": "LIVE unprivileged unbounded mint; one-shot USDT drain $0.0354 gross, net -$0.487; no repeatable stream",
+   "evidence": "raw_eth_state_pin.json; exit_venues_onchain.json; economics.json"
+  },
+  {
+   "target": "BSC WXetaDiamond (same facet code)",
+   "chain": "BSC",
+   "address": "0x05c2dD9cf547C6cCCF91245346E6E1BC9926cae7; pair 0xf5a32e5e54a771b9d3c853143db74449b721c03b",
+   "tvl_or_liquidity": "totalSupply 991,509,760.421145584402383696 WXETA; pair holds 10,722.972474403079329228 WXETA / 0.076517291542469853 BUSD",
+   "estimated_extractable_usd": 0.0764,
+   "status": "PATCHED: identical diamond/facet bytecode (facet hash 0x430a...) but selector 0xfe4b84df not mapped; initialize reverts 'DiamondBase: no facet found'; pair BUSD side dust $0.0764",
+   "evidence": "raw_eth_state_pin.json bsc_sibling; forge_fresh_fork.log test_negative_bsc_sibling_selector_removed"
+  },
+  {
+   "target": "XanaBridgeDiamond / XANABridgeFacet",
+   "chain": "Ethereum",
+   "address": "0x86108e466a7d5c2a678815a47862881f9370b181 / 0x15b3681a63085950798923eb233715e468c9c222",
+   "tvl_or_liquidity": "0 WXETA held; wxeta()=0xf967...; owner 0xccfe...; minDeposit 100 WXETA; maxDeposit 100,125 WXETA",
+   "estimated_extractable_usd": 0,
+   "status": "NOT vulnerable to reinit (initialize reverts 'already initialized'); release onlyAuthorized; last functional deposit/release 2024-12-23; ownership transfer Feb 2025; relayer path dormant/unverified and cannot release on-chain without authorized key",
+   "evidence": "raw_eth_state_pin.json; etherscan_bridge_txlist.json"
+  },
+  {
+   "target": "Legacy XETA / BridgeLock / Safes / vestings (Avalanche & other chains)",
+   "chain": "Avalanche",
+   "address": "BridgeLock 0xd0e27Ff46c5C2d6B3c39A3f0468Cdc4aC9fFcb1F; Safe 0xBa4b...; Safe 0x23D1...; XetaVesting 0x214585...",
+   "tvl_or_liquidity": "BridgeLock 663,246,694.71941514 XETA; Safe 0xBa4b... 1,010,996,916 XETA; Safe 0x23D1... 6,237,660 XETA; XetaVesting holds 4,875,000,000 old XETA (legacy 0x248040...)",
+   "estimated_extractable_usd": 0,
+   "status": "No unprivileged path in scope/dossier review: release/emergencyWithdraw/Safe require owner/threshold signatures; old XETA separate token/legacy; not same WXETA reinit bug",
+   "evidence": "addresses/xana.json; dossier reviewed state; live Avalanche balance reads in sibling audit log (saved in dossier evidence notes); no WXETA facet code on Avalanche"
+  },
+  {
+   "target": "Same WXetaDiamond/facet addresses on other EVM chains",
+   "chain": "Base/Arbitrum/Optimism/Polygon/Avalanche/Fantom",
+   "address": "0xf9670d... / 0x3802...",
+   "tvl_or_liquidity": "0 code",
+   "estimated_extractable_usd": 0,
+   "status": "not deployed",
+   "evidence": "evidence/multichain_code_scan.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv rows + 416 prior EX-* reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "Only EX-418 covers XANA/WXETA; no overlap/duplicate with EX-01..EX-416 or other INDEX rows",
+   "evidence": "pocs/INDEX.csv; execution-campaign/reports/EX-*/verdict.json scan"
+  }
+ ],
+ "total_estimated_extractable_usd": 0.035395,
+ "caps": "Hard-capped by pair USDT reserve 35,432 raw ($0.0354) and no other exit venue; net negative after gas; BSC sibling patched; bridge dormant/authorized-only."
+}

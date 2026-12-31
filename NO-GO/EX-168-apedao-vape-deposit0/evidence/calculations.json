@@ -1,0 +1,143 @@
+{
+ "ex_id": "EX-168",
+ "protocol": "ApeDAO (vAPE MasterChef MC3)",
+ "chain": "Fantom Opera (250)",
+ "state_checked_at": "2026-12-24T20:08:04Z",
+ "fresh_pin": {
+  "block": 124503818,
+  "timestamp": 1798142884,
+  "hash": "0x000574da00000ad6c957772921a4d7377491c3209c73fdac441af7fb420dfc1f"
+ },
+ "dossier_pin": {
+  "block": 124497084,
+  "timestamp": 1798064267,
+  "hash": "0x000574d400000506654eb2da3fce0dbaa34abd2cdf7640d81ec7da3e8c5d3a8b"
+ },
+ "live_state": {
+  "mc3_vape_balance_before_massUpdate_wei": "1032254011015325670498086575",
+  "attacker_userInfo_amount": "100000000000000000000",
+  "attacker_rewardDebt": "803553310997625026500000000",
+  "attacker_pending_wei": "192163223711206071700000000",
+  "vape_wftm_reserves": [
+   "32779607239542412065",
+   "27209057131188154292419011189",
+   "1645036510"
+  ],
+  "wftm_usdc_reserves": [
+   "1022244887118",
+   "1791280772373202506769886",
+   "1798142039"
+  ],
+  "usdc_per_wftm": 0.5706782001370254,
+  "active_positions": 42,
+  "positions_pending_gt0": 34,
+  "unique_stakers": 20,
+  "unique_stakers_pending_gt0": 16,
+  "contract_stakers": 0,
+  "attacker_ftm_balance_wei": "1028075094455894536"
+ },
+ "exploit_fork_measurement": {
+  "fork_block": 124503818,
+  "massUpdatePools_minted_vape_wei": "7216198748802681992337180714",
+  "repeat_deposit_calls": 38,
+  "vape_drained_wei": "7216198748802681992337180714",
+  "wftm_out_wei": "6854936062981264982",
+  "usdc_out_raw": 3900211,
+  "gross_usd": 3.900211,
+  "gas_used_internal": 3899449,
+  "gas_price_wei": 1025013000,
+  "gas_ftm": 0.003996985917837,
+  "gas_usd": 0.0022809927295642557,
+  "net_usd_after_fantom_gas": 3.897930007270436,
+  "negative_control_fresh_wallet": {
+   "pending_before": 0,
+   "pending_after_stake": 0,
+   "vape_gained": 0
+  }
+ },
+ "economics": {
+  "gross_usd": 3.900211,
+  "gas_cost_ftm": 0.003996985917837,
+  "gas_cost_usd": 0.0022809927295642557,
+  "net_now_usd": 3.897930007270436,
+  "min_capital_usd_if_gas_available": 0.0022809927295642557,
+  "wallet_budget_usd": 500,
+  "fits_budget": true,
+  "bridge_route_status": "UNVERIFIED/no active aggregator route found: Across unsupported chain 250; deBridge supported chain list excludes 250; Relay chains list excludes 250; Binance FTMUSDT/FTMUSDC/FTMBTC status BREAK; LiFi quote HTTP 429; cannot quote live ETH<->Fantom route."
+ },
+ "flashloan": {
+  "verdict": "unnecessary",
+  "principal_required_usd": 0.0,
+  "gas_only_ftm": 0.003996985917837,
+  "gas_only_usd": 2.2809927295642556e-15,
+  "provider": "none needed; no flashloan fee",
+  "fee_usd": 0,
+  "notes": "No capital asset is needed for the zero-deposit repeat claim; only native FTM gas for 38 deposit calls + swaps. Fantom common address code presence checked: Aave V3 Pool proxy shared address has 2,400 B code, Balancer Vault shared address has 1,456 B code, UniV3 factory absent (0 B), Spooky V2 factory/pair present; even if a lender exists, capital requirement is dust $0.0023 and flashloan cannot acquire the existing-staker private-key gate."
+ },
+ "gate": {
+  "type": "existing_staker_EOA_private_key",
+  "permissionless_manufacture": false,
+  "reason": "MC3 emissions ended 1643104800; deposit() calls updatePool before setting user.rewardDebt, so a fresh depositor gets 0 pending (verified fork negative control); 42 active positions are held by 20 unique EOAs, none are contracts; no transferable receipt token."
+ },
+ "timing": {
+  "emission_end_unix": 1643104800,
+  "lock_days": 0,
+  "maturity_date": "",
+  "loopable": false,
+  "loops": 0,
+  "massUpdatePools_permissionless": true
+ },
+ "siblings": [
+  {
+   "target": "MC3 live farm 0xe3AddfE4... (27 pools)",
+   "chain": "Fantom",
+   "address": "0xE3ADdfE4194062bD2C8011a3E51322887236871d",
+   "tvl_liquidity": "7.216B vAPE rewards + 27 LP pools; vAPE/WFTM pair 32.7796 WFTM/27.209B vAPE",
+   "estimated_extractable_usd": 3.897930007270436,
+   "status": "live bug; requires existing staker key; <$5"
+  },
+  {
+   "target": "MC2 legacy 0x0E8f5Ff4...",
+   "chain": "Fantom",
+   "address": "0x0E8f5Ff48C01F57b5e2b34266F094f93B4B9Ca88",
+   "tvl_liquidity": "649.299M old vAPE + 0.9 WFTM; old vAPE Spooky/Sushi/Spirit getPair(WFTM)=0",
+   "estimated_extractable_usd": 0.0,
+   "status": "bug live, 993.98M old-vAPE pending drains on deposit(0) but no DEX pair => realized $0"
+  },
+  {
+   "target": "MC1 legacy 0x477A5891...",
+   "chain": "Fantom",
+   "address": "0x477A58915730AD197Ac49B5848AA4EB9CEbff229",
+   "tvl_liquidity": "9 WFTM stake; old vAPE1 totalSupply=0",
+   "estimated_extractable_usd": 0.0,
+   "status": "no reward token supply/value"
+  }
+ ],
+ "dossier_differences": [
+  "Dossier pin 124497084 vs fresh 124503818: MC3 vAPE balance/attacker position/reserves unchanged; no Deposit/Withdraw/EmergencyWithdraw logs after pin.",
+  "Dossier USDC output 3,904,555 raw vs fresh 3,900,211 raw (-4,344 raw / -$0.004344) due WFTM/USDC reserves changing from 1,022,805.418619/1,790,269.093143 to 1,022,244.887118/1,791,280.772373 WFTM.",
+  "Dossier gas price 1.025001 gwei vs live 1.025013 gwei; gas measured 3,899,449 internal vs dossier 3,826,779; gas cost $0.00228.",
+  "Dossier says 34 positions pending; fresh count 34 pending positions across 16 unique EOAs (20 unique stakers total; all EOA); dossier did not note key-control gate as decisive.",
+  "Dossier net ~$3.90; fresh net $3.898 (still <$5); max realizable total family $3.898."
+ ],
+ "risks_seed": [
+  {
+   "risk": "Smart contract: MC3 already drained/state changed, pair reserves emptied by third party, token transfer issues",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight exact MC3 vAPE balance, staker pending, pair reserves; single tx; abort on mismatch"
+  },
+  {
+   "risk": "Execution: key holder gate (must control one of 20 EOA stakers with pending rewards; no contract staker or transferable position)",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Cannot be manufactured; only execute if user already controls a staker key; otherwise NO-GO"
+  },
+  {
+   "risk": "Market/exit: vAPE/WFTM pair reserves are stale since 2022 (blockTimestampLast 1645036510) and thin (32.78 WFTM); USDC exit 3.90 USDC",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Check reserves immediately before; atomic tx; output <$5"
+  }
+ ]
+}

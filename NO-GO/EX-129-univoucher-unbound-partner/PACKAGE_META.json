@@ -1,0 +1,21 @@
+{
+  "ex_id": "EX-129",
+  "protocol": "UniVoucher",
+  "chain": "Base (+ Ethereum, BSC, Polygon, Arbitrum, Optimism, Avalanche)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 1.5961,
+  "min_capital_usd": 0.07695,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Victim signature/tx required and untriggerable: redeemCard requires ECDSA signature from slotId (cardToSlot[cardId]) over 'Redeem card:'+cardId+'to:'+to; only partner is unbound. No pending victim tx/signature on chain or in Base mempool; live active sample cards 1022823-1022827 hold 1 wei each; 10,000-block Base logs for contract are empty; attacker cannot forge signature.",
+    "Hard live TVL cap <$5: total contract TVL across all 7 chains is $195.9967, Base $159.7658, Polygon $26.1485; 1% of entire Base TVL = $1.5977 (net $1.596 after $0.00161 gas), sum of 1% across all chains $1.9597; never reaches $5 GO threshold. Live sample dust cards yield 1 wei < gas.",
+    "Base has centralized sequencer and no public mempool, so even victim exposure on Base is absent without RPC leak; any victim using private submission eliminates the attack. Gas-only min capital $0.00161 (or $0.077 bridge funding), flashloan unnecessary; NO-GO blocker is victim dependency + cap."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

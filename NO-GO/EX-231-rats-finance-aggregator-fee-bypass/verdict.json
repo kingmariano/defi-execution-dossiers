@@ -1,0 +1,124 @@
+{
+  "ex_id": "EX-231",
+  "protocol": "RATS Finance Aggregator",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142286200,
+  "state_checked_at": "2026-12-30T02:16:28Z",
+  "min_capital_usd": 0.6,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB WBNB aToken 0x9B00a09492a626678E5A3009982191586C444Df9 holds 124,923.438006 WBNB at pin, FLASHLOAN_PREMIUM_TOTAL=5 bps (fee on 10 WBNB=0.005 WBNB=$2.2817); PancakeSwap V2 WBNB/USDT pair 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE holds 13,556.016866 WBNB (implied 25 bps); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 only 0.000435 WBNB dust. Lenders exist but atomic cycle cannot repay: 10 WBNB bypass round-trip leaves 9.935459 WBNB vs 10.005 owed, shortfall 0.069541 WBNB ($31.73); zero-fee shortfall $29.45; Pancake shortfall 0.0896 WBNB ($40.88). Flashloan unnecessary for mechanics (own tokenIn) and $500 budget max fee save $4.00.",
+  "flashloan_fee_usd": 2.2817,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across v3 SpokePool Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> BSC 0x4e8E101924eDE233C13e2D8622DC8aED2872d505; ETH->BSC USDT 100 quote fee 0.01264 USDT (~$0.0126), ~2s, min 0.500378 USDT; USDC 100 fee 0.012809 USDC, ~3s, min 0.500115 USDC; WETH 0.01 ETH fee 0.00000270856 WETH ($0.00416), ~2s, min 0.00032489 ETH; gas token BNB acquired by swapping small USDT/WETH to BNB on PancakeSwap V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E (25 bps) or CEX withdraw BNB; fallbacks CEX (Binance/OKX) or BNB Chain native bridge; allowUnmatchedDecimals=true needed for BSC USDT/USDC 18-dec.",
+  "bridge_route_chain_to_eth": "Across v3 SpokePool BSC 0x4e8E101924eDE233C13e2D8622DC8aED2872d505 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; BSC USDT 100 -> ETH USDT fee 0.028198 USDT, ~8s; 1000 USDT fee 0.125128 USDT, min 0.500378786741563363 USDT; then Ethereum USDT->WETH/ETH Uniswap V3 0.05% pool 0x4e68Ccd3E89f51C3074ca5072bbAC773960dFa36; fallback canonical BSC->ETH bridge (slow) or CEX withdraw USDT to Ethereum.",
+  "private_mempool": "BSC EVM public mempool; verified direct/private endpoints Merkle BSC RPC https://bsc.merkle.io (chain id 0x38) and 48Club validator RPC https://rpc.48.club (0x38); bloXroute BSC Protect not reachable without account (UNVERIFIED). Submit via PRIVATE_RPC_URL=https://bsc.merkle.io CONFIRM_BROADCAST=YES_I_UNDERSTAND_EX231 bash broadcast/submit.sh; tight MIN_AMOUNT_OUT mitigates sandwich; copycat cannot steal third-party funds because none involved.",
+  "siblings": [
+    "RatsRouter primary BSC 0x5aFF6048F8ab4b8418456664d1c89df785C2A247 (codehash 0x0cc7c7b2...490e6d unchanged; live; $0 extractable, router WBNB dust $0.00129)",
+    "RatsReferral proxy BSC 0x625e3a7dAf4A5f6cc63D2b37A603265DBfCB64EC (163B proxy, impl 0xfba4a6841d88fa5bf41e44730a3fc717d89c6795, treasury 0xed6a39fd77f11ea2250b01c30fa739d2e5a89c68; live; fee settlement only, owner-gated; $0)",
+    "Retired RatsRouter BSC 0x7efDEFDBB853cC59D77efa605f7AE004C32718F4 (10,021B code, balance 0, status Shutdown per dossier; swap reverts NotLive; $0)",
+    "RatsStaking BSC 0x3e4245d041751B9bd0367D309D0d181EA7BC034b (14,945B code live; dossier holds ~97,842 RATS (~$0.00017); no unprivileged drain; RATS live balance/price UNVERIFIED; $0)",
+    "RatsLiquidity proxy BSC 0x10a0Fe4b3802Dc0141C45928ee6b7eA10f23521D (163B proxy; owner-only rescue/pause; 0 tokens per dossier; $0)",
+    "No other RatsRouter deployment/chain sibling found; pocs/INDEX.csv and EX-01..EX-223 reports have no duplicate of EX-231; family overlap with own-swap fee-bypass NO-GOs EX-215/EX-222/EX-223"
+  ],
+  "blockers": [
+    "Own-swap fee avoidance only, no absolute profit: live PancakeSwap V2 quotes at pin 142286200 give 10 WBNB->4,560.313273 USDT->9.935459 WBNB = -0.064541 WBNB (-$29.45, -0.6454%); 500 USDT round-trip = 497.423222 USDT (-$2.58); venue fee (implied 25 bps)+impact is positive at every size.",
+    "At $500 wallet budget maximum single-swap fee saving is 0.8% x $500 = $4.00 (<$5); $5 saving needs $625 notional > budget; no loopable positive cycle.",
+    "Flashloan cannot repay/profit: Aave V3 BSC 10 WBNB loan requires 10.005 WBNB (5 bps fee $2.2817) but bypass round-trip leaves 9.935459 WBNB, shortfall 0.069541 WBNB ($31.73); zero-fee shortfall $29.45; Pancake pair 25 bps shortfall $40.88; Balancer V2 WBNB liquidity only 0.000435 WBNB.",
+    "No third-party/protocol custody: router holds 2,817,674,076,715 wei WBNB ($0.00129), 0 USDT, 0 BNB; paid fee leg is caller's own tokenIn capped by amountIn; no victim or protocol funds reach attacker."
+  ],
+  "risks": [
+    {
+      "risk": "Economic: own-swap fee avoidance is not cash profit; closed round-trip loses venue fee/impact (0.6454% / $29.45 on 10 WBNB; $2.58 on $500)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not execute; NO-GO; only a third-party payer/rebate or positive-carry loop would change economics"
+    },
+    {
+      "risk": "Market: DEX price impact/slippage on route or exit",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Tight MIN_AMOUNT_OUT, split size, fresh live quote; venue fee exists at all sizes"
+    },
+    {
+      "risk": "Smart contract: allowlisted route/calldata expiry, stale quote, or swap revert",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh Rats/OKX quote; preflight status/allowlist checks; atomic revert costs gas only"
+    },
+    {
+      "risk": "Admin: owner EOA 0x53Fc32d7310A080336B857563ec30cA2c8637b81 can pause/shutdown or change allowlists; UUPS referral upgrade",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Check status==Live and allowlists immediately before signing; monitor owner; no protocol custody to lose"
+    },
+    {
+      "risk": "Execution: wrong gas/nonce/RPC or key handling; deadline expiry",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Dry-run default; PRIVATE_KEY from env only; DEADLINE 1h; simulated on fork; direct RPC"
+    },
+    {
+      "risk": "MEV/front-running: public BSC mempool sandwich/copycat",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Use Merkle BSC https://bsc.merkle.io or 48Club direct RPC, tight minOut, split; no third-party funds to steal"
+    },
+    {
+      "risk": "Bridge: Across relayer/SpokePool risk, USDT 6<->18 decimal migration, solver liquidity, $0.50 minimum each way",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Live Across quotes verified; allowUnmatchedDecimals=true; small size; fallback CEX or BSC native bridge"
+    },
+    {
+      "risk": "Token behavior: WBNB/USDT unexpected pause/fee/blacklist",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Mainstream canonical assets; test tiny amount; on-chain balances checked"
+    },
+    {
+      "risk": "Legal/regulatory: fee avoidance/ToS; bridge/CEX KYC and jurisdiction",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Own-trade parameter choice only, no victim funds; comply with CEX/bridge KYC; no sanctions exposure"
+    },
+    {
+      "risk": "Counterparty: referral/treasury wallet changes or proxy upgrade",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "No funds left in protocol; own swap does not depend on referral treasury"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/RatsFeeBypass.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/dossier_fuzz_referral_local.log",
+    "evidence/dossier_poc_local_fee_bypass.log",
+    "evidence/economics.json",
+    "evidence/flashloan_providers.json",
+    "evidence/fork_proof.log",
+    "evidence/fork_swap_receipt.json",
+    "evidence/live_liquidity.json",
+    "evidence/prices.json",
+    "evidence/raw_live_pin.json",
+    "evidence/source_verification.json",
+    "evidence/state_summary.json",
+    "verdict.json"
+  ]
+}

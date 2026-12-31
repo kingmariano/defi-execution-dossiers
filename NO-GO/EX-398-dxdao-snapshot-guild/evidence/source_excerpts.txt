@@ -1,0 +1,17 @@
+Deployed PermissionRegistry 0xAdCdEfa459168443b3667C2482ED8ECA8D1f2093 (Sourcify exact_match; source in research wave_56 work/dxdao/source/sg_perm_adcde__PermissionRegistry.sol):
+function setETHPermissionUsed(address from, address to, bytes4 functionSignature, uint256 valueTransferred) public {
+    if (msg.sender != owner()) { require(from == msg.sender, "PermissionRegistry: Only owner can specify from value"); }
+    if (valueTransferred > 0) { _setValueTransferred(ethPermissions[from][address(0)][bytes4(0)], valueTransferred); }
+    (, uint256 fromTime) = getETHPermission(from, to, functionSignature);
+    if (fromTime > 0) { require(fromTime < block.timestamp, "PermissionRegistry: Call not allowed yet"); _setValueTransferred(ethPermissions[from][to][functionSignature], valueTransferred); }
+    else if (functionSignature != bytes4(0)) { revert("PermissionRegistry: Call not allowed"); }
+}
+=> bytes4(0) skips per-recipient check while global native cap (from=guild,to=0,selector=0) allows 10,000 xDAI.
+
+Deployed SnapshotERC20Guild 0x99Fa... (runtime sha256 fd86767b9c7d80f075f7f88d2660348bbb0b36597872d80d4bf2292e7b393fa2; matches DXdao xdai deployment artifact):
+- createProposal threshold: votingPowerOf(msg.sender) >= (getTotalLocked()*500)/10000
+- endProposal winning condition: totalVotes[i] >= totalLockedAt(snapshotId)*5000/10000
+- lockTokens: permissionless; totalLocked += tokenAmount; tokensLocked[msg.sender].timestamp = block.timestamp + lockTime (14400)
+- endProposal executes proposal calls; calls permissionRegistry.setETHPermissionUsed(address(this), to, selector, value) then to.call{value:value}(data)
+
+Deployed Guild state at fresh pin 50049288: totalLocked=71,000,000,000,000,000; lockTime=14400; proposalTime=300; timeForExecution=3600; activeProposalsNow=4; maxActiveProposals=10; votingPctCreation=500; votingPctExecution=5000; tokenVault=0xcA85...; permissionRegistry=0xAdCdE...; guild native balance=2,049,985,300,000,000,000; guild WXDAI=50,000,000,000,000,000; vault xDXD=71,000,000,000,000,000; xDXD totalSupply=525,017,560,919,008,656,089.

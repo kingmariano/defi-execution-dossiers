@@ -1,0 +1,106 @@
+{
+  "ex_id": "EX-185",
+  "protocol": "PFWA Sherwood",
+  "chain": "Robinhood Chain (4663)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 145882698,
+  "state_checked_at": "2026-12-24T19:53:31Z",
+  "min_capital_usd": 1.7,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none verified on Robinhood Chain 4663 (no known Aave/Balancer/Morpho/Euler deployment); unnecessary \u2014 required capital 0.00110452 ETH (~$1.70) and path non-atomic (round end + 900s SETTLE_DELAY); even zero-fee flashloan cannot exceed infinite-loop gross prize ceiling $4.01",
+  "flashloan_fee_usd": 0,
+  "loopable": true,
+  "loops": 3,
+  "expected_profit_now_usd": 2.97,
+  "max_profit_usd": 2.97,
+  "maturity_days": 0.1,
+  "maturity_date": "2026-12-24T22:15:01Z (rolling 3-loop exit from pin; shifts with execution time, <24h)",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Robinhood SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978: live 0.00108 ETH quote fee 0.000004684 ETH, output 0.001075316 ETH, ~2s, min 0.000324364 ETH; fallback canonical Arbitrum Orbit Delayed Inbox 0x1A07cc4BD17E0118BdB54D70990D2158AbAD7a2D depositEth() ~10min L1 gas ~0.0000245 ETH; ETH is native gas token on 4663",
+  "bridge_route_chain_to_eth": "Across Robinhood SpokePool 0xD29C85F15DF544bA632C9E25829fd29d767d7978 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live 0.0030721088 ETH quote fee 0.000021951 ETH, output 0.003050158 ETH, ~6s, min 0.000324364 ETH; fallback canonical 7-day Outbox 0xf0ce991ea4A0d2400A4AB49b20ae333f6Dce3DE9 + L1 claim; PFWA sold via HookrRouter 0xC2Bc...93C9 first",
+  "private_mempool": "Robinhood Chain (Arbitrum Nitro Orbit) centralized sequencer: no public pending-tx mempool and no verified Flashbots/MEV-Blocker private relay on 4663; submit via official sequencer rpc.mainnet.chain.robinhood.com or trusted private RPC/own node; execute settle(0)+play near round end atomically to minimise copycat window; copycat can outscore with 0.1 ETH",
+  "siblings": [
+    "Retired SherwoodArena primary 0x097AcFfB2B247d9492983b3eb1F4a57820D1BAD1 (Robinhood 4663): 0.004244046945969413 ETH pot0, 0 PFWA; net max $2.97 after 3 loops/bridge; live at pin 145882698 and latest 145909124",
+    "Current SherwoodArena 0x817063839b465823180BedC11601681A42E7d92f (Robinhood 4663): 0.001675 ETH balance, current round61 pot 0.000488 ETH, 0 players unsettled, no expired unclaimed prizes; est ~$0.10 single capture, separate",
+    "SherwoodV21 WIF hook 0x45aC5C394f4fD8194fC4868c63A75d606a8A20CC (Robinhood 4663): 0.005245 ETH; round25 unsettled pot 0.000797 ETH (0 players); expired unclaimed prizes 0.0043594 ETH sweepable via sweepUnclaimed(19,20,21,23,24); est ~$3.4 single-round after ~13.5h wait, separate and not fork-tested",
+    "S1 hook 0x0C9DDD9E45817252D56f70ec015A4E828212a0cc (0.0005227 ETH) and S2 hook 0xc33c907127b94303F578d6Be551C36F45939e0cC (0.0001512 ETH, round87 pot 1.13e12 wei); <$1 each",
+    "Retired/current vaults 0x77BC.../0xE0bF..., PonsFeeSplitter 0x9C5d..., HoodRand 0xbE51...: 0/0/0/0.00006 ETH, no path"
+  ],
+  "blockers": [
+    "Profit below $5 GO threshold: optimal 3 rolling loops net only 0.001925636 ETH = $2.97 after 6,993,700 gas at 21,024,000 wei, PFWA sell-back (27,569 PFWA -> 0.000878028 ETH), Across funding fee/L1 gas and repatriation 0.714% fee; confidence HIGH",
+    "Even infinite-loop gross prize ceiling is 0.002601274312729560 ETH = $4.01 at ETH $1541.10, below $5; no loop count, exit assumption or flashloan can reach $5",
+    "Dossier overstated codehash (0x84863daf... vs live/Sourcify 0x17d4fe7f...), did not price PFWA exit/loop decay/bridge costs, and treated stake as fully spent; live loop net before gas is 0.001568857 ETH, not $0.998, but cumulative still <$5",
+    "Competition/copycat: settle(0) and play are permissionless; a player with >=0.1 ETH can outscore sole player if visible before round end; play near round boundary privately"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (revert/state change/code hash)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Sourcify-exact 21,788 B runtime codehash checked in script/submit.sh; preflight result(0)/pot/playerCount; immutable retired Arena; residual: If another actor settles first, pot0 rolls and opportunity changes"
+    },
+    {
+      "risk": "Market (ETH price / PFWA exit slippage)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live ETH $1541.10; fork-tested HookrRouter PFWA sell 27,569 PFWA -> 0.000878028 ETH; infinite gross ceiling $4.01 <$5; residual: PFWA pool/tax or ETH price moves can only reduce net or keep ceiling <$5"
+    },
+    {
+      "risk": "Execution (gas/RPC/boundary miss)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Stage1/2 preflight checks; run near round end; measured 6,993,700 gas at 21.024 gwei ~ $0.23; staging script and private RPC; residual: If settle0 and play split across boundary, rollover sits in prior round pot"
+    },
+    {
+      "risk": "MEV/front-running/copycat",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "No public mempool on Robinhood; submit via sequencer/trusted RPC; execute settle+play atomically near round end; cap stake at 0.001 ETH; residual: Competitor playing 0.1 ETH can take top1/king; max loss stake+gas ~$1.70"
+    },
+    {
+      "risk": "Bridge (Across failure/quote change)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across 0.00108 ETH quote ~2s inbound/output ~6s outbound with min/max; canonical Delayed Inbox/Outbox fallback; residual: Relayer/sequencer downtime; funds remain on 4663 recoverable via canonical bridge"
+    },
+    {
+      "risk": "Regulatory/legal (gaming prize/sanctions)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Permissionless public game, no mixer/KYC; read-only package; do not operate where prohibited; residual: Jurisdiction-specific gaming/prize rules"
+    },
+    {
+      "risk": "Counterparty/admin (owner/operator pause/upgrade)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Retired Arena immutable; settle/play/claim have no role gate; owner/operator cannot pause or take pot; residual: Operator only controls buybackAndBurn/refundDiceRequest, not player pots"
+    },
+    {
+      "risk": "Token behavior (PFWA transfer tax/pool exit)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fork-tested buy+sell via HookrRouter; hold PFWA until claim satisfies balance check; stake capped at 0.001 ETH; residual: PFWA pool/tax changes could worsen exit; ceiling already <$5"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/Ex185Capture.s.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/broadcast_dryrun_stage1.log",
+    "evidence/calculations.json",
+    "evidence/fork_test_CaptureFresh.t.sol",
+    "evidence/fork_test_capture_one.log",
+    "evidence/fork_test_loops_negative.log",
+    "evidence/prices_bridge.json",
+    "evidence/raw_rpc_robinhood_pin145882698.json",
+    "evidence/siblings_live.json"
+  ]
+}

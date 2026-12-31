@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-391",
+  "protocol": "OpenLedger",
+  "chain": "Ethereum",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 1746.52,
+  "min_capital_usd": 2.47,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive recipient/manager signature gate: Staking.requestUnstakeWithCommitment computes EIP-712 digest with msg.sender as recipient and requires ECDSA.recover == config.manager; fresh attacker cannot call as historical recipient and cannot obtain manager permit on-chain. Fresh fork at block 26740774: attacker 0xBEEF variant call reverts Unauthorized and Bank balance unchanged; only vm.prank(recipient) yields 23,926.983 OPEN.",
+    "No permissionless permit source: p1-p6 config1 isPublic=false (stake() disabled), manager keys are off-chain trusted signers; all 4,616 historical Unstaked recipients scanned: 4,613 EOAs (require private key) + 3 EIP-7702 MetaMask Delegator contracts requiring owner/EntryPoint authorization; none is a permissionless contract.",
+    "Flashloan/cross-chain cannot bypass: zero principal needed but digest binds sender/manager signature; Aave/Balancer/Morpho OPEN liquidity 0, Ethereum OPEN DEX liquidity 0; BSC same source has independent chain domain and BSC recipient gate; conditional p1 max is $1,746.52 only if recipient key controlled (needs LayerZero bridge to BSC + PancakeSwap sale).",
+    "Dossier overstatement: headline EXTRACTABLE HIGH treats PoC vm.prank(recipient) as external attacker; also quoted $0.0757 from DefiLlama TVL ratio and omitted zero Ethereum DEX exit for OPEN. Expected profit now for us $0."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

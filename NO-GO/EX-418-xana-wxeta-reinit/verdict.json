@@ -1,0 +1,171 @@
+{
+ "ex_id": "EX-418",
+ "protocol": "XANA",
+ "chain": "Ethereum",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26746693,
+ "state_checked_at": "2026-12-31T00:28:47Z",
+ "min_capital_usd": 0.522682,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed/impossible for gas: zero token principal (WXETA is minted free by re-initialize; only native ETH gas ~$0.36 attack/$0.52 with exit is required, and gas cannot be flashloaned/repaid atomically). No WXETA lender inventory exists anyway: Aave V3 Ethereum getConfiguration(WXETA)=0 (not listed), Balancer V2 Vault WXETA balance=0, Morpho Blue WXETA balance=0; wallet LP token cannot add USDT beyond the 35,432 raw reserve. Acquisition-only/LP/PT/collateralized-loop variants not applicable.",
+ "flashloan_fee_usd": 0.0,
+ "loopable": false,
+ "loops": 1,
+ "expected_profit_now_usd": -0.487287,
+ "max_profit_usd": 0.035395,
+ "maturity_days": 0,
+ "maturity_date": "N/A - atomic one-shot; no lock/epoch/oracle; pair USDT drains from 35,432 raw to 2 raw in one tx",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum mainnet is the ETH treasury chain: no bridge needed; gas is native ETH on mainnet. No token acquisition required (WXETA minted free; pair sync permissionless). If treasury were off-chain/other L2, bridge to Ethereum via Relay/canonical bridge would cost more than the $0.0354 gross.",
+ "bridge_route_chain_to_eth": "Already on Ethereum: profit is USDT (0xdAC17F958D2ee523a2206206994597C13D831ec7). Exit USDT->ETH via Uniswap V3 WETH/USDT 0.05% pool 0x11b815efB8f581194ae79006d24E0d814B7697F6 (live balances 7,923,848.117597 USDT / 4,276.930930007056660227 WETH; 5 bps fee=$0.0000177) then unwrap WETH; est. 150,000 gas=$0.159848 > $0.035395 gross, net negative. Fallback hold USDT (already Ethereum) or Curve/1inch swap; gas still exceeds value. No cross-chain bridge.",
+ "private_mempool": "Ethereum mainnet public mempool is unsafe: initialize is permissionless and repeatable. Submit privately via Flashbots Protect REDACTED (default in run.sh --broadcast; /fast or ?hint=hash variants), MEV Blocker https://rpc.mevblocker.io, or bloXroute https://eth-protect.rpc.blxrbdn.com. Exact: forge script script/XetaExploit.s.sol:XetaExploit --rpc-url REDACTED --broadcast -vv. Copycat can initialize/mint/sync/drain the 35,430 raw USDT first; value at risk is $0.035, worst-case loss gas.",
+ "siblings": [
+  {
+   "target": "WXetaDiamond + WXETA facet (this finding)",
+   "chain": "Ethereum",
+   "address": "0xf9670d8720b8b2150c380452328a53D243A3cbf2 / 0x3802a712d24eabcfd825fc4dd508abc01e75753e",
+   "tvl_or_liquidity": "35,432 raw USDT ($0.0354) in official pair; no other DEX venue",
+   "estimated_extractable_usd": 0.035395,
+   "status": "LIVE unprivileged unbounded mint; one-shot gross $0.0354, net -$0.487; not loopable",
+   "evidence": "evidence/raw_eth_state_pin.json; evidence/exit_venues_onchain.json; evidence/economics.json"
+  },
+  {
+   "target": "BSC WXetaDiamond (same facet code)",
+   "chain": "BSC",
+   "address": "0x05c2dD9cf547C6cCCF91245346E6E1BC9926cae7; pair 0xf5a32e5e54a771b9d3c853143db74449b721c03b",
+   "tvl_or_liquidity": "totalSupply 991,509,760.42114558 WXETA; pair 10,722.972474 WXETA / 0.0765172915 BUSD",
+   "estimated_extractable_usd": 0.0764,
+   "status": "PATCHED: identical bytecode (facet 0x430a...) but selector 0xfe4b84df not mapped; initialize reverts 'DiamondBase: no facet found'; pair BUSD dust",
+   "evidence": "evidence/raw_eth_state_pin.json bsc_sibling; evidence/forge_fresh_fork.log test_negative_bsc_sibling_selector_removed"
+  },
+  {
+   "target": "XanaBridgeDiamond / XANABridgeFacet",
+   "chain": "Ethereum",
+   "address": "0x86108e466a7d5c2a678815a47862881f9370b181 / 0x15b3681a63085950798923eb233715e468c9c222",
+   "tvl_or_liquidity": "0 WXETA held; initialized; release onlyAuthorized",
+   "estimated_extractable_usd": 0,
+   "status": "NOT vulnerable to reinit (reverts already initialized); last functional deposit/release 2024-12-23, ownership transfer Feb 2025; no bridge route",
+   "evidence": "evidence/raw_eth_state_pin.json; evidence/etherscan_bridge_txlist.json"
+  },
+  {
+   "target": "Legacy XETA / BridgeLock / Safes / vestings",
+   "chain": "Avalanche",
+   "address": "BridgeLock 0xd0e27Ff46c5C2d6B3c39A3f0468Cdc4aC9fFcb1F; Safe 0xBa4b...; Safe 0x23D1...; XetaVesting 0x214585...",
+   "tvl_or_liquidity": "BridgeLock 663,246,694.72 XETA; Safe 1,010,996,916 XETA; Safe 6,237,660 XETA; vesting 4,875,000,000 old XETA",
+   "estimated_extractable_usd": 0,
+   "status": "No WXETA reinit; owner/threshold gated; separate legacy token; no unprivileged path found",
+   "evidence": "addresses/xana.json; evidence/siblings_overlap.json"
+  },
+  {
+   "target": "Same WXetaDiamond/facet addresses on other EVM chains",
+   "chain": "Base/Arbitrum/Optimism/Polygon/Avalanche/Fantom",
+   "address": "0xf9670d... / 0x3802...",
+   "tvl_or_liquidity": "0 code",
+   "estimated_extractable_usd": 0,
+   "status": "not deployed",
+   "evidence": "evidence/multichain_code_scan.json"
+  },
+  {
+   "target": "Duplicate/overlap check",
+   "chain": "all",
+   "address": "435 pocs/INDEX.csv + 416 prior EX reports",
+   "tvl_or_liquidity": "n/a",
+   "estimated_extractable_usd": 0,
+   "status": "only EX-418 matches; no prior EX report overlap or duplicate GO",
+   "evidence": "evidence/duplicate_overlap_check.json"
+  }
+ ],
+ "blockers": [
+  "Hard <$5 cap: the only exit is official Uniswap V2 WXETA/USDT pair 0x36f650cE22C00308c0DE01915a7d86e8EB2ACFCf holding 35,432 raw USDT; max swap output 35,430 raw = $0.0353946 (141x below $5). No other DEX/V2/V3/Sushi/Curve pool exists (evidence/exit_venues_onchain.json, DexScreener pairs=null, GeckoTerminal only this pair).",
+  "All-in net negative: fresh attack gas 340,462 x 663,774,934 wei = $0.362816; USDT->ETH exit ~150,000 gas=$0.159848 + 5 bps fee $0.0000177; net -$0.487287. Even at dossier gas price 197,555,527 wei net is -$0.120181; at zero gas gross $0.0354 still < $5.",
+  "Not loopable/time-accruing: pair USDT drains to 2 raw in one tx; repeated initialize/mint creates only worthless WXETA with no exit; cumulative profit capped at $0.0354 forever; no epochs/rewards/vesting/referral. Break-even vs fresh gas needs pair USDT >= ~$0.5227 (14.8x current).",
+  "No latent live venue/bridge: BSC sibling patched (selector 0xfe4b84df unmapped; pair 0.0765 BUSD dust); Ethereum bridge initialized, 0 WXETA, release onlyAuthorized, last functional activity 2024-12-23; off-chain CEX listing is UNVERIFIED/not an on-chain executable exit. Any new WXETA liquidity >~$5.52 would be needed to flip to GO."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: owner diamondCut removes selector or upgrades facet, or source state changes",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight verifies diamond/facet code size+hash (0x885c.../0x430a...), facetAddress(0xfe4b84df)==facet, totalSupply==maxSupply, pair tokens; abort on mismatch"
+  },
+  {
+   "risk": "Market/exit: pair USDT drained by copycat or reserves change; only $0.0354 exists",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Preflight pair USDT >0; atomic constructor; private mempool; worst-case loss gas only"
+  },
+  {
+   "risk": "Execution: gas/basefee spike (Forge max-fee 1.43 gwei) or RPC/nonce failure",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Dry-run fork simulation; private RPC; atomic revert; gas cost ~$0.36-$0.80, no token principal at risk"
+  },
+  {
+   "risk": "MEV/front-run: public mempool observer sees repeatable initialize/mint and drains USDT first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Flashbots Protect default broadcast RPC; single atomic constructor; preflight abort if drained"
+  },
+  {
+   "risk": "Bridge: dormant XanaBridge relayer could be reactivated externally with authorized key",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Bridge initialized, holds 0 WXETA, release onlyAuthorized, last functional activity Dec 2024; no current on-chain path; monitor if relying on future liquidity"
+  },
+  {
+   "risk": "Regulatory/legal: unilateral mint/burn of WXETA; possible CEX deposit/listing treatment",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Read-only package; user legal review; no on-chain KYC; off-chain CEX not used"
+  },
+  {
+   "risk": "Counterparty/admin: diamond owner 0xccfe... or WXETA owner key can patch/burn/whitelist at will",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight codehash/facet mapping and ownable state; execute atomically; owner action not required by exploit"
+  },
+  {
+   "risk": "Token behavior: unbounded mint/burn; stale pair reserve1 2.828e32 vs actual 37.29M WXETA; any actor can sync",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Attack calls pair.sync() in same tx; verified 18-decimal standard WXETA source; preflight pair reserves/balances"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/XetaExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/WXetaFreshFork.t.sol",
+  "broadcast/unsigned_txs.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculate_economics.py",
+  "evidence/collect_exit_venues.py",
+  "evidence/collect_live_state.py",
+  "evidence/dossier_reconciliation.json",
+  "evidence/duplicate_overlap_check.json",
+  "evidence/economics.json",
+  "evidence/etherscan_bridge_txlist.json",
+  "evidence/etherscan_diamond_txlist.json",
+  "evidence/exit_liquidity_dexscreener.json",
+  "evidence/exit_liquidity_geckoterminal.json",
+  "evidence/exit_venues_onchain.json",
+  "evidence/facet_runtime_code.hex",
+  "evidence/flashloan_hypotheses.json",
+  "evidence/forge_fresh_fork.log",
+  "evidence/multichain_code_scan.json",
+  "evidence/negative_controls.json",
+  "evidence/prices_defillama.json",
+  "evidence/raw_eth_state_pin.json",
+  "evidence/siblings_overlap.json",
+  "evidence/source_wxe_facet_etherscan.json",
+  "evidence/unverified_notes.json",
+  "evidence/usdt_exit_probe.json",
+  "verdict.json"
+ ]
+}

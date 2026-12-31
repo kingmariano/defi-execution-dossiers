@@ -1,0 +1,52 @@
+EX-18 LIVE CALCULATIONS — Ethereum mainnet, pinned block 26682321 (2026-12-22T00:22:35Z)
+Prices (DefiLlama coins snapshot, defillama_prices.json):
+  ETH = $1482.7917134 (ts 1797899005)
+  RZR = $0.4236350798244579 (ts 1797898078)
+State (rpc_reads.txt): totalStaked=174087635622882362709041 wei (174,087.6356 RZR),
+AppStaking RZR balance=176,365.947288075862154208 RZR, lastId=427, resellFeeRate=1%
+(0.01e18), withdrawCooldownPeriod=259200s (3d), buyCooldownPeriod=86400s (1d),
+harbergerTaxRate=5%, underEmergencyPause=false.
+Uniswap V2 RZR/WETH pair reserves: 72,805.439767281466539029 RZR / 20.817184906614944011 WETH
+(token0 RZR, token1 WETH).
+
+A. Capital to arm a 1,000 RZR / 1,300 RZR-declared position:
+  Uniswap V2 exact-out for 1,000 RZR: amountIn WETH =
+    20.817184906614944011 * 1000 * 1000 / ((72805.439767281466539029 - 1000) * 997)
+    = 0.2907833229268544987307 WETH = $431.171102 (spot 1,000 RZR = $423.635080;
+    fee+slippage = $7.536022).
+  Gas measured at fork: createPosition 395,669; splitPosition 399,439; increaseAmount 143,658;
+  approve ~40,000 -> 984,766 gas setup (plus ~38k RZR approve in measured path; total 984,766
+  includes buffer). At live gas-price 75,002,072 wei (0.075 gwei):
+  984,766 * 75,002,072 wei = 7.386e13 wei = 0.00007386 ETH = $0.10954.
+  Minimum arm capital = $431.171102 + $0.10954 = $431.28 (fits $500; shortfall none).
+
+B. Victim-dependent gross economics (1,300 RZR declared sale):
+  Seller creates 1,000 RZR stake, splits 99% (keeps 990 RZR / declared 1,287 RZR),
+  restores 1,300 RZR declared on tiny token (~10 RZR amount) with increaseAmount(...,0,1287e18).
+  Buyer calls buyPosition(tokenId): buyer pays 1,300 RZR; seller receives 1,287 RZR
+  (13 RZR = 1% resell fee to burner, $5.5073); buyer receives ~10 RZR amount (10e18 +/- 2 wei).
+  Seller economic gain = 1,287 cash + 990 split stake - 1,000 initial = 1,277 RZR face
+    = 1,277 * $0.4236350798 = $540.9820.
+  Buyer economic loss = 1,300 paid - ~10 RZR received = ~1,290 RZR = $546.4893.
+  Seller cash immediately liquid = 1,287 RZR; retained 990 RZR is locked behind 3-day
+  withdraw cooldown (259,200s) unless sold as NFT to another buyer.
+  Note: the attacker could inflate declaredValue up to the victim's RZR balance/allowance
+  if a public pending buyPosition tx reveals it; the 1,300 RZR ticket above is the
+  reproducible dossier baseline, not an absolute per-victim cap.
+
+C. Realized DEX exit net at the 1,300 RZR ticket (assuming victim exists):
+  Sell 1,287 RZR on V2 pair: amountOut WETH = 20.8171849066*1287*997/(72805.4397673*1000+1287*997)
+    = 0.360532517539465717 WETH = $534.5946.
+  Sell 990 RZR: 0.278445566101467968 WETH = $412.8768.
+  Sum separate exits = $947.4714; DEX buy cost was $431.1711; gas $0.11; net ~ $516.19
+    (combined 2,277 RZR single sale instead gives 0.629479116 WETH = $933.3864, net ~$502.10).
+  Per-victim max_profit_usd recorded as ~$516.19 net at this documented ticket (face $540.98);
+  requires a live third-party buyer and real RZR exit liquidity (~$30.9k WETH side of pair).
+
+D. Loopability / gate:
+  loopable=false, loops=0. Cannot self-buy (reverts "Cannot buy your own position"); two
+  attacker addresses net lose 13 RZR ($5.51) + gas. Every extraction requires a distinct
+  third-party buyer tx. On-chain PositionSold history = 26 events all-time, latest block
+  23,882,144 (2025-11-26T09:52:11Z), none in the last ~2.9M blocks (~391 days); no direct
+  AppStaking txs in the 12,321 blocks before pin (latest 26,574,737, ~15 days old, completeUnstaking).
+  expected_profit_now_usd = $0 (no live victim/executable path now).

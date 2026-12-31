@@ -1,0 +1,108 @@
+{
+ "meta": {
+  "pinned_block": 39005436,
+  "pin_hash": "cff5ba164d5db16fbe50ffafc2c31f56f3deaa33b6a6365f8c28006a95a0c6c4",
+  "pin_timestamp_utc": "2026-12-30T01:58:16Z",
+  "dossier_block": 38691889,
+  "dossier_timestamp_utc": "2026-12-28T06:25:22Z",
+  "blocks_elapsed_since_dossier": 313547,
+  "chain_id": 5042
+ },
+ "state_at_pin": {
+  "block_number": 39005436,
+  "block_timestamp": 1798595896,
+  "treasury_usdcBalance": 330000,
+  "treasury_actual_usdc_balance": 330000,
+  "treasury_paused": false,
+  "treasury_humanReviewThreshold": 50000000,
+  "treasury_minConfidenceScore": 80,
+  "governor_proposalCount": 170,
+  "governor_executionDelay": 172800,
+  "governor_largeWithdrawalThreshold": 50000000,
+  "governor_largeWithdrawalVotingThreshold": 66,
+  "token_totalSupply": "15000000000000000000000000",
+  "deployer_nonce": 184,
+  "treasury_native_balance_wei": "330000000000000000",
+  "treasury_native_usdc_trapped": 0.33,
+  "eurc_mainnet_balance_trapped": 0.11,
+  "eurc_configured_pointer_code_size": 0,
+  "crowdfund_escrows_nonzero": [],
+  "faucet_get_live": {
+   "http_get": "https://www.syndaopro.xyz/api/faucet?wallet=0x...F00d&network=mainnet",
+   "response": {
+    "eligible": true,
+    "network": "mainnet",
+    "amount": 10
+   },
+   "post_invalid_probe": {
+    "status": 500,
+    "response": "Address \"0x\" is invalid."
+   },
+   "interpretation": "GET is read-only eligibility; POST invalid 0x fails after key check before any write; proves server signing key configured and faucet gives 10 sARC/24h"
+  },
+  "treasury_paused_raw": "False"
+ },
+ "exploit_economics": {
+  "gross_usdc": 0.33,
+  "gas_per_tx_calls": {
+   "delegate": 95742,
+   "propose": 351205,
+   "castVote": 90756,
+   "releaseMilestone": 744394,
+   "sum_calls": 1282097,
+   "tx_base_4x21000": 84000,
+   "total_gas": 1366097
+  },
+  "arc_gas_price_wei": 20000000000,
+  "gas_cost_usdc": 0.02732194,
+  "net_before_bridge_usdc": 0.30267806,
+  "bridge_roundtrip_estimate_usd": 0.05,
+  "net_after_bridge_estimate_usd": 0.25267806000000004,
+  "min_capital_usd": 1.05,
+  "min_capital_note": "~0.03 USDC Arc gas if already funded; $1.05 including ~1 USDC CCTP working balance plus Ethereum/Arc gas if funding from an ETH treasury",
+  "max_extractable_gross_usdc": 0.33,
+  "threshold_usd": 5.0,
+  "shortfall_to_threshold_usd": 4.69732194,
+  "repeatable": false,
+  "reason_not_repeatable": "Old releaseMilestone sets executedReleases[releaseKey]=true and proposalReleased[proposalId]=true; Treasury has 0.33 USDC and no other reachable USDC. New deposits would be required for another run."
+ },
+ "timing": {
+  "voting_duration_seconds": 120,
+  "execution_delay_seconds": 172800,
+  "calendar_if_start_T0": "2026-12-30T02:08:16Z",
+  "vote_end": "2026-12-30T02:10:16Z",
+  "executable_after": "2027-01-01T02:10:16Z",
+  "planned_release_with_buffer": "2027-01-01T02:14:16Z",
+  "maturity_days": 2.004,
+  "maturity_date": "2027-01-01T02:14:16Z",
+  "shorten_bypass": "No way to shorten: executionDelay=172800s immutable in deployed Governor; direct releaseMilestone requires state Succeeded which enforces block.timestamp >= endTime + executionDelay (docs/Governor.state). No secondary market/early exit."
+ },
+ "bridge": {
+  "eth_to_arc": {
+   "route": "Circle CCTP v2 burn-and-mint native USDC (Ethereum domain 0 -> Arc domain 26)",
+   "asset": "USDC (Arc native gas token; 18-decimal native interface, 6-decimal ERC20 at 0x3600...)",
+   "protocol_fee": "standard CCTP transfer protocol fee 0; fast-transfer optional fee applies only if chosen",
+   "time": "~15-20 min finality/attestation",
+   "min_amount": "no protocol minimum verified; use ~1 USDC working balance",
+   "eth_gas_estimate_usd": "~$0.01-0.05 at live ~0.04-0.05 gwei",
+   "fallback": "third-party USDC bridge to Arc (e.g. garc.app / basedprotocol.net listings) or keep USDC on Arc; no verified CEX Arc withdrawal route"
+  },
+  "arc_to_eth": {
+   "route": "Circle CCTP v2 burn native USDC on Arc (domain 26) -> mint on Ethereum (domain 0)",
+   "asset": "USDC then optional Uniswap V3 USDC/WETH swap to ETH",
+   "protocol_fee": "standard CCTP protocol fee 0",
+   "time": "~15-20 min",
+   "arc_gas": "~0.01 USDC",
+   "eth_mint_and_swap_gas_usd": "~$0.02 at live gas",
+   "fallback": "keep USDC on Ethereum (canonical treasury asset) or CEX"
+  }
+ },
+ "verdict_arithmetic": {
+  "gross_usd": 0.33,
+  "all_in_net_usd": 0.3027,
+  "expected_net_now_usd": 0.0,
+  "profit_at_maturity_usd": 0.3027,
+  "below_5_usd": true,
+  "shortfall_usd": 4.6973
+ }
+}

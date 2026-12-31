@@ -1,0 +1,46 @@
+Compiling 1 files with Solc 0.8.27
+Solc 0.8.27 finished in 7.25s
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> test/EX211Fresh.t.sol:48:31:
+   |
+48 |     function executeOperation(address asset, uint256 amount, uint256 premium, address, bytes calldata) external returns (bool) {
+   |                               ^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EX211Fresh.t.sol:82:5:
+   |
+82 |     function setUp() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 3 tests for test/EX211Fresh.t.sol:EX211FreshTest
+[PASS] test_aave_flashloan_feasible_exact_repay() (gas: 991357)
+Logs:
+  flashloan amount wei: 1000000000000
+  Aave premium wei: 500000000
+  receiver WETH remaining after repay: 75749016707846
+  router WETH after flashloan drain: 0
+
+[PASS] test_fresh_comparators_keep_preexisting_WETH() (gas: 997878)
+Logs:
+  comparator: 310385864632228848113621436866752512136459648391
+  preRouterWETH: 48639947465180
+  postRouterWETH: 48639947465180
+  comparator: 917484937401297697132825129694278534432026064339
+  preRouterWETH: 48639785940861
+  postRouterWETH: 48639785940861
+
+[PASS] test_fresh_legacy_router_drain() (gas: 325120)
+Logs:
+  Router WETH before: 76749516707846
+  out: 76749516707846
+  attacker WETH final: 76749516707846
+  attacker net WETH vs input: 75749516707846
+  router WETH after: 0
+  router USDC stranded: 1531
+  gas swapExactIn: 180269
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 549.76ms (1.38s CPU time)
+
+Ran 1 test suite in 553.00ms (549.76ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

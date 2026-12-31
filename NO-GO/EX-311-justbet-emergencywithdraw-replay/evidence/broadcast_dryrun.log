@@ -1,0 +1,39 @@
+No files changed, compilation skipped
+Traces:
+  [1014862] → new EmergencyWithdrawScript@0x9f7cF1d1F558E57ef88a59ac3D47214eF25B6A06
+    └─ ← [Return] 5069 bytes of code
+
+  [57407] EmergencyWithdrawScript::run()
+    ├─ [0] VM::envAddress("ATTACKER") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envUint("AMOUNT_WEI") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envUint("EPOCH") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("PROOF_HEX", "") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [0] VM::envOr("BROADCAST_MODE", "NO") [staticcall]
+    │   └─ ← [Return] <env var value>
+    ├─ [7264] 0xD75a51364440dAF83B78B9888D2b8F28eaC0D280::currentEpoch() [staticcall]
+    │   ├─ [2383] 0x3A343BF868bebFDE7fBeAc8FDA2e4dCcef419DFE::currentEpoch() [delegatecall]
+    │   │   └─ ← [Return] 63150 [6.315e4]
+    │   └─ ← [Return] 63150 [6.315e4]
+    ├─ [7386] 0xD75a51364440dAF83B78B9888D2b8F28eaC0D280::merkleRoots(63136 [6.313e4]) [staticcall]
+    │   ├─ [2502] 0x3A343BF868bebFDE7fBeAc8FDA2e4dCcef419DFE::merkleRoots(63136 [6.313e4]) [delegatecall]
+    │   │   └─ ← [Return] 0x64235f2676b0b2b24cf98dd4df628cf2ac261a811749e7b5fe46208b3d64792b
+    │   └─ ← [Return] 0x64235f2676b0b2b24cf98dd4df628cf2ac261a811749e7b5fe46208b3d64792b
+    ├─ [7612] 0xD75a51364440dAF83B78B9888D2b8F28eaC0D280::emergencyWithdrawn(0x000000000000000000000000000000000000dEaD, 63136 [6.313e4]) [staticcall]
+    │   ├─ [2725] 0x3A343BF868bebFDE7fBeAc8FDA2e4dCcef419DFE::emergencyWithdrawn(0x000000000000000000000000000000000000dEaD, 63136 [6.313e4]) [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [7314] 0xD75a51364440dAF83B78B9888D2b8F28eaC0D280::paused() [staticcall]
+    │   ├─ [2433] 0x3A343BF868bebFDE7fBeAc8FDA2e4dCcef419DFE::paused() [delegatecall]
+    │   │   └─ ← [Return] false
+    │   └─ ← [Return] false
+    ├─ [2584] 0xD77B108d4f6cefaa0Cae9506A934e825BEccA46E::balanceOf(0xD75a51364440dAF83B78B9888D2b8F28eaC0D280) [staticcall]
+    │   └─ ← [Return] 33110573521665967898021884 [3.311e25]
+    ├─ emit Preflight(attacker: 0x000000000000000000000000000000000000dEaD, chainId: 42161 [4.216e4], currentEpoch: 63150 [6.315e4], requestedEpoch: 63136 [6.313e4], root: 0x64235f2676b0b2b24cf98dd4df628cf2ac261a811749e7b5fe46208b3d64792b, alreadyWithdrawn: false, paused: false, amount: 1000000000000000000 [1e18], escrowWinrBalance: 33110573521665967898021884 [3.311e25], proofBytes: 0)
+    └─ ← [Revert] ABORT: NO_PROOF_SUPPLIED - off-chain own-leaf Merkle proof unavailable; NO-GO blocker
+
+
+Error: script failed: ABORT: NO_PROOF_SUPPLIED - off-chain own-leaf Merkle proof unavailable; NO-GO blocker

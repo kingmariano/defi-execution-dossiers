@@ -1,0 +1,102 @@
+{
+  "ex_id": "EX-184",
+  "protocol": "OneDollarDCAE",
+  "chain": "Arbitrum One (42161)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 536380990,
+  "state_checked_at": "2026-12-24T19:53:30Z",
+  "min_capital_usd": 27.25,
+  "flashloan_feasible": false,
+  "flashloan_provider": "Aave V3 Arbitrum Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD USDC live 19,989,475.218631 USDC (aToken 0x724dc807b04555b71ed48a6896b6F41593b8C637; 5 bps; 27-USDC fee 0.0135 USDC fork test PASS); Balancer V2 Vault 6,995.514382 USDC; Uni V3 0.05%/0.3% pools 3,111,740.76/285,977.40 USDC; conditional 27-USDC flashloan only after third-party victim deposit; self-funded 1027 USDC exit 1,021.360117 cannot repay",
+  "flashloan_fee_usd": 0.0135,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.0,
+  "max_profit_usd": 0.0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Across Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A: live 0.005 ETH quote fee 0.000004963339 ETH, output 0.004995037 ETH, ~2s, min 0.000324448 ETH; fallback canonical Arbitrum Delayed Inbox 0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f depositEth ~10min L1 gas only; ETH is native Arbitrum gas token",
+  "bridge_route_chain_to_eth": "Across Arbitrum SpokePool 0xe35e9842fceaCA96570B734083f4a58e8F7C5f2A -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: live 0.005 ETH quote fee 0.000023687106 ETH, output 0.004976313 ETH, ~6s, min 0.000324448 ETH; fallback canonical 7-day Outbox 0x0B9857ae2D4A3DBe74ffe1d7DF045bb7F96E4840; WETH->USDC via Uni V3 0.05% pool 0xC6962004f452bE9203591991D15f6b388e09E8D0 then Across",
+  "private_mempool": "Arbitrum One Nitro centralized sequencer has no public pending-tx mempool and no verified Flashbots Protect/MEV Blocker endpoint on 42161; submit via trusted private RPC or own node; executeInvestment is atomic/permissionless and first caller wins -> private ordering needed to avoid copycat",
+  "siblings": [
+    "OneDollarDCAE primary 0xA87619dEFaa9b63F5D78eA69a4fBAdEa7341347e (Arbitrum 42161): 0.001087 WETH, 0 USDC, 0 valid funded investors; $0 live, conditional ~$81 on future 1000 USDC victim; immutable codehash 0x4d04897c...",
+    "DCAE token 0x0c083720131a22F576815EE6a691C7Ed94E86Ab3 (Arbitrum 42161): all Uniswap V3 DCAE/WETH and DCAE/USDC fee-tier pools are zero address; no market, $0 exit",
+    "Deployer/factory siblings: none found in repo/EX dossiers or dossier lineage; deployer 0x73f584... nonce 3 created only Oracle, main, DCAE"
+  ],
+  "blockers": [
+    "No live funded batch at pin 536380990: totalUsers=2, both batch-1 users balance=0, contract USDC=0; executeInvestment(1) reverts 'No funds to invest' (fork test PASS)",
+    "Trigger requires a third-party depositUSDC into batch 1; cannot be manufactured permissionlessly and no live victim exists",
+    "Self-funded 1027 USDC (27 fillers + 1000 self) returns only 1,021.360117 USDC after Uni V3 0.05% exit (loss $5.64) + ~$0.37 gas + $0.5135 Aave fee, even after max DCAE burn recovery; DCAE has no DEX market ($0 realizable)",
+    "Dossier profit $80.63 was conditional on a synthetic 1000 USDC victim; live expected net now is $0.00; dossier batches(1).nextInvestmentTime differed (1,746,370,813 vs live 1,779,525,113) but both elapsed"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract / no funded batch (executeInvestment reverts or state changed)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Preflight scans getUsersInfo(1) for balance>=investAmount and aborts; fork-verified live revert; codehashes checked in submit.sh/script"
+    },
+    {
+      "risk": "Market (WETH/ETH price and exit slippage)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Uni V3 USDC/WETH 0.05% pool 3.11M USDC; fork exit 0.054172955 WETH -> 83.039289 USDC; conditional margin ~$81 vs ~32 bps fee"
+    },
+    {
+      "risk": "Execution (gas spike, slot ordering, tx landing late)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Arbitrum base fee 0.020254 gwei; 15.7M gas PoC ~$0.32; private RPC and atomic caller path; preflight codehash/chain-id checks"
+    },
+    {
+      "risk": "MEV/front-running/copycat",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No public Arbitrum mempool; submit via trusted private RPC/own node; first-caller atomic path; attacker loses only gas if copied"
+    },
+    {
+      "risk": "Bridge (Across/canonical failure or fee change)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Across 0.005 ETH quote ~2s inbound/~6s outbound with min/max; canonical Delayed Inbox/Outbox fallback"
+    },
+    {
+      "risk": "Regulatory/legal (DCA/token compliance)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Read-only package, permissionless contract, no mixer; do not operate where prohibited"
+    },
+    {
+      "risk": "Counterparty/admin (upgrade, role)",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Main has no owner/proxy; DCAE owner only main; immutable codehash verified"
+    },
+    {
+      "risk": "Token behavior (DCAE illiquid / burn cap)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "DCAE DEX pools all zero; burn capped by contract own wETH accounting/supply share; base profit on WETH caller credit"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/script/Ex184Execute.s.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/fork_test_OneDollarFresh.t.sol",
+    "evidence/fork_test_all.log",
+    "evidence/prices_bridge.json",
+    "evidence/raw_rpc_arbitrum_pin536380990.json"
+  ]
+}

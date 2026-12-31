@@ -1,0 +1,59 @@
+{
+  "1_atomic_flashloan_required_asset": {
+    "required_asset": "UDO",
+    "providers": [
+      {
+        "provider": "Biswap V2 UDO/BUSD pair 0x1F9E3432a89E53dA95AC85c76CCb129841166e69",
+        "interface": "pair.swap(q,0,caller,data) -> BiswapCall callback; token0=UDO, token1=BUSD",
+        "live_reserve_udo": "124435.928772493 UDO (raw 124435928772493 at block 142463071)",
+        "fee": "swapFee()=2/1000 = 0.2%; exact repay ceil(q*1000/998)",
+        "max_borrow_tested": "124435928772492 raw (reserve-1 wei)",
+        "fee_udo_at_max": "249.37 UDO approx (raw repay exact)"
+      },
+      {
+        "provider": "PancakeSwap V2 UDO/BUSD pair 0x364952dC20b5720b7fd3e73141cF6A85d9af8643",
+        "interface": "pair.swap(q,0,caller,data) -> pancakeCall callback; token0=UDO, token1=BUSD; verified PancakePair source",
+        "live_reserve_udo": "4632.107743516 UDO (raw 4632107743516 = 4,632.107743516 UDO)",
+        "fee": "25/10000 = 0.25%; exact repay ceil(q*10000/9975)",
+        "max_borrow_tested": "4632107743515 raw (reserve-1 wei)",
+        "fee_udo_at_max": "11.61 UDO approx"
+      }
+    ],
+    "combined": {
+      "borrow_udo": "129068.036516007 UDO",
+      "fee_udo": "260.979891334 UDO",
+      "fee_usd_at_live_price": 0.02704,
+      "repayment_path": "Same tx nested flash swaps; stake all UDO in Staking -> sUDO; clear backlog via Distributor.distribute; Staking.rebase twice; unstake sUDO; repay Pair2 in UDO then Pair1 in UDO; sell leftover UDO optimally across both pairs for BUSD.",
+      "fork_proof": "evidence/UnusDaoForkTest.t.sol / fork_test_scenarios.log: N=155 leftover 4142.685122305 UDO -> 0.417435415323632309 BUSD; N=3186 -> 6.577168448707980067 BUSD; N=5500 -> 9.180584159403349148 BUSD; udo_left=0; gas 4.77m / 43.32m / 72.76m."
+    },
+    "result": "FEASIBLE (both pairs, atomic); flashloan is required for full share without capital; gas-only capital alternative exists."
+  },
+  "2_acquisition_only_flashloan": {
+    "tested": "Borrow BUSD/USDT to buy UDO on DEX, or borrow UDO directly",
+    "result": "Not superior: UDO DEX liquidity is only 129,068 UDO total across both BUSD pairs; acquiring UDO with own BUSD costs BUSD side and roundtrip pays two 0.25% swap fees plus price impact; direct nested UDO flash swap costs 0.2%/0.25% in-kind fee and needs no principal. No separate lending market for UDO.",
+    "verdict": "feasible alternative but dominated; flash-swap UDO is used."
+  },
+  "3_lp_receipt_pt_token_flashloan": {
+    "tested": "LP tokens of UDO pairs; sUDO token; sUDO/BUSD pair 0x6e49031418a1f254e6fd6e280c0ec7a44bcc481b",
+    "sUDO_BUSD_reserves": "109.985653644 sUDO / 0.003568595199607358 BUSD (token0=sUDO, token1=BUSD)",
+    "result": "No lending market for LP/receipt tokens; sUDO/BUSD pair holds only 110 sUDO (0.0024% of 4.598m circulating sUDO) and $0.0036 BUSD exit. Flash-borrowing 109.98 sUDO would capture ~0.0024% of minted rewards (~$0.00001) and cannot repay if rewards < fee; not viable/helpful. LP tokens do not confer UDO or sUDO control.",
+    "verdict": "NOT APPLICABLE/NEGLIGIBLE."
+  },
+  "4_flashloan_collateralized_loop": {
+    "tested": "Borrow UDO against collateral in BSC money markets or loop flash stake",
+    "live_reads": "Aave V3 Pool BSC 0x6807dc923806fE8Fd134338EABCA509979a7e0cB UDO balance 0; Balancer Vault BSC 0xBA12222222228d8Ba445958a75a0704d566BF2C8 UDO 0; Venus Comptroller 0xfD36E2c2a6789Db23113685031d7F16329158384 UDO 0; DODO proxy no code; UDO balance of major venues 0; no UDO reserve/liquidity.",
+    "result": "No UDO lending liquidity or receipt market; flash-stake itself does not require collateral. Own capital unnecessary for execution (gas ~$1-2) but time-gated accumulating backlog is the binding constraint.",
+    "verdict": "IMPOSSIBLE/UNAVAILABLE on BSC; not needed."
+  },
+  "5_cross_chain_non_atomic_variant": {
+    "result": "Only BSC deployment; DefiLlama UnusDao chain = Binance; early family on BSC has fake fBUSD/no DEX market. Atomic exploit is feasible; non-atomic alternative is to fund BNB via LiFi/Relay, wait 151.8 days for backlog N>=3186, then execute one atomic flash-swap tx. No cross-chain substitute.",
+    "verdict": "Atomic feasible; non-atomic wait/funding route documented."
+  },
+  "final_determination": {
+    "type": "feasible",
+    "provider": "Biswap V2 UDO/BUSD pair + Pancake V2 UDO/BUSD pair nested flash-swaps",
+    "fee_usd": 0.027,
+    "repayment": "129,068.036516007 UDO principal + 260.979891334 UDO in-kind fee = 129,329.016407341 UDO repaid inside callback; leftover UDO sold to BUSD",
+    "net_after_fee_at_maturity": "5.00055 USD at N=3186 (net of gas/funding/exit); 6.8886 USD at N=5500 max"
+  }
+}

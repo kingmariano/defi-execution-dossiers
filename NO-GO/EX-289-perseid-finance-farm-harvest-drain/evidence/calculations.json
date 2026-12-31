@@ -1,0 +1,62 @@
+{
+  "ex_id": "EX-289",
+  "pin_block": 37384070,
+  "pin_timestamp_utc": "2026-12-30T01:35:15Z",
+  "pin_hash": "0x4ebc8453564017a5161f4e134b14799e7bf84c46d7adffc2c86018240d2761d2",
+  "gas_price_wei": 120107,
+  "tokens": {
+    "farm_ped_balance_raw": "18480744311445967855686808",
+    "farm_ped_balance": "18480744.311445967855686808",
+    "staker_userInfo_amount_raw": "896381299124309029192989",
+    "staker_rewardDebt_raw": "6324111880639292821553116",
+    "staker_pending_first_call_raw": "92300103446629784131891",
+    "staker_pending_after_first_raw": "5133129587268738084548006"
+  },
+  "harvest_sequence": [
+    {"call": 1, "paid_raw": "92300103446629784131891", "farm_left_raw": "18388444207999338071554917"},
+    {"call": 2, "paid_raw": "5133129587268738084548006", "farm_left_raw": "13255314620730599987006911"},
+    {"call": 3, "paid_raw": "5133129587268738084548006", "farm_left_raw": "8122185033461861902458905"},
+    {"call": 4, "paid_raw": "5133129587268738084548006", "farm_left_raw": "2989055446193123817910899"},
+    {"call": 5, "paid_raw": "2989055446193123817910899", "farm_left_raw": "0"}
+  ],
+  "total_drained_ped": "18480744.311445967855686808",
+  "payout_recipient": "to address only (existing staker); caller receives 0 (fresh fork proof KEEPER 0 before/after; fresh harvest(1,self) pays 0)",
+  "attacker_access": {
+    "fresh_deposit_reverts": true,
+    "fresh_withdraw_reverts": true,
+    "revert_reason": "Farm: not start yet",
+    "tokenPerBlock": 0,
+    "existing_stake_required": true,
+    "attacker_expected_profit_usd": 0.0,
+    "attacker_max_profit_usd": 0.0
+  },
+  "exit_liquidity": {
+    "pool": "0x47ED4E0a52716e91a4F37914b04B2252B5B5fcDF",
+    "ped_reserve_raw": "9959121466009116056447461",
+    "ped_reserve": "9959121.466009116056447461",
+    "usdt_reserve_raw": "4817651",
+    "usdt_reserve_usd": 4.817651,
+    "state_liquidity_word": 0,
+    "state_liquidityX_word": 0,
+    "max_gross_realizable_usd": 4.817651,
+    "note": "Even if the zero active liquidity somehow allowed a swap, the pool holds only 4.817651 USDT total (<$5) before gas/bridge."
+  },
+  "gas_cost": {
+    "first_harvest_gas_measured": 91590,
+    "five_calls_upper_bound_gas": 460000,
+    "l2_gas_cost_eth": 0.0000000552,
+    "l2_gas_cost_usd_at_eth_1541": 0.000085,
+    "l1_data_fee_per_100_bytes_wei": 150207056628,
+    "five_tx_l1_fee_wei": 751035283140,
+    "l1_fee_usd": 0.001157,
+    "total_gas_usd_estimate": 0.001242
+  },
+  "bridge_quotes_relay": {
+    "eth1_to_scroll_0.001_eth": {"input_usd": 1.541492, "out_eth": "0.000959874053236407", "out_usd": 1.479638, "impact_usd": 0.061854, "eta_min": 2},
+    "scroll_to_eth1_0.001_eth": {"input_usd": 1.541492, "out_eth": "0.000984528296703747", "out_usd": 1.517642, "impact_usd": 0.023850, "eta_min": 4},
+    "usdc_scroll_to_eth_5": {"out_raw": 4948731, "out_usd": 4.947860, "impact_usd": 0.050920, "eta_min": 4}
+  },
+  "min_capital": {"principal_usd": 0, "gas_dust_usd": 0.01, "eth_treasury_funding_quote_usd": 1.541492, "fits_500_budget": true},
+  "verdict": "NO-GO",
+  "decisive_reason": "Requires private key of an existing pool-1 staker (fresh deposit/withdraw disabled; harvest pays to=staker not caller). Second blocker: PED realizable value <= 4.817651 USDT gross (<$5) due only PED market having just 4.817651 USDT and zero active liquidity."
+}

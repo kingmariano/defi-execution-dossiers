@@ -1,0 +1,272 @@
+== EX-301 Tetu Pawnshop preflight (read-only) ==
+chain_id=137 head_block=99932973 head_timestamp=1798604995 age_s=0 pin_block=0
+shop_MAIN codehash_ok=0x9814a6fa6391cf1c8fb36e9367a2e1a7f856d431b4f34c8d8adfe97a3d2e60e7
+shop_102A codehash_ok=0x416452b73bd907497987e2c6ec69869df282f7d74f89683e6bbb8793ecd6551e
+shop_103B codehash_ok=0x80697e3b52d96795c24753f80ba9066c0a44df28d032ddf39c1dce94a5e2f7f0
+shop_105B codehash_ok=0x847e73dded9d4a22e697403daa41469a02b187187cade1264b15a082853e39aa
+all_12_target_balances_ok
+balancer_fee=0 and five-token liquidity sufficient
+[dry-run] Fork verification at PIN_BLOCK=0 (0=latest)
+No files changed, compilation skipped
+
+Ran 6 tests for test/TetuFork.t.sol:TetuForkTest
+[PASS] test_atomic_single_tx_flashloan_drain() (gas: 11078476)
+Logs:
+  atomic_deploy_tx_gas: 13568416
+  final_usdc_e: 13452259
+  final_usdt: 3100010
+  final_dai: 1600000000000000
+  final_uni: 1100000000000000100
+  final_wpol: 1000000000000000000
+  final_tetu: 1999506400000000000008
+
+[PASS] test_exit_swaps_to_native_usdc() (gas: 11888296)
+Logs:
+  exit_swap_gas: 1023808
+  final_native_usdc: 21557188
+  leftover_dai: 1600000000000000
+
+[PASS] test_live_pin_state() (gas: 109984)
+Logs:
+  fork_block: 99932975
+
+[PASS] test_non_owner_cannot_call_drain_run() (gas: 2295042)
+[PASS] test_restricted_shop_reverts_not_allowed() (gas: 85790)
+[PASS] test_state_check_reverts_after_drain() (gas: 13143453)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 15.35s (15.21s CPU time)
+
+Ran 1 test suite in 15.35s (15.35s CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+[dry-run] Build + size check (no broadcast)
+No files changed, compilation skipped
+
+╭--------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract           | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++======================================================================================================+
+| TetuAtomicDeployer | 162              | 11,147            | 24,414             | 38,005              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| TetuPawnshopDrain  | 10,086           | 10,306            | 14,490             | 38,846              |
+╰--------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[reentrancy-no-eth]: external call can be reentered before `_inFlash` is updated
+    ╭▸ src/TetuPawnshopDrain.sol:276:14
+    │
+276 │         if (!IERC20Like(token).approve(spender, 0)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_inFlash` is updated
+    ╭▸ src/TetuPawnshopDrain.sol:277:14
+    │
+277 │         if (!IERC20Like(token).approve(spender, type(uint256).max)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-no-eth]: external call can be reentered before `_inFlash` is updated
+    ╭▸ src/TetuPawnshopDrain.sol:142:9
+    │
+142 │         IBalancerVaultLike(VAULT).flashLoan(address(this), tokens, amounts, "");
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:276:14
+    │
+276 │         if (!IERC20Like(token).approve(spender, 0)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:277:14
+    │
+277 │         if (!IERC20Like(token).approve(spender, type(uint256).max)) revert TransferFailed();
+    │              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:281:23
+    │
+281 │         uint256 bal = IERC20Like(token).balanceOf(address(this));
+    │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:283:18
+    │
+283 │             if (!IERC20Like(token).transfer(owner, bal)) revert TransferFailed();
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:276:53
+    │
+276 │         if (!IERC20Like(token).approve(spender, 0)) revert TransferFailed();
+    │                                                     ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:277:69
+    │
+277 │         if (!IERC20Like(token).approve(spender, type(uint256).max)) revert TransferFailed();
+    │                                                                     ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:283:58
+    │
+283 │             if (!IERC20Like(token).transfer(owner, bal)) revert TransferFailed();
+    │                                                          ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:198:18
+    │
+198 │             if (!IERC20Like(tokens[i]).transfer(VAULT, owed)) revert TransferFailed();
+    │                  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/TetuPawnshopDrain.sol:198:63
+    │
+198 │             if (!IERC20Like(tokens[i]).transfer(VAULT, owed)) revert TransferFailed();
+    │                                                               ━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ src/TetuPawnshopDrain.sol:167:9
+    │
+167 │ ┏         IUniswapV2RouterLike(QUICKSWAP_ROUTER).swapTokensForExactTokens(
+168 │ ┃             AMT_TETU,
+169 │ ┃             100_000, // max 0.10 USDC.e; expected ~0.021 USDC.e
+170 │ ┃             path,
+171 │ ┃             address(this),
+172 │ ┃             block.timestamp
+173 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:208:13
+    │
+208 │         if (IERC20Like(USDC_E).balanceOf(SHOP_105B) != 8_360_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:209:13
+    │
+209 │         if (IERC20Like(USDC_E).balanceOf(SHOP_102A) != 5_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:210:13
+    │
+210 │         if (IERC20Like(USDC_E).balanceOf(SHOP_103B) != 113_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:212:13
+    │
+212 │         if (IERC20Like(USDT).balanceOf(SHOP_105B) != 1_100_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:213:13
+    │
+213 │         if (IERC20Like(USDT).balanceOf(SHOP_102A) != 1_000_010) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:214:13
+    │
+214 │         if (IERC20Like(USDT).balanceOf(SHOP_103B) != 1_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:216:13
+    │
+216 │         if (IERC20Like(DAI).balanceOf(SHOP_102A) != 1_600_000_000_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:217:13
+    │
+217 │         if (IERC20Like(UNI).balanceOf(SHOP_105B) != 1_100_000_000_000_000_100) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:218:13
+    │
+218 │         if (IERC20Like(WPOL).balanceOf(SHOP_105B) != 1_000_000_000_000_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:220:13
+    │
+220 │         if (IERC20Like(TETU).balanceOf(SHOP_105B) != 591_750_000_000_000_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:221:13
+    │
+221 │         if (IERC20Like(TETU).balanceOf(SHOP_102A) != 11_002_200_000_000_000_004) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:222:13
+    │
+222 │         if (IERC20Like(TETU).balanceOf(SHOP_103B) != 397_001_000_000_000_000_000) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:236:13
+    │
+236 │         if (IERC20Like(token).balanceOf(shop) != amount) revert StateChanged();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ src/TetuPawnshopDrain.sol:272:13
+    │
+272 │         if (IERC20Like(token).balanceOf(shop) != 0) revert DrainFailed();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+DRY-RUN COMPLETE. Expected net now ~$21.30 after gas/bridge/DEX costs (gross exit ~21.56 USDC).

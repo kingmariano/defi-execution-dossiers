@@ -1,0 +1,119 @@
+{
+  "ex_id": "EX-34",
+  "protocol": "Delta (DeltaLadderManager V4 M-01 ghost-position beneficiary record)",
+  "chain": "BSC / Arc / Robinhood Chain (+ Base/Elysium controls)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 140736546,
+  "state_checked_at": "2026-12-22T00:26:00Z",
+  "min_capital_usd": 0.1,
+  "flashloan_feasible": false,
+  "flashloan_provider": "",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum ETH -> LiFi Layerswap to BSC native BNB: 0.01 ETH ($14.8557) -> $14.8134, fees $0.0371 LiFi fixed + $0.007825 LayerSwap, source gas $0.0194, ~21s, slippage 0.5%. Fallback: Binance CEX ETH deposit (dust 0.0000003 ETH) -> trade ETH to BNB -> withdraw BNB on BSC (fee 0.00001 BNB, min 0.0001 BNB, depositDust 0.0002 BNB, minConfirm 1, enabled).",
+  "bridge_route_chain_to_eth": "BSC BNB -> LiFi RelayDepository to Ethereum ETH: 0.01 BNB ($4.4098) -> $4.3444, fees $0.0110 LiFi fixed + $0.0046 relayer gas + $0.0292 service, source gas $0.0029, ~5s. Fallback: Binance BNB BSC deposit -> sell BNB to ETH/USDC -> withdraw ETH on Ethereum (fee 0.00015 ETH, min 0.001 ETH) or USDC (fee 0.7, min 3). No profit to repatriate.",
+  "private_mempool": "BSC: bloXroute BSC Protect https://bsc.rpc.blxrbdn.com (chain 56), 48 Club privacy RPC https://privacy.bsc-rpc.com or https://rpc.48.club/personal prefix, or eth_sendPrivateTransaction to https://puissant-builder.48.club/; fallback PancakeSwap MEV Guard https://bscrpc.pancakeswap.finance. Base: Flashbots Protect REDACTED / MEV Blocker https://rpc.mevblocker.io. Arc and Robinhood Chain have NO public mempool (single sequencer FIFO; Robinhood sequencer https://sequencer.mainnet.chain.robinhood.com and feed wss://feed.mainnet.chain.robinhood.com).",
+  "siblings": [
+    "BSC DeltaLadderManagerV4 0xc774edbEaf3e190b8fE9B9EBC753b58408949430: live unpaused, code 24,248 B sha256 a8c19d20..., TVL $1,020.01, manager 106.374 USDT + 0.021 USDC, pre-fix, fresh fork 140736546 reproduces with synthetic victim; 0 extractable now",
+    "Arc manager 0xc6F0E707574Fce5Da8B125edD9529DbAF985e62A: live unpaused, code 23,687 B sha256 543d5d9c... (addresses/delta.json 11,254/0cece2 is wrong), TVL $16.72, USDC 15.565373; pre-fix; 0 extractable now",
+    "Robinhood Chain managers v1-v9 (0x6468...FeD4, 0xC594...B418, 0x5cA6...295D, 0xAC6a...2D98, 0x077A...9e91, 0xf321...3497, 0x56Bf...836c, 0xbCb9...d5FB, 0x8355...1ce4): all unpaused pre-fix, TVL $50,324.19 + staking $60,274.81, WETH ~0.06098 + USDG ~231; 0 extractable now",
+    "Base old 0xc774edbEaf3e190b8fE9B9EBC753b58408949430: paused openPaused=true, 24,248 B; Base new fixed 0x40415bDB5FBe2EB13b60217920cB4B173C910199 (24,434 B): live fork 73553324 proves ghost beneficiary=0x0 and close reverts",
+    "Elysium V4 proxy 0xb82F12DBc567596Ac144C1AE5B5cAbd8559840da impl 0x897a0c1bb6fd3f7396372bee51ac24071610d053: fixed, TVL $36,703.67; V3 managers not affected",
+    "No other EX dossier covers Delta (grep over extractables/ shows only EX-34)"
+  ],
+  "blockers": [
+    "Victim action gate: theft requires victim to accept attacker's ghost NFT, add their own liquidity, and transfer/approve NFT to manager; no permissionless trigger",
+    "No live funded ghost positions or victims at pinned blocks; manager TVL $148,381.43 incl staking is legitimate custody, not ghost-accessible; expected permissionless profit $0",
+    "Attacker ghost alone has zero liquidity and closeV4Batch reverts unless NFT is custodied by manager and funded; attacker cannot pull manager token balances/fees",
+    "Social-engineering/custody-confusion scheme, not protocol-funded extraction; legal/regulatory risk dominates",
+    "Setup gas/dust loss ~$0.064 BSC / ~$0.10-0.15 from ETH with no revenue; Base old paused and Base new/Elysium fixed"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner 0xb1c2...9E69 pauses openV4 or changes manager; Elysium proxy admin upgrade (fixed deployment)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Preflight chain id, code hash, openPaused false; monitor owner; do not target fixed proxies"
+    },
+    {
+      "risk": "Smart contract: fixed manager (Base new/Elysium) has no ghost beneficiary; targeting wrong chain loses gas",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Code hash and fixed control test: idsLength 1, ownerOfV4(ghost)=0, close reverts; use only unpaused BSC/Arc/RH if ever"
+    },
+    {
+      "risk": "Smart contract: ghost has zero liquidity and manager does not hold NFT; closeV4Batch reverts without victim transferring NFT",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "None permissionlessly; fork negative controls confirm revert; decisive NO-GO"
+    },
+    {
+      "risk": "Market/victim: victim must voluntarily supply valuable real tokens to ghost; attacker token is worthless; victim can refuse",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No permissionless way to force; value entirely victim-funded; expected profit now $0"
+    },
+    {
+      "risk": "Execution: social engineering victim to accept NFT, add liquidity via Permit2, transfer/approve NFT to manager; victim can revoke/keep",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "No on-chain trigger; not guaranteed; fraudulent conduct; NO-GO"
+    },
+    {
+      "risk": "MEV/copycat: public mempool on BSC exposes callback token/openV4; copier can recreate or sandwich victim liquidity; no public mempool on Arc/RH",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "BSC bloXroute/48Club private RPC or eth_sendPrivateTransaction; Arc/RH sequencer FIFO; beneficiary record blocks copier close"
+    },
+    {
+      "risk": "Execution/gas/key handling: setup gas/dust loss ~$0.064 BSC ($0.10-0.15 from ETH), wrong chain/nonce/RPC error",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Dry-run default; chain-id/openPaused preflight; CONFIRM_BROADCAST gate; key only via env; do not broadcast"
+    },
+    {
+      "risk": "Bridge/CEX funding: LiFi/Cex fixed fees ~$0.04-0.08 on dust, min deposits 0.0002 BNB/0.0001 BNB withdraw, bridge/CEX outage",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Minimal amount; direct Binance BNB BSC withdrawal or tested LiFi quote; NO-GO means skip funding"
+    },
+    {
+      "risk": "Regulatory/legal: fraud/social-engineering/theft liability, KYC on CEX, victim financial loss",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Do not execute; disclose bug to Delta/auditors; defensive fork testing only"
+    },
+    {
+      "risk": "Counterparty/oracle: manager owner/keeper, Permit2/PositionManager, callback token issuer, victim behavior; no oracle in manager",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Verify canonical addresses; callback token self-deployed zero value; no spot oracle; monitor owner"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "verdict.json",
+    "broadcast/README.md",
+    "broadcast/run.sh",
+    "broadcast/foundry.toml",
+    "broadcast/script/DeltaGhostSetup.s.sol",
+    "evidence/pinned_live_state.json",
+    "evidence/robinhood_latest_state.json",
+    "evidence/market_bridge_quotes.json",
+    "evidence/binance_network_fees.json",
+    "evidence/fresh_fork_bsc.log",
+    "evidence/fixed_control_base.log",
+    "evidence/FreshDelta.t.sol",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.md"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "ex_id": "EX-236",
+ "protocol": "SuperBoring",
+ "chain": "Base",
+ "verdict": "GO",
+ "category": "executable_within_budget",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 77013600,
+ "state_checked_at": "2026-12-30T01:11:35Z",
+ "min_capital_usd": 0.512776,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 unnecessary: required principal is dust (1e9 wei WETH swap ~$0.0000015; 514,931 wei SUP ~$6.8e-16; Base gas ~$0.0505); Aave V3 Base WETH reserve 21,467.57 WETH liquid, Balancer Vault 21.02 WETH, Uniswap V3 SUP/WETH pool 14.63M SUP/11.16 WETH; SUP not listed on Aave V3 Base (config=0) and Balancer SUP=0; atomic Uniswap V3 SUP flash possible at 0.30% but unnecessary",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 23.51,
+ "max_profit_usd": 23.51,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Ethereum -> Base: Across V3 SpokePool ETH 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Base SpokePool 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64; live quote 0.00033 ETH fee 1,899,575,616,503 wei (~$0.0029), output 328,100,062,263,433 wei ETH (~2 s), minDeposit 324,753,349,830,803 wei; fallback canonical Base L1StandardBridge 0x3154Cf16ccdb4C6D922629664174b904d80F2C35 bridgeETHTo (~$0.007 L1 gas at 0.045 gwei, 1-3 min, no min); native ETH is Base gas token.",
+ "bridge_route_chain_to_eth": "Base -> Ethereum: Across V3 SpokePool Base 0x09aea4b2242abC8bb4BB78D537A67a245A7bEC64 -> Ethereum 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5; live quote 0.0156765 ETH fee 15,650,671,284,901 wei (~$0.0240), output 15,660,849,328,715,099 wei (~6 s), minDeposit 324,753,349,830,803 wei; for 0.015387499 ETH fee 15,042,880,154,223 wei; fallback Base L2StandardBridge 0x4200000000000000000000000000000000000010 + OptimismPortal 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e (7-day challenge) or hold Base ETH.",
+ "private_mempool": "Base is an OP Stack L2 with a centralized sequencer and no public pending-tx mempool; no canonical Flashbots Protect/MEV Blocker endpoint for Base (Flashbots Protect is Ethereum mainnet only). Submit via direct Base sequencer https://mainnet.base.org or a private/own Base RPC; bloXroute Protect/BackRunMe supports Base with paid account. Sweep is one atomic tx; deployment restricted to beneficiary; deployed-then-swept back-to-back; copycat worst-case loss ~$0.05 gas.",
+ "siblings": [
+  "Base target 0xfDF3e44Ca7fE2006C3b5c20CF8fcf5C556dC19be (SUP/ETHx): 15,387,547,075,034,900 wei ETHx, totalUnits 0, live fork-proven $23.59 gross / $23.51 net \u2014 GO",
+  "Base 0xdc6ed4fe13280b8257267162a32526078a3defa5 (SUP/USDCx): 553.599 USDCx outBalance but totalUnits 2.321e24 >> 5.536e20 wei; fork test with 1e26 attacker units gives actualOutAmount=0, claimed 0 USDCx \u2014 not extractable",
+  "Base/OP/Arb other 55 TOREX markets: all zero-unit out-token balances dust (<$0.01 combined; largest ~$0.0023 ETHx at 0x3692...), no other >$5 sibling",
+  "Duplicate/overlap check against 416 pocs/INDEX.csv rows and EX-01..EX-223 reports: only EX-236 references SuperBoring/0xfDF3...; no prior duplicate"
+ ],
+ "blockers": [
+  "No material blockers; live state, bytecode, fork execution and exit/bridge economics verified at Base block 77013600.",
+  "Residual caveats: bridge quotes and gas price are time-sensitive; avoid public mempool races; TOREX dust 47,075,034,900 wei ETHx is below one GDA unit and unrecoverable."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: TOREX/ETHx implementation upgrade, pause or code change",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight TOREX codehash 0xdf4d509b... and live balance/units/duration in run.sh and script; fresh fork test at pin passes; ETHx 1:1 redeem trace proven"
+  },
+  {
+   "risk": "Market: ETH price moves against captured ETHx value",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Live Chainlink $1,532.96 gives $23.59 gross; even -20% price still ~$18.9 > $5; execute promptly and refresh bridge quote"
+  },
+  {
+   "risk": "Exit liquidity: ETHx downgradeToETH backing/Aave liquidity",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Fork trace proves downgradeToETH pulls 15.3875e15 wei WETH from Aave V3 (21,467 WETH liquid) and unwraps to ETH; ETHx totalSupply 87.7 ETH"
+  },
+  {
+   "risk": "Execution: gas spike, RPC/nonce failure, key handling",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Base gas 6,000,000 wei, total 5.4812M gas (+L1 fee bound) = $0.0505; dry-run default; key only from env; guarded run.sh preflight"
+  },
+  {
+   "risk": "MEV/front-run: copycat sweeps the shared TOREX balance first",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Base has no public mempool; use direct/private Base RPC or bloXroute paid endpoint; beneficiary-only helper; worst-case loss deployment+gas ~$0.05; deploy+sweep back-to-back"
+  },
+  {
+   "risk": "Bridge/funding: Across quote drift, relayer delay or bridge contract failure",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Live Across inbound/outbound quotes total ~$0.026; fallback official Base bridge (7-day) or hold Base ETH; refund/mint paths on canonical bridge"
+  },
+  {
+   "risk": "Regulatory/legal: permissionless public contract interaction",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No KYC/securities/mixing or sanctions exposure in standard public SuperBoring/Superfluid call"
+  },
+  {
+   "risk": "Counterparty/admin: Superfluid GDA admin, Torex controller or Aave governance action",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No admin call required; claimAll permissionless; TOREX immutable per market; Aave withdrawal standard; preflight catches any code/state change"
+  },
+  {
+   "risk": "Token behavior: SUP/ETHx rebase, transfer hook or blacklist",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Superfluid SuperTokens standard and untouched by attacker; exact balances/transfers asserted in fresh fork test"
+  },
+  {
+   "risk": "Worst-case loss including gas/bridge",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Atomic sweep reverts on failure leaving only ~$0.05 Base gas at risk; optional bridge round-trip fees ~$0.026; no principal or lock exposed; worst-case ~$0.08"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/EX236Sweep.s.sol",
+  "broadcast/src/SuperBoringSweeper.sol",
+  "broadcast/submit.sh",
+  "broadcast/test/EX236FreshPin.t.sol",
+  "broadcast/unsigned_tx.json",
+  "evidence/SiblingDc6e.t.sol",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/dossier_vs_live.json",
+  "evidence/ethx_runtime.hex",
+  "evidence/flashloan.json",
+  "evidence/fork_test.log",
+  "evidence/live_state_pin.json",
+  "evidence/sibling_dc6e_extraction_test.log",
+  "evidence/siblings.json",
+  "evidence/torex_runtime.hex",
+  "verdict.json"
+ ]
+}

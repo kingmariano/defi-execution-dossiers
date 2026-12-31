@@ -1,0 +1,130 @@
+{
+ "ex_id": "EX-178",
+ "protocol": "Argano",
+ "chain": "Polygon",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 99629000,
+ "state_checked_at": "2026-12-24T21:50:33Z",
+ "min_capital_usd": 0.32,
+ "flashloan_feasible": false,
+ "flashloan_provider": "impossible atomic + unnecessary (capital dust): Aave V3 Polygon 0x794a61358D6845594F94dc1DB02A252b5b4814aD has 12,410,909.86 USDT + 775.143 WBTC @5bps (fork-tested 247 sats WBTC fee 1 sat; 1 raw USDT fee 1 raw); Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 has 33,367.22 USDT + 7.276 WBTC @0%; but Bug A needs collect_redemption_delay=1 block and Bug B needs two 601s oracle waits, so no atomic loan can span repayment; required capital $0.1245 tokens + $0.132 gas",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.96,
+ "max_profit_usd": 0.96,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Relay live quote 0.0002 ETH -> 4.940989866625717386 POL (fees ~$0.031 + $0.009 L1 gas, 1-4s, min ~$0.31); source gas 32,416 @~0.245 gwei; fallback LiFi/LayerSwap 0.0002 ETH -> 5.36791217 POL, Across SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5, Stargate, or CEX POL withdrawal. Gas token is POL; buy 3,012 raw USDT + 248 sats WBTC with ~2.21 POL via QuickSwap/Uniswap V3.",
+ "bridge_route_chain_to_eth": "Consolidate: QuickSwap WBTC/USDT pair 0x7847350b4c25f564b5a165389fdceea99e1ed3bd swaps 1,274 sats WBTC -> 612,666 raw USDT; leftover ~0.42 POL swapped -> ~23,725 raw USDT; total ~1,315,426 raw USDT bridged via LiFi/Relay USDT->ETH (live LiFi quote 1,323,500 raw USDT -> 0.000824198 ETH, fees $0.031 + $0.009 source gas, ~4s); fallback direct LiFi WBTC/USDT routes, Across, or CEX; fixed fees ~$0.06 round trip are ~6% of gross.",
+ "private_mempool": "Polygon PoS has no canonical Flashbots Protect/MEV Blocker relay; use bloXroute Protect Polygon https://polygon.rpc.blxrbdn.com via PRIVATE_RPC_URL (or another private validator RPC, chain id 137 checked). Submit with PRIVATE_RPC_URL=$PRIVATE_RPC_URL PRIVATE_KEY=$PRIVATE_KEY CONFIRM_BROADCAST=YES ./run.sh stage <N> --broadcast. Copycats can observe the 601s oracle windows or call public updateOracles(); mitigate with private submission, state re-reads before every stage, and abort thresholds; value at risk bounded to ~$0.32 ticket + ~$0.13 gas.",
+ "siblings": [
+  "Argano Bug A Pool 0xc477EB0071f9BB9cf17b6364d5d2b9EE4540e8F5 (Polygon): 344,749 raw USDT live, fork-proven, 8,595 B buggy cluster 0773d151; exploit net 343,352 raw USDT ($0.343) - LIVE.",
+  "Argano Bug B USDT Pool 0x941256B916aDD1e0939C955c5c621768F83E5ed0 (Polygon): 334,671 raw USDT live, fork-proven, 8,619 B; exploit net 332,671 raw USDT ($0.3324) - LIVE.",
+  "Argano Bug B WBTC Pool 0x9341755A2DC178c1278B5cB701e8436187c1A881 (Polygon): 1,037 sats WBTC live, fork-proven; exploit net 1,026 sats ($0.5028) - LIVE.",
+  "Argano adapter Pool 0x250EFcd45D9f83036f2D403223c7cCb2E1e9D00b: 104,040 raw USDT but migrated=true, liability unclaimed_pool_collateral - not attacker-extractable.",
+  "Argano adapter Pool 0x610094adF401626D6B62df62bF6E67A7A6E22043: 313 sats WBTC, normal 8,619 B formula, treasury bricked per dossier (UNVERIFIED path) - not counted.",
+  "Argano Foundry 0xb4825e19050715feed3f636053e811871661fbdc: 3 sats WBTC dust ($0.0015).",
+  "Other 27 Argano Pools (8,595/8,619/7,941 clusters) on Polygon: zero USDT/WBTC/native balances at fresh multicall scan of all 606 contracts; no other chains; no duplicate dossier/report overlap."
+ ],
+ "blockers": [
+  "Profit < $5 decisively: max all-in net $0.958 (gross $1.17832 = 0.676023 USDT + 1,026 sats WBTC) at fresh pin 99629000; gap to $5 is ~$4.04 even before fixed bridge/exit fees.",
+  "Fixed bridge/exit economics: Relay funding 0.0002 ETH costs $0.32158 total; consolidated exit ~1.315M raw USDT yields ~$1.2796 ETH after ~$0.060 bridge/source-gas costs; gas 8.25M @280 gwei = 2.31 POL ($0.1317); all-in net $0.958.",
+  "Atomic flashloan impossible (Bug A collect_redemption_delay=1 block; Bug B two 601s oracle waits) and unnecessary (capital dust $0.1245 tokens + $0.132 gas); no propagation across blocks.",
+  "Not repeatable/loopable: all three pools drain to 1,397 raw USDT, 1,001 raw USDT and 2 sats WBTC; only sibling dust/liabilities remain; single-shot total gross $1.18.",
+  "Would flip NO-GO: combined exploitable pool collateral rising to >~$5.5 gross (e.g., new deposits into the 8 empty buggy-cluster 8,595-byte pools or USDT/WBTC balance growth) or a zero-fee repatriation route with >$5 gross; re-run ./run.sh simulate and recompute."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: pool paused/migrated/fixed or collateral drained before execution",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Immutable bytecode hashes verified at fresh pin; run.sh preflight checks migrated/mint_paused/redeem_paused/code and balances; re-fork before broadcast"
+  },
+  {
+   "risk": "Oracle manipulation: third party calls public updateOracles() or moves pair reserves during the two 601s windows",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Private bloXroute submission, re-read dollarPrice/pair reserves/pool balance immediately before each stage, abort on profit threshold; execute stages promptly"
+  },
+  {
+   "risk": "Smart contract: formula rounding or stale effective_collateral_ratio changes after refreshCollateralRatio()",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Script dynamically recomputes D/P/e and caps dRedeem; fork simulation checks; monitor refreshCollateralRatio; Bug A and WBTC remain if USDT e changes"
+  },
+  {
+   "risk": "Market: USDT/WBTC/POL price moves and exit slippage",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Tiny notional (~$1.18 gross); live QuickSwap/Uniswap V3 liquidity deep for <$1; use live quotes and consolidate WBTC->USDT before one bridge"
+  },
+  {
+   "risk": "Execution: Polygon gas spike, RPC failure, nonce/ordering or key handling",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "8.25M gas @280 gwei = $0.132; guarded run.sh chain-id/preflight, env-only keys, private RPC, abort if gas > expected profit"
+  },
+  {
+   "risk": "MEV/front-run: copycat front-runs redeem/collect or perturbs pair/oracle",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "bloXroute Protect private route; stage-by-stage private txs; bounded value at risk ~$0.32 ticket + $0.13 gas; retry collect permissionlessly if needed"
+  },
+  {
+   "risk": "Bridge: Relay/LiFi swap delay, failure or wrapped-asset mismatch",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Relay primary with LiFi fallback and Across/Stargate/CEX backups; small ticket; check chain id and quote output; funds stay in EOA if bridge fails"
+  },
+  {
+   "risk": "Regulatory/legal: sanctions, MEV rules or jurisdiction restrictions",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Permissionless on-chain functions; no KYC; user responsible for own jurisdiction"
+  },
+  {
+   "risk": "Counterparty/admin: owner/strategist/timelock pauses or changes oracle",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight reads paused/migrated flags and codehash; monitor admin state and execute promptly; abort if state changes"
+  },
+  {
+   "risk": "Token behavior: USDT blacklist or WBTC proxy/admin action",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Standard Polygon USDT/WBTC; small balances; preflight balanceOf and approve checks before each stage"
+  },
+  {
+   "risk": "Time gate/flashloan: cannot borrow across multi-block waits",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Capital is dust ($0.32 ticket) so flashloan not needed; documented exact Aave/Balancer liquidity and 5bps/0% fees"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Execute.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/block_headers.json",
+  "evidence/bridge_quotes.json",
+  "evidence/broadcast_simulate.log",
+  "evidence/calculations.json",
+  "evidence/duplicate_check.txt",
+  "evidence/fork_test.sol",
+  "evidence/fork_test_fresh_pin.log",
+  "evidence/live_state_and_raw_rpc.json",
+  "evidence/prices.json",
+  "evidence/providers_and_flashloan_proof.json",
+  "evidence/siblings_and_value_scan.json",
+  "verdict.json"
+ ]
+}

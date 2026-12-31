@@ -1,0 +1,194 @@
+{
+  "ex_id": "EX-407",
+  "protocol": "MEVX",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 77108343,
+  "state_checked_at": "2026-12-30T06:27:24Z",
+  "min_capital_usd": 0.0678,
+  "flashloan_feasible": false,
+  "flashloan_provider": "unnecessary \u2014 required trading principal is 0 wei; exploit sweeps existing native ETH to caller. Exact base-chain gas 239,574 \u00d7 6,000,000 wei = 0.000001437444 ETH plus L1 data ~0.000000124 ETH; funding 0.00002 ETH + L1 tx gas 0.0000229429 ETH. Any flashloan fee on positive principal would reduce net; no LP/receipt/PT token involved.",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 1.8864,
+  "max_profit_usd": 1.9999,
+  "maturity_days": 0,
+  "maturity_date": "none",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum L1 ETH -> Relay native ETH deposit (api.relay.link quote) to 0x4cd00e387622c35bddb9b4c962c136462338bc31 -> Base: 0.00002 ETH input -> 0.000007095194881961 ETH output; relayer fee 0.0000129048 ETH (~$0.0204); L1 tx gas 32,433 \u00d7 maxFee 707,393,272 wei = 0.0000229429 ETH (~$0.0362); seconds. Fallback: Base OptimismPortal/L1StandardBridge deposit (L1 gas only, no protocol fee).",
+  "bridge_route_chain_to_eth": "Base native ETH -> Relay deposit -> Ethereum L1: live quote input 0.001272449056108609 ETH -> output 0.001238199131928024 ETH (relayer fee 0.0000342499 ETH ~$0.0541 + Base source gas 0.0000002138 ETH; seconds). Across alternative: gross 0.001267137709898065 ETH -> 0.001220350706339147 ETH (fee 0.000046787 ETH ~$0.0733, ~6s, min 0.0003178 ETH). Fallback: official Base L2StandardBridge withdrawal (7-day challenge, no bridge fee beyond gas).",
+  "private_mempool": "Base has no public gossip mempool and no canonical Flashbots Protect/MEV Blocker relay; centralized Coinbase sequencer orders txs. Submit directly to Base sequencer RPC https://mainnet.base.org or private provider; SweepBundle atomically executes all four sweeps in one deployment tx (prevents interleaving); copycat could copy initcode only if it sees pending tx, so use low-latency direct/private RPC. No public-mempool submission.",
+  "siblings": [
+    {
+      "target": "R1 UniversalRouter fork",
+      "chain": "Base",
+      "address": "0x0A0E330AA98C3f45fE33e4d867766d6fE229a8f4",
+      "liquidity_or_cap": "1,166,900,000,000,000 wei",
+      "estimated_extractable": "$1.84 contribution of $1.886 total net",
+      "status": "live; fork-drained at 77108343",
+      "evidence": "evidence/raw_live_state_base.json; evidence/fork_test_base.log"
+    },
+    {
+      "target": "R2 UniversalRouter fork",
+      "chain": "Base",
+      "address": "0x005E39c83E31353C5ADA724BFE6659fD63B78ccf",
+      "liquidity_or_cap": "99,100,000,000,000 wei",
+      "estimated_extractable": "included above",
+      "status": "live; fork-drained",
+      "evidence": "evidence/raw_live_state_base.json; evidence/fork_test_base.log"
+    },
+    {
+      "target": "R3 legacy refundETH",
+      "chain": "Base",
+      "address": "0x867d133E6E435FE1c7A3D79A2460BDc0af7d56bC",
+      "liquidity_or_cap": "837,709,898,065 wei",
+      "estimated_extractable": "included above",
+      "status": "live; fork-drained",
+      "evidence": "evidence/raw_live_state_base.json"
+    },
+    {
+      "target": "R4 proxy refundETH",
+      "chain": "Base",
+      "address": "0xC4EfB1F5baB8E20779DD09e725FbD35eb838a740",
+      "liquidity_or_cap": "300,000,000,000 wei",
+      "estimated_extractable": "included above",
+      "status": "live; fork-drained",
+      "evidence": "evidence/raw_live_state_base.json"
+    },
+    {
+      "target": "Stub control refundETH",
+      "chain": "Base",
+      "address": "0x9784D79023A1C66f6959d1d147BfDA234577BFA1",
+      "liquidity_or_cap": "2,504,085,300,902,155 wei",
+      "estimated_extractable": "$0",
+      "status": "refundETH no-op; e57 reverts; fork no gain",
+      "evidence": "evidence/negative_controls_base.txt"
+    },
+    {
+      "target": "MEVX fee router proxy (owner-only payout)",
+      "chain": "Ethereum",
+      "address": "0x50a9e586bb3d829220bf54eb3231736abff94f6b",
+      "liquidity_or_cap": "0.0102486 ETH",
+      "estimated_extractable": "$0",
+      "status": "payout/withdrawTokens revert OwnableUnauthorizedAccount for attacker",
+      "evidence": "evidence/live_sibling_scan.json; decompile/eth_call review"
+    },
+    {
+      "target": "MEVX SwapRouter stub",
+      "chain": "Ethereum",
+      "address": "0x087297b9987f16ee251137b59d001acf2457579e",
+      "liquidity_or_cap": "0.0002688 ETH",
+      "estimated_extractable": "$0",
+      "status": "refundETH no-op; e57 reverts",
+      "evidence": "evidence/negative_controls_ethereum.txt"
+    },
+    {
+      "target": "MEVX fee router proxy (owner-only)",
+      "chain": "BSC",
+      "address": "0x50a9e586bb3d829220bf54eb3231736abff94f6b",
+      "liquidity_or_cap": "0.020318 BNB",
+      "estimated_extractable": "$0",
+      "status": "owner-only payout; no public sweep",
+      "evidence": "evidence/live_sibling_scan.json"
+    },
+    {
+      "target": "MEVX owner-only proxy",
+      "chain": "BSC",
+      "address": "0x7a21ccce725e11c155b9d92a5069c6cb403ad0e3",
+      "liquidity_or_cap": "0.004701 BNB",
+      "estimated_extractable": "$0",
+      "status": "impl 0xb68c payout owner-only; refund/e57 no gain",
+      "evidence": "evidence/negative_controls_bsc.txt"
+    },
+    {
+      "target": "Other 23 Base / 11 BSC / Avalanche / HyperEVM / Monad deployments",
+      "chain": "Base/BSC/Avalanche/HyperEVM/Monad",
+      "address": "see evidence/live_sibling_scan.json",
+      "liquidity_or_cap": "Base dust ~0.0024 ETH; BSC ~0.0063 BNB; AVAX 8e11 wei; HYPE 0.0003506; Monad 0",
+      "estimated_extractable": "$0 proven (owner-only/no-op/dust)",
+      "status": "scanned all 860 deployments; no additional sweepable value",
+      "evidence": "evidence/live_sibling_scan.json"
+    }
+  ],
+  "blockers": [
+    "NO-GO economics: fresh pin 77108343 total sweepable = 1,267,137,709,898,065 wei = 0.001267137709898065 ETH = $1.99988 gross at Base Chainlink ETH/USD $1578.26896262; after Base L2 gas $0.00227, L1 data fee $0.00020, Relay ETH->Base funding L1 gas $0.0362 + fee $0.0204, Relay Base->ETH repatriation fee $0.0541, all-in net is $1.8864 \u2014 below $5 floor by ~$3.11 (gross $2.000 < $5 even with zero costs).",
+    "Sibling scan of 860 MEVX deployer contracts across Ethereum/Base/BSC/Avalanche/HyperEVM/Monad found no additional permissionless sweepable balance: larger balances are locked in owner-only payout()/withdrawTokens() routers or no-op stubs (ETH 0x50a9 0.01025 ETH, BSC 0x50a9 0.0203 BNB, BSC 0x7a21 0.00470 BNB, Base 0x9784 0.002504 ETH no-op); total remains $2.00 gross.",
+    "Not loopable/no stream: one-shot sweep of static residual ETH; no permissionless function creates new ETH or repeats; balances grow only passively from third-party user refunds (not controllable or guaranteed)."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: MEVX upgrades/removes targets or owner withdraws first; router behavior changes",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Preflight code size/hash and exact balances; abort if any balance 0/changed or total below expected; atomic single tx"
+    },
+    {
+      "risk": "Market: ETH price moves or bridge fees change; profit stays below $5",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Use live Chainlink price and Relay/Across quotes; verdict NO-GO; no position held"
+    },
+    {
+      "risk": "Execution: Base RPC failure, gas spike, bundle deploy reverts, replacement/nonce error",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight chain id 8453/balances; fund 0.00002 ETH gives ~2.5x gas margin; fork simulation; single tx low absolute loss"
+    },
+    {
+      "risk": "MEV/front-run: copycat copies initcode with own recipient or sequencer reorders",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No public mempool; direct/private Base RPC; atomic SweepBundle; max loss gas/funding ~$0.07"
+    },
+    {
+      "risk": "Bridge: Relay/Across failure, quote slippage, delayed fill; official bridge 7-day delay",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Live quote min output; fallback official Base L2StandardBridge or hold Base ETH; amount <$2"
+    },
+    {
+      "risk": "Regulatory/legal: handling protocol residual ETH; sanctions/allowlist of MEVX users",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Permissionless read/call; no token sale/KYC claim; legal review if policy requires"
+    },
+    {
+      "risk": "Counterparty/admin: MEVX owner 0x2803... withdraws residuals or replaces contracts before sweep",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight live state and submit immediately; abort if balances change; loss only gas/funding if abort"
+    },
+    {
+      "risk": "Token behavior: native ETH only; ERC-20 dust excluded; no fee-on-transfer/blacklist in path",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Use only native ETH paths; ignore token dust such as $0.10 USDC at 0xb9bd"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Ex407Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/Ex407Fork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/base_exploit_result.txt",
+    "evidence/bridge_and_gas_quotes.json",
+    "evidence/bundle_result.txt",
+    "evidence/calculations.json",
+    "evidence/fork_test_base.log",
+    "evidence/live_sibling_scan.json",
+    "evidence/negative_controls_base.txt",
+    "evidence/negative_controls_bsc.txt",
+    "evidence/negative_controls_ethereum.txt",
+    "evidence/overlap_checks.json",
+    "evidence/raw_live_state_base.json",
+    "verdict.json"
+  ]
+}

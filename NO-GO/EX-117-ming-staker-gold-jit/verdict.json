@@ -1,0 +1,128 @@
+{
+  "ex_id": "EX-117",
+  "protocol": "MING (Staking/Treasury JIT staker-gold capture)",
+  "chain": "binance",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 141275823,
+  "state_checked_at": "2026-12-24T19:52:20Z",
+  "min_capital_usd": 1.44764,
+  "flashloan_feasible": true,
+  "flashloan_provider": "Aave V3 BSC Pool 0x6807dc923806fE8Fd134338EABCA509979a7e0cB WBNB (aWBNB 0x9b00a09492a626678e5a3009982191586c444df9 liquidity 124,833.26 WBNB, premium 5 bps); fallback PancakeSwap V2 MING/WBNB pair 0x14Ba...64c8 10.6506 WBNB at 25 bps; Balancer V2 Vault only 0.000435 WBNB insufficient",
+  "flashloan_fee_usd": 0.000684,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.68325,
+  "max_profit_usd": 0.78196,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH Ethereum -> BSC: LI.FI LayerSwap native ETH -> WBNB; live quote 0.001 ETH -> 0.003325427010108992 WBNB (min 0.003308799875058447), LiFi fixed $0.0038 + LayerSwap 0.44% $0.006638 + L1 gas 178,498 (~$0.0321 quoted at 0.117 gwei, $0.0423 at fresh 0.155 gwei), ~24s, works at 0.0001-0.001 ETH; fallback Across/Stargate/Celer USDC or CEX Binance.",
+  "bridge_route_chain_to_eth": "BSC -> Ethereum: LI.FI gasZipBridge WBNB -> ETH; live quote 0.002528 WBNB -> 0.000740759189109634 ETH (0.0018 WBNB -> 0.000526704894959711 ETH; 0.003 -> 0.000879499293099392 ETH), LiFi fixed 0.25% $0.0029 + BSC gas $0.0049, ~8s; swap 0.000283 XAUT -> USDT via Pancake V3 0x83A0... fee 0.05% ($0.000512); fallback Across 0.01 WBNB -> 0.002960786797128785 ETH, Stargate/Celer, CEX Binance BNB->ETH.",
+  "private_mempool": "BSC EVM private: bloXroute Protect https://bsc.rpc.blxrbdn.com (or 48Club https://rpc.48.club / https://privacy.bsc-rpc.com; Pancake MEV Guard https://bscrpc.pancakeswap.finance); exact command: PRIVATE_RPC_URL=https://bsc.rpc.blxrbdn.com CONFIRM_BROADCAST=YES ./submit.sh (forge script src/MingJitDrainer.s.sol:MingJitDrainScript --rpc-url $PRIVATE_RPC_URL --broadcast --slow -vvvv); never public RPC.",
+  "siblings": [
+    "Current MING Staking 0x9515533189751237D92A77068a61D1D100ABD966 / Treasury 0x427992090a24122Df5b77b5cC259804af7Ad8844 (BSC): stakerGoldHeld=344 XAUT units; in-chain net $0.78196; fork-proven at 141275823",
+    "Legacy Staking v0 0x2fc9c43b177c70820353617f253ba4afd588fe9e (BSC): 522.275 TRIAL staked, 8 XAUT units ($0.029); Treasury v0 gold=0; <=$0.029 gross no pending gold",
+    "Legacy Staking v3 0x394d0ddcc0cca8082ade5eccec348b58e754df47 (BSC): 12.1402 GNIM staked, 54 XAUT units ($0.195); Treasury v3 gold=0; <=$0.195 gross residual no active inflow",
+    "Legacy Staking v1/v2/v4/v5 0x1625/0x2066/0x09b2/0x6fa3 (BSC): 1.16/0/0/0 staked, 0 XAUT, Treasury v5 gold=0; 0",
+    "MingRewardVault 0xb007EF6EDEB3bBC3500D820acCE4476CC42188F8 reserve 954,353.2 MING (BSC): not directly drainable (GridMining releases 1 MING/round); 0",
+    "Cross-chain siblings: DefiLlama ming chain only Binance; 46 direct creates all BSC; no overlap with other EX dossier/prior reports"
+  ],
+  "blockers": [
+    "Profit below $5 floor decisively: fresh fork/proof at 141275823 gives 283 XAUT units (0.000283 XAUT=$1.02388) + BNB delta -0.000472144216789542 BNB; gross $0.808441; in-chain net after 1,138,349 gas ($0.025972) and 0.05% XAUT fee ($0.000512) = $0.781958; all-in ETH treasury after live funding/repatriation = $0.683250; ~7.3x below $5.",
+    "One-shot current distribution: Treasury.stakerGoldHeld=344 consumed by permissionless pushStakerGold once; max 1 immediate capture; future repeat requires new Treasury gold/fee inflow not currently pending (GridMining stalled); loops=0.",
+    "Dossier economics slightly stale but directionally correct: dossier $0.797731 pre-gas/$0.77 after gas vs fresh $0.808441/$0.782 (BNB +2.15%, XAUT +1.51%); capital $1.369 vs dossier $1.340; gas 988,349 dry-run/855,301 measured vs dossier 1,210,535; Treasury native BNB +0.00891; all <$5.",
+    "Capital/bridge do not block: min capital $1.3949 in-chain / $1.4476 all-in fits $500; ETH->BSC quote 0.001 ETH -> 0.0033254 WBNB (~24s) and BSC->ETH gasZipBridge ~8s work but roundtrip costs ~$0.10 leaving $0.683.",
+    "Flashloan feasible but unnecessary: Aave V3 BSC WBNB liquidity 124,833.26 WBNB, premium 5 bps -> $0.000684 fee/0.0030015 WBNB repayment; Pancake pair 10.6506 WBNB at 25 bps; Balancer 0.000435 WBNB insufficient; own capital 0.003 BNB dust fits budget.",
+    "Bug real/live (not false positive): Treasury/Staking/MING/XAUT codehashes unchanged from old pin 141042287 to fresh 141275823; fresh PoC and atomic MingJitDrainer fork test PASS; no protocol blocker besides low value."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: Treasury/Staking code or path changes, gold already pushed/consumed, hidden guard",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "run.sh checks exact codehashes, stakerGoldHeld=344, totalStaked>0, Staking XAUT>=344; fork/dry-run before broadcast; abort on mismatch"
+    },
+    {
+      "risk": "Smart contract: accumulator rounding/emergencyUnstake burn yields different XAUT/BNB amounts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork test asserts exact 283 XAUT units and BNB delta; re-simulate at current block"
+    },
+    {
+      "risk": "Market: MING/WBNB pair price/tax/slippage moves, reducing net below gas",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Re-simulate; 0.003 BNB tiny vs 10.65 WBNB reserve; abort if simulation net<0.02 BNB; thin ~$0.78 margin"
+    },
+    {
+      "risk": "Market: XAUT depeg or Pancake V3 pool fee/liquidity change",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "XAUT/USDT pool $1.195M fee 0.05%; exit or hold Tether Gold; quote before swap"
+    },
+    {
+      "risk": "Execution: RPC failure, wrong chain-id, nonce/gas, key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Preflight chain-id 56/codehash/balance; env keys only; --slow; private RPC; simulate first"
+    },
+    {
+      "risk": "MEV/front-running: copycat sees public tx and consumes 344 XAUT first",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "bloXroute Protect/48Club/Pancake MEV Guard PRIVATE_RPC_URL; single atomic constructor; never public mempool; if copied tx reverts and loses gas only"
+    },
+    {
+      "risk": "Bridge: LI.FI/LayerSwap/gasZip outage or quote spread wider than modelled",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Re-quote; fallback Across/Stargate/Celer/CEX; small 0.001 ETH test; all-in net already <$1"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized reward capture characterization, KYC/sanctions on bridge/CEX",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only analysis + NO-GO; do not broadcast; no CEX KYC interaction needed"
+    },
+    {
+      "risk": "Counterparty/admin: Flap token owner/guardian pause/tax change; non-proxy current contracts",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Codehashes verified; MING standard Flap tax token works in fork; preflight re-check token codehash/status"
+    },
+    {
+      "risk": "Worst-case loss: failed/copied tx loses gas ~$0.026 + funding fee/gas ~$0.053 = ~$0.08; if landed XAUT exit delayed/held but asset retained; no lock",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Atomic constructor reverts on failure; no MING/WBNB stuck; hold/retry XAUT or CEX fallback"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/MingJitDrainer.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/MingJitDrainerFork.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/block_pin_141275823.json",
+    "evidence/bridges.json",
+    "evidence/calculations.json",
+    "evidence/dossier_reconciliation.md",
+    "evidence/dry_run.log",
+    "evidence/exit_liquidity.json",
+    "evidence/flashloan_proof.json",
+    "evidence/fork_drainer_test.log",
+    "evidence/fork_poc_fresh.log",
+    "evidence/lifi_quotes_recorded.json",
+    "evidence/live_state.json",
+    "evidence/raw_rpc.json",
+    "evidence/siblings.json",
+    "evidence/unverified.json",
+    "verdict.json"
+  ]
+}

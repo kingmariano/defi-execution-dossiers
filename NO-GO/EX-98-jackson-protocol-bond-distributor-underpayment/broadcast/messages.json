@@ -1,0 +1,148 @@
+{
+ "chain": "Sui mainnet",
+ "unsigned_ptb": {
+  "sender": "${SUI_ADDRESS}",
+  "commands": [
+   {
+    "kind": "MoveCall",
+    "target": "0x2::coin::zero",
+    "typeArguments": [
+     "0x2::sui::SUI"
+    ],
+    "arguments": []
+   },
+   {
+    "kind": "MoveCall",
+    "target": "0xb54d7ab51ddc039aad8d603834543324a84f86e20e212de9d2c167986a864fd5::distributor::create_bond",
+    "typeArguments": [
+     "0x2::sui::SUI"
+    ],
+    "arguments": [
+     "${SYSTEM_STATE}",
+     "${DISTRIBUTOR}",
+     "${ZERO_COIN_RESULT}"
+    ]
+   }
+  ],
+  "sharedObjects": {
+   "SystemState": "0x8093842e5e27854915e5bf02140739c0d997cef1a130219f09a21e1c415ca1d8",
+   "Distributor": "0x6c0442fd62b015ee92d6afdefcf2657699beec0b2a1778a9d69156c2fe889f43"
+  }
+ },
+ "preflight_snapshot": {
+  "checkpoint": {
+   "sequenceNumber": 359567179,
+   "timestamp": "2026-12-24T21:07:45.527Z",
+   "digest": "KaoEXZoqnamuXZjxw3g7UFKxB6aXHguZJBcWY2XinVV"
+  },
+  "distributor_version": 590983162,
+  "distributor_digest": "D4XR97zE29HRYpngGhcuLxEwXPePx3YpNqgbVtFf4KsG",
+  "contents": {
+   "id": "0x6c0442fd62b015ee92d6afdefcf2657699beec0b2a1778a9d69156c2fe889f43",
+   "bond_name": "JacksonLP 2025 Q4",
+   "description": "Tokenized yield-bearing NFT providing transparent quarterly profit shares from Jackson.io's 2025 Q4 performance",
+   "image_url": "https://ipfs.io/ipfs/bafybeigjyugqnxbpkhi7wmur4bnpwnq4m43lhag3dgnpyzyjayjtqpc2sq",
+   "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+   "coin_value": "280000000000",
+   "max_create": "100",
+   "counter": "0",
+   "recipient": "0x55c10550abd3cf571428a42435b024226d05b8d27aebb57b02094e0d5ebba52c",
+   "is_active": true,
+   "is_redeem_open": false,
+   "registry": {
+    "id": "0x8dfe370790d5613a6f4307805db2f3c9e65c5e00983ba581cfdfd4c11bdf52fc",
+    "size": "0"
+   }
+  }
+ },
+ "expected_simulation": {
+  "name": "b54d_SUI_6c04_zero_payment",
+  "status": "success",
+  "events": [
+   {
+    "nft_id": "0x65efe19610b23131ff29c30b415ff6786a41ed6e35a08bf2b4755fae59bafba9",
+    "minter": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+    "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "amount": "0"
+   }
+  ],
+  "balanceChanges": [
+   {
+    "coinType": "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+    "address": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+    "amount": "-8209628"
+   }
+  ],
+  "ownedOut": [
+   {
+    "id": "0x65efe19610b23131ff29c30b415ff6786a41ed6e35a08bf2b4755fae59bafba9",
+    "owner": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+    "created": "Created"
+   },
+   {
+    "id": "0xab328ff19ebf15e123bfd843bfdccde29bb37c2f1419a9044b5f43fd9d780c39",
+    "owner": "0x55c10550abd3cf571428a42435b024226d05b8d27aebb57b02094e0d5ebba52c",
+    "created": "Created"
+   },
+   {
+    "id": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "owner": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+    "created": "None"
+   }
+  ]
+ },
+ "all_live_simulations": {
+  "b54d_SUI_6c04_zero_payment": {
+   "status": "success",
+   "error": null,
+   "events": [
+    {
+     "nft_id": "0x65efe19610b23131ff29c30b415ff6786a41ed6e35a08bf2b4755fae59bafba9",
+     "minter": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+     "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "amount": "0"
+    }
+   ]
+  },
+  "b54d_USDC_ea3c_zero_payment": {
+   "status": "success",
+   "error": null,
+   "events": [
+    {
+     "nft_id": "0xff941dcfc70404db1a519d5fe613027907c7c82684ba66f350f6e505ff49e597",
+     "minter": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+     "coin_type": "dba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+     "amount": "0"
+    }
+   ]
+  },
+  "b54d_SUI_6c04_one_mist_payment": {
+   "status": "success",
+   "error": null,
+   "events": [
+    {
+     "nft_id": "0x4b520b4583d7cf26247979112a1ff0a28b08b9e2c66f2946a2fc839e420e8bf8",
+     "minter": "0x00000000000000000000000000000000000000000000000000000000000b54d1",
+     "coin_type": "0000000000000000000000000000000000000000000000000000000000000002::sui::SUI",
+     "amount": "1"
+    }
+   ]
+  },
+  "b54d_SUI_6c04_280SUI_plus1_abort2": {
+   "status": "failed",
+   "error": "MoveAbort in 2nd command, abort code: 2, in '0xb54d7ab51ddc039aad8d603834543324a84f86e20e212de9d2c167986a864fd5::distributor::create_bond' (instruction 60)",
+   "events": null
+  },
+  "final_0x9000_SUI_9be_sold_out": {
+   "status": "failed",
+   "error": "MoveAbort in 2nd command, abort code: 5, in '0x9000afa7def7b448c8f118c87b0d46ec6ab9dc205bc43fefb14c8a006b6f6cee::distributor::create_lp' (instruction 44)",
+   "events": null
+  },
+  "final_0x9000_USDC_9d72_sold_out": {
+   "status": "failed",
+   "error": "MoveAbort in 2nd command, abort code: 5, in '0x9000afa7def7b448c8f118c87b0d46ec6ab9dc205bc43fefb14c8a006b6f6cee::distributor::create_lp' (instruction 44)",
+   "events": null
+  }
+ },
+ "warning": "NO-GO: minted legacy JacksonBond has no on-chain redemption payout and no observable bid; realizable value $0."
+}

@@ -1,0 +1,64 @@
+{
+  "hypotheses": [
+    {
+      "id": 1,
+      "name": "Atomic flashloan of required asset (USDC.e)",
+      "result": "impossible (lockup); no same-tx repayment",
+      "providers_checked": {
+        "aave_v3_avalanche_pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+        "aave_v3_usdce_reserve_config_word0": 0,
+        "aave_v3_usdce_aToken": 0,
+        "aave_v3_usdce_status": "inactive reserve (configuration=0, aToken=0); Aave V3 cannot flashloan USDC.e on Avalanche",
+        "aave_v3_usdc_native_aToken": "0x625E7708f30cA75bfd92586e17077590C60eb4cD (reserve active; wrong asset, requires USDC->USDC.e swap; still lockup blocks)",
+        "balancer_v2_vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+        "balancer_v2_usdce_balance_raw": 99113,
+        "balancer_v2_usdce_balance": 0.099113,
+        "balancer_v2_usdc_native_balance_raw": 5365686575,
+        "uniswap_v3_factory_0x740b1c1de25031C31FF4fC9A95f554694567954b": {
+          "code_len": 1,
+          "note": "no contract on Avalanche; getPool calls return empty; no UniV3 flash source"
+        },
+        "dex_flash_swap_sources": {
+          "traderjoe_v1_usdce_wavax_pair": "0xa389f9430876455c36478deea9769b7ca4e3ddb1",
+          "traderjoe_v1_reserves": {
+            "usdce_raw": 171951588217,
+            "wavax_raw": 29112305272965244403110
+          },
+          "pangolin_usdce_wavax_pair": "0xbd918ed441767fe7924e99f6a0e0b568ac1970d9",
+          "pangolin_reserves": {
+            "usdce_raw": 23200007932,
+            "wavax_raw": 3932874355703154816252
+          },
+          "note": "USDC.e is borrowable via DEX flash swap; however, deposit into Oddz mints oUSD tied to 14-day premiumLockupDuration; premium cannot be collected same tx and principal cannot be repaid with fee."
+        }
+      },
+      "math": "Required capital $496.30 deposit; same-day cycle returns principal only (profit 0, gas 27.8M+ gas), so a 0.3% DEX flash fee $1.49 + gas $3.2 is pure loss; collectPremium returns 0 until _date+14d <= block.timestamp (live lockup=1209600s).",
+      "fork_proof": "test_immediate_withdraw_no_profit: same_day_profit=0, premium_left_in_pool1=15918480"
+    },
+    {
+      "id": 2,
+      "name": "Acquisition-only flashloan",
+      "result": "impossible (proceeds locked 13.16-14 days; no same-tx repayment path)",
+      "math": "Deposit $496.30 -> oUSD; removeLiquidity before day14 returns principal only; premium only at day14 00:00 UTC (13.16 days from pin). Flashloan must repay same tx; no oUSD market to monetize before maturity."
+    },
+    {
+      "id": 3,
+      "name": "LP/receipt/PT token flashloan",
+      "result": "not applicable",
+      "note": "oUSD receipt token totalSupply 57,234.021088 is not listed on any lending market/DEX; LP entitlement is keyed to msg.sender/validCaller in OddzLiquidityPoolManager (addLiquidity/removeLiquidity require _provider==msg.sender); transferred oUSD grants no pool accounting claim. No PT/strategy receipt token."
+    },
+    {
+      "id": 4,
+      "name": "Flashloan + collateralized loop",
+      "result": "not useful / impossible",
+      "math": "Max Pool1+Pool3 premium $18.949050; at $499.94 all-in we already capture $16.868385 gross; leverage adds at most $2.08 gross but requires >$600 capital and borrow interest >0; oUSD not accepted as collateral; deposit locked 13.16 days."
+    },
+    {
+      "id": 5,
+      "name": "Cross-chain / non-atomic substitute",
+      "result": "non-atomic funding required (best route defined)",
+      "note": "User funds own USDC via Across Ethereum->Avalanche (~2s, 1.46 bps) + Kyber native USDC->USDC.e (+0.168%) + Relay 4.30 USDC->0.714801 AVAX; lock 13.16 days; no atomic bridge/lock bypass."
+    }
+  ],
+  "final": "impossible for atomic flashloan (14-day premiumLockupDuration); unnecessary for capital (all-in $499.94 <= $500 budget). flashloan_feasible=false, flashloan_fee_usd=0, provider=none."
+}

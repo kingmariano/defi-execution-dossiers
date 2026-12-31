@@ -1,0 +1,121 @@
+{
+  "ex_id": "EX-232",
+  "protocol": "Rubic",
+  "chain": "Hemi/Metis/Scroll/Manta/Taiko/Linea/Berachain/Flare/PulseChain/Polygon zkEVM",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": "Hemi:6060654;Metis:23707052;Scroll:37384098;Manta:10437061;Taiko:15974785;Linea:33034439;Bera:30789828;Flare:77987466;Pulse:28435168;zkEVM:33391890",
+  "state_checked_at": "2026-12-30T02:10:00Z",
+  "min_capital_usd": 0.14,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed — required principal 0 wei/0 tokens and msg.value=0; zero-fee public integrator 0x51c276f1392E87D4De6203BdD80c83f5F62724d4 verified via integratorToFeeInfo on all 10 chains; fresh zero-balance attacker eth_call/forks sweep diamond balances; any flashloan would add positive fee with no benefit",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 2.1193,
+  "max_profit_usd": 2.7482,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "Ethereum -> Hemi via Hemi canonical bridge (bridge.hemi.network; fallback Relay/LiFi/CEX); Metis via Metis Andromeda bridge (bridge.metis.io; fallback Relay/Stargate); Scroll via Scroll native bridge (scroll.io/bridge; fallback Across/Relay); Manta via Manta Pacific bridge (bridge.manta.network; fallback Relay/Stargate); Taiko via Taiko bridge (bridge.taiko.xyz; fallback Relay); Linea via Linea bridge (bridge.linea.build; fallback Relay/Across); Berachain via hub.berachain.com (fallback Relay/Stargate); Flare via LayerZero/Stargate or CEX (no verified native bridge); PulseChain via bridge.pulsechain.com (fallback CEX/Relay); Polygon zkEVM via portal.polygon.technology (chain halted since 2026-07-03). Fixed L1 gas/fee >=$0.50-$2 per chain exceeds gross value; gas tokens HEMI/METIS/BERA/FLR/PLS or ETH.",
+  "bridge_route_chain_to_eth": "Sweep tokens -> swap on chain DEX (Flare allowlisted UniswapV2Router02 0x4a1E5A90e9943467FAd1acea1E7F0e5e88472a1e to WFLR; Pulse WPLS/DAI; others chain DEX) -> bridge back via same canonical bridge (withdrawal + L1 claim; 7-day/delay routes) or Relay/Stargate; fallback CEX. Fixed bridge minimum/claim gas ($0.5-$2 per chain) exceeds each chain gross ($0.006-$0.977) and total exit-adjusted gross $2.1770; ETH-treasury net ~= $0 (negative counting fees).",
+  "private_mempool": "No Flashbots Protect/MEV Blocker relay on these 10 chains; submit through chain sequencer/direct RPC by setting RPC_URL to a private/sequencer endpoint env (Hemi/Metis/Scroll/Manta/Taiko/Linea/Berachain/Flare/Pulse/zkEVM). Taiko is based-rollup sequenced on Ethereum; zkEVM head frozen. Public RPC exposes pending tx; copycat can replay identical permissionless calldata and take the $0.006-$0.977 pot per chain; atomic single tx, no approval exposed.",
+  "siblings": [
+    "Hemi 0xDEDC96a5FA4C3C4A329816E167b620C38A3BB228: codehash 0x7afba65d…9695 unchanged; USDC.e 929425 + USDT 48001; exit $0.9772; sweep eth_call OK; fresh fork PASS",
+    "Metis 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: WETH 167894837870416 + m.USDT 28445; exit $0.2867; sweep OK; fork PASS",
+    "Scroll 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: sETHFI 128280653835318870 + WBTC 14 + USDT 98; exit $0.0566; sweep OK",
+    "Manta 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: USDC 212067; exit $0.2120; sweep OK",
+    "Taiko 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: USDC.e 65362 + USDT 110280; exit $0.1755; sweep OK",
+    "Linea 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: WBTC 73; exit $0.0352 vs gas $0.1148 -> net -$0.0796 skip",
+    "Berachain 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: WETH 25167276323150; exit $0.0387; sweep OK",
+    "Flare 0xAf14797CcF963B1e3d028a9d51853acE16aedBA1: WETH/USDC.e/USDT nominal $0.8103 vs DEX exit ~$0.1814; sweep OK",
+    "PulseChain 0x6AA981bFF95eDfea36Bdae98C26B274FfcafE8d3: 1100 PLS + DAI 524309664862199824; exit $0.0061; native+DAI sweep OK",
+    "Polygon zkEVM 0x6AA981bFF95eDfea36Bdae98C26B274FfcafE8d3: ATF 2573063530977260451 + stMATIC 1252400652370781237; head frozen 33391890 since 2026-07-03; nominal $0.2076 (ATF price UNVERIFIED)",
+    "Other 37 Rubic deployments: dossier scan found dust/zero (mainnet ~$0.039 AIT/KNINE/WEPE/HEX gas-prohibitive; Base <$0.001; Optimism 0; others 0/1-wei); not re-enumerated",
+    "Duplicate check: pocs/INDEX.csv only EX-232 for Rubic; no prior Rubic report in EX-01..EX-223; EX-220 Guave is analogous stranded-router sweep different target (NO-GO)"
+  ],
+  "blockers": [
+    "Economics: exit-adjusted gross $2.1770, nominal upper bound $2.8059; fresh on-chain gas $0.1373; optimal local net skipping negative Linea $2.1193 (nominal upper-bound net $2.7482); below $5 GO floor by >=$2.25 even before bridge/repatriation.",
+    "Non-repatriable: 10-chain gas-token funding and bridge/withdraw fixed costs (>= roughly $0.50-$2 per chain plus L1 claim gas) exceed each chain gross and total gross; canonical/partner bridge minimums or CEX fixed fees > $0.006-$0.977 lots; ETH-treasury realizable value ~= $0 (negative counting fees).",
+    "Dossier economics overstated: Flare nominal $0.8103 vs DEX exit $0.1814 (48.6004 WFLR @ fresh $0.003732); Linea fresh gas $0.1148 (0.48 gwei) vs dossier $0.0193 making Linea net -$0.0796; Pulse PLS mark changed to WPLS $4.8967e-6; corrected pre-bridge net $2.1193 not $2.1641.",
+    "No loop/time accrual: one-time stranded diamond balances, unchanged from dossier pin; after sweep balance=0; no epoch/yield/victim gate; principal required $0 so flashloan unnecessary.",
+    "zkEVM chain head frozen at block 33391890 since 2026-07-03T15:55:44Z (dossier did not note); fresh ATF eth_call timed out on public RPC (same state/code as prior fork PASS); Flare fresh WETH/USDT getAmountsOut timed out (dossier pin quote used); ATF fresh price unavailable."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: diamond cut/upgrade removes facet or changes zero-fee integrator before tx",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehash 0x7afba65d…9695, owner, facet eth_call and integratorToFeeInfo immediately before broadcast; abort on any mismatch | Residual: owner upgrade can block or capture"
+    },
+    {
+      "risk": "Smart contract/state: stranded diamond balance already swept or changes before tx",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Read balanceOf(diamond)==amount_raw at fresh pin and immediately before tx; abort if 0/different; eth_call dry-run | Residual: copycat race bounded by pot"
+    },
+    {
+      "risk": "Market/exit: DEX exit value far below nominal marks (Flare 78% discount; ATF illiquid)",
+      "likelihood": "H",
+      "impact": "M",
+      "mitigation": "Use live DEX getAmountsOut/exit quotes; count Flare at $0.1814 and ATF sensitivity; skip tokens where exit<=gas; do not count API marks as cash | Residual: realized value below nominal; still <$5"
+    },
+    {
+      "risk": "Execution: gas spike/L1 data fee/RPC timeout/wrong chain or nonce",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Fresh eth_gasPrice, chain-id check, dry-run cast call, skip Linea (gas>gross); retry public RPC; bounded gas loss | Residual: zkEVM ATF call timeout, chain frozen"
+    },
+    {
+      "risk": "MEV/front-running: copycat replays identical public sweep calldata",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Set RPC_URL to sequencer/private endpoint where available; atomic single tx; no approvals exposed; bound loss = chain pot $0.006-$0.977 | Residual: no private relay on most chains"
+    },
+    {
+      "risk": "Bridge/cross-chain: fixed funding fees, bridge minimum, withdrawal delay/claim gas, halted zkEVM",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge dust; verify route quotes and minimums; fallback Relay/CEX; abort if fee>=gross | Residual: decisive blocker, ETH-treasury net <=$0"
+    },
+    {
+      "risk": "Regulatory/legal: sanctions/KYC/CEX exit or token restrictions",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "DEX-only if any sale; no CEX for dust; keep records; legal review if material | Residual: low for dust"
+    },
+    {
+      "risk": "Counterparty/admin: owner rescue/upgrade, token issuer freeze/blacklist (sETHFI/ATF/stMATIC)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Execute only on current on-chain state after preflight; no reliance on issuer post-sweep; monitor owner events | Residual: admin/issuer can change state or block transfer"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC-20 return/revert (TransferWithBytes appends 0x00)",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Per-token fresh eth_call/fork verified; skip any reverting token; receiver is EOA | Residual: ATF fresh RPC timeout unverified"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/SweepRubic.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_txs.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/dossier_reconciliation.md",
+    "evidence/economics_fresh.json",
+    "evidence/exit_liquidity_and_bridges.md",
+    "evidence/flashloan_analysis.md",
+    "evidence/fork_fresh.log",
+    "evidence/live_fresh_reads.json",
+    "evidence/pins.json",
+    "evidence/siblings_duplicates.md",
+    "verdict.json"
+  ]
+}

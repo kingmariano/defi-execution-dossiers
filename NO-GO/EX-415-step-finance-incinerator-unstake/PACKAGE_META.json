@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-415",
+  "protocol": "Step Finance",
+  "chain": "Solana mainnet-beta",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 1.048972206,
+  "max_profit_usd": 1.048972206,
+  "min_capital_usd": 0.622384769257707,
+  "loops": 1,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Hard <$5 cap: maximum one-shot extraction is 11,693.577707537 STEP; live Jupiter exit quote 1.050177 USDC at slot 487693483 (price impact 0.004923%, Raydium pool 4Sx1NLrQiK4b9FdLKe2DhQ9FHvRzJhzKN3LoD6BrEPnf TVL ~$21,381); minus 20,000 lamport tx fees ($0.001205) net = $1.048972. Gross alone is 4.76x below $5.",
+    "Not loopable/time-accruing: sink 5ZUfV4... xSTEP 7,273.527487618 is finite and burns to 0 in one tx; xSTEP supply drops and payout is one-time; there are 0 other incinerator/system xSTEP accounts (verified getTokenAccountsByOwner: 1 incinerator, 0 system). No epochs/rewards/referral/compound; cumulative profit stays flat at $1.049; reaching $5 requires STEP >= $0.000427585 (4.76x live $0.0000897347).",
+    "Repatriation cost exceeds profit: deBridge SOL->ETH for 0.017440813 SOL quote requires srcIn 0.042289614 SOL ($2.54780) to deliver 0.000662821731715753 ETH ($1.04619); fixed operating cost ~$1.50 > total $1.048972 gross, so net to ETH treasury is negative; ETH->Solana funding also costs $0.62238 for 0.000394315 ETH -> 0.002565223 SOL.",
+    "Race/one-shot: anyone can permissionlessly burn sink 5ZUfV4... first and take the $1.05; no recovery; program upgrade authority 29ZTqmxmo7FaFjeJKcGdRSZSkB87sHxFr17pKo8DcsiG can upgrade/patch at any slot (ELF sha a081... live-checked)."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

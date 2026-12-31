@@ -1,0 +1,25 @@
+{
+  "ex_id": "EX-26",
+  "protocol": "Alpha Arcade (Oracle-Lite prediction market)",
+  "chain": "Algorand mainnet",
+  "verdict": "GO",
+  "bucket": "GO/02-gated-capital-or-maturity/maturity-gated",
+  "subcategory": "maturity_gated",
+  "expected_profit_now_usd": 505.91,
+  "max_profit_usd": 9167.96,
+  "min_capital_usd": 322.05,
+  "loops": 37,
+  "maturity_days": 1.0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "24h dispute_window lock (86400s) before finalize_undisputed; earliest maturity 2026-12-23T01:08:12Z from pin; cannot shorten on-chain",
+    "Off-chain 50 USDC bonded dispute + arbiter YJR4 social gate; if disputed and arbiter rules NO, lose cheap-YES cost 15.50177 + 25 bond + gas \u2248 $40.79; break-even dispute probability 92.54%",
+    "Finalize/claim/claim_bond path not live-simulated due 24h deadline and no local AVM fork; deployed TEAL/source-equivalent verified; source-verified only",
+    "Resting NO bids can be canceled/amended/filled before match; live orderbook must be re-fetched and matched atomically; merge_shares rollback available",
+    "Prediction-market early-resolution legal/regulatory and market-manipulation risk; KYC/CEX restrictions",
+    "No native USDC on-chain bridge to Algorand (CCTP unsupported; Allbridge discontinued); CEX repatriation costs ~$2-7 and dynamic fees",
+    "Optional 50 ALPHA reward not counted; ALPHA price/live value not verified"
+  ],
+  "source_report": "GO/02-gated-capital-or-maturity/maturity-gated/REPORT.md"
+}

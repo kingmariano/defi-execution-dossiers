@@ -1,0 +1,115 @@
+{
+ "ex_id": "EX-195",
+ "protocol": "Tivel Finance",
+ "chain": "zkSync Era",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 73512954,
+ "state_checked_at": "2026-12-24T20:32:00Z",
+ "min_capital_usd": 0.2405,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none needed \u2014 direct 1 wei WETH costs ~$0; Uniswap V3 zkSync USDC/WETH 0.05% pool 0x291d9f9764c72c9ba6ff47b451a9f7885ebf9977 has 21.59 WETH and could flash 1 wei for ceil(1*500/1e6)=1 wei fee (repay 2 wei), but this is dominated by direct wrap",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.6308,
+ "max_profit_usd": 0.6308,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH -> zkSync Era via official zkSync DiamondProxy/L1 bridge 0x32400084C286CF3E17e7B677ea9583E60A000324 (portal.zksync.io/bridge), native ETH; l2TransactionBaseCost(200k)=50,855,267,000,000 wei (~$0.0777) + ~150k L1 gas ($0.0784) = ~$0.156; time ~1-5 min; fallback Relay/CEX (Binance ETH zkSync fee 0.00001 ETH, min 0.001 ETH).",
+ "bridge_route_chain_to_eth": "USDC.e -> native ETH via Relay intent quote (915,794 raw -> 0.00056683546146012 ETH, quote $0.867255, min 543,255,106,263,379 wei, 3 s, 5.29% impact); fallback SyncSwap/Uniswap V3 USDC.e->WETH (SyncSwap 1.67M USDC/1086.62 WETH reserves, negligible impact) then official zkSync 24h withdrawal or CEX.",
+ "private_mempool": "zkSync Era has no classic public mempool and no verified Flashbots/MEV Blocker/builder relay; centralized sequencer orders txs. Use one atomic TivelExecutor.attack() tx via sequencer RPC or own/private node (PRIVATE_RPC_URL); copycat can only make our tx revert and lose ~$0.08 gas, and pool is one-shot.",
+ "siblings": [
+  "Tivel target legacy pool 0x761b63F5800B2C1254021E99F3d0193710430048: free 915,794 raw USDC ($0.9156), all-in net $0.6308, executable, one-shot",
+  "Tivel legacy pool 0xa5d7531ccf16559755b1d8fb01b55788e702a87d: free 18,172 raw USDC ($0.0182), extra tx gas exceeds value",
+  "Tivel legacy pools 0xfb735caf\u20260fb8f/0x73de467f\u202604c53/0xbf15a491\u2026e922e: free 1,269/321/1,910 raw USDC dust; 0x7da0cb2d\u202631986 free 7,087 but availableLiquidity() reverts",
+  "Tivel legacy WETH-quote pools 0xb7f8200c\u20264888/0xf43dd93c\u2026ab06: free 344,792,723,659/150,864,454,659 wei WETH dust; 0xad520391\u2026426d free 403,588,610,827,713 wei capped by available 10,273,747,660,754 wei (~$0.0157); 0x47e7\u2026/0x5415\u2026 underflow",
+  "Tivel Scroll pool 0x787d37f9\u2026ED9d free 75,140,099,624 wei WETH (~$0.0001) but availableLiquidity=0 due stale withdrawingLiquidity 45004363706643956 > quoteReserve 1e14; 0x7492\u2026 underflow/other pools 0",
+  "Tivel newer factory pools (e.g. 0x686fb54b\u20266997d) have accFee=0 free=0; control direct open reverts; no cross-chain Tivel siblings beyond zkSync Era/Scroll"
+ ],
+ "blockers": [
+  "Profit < $5: fresh fork at zkSync block 73,512,954 drains exactly 915,794 raw USDC (gross $0.9156); all-in net after exploit gas $0.0835, official L1->L2 funding $0.1561 and Relay USDC.e->ETH output $0.8663 is $0.6308, below $5 by $4.37; local-only net is only $0.8321 (<$5).",
+  "All 37 Tivel pools theoretically hold only 937,466 raw USDC + 10,769,404,839,072 wei WETH free/available (gross $0.9538); extra pools add $0.038 gross while extra gas exceeds it; max net $0.6308.",
+  "Not loopable: after one open quoteInDebt=915,794 makes quoteReserve-quoteInDebt-accFee underflow for any next open (fork-confirmed revert); no repeat/loop.",
+  "No flashloan needed (1 wei WETH + $0.0835 gas is dust); min capital from ETH treasury $0.2405 fits $500; decisive blocker is only sub-$5 economics."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: revert/upgrade/pause/hidden guard",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Code hash/size unchanged, fork PASS at fresh block, second-open/overmax/newer-pool controls revert, preflight exact state"
+  },
+  {
+   "risk": "Market: USDC.e depeg/price/exit slippage",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "USDC.e $0.9998, SyncSwap $1.67M USDC reserve, amount $0.92, Relay quote 5.29% impact"
+  },
+  {
+   "risk": "Execution: gas/RPC/nonce/ordering/failed bridge",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "1.2M gas budget, chain-id/code/state preflight, atomic helper, optional PRIVATE_RPC_URL; worst loss gas+funding ~$0.24"
+  },
+  {
+   "risk": "MEV/front-running/copycats",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Atomic single tx, no public mempool on zkSync, direct sequencer/own node; copycat only causes revert/gas loss"
+  },
+  {
+   "risk": "Bridge contract/delay/wrapped-asset/counterparty",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Official zkSync bridge funding, Relay exit with SyncSwap+official 24h/CEX fallback; value <=$0.92"
+  },
+  {
+   "risk": "Regulatory/legal: jurisdiction/sanctions/KYC",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Permissionless on-chain path; CEX fallback requires KYC; user checks local law"
+  },
+  {
+   "risk": "Counterparty/admin: manager EOA/upgradeability/off-chain keeper",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Factories non-proxy; no admin/keeper needed; preflight catches state changes"
+  },
+  {
+   "risk": "Token behavior: USDC.e blacklist/transfer fee",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Standard bridged USDC, transfer success checked in fork; tiny size"
+  },
+  {
+   "risk": "Economics: net < $5 after all costs",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified net $0.6308 (<$5 by $4.37); ACK_BELOW_5USD guard; do not execute"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/TivelExploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_tx.json",
+  "evidence/TivelExploit_fresh.t.sol",
+  "evidence/all_factory_pools_fresh.json",
+  "evidence/calculations.json",
+  "evidence/fork_negative_and_overmax.log",
+  "evidence/fork_test_fresh.log",
+  "evidence/l1_bridge_cost_raw.json",
+  "evidence/live_reads_raw.json",
+  "evidence/prices_llama.json",
+  "evidence/relay_usdc_to_eth_quote.json",
+  "evidence/source_excerpts.md",
+  "verdict.json"
+ ]
+}

@@ -1,0 +1,29 @@
+DEPLOYED mainnet Graveyard 0xDa021A2C1C2F99574D861Ef8c6fA745851BEB7F6
+(Sourcify v2 exact_match, solc 0.8.25, runtimeMatch=exact_match; full source in deployed_Graveyard.sol):
+        } else if (parentState == State.ETH) {
+            address owner = _REGISTRY_V1.owner(node);
+            if (owner == address(this)) {
+                // resolver is cleared by migration
+                return (node, State.OWNED);
+            }
+            ...
+            if (owner == address(this)) branch returns State.OWNED WITHOUT calling _REGISTRY_V1.setResolver(node,0).
+=> Any ENSv1 node owner can call ENSRegistry.setResolver(node, attackerResolver); ENSRegistry.setOwner(node, Graveyard); then anyone calls Graveyard.clear([dns]) and the stale resolver persists.
+
+FIXED source at ensdomains/contracts-v2 commit 567be9ef (contracts/src/migration/Graveyard.sol, PR #491):
+        } else if (parentState == State.ETH) {
+            address owner = _REGISTRY_V1.owner(node);
+            if (owner == address(this)) {
+                // a holder can hand the node over with a resolver set
+                _clearResolver(node);
+                return (node, State.OWNED);
+            }
+=> _clearResolver(node) fixes future deployments; immutable mainnet Graveyard cannot be upgraded. GraveyardRepairer added to repair mainnet (full source in GraveyardRepairer.sol) but absent from manifest at 567be9ef and current main; deployer 0xeb4200... txlist ends 2026-11-19 (manifest_check.json).
+
+DEPLOYED state at fresh pin 26740779 (2026-12-30T04:37:11Z):
+ENS 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e owner(vitalik.eth)=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045; resolver=0x231b0Ee14048e9dCcD1d247744d114a4EB5E8E63
+BaseRegistrar 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85 nameExpires(vitalik)=2538961909 (2050-06-16); available=false; controllers(Graveyard)=true
+ETHRegistry 0xf60aba43E1f7F3DAB1186Ff03B561401C9Df85E2 status=1 RESERVED; expiry=2544318709 (2050-08-17); findOwner=0; getResolver=0x394D8EB4a4FDF599384DeAb25F31d111d755c398
+Graveyard native 0; USDC 0; WETH 0; DAI 0; NAME_WRAPPER=0xD4416b13d2b3a9aBae7AcD5D6C2BbDBE25686401
+ETHRegistrar 0xD6D8369e55c94Ae8AFA714E6cF7AB5bE54D5CC81 MIN_COMMITMENT_AGE=60; GRACE_PERIOD=2419200
+Oracle 0x76F29609A363a8A1a2a6abe2e859C0F8916Af469 getBasePrice(vitalik,365d)=8000020944000; getRegisterPrice(vitalik,available=0,365d,USDC)=base 8000021, premium 99999952316285

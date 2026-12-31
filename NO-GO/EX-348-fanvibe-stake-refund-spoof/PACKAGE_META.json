@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-348",
+  "protocol": "FanVibe",
+  "chain": "X Layer (chain ID 196)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0.0563,
+  "min_capital_usd": 0.0564,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive: production backend https://xcup-fanvibe-production.up.railway.app returns HTTP 404 Application not found on /health, /state, /fixtures and / (checked 2026-12-30); POST /stake/report cannot be delivered and Railway liveness cannot be manufactured by attacker.",
+    "Decisive: referee EOA 0x789e...0723a holds only 646,976,577,595,878 wei = 0.000646976577595878 OKB (~$0.0564 at $87.15/OKB) — below $5 GO threshold and below any ETH->X Layer bridge/CEX funding cost.",
+    "Dossier's X=B sweep is infeasible: referee must pay gas for its own refund tx out of the same balance; max refundable X = B - refund gas (max net ~$0.0563 at 0.02 gwei or ~$0.0527 at 1 gwei).",
+    "Refund is asynchronous off-chain walletClient.sendTransaction, so no atomic flashloan can repay in same transaction; capital is dust (<$0.06) so flashloan unnecessary anyway.",
+    "Referee EOA also holds 54,555.579483 FVB omitted by dossier; refundRejectedStake sends only native OKB, so FVB is not extractable via this bug; Dexscreener pairs=[] and Eulr API unreachable (value UNVERIFIED).",
+    "What would flip verdict: backend redeployed/reachable with HTTP 200 and referee funded >$5 OKB (plus gas reserve), with economic ETH->X Layer funding/repatriation route."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

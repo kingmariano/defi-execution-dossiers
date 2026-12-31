@@ -1,0 +1,23 @@
+{
+  "eth_to_avalanche": {
+    "route": "Official Avalanche Bridge via Core UI (Avalanche Bridge EVM enclave deposit 0x8EB8a3b98659Cce290402893d0123abb75E3ab28 on Ethereum; Avalanche address 0xEb1bB70123B2f43419d070d7fDE5618971cc2F8f; Avalanche-side address holds 18,594.83 AVAX at pin).",
+    "asset": "ETH arrives as WETH.e (0x49D5c2BdFfac6CE2BFdB6640F4F80f226bc10bAB); bridge to WETH.e then swap on Pangolin/TraderJoe to AVAX or directly swap WETH.e->USDT.e on DEX.",
+    "fee": "Documented Avalanche Bridge fee: WETH $3 flat ETH->Avalanche; other tokens 0.025% with $3 min/$250 max (Avalanche Support FAQ, updated Jan 2026/2026). Exact UI quote should be checked at execution.",
+    "time": "~20 minutes (96 Ethereum confirmations) ETH->Avalanche; Avalanche side seconds.",
+    "minimum": "UI enforces transfer >= fee; WETH fee $3 flat.",
+    "gas_token_acquisition": "Bridge ETH->WETH.e, swap small amount to WAVAX on Pangolin pair and unwrap, or buy AVAX on CEX and withdraw to C-Chain. Core cross-network swap available (~0.85% fee per third-party review).",
+    "fallbacks": [
+      "CEX withdrawal AVAX/ETH to Avalanche C-Chain (Binance/Coinbase etc.)",
+      "Stargate/LI.FI/Relay intent bridge",
+      "Circle CCTP for USDC (0.02% AB / 0% standard CCTP; ~15-19 min)"
+    ]
+  },
+  "avalanche_to_eth": {
+    "route": "Swap SKILL->USDT.e on Pangolin pair 0xF52B3Df311182F43202806ee0E72aCB92d777879, then bridge USDT.e->USDC/USDT on Ethereum via Avalanche Bridge Core UI (or Circle CCTP for native USDC), then swap to ETH on Uniswap V3. Alternatively CEX deposit USDT.e.",
+    "fee": "Avalanche->Ethereum bridge fees per Avalanche Support FAQ: WETH $20; other tokens 0.1% ($12 min/$1,000 max) per FAQ/third-party summary; confirm live UI quote.",
+    "time": "Avalanche side seconds; Ethereum settlement normally minutes to ~20 min depending confirmations.",
+    "failure_modes": "Bridge paused/relayer delay, USDT.e depeg (live $0.9993), slippage on $76.69 USDT.e pair, Ethereum gas.",
+    "fallback": "CEX deposit/withdraw or Relay/Stargate."
+  },
+  "realizable_profit": "$0: no weapon exit, so no profit asset to repatriate."
+}

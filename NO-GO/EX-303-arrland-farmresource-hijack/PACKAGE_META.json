@@ -1,0 +1,24 @@
+{
+  "ex_id": "EX-303",
+  "protocol": "Arrland",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 110.19,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "MEDIUM",
+  "live": true,
+  "blockers": [
+    "Stolen resources are internal game accounting balances, not ERC20 tokens; no live on-chain conversion or marketplace: TradeManager is not in the live 32-contract authorized registry, and registry keys TRADE_MISSION, MARKETPLACE_STORAGE, RESOURCE_MANAGEMENT return 0x0",
+    "No DEX exit for proceeds: ARRC 0xe5fba6... has 0 pairs across QuickSwap/Sushi/Uniswap V2 and Uniswap V3 vs WPOL/USDC/USDC.e/WETH; RUM largest Uniswap pool has $5,911.97 liquidity and $15.33 24h volume (price $0.00006962)",
+    "Loaded island NFT has no observable bid/sale: OKX external page shows Islands of Arrland floor ask 2,039.3 POL (~$110), 4 listings, and no transactions in last 24h; this is an ask not a bid; realizable value is $0",
+    "Even optimistic 2.5 RUM/unit paper replacement value across all 102 islands is $18.54 gross (not cash), requires ~17.75 islands of 6,000-unit capacity (~$1,953 > $500) plus ~$12.3 gas; one 6,000-unit island caps paper gross at $1.04 and top island 1088 at $0.9815 (< $5)",
+    "Flashloan cannot fix it: ERC-721 island NFT not flashloanable from verified lenders and no same-tx resource->cash exit to repay; min capital ~$110.19 (island floor $110.01 + fee/gas $0.1207 + bridge $0.058) is within $500 but has no revenue",
+    "Dossier overstated economics by using replacement cost; dossier also stale on counts (86 authorized vs live 32; 405 expired/112 islands/101 with resources vs live 400/105/102) though token 487/3475 state and fork exploit remain unchanged"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

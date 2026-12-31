@@ -1,0 +1,66 @@
+{
+  "pinned_block": 26740779,
+  "pinned_block_hash": "0xeecf9d44635437ea1328a62c2742b6119dbb501f67d607e935479a0cd6f66930",
+  "timestamps_utc": {
+    "pin": "2026-12-30T04:37:11Z",
+    "later_recheck": "2026-12-30T06:00:59Z",
+    "price_fetch": "2026-12-30T05:43:46Z"
+  },
+  "prices_usd": {
+    "ETH": 1571.02952695
+  },
+  "protocol_extraction": {
+    "graveyard_native_wei": 0,
+    "graveyard_usdc": 0,
+    "graveyard_weth": 0,
+    "graveyard_dai": 0,
+    "direct_protocol_tvl": 0,
+    "realizable_now_usd": 0.0
+  },
+  "state": {
+    "vitalik_v1_owner": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "vitalik_v1_resolver": "0x231b0Ee14048e9dCcD1d247744d114a4EB5E8E63",
+    "base_nameExpires": 2538961909,
+    "base_nameExpires_utc": "2050-06-16T03:11:49Z",
+    "ethregistry_status": 1,
+    "ethregistry_expiry": 2544318709,
+    "ethregistry_expiry_utc": "2050-08-17T03:11:49Z",
+    "maturity_days_from_pin": 8630.940717592594,
+    "graveyard_codehash": "0x297caf9299a47b9b18936a7770fe3152de15ee0eccf445ebc32e515e907c3b93",
+    "graveyard_size": 5173,
+    "graveyard_repairer_in_manifest": false,
+    "repair_deployer_latest_tx_utc": "2026-11-19T11:09:35+00:00"
+  },
+  "gas": {
+    "fork_measured_gasleft": {
+      "deployResolver": 162067,
+      "setResolver": 34150,
+      "setOwner": 29657,
+      "clear": 34925,
+      "sum_setup_with_deploy": 260799,
+      "sum_setup_existing_resolver_no_deploy": 98732
+    },
+    "estimated_total_tx_gas_setup_new_resolver": 352799,
+    "estimated_total_tx_gas_setup_existing_resolver": 166732,
+    "gas_price_pin_baseFee_wei": 73704479,
+    "gas_price_at_evidence_gasPrice_wei": 684791467,
+    "setup_new_resolver_cost_eth_at_pin": 2.6002866486721e-05,
+    "setup_new_resolver_cost_usd_at_pin": 0.0408512710359773,
+    "setup_new_resolver_cost_eth_at_evidence": 0.000241593744766133,
+    "setup_new_resolver_cost_usd_at_evidence": 0.37955090655401696,
+    "setup_existing_resolver_cost_usd_at_pin": 0.019306217201212495,
+    "setup_existing_resolver_cost_usd_at_evidence": 0.17937488981421248,
+    "notes": "EVM gas measured via gasleft in fork test at pin; total tx gas adds 21,000 intrinsic per tx (4 tx with new resolver: deploy/setResolver/setOwner/clear; 3 tx with existing resolver) plus approximate calldata. Attacker setup+clear gas only; no profit."
+  },
+  "hypothetical_victim_payment": {
+    "poc_legacy_payer_eth": 1.0,
+    "note": "PoC synthetic LegacyPayer funded by vm.deal sends 1 ETH via ENSv1 resolver to attacker while canonical ENSv2 resolution returns victim. This is illustrative only; no observable live victim payment pool, no protocol funds, victim action cannot be forced, so realizable value now $0 and max_profit_usd=0."
+  },
+  "economics_summary": {
+    "expected_profit_now_usd": 0.0,
+    "max_profit_usd": 0.0,
+    "min_capital_local_gas_usd_pin": 0.0409,
+    "min_capital_local_gas_usd_current": 0.3796,
+    "verdict_reason": "NO-GO: no protocol/user funds held in ENS contracts; exploit requires victim re-registration after ENSv2 reservation lapse (vitalik.eth expiry 2050-08-17, 23.6y) and legacy ENSv1-resolving payer; cannot force victim; canonical ENSv2 resolution unaffected; realizable value $0 < $5."
+  }
+}

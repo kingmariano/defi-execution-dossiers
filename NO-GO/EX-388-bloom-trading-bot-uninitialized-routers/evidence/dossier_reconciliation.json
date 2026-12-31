@@ -1,0 +1,56 @@
+{
+ "ex_id": "EX-388",
+ "dossier_pin": {
+  "base": 76711226,
+  "bsc": 142142531,
+  "ethereum": 26734749,
+  "ink": 65034404,
+  "robinhood": 148950830,
+  "arc": 38878967,
+  "hyperevm": 55179941
+ },
+ "fresh_pins": {
+  "base": 77073436,
+  "bsc": 142304145,
+  "ethereum": 26740746,
+  "ink": 65106927,
+  "robinhood": 149550354,
+  "arc": 39024259,
+  "hyperevm": 55253827,
+  "monad": 135210223
+ },
+ "claims_vs_live": [
+  {
+   "dossier_claim": "71 publicly initializable owner-zero routers (base 21, bsc 31, ethereum 10, ink 3, robinhood 6); arc 10 classified no-known-initializer",
+   "live_observation": "81 publicly initializable owner-zero routers at fresh pins: base 21 (16 old+5 new), bsc 31 (22+9), ethereum 10 (6+4), ink 3, robinhood 6, plus arc 10 new-style initialize(address,address,address) (selector 0xc0c53b8b present and eth_call simulation OK for all 10). HyperEVM 5 owner-zero have no init selector; Monad 31 contracts 0 owner-zero. Total owner-zero 93 unchanged.",
+   "difference": "Dossier missed 10 Arc initializable routers (0 native value, no USD impact); total initializable 81 vs 71."
+  },
+  {
+   "dossier_claim": "Base native sum 26,583,888,325,246 wei; BSC native sum 23,896,807,618,394 wei; total native 50,480,695,943,640 wei; Base WETH dust 488,149,739,395 wei on 0xdd93...",
+   "live_observation": "Identical at fresh pins: Base 26,583,888,325,246 wei across 3 routers (0xfbeb 23,583,888,325,246; 0x2e87 2,000,000,000,000; 0x3964 1,000,000,000,000); BSC 23,896,807,618,394 wei across 3 routers (0xdd93 10,396,775,718,388; 0x2835 3,500,031,900,006; 0xd177 10,000,000,000,000); WETH 488,149,739,395 wei on Base 0xdd93. Major-token scan across all owner-zero routers found no other balances.",
+   "difference": "None on balances (state unchanged)."
+  },
+  {
+   "dossier_claim": "ETH $1556.91, BNB $461.36 (2026-12-29); gross $0.0532; gas ~$0.0037; net ~$0.0495",
+   "live_observation": "Chainlink at fresh pins: ETH/USD $1539.05 (ethereum pin 26740746), BNB/USD $454.51046344 (bsc pin 142304145). Gross $0.0525266. Measured fork gas (init 75-80k, withdraw 42k exec; base gas price 6,004,393 wei, BSC 50,000,000 wei) gives Base sweep gas $0.00448, BSC all-3 gas $0.01089, WETH router gas $0.00160 > its $0.00075 value. All-in with live Across ETH<->Base roundtrip ($0.00441+$0.01426 in, $0.01455+$0.00119 out) = net ~$0.0020; BSC LiFi Layerswap route cost ~$0.075 > BSC gross $0.01086.",
+   "difference": "Dossier overstated net by ~25x and omitted bridge/funding; gas BSC understated ~4x. Still positive dust but 2500x below $5."
+  },
+  {
+   "dossier_claim": "Gas fork traces use 76,580 gas initialize + 36,502 gas withdraw per router",
+   "live_observation": "Fresh fork exec gas at pins: init 75,212-79,802; withdraw 42,058-42,494 (gasleft diff); batch not applicable (each router 2 txs); standalone tx adds 21,000 intrinsic + calldata each.",
+   "difference": "Withdraw ~5.5k higher than dossier; still tiny."
+  },
+  {
+   "dossier_claim": "Robinhood owner-set router 0xda4522... 0.00356101 ETH not affected; non-owner withdrawFees reverts",
+   "live_observation": "At pin 149559877: owner 0x51fd71313b273fe24be8a83b054367c2ee53fc20, balance 3,561,010,000,000,000 wei = 0.00356101 ETH (~$5.48), withdrawFees from attacker reverts \"OWNER\". Not extractable.",
+   "difference": "None; note this sibling holds >$5 but is owner-gated and excluded."
+  },
+  {
+   "dossier_claim": "Solana program b1oom... upgradeable by authority, no verified source/IDL",
+   "live_observation": "Not re-verified in this EVM execution pass; UNVERIFIED (out of scope for EVM router ownership path; no EVM exploit dependence).",
+   "difference": "UNVERIFIED off-EVM context."
+  }
+ ],
+ "fork_evidence": "evidence/fork_fresh_pins.log: 3/3 tests pass at pins base 77073436, bsc 142304145, ethereum 26740746; all 6 funded native routers + Base WETH dust drained; negative controls (initialized router init revert, non-owner withdraw revert, double init revert) pass.",
+ "code_state": "All 81 owner-zero initiable contracts accepted eth_call initialize simulation at fresh pins (evidence/initialize_call_simulation.json); primary funded routers fork-proven; no owner/pause/upgrade change since dossier."
+}

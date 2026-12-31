@@ -1,0 +1,73 @@
+	109: Call tx_context::sender(&TxContext): address
+	110: Call transfer::public_transfer<JacksonBond>(JacksonBond, address)
+	111: Ret
+}
+
+public redeem_bond(Arg0: &SystemState, Arg1: &Distributor, Arg2: JacksonBond, Arg3: &mut TxContext) {
+L4:	loc0: &Features
+B0:
+	0: MoveLoc[0](Arg0: &SystemState)
+	1: Call system_state::check_version(&SystemState)
+	2: ImmBorrowLoc[2](Arg2: JacksonBond)
+	3: Call jackson_bond::distributor_id(&JacksonBond): ID
+	4: CopyLoc[1](Arg1: &Distributor)
+	5: Call object::id<Distributor>(&Distributor): ID
+	6: Eq
+	7: BrFalse(9)
+B1:
+	8: Branch(15)
+B2:
+	9: MoveLoc[1](Arg1: &Distributor)
+	10: Pop
+	11: MoveLoc[3](Arg3: &mut TxContext)
+	12: Pop
+	13: LdConst[5](u64: 6)
+	14: Abort
+B3:
+	15: MoveLoc[1](Arg1: &Distributor)
+	16: ImmBorrowField[3](Distributor.is_redeem_open: bool)
+	17: ReadRef
+	18: BrFalse(20)
+B4:
+	19: Branch(24)
+B5:
+	20: MoveLoc[3](Arg3: &mut TxContext)
+	21: Pop
+	22: LdConst[6](u64: 7)
+	23: Abort
+B6:
+	24: ImmBorrowLoc[2](Arg2: JacksonBond)
+	25: Call jackson_bond::features(&JacksonBond): &Features
+	26: StLoc[4](loc0: &Features)
+	27: ImmBorrowLoc[2](Arg2: JacksonBond)
+	28: Call object::id<JacksonBond>(&JacksonBond): ID
+	29: MoveLoc[3](Arg3: &mut TxContext)
+	30: FreezeRef
+	31: Call tx_context::sender(&TxContext): address
+	32: CopyLoc[4](loc0: &Features)
+	33: Call features::coin_type(&Features): TypeName
+	34: MoveLoc[4](loc0: &Features)
+	35: Call features::amount(&Features): u64
+	36: Pack[3](BondRedeem)
+	37: Call event::emit<BondRedeem>(BondRedeem)
+	38: MoveLoc[2](Arg2: JacksonBond)
+	39: Call jackson_bond::destroy(JacksonBond)
+	40: Ret
+}
+
+Constants [
+	0 => u64: 1
+	1 => u64: 2
+	2 => u64: 3
+	3 => u64: 4
+	4 => u64: 5
+	5 => u64: 6
+	6 => u64: 7
+	7 => vector<u8>: "name" // interpreted as UTF8 string
+	8 => vector<u8>: "description" // interpreted as UTF8 string
+	9 => vector<u8>: "image_url" // interpreted as UTF8 string
+	10 => vector<u8>: "{bond_name} #{number}" // interpreted as UTF8 string
+	11 => vector<u8>: "{description}" // interpreted as UTF8 string
+	12 => vector<u8>: "{image_url}" // interpreted as UTF8 string
+]
+}

@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "fresh_pin_block": 30564265,
+    "fresh_pin_hash": "0x5aa5db457df93537274339fcaaeff2703eb35112ac46465193445a8a8919f4a8",
+    "fresh_pin_utc": "2026-12-24T20:14:06Z",
+    "gas_price_wei": 2000000000,
+    "base_fee_wei": 1000000000,
+    "bera_usd": 0.0675,
+    "eth_usd": 1545.71498095,
+    "ibgt_wbera_price": 1.024108848685159
+  },
+  "state": {
+    "vault_ibgt": 0,
+    "strategy_ibgt": 924.3207656260904,
+    "vault_totalAssets_lp": 3.2906535275714193,
+    "vault_totalSupply": 2.808025329508685,
+    "vault_totalFunds_units": 3126.007410137421,
+    "shallow_wbera": 36.22012931502186,
+    "shallow_ibgt": 44.26608791824493,
+    "shallow_fee": 20000,
+    "shallow_liquidity": 618051132179399204,
+    "deep_wbera": 29199.06493316848,
+    "deep_ibgt": 108832.46250389102,
+    "deep_fee": 3000,
+    "deep_liquidity": 737333583877431729381801,
+    "reinvest_claim_ibgt": 33.036536440455734,
+    "reinvest_owner_fee_ibgt": 2.642922915236459,
+    "reinvest_swapped_ibgt": 0.17170990396953814,
+    "reinvest_wbera_out": 0.13250900933390894,
+    "vault_retained_ibgt": 30.221903621249737
+  },
+  "single_cycle": {
+    "strategy": "back-run only (call vault.reinvest(), buy iBGT on shallow fee-20000 with y, sell on deep fee-3000)",
+    "best_y_wbera": 0.135,
+    "gross_profit_wbera": 0.03660256515561364,
+    "gas": 1103028,
+    "gas_cost_bera": 0.002206056,
+    "net_profit_wbera": 0.03439650915561364,
+    "net_profit_usd": 0.0023217643680039208,
+    "dossier_poc_gross_wbera": 0.006614132856103088,
+    "note": "Dossier used ~0.95 WBERA leftover inventory in back-run (non-optimal); optimal back-run-only y=0.135 yields 5.53x dossier gross at fresh state."
+  },
+  "looping": {
+    "strategy": "repeat back-run at y=0.13 WBERA per round until vault iBGT=0",
+    "profitable_rounds": 34,
+    "gross_cumulative_wbera": 1.2361884928869469,
+    "total_gas": 32556099,
+    "gas_cost_bera": 0.06511219800000001,
+    "net_cumulative_wbera": 1.1710762948869469,
+    "net_cumulative_usd": 0.07904764990486891,
+    "vault_ibgt_final": 0,
+    "note": "Round 35 returns zero profit and is skipped. 8% fee on retained vault balance per reinvest drains most iBGT to owner 0x041ec...; only ~2 iBGT reaches shallow."
+  },
+  "upper_bound": {
+    "basis": "All 33.036536 iBGT claimed/retained at current state valued at live deep-pool price 1.02410885 WBERA/iBGT (perfect capture, no fees/gas)",
+    "max_value_usd": 2.2837281276541788,
+    "note": "Even a physically impossible 100% capture of all iBGT in this reinvest path is < $5."
+  },
+  "flashloan": {
+    "atomic_from_deep": "FAILED fork test: Uniswap V3 deep pool flash() locks pool; callback deep swap reverts LOK (evidence/beracana_flash_test.log)",
+    "atomic_from_shallow": "would lock shallow pool needed for shallow swaps; not tested separately (same lock semantics)",
+    "external_lenders": "Aave V3 canonical Pool code=0; Morpho Blue code=0; Balancer V2 Vault code=1546 but WBERA=0, iBGT=0; no flash liquidity",
+    "verdict": "unnecessary: working capital is 0.13-0.135 WBERA ($0.0091), dust"
+  },
+  "capital": {
+    "onchain_working_capital_bera": 0.2,
+    "onchain_working_capital_usd": 0.013500000000000002,
+    "funding_route_note": "Relay ETH->WETH on Berachain then DEX swap to BERA, or CEX BERA withdrawal; live Relay quote UNVERIFIED (rate limited); fixed funding/bridge floor ~$0.02-0.10"
+  },
+  "repatriation": {
+    "gross_max_onchain_usd": 0.08344272326986892,
+    "relay_fee_index_bera_to_eth_100usd": "81.4 bps median/$0.81; lowest 69 bps/$0.69 (2026-11-21)",
+    "cex_eth_withdrawal_fee": "0.00015 ETH = $0.232 (Binance snapshot 2026-12-24)",
+    "net_to_eth_treasury_usd": 0.0
+  }
+}

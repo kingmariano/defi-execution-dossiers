@@ -1,0 +1,118 @@
+{
+  "ex_id": "EX-364",
+  "protocol": "Mint Club V1",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 142303103,
+  "state_checked_at": "2026-12-30T04:23:14Z",
+  "min_capital_usd": 0.03681,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none required \u2014 MINT principal is 2,000 wei ($1.57e-22); any flashloan adds fee with zero added sweep capacity. MINT is not needed from a lender; own 0.00001 BNB buys it.",
+  "flashloan_fee_usd": 0.0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0.031387,
+  "max_profit_usd": 0.031387,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH->BSC native BNB via Relay (deposit 0x4cd00e387622c35bddb9b4c962c136462338bc31) or deBridge DLN DlnSource 0xeF4fB24aD0916217251F553c0596F8Edc630EB66, fallback Stargate V2 BSC USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 + swap to BNB or CEX Binance. Live LiFi quote: 0.01 ETH ($15.7189) -> 0.03408734 BNB ($15.6669), fees $0.0393+$0.016761 and gas $0.0390, 24s. Fixed cost > $0.0637 gross, so funding from ETH is uneconomic.",
+  "bridge_route_chain_to_eth": "BSC->ETH: MINT->WBNB->USDT on Pancake V2 router 0x10ED43C718714eb63d5aA57B78B54704E256024E (live pairs 0x3EBa179df12AFaD67A0315630176393193d65DcF and 0x16b9a82891338f9bA80E2D6970FddA79D1eb0daE), then Relay/deBridge DLN (0x4cd0\u2026, 0xeF4f\u2026) or Stargate USDT pool 0x138EB30f73BC423c6455C53df6D89CB01d9eBc63 to ETH, fallback CEX BNB. Live LiFi quote 0.001 BNB ($0.4596) -> 0.000272962752312080 ETH ($0.4291), cost ~$0.0305, 10s. Round-trip fixed fees ~$0.09+ > gross; net repatriated to ETH treasury $0.",
+  "private_mempool": "BSC has no canonical Flashbots Protect default. Use bloXroute BSC Protect/BDN, 48Club validator private RPC, NodeReal MegaNode private mempool, or own BSC node via env PRIVATE_RPC_URL. Exact guarded command: CONFIRM_BROADCAST=YES_I_UNDERSTAND ACKNOWLEDGE_NO_GO=YES_I_UNDERSTAND_NET_0_031_USD PRIVATE_KEY=<env> PRIVATE_RPC_URL=<env> ./run.sh --broadcast. Public mempool copycats can sweep first; atomic helper tx bounds loss to gas ~$0.03.",
+  "siblings": [
+    "MintClubZapV2 0x5d1f0031eC952761294D6326A41f123AE7785546: 550 BUIDLER live at pin 142303103, fork-swept; contributes ~$0.043 of the $0.0637 gross; status LIVE",
+    "MintClubZapV5 0x35A358F72024ac7ca040CAAE314296E5377E6157: 250 ECW live at pin, fork-swept; contributes ~$0.054 of gross; status LIVE",
+    "MintClubZapV3/V4/V6 and all other 4,799 Mint Club tokens: full 4,801-token x 5-Zap Multicall3 balance scan at block 142303103 found zero other holdings (24,005 calls, 0 errors); status $0",
+    "All 4,801 Mint Club token bonds exist on BSC; no sibling Zap balances found; no cross-chain Mint Club production deployment in dossier lineage",
+    "Duplicate/overlap: pocs/INDEX.csv only EX-364 for Mint Club V1; EX-280 is Emit EmitZap on PulseChain (unrelated protocol); no EX-01..EX-223 overlap"
+  ],
+  "blockers": [
+    "Live capped net < $5: swept 550 BUIDLER + 250 ECW yields exactly 817,278.688043784494467034 MINT; realized USDT after MINT->WBNB->USDT swap is $0.063680 ($0.063981 spot); after 0.00001 BNB acquisition ($0.004547) and 1,419,000 gas at 0.05 gwei ($0.032260), on-chain net is $0.031387.",
+    "One-shot fixed balances: after sweep ZapV2 and ZapV5 hold 0 and have no time-accruing/epoch/loop mechanism (loops=0); full 4,801-token scan confirms only those two balances.",
+    "ETH treasury funding/repatriation uneconomic: live bridge quotes show fixed round-trip cost ~$0.09+ > $0.0637 gross; net to ETH treasury $0 (funding minimum 0.01 ETH ~$15.72).",
+    "Flashloan cannot improve: required principal is 2,000 wei MINT ($1.57e-22); no lender adds sweep capacity; gas/working capital $0.0349 is already dust and under $500.",
+    "Dossier vulnerability is correct but net $0.04517 overstates live $0.031387 by omitting two-hop DEX fees and approvals/swap gas (dossier 855,703 gas vs live 1,419,000 incl base; live prices changed MINT from $7.928e-8 to $7.8285e-8). What would flip: stranded Zap token value >= ~$5.10 gross with funded BSC gas; re-derive fresh."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: MintClubZap/Bond upgrade, fix, or third party sweeps first",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight exact codehashes 0x946bc0\u202679efb / 0xd7e4\u20265708 / 0x4ca8\u202694d0 and balances 550e18/250e18; abort on change; fork dry-run"
+    },
+    {
+      "risk": "Smart contract: bond.sell revert or unexpected maxSupply/reserve state",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "Fork simulation at pinned block proves exact sweep/sell; atomic helper rolls back on failure; preflight reserves"
+    },
+    {
+      "risk": "Market: BNB/MINT price move or Pancake swap fee/slippage reduces already-dust gross",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live pair reserves read at pin; fork swap gives $0.06368 realized; dust size has negligible price impact"
+    },
+    {
+      "risk": "Execution: gas spike, revert, nonce/RPC failure, or key handling",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Default dry-run fork, env-only PRIVATE_KEY, status preflight, private RPC; worst-case loss gas ~$0.03"
+    },
+    {
+      "risk": "MEV/front-run: copycat sees permissionless sweep in public mempool and pre-empts",
+      "likelihood": "H",
+      "impact": "L",
+      "mitigation": "Use bloXroute/48Club/NodeReal private route or own node and atomic helper; no secret, loss bounded to dust"
+    },
+    {
+      "risk": "Bridge: ETH<->BSC fixed fees/liveness/wrapped-asset failure",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Do not bridge for $0.0637 gross; if tested use LiFi/Relay/deBridge with Stargate/CEX fallback; live quotes captured"
+    },
+    {
+      "risk": "Regulatory/legal: none material for permissionless sweep of stranded balances",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Self-custody, lawful jurisdiction, no KYC/allowlist on path; no securities/token sale"
+    },
+    {
+      "risk": "Counterparty/admin: Bond owner can update implementation/default beneficiary",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Monitor codehash and reserveToken/impl preflight; use beneficiary=0; no owner action required for current path"
+    },
+    {
+      "risk": "Token behavior: non-standard ERC20 or transfer hook on target tokens",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Deployed MintClubToken bytecode exercised in fork; approve/transfer/burnFrom verified in trace"
+    },
+    {
+      "risk": "Worst-case loss: gas and swap round-trip on failed/pre-empted attempt; bridge attempt loses fixed fee",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Do not bridge; dry-run first; atomic helper; worst-case on-chain ~$0.035, bridge attempt >$0.09 fee"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/script/Sweep.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/unsigned_tx.json",
+    "evidence/MintClubFresh.t.sol",
+    "evidence/bridge_contracts.json",
+    "evidence/bsc_live_state_and_scan.json",
+    "evidence/dry_run_simulation.log",
+    "evidence/economics.json",
+    "evidence/fork_test.log",
+    "evidence/lifi_bridge_quotes.json",
+    "verdict.json"
+  ]
+}

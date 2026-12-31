@@ -1,0 +1,112 @@
+{
+ "ex_id": "EX-94",
+ "protocol": "Obyte Friends (old AA FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG)",
+ "chain": "Obyte",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 12293812,
+ "state_checked_at": "2026-12-24T20:23:04Z",
+ "min_capital_usd": 83.67,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none \u2014 Obyte DAG AA has no lending/flashloan venue (DefiLlama Obyte protocols: Counterstake, Ostable, Oswap AMM, Prophet, Obyte Friends, Kivach, Pythagorean, OSWAP Token, City; no money market); exploit also requires two attested accounts and 135 sequential triggers (non-atomic), repayment from $0.111 exit against $83.67 capital impossible",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0,
+ "max_profit_usd": 0.111087,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "ETH->Obyte primary Counterstake: Ethereum ETH to export contract 0x1057ce85F19b1338E1ea0f18ab733F2191683456 (alt 0x74aF8A878317E0F6e72e302FbcDF5f3009186398); live widget assistant reward 0.001 ETH (~$1.538 at ETH $1538.24), 2 active assistants; docs 1% reward; transfer 20-30 min; Obyte import AA HMB57L2KHMXHJ5OO7ZPTBP4AA3NAATOK (alt UUHRSJZOQK25ICZRLPN3I2TGSDZSUM2A); direct counterstake API 403 => live quote UNVERIFIED. Then Oswap ETH_2/GBYTE pool AGGZ6CBX77BX2T353GEF765VBXF6ROWA (swap_fee 0.3%; reserves 558.092697171 GBYTE / 145,390,177 ETH_2 raw) : buy 19.708284456 GBYTE costs ~0.05338 ETH = $82.12 incl $3.14 price impact; all-in funding ~$83.67. Alternative: Counterstake USDC export 0x4ADD6AB943e7908Bb51e7878755D0CA322C898d6 -> import AA APK5BB3FHLOPEU45D6ACELSH4UI2MEHL -> Oswap GBYTE/USDC_2 pool WQA2UDP5R5FTHBNA5QMKW63QKSEMJM3SG (1,561.99 GBYTE / 64,464,344 USDC_2 raw, 0.3% fee). Fallbacks: Biconomy GBYTE/USDT 24h volume ~$1,012 (withdraw fee/min UNVERIFIED); Ethereum Uniswap V3 GBYTE pools only ~$3.19/day volume. Gas token GBYTE acquired in same Oswap swap.",
+ "bridge_route_chain_to_eth": "Obyte->ETH: export GBYTE via Counterstake AA H2SVLDNYWYI3ISCQYH5VSTOTQBJ7PZSU (audit export balance 9,745.34 GBYTE) to Ethereum ERC-20 GBYTE 0x31F69dE127C8A0fF10819C0955490a4Ae46Fcc2a (issued 9,669.33 GBYTE), ~1% assistant reward + ETH claim gas, ~20-30 min; exact current min/reward UNVERIFIED (API 403). Or Oswap GBYTE->ETH_2 then Counterstake ETH export back to Ethereum. Exploit exit is only old-FRD/GBYTE Oswap pool RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5 with 0.027503727 GBYTE reserve (gross $0.111087, 24h volume 0); net on-Obyte after 135 cycles ~$0.099; principal round-trip loses ~$2.8 (Oswap 0.6% fees + ~1% bridge back + $1.54 outbound assistant reward) => expected net from ETH treasury negative; repatriation fixed costs exceed $0.10 value.",
+ "private_mempool": "Non-EVM Obyte DAG: no private mempool, no miners/builders, no Flashbots/MEV Blocker/bloXroute/Merkle/Titan; units publicly propagate to hubs/peers and AAs execute deterministically. Mitigation: read-only preflight at fresh MCI, trusted hub over TLS, keys local/separate env only, wait for AA responses; copycats can run same public mint loop but only dilute the $0.111 pool; worst-case attempted loss ~$0.01 cycle fees + locked R base risk.",
+ "siblings": [
+  "Old Obyte Friends AA FRDOT24PXLEY4BRGC7WPMSKXUWUFMUMG (nonce 271875): base 360,313,771,288 bytes, old FRD 332,106,373,065 raw; live vulnerable; realizable exit capped $0.111087 gross by Oswap pool RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5 (0.016624573 FRD / 0.027503727 GBYTE, 24h volume 0); nominal $1,455.30 GBYTE + $2,224.33 FRD excluded",
+  "New fixed AA FRDOJX6EL3STQRKZVJ4V6E6L4TKBHAEA (nonce 381562): base 119,000,078,991 bytes; term cap 3650 present; same overflow term bounces; fixed",
+  "Oswap FRD_NEW/GBYTE market A6JV2S4I3X3INF5P73BHOXGIZQWC5GLZ: unrelated new FRD asset, 24h vol 0; no old FRD market other than RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5 (live Oswap markets scan)",
+  "Obyte protocols (DefiLlama live): Counterstake, Ostable, Oswap AMM, Prophet, Obyte Friends, Kivach, Pythagorean, OSWAP Token, City; no lending/flashloan or same term-overflow AA found",
+  "Other EX dossiers/prior reports: pocs/INDEX.csv and reports grep show no duplicate/overlap; only EX-94 targets Obyte Friends/Obyte"
+ ],
+ "blockers": [
+  "Realizable exit impossible for >=$5: only Oswap old-FRD/GBYTE pool RYD36EAZWEZVNZ6T2KJI4HJJH6ABYYI5 holds 16,624,573 raw FRD (0.016624573) and 27,503,727 bytes (0.027503727 GBYTE) with 0 24h volume; gross exit cap $0.111087 at GBYTE $4.038976; 99% drain needs 1.650785 FRD (135 total cycles: 101 unlock R + 34 pool) net ~$0.099 on Obyte, below $5 GO threshold; nominal $1,455 GBYTE / $2,224 FRD not extractable",
+  "Cross-chain economics negative: funding 19.708284456 GBYTE for R+F costs ~$83.67 all-in (Counterstake 0.001 ETH assistant reward ~$1.54 + Oswap ETH_2/GBYTE 0.3% fee/slippage ~$82.12 + L1 gas $0.008); round-trip loss ~$2.8 dwarfs ~$0.10 exit; Counterstake live API 403 (quote UNVERIFIED), Biconomy/Uniswap depth thin",
+  "No observable market for old FRD beyond the $0.111 Oswap pool: old FRD has zero 24h DEX volume, no CEX listing found, no OTC bid/order book; nominal oracle FRD_USD 6.697632 cannot be realized",
+  "No flashloan venue on Obyte (no lending protocols; DAG AA no atomic callback) and path requires two messaging-attested accounts plus 101+ sequential triggers/account creation; non-atomic; capital required $83.67 all-in (peak 19.708 GBYTE) though principal recoverable after cycling; R locked 365 days if replace not completed"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: old AA definition/governance variables changed or fixed; preflight mismatch",
+   "likelihood": "L",
+   "impact": "H",
+   "mitigation": "Preflight verifies nonce 271875, no max term, balances, state vars; abort on mismatch; old definition unchanged from dossier; governance AA could change variables but not observed"
+  },
+  {
+   "risk": "Market/exit: Oswap pool depth only 0.027503727 GBYTE ($0.111), zero 24h volume, pool drained or no buyer",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Count only live pool reserve; preflight pool balances; exclude nominal FRD/GBYTE; stop at pool cap; verdict NO-GO"
+  },
+  {
+   "risk": "Token value: old FRD issuer-minted essentially worthless; no CEX/OTC bid; claim shortfall vs AA FRD balance",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Do not count nominal value; only observable DEX exit counted; label OTC UNVERIFIED"
+  },
+  {
+   "risk": "Cross-chain/bridge: Counterstake assistant reward/min and contract quote UNVERIFIED (API 403); 20-30 min delay; round-trip costs ~$2.8 vs $0.10 exit",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Budget ~$83.67 all-in; fallback USDC Counterstake and Biconomy; small test transfer only; verdict already NO-GO"
+  },
+  {
+   "risk": "Execution: messaging attestation for R/F unavailable/regional; 135 sequential triggers bounce/timeout; trigger fees",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Verify R/F users exist/attested; dry-run; wait for AA responses; abort on bounce; key env only"
+  },
+  {
+   "risk": "MEV/copycat: public DAG units; copycat runs same mint loop and drains pool first",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "No private mempool exists; trusted hub; copycat only dilutes $0.11 exit; no victim/ordering profit"
+  },
+  {
+   "risk": "Regulatory/legal: KYC/real-name attestation, jurisdiction, token classification",
+   "likelihood": "M",
+   "impact": "M",
+   "mitigation": "Use lawful jurisdiction, no KYC bypass, small size; not legal advice"
+  },
+  {
+   "risk": "Worst-case loss: funding 19.708 GBYTE ~$83.67 + bridge/assistant/fees ~$2.8 stuck/locked, or ~$0.01 cycle fees if abandoned",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "No leverage/flashloan; R principal recoverable after replace but locked 365d if failure; verdict NO-GO so do not broadcast"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/obyte_execute.cjs",
+  "broadcast/package.json",
+  "broadcast/run.sh",
+  "evidence/broadcast_dryrun.log",
+  "evidence/calculations.json",
+  "evidence/calculations.md",
+  "evidence/fresh_pin_collection.json",
+  "evidence/live_cg_byteball.json",
+  "evidence/live_get_last_mci.json",
+  "evidence/live_llama_obyte_protocols.json",
+  "evidence/live_new_balances.json",
+  "evidence/live_new_definition.json",
+  "evidence/live_old_balances.json",
+  "evidence/live_old_definition.json",
+  "evidence/live_old_rewards_def.json",
+  "evidence/live_old_state_vars.json",
+  "evidence/live_oswap_markets.json",
+  "evidence/live_oswap_pool_balances.json",
+  "evidence/live_oswap_rates.json",
+  "verdict.json"
+ ]
+}

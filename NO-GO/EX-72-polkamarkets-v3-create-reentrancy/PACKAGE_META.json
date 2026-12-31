@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-72",
+  "protocol": "Polkamarkets legacy PredictionMarketV3 createMarket reentrancy",
+  "chain": "Gnosis (100); same-code siblings Celo (42220) and Arbitrum (42161)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.16,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Drained FantasyERC20 tokens are non-transferable: _transfer requires from==tokenManager || to==tokenManager and tokenManager is fixed to PM; fork negative control reverts transfer to EOA with 'FantasyERC20: token transfer not allowed between the addresses'",
+    "No exit liquidity: DexScreener returns 0 pairs for all tokens on Gnosis/Celo/Arbitrum; Arbitrum PTS TRANSFER_ROLE is true only for PM (false for zero/attacker); no CEX/issuer redemption verified; realized USD = $0",
+    "Gnosis PM_MAIN live drain 11,017,738.144826903614220299 tokens is fork-proven matching dossier, but paper USD = $0; PCL 253,786.361672 is paused; extra spam tokens (!PEPE/NODECOIN) are worthless with 0 pairs",
+    "Celo legacy PM holds 183,644,386.027 BEED + 434,413,419.039 active PCL; Arbitrum PM holds 14,289,642.185 PTS; all equally non-transferable/role-gated; fixed V3_4 deployments (Celo 46.29 USDT + 185.42M PTS, Linea 1,408.16 + 9,178.39 USDC) are not vulnerable",
+    "Current expected net $0 vs min capital ~$0.16 from ETH (gas dust on Gnosis <$0.001); only future transferability/listing/redemption >= $5 or a transferable token accidentally sent to a legacy PM flips verdict"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

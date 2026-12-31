@@ -1,0 +1,116 @@
+{
+  "ex_id": "EX-03",
+  "protocol": "Axis \u2014 StakedUSDx (sUSDx) async redeem vault",
+  "chain": "Ethereum mainnet (chain id 1)",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 26682367,
+  "state_checked_at": "2026-12-22T00:31:47Z",
+  "min_capital_usd": 352164.37,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none \u2014 non-atomic across blocks: third-party deposit must land between requestRedeem and cancelRedeemRequest; no atomic or acquisition-only flashloan can span the pending window; no Aave/Balancer USDx market needed or observed",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 3.3,
+  "maturity_days": 7,
+  "maturity_date": "2026-12-29T00:31:47Z",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "None needed \u2014 Ethereum mainnet (chain id 1) is the ETH treasury chain; ETH gas token is native. USDx acquisition at required size is not sane: Curve USDx/USDT pool holds 1,240,583 USDx / 687,030 USDT and sUSDx/USDx holds 430,388 sUSDx / 466,964 USDx; primary mint is operator-signature gated. Break-even ~$352k is >$500 budget.",
+  "bridge_route_chain_to_eth": "Same chain \u2014 no bridge. Small size: sUSDx->USDx via Curve 0x1C9A0b9bFF066756c4586CB6711483Cfa9f281eE (fee 0.01%, 1 sUSDx=1.063807 USDx), USDx->USDT via Curve 0xE521BA88837B2726E5343ccA91adA6f19F356C45 (0.01%, 1 USDx=0.999210 USDT), USDT->WETH->ETH via Curve 0x80466c64868E1ab14a1Ddf27A676C3fcBE638Fe5 (0.138%, 500 USDT=0.333899 WETH). Large positions cannot exit via Curve (1M sUSDx->466,351 USDx; 3M->466,805 USDx); vault requestRedeem->7d cooldown->REDEMPTION_SERVICER Safe service->claim gives USDx 1:1 (role/liveness gated).",
+  "private_mempool": "Ethereum mainnet: Flashbots Protect REDACTED (default in submit.sh) or MEV Blocker https://rpc.mevblocker.io (also bloXroute/Merkle/Titan). submit.sh runs forge script src/AxisStaleShareAttack.s.sol:AxisStaleShareAttack --rpc-url \"$PRIVATE_RPC_URL\" --broadcast --skip-simulation -vvvv. Do not use public mempool: open request reveals conditional trade and copycats can replicate/race; victim deposit could be sandwiched.",
+  "siblings": [
+    "No other EX targets Axis/StakedUSDx (only EX-03 in extractables/); duplicate/overlap: none",
+    "Axis V2 Ethereum USDx/USDxMarket/MarketConfig \u2014 same authority graph (Timelock 0xd6BB..., Safe 0xdeB538..., 3/5); no other unprivileged drain found; reachable and not paused",
+    "Axis V1 Plasma legacy (chain id 9745, Plasma block 40842427): AxisUSD 0xA1FA77779e6866fa3eF48FC0720657E042158387; StakedAxisUSDV2 0x13A099765B34b3aAFedb8698CF7fd418E7730012 (totalAssets 10.706 USDx, totalSupply 10.427 sUSDx, cooldown 0; owner EOA 0xc3bB...); no unprivileged drain",
+    "Axis USDC/USDx market config/vault siblings: no other stale-share cancel deployment found on Ethereum/Plasma; USDxMarket orders role/signature gated"
+  ],
+  "blockers": [
+    "Trigger not manufacturable: requires a third-party USDx deposit while attacker redeem request is PENDING; StakedUSDx.deposit pulls USDx from msg.sender and no permissionless protocol function can create a third-party deposit. No victim deposit exists at pin.",
+    "Live circulating-USDx cap: vault holds 39,542,068.18 USDx of 45,586,357.45 totalSupply, leaving only 6,044,289.267385 USDx outside the vault. Fork sweep with attacker+victim <= cap peaks at +3.396076 USDx gross (~$3.30 net) at attacker 4.0M/victim 2.044M; dossier 3M/12M scenario impossible and live max < $5 floor.",
+    "Under $500 budget: attacker 500 USDx with hypothetical 12M victim yields 3.031348e-7 USDx (~$0.0000003), net -$0.085 after gas; break-even capital ~$352,164 (704x $500 budget).",
+    "Reward window closes: unvestedRewards 6,104.945382323734049312 USDx at pin; periodFinish 1797947411 = 2026-12-22T13:50:11Z (13h18m from pin); after that distortion is 0 unless REWARD_MANAGER Safe funds new rewards.",
+    "Exit/liquidity gate: Curve sUSDx/USDx pool drains at ~$467k USDx (3M sUSDx -> 466,805 USDx vs ~3.19M nominal); full position exit requires vault requestRedeem + 7-day cooldown + REDEMPTION_SERVICER Safe servicing + claim; immediate Curve exit fees/slippage exceed profit at all meaningful sizes."
+  ],
+  "risks": [
+    {
+      "risk": "Trigger never occurs / no third-party deposit during pending request",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Observe organic deposit flow; do not broadcast; abort if no victim by periodFinish"
+    },
+    {
+      "risk": "Smart contract: stale-share path changed or vault paused/upgraded/restricted",
+      "likelihood": "L",
+      "impact": "H",
+      "mitigation": "Preflight codehash/roles/pause flags; Timelock 2-day delay; abort on change"
+    },
+    {
+      "risk": "Rewards stop vesting before trigger; REWARD_MANAGER pauses or redirects",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Monitor unvestedRewards>0 and periodFinish>now; current window ends 2026-12-22T13:50:11Z"
+    },
+    {
+      "risk": "Market: USDx depeg or Curve exit pool slippage/drain, especially multi-million size",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Quote pools at execution; keep small; use 7d vault redemption for size; do not exit large via Curve"
+    },
+    {
+      "risk": "Execution: gas spike, RPC failure, nonce/ordering, wrong fork pin",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Chain-id/codehash/head checks; private RPC retry; ~$0.085 gas at pin"
+    },
+    {
+      "risk": "MEV/front-running: copycat replicates request/cancel; searcher sandwiches victim deposit or censors",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Flashbots Protect/MEV Blocker private submission; copycat needs USDx capital; no public mempool"
+    },
+    {
+      "risk": "Bridge/repatriation: no bridge (same chain), but exit route role/liveness or Curve liquidity failure",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Same-chain settlement; vault exit via Safe service; fallback hold sUSDx/Pendle PT"
+    },
+    {
+      "risk": "Regulatory/legal: synthetic-dollar/securities characterization, blacklist/restriction, sanctions/off-chain backing",
+      "likelihood": "L",
+      "impact": "M",
+      "mitigation": "No KYC in contracts; RESTRICTION_ROLE can blacklist; treat as CeDeFi synthetic dollar; not relied on for GO"
+    },
+    {
+      "risk": "Counterparty/off-chain: Safe servicing liveness, REWARD_MANAGER decisions, off-chain hedge/custody backing",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor roles/events; small size; plan for 7-day exit; docs disclose off-chain backing"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/src/AxisStaleShareAttack.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/test/AxisForkVerification.t.sol",
+    "broadcast/unsigned_tx.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/block_header.json",
+    "evidence/calculations.json",
+    "evidence/dry_run.log",
+    "evidence/exit_liquidity.json",
+    "evidence/fork_verify.log",
+    "evidence/fork_verify.sh",
+    "evidence/live_reads.txt",
+    "evidence/live_state.json",
+    "evidence/prices.json",
+    "evidence/raw_rpc.json",
+    "verdict.json"
+  ]
+}

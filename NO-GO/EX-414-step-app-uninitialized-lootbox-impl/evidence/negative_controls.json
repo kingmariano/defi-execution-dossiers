@@ -1,0 +1,139 @@
+{
+ "pinned_block": 104430302,
+ "negative_controls": [
+  {
+   "test": "withdraw(FITFI,1) on impl before initialize from 0xbeef",
+   "result": {
+    "label": "impl_withdraw_before_init_ethcall",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0x3760aDa83600ee9D3A59F92F0362EBD9116e3236",
+      "data": "0xf3fef3a3000000000000000000000000714f020c54cc9d104b6f4f6998c63ce2a31d18880000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": 3,
+     "message": "execution reverted: AccessControl: account 0x000000000000000000000000000000000000beef is missing role 0x0000000000000000000000000000000000000000000000000000000000000000",
+     "data": "0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000094416363657373436f6e74726f6c3a206163636f756e7420307830303030303030303030303030303030303030303030303030303030303030303030303062656566206973206d697373696e6720726f6c6520307830303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030000000000000000000000000"
+    }
+   }
+  },
+  {
+   "test": "initialize(address(0)) on initialized proxy 0x2df7",
+   "result": {
+    "label": "proxy_initialize_ethcall",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0x2Df7ac4F161c948960A1eECCc6aB51562200b2bf",
+      "data": "0xc4d66de80000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": 3,
+     "message": "execution reverted: Initializable: contract is already initialized",
+     "data": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002e496e697469616c697a61626c653a20636f6e747261637420697320616c726561647920696e697469616c697a6564000000000000000000000000000000000000"
+    }
+   }
+  },
+  {
+   "test": "initialize(address(0)) on old impl 0xfbd112 (succeeds; no tokens to withdraw)",
+   "result": {
+    "label": "old_impl_initialize_ethcall",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0xfBd1128389a49FED21d49D8c21d2c8c25E8044bd",
+      "data": "0xc4d66de80000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "0x6397ade"
+    ],
+    "result": "0x"
+   }
+  },
+  {
+   "test": "withdrawTokens(FITFI,1) on distributor 0x0be6 from attacker",
+   "result": {
+    "label": "withdrawTokens_dist_0x0be6",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0x0be687ba30a1902a3e032a1c348bffb424c238d1",
+      "data": "0x06b091f9000000000000000000000000714f020c54cc9d104b6f4f6998c63ce2a31d18880000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": 3,
+     "message": "execution reverted: Ownable: caller is not the owner",
+     "data": "0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000204f776e61626c653a2063616c6c6572206973206e6f7420746865206f776e6572"
+    }
+   }
+  },
+  {
+   "test": "withdrawTokens(FITFI,1) on distributor 0xce3688 from attacker",
+   "result": {
+    "label": "withdrawTokens_dist_0xce3688",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0xce36884c6e0def866f22bbf00cee4d3919979b56",
+      "data": "0x06b091f9000000000000000000000000714f020c54cc9d104b6f4f6998c63ce2a31d18880000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": -32000,
+     "message": "execution reverted"
+    }
+   }
+  },
+  {
+   "test": "withdrawTokens(FITFI,1) on proxy 0x2df7 from attacker",
+   "result": {
+    "label": "withdrawTokens_proxy_0x2df7",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0x2Df7ac4F161c948960A1eECCc6aB51562200b2bf",
+      "data": "0x06b091f9000000000000000000000000714f020c54cc9d104b6f4f6998c63ce2a31d18880000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": -32000,
+     "message": "execution reverted"
+    }
+   }
+  },
+  {
+   "test": "withdrawTokens(FITFI,1) on staking proxy 0x66f1 from attacker",
+   "result": {
+    "label": "withdrawTokens_staking_0x66f1",
+    "method": "eth_call",
+    "params": [
+     {
+      "from": "0x000000000000000000000000000000000000bEEF",
+      "to": "0x66f163d0b18b7A1A6a710eeB80738b389b2D26d5",
+      "data": "0x06b091f9000000000000000000000000714f020c54cc9d104b6f4f6998c63ce2a31d18880000000000000000000000000000000000000000000000000000000000000001"
+     },
+     "0x6397ade"
+    ],
+    "error": {
+     "code": -32000,
+     "message": "execution reverted"
+    }
+   }
+  }
+ ],
+ "fork_tests": "evidence/forge_fresh_fork.log: 6/6 PASS at pinned block 104430302 including negative controls recoverable/revert tests"
+}

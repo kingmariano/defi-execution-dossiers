@@ -1,0 +1,42 @@
+{
+  "fetched_at_utc": "2026-12-22T00:42:00Z",
+  "sources": {
+    "lifi_quote_api": "https://li.quest/v1/quote (public, no key; raw responses in lifi_quotes_raw.json)",
+    "joe_v1_pair": "0xf4003f4efbe8691b60249e6afbd307abe7758adb WAVAX/USDC reserves at pin block 103755700",
+    "coingecko": "ethereum 1483.83 USD, avalanche-2 5.71 USD at fetch"
+  },
+  "eth_to_avax_funding": {
+    "required_on_avalanche_avax": 0.38774083,
+    "required_usd": 2.216979,
+    "route_quoted": "Li.Fi aggregator -> Layerswap (ETH mainnet -> AVAX C-Chain)",
+    "quote": {
+      "from_eth": 0.003,
+      "from_usd_approx": 4.46,
+      "to_avax": 0.77494972,
+      "to_avax_min": 0.76707547,
+      "fee_costs_eth": [0.0000075, 0.00001324],
+      "send_gas_eth": 0.000036395872407,
+      "execution_duration_quote": "16s",
+      "note": "Quote for larger $4.46 than $2.22 needed; fixed fee ~$0.03-0.08. Alternative: Avalanche Bridge/Core ETH->WETH->AVAX; CEX fallback requires KYC and fixed withdrawal minimum."
+    }
+  },
+  "avax_to_eth_repatriation": {
+    "gross_profit_after_gas_avax": 0.04707717,
+    "route_quoted": "Li.Fi aggregator -> Layerswap (AVAX C-Chain -> ETH mainnet)",
+    "quote_for_gross_0_061278_avax": {
+      "from_avax": 0.061278,
+      "to_eth": 0.00018358,
+      "to_eth_usd_at_1486_57": 0.272951,
+      "to_eth_min": 0.00018175,
+      "fee_costs_avax": [0.000153195, 0.01365785],
+      "send_gas_avax": 0.00493,
+      "execution_duration_quote": "25s"
+    },
+    "fallback_routes": [
+      "Core/Avalanche Bridge AVAX -> WETH on Ethereum: contract bridge, fixed/gas cost > value; requires Ethereum claim gas; exact fee UNVERIFIED",
+      "Swap AVAX -> USDC on Trader Joe, CCTP USDC Avalanche -> Ethereum (~0 protocol fee + gas, minutes), swap USDC -> ETH on Ethereum; multiple DEX+gas+approval costs; minimum economical size > $0.30",
+      "CEX (Binance/Coinbase): deposit AVAX, withdraw ETH; KYC/withdrawal minimum/fee likely > $0.30 and counterparty/regulatory"
+    ],
+    "net_conclusion": "Best quoted route turns $0.350 gross into $0.273 ETH (before Ethereum claim gas); net on-chain after gas $0.269 -> ~$0.21 or less after bridge. Round-trip funding ETH->AVAX->ETH costs more than gross profit; dust < $5."
+  }
+}

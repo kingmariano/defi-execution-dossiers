@@ -1,0 +1,130 @@
+{
+ "ex_id": "EX-250",
+ "protocol": "DefiChain Loans",
+ "chain": "DeFiChain (native mainnet, v4.2.5)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "MEDIUM",
+ "live": true,
+ "pinned_block": 6726230,
+ "state_checked_at": "2026-12-30T02:47:28Z",
+ "min_capital_usd": 1e-05,
+ "flashloan_feasible": false,
+ "flashloan_provider": "none: native Bitcoin-fork DeFiChain has no EVM/DeFi flashloan lender; required seed is 1 sat DFI account dust + ~0.01 DFI fee (no principal to borrow); exit/repatriation is blocked",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.0,
+ "max_profit_usd": 0.0,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": false,
+ "bridge_route_eth_to_chain": "No verified permissionless ETH->native DFI route: MetaChain EVM RPCs dmc.mydefichain.com/dmc01 DNS fail, 1130.rpc.thirdweb.com HTTP 403, defimetachain.rpc.thirdweb.com HTTP 429, meta.defichain.com timeout; official Quantum Ethereum bridge contracts 0x54346d39976629b65ba54eac1c9ef0af3be1921b/0x7bdbd5675bad2653cba9bc0e09564dd8d7b53957/0xba188cdec7b48e6f1079256208b96f067e385ff1/0xbfe4a2126313bcdc44daf3551b9f22ddda02c937 hold 0 ETH and 0 DFI/WETH/USDT/USDC/WBTC/EUROC; Crypto Factor Polygon cDFI/USDT pool 0x3ee99801308c852c79aebf51296e8b7407544f90 reserve_in_usd $0.4603 / 24h vol 0; CoinGecko DFI tickers only 3 DEXs for separate ERC-20/BEP-20 (no CEX ticker), Bitrue suspended DFI deposits/trading; custodial Cake/Bake or OTC/CEX native DFI UNVERIFIED and not permissionless. Pre-held native DFI dust only.",
+ "bridge_route_chain_to_eth": "No verified permissionless native DFI->ETH exit: only active DFI pool is DUSD-DFI pool 367 (339,332.776 DUSD / 2,743,780.811 DFI); DUSD implied $0.00347 and CoinGecko DUSD tickers empty; all 9 valuable wrapper pools (BTC/ETH/USDT/USDC/BCH/LTC/SOL/DOT/DOGE-DFI) status=false and CPoolPair::Swap reverts 'Pool trading is turned off!' (only gov/foundation can enable); 76 dToken-DUSD pools active but all 100 price oracles invalid (loanValue 0, no redemption) and no external dToken market; csETH-ETH tiny/inaccessible; disabled pools spot $630,554.56 unreachable; external ERC-20/BEP-20 DFI DEX pools ($26,565 liq) unreachable without bridge; Quantum/ MetaChain dead. Realizable value $0; nominal DFI-side bound $1,178.65 only if a DFI exit existed. Fallback CEX/custodial UNVERIFIED.",
+ "private_mempool": "Non-EVM DeFiChain (Bitcoin-fork P2P): no Flashbots/MEV-Blocker/bundle/private relay exists; use own defid full node and sendrawtransaction directly (never keys to public RPC), single atomic consensus tx, mature seed UTXO, monitor planned v4.2.6/v4.2.7 rollback; copycat cannot take already-credited balance; worst-case loss dust fee <$0.00001",
+ "siblings": [
+  "DUSD-DFI pool 367 active: 339,332.77619824 DUSD / 2,743,780.81113037 DFI; DUSD implied $0.00347342 (CoinGecko DUSD $0.00382096, tickers []); only active DFI pool; nominal DFI side $1,178.65 if DFI exit existed; realizable $0",
+  "Disabled valuable DFI pools status=false tradeEnabled=true: BTC-DFI pool 5 10.6090349 BTC ($508,745.66 spot), ETH-DFI pool 4 38.53404281 ETH ($59,230.29), USDT-DFI pool 6 35,708.5059 USDT ($35,682.08), USDC-DFI pool 14 8,387.6472 USDC ($8,385.31), BCH-DFI pool 12 23.3425 BCH ($11,671.25), LTC-DFI pool 10 77.6444 LTC ($3,058.79), SOL-DFI pool 229 45.4293 SOL ($2,684.42), DOT-DFI pool 230 322.6352 DOT ($806.59), DOGE-DFI pool 8 5,588.01 DOGE ($256.43); sum spot $630,554.56 unreachable (swaps revert 'Pool trading is turned off!'; only HasGovOrFoundationAuth can change status)",
+  "76 active dToken-DUSD pools hold total 1,315,133.00 DUSD nominal ($5,025.07 at CoinGecko DUSD) plus dToken reserves (TSLA 387.23, NVDA 347.70, MSTR 850.10, GME 820.06, COIN 329.91, etc.); all 100 listprices entries return 'no live oracles for specified request', loanValue 0, 0 auctions, no oracle redemption and no external dToken market -> realizable $0",
+  "csETH-ETH pool 125 active: 3.81168933 csETH / 0.04427622 ETH (~$68 ETH side); no route from DFI/DUSD to csETH; inaccessible",
+  "Loans module: 11,278 open vaults, 6 schemes, 7 collateral tokens, 77 loan tokens, collateralValue 1,764,851.0986, loanValue 0.0, 0 open auctions; all price oracles invalid -> frozen",
+  "External ERC-20/BEP-20 DFI pairs (separate tokens, no permissionless bridge): DexScreener BSC PancakeSwap 0x23c409C66a99Ef83f0Fa9B0615f6662715fD3c12 $18,503.85 liq, 0x1211C681c192C77d3d1035aE842AC6c200c1D9Ae $5,439.01, 0xf7D78... $4,534.58; Ethereum Uniswap 0xb079D6bE... $1,695.52, 0x9e251daE... $1,090.29, 0xd239216a... $249.77; CoinGecko DFI only 3 DEX tickers, no CEX ticker",
+  "Duplicate/overlap: pocs/INDEX.csv has only EX-250 for DeFiChain/DefiChain Loans (EX-125/EX-298 were unrelated substring matches); no prior EX-01..EX-223 report covers DeFiChain native chain; DeFiChain-only C++ consensus bug has no cross-chain sibling"
+ ],
+ "blockers": [
+  "Decisive: no permissionless exit/repatriation; realizable net = $0. All valuable DFI pools (BTC/ETH/USDT/USDC/BCH/LTC/SOL/DOT/DOGE-DFI, spot $630,554.56) have status=false and CPoolPair::Swap rejects 'Pool trading is turned off!' (source poolpairs.cpp:464; only gov/foundation can change, consensus/poolpairs.cpp:104-156); only active DFI pool is DUSD-DFI whose DUSD (implied $0.00347, CoinGecko $0.00382) has zero external tickers",
+  "Loan module frozen: getloaninfo at pin 6726230 has loanValue 0.0, 0 open auctions; all 100 listprices entries return 'no live oracles for specified request'; dToken-DUSD pools active but dTokens have no oracle redemption/external market",
+  "No permissionless funding/exit bridge: MetaChain EVM RPCs DNS-dead/403/429/timeout; Quantum bridge Ethereum contracts hold 0 ETH and 0 DFI/WETH/USDT/USDC/WBTC/EUROC; Polygon cDFI pool reserve $0.4603 / vol $0; CoinGecko DFI only 3 DEX tickers for separate ERC-20/BEP-20 tokens, no CEX ticker; Bitrue suspended DFI deposits/trading; fresh attacker cannot acquire 1-sat native DFI seed",
+  "Nominal upper bound from active DUSD-DFI DFI reserve is only $1,178.65 (2,743,780.811 DFI x $0.00042957) even if a permissionless DFI exit existed; active DUSD nominal $5,025 has no exit; disabled-pool $630,554.56 spot is unreachable permissionlessly",
+  "Flashloan impossible/no lender: native DeFiChain has no EVM/DeFi flashloan market, loan module frozen, no LP/flashloan market; required seed dust makes flashloan unnecessary for execution but exit blocker remains; cross-chain non-atomic substitute has no verified permissionless route",
+  "Dossier error: claimed 191 DEX pools are spending counterparty for free DFI/dTokens and attack net-positive for any nonzero liquidity; live confirms valuable DFI pools status=false, only DUSD-DFI active, DUSD depegged with no external ticker, loanValue 0 vs dossier 887.38, all oracles invalid, DFI price $0.00043 vs $0.00115 (TVL $931k not spendable)"
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract/consensus: planned v4.2.6/v4.2.7 rollback/hardfork invalidates minted DFI or adds replay protection",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Monitor node subversion/softfork before any action; preflight aborts if not v4.2.5 or post-exploit softfork; treat minted value as zero; NO-GO"
+  },
+  {
+   "risk": "Market/liquidity: no permissionless exit; valuable pools status=false; DUSD depegged/no external tickers; dTokens unredeemable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified live pool statuses/source and oracles; do not count notional 92B DFI; realizable $0; NO-GO"
+  },
+  {
+   "risk": "Flashloan/funding: no native lender; MetaChain/Quantum bridges dead/empty; no CEX ticker; seed not acquirable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Only pre-held dust; checked MetaChain/Quantum/cDFI on-chain; do not use custodial UNVERIFIED route"
+  },
+  {
+   "risk": "Execution: tx fee/UTXO/nonce/witness failure or recipient script ordering rejection",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "build_payload.py enforces lexicographic 1-sat-first ordering; dry-run reproduces mainnet payload; preflight verifies version/exploit tx; own node; loss dust <$0.00001"
+  },
+  {
+   "risk": "MEV/front-run/copycat: public P2P mempool exposure and copycat mints; no private relay",
+   "likelihood": "H",
+   "impact": "L",
+   "mitigation": "Own node direct sendrawtransaction; single atomic consensus tx; copycat cannot take your credited balance; exit already $0"
+  },
+  {
+   "risk": "Bridge/cross-chain: MetaChain DNS dead, Quantum bridge zero balances/trusted relayer, cDFI Polygon pool $0.46",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Treat all routes dead; do not bridge; no funds sent"
+  },
+  {
+   "risk": "Regulatory/legal: unauthorized consensus exploit; sanctions/KYC/AML for custodial CEX/Cake/Bake; community governance",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "NO-GO; no broadcast; legal review before any action; avoid custodial dependable routes"
+  },
+  {
+   "risk": "Counterparty/admin: DeFiChain foundation/masternodes/gov can disable pools, patch, rollback, freeze/migrate assets; no permissionless enable",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Verified status=false and HasGovOrFoundationAuth source; cannot force enable; no role held"
+  },
+  {
+   "risk": "Token behavior: DUSD/DAT non-redeemable at invalid oracle, status=false swaps revert, possible future freeze",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live listprices all invalid and pool status checked; realizable $0; NO-GO"
+  },
+  {
+   "risk": "State/data: public RPC restricts getaccount/testpoolswap; account balances inferred from tx/block/source/regtest",
+   "likelihood": "M",
+   "impact": "L",
+   "mitigation": "Fresh getrawtransaction/getblock/source + local v4.2.5 regtest pass; exact raw state saved; no economics reliance on restricted methods"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/build_payload.py",
+  "broadcast/exploit_dfichain.py",
+  "broadcast/preflight.py",
+  "broadcast/run.sh",
+  "evidence/calculations.json",
+  "evidence/collect_exit_routes.py",
+  "evidence/collect_live.py",
+  "evidence/dryrun.log",
+  "evidence/exit_routes_raw.json",
+  "evidence/live_state_pinned.json",
+  "evidence/pool_analysis.json",
+  "evidence/pool_analysis.py",
+  "evidence/regtest_poc_output.txt",
+  "evidence/source_manifest.json",
+  "evidence/source_v4.2.5/accounts.h",
+  "evidence/source_v4.2.5/amount.h",
+  "evidence/source_v4.2.5/balances.h",
+  "evidence/source_v4.2.5/consensus_accounts.cpp",
+  "evidence/source_v4.2.5/consensus_poolpairs.cpp",
+  "evidence/source_v4.2.5/poolpairs.cpp",
+  "evidence/source_v4.2.5/poolpairs.h",
+  "verdict.json"
+ ]
+}

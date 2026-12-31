@@ -1,0 +1,152 @@
+{
+ "captured_at": "2026-12-24T21:38:22Z",
+ "chain": "BSC",
+ "chain_id": 56,
+ "pinned_block": 141277633,
+ "pinned_block_note": "raw state pin 141277633 timestamp 1798142755; fork tests at 141283753, 141288761, 141289137, 141291139 show identical pool balances",
+ "prices_saved": {
+  "ETH_USD": 1545.8049184000001,
+  "BNB_USD": 459.11774874830405,
+  "CAKE_USD": 1.4808700795,
+  "BUSD_USD": 0.9981479049205622,
+  "USDT_USD": 0.9995281076005031,
+  "USDC_USD": 0.9997628249980633,
+  "source": "evidence/prices_live.json"
+ },
+ "strategy_90d": {
+  "capital_deposits_raw": {
+   "BUSD_OLD": 706397427790542913,
+   "CAKE_CURRENT": 379418389262527090,
+   "CAKE_OLD": 129129594798328976,
+   "NATIVE_OLD": 9483177571760087
+  },
+  "capital_deposits_usd": 5.812077743903069,
+  "pool_profits": {
+   "BUSD_OLD": {
+    "profit_raw": 1744298509012571321,
+    "profit_usd": 1.7410679023269584,
+    "pool_after_raw": 87548340371629787
+   },
+   "CAKE_CURRENT": {
+    "profit_raw": 936893177474616068,
+    "profit_usd": 1.3874170742098424,
+    "pool_after_raw": 47023741847854957
+   },
+   "CAKE_OLD": {
+    "profit_raw": 318858125489819631,
+    "profit_usd": 0.4721874576433302,
+    "pool_after_raw": 16003854590488224
+   },
+   "NATIVE_OLD": {
+    "profit_raw": 8528716440689901,
+    "profit_usd": 3.9156850919621964,
+    "pool_after_raw": 7871860384738146
+   }
+  },
+  "gross_extraction_profit_usd": 7.516357526142327,
+  "vault_fork_final_USDT_raw": 15067059133306073936,
+  "vault_fork_components_USDT": {
+   "from_BUSD": 2516226440291281361,
+   "from_CAKE": 2677500745941454028,
+   "from_BNB": 9873331947073338547
+  },
+  "bridge_in": {
+   "src_ETH": 0.005,
+   "dst_BNB_raw": 16558884605383204,
+   "quote": "evidence/bridge_quotes_bsc.json",
+   "usd_cost": 0.12654677019351457
+  },
+  "bridge_out": {
+   "src_USDT_raw": 15067059133306073936,
+   "dst_USDC": 14.974412,
+   "cost_usd": 0.089088658813397
+  },
+  "bsc_gas": {
+   "gas_units": 32069690,
+   "gas_price_gwei": 0.05,
+   "cost_BNB": 0.0016034845,
+   "cost_usd": 0.7361881937928,
+   "breakdown": {
+    "deploy_est": 900000,
+    "deposit_ref": 1781563,
+    "loop_90d": 26221031,
+    "exit": 552096,
+    "tx_bases_115tx": 2415000,
+    "bridge_out_tx_est": 200000
+   }
+  },
+  "l1_gas": {
+   "gas_units": 200000,
+   "gas_price_gwei": 0.11,
+   "cost_ETH": 2.2e-05,
+   "cost_usd": 0.0340077082048
+  },
+  "initial_ETH_usd": 7.729024592000001,
+  "final_USDC_usd": 14.970860443804899,
+  "net_profit_usd": 6.471639949807298,
+  "min_capital_usd": 7.7630323002048005,
+  "maturity_days": 90,
+  "maturity_date": "2027-03-24T20:05:55Z"
+ },
+ "max_optimized": {
+  "horizon_days": 210,
+  "gross_usd": 9.307735378068799,
+  "net_usd": 7.452003496835523,
+  "optimal_deposit_bp": {
+   "BUSD_OLD": [
+    24,
+    1.7945
+   ],
+   "CAKE_CURRENT": [
+    24,
+    1.43
+   ],
+   "CAKE_OLD": [
+    24,
+    0.4867
+   ],
+   "NATIVE_OLD": [
+    57,
+    5.5966
+   ]
+  },
+  "gas_usd_per_day": 0.0071701518153965485,
+  "fixed_cost_usd_assumed": 0.35,
+  "note": "max net across horizons 60..450d optimizing A per pool with 4 liquid miners; excludes Pie/Burger (no viable exit) and USDT/native-current dust (<gas)."
+ },
+ "pools_excluded": {
+  "USDT_CURRENT": {
+   "balance_raw": 74245198636599924,
+   "balance_usd": 0.07421016289166418,
+   "reason": "max gross <$0.07 < daily gas; excluded"
+  },
+  "NATIVE_CURRENT": {
+   "balance_wei": 323752896762320,
+   "balance_usd": 0.14864070111225847,
+   "reason": "max gross <$0.14 < claim gas over horizon; excluded"
+  },
+  "PIE_CURRENT": {
+   "balance_raw": 18432314501115356059059,
+   "pair": "0xf11A3f0EdB8D7B2ef36A4acDCf50D9214eC23FD1",
+   "pair_reserves": {
+    "PIE": 1256854050215445902342,
+    "WBNB_wei": 67629967892482
+   },
+   "realizable_usd": 0.031050118606716418,
+   "reason": "only 1256.85 Pie / 0.0000676 WBNB (~$0.031) pair; max exit <$0.03 before gas; excluded"
+  },
+  "BURGER_CURRENT": {
+   "balance_raw": 1912849988574598827754955,
+   "pair": "none (Pancake V2 getPair Burger/WBNB/USDT/CAKE = 0)",
+   "realizable_usd": 0,
+   "reason": "no DEX pair/bids; realizable $0"
+  }
+ },
+ "flashloan_proof": {
+  "atomic": "IMPOSSIBLE: PIES_TO_OVEN_1MINERS=86400s; immediate ref sale returns only 188,587,558,204,064,944 BUSD on 843,752,483,194,259,591 deposit (22.35%), same-block attacker sellPies reverts (zero accrual / div-by-zero); atomic loss 655,164,924,990,194,647 BUSD (77.65%) + 0.25% flash fee -> cannot repay.",
+  "provider_tested": "PancakeSwap V2 BUSD/USDT pair 0x7EFaEf62fDdCCa950418312c6C91Aef321375A00; live reserves 1,359,121.74 BUSD / 1,359,567.68 USDT; 1 BUSD flash swap repaid 1.0030 BUSD (fee 0.25% threshold: 1.0025 failed, 1.0026 passed); fork PASS.",
+  "lp_receipt_pt": "none: no LP/receipt/PT token exists for ApplePie miners; position is internal non-transferable mapping",
+  "collateralized_loop": "none: no borrow/leverage or collateral market for Pie; no loop function",
+  "non_atomic": "required: own capital $7.70 bridged from ETH; 90 daily claims; flashloan not used"
+ }
+}

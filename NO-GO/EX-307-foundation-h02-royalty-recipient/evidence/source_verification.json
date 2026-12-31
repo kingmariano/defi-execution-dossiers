@@ -1,0 +1,45 @@
+{
+  "pinned_block": 26739869,
+  "etherscan_verified": {
+    "MarketUtils_0xB6D575": {
+      "contract": "MarketUtils",
+      "compiler": "v0.8.28+commit.7893614a",
+      "source_chars": 53527,
+      "saved_source_matches_dossier": true,
+      "buggy_loop": "if (creatorRecipients[i] == options.seller) { creatorRev += sellerRev; sellerRev = 0; }",
+      "buggy_loop_lines_approx": "248-251"
+    },
+    "NFTMarket_impl_0x60D0": {
+      "contract": "NFTMarket",
+      "compiler": "v0.8.28+commit.7893614a",
+      "constructor_protocolFeeInBasisPoints": 0,
+      "source_matches_dossier": true,
+      "note": "MarketFees(0, marketUtils, assumePrimarySale=false)"
+    },
+    "RoyaltyRegistry_impl_0xd389": {
+      "contract": "RoyaltyRegistry",
+      "compiler": "v0.8.17+commit.8df45f5f",
+      "overrideAllowed": "permissioned to registry owner, token admin/owner/pass-through owner, AccessControl DEFAULT_ADMIN_ROLE, Nifty/Foundation/Digitalax/ArtBlocks admin"
+    }
+  },
+  "dossier_codehash_discrepancy": {
+    "dossier_MarketUtils_hash": "0x313910320a136115884e0314474e7b06ef2822a6491e69885cc31acd1539f1b5",
+    "live_MarketUtils_hash_at_dossier_pin_26727560": "0x563505dbb575ec5bc59fba803820ee039c0dea50e7249718c92bab222e75a332",
+    "live_MarketUtils_hash_at_fresh_pin_26739869": "0x563505dbb575ec5bc59fba803820ee039c0dea50e7249718c92bab222e75a332",
+    "live_MarketUtils_bytes": 6561,
+    "finding": "Dossier codehash is wrong/does not match eth_getCode at either block; dossier saved verified source is byte-identical to live Etherscan source and contains the vulnerable loop. Bug is live."
+  },
+  "other_dossier_hash_discrepancies": {
+    "market_proxy": {
+      "dossier": "0xb5fa17d256c693e8c6e7402853192fc291835cb40f5653a98f73d0287862ee7d",
+      "live": "0x1cdbb871acfcfb333e711254a60f446ffa5b8f834bbca387a4c8e88c6bf4854e",
+      "bytes": 2261
+    },
+    "feth_proxy": {
+      "dossier": "0xf493237b9d26fcb9d47fc3685d30e1e17c8302b5d84071394e77642cfa14cfcb",
+      "live": "0xfc1ea81db44e2de921b958dc92da921a18968ff3f3465bd475fb86dd1af03986",
+      "bytes": 2141
+    },
+    "note": "Several proxy runtime hashes in dossier recon are inconsistent with live eth_getCode; live code/impl slots/source verified. Exploit behavior fork-confirmed."
+  }
+}

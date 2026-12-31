@@ -1,0 +1,69 @@
+{
+  "target": {
+    "EX": 399,
+    "protocol": "ENS",
+    "chain": "Ethereum",
+    "address": "0xDa021A2C1C2F99574D861Ef8c6fA745851BEB7F6",
+    "type": "Graveyard (ENSv1 immutable)",
+    "live_funds": "0 ETH / 0 USDC / 0 WETH / 0 DAI",
+    "est_extractable_usd": 0.0,
+    "status": "live bug fork-proven at 26740779; no protocol funds"
+  },
+  "siblings": [
+    {
+      "target": "GraveyardRepairer (not deployed)",
+      "chain": "Ethereum",
+      "address": "absent from manifest commit 567be9ef and main; deployer 0xeb4200... last tx 2026-11-19",
+      "tvl_liquidity": "n/a",
+      "est_extractable": "$0",
+      "status": "fix/mitigation not deployed at fresh pin; if deployed+BaseRegistrar controller+repair called it clears stale resolvers"
+    },
+    {
+      "target": "ENSv1 Registry 0x000...d2e1e / BaseRegistrar 0x57f188... / NameWrapper 0xD441...",
+      "chain": "Ethereum",
+      "address": "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e",
+      "tvl_liquidity": "registrations held by users; no protocol funds",
+      "est_extractable": "$0",
+      "status": "registry records only; canonical ENSv1 names are ERC721/registry entries, no unprivileged sweep"
+    },
+    {
+      "target": "ENSv2 ETHRegistry/RootRegistry/ETHRegistrar / UniversalResolver",
+      "chain": "Ethereum",
+      "address": "0xf60aba43E1f7F3DAB1186Ff03B561401C9Df85E2",
+      "tvl_liquidity": "registration fees transient; no attacker payout",
+      "est_extractable": "$0",
+      "status": "canonical ENSv2 resolution unaffected by stale ENSv1 resolver; commit-reveal + USDC payment goes to protocol, not attacker"
+    },
+    {
+      "target": "Same Graveyard address on L2s",
+      "chain": "Arbitrum/Base/Optimism",
+      "address": "0xDa021A2C1C2F99574D861Ef8c6fA745851BEB7F6",
+      "tvl_liquidity": "code size 0 on Arbitrum/Base/Optimism checks",
+      "est_extractable": "$0",
+      "status": "no Graveyard code at same address; official manifest mainnet-only for Graveyard"
+    },
+    {
+      "target": "Other ENS residual findings from wave_56 (#97125 WrapperRegistry token-id regeneration; #97340 PermissionedRegistry mint-before-grant; #95979 HCA session domain; GHSA-c6rr-7pmc-73wc DNSSEC)",
+      "chain": "Ethereum",
+      "address": "various",
+      "tvl_liquidity": "none/unprivileged or mitigated",
+      "est_extractable": "$0",
+      "status": "dossier says griefing only/no unprivileged root UNREGISTER/no mainnet exposure/old DNSRegistrar not Root controller; not promoted to extraction"
+    },
+    {
+      "target": "ENS DAO Timelock/Safes/Endowment",
+      "chain": "Ethereum",
+      "address": "0xFe89cc... Timelock (497.895 ETH)",
+      "tvl_liquidity": "497.895 ETH + treasury",
+      "est_extractable": "$0",
+      "status": "multi-sig/timelock/roles gated per dossier; no unprivileged path; not attacker reachable"
+    }
+  ],
+  "dossier_overlap_check": {
+    "pocs_index_hits": [
+      "EX-399,ENS,Ethereum,26734811,fork-executed,extractables/conditional/EX-399-ens-graveyard-stale-resolver.md"
+    ],
+    "prior_reports": "no EX-01..EX-223 report for ENS/Graveyard; no duplicate GO",
+    "conclusion": "No overlap/duplicate with other EX dossiers; only EX-399 targets ENS Graveyard in 416-index."
+  }
+}

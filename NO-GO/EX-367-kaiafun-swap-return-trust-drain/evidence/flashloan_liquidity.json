@@ -1,0 +1,29 @@
+{
+  "final_determination": "unnecessary",
+  "required_asset": "none (no principal; free fake-token/curve mint)",
+  "required_principal_wei": 0,
+  "reason": "Exploit needs zero principal: helper deploys BadToken/BadSwapper (gas only). The only cash cost is gas ~2.3M * 27.5 gwei = 0.06325 KAIA (~$0.0015), which cannot be flashloaned. The two-block guard (\"one block, one function\") also makes same-tx atomic flashloan repayment impossible, but no loan is needed anyway.",
+  "hypotheses": [
+    {
+      "hypothesis": "atomic flashloan of required asset (WKLAY/KAIA)",
+      "assessment": "impossible/unnecessary: required asset amount is 0; WKLAY is obtained by selling free-minted curve tokens in block N+1, not needed as principal; any flashloan would have to span blocks due sell guard and cannot be repaid atomically. No verified Kaia lending/flashloan provider identified at pin; no Aave V3 deployment on Kaia verified.",
+      "feasible": false
+    },
+    {
+      "hypothesis": "acquisition-only flashloan",
+      "assessment": "not applicable: acquisition cost is 0 (fake BadToken transferFrom returns true); only gas."
+    },
+    {
+      "hypothesis": "LP/receipt/PT token flashloan",
+      "assessment": "not applicable: no LP/receipt/PT token involved; exploit mints curve tokens via caller-supplied fake swapper."
+    },
+    {
+      "hypothesis": "flashloan + collateralized loop",
+      "assessment": "not applicable: no collateral/leverage; drain is one-shot of diamond WKLAY reserve."
+    },
+    {
+      "hypothesis": "cross-chain / non-atomic variant",
+      "assessment": "two-block non-atomic execution required; best funding is tiny KAIA gas (own capital ~$0.002 or bridge minimum ~$0.06). No flashloan can help."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+ "asset_required": "t7 token 0x74F2FdE099061460ead6C04a6b374Cb739D2141e (9 decimals)",
+ "hypotheses": [
+  {
+   "hypothesis": "1. Atomic flashloan / flash-swap of required t7",
+   "tested": true,
+   "providers_checked": [
+    {
+     "provider": "SushiSwap V2 pair 0x33CE2f3762705CEB9f7d2489a42819F74695A6c1",
+     "t7_balance_raw": 16890980373,
+     "reserves_raw": [
+      16890980373,
+      10339504370826661345
+     ],
+     "feasible": true,
+     "interface": "IUniswapV2Pair.swap(uint256 amount0Out,uint256 amount1Out,address to,bytes data) with uniswapV2Call callback",
+     "borrow_amount_raw": 16880000000,
+     "borrow_amount": "16.88 t7 (99.94% of pair reserve)",
+     "fee_bps": 30,
+     "fee_math": "repay = ceil(x*1000/997)+1 = 16,930,792,379 raw t7; fee = 50,792,379 raw t7 = 0.050792379 t7 = $0.03109 at pool price 0.6121 DAI/t7",
+     "repayment_path": "flash-borrow sends 16.88 t7 to attacker; callback stakes, drains 45.838 t7 via rebases, unstakes >16.93 t7, transfers 16,930,792,379 raw t7 back to pair; remaining t7 dumped to pair in same tx for 7.1505 DAI",
+     "proof": "Fork test test_Exploit_T7_Rebase at block 99980754 passed; tx gas 5,526,260 for attackAndSell; exact reserves verified"
+    },
+    {
+     "provider": "Aave V3 Pool 0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+     "t7_balance_raw": 0,
+     "reserve_listed": false,
+     "feasible": false,
+     "reason": "Pool holds 0 t7; t7 is not an Aave reserve. Cannot borrow."
+    },
+    {
+     "provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+     "t7_balance_raw": 0,
+     "feasible": false,
+     "reason": "Vault holds 0 t7; no t7 pool."
+    },
+    {
+     "provider": "Uniswap V3 factory 0x1F98431c8aD98523631AE4a59f267346ea31F984 (fee tiers 100/500/3000/10000)",
+     "t7_balance_raw": 0,
+     "feasible": false,
+     "reason": "getPool(t7,DAI,fee)=0x0 for all tiers; no Uniswap V3 t7 pool."
+    },
+    {
+     "provider": "SushiSwap/QuickSwap factories other t7 pairs (WPOL/WETH/USDC/USDC.e/DAI)",
+     "t7_balance_raw": 0,
+     "feasible": false,
+     "reason": "Only Sushi t7/DAI pair exists; all other getPair=0x0."
+    }
+   ],
+   "verdict": "feasible via SushiSwap V2 t7/DAI flash swap (used in PoC); no external lender required"
+  },
+  {
+   "hypothesis": "2. Acquisition-only flashloan (borrow DAI to buy ship/fuel)",
+   "tested": true,
+   "feasible": false,
+   "reason": "Not atomic: setup is buyShip + fuel + travelTo with mandatory 3600s min travel time (live arrival-now=3600s with 10000 fuel), so acquisition must be non-atomic across blocks. Capital needed is dust: 0.251 DAI (~$0.251) + gas ~3.41 POL ($0.197) = $0.448, far below $500 budget. Flashloan unnecessary; if desired, Aave V3/QuickSwap/Sushi pairs hold DAI/POL, but borrowing 0.251 DAI cannot span the 1-hour travel lock."
+  },
+  {
+   "hypothesis": "3. LP / receipt / PT token flashloan",
+   "tested": true,
+   "feasible": false,
+   "reason": "No receipt/PT token is needed or useful; attack requires t7 itself, which Sushi pair flash-swaps directly. Sushi t7/DAI LP token could be flash-borrowed from no lender and does not grant t7; sWARP C (0xdE18...) has totalSupply 28,107,700,824,323,569 raw and is only minted by staking, not held by any lending market. Not applicable."
+  },
+  {
+   "hypothesis": "4. Flashloan + collateralized loop",
+   "tested": true,
+   "feasible": false,
+   "reason": "No collateral or leverage is required or beneficial: attack is a single flash swap plus staking/rebase/unstake; there is no collateral market for t7/DAI pair LP to loop. Attacker's own 0.251 DAI setup is cheaper than any loop/interest."
+  },
+  {
+   "hypothesis": "5. Cross-chain / non-atomic variant",
+   "tested": true,
+   "feasible": "partial",
+   "reason": "Exploit is single-chain Polygon; no cross-chain step needed. Only non-atomic legs are (a) 1-hour ship travel wait (maturity 3600s, <24h) and (b) optional ETH->Polygon funding / Polygon->ETH repatriation (~1s Relay bridge, L1 gas $0.15). If attacker lacks Polygon DAI/POL, fund ~$1.76 (0.001 ETH) via LiFi Relay, swap 4.6 POL to DAI, execute, swap remaining POL and bridge DAI back (~$6.35 net full-cycle)."
+  }
+ ],
+ "final_determination": {
+  "status": "feasible",
+  "provider": "SushiSwap V2 t7/DAI pair 0x33CE2f3762705CEB9f7d2489a42819F74695A6c1 (flash swap, callback, 0.3% fee)",
+  "asset": "t7 0x74F2FdE099061460ead6C04a6b374Cb739D2141e",
+  "amount_raw": 16880000000,
+  "amount": "16.88 t7",
+  "fee_bps": 30,
+  "fee_t7": "0.050792379",
+  "fee_usd": 0.03109,
+  "repayment_raw": 16930792379,
+  "net_after_fee_before_gas_usd": 6.8997,
+  "fork_test": "[PASS] test_Exploit_T7_Rebase gas 10,806,377 at block 99980754; attackAndSell gas 5,526,260"
+ }
+}

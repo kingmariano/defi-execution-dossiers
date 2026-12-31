@@ -1,0 +1,186 @@
+=== BlazpayRelayer V0 (Etherscan verified source, Base impl 0x61afa4d0...) executeMetaTransactionSwap ===
+ze(address initialOwner_) public initializer {
+        __Ownable_init(initialOwner_);
+        __UUPSUpgradeable_init();
+        transferOwnership(initialOwner_);
+        enableFees = false;
+        inPercentFee = 0;
+        feeAmount = 0;
+    }
+
+    function executeMetaTransactionSwap(
+        MetaTransaction memory _metaTx
+    ) public payable whenNotPaused() nonReentrant {
+        bytes32 txHash = getTypedMessageHash(_metaTx);
+        require(
+            !executedTransactions[txHash],
+            "BlazpayRelayer: Transaction already executed"
+        );
+
+        uint256 fee;
+
+        if (_metaTx.isNative == false) {
+            //Transfer the erc20 token to contract
+            IERC20(_metaTx.token).transferFrom(
+                msg.sender,
+                address(this),
+                _metaTx.amount
+            );
+            // approve the sepnder from contract
+            IERC20(_metaTx.token).approve(_metaTx.spender, _metaTx.amount);
+            if (inPercentFee !=0 && enableFees)
+                IERC20(_metaTx.token).transferFrom(
+                    msg.sender,
+                    address(this),
+                    (_metaTx.amount * inPercentFee) / 10000
+                );
+        } else {
+            fee = feeAmount != 0
+                ? feeAmount
+                : (_metaTx.amount * inPercentFee) / 10000;
+            require(
+                _metaTx.nativeValue + fee >= msg.value,
+                "BlazpayRelayer: Provide correct value"
+            );
+        }
+
+        // Try to execute the provided data on the target contract
+        (bool success, bytes memory returnData) = _metaTx.targetContract.call{
+            value: !enableFees ? _metaTx.nativeValue : msg.value - fee
+        }(_metaTx.data);
+
+        if (!success) {
+            // If the call reverted, try to extract and revert with the error message
+            if (returnData.length > 0) {
+                // The call reverted with a reason, extract it
+                assembly {
+                    let returnData_size := mload(returnData)
+                    revert(add(32, returnData), returnData_size)
+                }
+            } else {
+                revert("Transaction execution failed");
+            }
+        }
+
+        executedTransactions[txHash] = true;
+
+        emit MetaTransactionExecuted(
+            msg.sender,
+            _metaTx.targetContract,
+            _metaTx.data
+        );
+    }
+
+    receive() external payable {}
+
+
+
+=== DCAInvestmentV2 (Arbitrum impl 0x930a2b...) CreatePositionDepositOnly ===
+utoClaimEnabled(msg.sender, positionId, escrow);
+        }
+
+        emit PositionCreated(
+            msg.sender,
+            positionId,
+            position.amount,
+            position.fromToken,
+            position.toToken
+        );
+    }
+
+    function CreatePositionDepositOnly(
+        PositionArgs memory position
+    ) external whenNotPaused {
+        if (position.amount == 0) revert InvalidAmount(position.amount);
+        if (position.frequency == 0) revert InvalidAmount(position.frequency);
+        if (position.fromToken == address(0))
+            revert InvalidFromToken(position.fromToken);
+
+        uint256 allowance = IERC20(position.fromToken).allowance(
+            msg.sender,
+            address(this)
+        );
+        if (position.amount + feeDepositOnly > allowance)
+            revert LowAllowance(position.fromToken, msg.sender);
+
+        savePosition(position, TypeOfInvestment.DepositOnly);
+        emit PositionCreated(
+            msg.sender,
+            higestPosition[msg.sender],
+            position.amount,
+            position.fromToken,
+            position.toToken
+        );
+    }
+
+    function removePosition(uint256 positionId) external nonReentrant {
+        Investment memory investment = userPosition[msg.sender][positionId];
+        if (
+            investment.fromToken == address(0) &&
+            investment.toToken == address(0)
+        ) revert PositionNotFound(positionId);
+        if (investment.status != PositionStatus.PENDING)
+            revert AlreadyHandled(msg.sender, positionId);
+
+    
+
+=== removePosition ===
+on(position, TypeOfInvestment.DepositOnly);
+        emit PositionCreated(
+            msg.sender,
+            higestPosition[msg.sender],
+            position.amount,
+            position.fromToken,
+            position.toToken
+        );
+    }
+
+    function removePosition(uint256 positionId) external nonReentrant {
+        Investment memory investment = userPosition[msg.sender][positionId];
+        if (
+            investment.fromToken == address(0) &&
+            investment.toToken == address(0)
+        ) revert PositionNotFound(positionId);
+        if (investment.status != PositionStatus.PENDING)
+            revert AlreadyHandled(msg.sender, positionId);
+
+        uint256 withdrawable = userWithdrawablePerPosition[msg.sender][
+            positionId
+        ];
+        userPosition[msg.sender][positionId].status = PositionStatus.CANCELLED;
+
+        if (withdrawable > 0) {
+            userWithdrawablePerPosition[msg.sender][positionId] = 0;
+            userClaimedAmountPerPosition[msg.sender][positionId] += withdrawable;
+            // V1 bug fix: honours native-ETH target tokens (was IERC20(0)).
+            _payout(investment.toToken, msg.sender, withdrawable);
+        }
+
+        uint256 returnAmount = (investment.amount *
+            (investment.frequency - investment.processed)) /
+            investment.frequency;
+        if (returnAmount > 0) {
+            if (investment.fromToken == address(0)) {
+                IWETH(wEthAddress).withdraw(returnAmount);
+                _payout(address(0), msg.sender, returnAmount);
+            } else {
+                IERC20(investment.fromToken).transfer(msg.sender, returnAmount);
+            }
+        }
+
+        _refundPrepaid(msg.sender, positionId);
+    }
+
+    // ───────────────────────── execution ─────────────────────────────────────
+    function batchExecuteDeposit(
+        WithdrawParams[] memory withdrawParams
+    ) external onlyOwnerOrExecutor nonReentrant whenNotPaused {
+        for (uint256 i = 0; i < withdrawParams.length; i++) {
+            Investment memory position = userPosition[withdrawParams[i].user][
+                withdrawParams[i].positionId
+            ];
+            if (position.status == PositionStatus.PENDING) {
+                if (position.depositType == TypeOfInvestment.DepositOnly)
+                    executeDepositOnly(withdrawParams[i], position);
+                else executeAutoBuy(withdrawParams[i], position);
+                emit DCA

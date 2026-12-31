@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-233",
+  "protocol": "Scrooge DEX Aggregator",
+  "chain": "Robinhood Chain",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0646,
+  "max_profit_usd": 0.1772,
+  "min_capital_usd": 0.0814,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Economics: live exit quotes for 36/53 tokens sum $0.177206 gross (17/53 no route HTTP 400, nominal API $0.187470 not cash); optimal 16-token/2-batch local sweep gross $0.146044 - gas $0.081428 = $0.064616; all-53 net -$0.107791; top token 0xA1e87F50… 11e18 quotes only 0.000002369861855338 ETH = $0.003661, net negative single; gross below $5 floor by 28x, optimal net by 77x.",
+    "Dossier overstated: nominal API marks $0.517839 and top-8 net $0.226657 ignored live exit-liquidity discount (top-8 live exit sum $0.097263, net $0.05655) and bridge/L1 fees; top token API liquidityUsd is $1.2158 live vs $5.39M in dossier evidence; 17 tokens have no route.",
+    "Non-repatriable: canonical Arbitrum 7-day withdrawal + L1 claim gas ($0.50-$2) or Relay/Across fixed fee/minimum exceeds $0.177 gross; CEX fixed fee exceeds gross; ETH-treasury realizable value ~= $0 (negative).",
+    "No loop/time accrual: fixed 53-token stranded pot, all balances unchanged from dossier pin; after sweep router balance=0; no epoch/yield/victim gate; principal required $0 so flashloan unnecessary.",
+    "UNVERIFIED leftovers: exact-block fork at 149466882 failed because RPC historical state pruned (exact-block eth_call 53/53 + latest-state fork 3/3 used); Elysium fresh token inventory not re-enumerated (native 0 verified); optional L1 data fee component bundled per docs."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

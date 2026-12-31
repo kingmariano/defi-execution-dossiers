@@ -1,0 +1,165 @@
+{
+  "ex_id": "EX-420",
+  "protocol": "ZNS Connect",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "MEDIUM",
+  "live": true,
+  "pinned_block": 77432694,
+  "state_checked_at": "2026-12-31T00:28:34Z",
+  "min_capital_usd": 2.88,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none usable — atomic impossible: output is non-fungible ERC-721 name control with no same-tx cash exit/bid, plus exact-expiry gate 51.99-55.48 days away; Balancer V2 Vault (19.698 WETH, 0 fee) and Aave V3 Base Pool aToken (20,983.397 WETH, 5 bps) could lend 0.001763 WETH but repayment from output impossible; capital $2.88 is dust so flashloan unnecessary",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 51.99,
+  "maturity_date": "2027-02-21T00:18:19Z",
+  "token_acquirable": true,
+  "bridge_route_eth_to_chain": "ETH treasury Ethereum mainnet -> Base (8453): need ~$3 ETH; primary canonical Base bridge OptimismPortalProxy 0x49048044D57e1C92A77f79988d21Fa8fAF74E97e / L1StandardBridge depositETH (bridge ~1-3 min, L1 gas ~$0.05-0.30) or Relay/LI.FI quote (exact quote UNVERIFIED); fallback Stargate/Across or CEX ETH withdrawal to Base. Gas token on Base is native ETH.",
+  "bridge_route_chain_to_eth": "No profitable proceeds exist (realizable $0). Residual ETH would use Base->Ethereum canonical L2StandardBridge 0x4200000000000000000000000000000000000010 (7-day challenge) or Relay/LI.FI/CEX (minutes, fee); exit cost exceeds modeled ~$0.12/name net at 0.002 ETH floor ask.",
+  "private_mempool": "Base is OP-stack L2 with centralized sequencer; no public Ethereum-style pending-tx mempool. Submit to official sequencer RPC or private route (base.merkle.io / own node) with priority fee in the exact expiry second (Base ~4.83 blocks/sec gives ~5 blocks per second); no Flashbots Protect on Base. Copycat race pointless with no cash exit; worst-case loss if missed/reverted is gas ~$0.03.",
+  "siblings": [
+    {
+      "target": "Base .boss active 1-char names j/t/h/7",
+      "chain": "Base",
+      "address": "registry 0x55B867a955e4384bcAc03eF7F2E492F68016C152; tokens 2845/3085/3190/3230",
+      "tvl_or_liquidity": "Element floor listing ask 0.002 ETH (~$3.23), 0.2% listed, 24h sales/volume '-' ; total collection 3,489 items / 2,306 owners",
+      "estimated_extractable_usd": 0.0,
+      "status": "LIVE bug, exact-expiry takeover fork-proven at pin; NO exit/bid -> realizable $0; even floor sale after 7% fees nets ~$0.124/name, all 4 ~$0.49 < $5",
+      "evidence": "evidence/live_state_base_77432694.json; evidence/marketplace_evidence.json; evidence/fork_test.log"
+    },
+    {
+      "target": "Base other 1-char names (17 expired, 15 never registered)",
+      "chain": "Base",
+      "address": "same registry",
+      "tvl_or_liquidity": "same flat 0.001763341 ETH cost; no exit",
+      "estimated_extractable_usd": 0.0,
+      "status": "EXPIRED need maintainer burn after 30-day grace, or not registered; not currently attackable; same economic blocker",
+      "evidence": "evidence/live_state_base_77432694.json"
+    },
+    {
+      "target": "BSC active .cz registry",
+      "chain": "BSC",
+      "address": "0x7E2cf06f092c9f5CF5972eF021635b6c8e1c5bb2",
+      "tvl_or_liquidity": "priceToRegister(1)=0.0022002200220022 BNB (~$2.00 at oracle $909/BNB); live tokenID 6133; paused=false",
+      "estimated_extractable_usd": 0.0,
+      "status": "live same registry logic; no demand/exit verified; excluded",
+      "evidence": "evidence/siblings_overlap.json"
+    },
+    {
+      "target": "Polygon active .poly registry",
+      "chain": "Polygon",
+      "address": "0x8cCd9C0A9c084412416a85FD748c7f1e9b86442d",
+      "tvl_or_liquidity": "priceToRegister(1)=21.739130434782608695 POL (~$15 at oracle $0.69/POL); live tokenID 1619; paused=false",
+      "estimated_extractable_usd": 0.0,
+      "status": "live same registry logic; higher cost + no exit; excluded",
+      "evidence": "evidence/siblings_overlap.json"
+    },
+    {
+      "target": "Other 18 readable chains / overlap",
+      "chain": "various",
+      "address": "see addresses/zns-connect.json",
+      "tvl_or_liquidity": "not individually live re-queried this wave",
+      "estimated_extractable_usd": 0.0,
+      "status": "same family, no marketplace demand noted; only EX-420 in pocs/INDEX.csv, no prior EX-01..EX-416 overlap; EX-408 Namoshi distinct chain/contract also NO-GO no exit",
+      "evidence": "evidence/siblings_overlap.json"
+    }
+  ],
+  "blockers": [
+    "No realizable exit/bid: Element collection page (zns-connect-base) shows only 0.002 ETH floor LISTING ask (~$3.23), 0.2% listed (~7 items), 24h sales '-', 24h volume '-', total volume '-', 3,489 items/2,306 owners; OpenSea collection URL 404 / API key invalid; no observable buy order for 1-char .boss names. Realizable value now = $0.",
+    "Economics cannot reach $5 at live market: registration 0.001763341067285382 ETH = $2.846 at Base Chainlink ETH/USD $1,614.05 (ZNS oracle $2,155 = $3.80 stale/33.5% high) + ~$0.032 gas = $2.878/name; even instant sale at 0.002 ETH floor ask after 7% fees (2% Element Base + 5% royalty) nets ~$0.124/name; all four active names at separate expiries ~$0.49 < $5. Required sale price for $5 net after fees ~0.0052485 ETH (~$8.47), 2.6x floor and no buyer exists.",
+    "Exact-expiry gate 51.99-55.48 days away: j 2027-02-21T00:18:19Z, t 2027-02-21T20:46:29Z, h 2027-02-23T13:42:55Z, 7 2027-02-24T12:00:41Z; requires block.timestamp == expirationDate (reachable: Base ~4.83 blocks/sec with ~5 blocks/second); missed second becomes EXPIRED until maintainer burn after 30-day grace; victim renewal pre-expiry shifts target.",
+    "Admin/maintainer centralization: deployer EOA 0x2C020c499FE84438724A028EA937D55C159A4990 holds DEFAULT_ADMIN_ROLE + MAINTAINER_ROLE with no timelock; can pause, protectDomains, burn, change pricing/oracle; unprivileged path works now (fork 6/6) but admin can block target.",
+    "What would flip verdict: observable Element/OpenSea bid or verified buyer paying >= ~0.00525 ETH (~$8.47) net per name after fees (or protocol-held/royalty cash stream claimable by NFT owner) -> then maturity_gated at 2027-02-21..24 boundaries. Private OTC buyer UNVERIFIED/uncounted."
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract: owner/admin upgrades, pauses, protectDomains, burns, changes oracle/pricing before exact expiry",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight pins codehash/roles/paused/status/price; deployer EOA 0x2c02...4990 has admin+maintainer; abort on mismatch; monitor"
+    },
+    {
+      "risk": "Smart contract: exact timestamp missed, victim renews before expiry, or registerDomains reverts",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Base ~4.83 blk/s gives ~5 blocks per expiry second; submit via direct/private RPC in expiry second; loss gas only; re-target on renewal"
+    },
+    {
+      "risk": "Market/liquidity: no observable bid/buyer; Element floor is a listing ask 0.002 ETH and 24h sales/volume are none",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Count only observable bids; none exists -> realizable $0; NO-GO; revisit only with documented buyer >=~0.00525 ETH net/name"
+    },
+    {
+      "risk": "Market: registration USD cost moves with ETH; ZNS oracle stale ($2,155 vs market $1,614)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Live price read in preflight; fee 0.001763 ETH (~$2.85); flat for all lengths; dust relative to $500"
+    },
+    {
+      "risk": "Execution: wrong chain/RPC, gas spike, nonce, boundary tx reverts or misses block",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "run.sh chain-id 8453/codehash/paused checks; submit boundary window guard; gas <$0.05; retry only within window"
+    },
+    {
+      "risk": "MEV/front-run: competitor/copycat registers same name at expiry",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Centralized Base sequencer/no public pending mempool; private/direct RPC + priority fee; no cash exit makes race pointless; loss gas only"
+    },
+    {
+      "risk": "Bridge/funding: canonical Base bridge/Relay delay or failure; exact live quote UNVERIFIED",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Need only ~$3 ETH; fallback Relay/LI.FI/Stargate/CEX; residual stays on Base if return bridge uneconomic"
+    },
+    {
+      "risk": "Regulatory/legal: unauthorized takeover of third-party name/trademark, extortion, marketplace terms/KYC",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "NO-GO; do not broadcast without lawful buyer/legal advice; only claim name control at expiry; avoid ransom/phishing"
+    },
+    {
+      "risk": "Counterparty/admin: centralized admin/maintainer EOA and off-chain Element settlement",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Monitor roles/paused; no admin shortcut from attacker; rely only on observable on-chain/off-chain bids"
+    },
+    {
+      "risk": "Token behavior: ERC-721 dynamic metadata / malformed UTF-8 pricing quirks not used; native ETH fee",
+      "likelihood": "L",
+      "impact": "L",
+      "mitigation": "Fork-tested exact 1-char ASCII registration; native ETH msg.value checked by contract price; standard ERC-721"
+    }
+  ],
+  "files": [
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/run.sh",
+    "broadcast/submit.sh",
+    "broadcast/src/EX420Expiry.s.sol",
+    "broadcast/test/EX420Fork.t.sol",
+    "broadcast/unsigned_txs.json",
+    "evidence/UNVERIFIED.md",
+    "evidence/base_blocks_timestamps.json",
+    "evidence/bridge_routes.json",
+    "evidence/code_hashes.json",
+    "evidence/economics.json",
+    "evidence/flashloan_analysis.json",
+    "evidence/fork_test.log",
+    "evidence/live_state_base_77432694.json",
+    "evidence/marketplace_evidence.json",
+    "evidence/raw_rpc_base_part1.json",
+    "evidence/raw_rpc_base_part2.json",
+    "evidence/run_dryrun.log",
+    "evidence/siblings_overlap.json",
+    "verdict.json"
+  ]
+}

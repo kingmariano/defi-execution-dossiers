@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-178",
+  "protocol": "Argano",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.96,
+  "max_profit_usd": 0.96,
+  "min_capital_usd": 0.32,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisively: max all-in net $0.958 (gross $1.17832 = 0.676023 USDT + 1,026 sats WBTC) at fresh pin 99629000; gap to $5 is ~$4.04 even before fixed bridge/exit fees.",
+    "Fixed bridge/exit economics: Relay funding 0.0002 ETH costs $0.32158 total; consolidated exit ~1.315M raw USDT yields ~$1.2796 ETH after ~$0.060 bridge/source-gas costs; gas 8.25M @280 gwei = 2.31 POL ($0.1317); all-in net $0.958.",
+    "Atomic flashloan impossible (Bug A collect_redemption_delay=1 block; Bug B two 601s oracle waits) and unnecessary (capital dust $0.1245 tokens + $0.132 gas); no propagation across blocks.",
+    "Not repeatable/loopable: all three pools drain to 1,397 raw USDT, 1,001 raw USDT and 2 sats WBTC; only sibling dust/liabilities remain; single-shot total gross $1.18.",
+    "Would flip NO-GO: combined exploitable pool collateral rising to >~$5.5 gross (e.g., new deposits into the 8 empty buggy-cluster 8,595-byte pools or USDT/WBTC balance growth) or a zero-fee repatriation route with >$5 gross; re-run ./run.sh simulate and recompute."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

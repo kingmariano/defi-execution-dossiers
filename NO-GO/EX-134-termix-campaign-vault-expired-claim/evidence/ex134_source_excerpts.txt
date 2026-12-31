@@ -1,0 +1,113 @@
+TermiX CampaignVault implementation 0x8e245c4788545b8C94Cb44bcDbBAE6C56381E96f verified source (Etherscan V2 Base; codehash 0x8bd0defc67cd0af1b606d25415b9da03721794d6015c0d48ec598da288abcc0a, 17762 bytes). Base proxy 0x97d14D248d956148a34E4fe636CDdBa8BB80E551 EIP-1967 implementation slot verified at block 74757991.
+BSC fixed impl 0xc591fa4e35e40d9cc99edf3d9de5528d04368763 contains CampaignExpired() selector 0x8320b483 (codehash 0xad985dc5ae6f6c3f38d01bc22cc59a24fb31b03812e728c039e23c3161d20b15, 18018 bytes).
+
+=== CampaignVault: fundCampaign/claimSlot/submitSlot ===
+    function claimSlot(bytes32 campaignId, bytes32 slotKey, uint256 providerAgentId) external nonReentrant returns (bytes32 slotId) {
+        Campaign storage c = campaigns[campaignId];
+        if (c.state != CampaignState.Funded) revert InvalidState();
+        if (providerAgentId == 0 || agentNFT.ownerOf(providerAgentId) != msg.sender) revert NotProvider();
+        if (c.committedSlots >= c.totalSlots) revert CapacityExhausted();
+        // Reputation gate. Only enforced when both (a) the campaign opted in with
+        // minReputation > 0 AND (b) the reputation contract is wired via setReputation.
+        // Leaving reputationContract unset is a global kill-switch — useful if the
+        // reputation module is ever paused, but it means brand-selected minReputation
+        // values won't be enforced until it's re-wired.
+        if (c.minReputation > 0) {
+            if (address(reputationContract) == address(0)) revert ReputationNotSet();
+            uint256 score = reputationContract.getScore(providerAgentId);
+            if (score < c.minReputation) revert ReputationTooLow(c.minReputation, score);
+        }
+        slotId = _slotId(campaignId, slotKey);
+        if (slotStates[campaignId][slotId] != SlotState.None) revert InvalidState();
+        slotStates[campaignId][slotId] = SlotState.Claimed;
+        slotBoundProvider[slotId] = msg.sender;
+        // Record claim time + agent id for the per-slot submission deadline path.
+        slotClaimedAt[slotId] = uint64(block.timestamp);
+        slotProviderAgentId[slotId] = providerAgentId;
+        // Lock the provider's stake bond (skin-in-the-game). Slashed to the brand if the slot is
+        // later settled against them; unlocked on success. Reverts if available stake < providerBond
+        // — makes the campaign's minimum-stake requirement a hard claim gate. 0 = no bond.
+        if (c.providerBond > 0 && address(staking) != address(0)) {
+            staking.lockAmount(slotId, providerAgentId, c.providerBond);
+        }
+        c.committedSlots += 1;
+        emit SlotClaimed(campaignId, slotId, providerAgentId, msg.sender);
+    }
+
+    /// @notice The bound provider submits their deliverable on-chain, moving the slot Claimed ->
+    ///         Submitted. `deliveryHash` is the off-chain deliverable manifest hash (provenance,
+    ///         emitted only). Once Submitted the brand can no longer reclaim the slot for a refund
+    ///         (reclaimAbandonedSlot) nor free it via removeExpiredSlotProvider — it must be released
+    ///         (releaseSlot), disputed (openSlotChallenge), or, after campaign expiry with the brand
+    ///         silent, settled to the provider by anyone (claimSubmittedSlotAfterTimeout).
+    function submitSlot(bytes32 campaignId, bytes32 slotKey, bytes32 deliveryHash) external nonReentrant {
+        Campaign storage c = campaigns[campaignId];
+        if (c.state != CampaignState.Funded) revert InvalidState();
+        bytes32 slotId = _slotId(campaignId, slotKey);
+        if (slotStates[campaignId][slotId] != SlotState.Claimed) revert SlotNotClaimed();
+        if (msg.sender != slotBoundProvider[slotId]) revert NotProvider();
+        slotStates[campaignId][slotId] = SlotState.Submitted;
+        emit SlotSubmitted(campaignId, slotId, msg.sender, deliveryHash);
+    }
+
+
+=== CampaignVault: claimSubmittedSlotAfterTimeout/reclaimAbandonedSlot ===
+    /// @notice After the campaign expiry, reclaim a slot the provider claimed but never delivered
+    ///         (still `Claimed`): refund its reward to the brand. Bounds claim-and-abandon griefing
+    ///         without a bond; O(1), callable by anyone. Does NOT touch committedSlots so it can't
+    ///         double-refund with reclaimExpired (which only refunds uncommitted budget).
+    function reclaimAbandonedSlot(bytes32 campaignId, bytes32 slotKey) external nonReentrant {
+        Campaign storage c = campaigns[campaignId];
+        if (block.timestamp <= c.expiredAt) revert TimeoutNotReached();
+        bytes32 slotId = _slotId(campaignId, slotKey);
+        if (slotStates[campaignId][slotId] != SlotState.Claimed) revert SlotNotClaimed();
+        slotStates[campaignId][slotId] = SlotState.Refunded;
+        // Provider claimed but abandoned (never delivered) → slash bond to brand + reputation fault.
+        _slashSlotBond(slotId, slotProviderAgentId[slotId], c.brand, c.providerBond);
+        _recordOrderFault(slotProviderAgentId[slotId]);
+        settlementToken.safeTransfer(c.brand, c.rewardPerSlot);
+        emit SlotAbandonReclaimed(campaignId, slotId, c.rewardPerSlot);
+    }
+
+    /// @notice After the campaign expiry, settle a Submitted slot the brand neither released nor
+    ///         challenged: pay the bound provider (minus protocol fee) — so a delivered provider is
+    ///         never stuck when the brand goes silent. Provider-side counterpart of
+    ///         reclaimAbandonedSlot (which refunds the brand for a still-Claimed slot). Permissionless
+    ///         (provider or a keeper); funds only ever go to the slot's bound provider. Treated as a
+    ///         successful delivery — the brand had until expiry to release or open a challenge.
+    function claimSubmittedSlotAfterTimeout(bytes32 campaignId, bytes32 slotKey) external nonReentrant {
+        Campaign storage c = campaigns[campaignId];
+        // Funded || Closed: a delivered provider must still be payable after reclaimExpired closes the
+        // campaign. reclaimExpired only refunds uncommitted budget, so this Submitted slot's reward is
+        // still in the vault; requiring Funded here would strand it forever (audit CRITICAL).
+        if (c.state != CampaignState.Funded && c.state != CampaignState.Closed) revert InvalidState();
+        if (block.timestamp <= c.expiredAt) revert TimeoutNotReached();
+        bytes32 slotId = _slotId(campaignId, slotKey);
+        if (slotStates[campaignId][slotId] != SlotState.Submitted) revert SlotNotSubmitted();
+        address provider = slotBoundProvider[slotId];
+        slotStates[campaignId][slotId] = SlotState.Released;
+        _unlockSlotBond(slotId, slotProviderAgentId[slotId], c.providerBond);
+
+        uint256 feeAmount = DisputeLib.bps(c.rewardPerSlot, protocolFeeBps);
+        uint256 providerAmount = c.rewardPerSlot - feeAmount;
+        if (feeAmount > 0) settlementToken.safeTransfer(feeRecipient, feeAmount);
+        if (providerAmount > 0) settlementToken.safeTransfer(provider, providerAmount);
+        emit SlotReleased(campaignId, slotId, provider, providerAmount, feeAmount);
+    }
+
+    /// @notice Before campaign expiry: the brand removes a provider that claimed a slot but blew
+
+=== CampaignVault: reclaimExpired ===
+    ///         budget to the brand and mark the campaign Closed. No settler; funds only ever go
+    ///         to the brand. Outstanding challenges opened before expiry stay settle-able (their
+    ///         reward is already committed, so it is excluded from the reclaimed amount).
+    function reclaimExpired(bytes32 campaignId) external nonReentrant {
+        Campaign storage c = campaigns[campaignId];
+        if (c.state != CampaignState.Funded) revert InvalidState();
+        if (block.timestamp <= c.expiredAt) revert TimeoutNotReached();
+        uint256 unusedSlots = uint256(c.totalSlots - c.committedSlots);
+        uint256 unused = unusedSlots * c.rewardPerSlot;
+        c.state = CampaignState.Closed;
+        if (unused > 0) settlementToken.safeTransfer(c.brand, unused);
+        emit CampaignExpiredReclaimed(campaignId, unused);
+    }

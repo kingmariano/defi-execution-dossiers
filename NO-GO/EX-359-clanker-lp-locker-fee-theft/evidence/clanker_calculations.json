@@ -1,0 +1,65 @@
+{
+ "block": 77059838,
+ "eth_usd": 1542.85486348,
+ "dossier_pin_block": 76336074,
+ "BUNKER": {
+  "fresh_pending0_wei": 0,
+  "fresh_pending1_wei": 0,
+  "dossier_pin_pending1_wei": 4045841541967855326390381,
+  "dossier_pin_pending1_tokens": 4045841.5419678553,
+  "dossier_value_usd_at_pin_approx": 3.73
+ },
+ "active_token_scan": {
+  "tokens_scanned": 325,
+  "tokens_with_pending": 203,
+  "aggregate_pending_spot_usd": 0.4194905824625465,
+  "note": "325 tokens appearing in old-locker logs in blocks 76,500,000-77,059,838; sum of pending token+quote fees valued at live pool spot and ETH $1542.8549"
+ },
+ "full_3114_token_scan_fast_partial": {
+  "tokens_in_history_window": 3114,
+  "tokens_valid_in_partial_fast_run": 2490,
+  "nonzero_tokens_in_partial": 25,
+  "aggregate_spot_usd_partial_lower_bound": 0.061475182584091514,
+  "note": "fast scan hit RPC per-item rate limits; sequential rescan in progress / partial lower bound only; 325-token active subset is reliable"
+ },
+ "old_token_sample": {
+  "sampled": 60,
+  "dates": [
+   "2025-07-09",
+   "2025-10-09",
+   "2025-12-06"
+  ],
+  "valid": 60,
+  "nonzero": 0,
+  "aggregate_usd": 0.0
+ },
+ "best_single_token_at_pin": {
+  "token": "0x51FF8D8c50C097f00eD4B7f2dB041B499E45DB07",
+  "pending_weth_wei": 24799305727285,
+  "pending_weth": 2.4799305727285e-05,
+  "spot_value_usd": 0.038262,
+  "fork_attack_weth_gain_wei": 24551312670012,
+  "fork_attack_gross_usd": 0.037878,
+  "fork_gas_used": 751390,
+  "base_gas_price_wei": 6000585,
+  "l2_gas_cost_eth": 4.508927e-06,
+  "l2_gas_cost_usd": 0.0069564,
+  "net_before_l1_and_bridge_usd": 0.030922,
+  "note": "preload 99% leaves 1% dust; Base L1 data fee positive but small (UNVERIFIED exact wei; cannot flip <= $0.04 result); funding $0.005 ETH from Ethereum via Relay costs ~0.2% (~$0.015 on $7.7) => net ~$0.015; bridge minimum/dust policy UNVERIFIED."
+ },
+ "aggregate_net": {
+  "gross_spot_325": 0.41949,
+  "gas_assuming_1_tx_per_token_203_tokens_usd": 1.4121492,
+  "net_negative_if_one_tx_per_token": -0.9926592000000001,
+  "best_single_net_usd": 0.030922,
+  "max_profit_net_usd": 0.42,
+  "note": "aggregate gross spot is only $0.419; gas per collect ~$0.007 means 203 separate txs cost ~$1.41 > gross; even optimistic one-batch gas below $0.42 yields <$5"
+ },
+ "repeatability": {
+  "time_accruing": false,
+  "reason": "No staking/miner/farm/epoch/vesting or locked position for the attacker. Pending fees are only the fees from the most recent swap since the pool hook auto-collects at the start of the next swap; waiting causes fees to be collected to recipients, not to accrue to attacker. A back-run stream would require winning ordering on every old-locker swap; no permissionless guarantee and each swap pending value at pin average ~$0.002 across 203 tokens ($0.42/203)."
+ },
+ "expected_profit_now_usd": 0.030922,
+ "max_profit_usd": 0.42,
+ "min_capital_usd": 0.04
+}

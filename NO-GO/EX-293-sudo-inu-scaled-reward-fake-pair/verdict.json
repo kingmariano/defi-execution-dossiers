@@ -1,0 +1,169 @@
+{
+ "ex_id": "EX-293",
+ "protocol": "Sudo Inu (SnackShack + SudoInuLP)",
+ "chain": "Ethereum mainnet (chain id 1)",
+ "verdict": "NO-GO",
+ "category": "no_go",
+ "confidence": "HIGH",
+ "live": true,
+ "pinned_block": 26739841,
+ "state_checked_at": "2026-12-30T01:28:35Z",
+ "min_capital_usd": 0.1934,
+ "flashloan_feasible": true,
+ "flashloan_provider": "Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 (WETH flashloan 1.70-1.706 WETH, fee 0 bps; Vault WETH balance 1215.5001 WETH at pin)",
+ "flashloan_fee_usd": 0,
+ "loopable": false,
+ "loops": 0,
+ "expected_profit_now_usd": 0.1254,
+ "max_profit_usd": 0.1265,
+ "maturity_days": 0,
+ "maturity_date": "",
+ "token_acquirable": true,
+ "bridge_route_eth_to_chain": "Not required: Ethereum mainnet (chain id 1) is the ETH treasury chain; profit is WETH received on mainnet, gas paid in ETH.",
+ "bridge_route_chain_to_eth": "Not required: same-chain Ethereum mainnet; unwrap WETH to native ETH via WETH.withdraw, no bridge fee/time; internal DEX slippage already in fork output.",
+ "private_mempool": "Ethereum mainnet: submit via Flashbots Protect RPC REDACTED or MEV Blocker https://rpc.mevblocker.io using run.sh --broadcast or forge script --broadcast --rpc-url $PRIVATE_RPC. Do not use public mempool; permissionless path is copyable; atomic Balancer tx reverts all on failure; worst-case loss gas (~$0.19).",
+ "siblings": [
+  {
+   "target": "SnackShack SCALED pool 4 + SudoInuLP sell + fake pair",
+   "chain": "Ethereum",
+   "address": "MC 0x32E9BB1E0E03fdaC8131De202Be2f55AceDB349f; LP 0x8B6c5715a7C97E7ADf6a605351dDbd299F4EADA9; ctrl 0x9734059E17dFBa0bF071D26d063960c977E21565",
+   "tvl_or_liquidity": "MC SNACK 22.23M pre-update -> 15.121B claimable; pools 0.002798 WETH + 0.006159 XMON exit cap",
+   "estimated_extractable_usd": 0.1265,
+   "status": "LIVE bug; fork PASS; NO-GO gross $0.32 / lifetime cap $4.73 <$5",
+   "evidence": "evidence/live_state_eth.json; fork_fresh_pin.log; flashloan_fork_pin.log"
+  },
+  {
+   "target": "Existing fake pairs 0x13419.../0x5eCFe...",
+   "chain": "Ethereum",
+   "address": "0x13419f25B95A7B4331Dc6D19Fd05a36cAC28774c; 0x5eCFe4Bb10e1BEe66150f788B4591045980Da601",
+   "tvl_or_liquidity": "0 ETH/0 NFTs; stale pairAmount 5.3315/5.08035e18",
+   "estimated_extractable_usd": 0,
+   "status": "empty operator-controlled",
+   "evidence": "evidence/live_state_eth.json"
+  },
+  {
+   "target": "Victim external pair 0x09a22...",
+   "chain": "Ethereum",
+   "address": "0x09a22A6D8f3DBD6bf227EC0C1bdf544B90b1490e",
+   "tvl_or_liquidity": "0.5000000000000003 ETH; transferApprovals to controller false",
+   "estimated_extractable_usd": 0,
+   "status": "not reachable",
+   "evidence": "dossier lineage; live state"
+  },
+  {
+   "target": "Pools 0/1/2/5 principal (DefaultController)",
+   "chain": "Ethereum",
+   "address": "0xa838B721610E6067974a2B6D05aE71A8895310e4",
+   "tvl_or_liquidity": "LP0 9220.61 LP, 104 WXMINU, 2.286B SNACK, LP5 22252.59 LP",
+   "estimated_extractable_usd": 0,
+   "status": "standard accounting/controllers onlyFarm; no path found",
+   "evidence": "evidence/live_state_eth.json; dossier fuzz"
+  },
+  {
+   "target": "Uniswap V3 SNACK/WETH 1%",
+   "chain": "Ethereum",
+   "address": "0xFedd29196f3fF19A957227070D703bbD26024FF9",
+   "tvl_or_liquidity": "0.0010949 WETH + 267,257 SNACK; liquidity()=0",
+   "estimated_extractable_usd": 0,
+   "status": "swap returns 0 WETH (fork)",
+   "evidence": "evidence/fork_fresh_pin.log; live_state_extra.json"
+  },
+  {
+   "target": "Sushi XMON/SNACK",
+   "chain": "Ethereum",
+   "address": "0xFcEB4C85D325c389364123B561AC3A127F2501F2",
+   "tvl_or_liquidity": "0.0000004197 XMON / 130.6 SNACK (2022)",
+   "estimated_extractable_usd": 0,
+   "status": "dust",
+   "evidence": "evidence/live_state_extra.json"
+  },
+  {
+   "target": "Other SNACK chains/pairs/generations",
+   "chain": "none",
+   "address": "old SudoInuLP generations; Uni/Sushi other pairs",
+   "tvl_or_liquidity": "0 supply/0 reserves",
+   "estimated_extractable_usd": 0,
+   "status": "no sibling > target",
+   "evidence": "evidence/live_state_eth.json; calculations.json"
+  }
+ ],
+ "blockers": [
+  "Profit < $5 (decisive): max gross $0.3198 (0.00020774 WETH at Chainlink ETH $1539.58), gas $0.1934, net max $0.1265 (package 1.70 ETH net $0.1254); even zero gas gross $0.32 < $5.",
+  "Absolute exit-liquidity cap < $5 (decisive): all accessible SNACK exits = SNACK/WETH 0.002798348 WETH + XMON route 0.000273372 WETH = 0.003071721 WETH = $4.729 at ETH $1539.58, even with infinite SNACK, zero fees/gas; Uniswap V3 pool liquidity()=0 returns 0 WETH (fork); Sushi pair dust.",
+  "Time-accrual/emissions cannot reach threshold: 189,101,887 SNACK/day worth ~$0.0046/day at current reserves (< daily gas), 365-day best-case zero-gas cumulative $1.17, pair5 50% requires ~1014 days; lifetime cap $4.729 < $5.",
+  "Copycat/ordering: permissionless on public mempool; use Flashbots Protect/MEV Blocker; atomic Balancer flashloan limits worst-case loss to gas.",
+  "What flips verdict: new deep SNACK exit market >$5, or separate vulnerability draining pool principal/victim pair (not found), or ETH far >~$1628 plus years of emissions; none realistic now."
+ ],
+ "risks": [
+  {
+   "risk": "Smart contract: state changed/already massUpdated; pending>MC balance reverts harvest; code/owner changes",
+   "likelihood": "M",
+   "impact": "H",
+   "mitigation": "Preflight codehashes/MC SNACK balance/Balancer fee/Vault WETH/pair reserves; pending<=balance check; atomic flashloan reverts; dry-run immediately before broadcast"
+  },
+  {
+   "risk": "Market/exit: thin SNACK liquidity, 15B SNACK dump slippage, ETH/gas moves; gross $0.32 and lifetime cap $4.73",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Live reserve math, optimal 86/14 split fork-tested, V3 verified dead; accept NO-GO <$5"
+  },
+  {
+   "risk": "Execution: Ethereum base-fee spike/RPC failure; gas exceeds gross; net negative",
+   "likelihood": "H",
+   "impact": "M",
+   "mitigation": "Pinned gas estimate; private RPC; abort if simulated profit<=0; zero-fee flashloan leaves only gas at risk"
+  },
+  {
+   "risk": "MEV/front-running: permissionless path visible in public mempool; copycat claims SNACK first",
+   "likelihood": "H",
+   "impact": "H",
+   "mitigation": "Flashbots Protect/MEV Blocker private submission; single atomic tx; preflight MC balance; gas-only loss if reverted"
+  },
+  {
+   "risk": "Bridge: not applicable (same-chain Ethereum WETH->ETH unwrap)",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "No bridge used; unwrap WETH natively"
+  },
+  {
+   "risk": "Regulatory/legal: exploit live protocol; jurisdiction/sanctions/disclosure",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Authorized research, permitted jurisdiction, coordinate disclosure; value <$5"
+  },
+  {
+   "risk": "Counterparty/admin: deployer EOA owner can alter pool/emissions; no pause found but admin trust",
+   "likelihood": "L",
+   "impact": "M",
+   "mitigation": "Preflight state and code; exploit reads live state; no admin dependency"
+  },
+  {
+   "risk": "Token behavior: SNACK standard-mint, pair token order/decimals; XMON swap path",
+   "likelihood": "L",
+   "impact": "L",
+   "mitigation": "Codehash/pair-order checks and fork swaps assert exact outputs"
+  }
+ ],
+ "files": [
+  "REPORT.md",
+  "broadcast/README.md",
+  "broadcast/foundry.toml",
+  "broadcast/run.sh",
+  "broadcast/script/Exploit.s.sol",
+  "broadcast/submit.sh",
+  "broadcast/unsigned_txs.json",
+  "evidence/FlashLoan.t.sol",
+  "evidence/FreshPin.t.sol",
+  "evidence/SnackShack_source.sol",
+  "evidence/SudoInuLP_source.sol",
+  "evidence/block_eth_raw.json",
+  "evidence/broadcast_dryrun.log",
+  "evidence/broadcast_guard_abort.log",
+  "evidence/calculations.json",
+  "evidence/flashloan_fork_pin.log",
+  "evidence/fork_fresh_pin.log",
+  "evidence/live_state_eth.json",
+  "evidence/live_state_extra.json",
+  "verdict.json"
+ ]
+}

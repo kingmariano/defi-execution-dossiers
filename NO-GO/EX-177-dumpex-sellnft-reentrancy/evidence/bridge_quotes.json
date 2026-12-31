@@ -1,0 +1,26 @@
+{
+  "note": "Cross-chain treasury routes at live check. LiFi quote API returned HTTP 429 (rate limit), so live quote USD fees/times are UNVERIFIED; canonical bridge contract addresses verified by eth_getCode. Every route's fixed cost/minimum exceeds every single-chain profit (max $0.9985 Gnosis), so net repatriable value is $0.",
+  "checked_at": "2026-12-24T20:22:35Z",
+  "eth_to_gnosis": {
+    "primary": "Official Gnosis/xDai bridge: Ethereum side xDai Bridge 0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016 (live code 1137 B) or OmniBridge 0x88ad09518695c6c3712AC10a214bE5109a655671 (live code 992 B). DAI is deposited and xDAI is minted on Gnosis; for native ETH treasury convert ETH->DAI on Ethereum first (e.g. Uniswap) or use OmniBridge WETH route / a third-party bridge.",
+    "gas_token": "xDAI is the native gas token on Gnosis; acquire xDAI by bridging DAI -> xDAI or swapping bridged USDC/ETH on a Gnosis DEX; CEX fallback if xDAI withdrawal is supported (UNVERIFIED account support).",
+    "fee_time_minimum": "Bridge fee/time/min UNVERIFIED live (LiFi 429); xDai bridge historically 0% bridge fee + Ethereum gas (~$0.2-1) + validator confirmation ~5-15 min, practical minimum funded amount ~$1-2. Across/Stargate/LiFi alternative: fixed/relayer fee typically $0.5-5.",
+    "failure_modes": "bridge pause/validator downtime, Ethereum gas spike, DAI depeg, wrapped-asset confusion (ETH vs WETH vs DAI)."
+  },
+  "gnosis_to_eth": {
+    "primary": "Swap xDAI -> WETH/USDC on Gnosis DEX (Balancer V2 Vault 0xBA12222222228d8Ba445958a75a0704d566BF2C8 live code 24512 B; SushiSwap), bridge via xDai/OmniBridge or Across/Stargate to Ethereum, swap to ETH.",
+    "cex_fallback": "CEX deposit xDAI/USDC and withdraw ETH (KYC/account support UNVERIFIED).",
+    "net_repatriated_value_usd": 0,
+    "why": "Best chain profit $0.9985; bridge+swap fixed costs ~$0.5-5 exceed it; dust left on Gnosis."
+  },
+  "other_chain_funding": {
+    "bsc": "ETH->Binance CEX withdraw BNB on BEP20 (~0.0005 BNB fee, minutes) or bridge USDC via Stargate/Celer and swap to BNB on PancakeSwap V2 0x10ED43C718714eb63d5aA57B78B54704E256024E; fixed ~$1-5 > $0.34 profit.",
+    "cronos": "Crypto.com CEX withdraw CRO to Cronos EVM (KYC; withdrawal fee/min UNVERIFIED) or bridge via supported bridge/aggregator and swap to CRO; fixed cost > $0.31 profit.",
+    "arbitrum_base_linea_optimism": "Canonical/third-party ETH bridges or CEX; ETH is native gas. Arbitrum profit $0.0416, Base $0.0661, Linea -$0.0014, Optimism dust: all destroyed by L1 deposit/withdrawal gas and fixed fees.",
+    "fantom_avalanche_ethereum": "Fantom profit $0.0183, Avalanche net -$0.072, Ethereum net -$0.096: no route is economic; Ethereum/Avalanche/LINEA losses plus Fantom fixed bridge fee dominate."
+  },
+  "lifi_attempts": {
+    "eth_to_gnosis_1eth": {"status": 429, "body": "{\"message\":\"Rate limit exceeded, retry in 2 hours\",\"code\":1005}"},
+    "gnosis_to_eth_1xdai": {"status": 429, "body": "{\"message\":\"Rate limit exceeded, retry in 2 hours\",\"code\":1005}"}
+  }
+}

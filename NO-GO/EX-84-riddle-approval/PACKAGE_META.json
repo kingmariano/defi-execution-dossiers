@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-84",
+  "protocol": "Riddle (launchpad)",
+  "chain": "XRPL EVM (chainId 1440000)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.56,
+  "max_profit_usd": 0.0,
+  "min_capital_usd": 0.56,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "ZERO observable exit liquidity: all 69 Riddle curve pairs have token balance 0 and native XRP 0 at pin 9207743; Dexscreener returns 0 pairs for all 68 tokens; holder scan finds no AMM/pair contract holding any token; no buyer/bid/orderbook => realizable value USD 0",
+    "Dossier's DefiLlama TVL (~USD 6,231-6,348) is computed from stale getReserves() (68/69 pairs stale) while real token/XRP balances are 0; not cash",
+    "All-in modeled minimum capital USD 0.56 (Ethereum gas USD 0.052 + modeled Axelar/Squid fee USD 0.50 + XRPL EVM gas USD 0.0058; live Squid quote UNVERIFIED 401) yields expected net -USD 0.56 vs USD 0 realizable value; max profit USD 0.00",
+    "No flashloan benefit: zero ERC-20 principal needed; only 0.004966-0.007223 XRP gas; no lender on XRPL EVM; flashloan cannot fund upfront native gas validation or fix $0 exit",
+    "What would flip: verified liquid DEX pool or buyer/bid for any of the 68 tokens with >USD 5 net after gas/bridge/repatriation and depth sufficient for size"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

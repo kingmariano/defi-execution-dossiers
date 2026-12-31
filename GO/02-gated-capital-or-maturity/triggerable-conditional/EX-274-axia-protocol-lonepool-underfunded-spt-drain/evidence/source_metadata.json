@@ -1,0 +1,38 @@
+{
+  "contracts": {
+    "AXIAToken_polygon": {
+      "address": "0x49690541E3f6E933A9aa3cFFEe6010a7BB5B72d7",
+      "name": "AXIATOKEN",
+      "compiler": "v0.6.4+commit.1dca32f3",
+      "source_file": "AXIAToken_verified.sol",
+      "fetched_via": "Etherscan V2 chainid=137 getsourcecode",
+      "code_hash_at_pin": "0xd1e185d04f02bdd34f1d9406b865e4d6d33a4cbf768950621f06aac161e13735",
+      "code_size": 11328
+    },
+    "LonePool_polygon": {
+      "address": "0x6c43CD84F2199eeF1e7FcF169357b6c7948EfE03",
+      "name": "LonePool",
+      "compiler": "v0.6.4+commit.1dca32f3",
+      "source_file": "LonePool_verified.sol",
+      "fetched_via": "Etherscan V2 chainid=137 getsourcecode",
+      "code_hash_at_pin": "0xb95d6ad8ea317992ea81b357adf5eb5cd6f28f3b663ed592b6cba4c863b8c5f7",
+      "code_size": 4561
+    },
+    "Distributor_polygon": {
+      "address": "0x30128d4955993E8CEf80577F4210D5ccf3556A94",
+      "name": "Distributor",
+      "compiler": "v0.6.4+commit.1dca32f3",
+      "source_file": "Distributor_verified.sol",
+      "fetched_via": "Etherscan V2 chainid=137 getsourcecode",
+      "code_hash_at_pin": "0x51cf54a53a523fe3628177345686ace3ed8f05359d802f18837c75e79305d75f",
+      "code_size": 3267
+    }
+  },
+  "key_source_facts": [
+    "AXIAToken._transfer calls ASP(lonePool).scaledToken(pool1Amount) where lonePool=Distributor; it credits tokenbalanceOf[Distributor] and only emits Transfer(token, Distributor, pool1Amount).",
+    "Distributor.scaledToken loops PoolAddress[2]=SwapPool (90%) and PoolAddress[3]=LonePool (10%), calling scaledToken(amount) with no AXIA transfer; PoolAddress[0..1] have PoolPercent=0 decoys.",
+    "LonePool.scaledToken increments info.scaledPayoutPerToken += amount*2^64/info.totalFrozen and totalRewarded; no token transfer.",
+    "LonePool.TakeDividends transfers dividendsOf(msg.sender) out of LonePool's existing AXIA balance; dividendsOf returns 0 while now - staketime < MIN_DIVIDENDS_DUR=64800; _unstake calls TakeDividends then transfers principal.",
+    "AXIAToken._transfer emission branch pays TrigReward=0.2% to _from on any non-whitelisted transfer when now>=nextDayTime, even with zero value/balance."
+  ]
+}

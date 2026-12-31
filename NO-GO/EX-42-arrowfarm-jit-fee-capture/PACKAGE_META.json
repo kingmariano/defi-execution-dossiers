@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-42",
+  "protocol": "Arrowfarm (spcx-usdg ArrowVaultConcLiq / StrategyPassiveManagerUniswap)",
+  "chain": "Robinhood Chain (chain ID 4663)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 54.26,
+  "min_capital_usd": 350.25,
+  "loops": 0,
+  "maturity_days": 0.0417,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Decisive privileged gate: strategy.harvest(uint256) is restricted to StrategyFactory.rebalancers (keeper 0xa7B4877C8cD7B90382EE56796d9a588D3c998cb9; random caller reverts NotAuthorized 0xea8e4eb5); lastHarvest 1796340899 = 2026-12-03T23:34:59Z stale 18.07 days at pin. No permissionless trigger found; vault deposit leaves lastHarvest/lockedProfit unchanged. Attacker cannot manufacture keeper harvest.",
+    "Expected profit now = $0: entering and exiting before harvest loses $1.029535 + gas (fork control) and holds ~$350 principal exposed to SPCX/USDG price/IL; conditional max +$54.5209 gross / $54.41 after RH gas / $54.26 net repatriated only if keeper harvests, then 1h lockedProfit unlock (DURATION=1h) wait.",
+    "Not flashloanable: 1h linear unlock is non-atomic after an unscheduled privileged harvest; requires own ~$350.25 capital (fits $500) and indefinite wait.",
+    "Competing JIT depositors can dilute share before keeper harvest; no public mempool/private endpoint to observe or race keeper; no secondary market for shares found.",
+    "UNVERIFIED: newer strategy/vault implementation source inaccessible/unverified (behavior fork-proven at pin 143741906); public RPC pruned exact pin after capture (saved header/state/fork log; reproduce with archive RPC); Relay quotes not executed."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

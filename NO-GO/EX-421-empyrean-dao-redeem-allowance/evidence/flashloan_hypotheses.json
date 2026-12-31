@@ -1,0 +1,44 @@
+{
+ "asset_required": "USDC.e (Bridged USDC, 6 dec) 4 raw = 0.000004 USDC to swap exact-out for EMPYR; no other principal",
+ "hypotheses": [
+  {
+   "id": 1,
+   "name": "Atomic flashloan of required asset (USDC.e 4 raw) / acquisition-only flashloan",
+   "tested": true,
+   "result": "unnecessary: capital is dust ($0.000004); no flashloan needed and no fee",
+   "provider_checks_live_at_pin_231435955": {
+    "AaveV3Pool_0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2": "0 bytes code on Aurora (not deployed)",
+    "AaveV3AddressesProvider_0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e": "0 bytes code on Aurora",
+    "AaveV2LendingPool_0x7d2768dE32b0b80b7a3454c06BdAc94A69DdC7A9": "0 bytes code on Aurora",
+    "BalancerV2Vault_0xBA12222222228d8Ba445958a75a0704d566BF2C8": "0 bytes code on Aurora",
+    "UniswapV3Factory_0x1F98431c8aD98523631AE4a59f267346ea31F984": "0 bytes code on Aurora",
+    "MorphoBlue_0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb": "0 bytes code on Aurora",
+    "EulerEVault_0x27182842E098f60e3D576794A5bFFb0777E025d3": "0 bytes code on Aurora",
+    "Trisolaris_TLP_pair_0x6e46c69FE35eF5BB78D7f35d92645C74245a6567": "UniswapV2-style pair supports swap(amount0Out,amount1Out,to,data) flash swap; live reserves 78,806 raw USDC.e ($0.0788) / 1,211,775,817,488 raw EMPYR; fee 0.3% (borrow 4 raw -> fee ceil ~0.012 raw, integer rounding requires >=1 raw extra repayment). Sufficient liquidity for the 4 raw required, but unnecessary."
+   },
+   "exact_math": "Capital = 4 raw USDC.e = $0.000004. If flash-borrowing 4 raw from TLP pair, repay 4 raw + 0.3% fee (rounded up to at least 5 raw in integer units per pair balance invariant) from 69,978 raw payout; net still capped by deployer balance 69,978 raw and < $0.07. Flash receiver contract deployment + callback adds >200k gas (~$0.023+ at 70M wei/ETH $1613) exceeding the entire $0.069974 gross; using own 4 raw costs $0.000004.",
+   "fee_bps": 30,
+   "fee_usd_if_borrowed": 1.2e-06,
+   "verdict": "unnecessary (capital dust $0.000004, all-in under $500; no external lender deployed on Aurora)"
+  },
+  {
+   "id": 2,
+   "name": "LP/receipt/PT token flashloan",
+   "tested": true,
+   "result": "not applicable: EMPYR has no receipt/PT wrapper; TLP pair LP token not needed (capital dust); no ERC-4626/PT market for EMPYR on Aurora at pin"
+  },
+  {
+   "id": 3,
+   "name": "Flashloan + collateralized loop",
+   "tested": true,
+   "result": "not applicable: no lending market for EMPYR/sEMPYR/TLP found (all canonical lender addresses 0 bytes code on Aurora); exploit is one-shot balance-capped allowance drain, not leverageable; after max drain deployer balance = 0 raw USDC, leaving nothing to repeat"
+  },
+  {
+   "id": 4,
+   "name": "Cross-chain / non-atomic variant",
+   "tested": true,
+   "result": "atomic extraction is already single-chain and capital dust; flashloan unnecessary. Cross-chain funding only adds cost: Ethereum L1 gas at live 0.628 gwei for deposit (150k gas = $0.152) alone is 2.17x the $0.069974 gross, before withdrawal finalize; Rainbow Bridge reports no protocol fee but requires L1 deposit tx and 2-tx withdrawal (up to 8-16h)."
+  }
+ ],
+ "final_determination": "unnecessary (capital is dust: 4 raw USDC.e = $0.000004; no flashloan fee incurred; no atomic lender on Aurora except TLP V2 flash swap which is feasible in principle for 4 raw but uneconomical due receiver gas). flashloan_feasible=false, flashloan_provider='none used / not deployed: Aave V3, Balancer V2, Uniswap V3, Morpho, Euler all 0 bytes code on Aurora at pin 231435955; Trisolaris TLP pair flash swap available but unnecessary (capital $0.000004)', flashloan_fee_usd=0"
+}

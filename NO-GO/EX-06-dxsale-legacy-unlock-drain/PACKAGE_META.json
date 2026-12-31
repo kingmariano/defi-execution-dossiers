@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-06",
+  "protocol": "DxSale (Legacy Liquidity Locker DxLockLPDep)",
+  "chain": "BNB Chain (BSC, chain id 56)",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0.0222,
+  "max_profit_usd": 0.0222,
+  "min_capital_usd": 0.0766,
+  "loops": 20,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Profit < $5 decisively: optimized net ~$0.022 (gross $0.0850 before gas, gas ~$0.0628 incl 3-stage overhead at 0.05 gwei and BNB $440.96); reference size net $0.017; entire locker LP share of target pair only $0.096 gross",
+    "Larger nominal siblings non-extractable: burn maxTx caps each pair.burn WBNB out at $0.000886 (GTK) / $0.000427 (MNP) < gas; FUH swapAndLiquify reverts transfers; sell locks/blacklist/1-wei caps block others",
+    "Bridge/CEX exit minimum ~$5-20 exceeds any profit; net repatriable $0",
+    "10s token cooldown forces 3 staged txs (capital $0.077 fits $500); no >24h lock"
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

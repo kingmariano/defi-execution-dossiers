@@ -1,0 +1,113 @@
+{
+  "ex_id": "EX-247",
+  "protocol": "Xyra Labs Aggregator (KanaDiamond)",
+  "chain": "Polygon",
+  "verdict": "NO-GO",
+  "category": "no_go",
+  "confidence": "HIGH",
+  "live": true,
+  "pinned_block": 99928318,
+  "state_checked_at": "2026-12-30T02:33:33Z",
+  "min_capital_usd": 0.01,
+  "flashloan_feasible": false,
+  "flashloan_provider": "none needed (gas-only, principal $0; no lender/asset/fee/repayment; BLCK has no borrowable liquidity)",
+  "flashloan_fee_usd": 0,
+  "loopable": false,
+  "loops": 0,
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "maturity_days": 0,
+  "maturity_date": "",
+  "token_acquirable": false,
+  "bridge_route_eth_to_chain": "Across V3 Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5 -> Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096: 0.01 WETH quote relayFeeTotal 0.000003628419966755 WETH (~$0.0056), ~2s, isAmountTooLow=false; output bridged WETH then swap WETH->POL for gas on QuickSwap/Uniswap or use Relay/LiFi/CEX native route; fallback canonical PoS bridge",
+  "bridge_route_chain_to_eth": "Swap BLCK/WMATIC->WETH/USDC, Across V3 Polygon SpokePool 0x9295ee1d8C5b022Be115A2AD3c30C72E34e7F096 -> Ethereum SpokePool 0x5c7BCd6E7De5423a257D81B442095A1a6ced35C5: 0.005 WETH quote relayFeeTotal 0.000010475450455255 WETH (~$0.0162), ~6s, isAmountTooLow=false; fallback canonical PoS bridge/Relay/LiFi/CEX; fixed fees exceed hypothetical $1 gross",
+  "private_mempool": "Polygon PoS has a public pending-tx mempool; no Flashbots Protect deployment on Polygon; use trusted/private RPC, own node, or provider private-tx relay (bloXroute Protect Polygon availability UNVERIFIED); single atomic diamond call; copycats can read selector/calldata and steal any live allowance, so private ordering mandatory if value ever exists",
+  "siblings": [
+    "KanaDiamond stale facet selector 0xf5d29362 -> 0x3bddfe817B98c35c26376DCB1c1E3517B9E955cf on Polygon 0xA1BB807f...3fb25c: 1548 approval pairs scanned; sole remaining BLCK pair blocked by token stor10[owner]=0; hypothetical max 18.4065 WMATIC ~$0.998 <$5",
+    "Executor 0x26b5810fa86db4bde2987afa5f2508c0f7ee3876 (Polygon/Arbitrum/Ethereum): 10/12/2 approval pairs all allowance=0 at pins, token/native balances 0, extractable $0",
+    "StargateReceiver 0xd1eff19104024dbf2d46ce9853d364807a0af20b stranded balances: owner-only pullToken; public bridge-completion requires caller allowance; no permissionless path verified, extractable $0 (secondary UNVERIFIED)",
+    "Other active no-allowlist facets Base 0x18227e6a.../0x81d2c190... and Arbitrum/Polygon 0x30e37594.../0x63166ab9...: spend same diamond allowances already drained; no distinct live value found",
+    "Overlap check: pocs/INDEX.csv (416) and 223 prior EX reports contain only EX-247 for Xyra/KanaDiamond/0xf5d29362; no duplicate"
+  ],
+  "blockers": [
+    "All 1548 unique direct (token,owner) approvals to KanaDiamond scanned live at Polygon block 99928318: 1547 have either zero balance or zero allowance; 0 approvals occurred after exploit block 99378015",
+    "Sole remaining pair owner 0x3f80A4947a59406501D0e4216b9D1539DBE38fAd has 89,000 BLCK balance and 100,000 BLCK allowance but BLCK.transferFrom reverts: token requires stor10[from]==1 and live stor10[owner]=0; addAllow restricted to 0x1f490e99657cd08a058c6bb6cd81dd38f59e0e7a",
+    "Even if token whitelist were bypassed, only QuickSwap pair 0xe4b60C0DeC60dcD8F8444fb4C292Ed100c5D0116 holds 18.406545694475351850 WMATIC and 0.000000509562305883 BLCK; quote for 89,000 BLCK = 18.406545694369649 WMATIC = $0.99845 gross <$5, net ~$0.994 after gas; max realizable $0",
+    "Historical exploit tx 0x12c38f19bdb005a2cde736e64fb091806cd5940286692c4c1f8850344413dfdc at block 99378015 already drained 129 transfers from 114 victims across 16 tokens (~$181) on 2026-12-20T13:15:47Z; fresh fork replay PASS but value is gone",
+    "Sibling permissionless Executor 0x26b5810f... has zero live allowances across 24 pairs on Polygon/Arbitrum/Ethereum and zero token/native balances"
+  ],
+  "risks": [
+    {
+      "risk": "Smart contract (owner diamondCut removes selector, facet upgrade/guard)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Preflight code sizes/facet mapping/owner; script aborts unless stor10 owner=1; owner EOA can fix anytime"
+    },
+    {
+      "risk": "Market (BLCK has no real exit; one-sided pair 18.4 WMATIC vs 0.0000005 BLCK)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live reserves/quote; realizable value $0; do not mark oracle/NAV"
+    },
+    {
+      "risk": "Execution (RPC/revert/gas/Permit2 nonce/signature)",
+      "likelihood": "M",
+      "impact": "L",
+      "mitigation": "Dry-run default, preflight cast checks, atomic diamond call, script guard aborts on current state"
+    },
+    {
+      "risk": "MEV/front-running (public calldata allows copycat transferFrom theft)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Use trusted/private RPC or own node/private relay, atomic tx; currently no live value so nothing to steal"
+    },
+    {
+      "risk": "Bridge (Across fee/minimum, canonical delay, wrapped asset)",
+      "likelihood": "M",
+      "impact": "M",
+      "mitigation": "Live Across quotes (ETH->Polygon ~$0.0056, Polygon->ETH ~$0.0162); fallback canonical/Relay/CEX; fees exceed hypothetical $1"
+    },
+    {
+      "risk": "Regulatory/legal (draining victim standing approvals)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Read-only NO-GO package; do not execute; user legal/jurisdiction review; approvals sweep is theft-like"
+    },
+    {
+      "risk": "Counterparty/admin (single owner EOA 0x01E6... controls diamond)",
+      "likelihood": "M",
+      "impact": "H",
+      "mitigation": "Treat owner as trust boundary; selector removable anytime; no attacker privilege"
+    },
+    {
+      "risk": "Token behavior (BLCK custom whitelist transferFrom guard)",
+      "likelihood": "H",
+      "impact": "H",
+      "mitigation": "Live stor10[owner]=0, eth_call revert, fork test PASS; decisive blocker"
+    }
+  ],
+  "files": [
+    "verdict.json",
+    "REPORT.md",
+    "broadcast/README.md",
+    "broadcast/foundry.toml",
+    "broadcast/prefix_f5d29362.hex",
+    "broadcast/run.sh",
+    "broadcast/script/XyraDrainDemo.s.sol",
+    "broadcast/submit.sh",
+    "broadcast/tx_unsigned.json",
+    "evidence/approval_scan_nonzero_99928318.json",
+    "evidence/blck_token_decompile.txt",
+    "evidence/bridge_quotes.json",
+    "evidence/broadcast_dryrun.log",
+    "evidence/calculations.json",
+    "evidence/executor_sibling_scan.json",
+    "evidence/fork_XyraFreshTest.t.sol",
+    "evidence/fork_historical_replay_99378014.log",
+    "evidence/fork_xyra_fresh_99928318.log",
+    "evidence/live_polygon_state_99928318.json",
+    "evidence/prefix_f5d29362.hex",
+    "evidence/raw_historical_receipt.json",
+    "evidence/reconciliation.json"
+  ]
+}

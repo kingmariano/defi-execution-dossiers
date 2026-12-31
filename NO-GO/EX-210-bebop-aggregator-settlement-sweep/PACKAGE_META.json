@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-210",
+  "protocol": "Bebop Aggregator",
+  "chain": "Base",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": -0.022566,
+  "max_profit_usd": 0.027028,
+  "min_capital_usd": 0.048208,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "NO-GO economics: fresh Base realizable-exit gross upper bound $0.06623 across BebopSettlement + JamSettlement ($0.07489 including stale MUSE mark) is 67-75x below the $5 GO floor.",
+    "BebopSettlement WETH is 0 at fresh pin 74760000 (was 54,327,369,365 wei = $0.0836 at dossier pin 74495000; already swept); dossier Base ~$0.215 net ~$0.20 is overstated ~3.2x.",
+    "MUSE exit is $0: sole Aerodrome pair 0x572e0cAE69B70B0972ab588d00499B8C07D7Dc53 held 95,000,617,427,507,040,336,339,814,554 wei MUSE at block 74600000 but only 1,993 wei MUSE / 1,194 raw USDC at 74760000 with liquidity()=0; MUSE holdings 208.7 (Bebop)+447.96 (Jam) unsellable.",
+    "Optimized Base net after sweep/swap gas (3.025M gas at 6 gwei = $0.02783) is ~$0.02703; all-in from ETH treasury after live Relay round-trip fees $0.049594 is -$0.02257.",
+    "What would flip: settlement contracts receive >~$5 of new sellable residual tokens (or valuable victim approvals exist) and exit liquidity returns; bug itself is live/fork-proven at block 74760000, NO-GO is economic only."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}

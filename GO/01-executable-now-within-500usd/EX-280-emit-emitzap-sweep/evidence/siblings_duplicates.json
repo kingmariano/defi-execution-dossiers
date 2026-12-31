@@ -1,0 +1,102 @@
+{
+ "pocs_index_416_scan": {
+  "matches": [
+   "EX-280"
+  ],
+  "note": "Only EX-280 references EMIT/EmitZap/0x61BA in pocs/INDEX.csv (416 rows); 0 overlap targets."
+ },
+ "reports_scan": {
+  "matches": [
+   "EX-227-piteas-residual-swapmanager-drain/REPORT.md mentions EmitZap EX-280 only in sibling/duplicate-check prose"
+  ],
+  "note": "No other execution-campaign/reports/EX-* targets EmitZap or 0x61BA; current batch reports checked by exact address/contract name."
+ },
+ "same_bug_class_not_duplicate": [
+  {
+   "ex": "EX-364",
+   "protocol": "Mint Club V1",
+   "chain": "BSC",
+   "address": "MintClubZapV2 / ZapV5",
+   "relation": "same generic stranded-token zap-sweep bug class, distinct protocol/chain/address/asset",
+   "status": "not duplicate"
+  },
+  {
+   "ex": "EX-232",
+   "protocol": "Rubic",
+   "chain": "multi-chain incl PulseChain",
+   "address": "Rubic diamond/facets",
+   "relation": "stranded-balance sweep pattern, different contracts",
+   "status": "not duplicate"
+  },
+  {
+   "ex": "EX-116",
+   "protocol": "Dark Matter",
+   "chain": "Fantom",
+   "address": "zap",
+   "relation": "different contract/chain",
+   "status": "not duplicate"
+  },
+  {
+   "ex": "EX-235",
+   "protocol": "Soheil.fi Aggregator",
+   "chain": "Polygon/Base",
+   "address": "router trade()",
+   "relation": "stranded router token sweep, distinct",
+   "status": "not duplicate"
+  }
+ ],
+ "protocol_siblings": [
+  {
+   "target": "EmitZap current 0x61BAc6bad7c863A4C10f85950fAc7Dc2A7C51eEF",
+   "chain": "PulseChain",
+   "code_size": 4623,
+   "keccak": "0x5497295c4ad51b4bb94d3226eb55a38d2409c55f887c1a6147be513c32ba0b3a",
+   "balances": "40 ERC20 balances; 32 accessible via current EMISSIONS pools; WETH 0.014647857, WBTC(from ETH) 0.00018303, GEL 730,628, WPLS 682,432.8, vPLS 405,671, etc.",
+   "extractable": "max net ~$54.25 after all costs (GO)",
+   "status": "live/fork-verified"
+  },
+  {
+   "target": "EmitZap variant 0xB66C9D97404574517f0599aa151f9d4fdc050927",
+   "chain": "PulseChain",
+   "code_size": 4625,
+   "keccak": "0xe7f6d76604d826dba5a8f71d805c81f0fbd606cac29d447148e8a354b48f1cf0",
+   "balances": "WPLS=0, WETH=0, WBTC=0, vPLS=0 at pin 28435178; same EMISSIONS 0x7Cc0... & owner 0xb838...",
+   "extractable": 0,
+   "status": "zero balances"
+  },
+  {
+   "target": "EmitZap variant 0xD74a3B78F40fBAb10a50e5A36905b9168ed31067",
+   "chain": "PulseChain",
+   "code_size": 5043,
+   "keccak": "0x89373e52d420fbaf24f092031036594d2abd4cecc92832acc77e257ebc99f5d0",
+   "balances": "WPLS=0, WETH=0, WBTC=0, vPLS=0 at pin 28435178",
+   "extractable": 0,
+   "status": "zero balances"
+  },
+  {
+   "target": "Current EMISSIONS 95 pools",
+   "chain": "PulseChain",
+   "address": "0x7Cc0a0ca2f9346AceAdd5110cfa15C4FA12f9251",
+   "balances": "pool registry; user LP principal not sweepable via depositOnBehalfOf",
+   "extractable": "not directly; only Zap stranded balances via zap() live in scope",
+   "status": "checked; 4 router-false V1 pools (3,4,6,13) not usable for LP credit"
+  },
+  {
+   "target": "Unreachable Zap tokens UFO 0x49eD, RHPEPE, VDO, MOST",
+   "chain": "PulseChain",
+   "address": "see token_valuations.json",
+   "balances": "UFO $4.826, RHPEPE $0.0099, VDO $0.0033, MOST $0.00065 marked value; no current EMISSIONS pool includes 0x49eD/RHPEPE/VDO; MOST pools lack EMIT/WPLS counterpart",
+   "extractable": 0,
+   "status": "stranded; no permissionless path"
+  },
+  {
+   "target": "Other PulseChain assets/zaps",
+   "chain": "PulseChain",
+   "address": "n/a",
+   "balances": "prior wave38 scan found only 0x61BA non-zero; old variants verified zero at pin",
+   "extractable": 0,
+   "status": "no sibling GO"
+  }
+ ],
+ "cross_chain_siblings": "No other chain deployment of EMIT/EmitZap found in 416 local dossiers or reports; EX-364 MintClub is unrelated code on BSC."
+}

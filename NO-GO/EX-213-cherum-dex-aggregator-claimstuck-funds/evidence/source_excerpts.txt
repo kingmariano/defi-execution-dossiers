@@ -1,0 +1,144 @@
+=== CherumFanOutRouter claimStuckFunds / _settleRefund (exact_match source at commit d38b93d; deployed Polygon 0x925A... codehash 0x8710...) ===
+   (bool sent,) = payable(msg.sender).call{value: dust, gas: DUST_REFUND_GAS}("");
+            if (!sent) emit NativeDustStranded(msg.sender, dust);
+        }
+    }
+
+    // -- Refunds ------------------------------------------------------------
+
+    function claimStuckFunds(bytes32 intentId, uint256 legIdx) external nonReentrant {
+        bytes32 key = legKey(intentId, legIdx);
+        LegState memory st = legState[key];
+        if (st.status != LegStatus.BRIDGED) revert LegNotBridged(intentId, legIdx);
+        if (block.timestamp <= uint256(st.deadline)) revert RefundNotReady(uint256(st.deadline), block.timestamp);
+        if (msg.sender != st.refundRecipient && msg.sender != owner()) {
+            revert NotRefundRecipientOrOwner(msg.sender, st.refundRecipient);
+        }
+        _settleRefund(key, st, false, legIdx, intentId);
+    }
+
+    function _settleRefund(bytes32 key, LegState memory st, bool adminReleased, uint256 legIdx, bytes32 intentId)
+        private
+    {
+        uint256 bal = IERC20(st.tokenIn).balanceOf(address(this));
+        if (bal < uint256(st.amountIn)) revert RouterLacksRefundBalance(uint256(st.amountIn), bal);
+        uint256 reserved = refundReserved[st.tokenIn];
+        if (reserved < uint256(st.amountIn)) revert RouterLacksRefundBalance(uint256(st.amountIn), reserved);
+
+        legState[key].status = LegStatus.REFUNDED;
+        refundReserved[st.tokenIn] = reserved - uint256(st.amountIn);
+
+        IERC20(st.tokenIn).safeTransfer(st.refundRecipient, uint256(st.amountIn));
+        emit LegRefunded(intentId, legIdx, st.refundRecipient, uint256(st.amountIn), adminReleased);
+    }
+
+    // -- Owner: configuration (immediate) ----------------------------------
+
+    function setApproveTarget(address provider, address approveTarget) external onlyOwner {
+        _validateApproveTarget(approveTarget);
+        approveTargetFor[provider] = approveTarget;
+        emit ApproveTargetSet(provider, approveTarget);
+    }
+
+    /// @notice Tune the active per-intent leg limit without a redeploy. Bounded
+    ///         by the immutable ceiling; a count knob only (cannot move funds).
+    function setMaxBatchLegs(uint256 newMax) external onlyOwner {
+        if (newMax < 1 || newMax > MAX_BATCH_LEGS_CEILING) revert InvalidMaxBatchLegs(newMax);
+        maxBatchLegs = newMax;
+        emit MaxBatchLegsSet(newMax);
+    }
+
+    function killBridge(address provider) external onlyOwner {
+        bridgeKilled[provider] = true;
+        emit BridgeKilled(provider);
+    }
+
+    function unkillBridge(address provider) external onlyOwner {
+        bridgeKilled[provider] = false;
+        emit BridgeUnkilled(provider);
+    }
+
+    function setSettler(address settler, bool allowed) external onlyOwner {
+        allowedSettler[settler] = allowed;
+        emit SettlerSet(settler, allowed);
+    }
+
+    function setSettlerExecution(bool enabled) external onlyOwner {
+        settlerExecutionEnabled = enabled;
+        emit SettlerExecutionSet(enabled);
+    }
+
+    function setTvlCaps(uint256 maxPerIntent, uint256 dailyCap) external onlyOwner {
+        maxNotionalUsdPerIntent = maxPerIntent;
+        globalDailyUsdCap = dailyCap;
+        emit TvlCapsSet(maxPerIntent, dailyCap);
+    }
+
+    // -- Owner: withdraw dust / 
+
+=== CherumRouter rescue / stray invariant ===
+thing between
+    ///         batches (enforced by the post-batch sweep + invariants), so any
+    ///         resting balance is a stray transfer or a donation; this lets it
+    ///         be swept to e.g. the treasury. Owner-only, paused-only.
+    function rescue(address token, address to, uint256 amount) external onlyOwner whenPaused {
+        if (to == address(0)) revert ZeroAddress();
+        if (token == NATIVE) {
+            (bool sent,) = payable(to).call{value: amount}("");
+            if (!sent) revert NativeTransferFailed();
+        } else {
+            IERC20(token).safeTransfer(to, amount);
+        }
+        emit Rescued(token, to, amount);
+    }
+
+    /// @notice Tune the active per-intent leg limit without a redeploy. Bounded
+    ///         by the immutable ceiling; a count knob only (cannot move funds).
+    function setMaxBatchLegs(uint256 newMax) external onlyOwner {
+        if (newMax < 1 || newMax > MAX_BATCH_LEGS_CEILING) revert InvalidMaxBatchLegs(newMax);
+        maxBatchLegs = newMax;
+        emit MaxBatchLegsSet(newMax);
+    }
+
+    // -- Main entry ---------------------------------------------------------
+
+    /// @notice Fan out one signed input across many same-chain swap legs.
+    function batchSwap(
+        LegSpec[] calldata legs,
+        CherumOrder.Order calldata order,
+        uint256 permit2Nonce,
+        bytes calldata signature,
+        address fromToken,
+        uint256 amountIn
+    ) extern
+
+=== CherumClaim no ERC20 sweep ===
+   ///
+    ///         Native coin can still arrive despite there being no `receive` or
+    ///         `fallback`: `selfdestruct` from another contract and block
+    ///         rewards both push it in unasked. Hence the function exists at all.
+    function sweepStrayNative(address to, uint256 amount) external onlyOwner whenPaused nonReentrant {
+        if (to == address(0)) revert ZeroAddress();
+        if (to == address(this)) revert SelfNotAllowed();
+        if (amount == 0) revert ZeroSweepAmount();
+        uint256 bal = address(this).balance;
+        uint256 owed = held[NATIVE];
+        uint256 stray = bal > owed ? bal - owed : 0;
+        if (amount > stray) revert NothingToSweep(amount, stray);
+        // Uncapped, for the same reason a refund is: one transfer, the owner
+        // chooses the destination, and there is no batch to grief. Capping it
+        // here would only make a contract destination fail for no benefit.
+        _payOut(NATIVE, to, amount, false);
+        emit StraySwept(NATIVE, to, amount);
+    }
+
+    // -- Funder ---------------------------------------------------------------
+
+    /// @notice Repoint the campaign's list. Money-neutral: the root governs what
+    ///         can be claimed and never changes, and the pointer was never a
+    ///         guarantee. It exists so a funder whose hosting died can publish
+    ///         the list again instead of watching claimable money go unclaimed.
+    /// @dev    No pause gate on purpose: this is the funder's own recovery, and
+    ///         a claimant who cannot obtain the list cannot claim at all - the
+    ///         same reasoning that keeps `claim` and `refund` open while paused.
+    ///         Guarded against reentrancy only so it cannot be 

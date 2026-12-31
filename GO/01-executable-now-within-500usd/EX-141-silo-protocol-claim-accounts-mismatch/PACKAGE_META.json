@@ -1,0 +1,22 @@
+{
+  "ex_id": "EX-141",
+  "protocol": "Silo Protocol",
+  "chain": "Algorand (mainnet-v1.0)",
+  "verdict": "GO",
+  "bucket": "GO/01-executable-now-within-500usd",
+  "subcategory": "executable_within_budget",
+  "expected_profit_now_usd": 145.1,
+  "max_profit_usd": 145.1,
+  "min_capital_usd": 0.13,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "GO caveat: victim local state is first-come race on Algorand gossip (no private mempool); copycat can take individual pair(s) before our group lands; loss bounded to that unclaimed pair's value, no principal/tx fee if rejected.",
+    "GO caveat: CEX fee tier/withdrawal quote and DEX quote UNVERIFIED; $5 roundtrip assumed conservatively (net ~$140.1 even at $10 fee). Allbridge Algorand route discontinued; CEX primary, Tinyman fallback.",
+    "GO caveat: 2 DEFLY ASA pairs (1 DEFLY worth $0.00008 + 3,000 microUSDC worth $0.003) require 0.1 ALGO recoverable DEFLY opt-in; can be skipped at ~$0.003 cost if attacker does not opt in; script checks opt-ins and supports guarded --optin.",
+    "GO caveat: earlier Go AVM PoC was not recompiled; fresh proof uses exact live deployed approval binaries + verified LogicSig programs simulated via algod at round ~68192255/68192307 (all failure=None)."
+  ],
+  "source_report": "GO/01-executable-now-within-500usd/REPORT.md"
+}

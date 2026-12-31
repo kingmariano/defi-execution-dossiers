@@ -1,0 +1,23 @@
+{
+  "ex_id": "EX-296",
+  "protocol": "TokenFi",
+  "chain": "BSC",
+  "verdict": "NO-GO",
+  "bucket": "NO-GO",
+  "subcategory": "no_go",
+  "expected_profit_now_usd": 0,
+  "max_profit_usd": 0,
+  "min_capital_usd": 0.0102,
+  "loops": 0,
+  "maturity_days": 0,
+  "confidence": "HIGH",
+  "live": true,
+  "blockers": [
+    "Live extractable dust only: sum min(balance,allowance) over 27 approved historical payers = 0.03003418934882839 USDT + 6.387463398 TOKEN (~$0.006545); gross 20% referrer ceiling <= $0.0073 across all wallets.",
+    "Negative after gas: top victim 0xC29db73... call gross 0.0048 USDT vs eth_estimateGas 446,821 * 0.05 gwei = $0.01019 -> net -$0.0054 per call; 27 separate calls cost >= $0.27.",
+    "100% referrer route needs $50 TokenLauncher ERC-721 creation fee (live service1 price 50e18 USDT); current top victim balance $0.024277 -> net -$49.99; conditional +$4,949.98 whale case requires victim funding/approval not permissionless.",
+    "No permissionless trigger: victim allowance+balance cannot be manufactured; sending tokens to a victim and pulling them back returns own funds minus $50 fee (100%) or loses 80% (20% share); only a pending/real victim approval/funding would flip the verdict.",
+    "UNVERIFIED: approval-only wallets outside the 126 historical PaymentProcessed payers were not exhaustively enumerated (no free full-history Approval index); other-chain TokenFi allowances not scanned."
+  ],
+  "source_report": "NO-GO/REPORT.md"
+}
